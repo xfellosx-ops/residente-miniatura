@@ -10,7 +10,7 @@ const path=require('path');const {chromium}=require('playwright');
  const live=async()=>(await warn(),true)&&!!(await p.$('.q'))&&(!!(await p.$('.opt[data-l]:not([disabled])'))||!!(await p.$('#gen')))&&!(await p.$('.modal'));
  const clr=async()=>{for(let i=0;i<4&&await p.$('.modal button');i++)await p.click('.modal button')};
  const answer=async(right,conf='#cont')=>{if(await p.$('#gen'))await p.click('#gen');const l=await p.evaluate(r=>{const id=document.querySelector('.q').dataset.id;const q=window.__G.TB[id]||window.__G.ALL[id];return r?q.clave:Object.keys(q.opciones).find(k=>k!==q.clave)},right);const o='.opt[data-l="'+l+'"]';
-  if(!(await p.$('#dudo')))fail('sin ficha ? ADIVINO antes de la respuesta');if(conf==='#dud')await p.click('#dudo');await p.click(o);
+  if(!(await p.$('#dudo')))fail('sin ficha ? ADIVINO antes de la respuesta');if(conf==='#dud')await p.click('#dudo');await p.waitForTimeout(470);await p.click(o);
   if(!(await p.$('#cont')))fail('sin CONTINUAR');await p.click('#cont')};
  // GUARDIA: predicción → 20 camas; los fallos (con SEGURO = error confiado) vuelven 3–5 preguntas después
  await p.click('#tg');if(!(await p.$('[data-pr]')))fail('sin predicción antes de la guardia');else await p.click('[data-pr="14"]');
