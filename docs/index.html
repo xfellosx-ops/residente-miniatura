@@ -62,7 +62,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 #pn.f16 .small,#pn.f16 .opt,#pn.f16 .box,#pn.f16 td,#pn.f16 summary{font-size:16px;line-height:1.15}
 body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}body.quiz .q,body.quiz .opt{font-size:17px;line-height:1.12}body.quiz .case{font-size:16px;line-height:1.12}.case.long{max-height:30vh;max-height:30dvh;overflow:auto}
 #gen{margin:6px 0}
-.chip{padding:4px 8px;font-size:9px}.chip.on{background:#f2c94c;color:#2b2a33}
+.chip{padding:4px 8px;font-size:9px}#dz .small,#tdz .small{font-size:11px!important;line-height:1.2}.chip.on{background:#f2c94c;color:#2b2a33}
 .btn.big{width:100%;font-size:11px;padding:12px 8px;margin-bottom:4px}.bad2{background:#f6dede}.hoy{background:#fff7d6;font-size:13px!important;line-height:1.35}.hoy .bar{margin:4px 0}.dom td{padding:2px 4px;font-size:10px}.dom{border-collapse:collapse;width:100%}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);background:#2b2a33;color:#fff;font:10px "Press Start 2P",monospace;padding:8px 12px;border-radius:6px;z-index:80;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#alert.on{animation:none}}
@@ -1710,13 +1710,13 @@ const dupOf=(a,b)=>{const A=toks(a),B=toks(b);if(!A.size)return true;let k=0;A.f
 function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");document.body.classList.toggle("nocv",!BAT);const vf=!!q.vf,opts=vf?{V:"Verdadero",F:"Falso"}:q.opciones,L=Object.keys(opts);const ctx=ctxOf(q);
  let h=(label?'<div class="who">'+esc(label)+'</div>':'');if(isRecall(q))h+='<span class="tag">RECORDADA EXAMEN</span>';if((q.peso||0)>=70)h+='<span class="tag">ALTO PESO</span>';
  if(ctx.length){const last=ctx[ctx.length-1],prev=ctx.slice(0,-1);h+='<div class="box case'+(words(last).length>45?' long':'')+'">'+(prev.length?'<details><summary class="small">▸ Caso previo</summary><span class="small">'+prev.map(esc).join("<br>")+'</span></details>':'')+esc(last)+'</div>'}
- if(timer)h+='<div class="bar" style="margin:3px 0"><i id="tm" style="width:100%"></i></div>';
+ if(timer)h+='<div class="row" style="align-items:center;margin:3px 0"><span id="tmn" style="font-weight:bold;min-width:52px">⏱ '+timer+' s</span><div class="bar" style="flex:1"><i id="tm" style="width:100%"></i></div></div>';
  const gen=!!o2.gen&&!vf&&!timer&&!q.serie_id&&(isRecall(q)||(q.peso||0)>=70)&&(GENC++%3===0);
  h+='<div class="q" data-id="'+esc(q.id)+'">'+esc(q.enunciado)+'</div>'+(o2.noconf?'':'<div class="row" id="dz"><button class="btn alt chip" id="dudo">? ADIVINO</button><span class="small">'+((G.flags||{}).dz?'márcalo ANTES si no estás seguro':'Márcalo ANTES de responder si no estás seguro: lo adivinado vuelve antes aunque aciertes.')+'</span></div>')+(gen?'<button class="btn big alt" id="gen">🧠 PIENSA TU RESPUESTA · TOCA PARA VER OPCIONES</button><div id="ops" hidden>':'<div id="ops">')+(vf?'<div class="grid2">':'')+L.map((k,i)=>'<button class="opt" data-l="'+k+'"><b>'+(vf?(i+1):k)+'</b>'+esc(opts[k])+'</button>').join("")+(vf?'</div>':'')+'</div>';
  pn.innerHTML=h;pn.scrollTop=0;say(q.enunciado);if(!o2.noconf){G.flags=G.flags||{};G.flags.dz=1}let over=false,left=timer||0;let sel=-1;let t0=performance.now();
  const nW=words(ctx.slice(-1).join(" ")+" "+q.enunciado+" "+Object.values(opts).join(" ")).length;
  if(gen){const g=$("#gen");KEYA=()=>g.click();g.onclick=()=>{g.remove();$("#ops").hidden=false;t0=performance.now();KEYA=()=>{if(sel>=0)btns[sel].click()}}}
- if(timer)every(()=>{if(alertOn||document.querySelector(".modal"))return;left--;const b=$("#tm");if(b)b.style.width=(100*left/timer)+"%";if(left<=0)answer(null)},1000);
+ if(timer)every(()=>{if(alertOn||document.querySelector(".modal")||document.hidden)return;left--;const b=$("#tm"),n=$("#tmn");if(b){b.style.width=(100*left/timer)+"%";if(left<=15)b.style.background="#d84a40"}if(n){n.textContent="⏱ "+left+" s";if(left<=15)n.style.color="#d84a40"}if(left===15){sfx.locked();vib(80);toast("⏱ Quedan 15 s: elige una opción")}if(left<=0)answer(null)},1000);
  const btns=[...pn.querySelectorAll(".opt")];if(!gen)KEYA=()=>{if(sel>=0)btns[sel].click()};KEYNAV=d=>{if(over)return;sel=(sel+(d==="down"||d==="right"?1:-1)+btns.length)%btns.length;btns.forEach((b,i)=>b.classList.toggle("sel",i===sel));btns[sel].scrollIntoView&&btns[sel].scrollIntoView({block:"nearest"})};
  let pre=-1;const answer=(l,cf)=>{if(over)return;over=true;clearAll();KEYNAV=null;const ok=l===q.clave;const dz=$("#dz");dz&&dz.remove();
   /* microsueño: tardó >20 s y >2.5× su mediana por palabra de esta sesión → no se califica y cuenta como señal de sueño */
@@ -1729,7 +1729,7 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
      Si la perla repite la explicación, no se muestra. */
   const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";
   const mine=!ok&&l&&ex[l];const nMain=mine?22:(perla?18:40);
-  let e='<div class="box" id="fb"><b>'+(l===null?"¡Tiempo! (no cuenta como error)":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(clip(main,nMain))+'</div>'+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clip(ex[l],15))+'</div>':perla?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clip(perla,22))+'</div>':'');
+  let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(clip(main,nMain))+'</div>'+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clip(ex[l],15))+'</div>':perla?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clip(perla,22))+'</div>':'');
   const more=[];if(words(main).length>nMain)more.push(esc(main));if(mine&&words(ex[l]).length>15)more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||words(perla).length>22))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste SEGURO':'? dijiste DUDO')+'</span>')+'</div>';
@@ -1740,7 +1740,7 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
  /* confianza ANTES de ver la respuesta, en 2 toques: la ficha «? ADIVINO» se marca antes de tocar la opción; sin ella, la respuesta cuenta como LO SÉ */
  let guess=false;const dch=$("#dudo");if(dch)dch.onclick=()=>{guess=!guess;dch.classList.toggle("on",guess);dch.textContent=guess?"? ADIVINO ✓":"? ADIVINO"};
- btns.forEach(b=>b.onclick=()=>answer(b.dataset.l,o2.noconf?undefined:(guess?0:1)))}
+ const tShow=performance.now();btns.forEach(b=>b.onclick=()=>{if(performance.now()-tShow<450)return;answer(b.dataset.l,o2.noconf?undefined:(guess?0:1))})}
 let KEYNAV=null;
 function quick(q,label,cb){MODE=MODE==="world"?"dialog":MODE;renderQ(q,label,0,cb)}
 /* ================= XP ================= */
@@ -1907,7 +1907,7 @@ $("#bA").onpointerdown=e=>{e.preventDefault();unlockAudio();pressA()};
 document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();unlockAudio();if(KEYNAV&&MODE!=="world")return KEYNAV(d);if(MODE==="world")held=d};["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
 /* ================= título ================= */
 function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 103 · 28/11</div>'+hoyBox()+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 105 · 28/11</div>'+hoyBox()+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR+' (récord '+(G.cddMax||G.cddR)+')':'')+'</button><button class="btn alt" id="t3">REPASO ('+dueCount()+')</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div>'+
