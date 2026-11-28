@@ -85,7 +85,7 @@ body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh -
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -1910,7 +1910,7 @@ function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;d
  pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión __BUILD__</div>'+hoyBox()+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
-  '<div class="row"><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR+' (récord '+(G.cddMax||G.cddR)+')':'')+'</button><button class="btn alt" id="t3">REPASO ('+dueCount()+')</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div>'+
+  '<div class="row">'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO DEL DÍA'+(mecHoy()?' ✓':'')+'</button>':'')+'<button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR+' (récord '+(G.cddMax||G.cddR)+')':'')+'</button><button class="btn alt" id="t3">REPASO ('+dueCount()+')</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div>'+
   '<div class="small" title="'+esc(LG.map(x=>(x[2]?"✓ ":"· ")+x[1]).join("\n"))+'">🏅 Logros '+got.length+'/'+LG.length+': '+LG.filter(x=>x[0]!=="📗").map(x=>x[2]?x[0]:'<span style="opacity:.3">'+x[0]+'</span>').join(" ")+' · 📗 temas '+LG.filter(x=>x[0]==="📗"&&x[2]).length+'/'+LG.filter(x=>x[0]==="📗").length+(got.length?' <span class="small">('+esc(got.slice(-4).map(x=>x[1]).join(" · "))+')</span>':'')+'</div>'+
   '<details class="box small"><summary>▸ '+esc(META.id+" · "+META.title)+' · cómo se juega</summary>'+STORY.zones.length+' zonas, '+STORY.zones.reduce((a,z)=>a+z.trainers.length,0)+' entrenadores, '+STORY.zones.reduce((a,z)=>a+z.minigames.length,0)+' minijuegos y el jefe '+esc(META.bossShort)+' en '+STORY.boss.phases.length+' fases. 😴 = despertador. Muévete con las flechas (o WASD). <b>A</b>/Z = acción, <b>B</b>/X = menú. Tras cada respuesta: <b>✔ SEGURO</b> o <b>? DUDÉ</b> (lo dudado vuelve antes). Tu avance se guarda en este navegador.</details>';
  const go=()=>{unlockAudio();if(!S.flags.in_0){MODE="dialog";return enterZone(0)}if(S.boss&&!S.done)return bossArena();enterZone(S.zone,true)};$("#t1").onclick=go;KEYA=go;
@@ -1918,7 +1918,7 @@ function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;d
  const dj=diarioList();if(dj.length){$("#t5").insertAdjacentHTML("afterend",'<button class="btn alt" id="t10">📓 DIARIO DE J. ('+dj.length+')</button>');$("#t10").onclick=()=>modal('<div class="who">📓 DIARIO DEL DR. J.</div>'+dj.map(f=>'<div class="box small"><b>Racha '+f.r+':</b> '+f.lines.map(l=>(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])).join("<br>")+'</div>').join(""))}
  if(multi){$("#t4").onclick=()=>mapa(title);$("#t8").onclick=()=>torre(title)}
  $("#t5").onclick=()=>partida(title);$("#t2").onclick=()=>pvt(title);$("#t3").onclick=()=>review(title);$("#tg").onclick=()=>{unlockAudio();guardia(title)};if($("#tz"))$("#tz").onclick=()=>despertar(title);
- $("#t6").onclick=()=>dominio(title);$("#t7").onclick=()=>siesta(title);$("#t9").onclick=()=>{unlockAudio();casoDia(title)}}
+ $("#t6").onclick=()=>dominio(title);$("#t7").onclick=()=>siesta(title);if($("#t11"))$("#t11").onclick=()=>{unlockAudio();mecanismo(title)};$("#t9").onclick=()=>{unlockAudio();casoDia(title)}}
 
 /* ================= estadística por tema ================= */
 /* límite inferior de Wilson (80 %): el color no se pone verde con 3 aciertos de suerte */
@@ -2030,6 +2030,22 @@ function semUpd(c,ok,cdd){const k=semKey();let W=G.sem;if(!W||W.w!==k){if(W&&W.n
  if(cdd)W.cdd++;else{W.n++;if(c===1){W.sN++;if(ok)W.sOk++}}}
 function semTxt(){const W=G.sem&&G.sem.w===semKey()?G.sem:null,B=G.semBest;if(!W&&!B)return"";const w=W||{n:0,sOk:0,sN:0,cdd:0};
  return'📆 Semana: '+w.n+' preg · SEGURO '+(w.sN?PCT(w.sOk/w.sN)+' %':'—')+' · '+(w.cdd||0)+' casos'+(B?' · mejor: '+B.n+' / '+PCT(B.acc)+' % / '+B.cdd+(w.n>B.n?' · ⭐ récord':''):'')}
+/* 🧠 MECANISMO DEL DÍA (data/mecanismos.json): recuerdo libre de una cadena causal y autoevaluación contra 4–6 ideas clave.
+   Pensarlo o escribirlo da beneficios parecidos; comparar contra unidades de idea concretas hace la autoevaluación más precisa.
+   Repaso espaciado propio: todas las ideas = sube de caja; ≥60 % = vuelve en 2 días; menos = mañana. */
+function mecPick(){const now=Date.now(),M=G.mec||{},L=MECAN||[];const due=L.filter(m=>M[m.id]&&M[m.id].due<=now).sort((a,b)=>M[a.id].due-M[b.id].due);if(due.length)return due[0];
+ const T=temaStats(),pr=m=>{const t=T[m.tema_id];return(TEMARIO[m.tema_id]||10)*(1-(t?t.dom:0))};const nw=L.filter(m=>!M[m.id]).sort((a,b)=>pr(b)-pr(a));if(nw.length)return nw[0];
+ return L.slice().sort((a,b)=>(M[a.id].due||0)-(M[b.id].due||0))[0]}
+function mecHoy(){const M=G.mec||{},h=hoyF();return Object.values(M).some(r=>r.f===h)}
+function mecanismo(back,m){back=back||title;m=m||mecPick();if(!m)return modal("Aún no hay mecanismos en este archivo.",back);held=null;MODE="dialog";clearAll();duck(0);$("#ttl").textContent="🧠 MECANISMO DEL DÍA";OVER=drawTitle;music("puzzle",{bpm:100});
+ pn.innerHTML='<div class="who">🧠 MECANISMO DEL DÍA · '+esc(m.titulo)+'</div><div class="box q">'+esc(m.prompt)+'</div><div class="small">Recuerda la cadena completa: en silencio, en voz alta o escribiéndola. Sin ver nada.</div><textarea id="mectx" placeholder="(opcional) escribe aquí tu cadena" style="width:100%;height:90px;font:15px monospace;margin-top:6px"></textarea><div class="row"><button class="btn big" id="mver">✔ LISTO · VER IDEAS CLAVE</button></div>';
+ const v=$("#mver");KEYA=()=>v.click();v.onclick=()=>{const mine=($("#mectx").value||"").trim();const got=new Set();
+  const draw=()=>{pn.innerHTML='<div class="who">🧠 '+esc(m.titulo)+' · ¿cuáles dijiste?</div>'+(mine?'<div class="box small"><b>Lo tuyo:</b> '+esc(mine)+'</div>':'')+'<div class="small">Toca las ideas que SÍ incluiste (con tus palabras cuenta; si fue vaga, no).</div>'+
+   m.ideas.map((t,i)=>'<button class="opt'+(got.has(i)?' ok':'')+'" data-mi="'+i+'"><b>'+(got.has(i)?'☑':'☐')+'</b>'+esc(t)+'</button>').join("")+(m.ref?'<div class="small">Ref.: '+esc(m.ref)+'</div>':'')+'<div class="row"><button class="btn" id="mok">A · LISTO ▶</button></div>';
+   pn.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mi;got.has(i)?got.delete(i):got.add(i);draw()});
+   const ok=$("#mok");KEYA=()=>ok.click();ok.onclick=()=>{const fr=got.size/m.ideas.length,now=Date.now();G.mec=G.mec||{};const r=G.mec[m.id]||{b:-1};
+    if(fr===1){r.b=Math.min(r.b+1,BOXD.length-1);r.due=now+ivl(r.b)*DAY}else if(fr>=.6){r.b=Math.max(0,r.b);r.due=now+2*DAY}else{r.b=0;r.due=now+DAY}r.last=fr;r.t=now;r.f=hoyF();G.mec[m.id]=r;gsave();fr===1?sfx.lvl():fr>=.6?sfx.ok():sfx.bad();
+    const miss=m.ideas.filter((_,i)=>!got.has(i));modal('<div class="who">🧠 '+got.size+'/'+m.ideas.length+' ideas</div>'+(miss.length?'<b>Te faltó:</b><br>• '+miss.map(esc).join('<br>• ')+'<br><span class="small">Vuelve '+(fr>=.6?'en 2 días':'mañana')+'.</span>':'¡Cadena completa! Vuelve en '+ivl(r.b)+' día'+(ivl(r.b)>1?'s':'')+'.'),back)}};draw()}}
 /* diario del Dr. J. (data/diario_j.json): un fragmento al llegar a racha 3, 7, 14, 21, 30 y 45, una sola vez */
 const DJR=[3,7,14,21,30,45];
 function djFrag(r,i){const D=DIARIO_J||{};let f=Array.isArray(D)?D[i]:(D[r]||D[String(r)]);if(f==null&&!Array.isArray(D)&&Array.isArray(D.fragmentos))f=D.fragmentos[i];if(f==null)return null;
