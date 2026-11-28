@@ -5,7 +5,7 @@ _ENG = (_pl.Path(__file__).parent.parent / "engine/template.html").read_text(enc
 # viñetas, escenarios y formas de jefe: se leen del motor para no duplicar listas
 TILES = set(_re.findall(r"^ (\w+):\{o:", _ENG, _re.M)) | {"arena"}
 BOSS_FORMS = set(_re.search(r"const BOSS_FORMS=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
-MG = set("stones river memorama algoritmo indices clasif".split())
+MG = set("stones river memorama algoritmo indices clasif calc".split())
 WT = set("Innato Humoral Celular Complemento Inmunocomplejo Molecular".split()) | set(d.get("enemyTypes") or {})
 VIG = set(_re.findall(r"^VIG\.(\w+)=", _ENG, _re.M)) | set(_re.findall(r"VIG\.(\w+)=t=>", _ENG))
 LAYERS = set("rect circ ring stripes cells drift orbit pulse grow person".split())

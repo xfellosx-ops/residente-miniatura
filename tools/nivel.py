@@ -165,6 +165,10 @@ def build(S):
         if c["tid"] in tids: extra.append({"type": "clasif", "title": c["t"], "bins": c["bins"], "items": [list(x) for x in c["items"]], "pairs": []})
     for o in J2.get("orden", []):
         if o["tid"] in tids: extra.append({"type": "algoritmo", "title": o["t"], "items": o["s"], "pairs": []})
+    # cálculo rápido con valores al azar donde el examen sí calcula
+    CALCS = {25: ["ag", "winter", "delta", "osm"], 24: ["fwd", "adro", "ca"], 6: ["fena", "feurea"]}
+    for tid in sorted(tids):
+        if tid in CALCS: extra.append({"type": "calc", "title": "Cálculo rápido", "set": CALCS[tid], "items": [], "pairs": []})
     for tid in sorted(tids):
         pr = J1.get(str(tid), {}).get("pares", [])
         if len(pr) >= 6: extra.append({"type": "memorama", "title": "Memorama del tema", "items": [], "pairs": [list(x) for x in pr]})

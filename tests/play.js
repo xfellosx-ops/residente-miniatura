@@ -23,6 +23,9 @@ function step(){ticks++;
  if(q&&opts.length&&opts[0].dataset.l){const Q=(q.dataset.id&&g.ALL[q.dataset.id])||Object.values(g.ALL).find(x=>x.enunciado===q.textContent);if(!Q){console.log('unknown',q.textContent.slice(0,50));process.exit(1)}
    stats.q++;let pick=Q.clave;if(MODEARG==='errors'&&Math.random()<.35){pick=opts.map(o=>o.dataset.l).find(l=>l!==Q.clave);stats.wrong++}
    opts.find(o=>o.dataset.l===pick).click();return}
+ // tarjetas de recuerdo y cálculo rápido
+ if($('#rcver')){$('#rcver').click();return}if($('#rcsi')){$('#rcsi').click();return}
+ const cv=[...d.querySelectorAll('[data-cv]:not([disabled])')];if(cv.length){const i=+($('#pn').dataset.ca||0);(cv[i]||cv[0]).click();return}
  // diario de cierre
  const dj=[...d.querySelectorAll('[data-dj]')];if(dj.length){const D=G().STORY.meta.diario;(dj.find(b=>+b.dataset.dj===D[2])||dj[0]).click();return}
  // battle menus
