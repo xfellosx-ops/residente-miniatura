@@ -7,34 +7,38 @@
 <!--PWA-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
+/* respaldo sin conexión (o si Google Fonts no responde): fuentes del sistema con métricas ajustadas a VT323 y Press Start 2P; no se incrusta ninguna fuente */
+@font-face{font-family:"VT323 Respaldo";src:local("Courier New"),local("CourierNewPSMT"),local("Menlo-Regular"),local("Consolas"),local("DejaVu Sans Mono"),local("Liberation Mono"),local("Roboto Mono"),local("Droid Sans Mono");size-adjust:82%;ascent-override:95%;descent-override:20%}
+@font-face{font-family:"PS2P Respaldo";src:local("Courier New Bold"),local("CourierNewPS-BoldMT"),local("Menlo-Bold"),local("Consolas Bold"),local("DejaVu Sans Mono Bold"),local("Liberation Mono Bold"),local("Roboto Mono Bold");font-weight:400;size-adjust:118%}
 :root{--d:#22302a;--m:#2f6b3a;--l:#7fc46a;--x:#f3ead2;--ink:#22202c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#2b2a33;overscroll-behavior:none}
-body{font-family:VT323,ui-monospace,monospace;color:var(--ink);display:flex;justify-content:center;
+body{font-family:VT323,"VT323 Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;color:var(--ink);display:flex;justify-content:center;
  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);user-select:none;-webkit-user-select:none}
 .gb{width:100%;max-width:540px;background:#c7c3b4;display:flex;flex-direction:column;padding:8px 8px 12px;min-height:100vh}
-.top{display:flex;align-items:center;gap:6px;font-family:"Press Start 2P",monospace;font-size:8px;color:#3d3b52;padding:2px 2px 6px}
+.top{display:flex;align-items:center;gap:6px;font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:8px;color:#3d3b52;padding:2px 2px 6px}
 .top .t{flex:1}
 .top button{font:inherit;font-size:8px;background:#a9a597;border:0;border-radius:4px;padding:6px 6px;color:#2b2a33}
 .screen{background:var(--x);border:6px solid #545169;border-radius:8px 8px 20px 8px;box-shadow:inset 0 0 0 3px #3d3b52;overflow:hidden}
 canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges;aspect-ratio:160/96;background:#000}
-.hud{display:flex;justify-content:space-between;gap:6px;font-family:"Press Start 2P",monospace;font-size:7px;white-space:nowrap;overflow:hidden;padding:5px 7px;background:var(--m);color:#f8f6ea;border-top:3px solid var(--d)}
+#cvw{background:#16141e;display:flex;justify-content:center;align-items:flex-start}#cv{flex:none;margin:0 auto}
+.hud{display:flex;justify-content:space-between;gap:6px;font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:7px;white-space:nowrap;overflow:hidden;padding:5px 7px;background:var(--m);color:#f8f6ea;border-top:3px solid var(--d)}
 .panel{background:var(--x);padding:8px 9px 10px;font-size:22px;line-height:1.05;min-height:150px;max-height:46vh;overflow:auto;border-top:3px solid var(--d)}
-.who{font-family:"Press Start 2P",monospace;font-size:9px;margin-bottom:6px;background:var(--m);color:#f8f6ea;padding:5px 7px;border-radius:5px;line-height:1.3}
+.who{font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:9px;margin-bottom:6px;background:var(--m);color:#f8f6ea;padding:5px 7px;border-radius:5px;line-height:1.3}
 .box{border:3px solid #3b4a8a;border-radius:8px;padding:7px 9px;background:#fbfaf2;margin-bottom:7px;box-shadow:inset 0 0 0 2px #b8c4ee}
 .box .who{background:none;color:#3b4a8a;padding:0}
 .case{font-size:20px;background:#eef2e0;border-left:6px solid var(--m)}
 .q{font-size:22px;margin:4px 0 6px}
 .opt{display:block;width:100%;text-align:left;font:inherit;font-size:21px;line-height:1.02;margin:5px 0;padding:8px 9px;background:#fbfaf2;color:var(--ink);border:3px solid #5a6070;border-radius:8px;box-shadow:0 2px 0 #c8c2ac}
-.opt b{font-family:"Press Start 2P",monospace;font-size:9px;margin-right:6px}
+.opt b{font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:9px;margin-right:6px}
 .opt.ok{background:#8fe07a;border-color:#2f6b3a}.opt.bad{background:#f09a8a;border-color:#a3201b}.opt.sel{outline:3px dashed #e0504a}
-.btn{font-family:"Press Start 2P",monospace;font-size:10px;padding:10px 11px;border:3px solid var(--d);border-radius:8px;background:var(--l);color:var(--d);margin:4px 4px 0 0;box-shadow:0 3px 0 #2f6b3a}
+.btn{font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:10px;padding:10px 11px;border:3px solid var(--d);border-radius:8px;background:var(--l);color:var(--d);margin:4px 4px 0 0;box-shadow:0 3px 0 #2f6b3a}
 .btn.alt{background:#fbfaf2;box-shadow:0 3px 0 #c8c2ac}.btn.red{background:#f09a8a;box-shadow:0 3px 0 #a3201b}
 .row{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .small{font-size:19px}
 .pearl{background:#f2e7a3;border-color:#7a6a12}
-.tag{display:inline-block;font-family:"Press Start 2P",monospace;font-size:7px;background:var(--d);color:var(--x);padding:3px 5px;border-radius:3px;margin:0 4px 4px 0}
+.tag{display:inline-block;font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:7px;background:var(--d);color:var(--x);padding:3px 5px;border-radius:3px;margin:0 4px 4px 0}
 .bar{height:10px;border:2px solid var(--d);background:#c5d98a;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--m);transition:width 1s linear}
 .stone{font:inherit;font-size:19px;padding:8px;margin:4px;border:3px solid var(--d);border-radius:14px;background:#b9b29a;color:var(--d);transition:transform .25s}
@@ -47,14 +51,14 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 .dpad button{border:0;background:#2b2a33;color:#c7c3b4;font-size:18px;border-radius:6px;touch-action:none}
 .dpad .c{background:#2b2a33;border-radius:0}
 .ab{display:flex;gap:12px;align-items:center}
-.ab button{width:54px;height:54px;border-radius:50%;border:0;background:#8e2b55;color:#fff;font-family:"Press Start 2P",monospace;font-size:12px;box-shadow:0 3px 0 #5e1a38;touch-action:none}
+.ab button{width:54px;height:54px;border-radius:50%;border:0;background:#8e2b55;color:#fff;font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:12px;box-shadow:0 3px 0 #5e1a38;touch-action:none}
 .ab button:nth-child(1){margin-top:22px}
-#alert{position:fixed;inset:0;background:rgba(163,32,27,.94);display:none;z-index:60;font-family:"Press Start 2P",monospace;color:#fff;text-align:center}
+#alert{position:fixed;inset:0;background:rgba(163,32,27,.94);display:none;z-index:60;font-family:"Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;color:#fff;text-align:center}
 #alert.on{display:block;animation:fl .5s infinite alternate}
 @keyframes fl{to{background:rgba(42,14,10,.96)}}
 #alert h2{margin:22vh 0 10px;font-size:18px}#alert p{font-size:10px;padding:0 20px;line-height:1.6}
 #tgt{position:absolute;width:88px;height:88px;border-radius:50%;border:4px solid #fff;background:#f2c94c;font-family:inherit;font-size:12px}
-.modal.esc .box{max-width:520px;width:96%;font-size:17px;padding:5px 6px}.modal.esc canvas.escv{display:block!important;width:100%!important;aspect-ratio:160/96!important;object-fit:fill!important;margin:4px 0!important}.esct{font-size:17px;line-height:1.2;min-height:2.5em}.modal.esc .btn{padding:9px 8px}#esa.on{background:#ffe9a0}.modal.esc .small{font-size:12px;line-height:1.2}
+.modal.esc .box{max-width:520px;width:96%;font-size:17px;padding:5px 6px}.modal.esc canvas.escv{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:fill!important;margin:4px auto!important}.esct{font-size:17px;line-height:1.2;min-height:2.5em}.modal.esc .btn{padding:9px 8px}#esa.on{background:#ffe9a0}.modal.esc .small{font-size:12px;line-height:1.2}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50}
 .modal .box{max-width:470px;width:92%;font-size:21px;background:var(--x);max-height:80vh;overflow:auto}
 body.quiz canvas{width:42%;margin:0 auto}body.quiz.qbat canvas{width:100%;aspect-ratio:160/32;object-fit:cover;object-position:50% 0}
@@ -66,7 +70,7 @@ body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh -
 .chip{padding:4px 8px;font-size:9px}#dz .small,#tdz .small{font-size:11px!important;line-height:1.2}.chip.on{background:#f2c94c;color:#2b2a33}
 .btn.big{width:100%;font-size:11px;padding:12px 8px;margin-bottom:4px}.bad2{background:#f6dede}.hoy{background:#fff7d6;font-size:13px!important;line-height:1.35}.hoy .bar{margin:4px 0}.dom td{padding:2px 4px;font-size:10px}.dom{border-collapse:collapse;width:100%}
 .toast.low{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);background:#2b2a33;color:#fff;font:10px "Press Start 2P",monospace;padding:8px 12px;border-radius:6px;z-index:80;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);background:#2b2a33;color:#fff;font:10px "Press Start 2P","PS2P Respaldo",ui-monospace,Menlo,Consolas,"Courier New",monospace;padding:8px 12px;border-radius:6px;z-index:80;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#alert.on{animation:none}}
 </style>
 </head>
@@ -74,7 +78,7 @@ body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh -
 <div class="gb">
  <div class="top"><span class="t" id="ttl">EL RESIDENTE MINIATURA</span><span id="cloud" title="Sincronización" style="font-size:9px"></span><button id="bSnd" title="Sonido">🔊</button><button id="bSue">😴</button><button id="bVoz">VOZ</button><button id="bMenu">MENÚ</button></div>
  <div class="screen">
-  <canvas id="cv" width="160" height="96"></canvas>
+  <div id="cvw"><canvas id="cv" width="160" height="96"></canvas></div>
   <div class="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span></div>
   <div class="panel" id="pn"></div>
  </div>
@@ -532,9 +536,11 @@ const CSH={
  quiste:{c:"#fff2c8",n:"#e89ab4",fix:1},oxalato:{c:"#e8f0f6",n:"#8aa0b8",fix:1},urico:{c:"#f0b840",n:"#9a6a10",fix:1},estruvita:{c:"#eef6f2",n:"#7a9a90",fix:1},cistina:{c:"#e6ecf6",n:"#7a88a8",fix:1},lito:{c:"#c8a060",n:"#6a4a20",fix:1},
  cilHial:{c:"#e8f0f8",n:"#9ab0c8",fix:1},cilRojo:{c:"#f0b0a0",n:"#c83a30",fix:1},cilLeuco:{c:"#ece4f0",n:"#5a2a9a",fix:1},cilFrac:{c:"#dcd8ec",n:"#7a6aa8",fix:1},cilGran:{c:"#b8905a",n:"#5a3a1a",fix:1},
  trombo:{c:"#e86a8a",n:"#a8203a",fix:1},net:{c:"#7a5ac8",n:"#f2c94c",fix:1},epitelio:{c:"#f0a8c0",n:"#4a2a7a",fix:1},podocito:{c:"#c8b0f0",n:"#4a2a7a",fix:1},semiluna:{c:"#f0a8c0",n:"#4a2a7a",fix:1},
- fibrosis:{c:"#5a7ac8",n:"#1a2a6a",fix:1},vaso:{c:"#d87a8a",n:"#8a2a3a",fix:1}};
+ fibrosis:{c:"#5a7ac8",n:"#1a2a6a",fix:1},vaso:{c:"#d87a8a",n:"#8a2a3a",fix:1},
+ granuloma:{c:"#f0c4cc",n:"#3a2a7a",fix:1},macrolido:{c:"#f4e3b0",n:"#b0802a",fix:1}};
 /* familia de enemigo por palabras clave del nombre (con \b para no confundir «Bl-anca» o «Cig-arro») y, si nada coincide, por tipo */
 const FOE_RULES=[
+ [/tacrolimus|ciclosporina|sirolimus|everolimus|calcineurina/i,"macrolido"],[/granuloma/i,"granuloma"],
  [/\bptld\b/i,"linfB"],[/\bnet\b/i,"net"],
  [/cilindro.*(rojo|eritro)/i,"cilRojo"],[/cilindro.*leuco/i,"cilLeuco"],[/cilindro.*fractur/i,"cilFrac"],[/cilindro.*granul/i,"cilGran"],[/cilindro/i,"cilHial"],
  [/acantocito|dism[oó]rfica/i,"acanto"],[/esquistocito|hem[oó]lisis/i,"esquisto"],[/eritrocito|\banemia\b/i,"eritro"],
@@ -665,6 +671,13 @@ function drawCreature(x,y,shape,t,opt){opt=opt||{};/* sin tcol/ally/color = lám
    case"net":{for(let i=0;i<7;i++){const a=i*Math.PI/3.5;L(0,0,Math.cos(a)*14,Math.sin(a)*13,base);L(Math.cos(a)*7,Math.sin(a)*7,Math.cos(a+.9)*7,Math.sin(a+.9)*7,base)}for(let i=0;i<9;i++)P(-10+(i*7)%20,-9+((i*5)%18),2,2,nuc);C(0,0,5,tint(base,-.2));eyes(-3)}break;
    /* célula epitelial (eosina) con núcleo (hematoxilina) */
    case"epitelio":{P(-11,-10,22,21,dk);P(-10,-9,20,19,base);P(-10,-11,20,2,tint(base,.3));for(let i=0;i<10;i++)P(-10+i*2,-12,1,2,tint(base,.15));/* núcleo basal, a un lado */C(5,6,3,nuc);P(4,5,1,1,"#8a6ac0");eyes(-4,-2,{d:3.4})}break;
+   /* granuloma: célula gigante de Langhans (núcleos en herradura) rodeada de histiocitos epitelioides y un collar de linfocitos */
+   case"granuloma":{C(0,1,14,dk);C(0,1,13,base);for(let i=0;i<14;i++){const a=i*Math.PI/7;C(Math.cos(a)*12,1+Math.sin(a)*11,1,nuc)}
+    for(let i=0;i<6;i++){const a=i*Math.PI/3+.5;E(Math.cos(a)*9,1+Math.sin(a)*8,3,1,tint(base,-.12));P(Math.cos(a)*9-1,Math.sin(a)*8+1,2,1,tint(nuc,.3))}
+    C(0,1,7,tint(base,.25));for(let i=0;i<7;i++){const a=.25*Math.PI+i*Math.PI/12;P(Math.cos(a)*5-1,1+Math.sin(a)*5-1,2,2,nuc)}C(-4,-3,2,tint(base,.45));eyes(-1,0,{d:3.2})}break;
+   /* macrólido (tacrolimus, ciclosporina): anillo grande de lactona con oxígenos y cadenas laterales, no una tableta */
+   case"macrolido":{E(0,1,13,10,dk);E(0,1,9,6,tint(base,.3));for(let i=0;i<16;i++){const a=i*Math.PI/8,xx=Math.cos(a)*11,yy=1+Math.sin(a)*8;C(xx,yy,2,i%5===0?"#e0555a":i%2?base:tint(base,-.15))}
+    L(11,1,15,-5,nuc,1);C(15,-6,2,"#e0555a");L(-8,-6,-12,-12,nuc,1);C(-12,-12,2,base);L(4,9,6,14,nuc,1);C(6,14,2,"#5ab4e8");eyes(-1,0,{d:3.4,on:tint(base,.3)})}break;
    /* podocito: cuerpo con pedicelos interdigitados sobre la membrana basal */
    case"podocito":{P(-14,10,28,2,"#f2e6a0");for(let i=0;i<7;i++)P(-13+i*4,6,2,4,i%2?dk:base);P(-9,3,18,4,base);C(0,-3,9,dk);C(-1,-4,8,base);C(0,-3,5,nuc);C(-1,-4,4,tint(nuc,.15));eyes(-5,0,{d:2.8,on:tint(nuc,.15),m:0})}break;
    /* semiluna: capas de células en el espacio de Bowman */
@@ -1072,17 +1085,22 @@ const BBX=new WeakMap();function sprBB(c){let r=BBX.get(c);if(r)return r;r=[0,c.
 const HPD=new WeakMap();function hpShown(o){const h=Math.max(0,o.hp);let d=HPD.get(o);if(d===undefined||d<h)d=h;else d=Math.max(h,d-Math.max(.3,(d-h)*.09));HPD.set(o,d);return d}
 function hpbar2(x,y,w,f){px(x-1,y-1,w+2,5,"#22202c");px(x,y,w,3,"#5a5f70");const c=f>.5?"#4fd060":f>.2?"#f2c531":"#e0504a",n=Math.max(0,Math.round(w*f));px(x,y,n,3,c);px(x,y,n,1,tint(c,.45));px(x,y+2,n,1,tint(c,-.25))}
 function psTag(x,y){px(x,y-1,11,5,"#d4a017");px(x,y-1,11,1,"#f2c531");txt3("PS",x+2,y-1,"#3a2a0a")}
-function typePlate(t,x,y){const c=typeColor(t),w=w3(t)+4;px(x+1,y,w-2,7,tint(c,-.45));px(x,y+1,w,5,tint(c,-.45));px(x+1,y+1,w-2,5,c);px(x+1,y+1,w-2,1,tint(c,.4));txt3(t,x+2,y+1,lum(c)>150?"#22202c":"#ffffff");return w}
+/* placa de tipo con la F4 (legible, con descendentes) y 10 px de alto; maxW la recorta con «…» para que nunca se salga de su caja */
+function typePlate(t,x,y,maxW){const c=typeColor(t),dk=tint(c,-.45);let s=String(t);if(maxW&&fw(s)+6>maxW)s=fclip(s,maxW-6);const w=fw(s)+6;
+ px(x+1,y,w-2,10,dk);px(x,y+1,w,8,dk);px(x+1,y+1,w-2,8,c);px(x+1,y+1,w-2,1,tint(c,.4));px(x+1,y+8,w-2,1,tint(c,-.15));ftxt(s,x+3,y+1,lum(c)>150?"#22202c":"#ffffff");return w}
 /* caja de nombre: ~92 px, nombre en 1 o 2 líneas, Nv/F, PS y tipo en placa de color */
 /* nombre en ≤max líneas: corta por palabra y, si una palabra no cabe, la parte con guion («Seudohiper-/potasemia») */
 function wrapName(t,w1,w2,max){max=max||2;const out=[];let cur="";const lim=()=>out.length?w2:w1;
  for(let wd of String(t).split(" ")){const s2=cur?cur+" "+wd:wd;if(fw(s2)<=lim()){cur=s2;continue}if(cur&&fw(wd)<=w2){out.push(cur);cur=wd;continue}
   let base=cur?cur+" ":"";cur="";while(wd){if(fw(base+wd)<=lim()){cur=base+wd;break}let n=wd.length-1;while(n>1&&fw(base+wd.slice(0,n)+"-")>lim())n--;if(n<3&&base){out.push(base.trim());base="";continue}if(n<1)n=1;out.push(base+wd.slice(0,n)+"-");wd=wd.slice(n);base=""}}
  if(cur)out.push(cur);if(out.length>max){const k=out.slice(0,max);k[max-1]=fclip(out.slice(max-1).join(" ").replace(/- /g,""),max>1?w2:w1);return k}return out}
-function nameBox(x,y,w,name,lvTxt,t,frac,ps,dark){const wl=fw(lvTxt)+3,av=w-10-wl;const lines=wrapName(name,av,w-10,2);
- const h=(ps?26:22)+8*(lines.length-1);px(x+2,y+2,w,h,"rgba(0,0,0,.25)");px(x,y,w,h,"#22202c");px(x+1,y+1,w-2,h-2,"#f8f6ea");px(x+1,y+h-3,w-2,2,"#d8d2bc");px(x+1,y+1,w-2,1,"#ffffff");
+function nbLines(w,name,lvTxt){return wrapName(name,w-10-(fw(lvTxt)+3),w-10,2)}
+function nbH(w,name,lvTxt){return 28+8*(nbLines(w,name,lvTxt).length-1)}
+function nameBox(x,y,w,name,lvTxt,t,frac,ps,dark){const lines=nbLines(w,name,lvTxt);
+ const h=28+8*(lines.length-1);px(x+2,y+2,w,h,"rgba(0,0,0,.25)");px(x,y,w,h,"#22202c");px(x+1,y+1,w-2,h-2,"#f8f6ea");px(x+1,y+h-3,w-2,2,"#d8d2bc");px(x+1,y+1,w-2,1,"#ffffff");
  lines.forEach((l,i)=>ftxt(l,x+4,y+1+i*8,"#22202c"));ftxt(lvTxt,x+w-4,y+1,"#5a6070",{al:"r"});const yb=y+10+8*(lines.length-1);psTag(x+4,yb);hpbar2(x+17,yb,w-22,frac);
- if(ps)ftxt(ps,x+w-4,yb+4,"#5a6070",{al:"r"});if(!ps||w3(t)+4+fw(ps)+14<=w)typePlate(t,x+4,yb+(ps?6:5));return h}
+ /* fila inferior: tipo a la izquierda (recortado para no tocar los PS ni salirse) y PS a la derecha */
+ let room=w-8;if(ps){ftxt(ps,x+w-4,yb+6,"#5a6070",{al:"r"});room=w-8-fw(ps)-6}if(room>=24)typePlate(t,x+4,yb+5,room);return h}
 let LASTBAT=null,QSTRIP=false;
 /* franja compacta para el celular con la pregunta abierta: las dos barras de vida legibles (el lienzo se muestra recortado a las filas 0–31) */
 /* caja ocupada (x0,y0,x1,y1) de un sprite */
@@ -1093,9 +1111,11 @@ function drawStrip(b,f,a){const p=STORY.zones[Math.min(S.zone,STORY.zones.length
  const nm=(t,x,w)=>{const L=wrapName(t,w||50,w||50,2);L.forEach((l,i)=>ftxt(l,x,(L.length>1?2:4)+i*8,"#f8f6ea"));return L.length};
  if(a){const cr=CREA[a.id];fitSpr(allySpr(a.id,cr,a.evo,0),5,4,24,26);nm(cName(a),31,47);psTag(31,19);hpbar2(44,19,33,hpShown(a)/a.max);ftxt(a.hp+"/"+a.max,77,24,"#c8ccd8",{al:"r"})}
  if(f){const BB=b.kind==="boss"?STORY.boss:b.kind==="rboss"?b.rb:null;if(BB){const ph=b.kind==="boss"?(S.boss?bossPhase():1):rbPhase(f);fitSpr(bossSprite(ph,BB.color||"#c23a7a",BB.dark||"#6a1f5e",BB.heads||1,0,BB),132,3,27,27)}else fitSpr(drawCreature(0,0,shapeOfFoe(f),0,{tcol:typeColor(f.type),ret:1}),132,3,27,27);
-  nm(b.kind==="boss"?META.bossShort+" · F"+bossPhase():f.name,83);psTag(83,19);hpbar2(96,19,34,hpShown(f)/f.max);typePlate(f.type,83,25)}}
+  nm(b.kind==="boss"?META.bossShort+" · F"+bossPhase():f.name,83);psTag(83,19);hpbar2(96,19,34,hpShown(f)/f.max);typePlate(f.type,83,22,76)}}
 function rbPhase(f){return f.hp>66?1:f.hp>33?2:3}
 function rbArena(rb){return{sky:mix(rb.color,"#000000",.78),band:mix(rb.color,"#000000",.55),gr:mix(rb.color,"#22202c",.62)}}
+/* centro del aliado (de espaldas): 4 px a la izquierda de su caja de PS para que nunca quede tapado, ni al estirarse */
+const AX0=36;
 function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zones.length-1)].palette||["#e8f0d0","#9bbc0f","#306230","#0f380f"];const rb=b.kind==="rboss"?b.rb:null,boss=b.kind==="boss"||!!rb,A=rb?rbArena(rb):BOSSARENA(),gr=boss?A.gr:p[1];
  let f=foe();if(!f&&b.foes.length)f=b.foes[b.foes.length-1];const a=active();
  b.it=(b.it||0)+1;const it=b.it,E=k=>1-Math.pow(1-Math.max(0,Math.min(1,k)),3);
@@ -1106,7 +1126,8 @@ function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zone
  stamp(battleBG(boss?"boss":(MAP&&MAP.tiles)||"hospital",p,boss,rb?A:null),0,0);
  const qk=b.qk>0?(b.qk--%2?1:-1):0;cx.save();cx.translate(qk,0);
  const ent=E((it-6)/20),fOff=Math.round((1-ent)*-130),aOff=Math.round((1-ent)*130);
- const oy=boss?57:44,pf=platSpr(boss?30:27,7,gr),pa=platSpr(30,8,gr);stamp(pf,118-pf.width/2+fOff,oy-8);stamp(pa,40-pa.width/2+aOff,82-9);
+ /* el jefe va 6 px más a la derecha y 3 más abajo que un enemigo común: la cresta no toca el borde y su caja de nombre no le tapa el arma */
+ const FX0=boss?124:118,oy=boss?60:44,pf=platSpr(boss?30:27,7,gr),pa=platSpr(30,8,gr);stamp(pf,FX0-pf.width/2+fOff,oy-8);stamp(pa,AX0-pa.width/2+aOff,82-9);
  /* entrenador: aparece a escala ×2 y se retira a la derecha */
  const tk=b.cast,ts=b.kind==="trainer"?(tk&&VILLAIN[tk]?villainSprite(tk,"down",0):personSpr(b.color||"#888888","down",0,null,lookOf(tk)?tk:null)):null,pop=ts?E((it-34)/8):1;
  if(ts&&it<50){const tx=118+fOff+Math.round(E((it-24)/20)*72);if(tx<190)drawSq(ts,tx,oy+3,2,2)}
@@ -1114,23 +1135,23 @@ function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zone
  const fr=(frame>>4)%2;
  if(b.ff&&b.ff.t<22){const o=b.ff;o.t++;const s=drawCreature(0,0,shapeOfFoe(o.o),frame,{tcol:typeColor(o.o.type),k:1.6,ret:1});drawSq(s,118,oy+4+Math.round(o.t*1.6),1,1,1-o.t/22,oy+1)}
  else if(f){const sh=b.shake>0?(b.shake--%2?2:-2):0,rc=fxRecoil(b,"foe"),sq=fxSquash(b,"foe"),bob=Math.round(Math.sin(frame/12)),dead=f.hp<=0&&!boss;if(dead)b.fa=(b.fa||0)+1;
-  const fa=dead?Math.min(22,b.fa):0,fin=b.ff?E((b.fin=(b.fin||0)+1)/14):1,x=118+sh+rc[0]+fOff+Math.round((1-fin)*-90);
-  if(boss){const BB=rb||STORY.boss,ph=rb?rbPhase(f):S.boss?bossPhase():1,s=bossSprite(ph,BB.color||"#c23a7a",BB.dark||"#6a1f5e",BB.heads||1,fr,rb);drawBoss(x,57+Math.round(bob/2)+rc[1],ph,s,sq,rb)}
+  const fa=dead?Math.min(22,b.fa):0,fin=b.ff?E((b.fin=(b.fin||0)+1)/14):1,x=FX0+sh+rc[0]+fOff+Math.round((1-fin)*-90);
+  if(boss){const BB=rb||STORY.boss,ph=rb?rbPhase(f):S.boss?bossPhase():1,s=bossSprite(ph,BB.color||"#c23a7a",BB.dark||"#6a1f5e",BB.heads||1,fr,rb);drawBoss(x,oy+Math.round(bob/2)+rc[1],ph,s,sq,rb)}
   else if(pop>0){/* cara: 0 normal · 1 golpeado (> <) · 2 derrotado (x x) */const s=drawCreature(0,0,shapeOfFoe(f),frame,{tcol:typeColor(f.type),k:1.6,ret:1,st:dead?2:(sh||b.blink>0)?1:0}),bb=sprBB(s);drawSq(s,x,Math.max(oy+3+(s.height-1-bb[1]),s.height-bb[0]+1)+bob+rc[1]+Math.round(fa*1.6),sq[0]*pop,sq[1]*pop,dead?1-fa/22:(b.blink>0?.7:1),dead?oy+1:null)}
   if(b.blink>0)b.blink--}
  /* aliado (de espaldas) */
- if(b.af&&b.af.t<22){const o=b.af;o.t++;drawSq(allySpr(o.o.id,CREA[o.o.id],o.o.evo,0),40,90+Math.round(o.t*1.4),1,1,1-o.t/22,86)}
+ if(b.af&&b.af.t<22){const o=b.af;o.t++;drawSq(allySpr(o.o.id,CREA[o.o.id],o.o.evo,0),AX0,90+Math.round(o.t*1.4),1,1,1-o.t/22,86)}
  else if(a){const cr=CREA[a.id],ash=b.ashake>0?(b.ashake--%2?2:-2):0,rc=fxRecoil(b,"ally"),sq=fxSquash(b,"ally"),ain=b.af?E((b.ain=(b.ain||0)+1)/14):1,breathe=Math.round(Math.sin(frame/14)*.6);
-  drawSq(allySpr(a.id,cr,a.evo,fr),40+ash+rc[0]+aOff+Math.round((1-ain)*-80),90+rc[1],sq[0],sq[1]*(1+breathe*.02),b.ablink>0?.7:1);if(b.ablink>0)b.ablink--;
+  drawSq(allySpr(a.id,cr,a.evo,fr),AX0+ash+rc[0]+aOff+Math.round((1-ain)*-80),90+rc[1],sq[0],sq[1]*(1+breathe*.02),b.ablink>0?.7:1);if(b.ablink>0)b.ablink--;
   if(b.lvup&&frame-b.lvup<50){const t=frame-b.lvup;for(let i=0;i<6;i++){const yy=82-((t*1.2+i*9)%40);px(22+i*7,yy,1,3,"#fff3a0");px(21+i*7,yy+1,3,1,"#fff3a0")}if(t<40)ftxt("¡NV↑!",40,46-Math.min(8,t/3),"#f2c531",{ol:"#22202c",al:"c"})}}
  cx.restore();
  /* cajas (entran tras las plataformas) */
  const ui=E((it-18)/12),ufo=Math.round((1-ui)*-100),ual=Math.round((1-ui)*100);
- let hb=22;if(f&&!(b.ff&&b.ff.t<22)&&pop>0){const ph=rb?rbPhase(f):boss&&S.boss?bossPhase():0,lvT=boss?"F"+ph:"Nv"+(2+2*Math.min(S.zone,9)+(b.kind==="trainer"?2+b.fi:0));hb=nameBox(3+ufo,3,92,boss&&!rb?META.bossShort:f.name,lvT,f.type,hpShown(f)/f.max,null)}
+ let hb=22;if(f&&!(b.ff&&b.ff.t<22)&&pop>0){const ph=rb?rbPhase(f):boss&&S.boss?bossPhase():0,lvT=boss?"F"+ph:"Nv"+(2+2*Math.min(S.zone,9)+(b.kind==="trainer"?2+b.fi:0));hb=nameBox(3+ufo,3,boss?84:92,boss&&!rb?META.bossShort:f.name,lvT,f.type,hpShown(f)/f.max,null)}
  /* entrenador: retrato (cabeza) y criaturas que le quedan */
  if(ts&&it>=30){const y=3+hb+3,x=3+ufo;px(x,y,20,15,"#22202c");px(x+1,y+1,18,13,tint(b.color||"#888888",.55));try{cx.drawImage(ts,0,0,18,13,x+1,y+1,18,13)}catch(e){}
   for(let i=0;i<b.foes.length;i++){const xx=x+26+i*7;circ(xx,y+7,3,"#22202c");circ(xx,y+7,2,b.foes[i].hp>0?"#e0504a":"#8a8fa0");px(xx-2,y+7,5,1,"#22202c")}}
- if(a){const nv="Nv"+a.lvl;nameBox(65+ual,62,92,cName(a),nv,CREA[a.id].type,hpShown(a)/a.max,a.hp+"/"+a.max)}
+ if(a){const nv="Nv"+a.lvl,an=cName(a);nameBox(68+ual,Math.min(62,95-nbH(89,an,nv)),89,an,nv,CREA[a.id].type,hpShown(a)/a.max,a.hp+"/"+a.max)}
  /* números de daño que suben y se desvanecen */
  for(const d of b.dn){d.t++;if(d.t<34){cx.globalAlpha=d.t>24?(34-d.t)/10:1;ftxt("−"+d.v,d.x,d.y-Math.min(10,d.t*.6),d.c||"#ffffff",{ol:"#22202c",al:"c"});cx.globalAlpha=1}}b.dn=b.dn.filter(d=>d.t<34);
  if(b.fx)drawFx(b);
@@ -1605,6 +1626,25 @@ const FXBASE={Eferente:"Nefroprotector",NCC:"Diurético",FactorB:"Anti-complemen
 function playFx(kind,type,cb){sfx.power(kind,FXBASE[type]||type);if(!BAT)return cb();BAT.fx={kind,type,t:0,cb}}
 const FXCOL={Fagocito:"#ffffff",Depurador:"#f2c94c",Humoral:"#7fa8ff",Regulador:"#6ad1e3",Supresor:"#6ad1e3",Antimetabolito:"#c8ccd8",Endosomal:"#9bc0ff",Podoprotector:"#b9a6ff","Anti-citocina":"#f2c94c",Depletor:"#ff7a5a",Alquilante:"#fff3a0",
  Glucocorticoide:"#ffd84a",Recambio:"#f2d27a","Anti-C5aR":"#9be07a","Diurético":"#5ab4e8",Nefroprotector:"#7fd6ea",Sonda:"#5cff8a","Anti-complemento":"#e86aa8"};
+/* PROYECTIL PROPIO de cada tipo de aliado (15×15, contorno automático): la silueta sugiere el mecanismo */
+const FXPROJ={
+ Fagocito:()=>{circ(7,7,6,"#ffffff");circ(6,7,2,"#7fa8ff");cx.clearRect(9,4,6,7);px(11,6,3,2,"#ec8aa8");px(12,5,1,1,"#ec8aa8")},/* neutrófilo que engulle un bacilo */
+ Depurador:()=>{for(const [a,b,r] of [[7,7,4],[3,5,2],[11,4,2],[4,11,2],[11,11,2],[7,2,1]])circ(a,b,r,"#f2c94c");circ(8,8,2,"#8a5a10");px(5,5,1,1,"#fff3a0")},/* macrófago con seudópodos */
+ Humoral:()=>{line(7,13,7,7,"#7fa8ff",2);line(7,7,2,2,"#7fa8ff",2);line(7,7,12,2,"#7fa8ff",2);px(1,1,2,2,"#f2c531");px(12,1,2,2,"#f2c531")},/* anticuerpo en Y con antígeno */
+ Regulador:()=>{px(3,2,9,8,"#6ad1e3");px(4,10,7,2,"#6ad1e3");px(6,12,3,1,"#6ad1e3");px(4,5,7,2,"#ffffff")},/* escudo con freno (Treg) */
+ Supresor:()=>{px(3,2,9,8,"#6ad1e3");px(4,10,7,2,"#6ad1e3");px(6,12,3,1,"#6ad1e3");px(4,5,7,2,"#ffffff")},
+ Antimetabolito:()=>{for(const y of [2,5,9,12]){px(2,y,4,1,"#c8ccd8");px(9,y,4,1,"#c8ccd8")}px(2,1,1,13,"#8a8fa0");px(12,1,1,13,"#8a8fa0");line(5,4,10,11,"#e0303a",2);line(10,4,5,11,"#e0303a",2)},/* ADN que no se copia */
+ Endosomal:()=>{ring2(7,7,5,2,"#9bc0ff");px(6,4,3,7,"#ffffff");px(4,6,7,3,"#ffffff")},/* lisosoma alcalinizado (pH +) */
+ Podoprotector:()=>{oval(7,5,6,3,"#b9a6ff");for(const x of [2,5,8,11])px(x,8,2,5,"#b9a6ff");px(5,4,4,1,"#ffffff")},/* podocito con pedicelos */
+ "Anti-citocina":()=>{line(7,13,7,8,"#f2c94c",2);line(7,8,3,4,"#f2c94c",2);line(7,8,11,4,"#f2c94c",2);for(let i=0;i<5;i++){const a=i*1.26;px(7+Math.cos(a)*3-1,3+Math.sin(a)*2,2,2,"#e0303a")}},/* anticuerpo que atrapa la citocina */
+ Depletor:()=>{ring2(7,7,6,1,"#ff7a5a");px(7,0,1,15,"#ff7a5a");px(0,7,15,1,"#ff7a5a");circ(7,7,2,"#ffea33")},/* mira sobre la célula CD20+ */
+ Alquilante:()=>{for(let x=1;x<14;x++){px(x,7+Math.round(Math.sin(x*.7)*4),1,1,"#fff3a0");px(x,7-Math.round(Math.sin(x*.7)*4),1,1,"#e0a020")}px(6,4,2,7,"#e0303a")},/* doble hélice con puente cruzado */
+ Glucocorticoide:()=>{for(const [a,b] of [[4,9],[8,9],[6,5]])ring2(a,b,2,1,"#ffd84a");ring2(11,5,2,1,"#ffb020")},/* núcleo esteroide (anillos) */
+ "Anti-C5aR":()=>{px(2,5,11,5,"#9be07a");px(1,6,13,3,"#9be07a");px(2,5,5,5,"#f4ecd8");px(1,6,1,3,"#f4ecd8");px(3,6,3,1,"#ffffff")},/* cápsula (avacopán) */
+ "Diurético":()=>{px(7,1,1,2,"#5ab4e8");px(6,3,3,2,"#5ab4e8");circ(7,9,4,"#5ab4e8");px(5,7,2,2,"#d8f0ff")},/* gota: se pierde agua y sal */
+ "Anti-complemento":()=>{line(7,13,7,8,"#e86aa8",2);line(7,8,3,4,"#e86aa8",2);line(7,8,11,4,"#e86aa8",2);circ(7,3,2,"#f2c531")},/* anti-C5 con el C5 atrapado */
+ _:c=>{oval(7,7,6,4,c);oval(7,7,6,4,c);px(1,6,6,3,"#f4f0e6");px(3,5,3,1,"#ffffff")}};/* fármaco con efecto propio: tableta de dos tonos */
+function fxProj(type,col){const d=FXPROJ[type]||FXPROJ._;return sprite("fxp|"+type+"|"+col,15,15,()=>d(col))}
 /* desplazamiento del atacante en la carga (lo usa drawBattle) */
 function fxRecoil(b,who){const f=b.fx;if(!f)return[0,0];const mine=(who==="ally")===(f.kind!=="foe");if(!mine)return[0,0];
  /* carga: retrocede; el linfocito (Celular) embiste: el enemigo se lanza hacia el aliado */
@@ -1615,15 +1655,21 @@ function fxSquash(b,who){const f=b.fx;let s=[1,1];if(f){const mine=(who==="ally"
   if(mine&&f.t<=FXC){const k=f.t/FXC,ty=f.kind==="foe"?f.type:"";
    if(ty==="Humoral")s=[1-.14*Math.sin(k*Math.PI/2),1-.14*Math.sin(k*Math.PI/2)];else if(ty==="Complemento"){const q=1+.07*Math.sin(k*Math.PI*3);s=[q,q]}else if(ty==="Celular")s=[1+.15*k,1-.18*k];else if(ty==="Molecular")s=[1+((f.t&1)?.04:-.04),1];else s=k<.75?[1-.08*k/.75,1+.12*k/.75]:[1.12,.9]}
   if(!mine&&f.t>=FXI&&f.t<FXI+2)s=[1.2,.8];else if(!mine&&f.t>=FXI+2&&f.t<FXI+4)s=[.92,1.08]}return s}
-function drawFx(b){const f=b.fx;f.t++;const P=(x,y,w,h,c)=>px(x,y,w,h,c);const foeHit=f.kind==="foe";
- const sx=foeHit?118:40,sy=foeHit?30:64,tx=foeHit?40:118,ty=foeHit?64:(b.kind==="boss"?32:30);
+function drawFx(b){const f=b.fx;const BOSS=b.kind==="boss"||b.kind==="rboss",K=BOSS?2:1,HS=BOSS?4:3;
+ /* PAUSA DE IMPACTO (hit-stop): al llegar el golpe todo se congela 3 cuadros (4 contra un jefe) y luego tiembla */
+ if(f.t===FXI&&f.hs==null)f.hs=HS;if(f.hs>0)f.hs--;else f.t++;if(f.t>=FXI)f.fc=(f.fc||0)+1;const flash=f.fc>0&&f.fc<=2;
+ const P=(x,y,w,h,c)=>px(x,y,w,h,c);const foeHit=f.kind==="foe",FXf=BOSS?124:118;
+ const sx=foeHit?FXf:AX0,sy=foeHit?(BOSS?32:30):64,tx=foeHit?AX0:FXf,ty=foeHit?64:(BOSS?34:30);
  const p=Math.max(0,Math.min(1,(f.t-FXC)/(FXI-FXC))),imp=f.t>=FXI?(f.t-FXI)/(FXT-FXI):-1,col=foeHit?typeColor(f.type):(FXCOL[f.type]||FXCOL[FXBASE[f.type]]||"#f2c94c");
  const arcH=foeHit?(f.type==="Innato"?0:f.type==="Molecular"?0:16):18,lerp=(k)=>[sx+(tx-sx)*k+(foeHit&&f.type==="Molecular"?0:0),sy+(ty-sy)*k-Math.sin(k*Math.PI)*arcH+(foeHit&&f.type==="Molecular"?Math.sin(k*18)*6:0)];
  /* proyectil común de 8–12 px con estela de 3 cuadros (los efectos propios van encima) */
  const trav0=f.t>FXC&&imp<0,lab=!foeHit&&["Recambio","Sonda","Nefroprotector"].includes(f.type),noOrb=lab||(foeHit&&f.type==="Celular");
- if(trav0&&!noOrb){for(let i=3;i>=0;i--){const q=lerp(Math.max(0,p-i*.07)),r=i?5-i:5;cx.globalAlpha=i?.55-i*.13:1;if(!i)circ(q[0],q[1],r+1,"#22202c");circ(q[0],q[1],r,i?tint(col,.25):col);if(!i){circ(q[0]-1,q[1]-1,2,tint(col,.6));px(q[0]-2,q[1]-3,2,1,"#ffffff")}}cx.globalAlpha=1}
+ const ownFoe=foeHit&&["Inmunocomplejo","Complemento","Humoral","Innato","Molecular"].includes(f.type);
+ if(trav0&&!noOrb&&!foeHit){const sp=fxProj(f.type,col),S=15*K;for(let i=3;i>=0;i--){const q=lerp(Math.max(0,p-i*.07));cx.globalAlpha=i?.5-i*.12:1;try{cx.drawImage(sp,Math.round(q[0]-S/2),Math.round(q[1]-S/2),S,S)}catch(e){}}cx.globalAlpha=1}
+ else if(trav0&&!noOrb&&!ownFoe){for(let i=3;i>=0;i--){const q=lerp(Math.max(0,p-i*.07)),r=i?5-i:5;cx.globalAlpha=i?.55-i*.13:1;if(!i)circ(q[0],q[1],r+1,"#22202c");circ(q[0],q[1],r,i?tint(col,.25):col);if(!i){circ(q[0]-1,q[1]-1,2,tint(col,.6));px(q[0]-2,q[1]-3,2,1,"#ffffff")}}cx.globalAlpha=1}
  /* impacto: chispas radiales y temblor de 1 px */
- if(imp>=0&&imp<.8){const r=5+imp*22;for(let i=0;i<10;i++){const a=i*Math.PI/5+.3,l=imp<.4?3:2;line(tx+Math.cos(a)*r,ty+Math.sin(a)*r*.85,tx+Math.cos(a)*(r+l),ty+Math.sin(a)*(r+l)*.85,i%2?"#ffffff":tint(col,.2))}}
+ if(imp>=0&&BOSS&&imp<.9){/* golpe de jefe: onda de choque doble y escombros */const R=Math.round(8+imp*30);ring2(tx,ty,R,2,tint(col,.3));if(R>14)ring2(tx,ty,R-8,1,"#ffffff");for(let i=0;i<8;i++){const a=i*.8+.2,d=10+imp*36;px(tx+Math.cos(a)*d,ty+Math.sin(a)*d*.7,3,3,i%2?col:"#22202c")}}
+ if(imp>=0&&imp<.8){const r=(5+imp*22)*K;for(let i=0;i<10*K;i++){const a=i*Math.PI/(5*K)+.3,l=(imp<.4?3:2)*K;line(tx+Math.cos(a)*r,ty+Math.sin(a)*r*.85,tx+Math.cos(a)*(r+l),ty+Math.sin(a)*(r+l)*.85,i%2?"#ffffff":tint(col,.2))}}
  /* CARGA: brillo alrededor del atacante */
  if(f.t<=FXC){const k=f.t/FXC;if(!foeHit){const r=10+((f.t>>1)%3);ring2(sx,sy,r+4,1,col);if(f.t%4<2)ring2(sx,sy,r+7,1,tint(col,.4))}
   else switch(f.type){/* carga del enemigo según su naturaleza */
@@ -1634,22 +1680,23 @@ function drawFx(b){const f=b.fx;f.t++;const P=(x,y,w,h,c)=>px(x,y,w,h,c);const f
    case"Celular":for(let i=0;i<3;i++)px(sx+14+i*3,sy-6+i*5,6-i,1,"#a8e0c8");break;/* se agazapa */
    default:for(let i=0;i<6;i++){const a=i*Math.PI/3+k*4;px(sx+Math.cos(a)*14,sy+Math.sin(a)*14,2,2,col)}}}
  if(foeHit){
-  if(f.t>FXC&&imp<0){const [x,y]=lerp(p);switch(f.type){
+  if(f.t>FXC&&imp<0){const [x,y]=lerp(p);/* el jefe lanza su ataque al doble de tamaño (escala entera, nítida) */cx.save();if(K>1){cx.translate(x,y);cx.scale(K,K);cx.translate(-x,-y)}switch(f.type){
    case"Inmunocomplejo":for(let q=2;q>=0;q--){const [qx,qy]=lerp(Math.max(0,p-q*.07));stamp(sprite("ic|"+(q?1:0),12,12,()=>{for(let i=0;i<3;i++)for(let j=0;j<3;j++){const xx=1+i*4,yy=1+j*4;if(i<2)line(xx+1,yy+1,xx+5,yy+1,"#2a55b0");if(j<2)line(xx+1,yy+1,xx+1,yy+5,"#2a55b0");px(xx,yy,3,3,"#ffb347");px(xx,yy,1,1,"#fff3c0")}}),qx-6,qy-6);if(q){cx.globalAlpha=1}}break;
    case"Complemento":ring2(x,y,7,3,"#f2c531");circ(x,y,3,"#201c2c");break;
    case"Humoral":for(let q=2;q>=0;q--){const [qx,qy]=lerp(Math.max(0,p-q*.08));stamp(sprite("hy|"+(q?1:0),12,12,()=>{const c=q?"#a8c4ff":"#7fa8ff";line(6,11,6,6,c,2);line(6,6,1,1,c,2);line(6,6,11,1,c,2);px(5,5,2,2,"#f2c531");px(1,1,1,1,"#ffffff")}),qx-6,qy-6)}break;
    case"Innato":for(let i=0;i<6;i++){const a=i*1.05+f.t*.2;line(x,y,x+Math.cos(a)*9,y+Math.sin(a)*9,"#7a5ac8")}for(let i=0;i<4;i++)P(x-4+i*3,y-3+(i%2)*5,2,2,"#f2c94c");break;
    case"Celular":break;/* embestida: el propio enemigo se lanza (fxRecoil) */
    case"Molecular":for(let i=0;i<3;i++){const q=lerp(Math.max(0,p-i*.08));for(let k=0;k<6;k++){const a=k*Math.PI/3;px(q[0]+Math.cos(a)*3,q[1]+Math.sin(a)*3,1,1,i?tint(col,.3):"#ffffff")}}break;
-   default:for(let i=0;i<6;i++){const a=i*Math.PI/3+f.t*.3;circ(x+Math.cos(a)*5,y+Math.sin(a)*5,2,col)}circ(x,y,2,"#ffffff")}}
+   default:for(let i=0;i<6;i++){const a=i*Math.PI/3+f.t*.3;circ(x+Math.cos(a)*5,y+Math.sin(a)*5,2,col)}circ(x,y,2,"#ffffff")}cx.restore()}
   if(imp>=0){/* depósito sobre el aliado: queda pegado mientras dura el impacto */
    if(f.type==="Celular"){for(let i=0;i<8;i++){const a=i*.8;ring2(tx+Math.cos(a)*9,ty+Math.sin(a)*7,2,1,"#3a2a7a")}lbl("perforina",tx-16,ty-22,"#fff","#3a2a7a")}
    else if(f.type==="Innato"){const r=6+Math.min(1,imp*2)*12;for(let i=0;i<8;i++){const a=i*Math.PI/4;line(tx,ty,tx+Math.cos(a)*r,ty+Math.sin(a)*r,"#7a5ac8")}ring2(tx,ty,Math.round(r*.6),1,"#7a5ac8");ring2(tx,ty,Math.round(r),1,"#7a5ac8")}
    else if(f.type==="Molecular"){for(let i=0;i<5;i++)ring2(tx-10+i*5,ty-4+(i%2)*6,2,1,tint(col,-.2))}
    else for(let i=0;i<6;i++){const a=i*1.1;const xx=tx+Math.cos(a)*10,yy=ty+Math.sin(a)*8;if(f.type==="Humoral"){line(xx,yy,xx,yy-4,"#7fa8ff");P(xx-2,yy-6,1,2,"#7fa8ff");P(xx+1,yy-6,1,2,"#7fa8ff")}else if(f.type==="Complemento"){ring2(xx,yy,3,1,"#f2c531")}else{P(xx-1,yy-1,4,4,"#201c2c");P(xx,yy,2,2,col)}}
-   if(f.t<FXI+2){cx.globalAlpha=.3;oval(tx,ty,18,16,"#ff3a3a");cx.globalAlpha=1}}
+   if(flash){cx.globalAlpha=.3;oval(tx,ty,18,16,"#ff3a3a");cx.globalAlpha=1}}
  }else{
-  const [x,y]=lerp(p),trav=f.t>FXC&&imp<0;
+  /* el trayecto lo dibuja el proyectil propio del tipo (FXPROJ); aquí quedan los detalles que no viajan */
+  const [x,y]=lerp(p),trav=f.t>FXC&&imp<0&&(!FXPROJ[f.type]||f.type==="Depletor");
   switch(f.type){
    case"Fagocito":if(trav){circ(x,y,7,"#ffffff");circ(x,y,4,"#7fa8ff");circ(x+5,y-3,2,"#ffffff")}if(imp>=0)ring2(tx,ty,Math.max(3,18-imp*14),2,"#ffffff");break;
    case"Depurador":if(trav)for(let i=0;i<4;i++){const q=lerp(Math.max(0,p-i*.08));P(q[0],q[1],3,3,"#ffd700")}if(imp>=0){ring2(tx,ty,Math.max(2,22-imp*18),3,"#f2c94c");ring2(tx,ty,Math.max(1,12-imp*10),1,"#ffffff")}break;
@@ -1688,8 +1735,9 @@ function drawFx(b){const f=b.fx;f.t++;const P=(x,y,w,h,c)=>px(x,y,w,h,c);const f
    /* trampa extracelular de neutrófilo (red de cromatina con gránulos) */
    case"NET":if(trav){circ(x,y,6,"#e8cce8");circ(x,y,3,"#5a2a9a")}if(imp>=0){const r=6+imp*12;for(let i=0;i<8;i++){const a=i*Math.PI/4;line(tx,ty,tx+Math.cos(a)*r,ty+Math.sin(a)*r,"#7a5ac8")}ring2(tx,ty,Math.round(r*.6),1,"#7a5ac8");for(let i=0;i<6;i++){const a=i*1.1;P(tx+Math.cos(a)*r*.7,ty+Math.sin(a)*r*.7,2,2,"#f2c94c")}}break;
    default:if(trav){circ(x,y,6,"#ffffff");circ(x,y,3,"#f2c94c")}if(imp>=0)ring2(tx,ty,Math.round(6+imp*12),2,"#f2c94c")}
-  if(f.t===FXI||f.t===FXI+1){cx.globalAlpha=.3;oval(tx,ty,20,18,"#ffffff");cx.globalAlpha=1}}
- if(f.t===FXI){b.qk=4;if(foeHit){b.ashake=8;b.ablink=6}else{b.shake=8;b.blink=6}}
+  if(flash){cx.globalAlpha=.3;oval(tx,ty,20,18,"#ffffff");cx.globalAlpha=1}}
+ /* tras la pausa: sacudida del blanco y temblor de pantalla (más fuerte con jefe) */
+ if(f.t===FXI+1&&!f.shk){f.shk=1;b.qk=BOSS?8:4;if(foeHit){b.ashake=8;b.ablink=6}else{b.shake=8;b.blink=6}}
  if(f.t>=FXT){b.fx=null;const cb=f.cb;cb&&cb()}}
 
 function wake(after){if(MODE==="battle"||MODE==="river")return modal("Termina el combate y luego toca 😴.");const prev=MODE;MODE="wake";clearAll();held=null;music("puzzle",{bpm:156});
@@ -2509,8 +2557,21 @@ A("semiluna",41,41,o=>{for(let a=2.0;a<4.4;a+=.12){const x=20+Math.cos(a)*17,y=2
 A("lesion",13,5,o=>{P_(0,1,13,3,"#a02030");P_(2,0,9,5,"#c03040");P_(4,2,5,1,"#f2d060")});
 /* arteriola aferente (forma de codo hacia el polo vascular); estados dil · normal · con */
 A("arteriola",66,26,o=>{const w=o.s==="dil"?10:o.s==="con"?1:5;const pts=[[0,5],[34,5],[64,22]];poly(pts,o.s==="con"?"#902a40":"#b04050",w+4);poly(pts,"#d84a40",w);if(w>3)poly(pts,"#e87060",1)});
+/* ---------- identidad de los actores: rótulo corto (se pinta en la capa de rótulos junto al actor si la escena no lo nombra ya) y nombre de cada ion para la leyenda ---------- */
+const ACTAG={alb:"ALB",igg:"IgG",ritux:"RITUXIMAB",ecu:"ECULIZUMAB",iga:o=>o.s==="gd"?"Gd-IgA1":"IgA1",igm:"IgM",ic:"Ag-Ac",c1q:"C1q",c3:"C3",c3b:"C3b",c3a:"C3a",c4d:"C4d",c5:"C5",c5a:"C5a",c5b9:"C5b-9",
+ pla2r:"PLA2R",hla:"HLA",mpo:o=>o.s==="pr3"?"PR3":"MPO",col4:"α3(IV)",nucleo:"NUCLEOSOMA",tnf:"TNF",il2:"IL-2",tcr:"TCR",cd20:"CD20",nkcc2:"NKCC2",ncc:"NCC",sglt2:"SGLT2",nhe3:"NHE3",napi:"NaPi",ncx:"NCX",
+ enac:"ENaC",romk:"ROMK",trpv5:"TRPV5",aqp1:"AQP1",aqp3:"AQP3",aqp2:"AQP2",v2r:"V2R",at1:"AT1",nak:"Na/K-ATPasa",hatp:"H-ATPasa",mr:"RM",klotho:"KLOTHO",epor:"EPO-R",ferro:"FERROPORTINA",
+ fkbp:"FKBP12",cn:"CALCINEURINA",nfat:o=>o.s==="p"?"NFAT-P":"NFAT",cam:"CaM",hif:"HIF",gen:"GEN",arnm:"ARNm",adh:"ADH",aldo:"ALDOSTERONA",espiro:"ESPIRONOLACTONA",calcitriol:"CALCITRIOL",angii:"ANG II",
+ pth:"PTH",fgf23:"FGF23",epo:"EPO",hepc:"HEPCIDINA",furo:"FUROSEMIDA",tiaz:"TIAZIDA",amil:"AMILORIDA",isglt2:"iSGLT2",ieca:"IECA",ara2:"ARA II",tolv:"TOLVAPTÁN",tmp:"TMP",tacro:"TACROLIMUS",hifphi:"HIF-PHI",
+ reti:"RETICULOCITO",eblasto:"ERITROBLASTO",neutro:"NEUTRÓFILO",net:"NET",linfB:"LINFOCITO B",linfT:"LINFOCITO T",nk:"NK",plasma:"PLASMÁTICA",macro:"MACRÓFAGO",apopt:"APOPTÓTICA",plaq:"PLAQUETA",
+ diplo:"NEISSERIA",tumor:"TUMOR",hipofisis:"HIPÓFISIS",osteo:"OSTEOCITO",fibro:"FIBROBLASTO",hepato:"HEPATOCITO",mesangio:"MESANGIO",podocito:"PODOCITO",endotelio:"ENDOTELIO",mbg:"MBG",
+ cilindro:"CILINDRO",fibrina:"FIBRINA",semiluna:"SEMILUNA",arteriola:""};
+const IONN={na:"Na⁺",k:"K⁺",cl:"Cl⁻",ca:"Ca",mg:"Mg",h:"H⁺",hco3:"HCO₃⁻",p:"P",urea:"UREA",fe:"Fe",cr:"Cr",li:"Li⁺",glu:"GLUCOSA",agua:"AGUA",adeno:"ADENOSINA",ampc:"AMPc"};
+function actTag(n,st){const t=ACTAG[n];if(!t)return"";return typeof t==="function"?t(aparse(st)):t}
 /* ---------- FONDOS de escena (capa fija en caché, sin contorno) y actores que traen consigo ---------- */
 const FONDO={};
+/* rótulos del fondo: no se pintan en la capa fija sino en la CAPA DE RÓTULOS (encima de todo, dentro del lienzo), para que ningún actor los tape */
+let _FLB=null;function flb(t,x,y,c,al){if(_FLB)_FLB.push({t,x:al==="c"?x-(w3(t)>>1):x,y,c:c||"#ffffff"})}
 function memb(x,y0,y1){for(let y=y0;y<y1;y++){P_(x,y,1,1,"#c89040");P_(x+2,y,1,1,"#c89040");P_(x+1,y,1,1,y%2?"#f2d8a0":"#e8c070")}}
 function hmemb(x0,x1,y){for(let x=x0;x<x1;x++){P_(x,y,1,1,"#c89040");P_(x,y+2,1,1,"#c89040");P_(x,y+1,1,1,x%2?"#f2d8a0":"#e8c070")}}
 FONDO.tubulo={d:()=>{P_(0,0,160,87,"#f8e8e0");P_(0,0,41,87,"#fff0b8");for(let y=12;y<87;y+=9)P_(3+(y*7)%28,y,7,1,"#f4dc98");
@@ -2518,42 +2579,43 @@ FONDO.tubulo={d:()=>{P_(0,0,160,87,"#f8e8e0");P_(0,0,41,87,"#fff0b8");for(let y=
  for(const [x,y] of [[106,20],[106,40],[104,56],[106,74],[52,74]]){oval(x,y,3,1,"#e898a8");P_(x-1,y,3,1,"#d07a90")}
  P_(44,0,72,5,"#fbeef0");memb(41,0,87);memb(116,0,87);hmemb(44,116,5);hmemb(44,116,82);P_(41,0,3,6,"#8a5a2a");P_(41,82,3,5,"#8a5a2a");P_(44,85,72,2,"#fbeef0");
  P_(119,0,41,87,"#f6d4cc");P_(136,0,24,87,"#e8a098");P_(135,0,1,87,"#d07a88");for(const [x,y] of [[148,22],[146,50],[150,74]])rbc(x,y,3);
- lbl("LUZ",3,8,"#ffffff");lbl("CÉLULA",50,9,"#ffffff");lbl("SANGRE",124,8,"#ffffff")}};
+ flb("LUZ",3,8,"#ffffff");flb("CÉLULA",50,9,"#ffffff");flb("SANGRE",124,8,"#ffffff")}};
 FONDO.capilar={d:()=>{P_(0,0,160,87,"#fff6dc");P_(0,0,160,32,"#f6cfc8");for(let y=4;y<30;y+=7)P_((y*13)%120,y,26,1,"#f0bdb6");for(const [x,y,r] of [[30,14,4],[96,10,4],[138,20,4],[64,23,3]])rbc(x,y,r);
- for(let i=0;i<6;i++)P_(12+i*26,74,8,1,"#f4e8c0");lbl("LUZ CAPILAR",3,3,"#ffffff");lbl("ESPACIO URINARIO",3,78,"#ffffff")},
+ for(let i=0;i<6;i++)P_(12+i*26,74,8,1,"#f4e8c0");flb("LUZ CAPILAR",3,3,"#ffffff");flb("ESPACIO URINARIO",3,78,"#ffffff")},
  a:[["endo","endotelio",80,34],["mbg","mbg",80,42,"",-1],["podo","podocito",80,52]]};
 FONDO.vaso={d:()=>{P_(0,0,160,87,"#f2bcb6");P_(0,0,160,8,"#c86a7a");for(let x=0;x<160;x+=7)P_(x,3,4,1,"#b05060");P_(0,8,160,3,"#e890a8");for(let x=6;x<160;x+=24)P_(x,9,5,1,"#6a3a8a");
  P_(0,76,160,3,"#e890a8");for(let x=14;x<160;x+=24)P_(x,77,5,1,"#6a3a8a");P_(0,79,160,8,"#c86a7a");for(let x=3;x<160;x+=7)P_(x,83,4,1,"#b05060");for(let y=18;y<74;y+=9)P_((y*17)%110,y,34,1,"#ecaaa4")}};
-FONDO.glomerulo={d:()=>{P_(0,0,160,87,"#fbe4dc");for(let i=0;i<14;i++)P_((i*37)%156,(i*23)%84,3,2,"#f4ccc4");glom(80,44,40,{n:8});lbl("GLOMÉRULO",3,3,"#ffffff");lbl("BOWMAN",122,78,"#ffffff")}};
+FONDO.glomerulo={d:()=>{P_(0,0,160,87,"#fbe4dc");for(let i=0;i<14;i++)P_((i*37)%156,(i*23)%84,3,2,"#f4ccc4");glom(80,44,40,{n:8});flb("GLOMÉRULO",3,3,"#ffffff");flb("BOWMAN",122,78,"#ffffff")}};
 FONDO.henle={d:()=>{for(let y=0;y<87;y++)P_(0,y,160,1,mix("#fdf3e6","#e89a60",y/86));
  const tube=(x,y0,y1,w,wall,t)=>{P_(x-t,y0,w+2*t,y1-y0,wall);P_(x,y0,w,y1-y0,"#fff6d8")};
  tube(30,6,72,6,"#7ab0e0",1);tube(62,6,72,8,"#e07aa0",2);P_(29,72,43,10,"#e07aa0");P_(30,72,40,6,"#fff6d8");P_(29,72,2,8,"#7ab0e0");tube(110,0,87,7,"#5a90c8",1);
  for(let y=10;y<70;y+=6)nucleus(63,y,1);
- lbl("DESC.",18,0,"#ffffff");lbl("ASC.",58,0,"#ffffff");lbl("COLECTOR",96,0,"#ffffff");lbl("300",138,8,"#ffffff");lbl("600",138,30,"#ffffff");lbl("900",138,52,"#ffffff");lbl("1200",134,76,"#ffffff")}};
+ flb("DESC.",18,0,"#ffffff");flb("ASC.",58,0,"#ffffff");flb("COLECTOR",96,0,"#ffffff");flb("300",138,8,"#ffffff");flb("600",138,30,"#ffffff");flb("900",138,52,"#ffffff");flb("1200",134,76,"#ffffff")}};
 FONDO.ayg={d:()=>{P_(0,0,160,87,"#fbe4dc");glom(122,48,25,{n:7});P_(0,42,93,12,"#e07aa0");P_(0,45,93,6,"#fff4c8");for(let x=74;x<92;x+=3){P_(x,42,2,3,"#c05080");nucleus(x+1,43,1);nucleus(x+1,52,1)}
- lbl("AF",3,23,"#ffffff");lbl("EF",3,65,"#ffffff");lbl("TAL",3,45,"#ffffff");lbl("MD",76,45,"#ffffff");lbl("PGC",102,6,"#ffffff")},
+ flb("AF",3,23,"#ffffff");flb("EF",3,65,"#ffffff");flb("TAL",3,45,"#ffffff");flb("MD",76,45,"#ffffff");flb("PGC",102,6,"#ffffff")},
  a:[["af","arteriola",68,36,"normal"],["ef","arteriola",68,60,"normal|abajo"]]};
 FONDO.dializador={d:()=>{P_(0,0,160,87,"#ece6f2");P_(0,6,160,2,"#8a8aa0");P_(0,8,160,31,"#e88080");P_(0,18,160,10,"#ee9090");P_(0,39,160,6,"#d8d0c0");for(let x=1;x<160;x+=4)P_(x,40,1,4,"#8a7a6a");
- P_(0,45,160,31,"#cfe8f8");P_(0,55,160,10,"#dcf0fc");P_(0,76,160,2,"#8a8aa0");lbl("SANGRE →",3,10,"#ffffff");lbl("← DIALIZADO",3,68,"#ffffff");lbl("MEMBRANA",120,39,"#ffffff")}};
+ P_(0,45,160,31,"#cfe8f8");P_(0,55,160,10,"#dcf0fc");P_(0,76,160,2,"#8a8aa0");flb("SANGRE →",3,10,"#ffffff");flb("← DIALIZADO",3,68,"#ffffff");flb("MEMBRANA",120,39,"#ffffff")}};
 FONDO.peritoneo={d:()=>{P_(0,0,160,87,"#e6f2fa");P_(0,0,160,31,"#f2b8b0");for(const [x,y] of [[12,12],[48,20],[96,10],[132,18]])rbc(x,y,3);P_(0,31,160,6,"#e890a8");
  cx.clearRect(24,31,6,6);P_(24,31,6,6,"#f8e4cc");for(const x of [62,92,118]){P_(x,31,2,6,"#f8e4cc")}P_(146,31,1,6,"#4aa0e0");
  P_(0,37,160,14,"#f8e4cc");for(let i=0;i<10;i++)line((i*17)%160,40+(i%3)*3,(i*17)%160+12,42+(i%3)*3,"#e8c8a0");P_(0,51,160,4,"#f0c8a0");for(let x=4;x<160;x+=14)P_(x,52,4,1,"#b08060");
- lbl("CAPILAR",3,3,"#ffffff");lbl("CAVIDAD PERITONEAL",3,79,"#ffffff")}};
-function epanel(x,t,bg){panel(x,10,48,58,bg,t,"#ffffff");P_(x,10,48,8,"#201c2c");lbl(t,x+2,11,"#ffffff","none")}
+ flb("CAPILAR",3,3,"#ffffff");flb("CAVIDAD PERITONEAL",3,79,"#ffffff")}};
+function epanel(x,t,bg){panel(x,10,48,58,bg);P_(x,10,48,8,"#201c2c");flb(t,x+24,11,"#ffffff","c")}
 FONDO.ejes={d:()=>{P_(0,0,160,87,"#f4ecf0");epanel(2,"HUESO","#efe0c0");epanel(56,"RIÑÓN","#f8e0e4");epanel(110,"PARATIROIDES","#f4e0d0");
  for(let i=0;i<9;i++)oval(8+(i*13)%40,24+(i*11)%40,4,2,"#e0c898");P_(58,18,44,8,"#fff0b8");P_(58,28,44,36,"#f6c8d4");for(let x=58;x<102;x+=2)P_(x,26,1,2,"#f0b0c8");oval(80,48,6,4,"#5a3a8a");
  oval(134,40,18,20,"#e8a0a0");oval(124,30,4,3,"#d89050");oval(144,52,4,3,"#d89050");
- P_(0,72,160,12,"#c03a3a");P_(0,74,160,8,"#e86a6a");lbl("SANGRE",3,75,"#ffffff")},
+ P_(0,72,160,12,"#c03a3a");P_(0,74,160,8,"#e86a6a");flb("SANGRE",3,75,"#ffffff")},
  a:[["osteo","osteo",26,44],["napi1","napi",68,27,"izq"],["napi2","napi",90,27,"izq"]]};
 FONDO.epo={d:()=>{P_(0,0,160,87,"#f4ecf0");epanel(2,"RIÑÓN","#f8e0e4");epanel(56,"MÉDULA","#f8e8f0");epanel(110,"HÍGADO","#f0dcd0");
  for(const [x,y] of [[12,28],[38,30],[14,58],[40,58]])tubX(x,y,7);for(const [x,y] of [[64,26],[94,62],[98,30]])circ(x,y,5,"#ffffff");
- P_(0,72,160,12,"#c03a3a");P_(0,74,160,8,"#e86a6a");lbl("SANGRE",3,75,"#ffffff")},
+ P_(0,72,160,12,"#c03a3a");P_(0,74,160,8,"#e86a6a");flb("SANGRE",3,75,"#ffffff")},
  a:[["fib","fibro",26,44],["hep","hepato",134,40],["mac","macro",82,56]]};
 FONDO.tcel={d:()=>{P_(0,0,160,87,"#dff2e8");P_(0,0,160,10,"#f4ecd8");hmemb(0,160,10);oval(118,58,36,22,"#6a5aa8");oval(118,58,35,21,"#8a7ac0");for(let i=0;i<9;i++)P_(84+i*8,36+(i%2),2,2,"#5a4a90");
- lbl("FUERA",3,1,"#ffffff");lbl("CITOPLASMA",3,78,"#ffffff");lbl("NÚCLEO",104,42,"#ffffff")},a:[["gen","gen",118,66]]};
+ flb("FUERA",3,1,"#ffffff");flb("CITOPLASMA",3,78,"#ffffff");flb("NÚCLEO",104,42,"#ffffff")},a:[["gen","gen",118,66]]};
 FONDO.tubo={d:()=>{P_(0,0,160,87,"#f8e4d8");P_(0,25,160,38,"#fff0c0");for(let y=30;y<60;y+=7)P_((y*11)%120,y,30,1,"#f6e0a0");P_(0,4,160,1,"#c0a0b0");P_(0,84,160,1,"#c0a0b0")},
  a:[0,1,2,3,4,5,6].flatMap(i=>[["c"+i,"tubcel",11+i*23,15,"sano|abajo"],["d"+i,"tubcel",11+i*23,73,"sano"]])};
-function fondoSpr(n){const F=FONDO[n]||FONDO.vaso;return sprite("EF|"+n,160,96,F.d,true)}
+function fondoSpr(n){const F=FONDO[n]||FONDO.vaso;return sprite("EF|"+n,160,96,()=>{_FLB=[];try{F.d()}finally{F.lb=_FLB;_FLB=null}},true)}
+function fondoLb(n){const F=FONDO[n]||FONDO.vaso;if(!F.lb)fondoSpr(n);return F.lb||[]}
 /* ---------- motor de escenas ---------- */
 let ESCC=null;
 function escCat(){if(!ESCC){ESCC={};(typeof ESCENAS!=="undefined"?ESCENAS:[]).forEach(e=>ESCC[e.id]=e);(LEVELS||[]).forEach(L=>((L.story||{}).escenas||[]).forEach(e=>{if(e&&e.id&&!ESCC[e.id])ESCC[e.id]=e}))}return ESCC}
@@ -2594,13 +2656,37 @@ function escDraw(E){const old=cx;cx=E.g;try{const T=E.T;cx.globalAlpha=1;stamp(f
  for(const j in E.fl){const F=E.fl[j];const al=F.fo!=null?Math.max(0,1-(T-F.fo)/12):1;for(let i=0;i<F.n;i++){const s0=(T-F.t0)*F.sp-i/F.n;if(s0<0)continue;const s=s0%1;const [x,y]=along(F.pts,s);
    cx.globalAlpha=al*Math.min(1,s*8,(1-s)*8);const sp=actSpr(F.a,F.st,T>>3);if(sp)stamp(sp,x-(sp.width>>1),y-(sp.height>>1))}}
  const L=Object.values(E.act).sort((a,b)=>(a.z||0)-(b.z||0));
- for(const a of L){let [x,y]=escPos(E,a);if(a.wob!=null&&T-a.wob<16)x+=((T-a.wob)>>1)%2?1:-1;const al=escAlpha(a,T);const sp=actSpr(a.a,a.st,T>>3);if(!sp)continue;
+ const drawn=[];for(const a of L){let [x,y]=escPos(E,a);if(a.wob!=null&&T-a.wob<16)x+=((T-a.wob)>>1)%2?1:-1;const al=escAlpha(a,T);const sp=actSpr(a.a,a.st,T>>3);if(!sp)continue;drawn.push({a,x,y,w:sp.width,h:sp.height,al});
   const tr=a.ts!=null&&T-a.ts<8&&a.pst!=null;if(tr){const sp0=actSpr(a.a,a.pst,T>>3);const k=(T-a.ts)/8;cx.globalAlpha=al*(1-k);if(sp0)stamp(sp0,x-(sp0.width>>1),y-(sp0.height>>1));cx.globalAlpha=al*k}else cx.globalAlpha=al;
   stamp(sp,x-(sp.width>>1),y-(sp.height>>1));if(E.hl[a.id]){cx.globalAlpha=1;hl(x,y,Math.max(sp.width,sp.height)/2+1,T)}}
  cx.globalAlpha=1;for(const j in E.ar){const r=E.ar[j];cx.globalAlpha=escAlpha({born:r.t0,fi:1,fo:r.fo},T);arrow(r.x1,r.y1,r.x2,r.y2,r.c);const s=((T-r.t0)*.02)%1;px(r.x1+(r.x2-r.x1)*s-1,r.y1+(r.y2-r.y1)*s-1,2,2,r.c)}
  for(const f of E.fx){const k=(T-f.t0)/24;cx.globalAlpha=Math.max(0,1-k);if(f.k==="onda")ring2(f.x,f.y,2+k*12,1,"#ffffff");else for(let i=0;i<8;i++){const a=i*Math.PI/4;px(f.x+Math.cos(a)*(3+k*9),f.y+Math.sin(a)*(3+k*9),1,1,"#ffea33")}}
- for(const j in E.tx){const t=E.tx[j];cx.globalAlpha=escAlpha({born:t.t0,fi:1,fo:t.fo},T);lbl(t.s,t.x,t.y,t.c,t.p||undefined)}
- cx.globalAlpha=1;const P=E.D.pasos[E.i]||{};px(0,87,160,9,OLC);const r=P.r||"";lbl(r,Math.max(1,(160-w3(r))>>1),89,"#ffea33","none")}finally{cx.globalAlpha=1;cx=old}}
+ escLabels(E,drawn);
+ cx.globalAlpha=1;const P=E.D.pasos[E.i]||{};px(0,87,160,9,OLC);const r=P.r||"";lbl(r,Math.max(1,(160-w3(r))>>1),89,"#ffea33","none");
+ if(cx.canvas&&cx.canvas.height>=104)escLegend(E)}finally{cx.globalAlpha=1;cx=old}}
+/* CAPA DE RÓTULOS: va encima de actores, flechas y efectos, y siempre dentro del lienzo (filas 1–85; 87–95 es del rótulo del paso).
+   Orden: rótulos del fondo (fijos) → rótulos «tx» de la escena (se corren 8 o 16 px si chocan) → identidad de los actores (ACTAG) donde quepa sin tapar nada */
+function escLabels(E,drawn){const T=E.T,RB=[],ov=(X,Y,w,h,r)=>X<r[0]+r[2]&&X+w>r[0]&&Y<r[1]+r[3]&&Y+h>r[1],hit=(X,Y,w,h)=>RB.some(r=>ov(X,Y,w,h,r));
+ const fit=(t,x,y)=>{const w=w3(t)+2;return[Math.max(0,Math.min(160-w,Math.round(x)-1)),Math.max(1,Math.min(79,Math.round(y)-1)),w,7]};
+ const put=(t,b,c,p,al)=>{RB.push(b);cx.globalAlpha=al;lbl(t,b[0]+1,b[1]+1,c,p)};const named=[];
+ /* los «tx» de la escena mandan: un rótulo del fondo que choque con uno de ellos se omite (la escena lo está renombrando) */
+ const TX=Object.values(E.tx).map(t=>({t,b:fit(t.s,t.x,t.y)}));
+ for(const l of fondoLb(E.bg)){const b=fit(l.t,l.x,l.y);if(TX.some(o=>ov(...b,o.b)))continue;put(l.t,b,l.c,undefined,1);named.push(nrm(l.t))}
+ for(const o of TX){const t=o.t;let b=o.b;if(hit(...b))for(const dy of [8,-8,16,-16]){const b2=fit(t.s,t.x,t.y+dy);if(!hit(...b2)){b=b2;break}}
+  put(t.s,b,t.c,t.p||undefined,escAlpha({born:t.t0,fi:1,fo:t.fo},T));named.push(nrm(t.s))}
+ const boxes=drawn.filter(d=>d.w<120).map(d=>({n:d.a.a,b:[Math.round(d.x-d.w/2),Math.round(d.y-d.h/2),d.w,d.h]})),seen={};
+ for(const d of drawn){const tg=actTag(d.a.a,d.a.st);if(!tg||d.al<.6||seen[tg])continue;const nt=nrm(tg);if(named.some(s=>s.includes(nt)))continue;
+  const w=w3(tg)+2,hw=d.w/2,hh=d.h/2,band=d.w>=120,me=[Math.round(d.x-hw)-5,Math.round(d.y-hh)-5,d.w+10,d.h+10];
+  /* si la escena ya puso un rótulo pegado a este actor, ese rótulo lo nombra */
+  if(!band&&TX.some(o=>ov(...o.b,me)))continue;
+  const cand=band?[[159-w,d.y-3],[2,d.y-3]]:[[d.x-w/2+1,d.y+hh+1],[d.x-w/2+1,d.y-hh-7],[d.x+hw+2,d.y-3],[d.x-hw-w,d.y-3],[d.x+hw+1,d.y-hh-6],[d.x-hw-w,d.y-hh-6],[d.x+hw+1,d.y+hh],[d.x-hw-w,d.y+hh]];
+  for(const [x,y] of cand){const b=fit(tg,x,y);if(hit(...b)||(!band&&boxes.some(o=>o.n!==d.a.a&&ov(...b,o.b))))continue;put(tg,b,"#bfe4ff","#2a2848",d.al);seen[tg]=1;break}}
+ cx.globalAlpha=1}
+/* leyenda fija de iones y moléculas pequeñas de la escena (franja 96–103 del reproductor): el color nunca va solo */
+function escLeg(D){const out=[];const add=s=>{s=aparse(s).s||"na";if(IONN[s]&&!out.includes(s))out.push(s)};
+ (D.pasos||[]).forEach(P=>(P.a||[]).forEach(op=>{if(op[0]==="+"&&op[2]==="ion")add(op[5]);if(op[0]==="flujo"&&op[2]==="ion")add(op[6])}));return out}
+function escLegend(E){const leg=E.leg||(E.leg=escLeg(E.D));px(0,96,160,cx.canvas.height-96,"#2a2638");if(!leg.length)return;let x=2;
+ for(const s of leg){const sp=actSpr("ion",s,0),n=IONN[s],w=w3(n);if(x+sp.width+2+w>159)break;stamp(sp,x,97);lbl(n,x+sp.width+1,98,"#f0ecff","none");x+=sp.width+w+6}}
 /* ¿qué escena explica esta pregunta? subtema/tema (3 puntos) y palabras clave en enunciado + opción correcta (2 c/u) */
 const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function escDe(q){if(!q)return null;const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),txt=nrm((q.enunciado||"")+" "+((q.opciones||{})[q.clave]||"")+" "+(q.exp||""));let best=null,bs=1;
@@ -2611,7 +2697,9 @@ let ESC=null;
 function escena(id,done,o){o=o||{};const D=escDef(id);if(!D||!(D.pasos||[]).length){done&&done();return}if(ESC){ESC.close(true)}
  const pk=KEYA,pnv=KEYNAV;const d=document.createElement("div");d.className="modal esc";
  d.innerHTML='<div class="box"><div class="who" id="esh"></div><canvas class="escv" width="160" height="96"></canvas><div class="esct" id="est"></div><div class="row"><button class="btn" id="esn">▶</button><button class="btn alt" id="esb">◀</button><button class="btn alt" id="esr">↺</button><button class="btn alt" id="esa">AUTO</button><button class="btn alt" id="esx">✕</button></div>'+(D.ref?'<div class="small">Ref.: '+esc(D.ref)+'</div>':'')+'</div>';
- document.body.appendChild(d);const cvs=d.querySelector("canvas");let g=null;try{g=cvs.getContext("2d")}catch(e){}if(g)g.imageSmoothingEnabled=false;
+ document.body.appendChild(d);const cvs=d.querySelector("canvas");cvs.height=escLeg(D).length?104:96;
+ /* escala entera del lienzo de la escena (2×, 3×…), centrada */
+ const fitE=()=>{if(!d.isConnected)return removeEventListener("resize",fitE);const W=cvs.parentElement.clientWidth-12,k=Math.floor(W/160);cvs.style.setProperty("width",(k>=1?160*k:Math.max(80,W))+"px","important")};fitE();addEventListener("resize",fitE);let g=null;try{g=cvs.getContext("2d")}catch(e){}if(g)g.imageSmoothingEnabled=false;
  const E=escNew(D,g||cx);ESC=E;let auto=false,live=true;
  const show=()=>{const P=D.pasos[E.i];$("#esh").textContent="🎬 "+D.titulo+" · "+(E.i+1)+"/"+D.pasos.length;$("#est").textContent=P.t||"";$("#esn").textContent=E.i+1<D.pasos.length?"▶ SIGUIENTE":"✔ LISTO";$("#esb").disabled=E.i===0;say(P.t||"")};
  const go=i=>{escGo(E,i);show()};
@@ -2631,6 +2719,11 @@ function memoria(back){const C=escCat(),all=Object.values(C),seen=all.filter(e=>
   '<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
  pn.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>escena(b.dataset.esc,()=>{}));$("#bk").onclick=back}
 window.__G={exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
+/* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
+   Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
+function fitCv(){try{const W=$("#cvw").clientWidth;if(!W)return;const B=document.body.classList,strip=B.contains("qbat"),small=B.contains("quiz")&&!strip;
+ let k=Math.floor((small?W*.42:W)/160);if(small)k=Math.max(1,k);const w=k>=1?160*k:W,h=(strip?32:96)*(k>=1?k:W/160);cv.style.width=w+"px";cv.style.height=Math.round(h)+"px";cv.style.aspectRatio="auto"}catch(e){}}
+addEventListener("resize",fitCv);try{new MutationObserver(fitCv).observe(document.body,{attributes:true,attributeFilter:["class"]})}catch(e){}fitCv();
 title();requestAnimationFrame(loop);
 </script>
 </body>
