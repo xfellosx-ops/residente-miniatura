@@ -10,4 +10,5 @@ for(let i=0;i<3;i++){const t=await p.$eval('#tgt',e=>{const r=e.getBoundingClien
 await p.mouse.click(o.x,o.y);await p.waitForTimeout(200);await p.mouse.click(o.x,o.y);
 const after=await p.evaluate(()=>({n:S.stats.n,dis:!!document.querySelector('.opt[disabled]')}));
 if(!(after.n===before&&!after.dis)){console.log('ALARMA FALLA '+JSON.stringify(after));bad++}
-await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout(100);if(!(await p.evaluate(()=>!!document.querySelector('.opt[disabled]')))){console.log('ALARMA: el juego no responde tras el escudo');bad++}console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();
+await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout(100);if(!(await p.evaluate(()=>!!document.querySelector('.opt[disabled]')))){console.log('ALARMA: el juego no responde tras el escudo');bad++}const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.goto(p.url());await q.waitForTimeout(300);const nadie=await q.evaluate(()=>{unlockAudio();const a0=(G.alh||[]).length;fireAlert();return{on:alertOn,alh:(G.alh||[]).length-a0}});if(nadie.on||nadie.alh){console.log('ALARMA: sonó o contó sueño sin que nadie tocara '+JSON.stringify(nadie));bad++}
+console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();

@@ -32,6 +32,10 @@ const path=require('path');const {chromium}=require('playwright');
  const low=await p.evaluate(()=>({low:lowA(),nuevas:guardiaList(20).filter(q=>!GS[q.id]).length}));if(!low.low)fail('al despertar no hay alerta baja');if(low.nuevas)fail('con alerta baja la guardia trae nuevas: '+low.nuevas);
  await p.evaluate(()=>{G.lowUntil=0;gsave()});
  await p.evaluate(()=>{S.done=true;ending()});const dj=await p.$$('[data-dj]');if(dj.length!==3)fail('sin diario');else{await dj[0].click();await p.click('.modal button');if(!(await p.$('#e5')))fail('sin PRÓXIMO CASO')}
+ // nivel terminado con <70 %: no se cierra sin examen de salida de lo fallado
+ await clr();await p.evaluate(()=>{const ids=Object.keys(window.__G.TB).filter(i=>!window.__G.TB[i].vf).slice(0,5);S.fl=ids;S.stats={n:10,ok:5};S.done=true;S.salida=1;S.flags.diario=1;delete G.done[META.id];G.salT={};gsave();ending()});
+ if(!(await p.$('#es')))fail('nivel con 50 % sin examen de salida');if(await p.$('#e5'))fail('nivel no dominado ofrece el siguiente caso');
+ if(await p.$('#es')){await p.click('#es');let s=0;while(await live()&&s<12){await answer(true);s++}await clr();if(!(await p.evaluate(()=>!!G.done[META.id])))fail('aprobar el examen de salida no cerró el nivel ('+s+' preguntas)')}
  // caso del día
  await p.evaluate(()=>casoDia(title));let c=0;while(await live()&&c<10){await answer(true);c++}await clr();if(!(await p.evaluate(()=>G.cdd&&G.cdd.f===hoyF()&&G.cddR>=1)))fail('sin caso del día');
  // prueba de entrada: el nivel 2 está tras el 1; 5 aciertos lo saltan
