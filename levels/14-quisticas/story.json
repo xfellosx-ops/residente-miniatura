@@ -669,22 +669,50 @@
      ]
     }
    ],
-   "cutscenes": [
-    {
-     "trigger": "exit",
-     "lines": [
-      [
-       "Dr. J.",
-       "Clase 1D. Candidato a tolvaptán. El Poliquístico lo sabe."
-      ],
-      [
-       "Dr. J.",
-       "Hemo-Eterna le ofreció «diálisis preventiva». Eso no existe."
-      ]
+   "cutscenes": [],
+   "card": "Mayo 1C–1E: progresión rápida → tolvaptán (TEMPO 3:4, REPRISE); vigilar hígado. HALT-PKD: control intensivo de PA en jóvenes.",
+   "decision": {
+    "id": "14-tolvaptan",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Clase 1D: candidato a tolvaptán. Hemo-Eterna le ofreció «diálisis preventiva»."
+     ],
+     [
+      "Saúl",
+      "Orinar de noche toda la vida, análisis del hígado cada mes… ¿Usted qué haría?"
      ]
-    }
-   ],
-   "card": "Mayo 1C–1E: progresión rápida → tolvaptán (TEMPO 3:4, REPRISE); vigilar hígado. HALT-PKD: control intensivo de PA en jóvenes."
+    ],
+    "options": [
+     {
+      "label": "Empezarlo hoy: cada año de riñón cuenta.",
+      "lines": [
+       [
+        "Narrador",
+        "Tres meses después Saúl se levanta cuatro veces cada noche. Transaminasas normales."
+       ],
+       [
+        "Saúl",
+        "Me da sed hasta dormido. Pero el riñón crece menos. Sigo."
+       ]
+      ]
+     },
+     {
+      "label": "Que lo decida él: una semana y sus preguntas.",
+      "lines": [
+       [
+        "Narrador",
+        "Saúl vuelve a la semana con su esposa y una hoja llena de preguntas."
+       ],
+       [
+        "Saúl",
+        "Lo voy a tomar. Pero porque yo lo decidí. Mi padre no pudo."
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -715,7 +743,13 @@
    ],
    [
     "Saúl",
-    "¿Orinar cada hora toda la vida? Mi padre no tuvo opción. Déjeme pensarlo."
+    "Orino cada hora y cuento los meses. Mi padre no tuvo opción. Yo la tomé.",
+    "14-tolvaptan=0"
+   ],
+   [
+    "Saúl",
+    "Lo elegí yo. Sed, análisis y noches cortas. Y mis hijos sabrán por qué.",
+    "14-tolvaptan=1"
    ]
   ],
   "phases": [

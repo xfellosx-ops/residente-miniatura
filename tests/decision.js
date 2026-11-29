@@ -17,6 +17,7 @@ const bs=[...d.querySelectorAll('[data-dec]')];if(bs.length!==D.options.length)f
 if($('.q'))fail('la decisión no debe ser una pregunta calificada');
 bs[0].click();
 if(w.__G.S.flags['dec:'+D.id]!==0)fail('no quedó en S.flags');if(!w.__G.G.dec||w.__G.G.dec[D.id]!==0)fail('no quedó en G.dec');
+if(D.options[0].tag&&(w.__G.G.decT||{})[D.id]!==D.options[0].tag)fail('no guardó la etiqueta (frena/corre) en G.decT');
 if(!/\S/.test(d.querySelector('#pn').textContent)||!$('#nx'))fail('no mostró la consecuencia');
 const cons=D.options[0].lines[0][1];if(!d.querySelector('#pn').textContent.includes(cons))fail('consecuencia equivocada');
 k=0;while($('#nx')&&k++<10)$('#nx').click();if(!$('.modal button'))fail('tras la consecuencia no siguió la tarjeta de la zona');

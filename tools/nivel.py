@@ -90,7 +90,7 @@ EXTRA_CAST = ["endo", "infecto", "cx", "geria", "hema", "pato", "radio", "onco",
 def L(pairs): return [list(p) for p in pairs]
 def dec(D):
     """Decisión narrativa de la zona (no da ataques ni puntos): {id, when: enter|exit, prompt, options: [{label, lines}]}"""
-    return {"id": D["id"], "when": D.get("when", "exit"), "prompt": L(D["prompt"]), "options": [{"label": o["label"], "lines": L(o["lines"])} for o in D["options"]]}
+    return {"id": D["id"], "when": D.get("when", "exit"), "prompt": L(D["prompt"]), "options": [{"label": o["label"], "lines": L(o["lines"]), **({"tag": o["tag"]} if o.get("tag") else {})} for o in D["options"]]}
 J1 = json.loads((ROOT / "data/juegos.json").read_text(encoding="utf-8"))
 J2 = json.loads((ROOT / "data/juegos2.json").read_text(encoding="utf-8"))
 def perlas(bank, n=8):

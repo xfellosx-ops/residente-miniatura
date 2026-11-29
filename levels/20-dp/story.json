@@ -534,7 +534,7 @@
      "defeat": [
       [
        "Dr. Félix Cultivo",
-       "Empírico intraperitoneal de inmediato. El peritoneo no espera."
+       "Empírico ya. Hace un mes esperé el cultivo. Ese peritoneo no regresó."
       ]
      ],
      "questionTopics": [],
@@ -861,22 +861,50 @@
      "pairs": []
     }
    ],
-   "cutscenes": [
-    {
-     "trigger": "exit",
-     "lines": [
-      [
-       "Fernanda",
-       "Si me pasan a hemodiálisis en esa clínica, dejo de dar clases. Ayúdeme."
-      ],
-      [
-       "Dr. J.",
-       "Membrana gruesa y acuaporinas calladas. La Esclerosante te espera."
-      ]
+   "cutscenes": [],
+   "card": "Falla de UF: <400 mL a 4 h con 3.86 %. Transporte alto (D/P ≥0.81): permanencias cortas e icodextrina. Sin cribado de sodio: falla de acuaporinas; pensar en esclerosis.",
+   "decision": {
+    "id": "20-modalidad",
+    "when": "exit",
+    "prompt": [
+     [
+      "Fernanda",
+      "Si me pasan a hemodiálisis en esa clínica, dejo de dar clases. Ayúdeme."
+     ],
+     [
+      "Dr. J.",
+      "Membrana que ya falla y años de glucosa. ¿Qué le propones?"
      ]
-    }
-   ],
-   "card": "Falla de UF: <400 mL a 4 h con 3.86 %. Transporte alto (D/P ≥0.81): permanencias cortas e icodextrina. Sin cribado de sodio: falla de acuaporinas; pensar en esclerosis."
+    ],
+    "options": [
+     {
+      "label": "Hemodiálisis, aquí y no enfrente: cuidar su peritoneo.",
+      "lines": [
+       [
+        "Fernanda",
+        "¿Y mis clases? …Si es en la tarde, las muevo. Pero aquí, con usted."
+       ],
+       [
+        "Dr. J.",
+        "Membrana fuera de peligro. Ahora, el jefe."
+       ]
+      ]
+     },
+     {
+      "label": "Seguir en DP: icodextrina y permanencias cortas.",
+      "lines": [
+       [
+        "Fernanda",
+        "Sigo dando clase. Si el sodio no baja, me cambio. Trato."
+       ],
+       [
+        "Dr. J.",
+        "Trato. Pero si vuelve a turbio, no negociamos. Ahora, el jefe."
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -907,7 +935,13 @@
    ],
    [
     "Director Ceniza",
-    "Un efluente turbio más y esa paciente viene a mi sala. Ya verá."
+    "¿Hemodiálisis en su hospital y no en mi sala? Me debe una paciente, doctor.",
+    "20-modalidad=0"
+   ],
+   [
+    "Director Ceniza",
+    "Un efluente turbio más y esa paciente viene a mi sala. Ya verá.",
+    "20-modalidad=1"
    ],
    [
     "Dr. J.",
