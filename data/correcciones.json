@@ -1255,14 +1255,20 @@
   "perla": "Dato: el iSGLT2 en IgAN se apoya en DAPA-CKD, cuyo subgrupo con IgAN tuvo menos progresión."
  },
  "TX-CMV-1": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. C («protege contra CMV como valganciclovir») era autodescalificador y su explicación subestimaba al valaciclovir en riñón; se cambia a aciclovir.",
   "perla": "Dato: tras suspender la profilaxis aparece el CMV tardío; vigila los 3 meses siguientes.",
   "referencias": [
    "Kotton CN et al. Transplantation 2025;109:1066-1110 (4.º consenso CMV)",
    "KDIGO Transplant Recipient 2009",
    "Limaye AP et al. JAMA 2023 (letermovir vs valganciclovir en trasplante renal)",
    "Kotton CN et al. Transplantation 2025;109:1066-1110 (4.º consenso internacional de CMV en TOS)"
-  ]
+  ],
+  "opciones": {
+   "C": "Aciclovir oral a dosis estándar por 3 meses, con eficacia contra CMV similar a la del valganciclovir en alto riesgo"
+  },
+  "explicaciones": {
+   "C": "El aciclovir tiene poca actividad anti-CMV y solo previene HSV/VZV; en D+/R− se usa valganciclovir o letermovir."
+  }
  },
  "TX-CMV-2": {
   "motivo": "La perla repetía la explicación.",
@@ -1305,11 +1311,18 @@
   "perla": "Dosis de rituximab en membranosa: 1 g los días 1 y 15; se repite a los 6 meses si no hay remisión inmunológica."
  },
  "MN-3": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. B («en todos los casos») y C («protege igual») eran autodescalificadores; se reescriben plausibles.",
   "perla": "Herramienta: el GN-Risk (gntools) estima el balance entre trombosis y sangrado para decidir la anticoagulación.",
   "referencias": [
    "KDIGO 2021 Glomerular Diseases Guideline. Kidney Int 2021;100(4S)"
-  ]
+  ],
+  "opciones": {
+   "B": "No anticoagular salvo que aparezca trombosis, porque con IMC >35 el sangrado con HBPM supera al beneficio esperado",
+   "C": "Aspirina 100 mg/día como única profilaxis, porque el riesgo trombótico de esta paciente es sobre todo arterial"
+  },
+  "explicaciones": {
+   "B": "El IMC >35 suma riesgo trombótico; con sangrado bajo, KDIGO sugiere profilaxis. Esperar la trombosis expone a embolia pulmonar."
+  }
  },
  "MCD-2": {
   "motivo": "La perla repetía la explicación.",
@@ -1577,11 +1590,18 @@
   "perla": "Pista: hiperuricemia con fracción excretada de urato baja (<5 %) en un joven con ERC sugiere ADTKD-UMOD."
  },
  "EMT-1": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. E («sin ningún cambio») era trivialmente falso; ahora el error es el momento del cambio de micofenolato. Correcta era la más larga.",
   "perla": "Regla: el micofenolato se cambia por azatioprina al menos 6 semanas antes de concebir.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (embarazo en receptoras de trasplante renal)"
-  ]
+  ],
+  "opciones": {
+   "E": "Puede embarazarse ya, y cambiar el micofenolato por azatioprina en cuanto se confirme el embarazo en el primer trimestre",
+   "C": "Sí puede planearlo: ≥1 año postrasplante, creatinina estable <1.5, proteinuria <0.5 g, sin rechazo y prednisona ≤15 mg/día"
+  },
+  "explicaciones": {
+   "E": "El micofenolato se cambia a azatioprina al menos 6 semanas antes de concebir, no ya embarazada."
+  }
  },
  "EMT-4": {
   "motivo": "La perla repetía la explicación.",
@@ -1870,8 +1890,17 @@
   ]
  },
  "DIE-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Truco de etiqueta: busca «fosf» en los ingredientes: fosfato, ácido fosfórico, polifosfato."
+  "motivo": "La perla repetía la explicación. A («eliminan todo el fósforo») y D (embutidos para ganar peso) eran absurdos; correcta era la más larga.",
+  "perla": "Truco de etiqueta: busca «fosf» en los ingredientes: fosfato, ácido fosfórico, polifosfato.",
+  "opciones": {
+   "A": "Basta con aumentar la dosis de quelante sin cambiar la dieta, porque fija también el fósforo de los aditivos",
+   "B": "Evitar procesados con aditivos de fósforo inorgánico (absorción casi total) y preferir fuentes vegetales (fitato)",
+   "D": "Restringir las proteínas a 0.6 g/kg/día, para bajar el fósforo sin afectar el estado nutricional"
+  },
+  "explicaciones": {
+   "A": "El fósforo de aditivos se absorbe casi por completo y satura al quelante; la dieta es un pilar del control.",
+   "D": "En hemodiálisis se requieren ≈1.0–1.2 g/kg/día de proteína; restringirla favorece la desnutrición."
+  }
  },
  "VXS-1": {
   "motivo": "La perla repetía la explicación.",
@@ -1889,8 +1918,19 @@
   ]
  },
  "ANT-4": {
-  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Mnemotecnia inventada («Dabigatrán Depende del riñón»); mejor dar las cifras. Fuente: Comprehensive Clinical Nephrology 7.ª ed., farmacología y riñón",
-  "perla": "Eliminación renal: dabigatrán ~80 %, edoxabán ~50 %, rivaroxabán ~35 %, apixabán ~27 %; este es el preferido en ERC avanzada."
+  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Mnemotecnia inventada («Dabigatrán Depende del riñón»); mejor dar las cifras. Fuente: Comprehensive Clinical Nephrology 7.ª ed., farmacología y riñón C, D y E eran absurdos («todos 90 %», «orden indistinto», «100 % hepático»); correcta era la más larga.",
+  "perla": "Eliminación renal: dabigatrán ~80 %, edoxabán ~50 %, rivaroxabán ~35 %, apixabán ~27 %; este es el preferido en ERC avanzada.",
+  "opciones": {
+   "B": "Dabigatrán (≈80%) > edoxabán (≈50%) > rivaroxabán (≈35%) > apixabán (≈27%); se prefiere el apixabán",
+   "C": "Rivaroxabán (≈80%) > dabigatrán > apixabán > edoxabán (≈27%); se prefiere edoxabán en la ERC avanzada",
+   "D": "Todos tienen cerca de 50% de eliminación renal, por lo que se eligen por interacciones y no por la TFG",
+   "E": "Todos se eliminan sobre todo por vía hepática (>70%), por lo que el ajuste por TFG es mínimo en ERC"
+  },
+  "explicaciones": {
+   "C": "El de mayor eliminación renal es el dabigatrán (≈80%) y el de menor, el apixabán (≈27%).",
+   "D": "La eliminación renal varía de ≈27% a ≈80% y determina la acumulación y la dosis.",
+   "E": "El dabigatrán es ≈80% renal; solo el apixabán depende poco del riñón."
+  }
  },
  "EHT-1": {
   "motivo": "La perla repetía la explicación.",
@@ -1901,7 +1941,7 @@
   ]
  },
  "EHT-2": {
-  "motivo": "La perla repetía la explicación. El 25% de la primera hora se calcula sobre la sistólica (ACC/AHA), no sobre la PAM como en JNC 7.",
+  "motivo": "La perla repetía la explicación. El 25% de la primera hora se calcula sobre la sistólica (ACC/AHA), no sobre la PAM como en JNC 7. La clave usa la sistólica; el enunciado destacaba la PAM. Se explicita la sistólica de 220 mmHg.",
   "perla": "Fármacos IV de elección en la emergencia: labetalol, nicardipino o clevidipino; nitroprusiato en casos selectos.",
   "referencias": [
    "Jones DW et al. Hypertension 2025;82:e212-e316 (AHA/ACC 2025)"
@@ -1911,7 +1951,8 @@
   },
   "explicaciones": {
    "A": "Con la excepción de situaciones específicas, el descenso agresivo de la TA en una emergencia hipertensiva compromete la autorregulación cerebral, coronaria y renal, y puede producir isquemia o infarto. Las guías AHA/ACC (2017, ratificado en 2025) recomiendan reducir la presión sistólica no más de 25% en la primera hora (de 220 a no menos de 165 mmHg), luego a menos de 160/100 mmHg en las siguientes 2 a 6 horas y, con cautela, a cifras normales en 24 a 48 horas. Las excepciones son la disección aórtica (presión sistólica menor de 120 mmHg en 20 minutos, con frecuencia cardiaca menor de 60), la preeclampsia grave y la eclampsia (menor de 160/110) y la crisis por feocromocitoma, y el infarto cerebral isquémico, donde se tolera una TA más alta. Ley anterior: JNC 7 expresaba el 25% sobre la PAM (aquí, cerca de 110 mmHg)."
-  }
+  },
+  "continuacion": "La paciente ingresa a terapia intensiva. Su TA es 220/110 mmHg: sistólica de 220 mmHg y PAM de 147 mmHg."
  },
  "TVR-4": {
   "motivo": "La perla repetía la explicación.",
@@ -1942,12 +1983,24 @@
   "perla": "Dato: en la ERPAR los quistes son de los colectores y casi siempre hay fibrosis hepática congénita."
  },
  "ARP-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: si se conocen las dos variantes de PKHD1, hay diagnóstico prenatal y preimplantación."
+  "motivo": "La perla repetía la explicación. D («riesgo nulo… siempre de novo») era absurdo; se reescribe plausible.",
+  "perla": "Dato: si se conocen las dos variantes de PKHD1, hay diagnóstico prenatal y preimplantación.",
+  "opciones": {
+   "D": "El riesgo es de 1-2%, como en las mutaciones de novo, porque ninguno de los padres tiene quistes renales"
+  },
+  "explicaciones": {
+   "D": "Los padres sanos de un hijo con ARPKD son portadores obligados: 25% por embarazo."
+  }
  },
  "PK2-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Criterio de exclusión: con antecedente familiar, ≥40 años con 0 o 1 quiste por ultrasonido descarta ERPAD."
+  "motivo": "La perla repetía la explicación. D («la hipertensión descarta… siempre normal») era absurdo; se reescribe con un umbral falso.",
+  "perla": "Criterio de exclusión: con antecedente familiar, ≥40 años con 0 o 1 quiste por ultrasonido descarta ERPAD.",
+  "opciones": {
+   "D": "No, porque entre los 30 y 39 años se requieren al menos 5 quistes en cada riñón, aun con antecedente familiar"
+  },
+  "explicaciones": {
+   "D": "Con antecedente familiar, de 15 a 39 años bastan ≥3 quistes en total (uni o bilaterales)."
+  }
  },
  "PK2-2": {
   "motivo": "La perla repetía la explicación.",
@@ -1958,8 +2011,14 @@
   "perla": "La clase de Mayo usa volumen renal ajustado a talla; la RM o TC son preferibles; el ultrasonido es menos preciso."
  },
  "PK2-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra HALT-PKD: meta estricta 95–110/60–75 mmHg entre 15 y 49 años con TFGe >60."
+  "motivo": "La perla repetía la explicación. A (meta 160/100 que «protege contra los quistes») era absurdo; se reescribe plausible.",
+  "perla": "Cifra HALT-PKD: meta estricta 95–110/60–75 mmHg entre 15 y 49 años con TFGe >60.",
+  "opciones": {
+   "A": "Betabloqueador con meta <140/90 mmHg, porque al bajar la frecuencia cardiaca frena el crecimiento de los quistes"
+  },
+  "explicaciones": {
+   "A": "Los betabloqueadores no son de primera línea ni frenan los quistes; HALT-PKD usó bloqueo del SRAA con meta 110/75."
+  }
  },
  "BAR-1": {
   "motivo": "La perla repetía la explicación.",
@@ -1974,8 +2033,16 @@
   "perla": "Dato: la relación proteína/creatinina en la orina matutina estima la proteinuria de 24 h en g/día."
  },
  "DGF-4": {
-  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): KDPI >85 % no 'es' un riñón de criterio expandido; la categoría ECD se retiró en 2014 al adoptar el KDPI y solo equivale de forma aproximada. Fuente: OPTN Kidney Allocation System 2014; Rao PS et al. Transplantation 2009;88:231",
-  "perla": "KDPI >85 % equivale aproximadamente al antiguo criterio expandido; dura menos, pero en mayores supera seguir en diálisis."
+  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): KDPI >85 % no 'es' un riñón de criterio expandido; la categoría ECD se retiró en 2014 al adoptar el KDPI y solo equivale de forma aproximada. Fuente: OPTN Kidney Allocation System 2014; Rao PS et al. Transplantation 2009;88:231 D («no tiene ningún efecto») se descalificaba solo; correcta era la más larga.",
+  "perla": "KDPI >85 % equivale aproximadamente al antiguo criterio expandido; dura menos, pero en mayores supera seguir en diálisis.",
+  "opciones": {
+   "C": "Edad, talla, peso, etnia, HTA, diabetes, causa de muerte, creatinina, VHC y DCD; la perfusión en máquina reduce la DGF",
+   "D": "Edad, sexo, región geográfica e isquemia fría del donante; la perfusión en máquina solo sirve con KDPI <35%",
+   "A": "Grupo sanguíneo y número de incompatibilidades HLA del receptor; la perfusión en máquina empeora la función del injerto"
+  },
+  "explicaciones": {
+   "D": "El KDPI no incluye sexo, región ni isquemia fría, y la perfusión en máquina beneficia más a los riñones de KDPI alto."
+  }
  },
  "KTV-2": {
   "motivo": "La perla repetía la explicación. ISPD 2020: Kt/V 1.7 es indicador de calidad; no se aumenta la dosis solo por la cifra. Se reescriben clave, perla y opción E (longitud).",
@@ -2536,8 +2603,14 @@
   "perla": "Trampa: antes de hierro o AEE busca sangrado oculto, déficit de B12/folato e hiperparatiroidismo grave."
  },
  "ANE-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato TREAT: darbepoetina con meta de Hb 13 duplicó el riesgo de ictus."
+  "motivo": "La perla repetía la explicación. Distractor B («riesgo cardiovascular universal») se descalificaba solo; ahora es hierro proactivo con umbral excesivo.",
+  "perla": "Dato TREAT: darbepoetina con meta de Hb 13 duplicó el riesgo de ictus.",
+  "opciones": {
+   "B": "Seguir con hierro IV proactivo hasta ferritina >1,000 ng/mL antes de un ESA, como en el ensayo PIVOTAL"
+  },
+  "explicaciones": {
+   "B": "En PIVOTAL el hierro proactivo se suspendía con ferritina >700 ng/mL o TSAT ≥40 %; no sustituye al ESA con Hb de 9."
+  }
  },
  "ANE-3": {
   "motivo": "La perla repetía la explicación.",
@@ -2650,8 +2723,15 @@
   "perla": "Trampa: en el anciano frágil, la diálisis puede acelerar la pérdida funcional tras su inicio."
  },
  "AKI-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Meta: PAM ≥65 mmHg en choque séptico; en hipertensos crónicos, una PAM más alta puede bajar la LRA."
+  "motivo": "La perla repetía la explicación. B («protege el riñón») era autodescalificador; correcta era la más larga.",
+  "perla": "Meta: PAM ≥65 mmHg en choque séptico; en hipertensos crónicos, una PAM más alta puede bajar la LRA.",
+  "opciones": {
+   "A": "Cristaloides balanceados guiados por respuesta, sin almidón; norepinefrina con PAM ≥65 y vasopresina adyuvante",
+   "B": "Solo solución salina 0.9%, que tuvo menos LRA que los balanceados en los ensayos BaSICS y PLUS"
+  },
+  "explicaciones": {
+   "B": "BaSICS y PLUS no mostraron diferencias; SMART favoreció a los balanceados (menos MAKE30), sobre todo en sepsis."
+  }
  },
  "SEA-1": {
   "motivo": "La perla repetía la explicación.",
@@ -4518,7 +4598,17 @@
  "TMS-4": {
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (onconefrología: microangiopatía por fármacos)"
-  ]
+  ],
+  "opciones": {
+   "B": "Reiniciar gemcitabina con vigilancia semanal de hemoglobina, plaquetas y LDH, y suspenderla si hay recaída",
+   "E": "Reexponer a gemcitabina a la mitad de la dosis, lo que evita la recurrencia de la microangiopatía",
+   "C": "No reexponer a gemcitabina; otro esquema, bloqueo del SRAA y vigilancia renal por riesgo de ERC residual"
+  },
+  "explicaciones": {
+   "B": "La MAT puede recurrir con daño renal irreversible antes de detectarse; no se reexpone.",
+   "E": "Reducir la dosis no evita la recurrencia de la MAT por gemcitabina."
+  },
+  "motivo": "B («sin riesgo de recurrencia») y E («el riesgo desaparece») eran absurdos; se reescriben plausibles."
  },
  "HVN-3": {
   "referencias": [
@@ -4810,7 +4900,18 @@
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (onconefrología: nefrotoxicidad de antineoplásicos)",
    "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117"
-  ]
+  ],
+  "opciones": {
+   "A": "Alta a primer nivel con creatinina anual, porque la lesión por cisplatino deja de progresar al suspender el fármaco",
+   "B": "Suplementar magnesio oral como única medida, porque la TFGe de 48 ya es estable y no requiere más control por nefrología",
+   "D": "Biopsia renal de rutina para estadificar la fibrosis por cisplatino antes de decidir el seguimiento"
+  },
+  "explicaciones": {
+   "A": "Tras LRA por cisplatino puede quedar ERC progresiva y tubulopatía; se necesita más que creatinina anual.",
+   "B": "Reponer magnesio no basta: la ERC G3a exige vigilar albuminuria, TA y fármacos.",
+   "D": "La biopsia no cambia el manejo de una ERC estable de causa conocida."
+  },
+  "motivo": "A, B y D eran absurdos («siempre se resuelve», diálisis o trasplante urgente con TFGe 48); se reescriben."
  },
  "VEG-1": {
   "referencias": [
@@ -4919,7 +5020,14 @@
   "referencias": [
    "Singer P et al. Clin Nutr 2023;42:1671-1689 (ESPEN UCI)",
    "KDIGO AKI 2012. Kidney Int Suppl 2012;2:1"
-  ]
+  ],
+  "opciones": {
+   "C": "Evitar la parenteral durante toda la estancia en UCI, porque EPaNIC mostró más infecciones con cualquier inicio"
+  },
+  "explicaciones": {
+   "C": "EPaNIC comparó inicio temprano frente a tardío (día 8); la parenteral tardía sigue indicada si la enteral no alcanza metas."
+  },
+  "motivo": "C («nunca… en toda circunstancia») era absurdo; ahora malinterpreta EPaNIC."
  },
  "DIE-2": {
   "referencias": [
@@ -5146,7 +5254,19 @@
   "continuacion": "Se optimiza el soporte (lisinopril 40 mg, dapagliflozina, TA 118/74, sodio <2 g/día) y se decide añadir a la vez terapia dirigida a la IgAN. La proteinuria es de 1.2 g/24 h con TFGe 68 mL/min/1.73 m². Sin hematuria macroscópica activa, semilunas ni síndrome nefrótico. El paciente tiene alto riesgo de progresión.",
   "enunciado": "¿Qué terapia dirigida a la IgAN tiene mayor sustento actual?",
   "perla": "IgAN en riesgo (≥0.5 g/d): budesonida dirigida (Nefecon) 16 mg/d × 9 m junto con el soporte; sparsentan reemplaza RASi; GC sistémicos dosis reducida si no hay acceso. MMF solo en chinos; RTX negativo.",
-  "motivo": "Continuidad con IGA-2 (KDIGO 2025: tratamiento simultáneo): la continuación ya no dice '6 meses de soporte' antes de inmunomodular."
+  "motivo": "Continuidad con IGA-2 (KDIGO 2025: tratamiento simultáneo): la continuación ya no dice '6 meses de soporte' antes de inmunomodular. Distractores A–D se descalificaban solos («carece de evidencia», «no mostró beneficio»); se reescriben plausibles pero incorrectos.",
+  "opciones": {
+   "A": "Ciclofosfamida oral seguida de azatioprina, como en el esquema de Ballardie para la IgAN con proteinuria persistente y TFGe estable",
+   "B": "Rituximab en esquema de inducción, para depletar las células B productoras de IgA1 deficiente en galactosa",
+   "C": "Azatioprina más prednisona prolongada, por su beneficio renal adicional frente a los glucocorticoides solos",
+   "D": "Micofenolato como ahorrador de esteroides, con eficacia demostrada en ensayos aleatorizados de población europea"
+  },
+  "explicaciones": {
+   "A": "El esquema de Ballardie se probó en IgAN con deterioro rápido; KDIGO reserva la ciclofosfamida a la forma rápidamente progresiva.",
+   "B": "El rituximab no redujo la proteinuria ni los anticuerpos contra IgA1 en el único ensayo aleatorizado en IgAN.",
+   "C": "Añadir azatioprina a los glucocorticoides no mejoró los desenlaces renales y sí aumentó los efectos adversos.",
+   "D": "El beneficio del micofenolato se vio en población china (MAIN); en ensayos europeos y norteamericanos fue negativo."
+  }
  },
  "ECO-3": {
   "opciones": {
@@ -5231,5 +5351,210 @@
    "Noris M, Ruggenenti PL, Remuzzi G. Thrombotic Microangiopathies, Including Hemolytic Uremic Syndrome. En: Comprehensive Clinical Nephrology, 7.ª ed., 2023, cap. 30, pp. 350-362"
   ],
   "motivo": "La donación de vivo relacionado no es contraindicación absoluta: se acepta si se descarta en el donador la variante del receptor (KDIGO 2017)."
+ },
+ "FSJ-2": {
+  "caso": "Paciente con diabetes tipo 1 e hiperfiltración que inicia un iSGLT2 y su TFGe baja 4 mL/min a las 2 semanas.",
+  "opciones": {
+   "A": "Vasodilatación directa de la eferente"
+  },
+  "explicaciones": {
+   "A": "En DM1 con hiperfiltración domina la constricción aferente. Matiz: en DM2 el ensayo RED sugiere vasodilatación eferente.",
+   "C": "Correcto. En DM1, menos reabsorción proximal de Na lleva más NaCl a la mácula densa; la adenosina (A1) contrae la aferente y baja la presión glomerular."
+  },
+  "referencias": [
+   "Bailey MA, Unwin RJ. Renal Physiology. En: Comprehensive Clinical Nephrology, 7.ª ed., 2023, cap. 2",
+   "Ellison DH. Disorders of Extracellular Volume. En: Comprehensive Clinical Nephrology, 7.ª ed., 2023, cap. 8",
+   "van Bommel EJM et al. Kidney Int 2020;97:202 (RED: dapagliflozina en DM2)"
+  ],
+  "motivo": "Distractor A era el mecanismo descrito en DM2 (RED); caso pasa a DM1 con hiperfiltración y se añade matiz DM2."
+ },
+ "TLS-2": {
+  "opciones": {
+   "C": "Infusión continua de calcio IV hasta normalizar el calcio de 6.6 mg/dL, como medida principal del síndrome de lisis",
+   "D": "SLT clínico: calcio IV por las T picudas, insulina-glucosa y salbutamol, sin reponer la hipocalcemia, y valorar TRR precoz"
+  },
+  "explicaciones": {
+   "C": "Normalizar el calcio en hipocalcemia asintomática precipita fosfato de calcio; el calcio IV aquí solo se da para proteger el miocardio.",
+   "D": "Cumple SLT de laboratorio (K ≥6, P ≥4.5, Ca ≤7) y creatinina ≥1.5 × LSN: SLT clínico (Cairo-Bishop). Las T picudas son cambio ECG de hiperpotasemia: gluconato de calcio IV para estabilizar la membrana (UKKA), más insulina con glucosa y salbutamol. La hipocalcemia asintomática no se repone hasta normalizar, porque precipita fosfato de calcio; se limita el fósforo (ligadores sin calcio) y se sigue hidratando, con ECG y laboratorios cada 4–6 h. Con oliguria (0.4 mL/kg/h) y K y P altos, se avisa a nefrología y se valora TRR precoz."
+  },
+  "perla": "Lisis tumoral: no reponer la hipocalcemia asintomática. Calcio IV si el ECG muestra hiperpotasemia, o si hay tetania o arritmia.",
+  "referencias": [
+   "Cairo MS, Bishop M. Br J Haematol 2004;127:3",
+   "Comprehensive Clinical Nephrology (cap. Onconefrología)",
+   "UK Kidney Association. Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults, 2023"
+  ],
+  "motivo": "T picudas son cambio ECG de hiperpotasemia: calcio IV indicado (UKKA); se añade valorar TRR precoz por oliguria con K y P altos."
+ },
+ "DMG-3": {
+  "opciones": {
+   "A": "Son preferibles al iSGLT2 como primer fármaco renoprotector en la DM2 con albuminuria, según KDIGO 2022",
+   "B": "FLOW: semaglutida oral 14 mg redujo el compuesto renal en DM2 con ERC, aunque sin efecto cardiovascular"
+  },
+  "explicaciones": {
+   "A": "KDIGO 2022 pone al iSGLT2 (con metformina) en primera línea; el GLP-1 RA se añade si no se alcanza la meta.",
+   "B": "FLOW usó semaglutida subcutánea 1 mg semanal y además redujo eventos cardiovasculares y la mortalidad."
+  },
+  "motivo": "Distractores A y B eran absurdos o autodescalificadores; se reescriben con errores verificables (KDIGO 2022, FLOW)."
+ },
+ "CFD-1": {
+  "opciones": {
+   "A": "Su desenlace primario fue un compuesto renal duro a 2 años, que se redujo cerca de 30% con el inicio combinado",
+   "B": "La albuminuria bajó ≈52% con la combinación, efecto debido casi todo a la empagliflozina, con aporte marginal de finerenona",
+   "D": "El efecto aditivo fue solo transitorio: a los 180 días la albuminuria era igual que con cada fármaco por separado"
+  },
+  "explicaciones": {
+   "A": "El desenlace primario fue el cambio de la albuminuria a 180 días (sustituto), no eventos renales duros.",
+   "B": "Cada fármaco aportó de forma similar: la combinación superó 29% a la finerenona y 32% a la empagliflozina.",
+   "D": "La ventaja aditiva se mantuvo al día 180, que era el momento del desenlace primario."
+  },
+  "motivo": "Distractores A, B y D eran absurdos («elimina el riesgo», «mortalidad a la mitad»); se reescriben plausibles e incorrectos."
+ },
+ "FRD-1": {
+  "opciones": {
+   "A": "FHN Daily: 6 sesiones por semana mejoraron muerte/masa VI y muerte/calidad de vida física, con más eventos del acceso",
+   "C": "Su desenlace primario fue la mortalidad total, que bajó de forma significativa al año de seguimiento en el centro",
+   "D": "Mejoró la masa ventricular izquierda sin cambio en la calidad de vida física, con menos intervenciones del acceso vascular"
+  },
+  "explicaciones": {
+   "C": "Los coprimarios fueron compuestos (muerte o masa VI; muerte o calidad de vida física), no la mortalidad sola.",
+   "D": "Mejoraron ambos coprimarios, incluida la calidad de vida física, y hubo más intervenciones sobre el acceso."
+  },
+  "motivo": "Correcta era la más larga; distractores C y D eran absurdos («mortalidad a la mitad», «ningún beneficio»)."
+ },
+ "HNS-1": {
+  "opciones": {
+   "A": "Diabetes insípida central parcial, que se confirma con desmopresina",
+   "E": "Diuresis de urea: pierde agua libre de electrolitos pese a Uosm alta"
+  },
+  "explicaciones": {
+   "A": "Con Uosm de 640 hay ADH actuando.",
+   "C": "Con Uosm de 640 la respuesta a la ADH está conservada.",
+   "E": "Correcto. La urea de la dieta hiperproteica genera diuresis osmótica. Con Na + K urinario de 40, mucho menor que el sodio sérico, el aclaramiento de agua libre de electrolitos es positivo y el sodio sube, aunque la Uosm sea alta."
+  },
+  "motivo": "A citaba un ictus ausente del caso; explicaciones decían Uosm 690 y Na+K 39 (caso: 640 y 40); correcta era la más larga."
+ },
+ "ADK-3": {
+  "explicaciones": {
+   "E": "Las variantes de REN causan ADTKD-REN, con baja producción de renina y angiotensina II: anemia leve en la infancia, tendencia a hipotensión, hiperpotasemia leve y episodios de LRA por deshidratación, con hiperuricemia posterior y ERC. ADTKD-MUC1 (mucina-1, por duplicación de citosina en la región VNTR, difícil de detectar con secuenciación estándar) presenta ERC lenta con hiperuricemia y gota mínima o ausente; ADTKD-UMOD presenta gota de inicio temprano; ADTKD-HNF1B se asocia a quistes renales, diabetes, anomalías genitourinarias e hipomagnesemia; SEC61A1 es una causa rara."
+  },
+  "motivo": "Errata: «hipoproteinemia de renina» → «baja producción de renina»."
+ },
+ "TX-DON-2": {
+  "opciones": {
+   "A": "Perfusión hipotérmica con máquina en lugar de almacenamiento estático, sobre todo con isquemia fría prolongada"
+  },
+  "explicaciones": {
+   "B": "La furosemida y el manitol no previenen la DGF con evidencia sólida; la expansión de volumen adecuada sí es importante."
+  },
+  "motivo": "Errata «Furosemide» → «furosemida»; además la correcta era la más larga."
+ },
+ "EPA-3": {
+  "opciones": {
+   "D": "El sexo femenino, que duplica el riesgo de progresión",
+   "E": "La causa séptica, más que la falta de recuperación"
+  },
+  "explicaciones": {
+   "D": "El sexo no figura entre los factores principales de ERC tras LRA.",
+   "E": "La causa pesa menos que la recuperación incompleta, el predictor más fuerte."
+  },
+  "motivo": "D y E eran absurdos («la sepsis protege», «elimina el riesgo»); se reescriben plausibles."
+ },
+ "ANT-1": {
+  "opciones": {
+   "A": "Decisión compartida: warfarina o apixabán son razonables con evidencia limitada; cierre de orejuela si se contraindican",
+   "B": "No anticoagular, porque en RENAL-AF el apixabán causó más ictus que la warfarina en hemodiálisis"
+  },
+  "explicaciones": {
+   "B": "RENAL-AF fue pequeño y sin poder; ictus y sangrado fueron similares. La diálisis no contraindica anticoagular."
+  },
+  "motivo": "B («no anticoagular nunca») era absurdo; correcta era la más larga."
+ },
+ "COL-4": {
+  "opciones": {
+   "B": "La mejoría es solo hemodinámica por el bloqueo del SRAA; la lesión podocitaria no cambia al retirar el fármaco",
+   "E": "La remisión al retirar el agente también es la regla en la colapsante idiopática, sin inmunosupresión"
+  },
+  "explicaciones": {
+   "B": "Retirar el bisfosfonato es la medida principal y permite la remisión de la lesión podocitaria.",
+   "E": "La colapsante idiopática responde poco y progresa; la remisión al retirar el agente es propia de las secundarias."
+  },
+  "motivo": "B y E («siempre progresa», «nunca remite») se descalificaban solos; se reescriben plausibles."
+ },
+ "CRT-3": {
+  "opciones": {
+   "A": "Carga completa; mantenimiento ajustado a una TFG de 25–50 mL/min, como el aclaramiento de la TRRC",
+   "E": "Dar el doble de la dosis habitual, porque la TRRC depura más que un riñón con función normal"
+  },
+  "explicaciones": {
+   "E": "La TRRC equivale a una TFG de 25–50 mL/min; duplicar la dosis expone a neurotoxicidad."
+  },
+  "motivo": "E («triplicar siempre») era absurdo; correcta era la más larga."
+ },
+ "DGF-2": {
+  "opciones": {
+   "C": "Eco-Doppler y biopsia solo si la oliguria persiste más de 4 semanas, para no interferir con la recuperación"
+  },
+  "explicaciones": {
+   "C": "Esperar semanas retrasa el diagnóstico de rechazo; la biopsia se indica si no recupera a los 5–7 días."
+  },
+  "motivo": "C («siempre se resuelve sola») era absurdo; se reescribe plausible."
+ },
+ "EKD-3": {
+  "opciones": {
+   "B": "Acidosis láctica por metformina: suspender la metformina y reanudar la empagliflozina sin otras medidas de vigilancia",
+   "C": "Cetoacidosis aún activa: reiniciar insulina IV y bicarbonato hasta normalizar el HCO₃ de 18 mEq/L en esta paciente"
+  },
+  "explicaciones": {
+   "B": "La brecha se cierra con BHB normal; no hay datos de acidosis láctica y el iSGLT2 no se reanuda sin plan.",
+   "C": "Con BHB 0.5 y glucosa 160 la cetoacidosis se resolvió; el HCO₃ bajo residual es por hipercloremia."
+  },
+  "motivo": "B y C eran absurdos («protege contra la acidosis», «contraindica para siempre»); se reescriben plausibles."
+ },
+ "HLA-3": {
+  "opciones": {
+   "B": "Baja los DSA (recambio/IVIG, anti-CD20 o imlifidase), con más riesgo de ABMR e infección que la donación cruzada",
+   "E": "Si el cross-match se negativiza, el riesgo de ABMR iguala al de un receptor no sensibilizado"
+  },
+  "explicaciones": {
+   "E": "Aun con cross-match negativo los DSA pueden rebotar; el riesgo de ABMR sigue siendo alto."
+  },
+  "motivo": "E («garantiza ausencia de ABMR») era absurdo; correcta era la más larga."
+ },
+ "HMG-3": {
+  "opciones": {
+   "A": "Las variantes heterocigotas de COL4A3/4 pueden progresar: IECA/ARA-II ± iSGLT2, seguimiento y consejo genético",
+   "B": "Ciclosporina para reducir la proteinuria, como se usaba en el síndrome de Alport en la infancia",
+   "E": "Se trata como membrana basal delgada benigna: solo control anual de la hematuria, sin nefroprotección"
+  },
+  "explicaciones": {
+   "B": "La ciclosporina es nefrotóxica y ya no se recomienda en las nefropatías por colágeno IV.",
+   "E": "Con proteinuria, hipertensión y GEFS secundaria hay riesgo de progresión y está indicada la nefroprotección."
+  },
+  "motivo": "B y E eran absurdos («en todos los casos», «siempre benigna»); correcta era la más larga."
+ },
+ "MNB-4": {
+  "opciones": {
+   "A": "Cambiar el micofenolato a tacrolimus solo al confirmar el embarazo, sin periodo previo de estabilidad",
+   "E": "≥6 meses de quiescencia; cambiar a azatioprina antes de concebir, seguir hidroxicloroquina, retirar IECA y dar AAS"
+  },
+  "explicaciones": {
+   "A": "El micofenolato se cambia antes de concebir y se observa estabilidad 3–6 meses; al confirmar el embarazo ya hubo exposición."
+  },
+  "motivo": "A («el micofenolato protege») era absurdo; correcta era la más larga."
+ },
+ "PDE-3": {
+  "opciones": {
+   "D": "Metildopa como única opción, y solo cuando la TA supere 170/110 mmHg en dos tomas separadas"
+  },
+  "explicaciones": {
+   "D": "Una TA ≥160/110 ya es grave y exige tratamiento; labetalol y nifedipino son de primera línea."
+  },
+  "motivo": "D («siempre transitoria y benigna») era absurdo; se reescribe plausible."
+ },
+ "PIGN-3": {
+  "opciones": {
+   "B": "Solo IECA y observación, porque la C3GN con C3Nef suele remitir sin inmunosupresión"
+  },
+  "motivo": "B («benigna, casi siempre remite») era autodescalificador; se reescribe plausible."
  }
 }
