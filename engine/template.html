@@ -2073,7 +2073,7 @@ function guardiaList(n=20,temas){const out=[],have=new Set();const add=q=>{if(q&
  const due=()=>dueList().map(QG).filter(q=>q&&!q.vf);const fresh=q=>!GS[q.id]&&!have.has(q.id)&&(!q.serie_id||q.orden===1);
  if(!temas&&lowA()){interleave(due().slice(0,40)).slice(0,n).forEach(add);if(!out.length)todayFails().map(QG).filter(q=>q&&!q.vf).slice(0,n).forEach(add);
   /* sin vencidas ni fallos: recordadas de examen ya vistas (las que más pronto vencen), nunca una guardia vacía */
-  if(out.length<Math.min(n,8))gsIds().map(id=>[QG(id),GS[id]]).filter(([q,r])=>q&&!q.vf&&isRecall(q)&&(!q.serie_id||q.orden===1)).sort((x,y)=>(x[1].due||0)-(y[1].due||0)).slice(0,n).forEach(([q])=>addS(q));
+  if(out.length<Math.min(n,8))gsIds().map(id=>[QG(id),GS[id]]).filter(([q,r])=>q&&!q.vf&&isRecall(q)&&(!q.serie_id||q.orden===1)).sort((x,y)=>(x[1].due||0)-(y[1].due||0)).slice(0,n).forEach(([q])=>add(q));
   if(!out.length)Object.values(TB).filter(q=>isRecall(q)&&!q.vf&&(!q.serie_id||q.orden===1)).sort((x,y)=>(y.peso||0)-(x.peso||0)).slice(0,Math.min(n,8)).forEach(addS);return out}
  if(!temas){const D=diaHoy();const nq=Math.max(6,Math.min(n,(D.per||0)-(D.nw||0)));interleave(due().slice(0,30)).slice(0,n-nq).forEach(add);const cap=out.length+Math.ceil(nq/2);
   Object.values(TB).filter(q=>isRecall(q)&&fresh(q)).map(q=>[q,(q.peso||0)+Math.random()*30]).sort((a,b)=>b[1]-a[1]).forEach(([q])=>{if(out.length<cap&&fresh(q))addS(q)})}
