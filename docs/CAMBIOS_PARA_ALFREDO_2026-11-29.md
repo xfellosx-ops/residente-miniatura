@@ -117,3 +117,41 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 ## Para confirmar en el texto original (fuentes bloqueadas en esta sesión)
 
 - IGA-2 (redacción KDIGO 2025), KTV-2 (ISPD 2020), MTJ-2 (KDIGO 2017 SHUa), CPL-2 (duración en infección del sitio de salida, ISPD 2023).
+
+## 5. Segunda revisión (ronda 7, mismo día)
+
+- **FSJ-2** (cambia respuesta u opciones): Distractor A era el mecanismo descrito en DM2 (RED); caso pasa a DM1 con hiperfiltración y se añade matiz DM2.
+- **TLS-2** (cambia respuesta u opciones): T picudas son cambio ECG de hiperpotasemia: calcio IV indicado (UKKA); se añade valorar TRR precoz por oliguria con K y P altos.
+- **IGA-3** (cambia respuesta u opciones): Distractores A–D se descalificaban solos («carece de evidencia», «no mostró beneficio»); se reescriben plausibles pero incorrectos.
+- **ANE-2** (cambia respuesta u opciones): Distractor B («riesgo cardiovascular universal») se descalificaba solo; ahora es hierro proactivo con umbral excesivo.
+- **DMG-3** (cambia respuesta u opciones): Distractores A y B eran absurdos o autodescalificadores; se reescriben con errores verificables (KDIGO 2022, FLOW).
+- **CFD-1** (cambia respuesta u opciones): Distractores A, B y D eran absurdos («elimina el riesgo», «mortalidad a la mitad»); se reescriben plausibles e incorrectos.
+- **FRD-1** (cambia respuesta u opciones): Correcta era la más larga; distractores C y D eran absurdos («mortalidad a la mitad», «ningún beneficio»).
+- **HNS-1** (cambia respuesta u opciones): A citaba un ictus ausente del caso; explicaciones decían Uosm 690 y Na+K 39 (caso: 640 y 40); correcta era la más larga.
+- **EHT-2**: La clave usa la sistólica; el enunciado destacaba la PAM. Se explicita la sistólica de 220 mmHg.
+- **ADK-3**: Errata: «hipoproteinemia de renina» → «baja producción de renina».
+- **TX-DON-2** (cambia respuesta u opciones): Errata «Furosemide» → «furosemida»; además la correcta era la más larga.
+- **EPA-3** (cambia respuesta u opciones): D y E eran absurdos («la sepsis protege», «elimina el riesgo»); se reescriben plausibles.
+- **TX-CMV-1** (cambia respuesta u opciones): C («protege contra CMV como valganciclovir») era autodescalificador y su explicación subestimaba al valaciclovir en riñón; se cambia a aciclovir.
+- **MN-3** (cambia respuesta u opciones): B («en todos los casos») y C («protege igual») eran autodescalificadores; se reescriben plausibles.
+- **AKI-2** (cambia respuesta u opciones): B («protege el riñón») era autodescalificador; correcta era la más larga.
+- **AKN-3** (cambia respuesta u opciones): C («nunca… en toda circunstancia») era absurdo; ahora malinterpreta EPaNIC.
+- **ANT-1** (cambia respuesta u opciones): B («no anticoagular nunca») era absurdo; correcta era la más larga.
+- **ANT-4** (cambia respuesta u opciones): C, D y E eran absurdos («todos 90 %», «orden indistinto», «100 % hepático»); correcta era la más larga.
+- **ARP-3** (cambia respuesta u opciones): D («riesgo nulo… siempre de novo») era absurdo; se reescribe plausible.
+- **COL-4** (cambia respuesta u opciones): B y E («siempre progresa», «nunca remite») se descalificaban solos; se reescriben plausibles.
+- **CRT-3** (cambia respuesta u opciones): E («triplicar siempre») era absurdo; correcta era la más larga.
+- **CSP-4** (cambia respuesta u opciones): A, B y D eran absurdos («siempre se resuelve», diálisis o trasplante urgente con TFGe 48); se reescriben.
+- **DGF-2** (cambia respuesta u opciones): C («siempre se resuelve sola») era absurdo; se reescribe plausible.
+- **DGF-4** (cambia respuesta u opciones): D («no tiene ningún efecto») se descalificaba solo; correcta era la más larga.
+- **DIE-1** (cambia respuesta u opciones): A («eliminan todo el fósforo») y D (embutidos para ganar peso) eran absurdos; correcta era la más larga.
+- **EKD-3** (cambia respuesta u opciones): B y C eran absurdos («protege contra la acidosis», «contraindica para siempre»); se reescriben plausibles.
+- **EMT-1** (cambia respuesta u opciones): E («sin ningún cambio») era trivialmente falso; ahora el error es el momento del cambio de micofenolato. Correcta era la más larga.
+- **HLA-3** (cambia respuesta u opciones): E («garantiza ausencia de ABMR») era absurdo; correcta era la más larga.
+- **HMG-3** (cambia respuesta u opciones): B y E eran absurdos («en todos los casos», «siempre benigna»); correcta era la más larga.
+- **MNB-4** (cambia respuesta u opciones): A («el micofenolato protege») era absurdo; correcta era la más larga.
+- **PDE-3** (cambia respuesta u opciones): D («siempre transitoria y benigna») era absurdo; se reescribe plausible.
+- **PIGN-3** (cambia respuesta u opciones): B («benigna, casi siempre remite») era autodescalificador; se reescribe plausible.
+- **PK2-1** (cambia respuesta u opciones): D («la hipertensión descarta… siempre normal») era absurdo; se reescribe con un umbral falso.
+- **PK2-4** (cambia respuesta u opciones): A (meta 160/100 que «protege contra los quistes») era absurdo; se reescribe plausible.
+- **TMS-4** (cambia respuesta u opciones): B («sin riesgo de recurrencia») y E («el riesgo desaparece») eran absurdos; se reescriben plausibles.
