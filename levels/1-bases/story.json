@@ -139,8 +139,8 @@
    "color": "#8D6E63"
   },
   "hemo": {
-   "name": "Director de Hemo-Eterna",
-   "role": "Villano corporativo",
+   "name": "Director Ceniza",
+   "role": "Director de Hemo-Eterna",
    "color": "#1A1A2E"
   }
  },
@@ -162,20 +162,16 @@
    "nurse": false,
    "intro": [
     [
-     "Marisol",
-     "Firmé. Le doy un riñón a mi hermana Ana. Si el mío no sirve, ella no tiene otro."
+     "Narrador",
+     "Hace diez años. Cama 4. Una muchacha de 24 duerme bajo una lámpara amarilla."
     ],
     [
-     "Dr. J.",
-     "No la voy a operar a ciegas. El simulador copió su riñón. Tú entras en la copia."
+     "Narrador",
+     "El monitor dibuja una línea plana. Ya nadie corre."
     ],
     [
-     "Tú",
-     "¿Una copia? Deme el caso real, doctor. Leo rápido y cierro rápido."
-    ],
-    [
-     "Sabio Brenn",
-     "Soy Brenn. Vivo aquí dentro. Lo sano primero: el riñón se construye tres veces."
+     "Narrador",
+     "Una mano escribe una hoja de indicaciones. La letra no se alcanza a leer."
     ]
    ],
    "npcs": [
@@ -245,23 +241,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "radio",
+     "specialty": "Radiología",
      "serie": "FSJ-1",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Hugo Contraste",
        "Mi caso: Hemodinámica glomerular y fármacos"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -269,23 +265,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "hema",
-     "specialty": "Hematología",
+     "cast": "gine",
+     "specialty": "Ginecología",
      "serie": "FSJ-3",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
       ],
       [
-       "Dra. Sara Esquistocito",
+       "Dra. Lucía Bravo",
        "Mi caso: Túbulo proximal: transporte"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
       ]
      ],
      "questionTopics": [],
@@ -371,6 +367,23 @@
    ],
    "cutscenes": [
     {
+     "trigger": "enter",
+     "lines": [
+      [
+       "Marisol",
+       "Firmé. Le doy un riñón a mi hermana Ana. Si el mío no sirve, ella no tiene otro."
+      ],
+      [
+       "Dr. J.",
+       "No la voy a operar a ciegas. El simulador copió su riñón. Tú entras en la copia."
+      ],
+      [
+       "Sabio Brenn",
+       "Soy Brenn. Vivo aquí dentro. Lo sano primero: el riñón se construye tres veces."
+      ]
+     ]
+    },
+    {
      "trigger": "exit",
      "lines": [
       [
@@ -380,7 +393,37 @@
      ]
     }
    ],
-   "card": "Metanefros = riñón definitivo. Yema ureteral → sistema colector; mesénquima metanéfrico → nefrona. Nefrogénesis termina en la semana 34–36."
+   "card": "Metanefros = riñón definitivo. Yema ureteral → sistema colector; mesénquima metanéfrico → nefrona. Nefrogénesis termina en la semana 34–36.",
+   "decision": {
+    "id": "1-arranque",
+    "when": "enter",
+    "prompt": [
+     [
+      "Dr. J.",
+      "…¿Residente? Hoy. Cámara de Miniaturización. Hoy entras tú."
+     ]
+    ],
+    "options": [
+     {
+      "label": "Deme el caso real. Leo rápido y cierro rápido.",
+      "lines": [
+       [
+        "Dr. J.",
+        "Rápido. Así leía yo. Primero, un simulador."
+       ]
+      ]
+     },
+     {
+      "label": "¿Doctor? ¿Qué cama era esa?",
+      "lines": [
+       [
+        "Dr. J.",
+        "Ninguna. Un recuerdo viejo. …Al caso, residente."
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "z2",
@@ -458,7 +501,7 @@
      "intro": [
       [
        "Dra. Sístole Ruiz",
-       "El riñón solo obedece al corazón. ¿O crees que se regula solo?"
+       "Sístole Ruiz, R2 de cardio. El riñón obedece al corazón. ¿O crees que se regula solo?"
       ]
      ],
      "defeat": [
@@ -492,23 +535,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "onco",
+     "specialty": "Oncología",
      "serie": "FSJ-2",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Mitosis Lara",
        "Mi caso: iSGLT2 y retroalimentación tubuloglomerular"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -806,7 +849,7 @@
    ],
    [
     "Dr. J.",
-    "Aferente cerrada y eferente abierta a la vez. Piensa qué le pasa a la TFG."
+    "Marisol firmó con pluma prestada. Le temblaba la mano. Que no tiemble por nosotros."
    ]
   ],
   "outro": [

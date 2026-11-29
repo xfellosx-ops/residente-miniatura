@@ -30,7 +30,7 @@ CAST = {
  "nutri": ("Lic. Maíz Balance", "Nutrióloga renal", "#27AE60"), "gen": ("Dra. Alelo Vargas", "Residente de Genética", "#16A085"),
  "aine": ("AINE", "Nefrotóxico", "#E67E22"), "contraste": ("Contraste", "Nefrotóxico", "#34495E"),
  "genta": ("Aminoglucósido", "Nefrotóxico", "#9B59B6"), "tacro": ("Calcineurínico", "Nefrotóxico", "#8D6E63"),
- "hemo": ("Director de Hemo-Eterna", "Villano corporativo", "#1A1A2E"),
+ "hemo": ("Director Ceniza", "Director de Hemo-Eterna", "#1A1A2E"),
 }
 
 # frases de los entrenadores automáticos: cada especialidad cree saber más nefrología que tú (y lo admite al perder)
@@ -84,8 +84,13 @@ RETO = {
            ("Hemoptisis: puro pulmón.", "Pulmón-riñón: buscar ANCA y anti-MBG. Bien."),
            ("Hipercapnia crónica sin compensación renal.", "El riñón sí compensa. Me ganaste.")],
 }
-EXTRA_CAST = ["mi", "uti", "urg", "cardio", "endo", "infecto", "cx", "geria", "hema", "pato", "radio", "onco", "gine", "uro", "pedia", "neumo"]
+# Carmen Triaje (urg), Max Presor (uti), Sístole Ruiz (cardio) y Ernesto Holístico (mi) tienen arco propio en las specs:
+# no se usan como entrenadores automáticos para que sus apariciones sigan una historia.
+EXTRA_CAST = ["endo", "infecto", "cx", "geria", "hema", "pato", "radio", "onco", "gine", "uro", "pedia", "neumo"]
 def L(pairs): return [list(p) for p in pairs]
+def dec(D):
+    """Decisión narrativa de la zona (no da ataques ni puntos): {id, when: enter|exit, prompt, options: [{label, lines}]}"""
+    return {"id": D["id"], "when": D.get("when", "exit"), "prompt": L(D["prompt"]), "options": [{"label": o["label"], "lines": L(o["lines"])} for o in D["options"]]}
 J1 = json.loads((ROOT / "data/juegos.json").read_text(encoding="utf-8"))
 J2 = json.loads((ROOT / "data/juegos2.json").read_text(encoding="utf-8"))
 def perlas(bank, n=8):
@@ -145,11 +150,11 @@ def build(S):
         zones.append({"id": f"z{zi+1}", "name": Z["name"], "palette": PAL[tiles], "tiles": tiles, "vignette": Z.get("vignette") or VIG_REG.get(REG.get(S["id"]), "nefrona"),
                       "join": (["sonda"] if zi == 0 else []) + Z.get("join", []), "nurse": bool(Z.get("nurse")),
                       "intro": L(Z["intro"]),
-                      "npcs": [{"id": f"npc{i+1}", "name": n[0], "lines": L([(n[0], x) for x in n[1]]), "gift": n[2] if len(n) > 2 else None, "recall": n[3] if len(n) > 3 else None} for i, n in enumerate(Z.get("npcs", []))],
+                      "npcs": [{"id": f"npc{i+1}", "name": n[0], "lines": L([(n[0], x) if isinstance(x, str) else (n[0],) + tuple(x) for x in n[1]]), "gift": n[2] if len(n) > 2 else None, "recall": n[3] if len(n) > 3 else None} for i, n in enumerate(Z.get("npcs", []))],
                       "signs": [list(s) for s in Z.get("signs", [])], "trainers": trainers,
                       "wild": [{"name": w[0], "type": w[1], "topic": w[0]} for w in Z["wild"]],
                       "gates": [{"after": trainers[-1]["id"] if trainers else None, "topic": Z["gate"][0], "text": L(Z["gate"][1])}] if Z.get("gate") else [],
-                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {})})
+                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {}), **({"decision": dec(Z["decision"])} if Z.get("decision") else {})})
     # series sobrantes: entrenadores automáticos repartidos (máx. 3 por zona); lo demás alimenta las puertas
     k = 0
     while rest and any(len(z["trainers"]) < S.get("max_tr", 3) for z in zones):
@@ -190,9 +195,9 @@ def build(S):
              "nefrodex": ([{"title": n[0], "text": n[1]} for n in S.get("nefrodex", [])] or [{"title": z["name"], "text": z["card"]} for z in zones]) + perlas(bank)}
     pasto = [{"id": f"P2-{i+1}", "vf": True, "enunciado": p[0], "clave": p[1], "exp": p[2], "tema": S["title"], "nivel": "moderada", **({"referencia": p[3]} if len(p) > 3 else {})} for i, p in enumerate(S["vf"])]
     def walk(o, where=""):
-        if isinstance(o, list) and len(o) == 2 and all(isinstance(x, str) for x in o) and len(o[1]) > 90: print(f"   LARGO {S['id']} ({len(o[1])}): {o[1]}")
+        if isinstance(o, list) and len(o) in (2, 3) and all(isinstance(x, str) for x in o) and len(o[1]) > 90: print(f"   LARGO {S['id']} ({len(o[1])}): {o[1]}")
         elif isinstance(o, list): [walk(x) for x in o]
-        elif isinstance(o, dict): [walk(v) for k, v in o.items() if k in ("zones", "intro", "npcs", "lines", "signs", "trainers", "defeat", "gates", "text", "cutscenes", "boss", "phases", "outro")]
+        elif isinstance(o, dict): [walk(v) for k, v in o.items() if k in ("zones", "intro", "npcs", "lines", "signs", "trainers", "defeat", "gates", "text", "cutscenes", "boss", "phases", "outro", "decision", "prompt", "options")]
     walk(story)
     dump = lambda o, f: (out / f).write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
     ent = [q for k in own for q in own[k]]

@@ -139,8 +139,8 @@
    "color": "#8D6E63"
   },
   "hemo": {
-   "name": "Director de Hemo-Eterna",
-   "role": "Villano corporativo",
+   "name": "Director Ceniza",
+   "role": "Director de Hemo-Eterna",
    "color": "#1A1A2E"
   }
  },
@@ -245,23 +245,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "endo",
-     "specialty": "Endocrinología",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "HMG",
      "intro": [
       [
-       "Dr. Tiro Glándula",
-       "Hormona que veo, hormona que repongo."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Tiro Glándula",
+       "Dra. Sara Esquistocito",
        "Mi caso: Hematuria glomerular aislada familiar"
       ]
      ],
      "defeat": [
       [
-       "Dr. Tiro Glándula",
-       "Primero el riñón, luego el frasco. Sigue."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -269,23 +269,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "onco",
+     "specialty": "Oncología",
      "serie": "NDI",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Mitosis Lara",
        "Mi caso: Diabetes insípida nefrogénica hereditaria"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -564,23 +564,23 @@
     },
     {
      "id": "t1_1",
-     "cast": "infecto",
-     "specialty": "Infectología",
+     "cast": "pato",
+     "specialty": "Patología",
      "serie": "RAA",
      "intro": [
       [
-       "Dr. Félix Cultivo",
-       "Ningún cultivo me falta. Riñón, ¿qué es eso?"
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
       ],
       [
-       "Dr. Félix Cultivo",
+       "Dra. Iris Hematoxilina",
        "Mi caso: SRAA: efecto hemodinámico de los IECA sobre la TFG"
       ]
      ],
      "defeat": [
       [
-       "Dr. Félix Cultivo",
-       "Ajustar la dosis también cura. Lo anoto."
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -588,23 +588,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "hema",
-     "specialty": "Hematología",
+     "cast": "gine",
+     "specialty": "Ginecología",
      "serie": "ATR",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
       ],
       [
-       "Dra. Sara Esquistocito",
+       "Dra. Lucía Bravo",
        "Mi caso: Acidosis metabólica hiperclorémica: brecha urinaria"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
       ]
      ],
      "questionTopics": [],
@@ -816,14 +816,6 @@
     [
      "Mamá de Toño",
      "Yo le dono, doctor. Estoy sana. Bueno, nomás tengo sangre en la orina."
-    ],
-    [
-     "Tú",
-     "Donante dispuesta y compatible. Programo el quirófano."
-    ],
-    [
-     "Sabio Brenn",
-     "Espera. Heterocigota de COL4A5: no es solo portadora. También puede enfermar."
     ]
    ],
    "npcs": [
@@ -913,23 +905,23 @@
     },
     {
      "id": "t2_2",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "radio",
+     "specialty": "Radiología",
      "serie": "ATB",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Hugo Contraste",
        "Mi caso: ATR proximal (tipo 2) aislada"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -1041,7 +1033,45 @@
      ]
     }
    ],
-   "card": "Alport X: los varones progresan; las heterocigotas pueden tener ERC y no deben donar. Tras el trasplante no recurre, pero puede aparecer anti-MBG de novo."
+   "card": "Alport X: los varones progresan; las heterocigotas pueden tener ERC y no deben donar. Tras el trasplante no recurre, pero puede aparecer anti-MBG de novo.",
+   "decision": {
+    "id": "16-donante",
+    "when": "enter",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Dispuesta, compatible y con hematuria. ¿Qué haces, residente?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "Programo el quirófano. Toño no puede esperar.",
+      "lines": [
+       [
+        "Narrador",
+        "En la valoración: proteinuria de 600 mg. Se cancela la cirugía."
+       ],
+       [
+        "Mamá de Toño",
+        "¿Por qué nadie me estudió antes? Ya había pedido el permiso."
+       ]
+      ]
+     },
+     {
+      "label": "Primero la estudio a ella: COL4A5.",
+      "lines": [
+       [
+        "Sabio Brenn",
+        "Bien. Heterocigota de COL4A5: no es solo portadora. También puede enfermar."
+       ],
+       [
+        "Mamá de Toño",
+        "¿Entonces yo también debo cuidarme? …Está bien. Busquen a otro."
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -1058,17 +1088,13 @@
    ],
    [
     "Dr. J.",
-    "Herencia, certeza diagnóstica y protección temprana."
+    "Toño quiere seguir oyendo el bajo de su banda en diez años. Gánale tiempo."
    ]
   ],
   "outro": [
    [
     "El Mutante",
     "Sigo en el genoma. Pero más lento."
-   ],
-   [
-    "Sabio Brenn",
-    "No se cura el gen. Se le ganan años a la nefrona."
    ],
    [
     "Toño",

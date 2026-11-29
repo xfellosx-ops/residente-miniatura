@@ -1,7 +1,7 @@
 // Alarma de inactividad: los toques de más al apagarla no deben contestar la pregunta de abajo.
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:860}});let bad=0;
 await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await p.goto('file://'+require('path').join(__dirname,'..','dist','index.html'));await p.waitForTimeout(300);
-await p.click('#t1');for(let i=0;i<15&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>pressA());await p.waitForTimeout(60)}
+await p.click('#t1');for(let i=0;i<15&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await p.waitForTimeout(60)}
 await p.evaluate(()=>startWild());await p.waitForTimeout(100);await p.click('#bq');await p.waitForTimeout(100);
 const before=await p.evaluate(()=>S.stats.n);await p.evaluate(()=>{unlockAudio();fireAlert()});
 const box=await p.$eval('#tgt',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});

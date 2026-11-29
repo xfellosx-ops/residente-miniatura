@@ -16,6 +16,8 @@ function step(){ticks++;
  if($('#rb')){stats.rb=(stats.rb||0)+1;$('#rb').click();return}
  if($('#nx')){$('#nx').click();return}
  if($('#cont')){$('#cont').click();return}
+ // decisión narrativa de zona: alterna opciones (no da ataques)
+ const dc=[...d.querySelectorAll('[data-dec]')];if(dc.length){stats.dec=(stats.dec||0)+1;dc[stats.dec%dc.length].click();return}
  // river
  if(g.MODE==='river'&&g.RIV){const R=g.RIV,r=R.rounds[R.i];if(r){const want=r.opts.indexOf(r.ans);const sel=[...d.querySelectorAll('.opt')];if(sel[want])sel[want].click()}return}
  // question

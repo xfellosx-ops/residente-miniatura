@@ -139,8 +139,8 @@
    "color": "#8D6E63"
   },
   "hemo": {
-   "name": "Director de Hemo-Eterna",
-   "role": "Villano corporativo",
+   "name": "Director Ceniza",
+   "role": "Director de Hemo-Eterna",
    "color": "#1A1A2E"
   }
  },
@@ -162,8 +162,12 @@
    "nurse": false,
    "intro": [
     [
-     "Director",
+     "Director Ceniza",
      "¡Bienvenido a Hemo-Eterna! Primera sesión: cuatro horas, flujo máximo. Eficiencia."
+    ],
+    [
+     "Narrador",
+     "El director tose. Cae un polvo gris en su corbata. En el brazo, cicatriz de fístula."
     ],
     [
      "Dr. J.",
@@ -222,17 +226,17 @@
     {
      "id": "t0_0",
      "cast": "hemo",
-     "specialty": "Villano corporativo",
+     "specialty": "Director de Hemo-Eterna",
      "serie": "BAC",
      "intro": [
       [
-       "Director de Hemo-Eterna",
+       "Director Ceniza",
        "El agua de la llave está bien. La ósmosis cuesta dinero."
       ]
      ],
      "defeat": [
       [
-       "Director de Hemo-Eterna",
+       "Director Ceniza",
        "¡Hemólisis en seis máquinas! Está bien, pongan el carbón."
       ]
      ],
@@ -241,23 +245,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "cardio",
-     "specialty": "Cardiología",
+     "cast": "geria",
+     "specialty": "Geriatría",
      "serie": "ACC",
      "intro": [
       [
-       "Dra. Sístole Ruiz",
-       "Primero el corazón. El riñón que espere."
+       "Dr. Anselmo Frágil",
+       "A esta edad la creatinina miente. Mejor no medir."
       ],
       [
-       "Dra. Sístole Ruiz",
+       "Dr. Anselmo Frágil",
        "Mi caso: Maduración de la fístula arteriovenosa: regla de los 6"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sístole Ruiz",
-       "Cardiorrenal: van juntos. Aprendí."
+       "Dr. Anselmo Frágil",
+       "Cistatina C… debí pedirla."
       ]
      ],
      "questionTopics": [],
@@ -265,23 +269,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "radio",
+     "specialty": "Radiología",
      "serie": "CMP",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Hugo Contraste",
        "Mi caso: Síndrome de desequilibrio de la diálisis"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -418,6 +422,38 @@
    "npcs": [
     {
      "id": "npc1",
+     "name": "Don Héctor",
+     "lines": [
+      [
+       "Don Héctor",
+       "¿Se acuerda de mí? El pintor de coches. El pulmón ya no sangra."
+      ],
+      [
+       "Don Héctor",
+       "El riñón no regresó. Ahora vengo aquí tres veces por semana. Silla 9."
+      ]
+     ],
+     "gift": "xp",
+     "recall": "anti-MBG"
+    },
+    {
+     "id": "npc2",
+     "name": "Papá de Valeria",
+     "lines": [
+      [
+       "Papá de Valeria",
+       "Mi hija trabaja aquí. Me dijo que no firmara nada."
+      ],
+      [
+       "Papá de Valeria",
+       "Yo ya había firmado todo. Ella dice que me va a meter a lista de trasplante."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "trasplante"
+    },
+    {
+     "id": "npc3",
      "name": "Síndrome de Desequilibrio",
      "lines": [
       [
@@ -433,7 +469,7 @@
      "recall": "desequilibrio"
     },
     {
-     "id": "npc2",
+     "id": "npc4",
      "name": "Hipotensión Intradiálisis",
      "lines": [
       [
@@ -449,7 +485,7 @@
      "recall": "hipotensión intradiálisis"
     },
     {
-     "id": "npc3",
+     "id": "npc5",
      "name": "Reacción Tipo A",
      "lines": [
       [
@@ -484,13 +520,13 @@
      "intro": [
       [
        "Dr. Max Presor",
-       "Urea 380: la bajo a 100 en la primera sesión. Limpio."
+       "Max de nuevo. Urea 380: la bajo a 100 de una vez. ¿O me vas a frenar otra vez?"
       ]
      ],
      "defeat": [
       [
        "Dr. Max Presor",
-       "Edema cerebral… 2 horas y flujo bajo. Me espero."
+       "Edema cerebral… 2 horas y flujo bajo. El Max del otro litro no lo habría creído."
       ]
      ],
      "questionTopics": [],
@@ -498,23 +534,23 @@
     },
     {
      "id": "t1_1",
-     "cast": "endo",
-     "specialty": "Endocrinología",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "ADQ",
      "intro": [
       [
-       "Dr. Tiro Glándula",
-       "Hormona que veo, hormona que repongo."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Tiro Glándula",
+       "Dra. Sara Esquistocito",
        "Mi caso: Cálculo de Kt/V con la fórmula de Daugirdas"
       ]
      ],
      "defeat": [
       [
-       "Dr. Tiro Glándula",
-       "Primero el riñón, luego el frasco. Sigue."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -522,23 +558,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "onco",
+     "specialty": "Oncología",
      "serie": "AZ2-10",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Mitosis Lara",
        "Mi caso: Hipotensión intradiálisis y peso seco"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -664,19 +700,48 @@
        "Trabajo en Hemo-Eterna. No firmes nada. Aquí no refieren a nadie a trasplante."
       ]
      ]
-    },
-    {
-     "trigger": "exit",
-     "lines": [
-      [
-       "Sabio Brenn",
-       "Sobrevivió a la primera. Ahora necesita un acceso para años."
-      ]
-     ]
     }
    ],
    "card": "Primera sesión: corta y lenta (URR 30–40 %). Hipotensión: UF <13 mL/kg/h, dializado frío. Adecuación: spKt/V ≥1.2. Reacción tipo A: no retornar sangre.",
-   "escena": "dializador"
+   "escena": "dializador",
+   "decision": {
+    "id": "19-sesion",
+    "when": "exit",
+    "prompt": [
+     [
+      "Director Ceniza",
+      "Cuatro horas a flujo máximo. Hemo-Eterna paga por urea removida. Conéctelo."
+     ]
+    ],
+    "options": [
+     {
+      "label": "Cuatro horas, como pide el director.",
+      "lines": [
+       [
+        "Narrador",
+        "A la tercera hora, Don Melchor vomita y convulsiona. Desequilibrio."
+       ],
+       [
+        "Sabio Brenn",
+        "Sobrevivió. El cerebro no perdona la prisa. Ahora necesita un acceso."
+       ]
+      ]
+     },
+     {
+      "label": "Dos horas a flujo bajo. Es su primera vez.",
+      "lines": [
+       [
+        "Narrador",
+        "Don Melchor despierta con hambre: «¿Ya me puedo ir, doctor?»"
+       ],
+       [
+        "Director Ceniza",
+        "Dos horas. Ineficiente. Lo anoto en su expediente, residente."
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "z3",
@@ -768,23 +833,23 @@
     },
     {
      "id": "t2_1",
-     "cast": "infecto",
-     "specialty": "Infectología",
+     "cast": "pato",
+     "specialty": "Patología",
      "serie": "HEP",
      "intro": [
       [
-       "Dr. Félix Cultivo",
-       "Ningún cultivo me falta. Riñón, ¿qué es eso?"
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
       ],
       [
-       "Dr. Félix Cultivo",
+       "Dra. Iris Hematoxilina",
        "Mi caso: Vacunación contra hepatitis B en hemodiálisis"
       ]
      ],
      "defeat": [
       [
-       "Dr. Félix Cultivo",
-       "Ajustar la dosis también cura. Lo anoto."
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -792,23 +857,23 @@
     },
     {
      "id": "t2_2",
-     "cast": "hema",
-     "specialty": "Hematología",
+     "cast": "gine",
+     "specialty": "Ginecología",
      "serie": "AZ14-2",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
       ],
       [
-       "Dra. Sara Esquistocito",
+       "Dra. Lucía Bravo",
        "Mi caso: HDi, HDx y hemodiafiltración"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
       ]
      ],
      "questionTopics": [],
@@ -929,7 +994,7 @@
      "trigger": "exit",
      "lines": [
       [
-       "Director",
+       "Director Ceniza",
        "¿Sesiones cortas? ¿Fístulas? ¿Trasplante? ¡Me arruinas el trimestre!"
       ]
      ]
@@ -952,7 +1017,7 @@
    ],
    [
     "Dr. J.",
-    "Prescribe bien, resuelve la complicación y cuida el acceso."
+    "El director cobra por sesión. Yo cobro por paciente vivo. A ver quién gana."
    ]
   ],
   "outro": [
@@ -961,12 +1026,14 @@
     "Me estabilizo."
    ],
    [
-    "Sabio Brenn",
-    "La mejor sesión no es la más larga ni la más corta: es la prescrita."
+    "Don Melchor",
+    "Desperté sin dolor de cabeza. Oiga… ¿y el trasplante? Aquí nadie me lo ofreció.",
+    "19-sesion=1"
    ],
    [
     "Don Melchor",
-    "Desperté sin dolor de cabeza. Oiga… ¿y el trasplante? Aquí nadie me lo ofreció."
+    "Aún me acuerdo de aquella convulsión. Oiga… ¿y el trasplante? Nadie me lo ofreció.",
+    "19-sesion=0"
    ],
    [
     "Dr. J.",
