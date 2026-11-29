@@ -78,7 +78,8 @@ Temas con muchas entidades pequeñas (tóxicos, cristales): un súbdito por clas
   - `zones[i]`: `id,name,palette,tiles,intro,npcs,trainers,wild,gates,minigames,cutscenes,card` más
     `join` (ids de criaturas que se unen al entrar), `signs` (`[[título,texto],…]`, ≤90 caracteres), `nurse` (true = enfermera que cura),
     `vignette` (nombre de una viñeta de la biblioteca `VIG` del motor —las 10 de lupus y ~55 por contenido, lista en `docs/GRAFICOS.md`— o un objeto `{bg, layers[]}` con capas `rect, circ, ring, stripes, cells, drift, orbit, pulse, grow, person`; cada capa admite `every` para parpadear; ver ejemplos en `levels/9-6-anca/story.json`),
-    `theme` (`{f,w,g}`: piso, muro y hierba; sobrescribe los colores del `tiles`).
+    `theme` (`{f,w,g}`: piso, muro y hierba; sobrescribe los colores del `tiles`),
+    `escena` (id de una escena de `data/escenas.json` o de `story.escenas`; se reproduce al entrar por primera vez; ver `docs/GRAFICOS.md`). Las fases del jefe aceptan también `escena`.
   - `trainers[]`: `serie` (id de una serie de `q_extra.entrenadores`); si falta, se eligen `n` preguntas por `questionTopics`.
   - `boss`: `intro, phases[], outro` y `color, dark, heads, headColors, form, crescent` (sprite; `form` de `BOSS_FORMS`, `crescent` solo en GN con semilunas). Cada fase: `name, type` (tipo enemigo), `lines`, `topics` y sus preguntas: `questions` (ids), `series` (series completas) y/o `pick` (`{topics,n}` por tema). Si no trae ninguna, se eligen por `topics`.
   - `creatures[]`: además de `moves`, opcionales `color`, `dark` y, por movimiento, `fx` (animación de la biblioteca: `Fagocito, Depurador, Humoral, Regulador, Supresor, Antimetabolito, Endosomal, Podoprotector, Anti-citocina, Depletor, Alquilante, Glucocorticoide, Recambio, Anti-C5aR, Diurético, Nefroprotector, Sonda, Anti-complemento`).
