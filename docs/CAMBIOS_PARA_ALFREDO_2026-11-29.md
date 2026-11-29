@@ -1,0 +1,119 @@
+# Cambios médicos del 29 de noviembre de 2026 para tu app
+
+Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incluidos borradores 2026) y guías ≤5 años. Copia estos cambios en el "Banco maestro de nefrología".
+
+## 1. Respuesta u opción correcta cambiada (lo más importante)
+
+- **LRA-3**: Con oliguria >72 h y sobrecarga resistente a diurético (criterios de entrada de AKIKI 2), diferir más se asoció a mayor mortalidad; se ajusta el caso para que la estrategia diferida sea la correcta.
+- **IGA-2**: KDIGO 2025: tratar a la vez la vía inmunitaria y la nefroprotección, sin esperar 3 meses de soporte. Cambian C y D; nota Ley anterior.
+- **AMR-3**: Se quita 'IVIG ± rituximab' de la clave: el ECA de IVIG + rituximab en ABMR crónico fue negativo.
+- **KTV-2**: ISPD 2020: Kt/V 1.7 es indicador de calidad; no se aumenta la dosis solo por la cifra. Se reescriben clave, perla y opción E (longitud).
+- **ECO-3**: La clave decía IR >0.7 como predictor de mala respuesta a revascularizar; el umbral estudiado es ≥0.80, como dice la perla.
+- **AKP-4**: BICARICU-2 (JAMA 2025) no mostró menor mortalidad, solo menos TRR. Se corrige la clave y la perla; nota Ley anterior (BICAR-ICU).
+- **AZ31-6**: 2.º consenso BK 2024: PCR-BK mensual hasta el mes 9 (no 6), luego trimestral hasta 2 años. Se ajustan opciones por longitud; nota Ley anterior.
+- **SLP-6**: Cifra corregida: DAPA-CKD tuvo 1398 pacientes sin diabetes (no 1803) y 2906 con DM2.
+- **ANJ-10**: PIVOTAL no redujo significativamente la mortalidad sola; el compuesto fue no inferior (HR 0.85, IC hasta 1.00) con menos AEE.
+- **ANJ-7**: KDIGO 2026: no usar AEE para mantener Hb ≥11.5 g/dL; la clave decía 'individualizar entre 10 y 12'. Nota Ley anterior.
+- **TRA-5**: Umbral corregido: el beneficio de la HDF requiere ≥23 L de convección por sesión (Peters 2016, CONVINCE), no '>30 L/semana/m²'.
+- **MTJ-2**: La donación de vivo relacionado no es contraindicación absoluta: se acepta si se descarta en el donador la variante del receptor (KDIGO 2017).
+- **EHT-2**: El 25% de la primera hora se calcula sobre la sistólica (ACC/AHA), no sobre la PAM como en JNC 7.
+- **ALP-1**: Consenso Alport 2022: el autosómico dominante (COL4A3/A4 heterocigoto) es el más frecuente; ya no se afirma que el ligado al X lo sea.
+- **HEM-3**: Perla con la nomenclatura actual (Alport autosómico dominante, antes membrana basal delgada); se acorta la correcta, que era la más larga.
+- **HRS-1**: ADQI-ICA 2024: HRS-AKI ya no exige 48 h de albúmina; basta falta de mejoría a 24 h de expansión y ausencia de otra causa.
+- **HMT-4**: AUA/SUFU 2025: el riesgo bajo con hematuria persistente al repetir se reclasifica como intermedio (cistoscopia + ecografía); se ajusta la correcta.
+- **AKI-4**: Corrige cifra: tras LRA el riesgo de ERC sube ~9 veces y el de ERC terminal ~3 veces (antes decía ERC terminal ~8).
+
+## 2. Solo explicación o enunciado actualizado
+
+- **NSH-4**: Esquema de descenso escalonado precisado; perla acortada.
+- **CPL-2**: ISPD 2023 degradó la fuerza de la recomendación de antibiótico tópico en el sitio de salida.
+- **TBR-3**: ATS/CDC 2025 acepta moxifloxacina en el esquema de 4 meses para TB sensible; la explicación decía que era solo para resistente.
+- **TX-CMV-4**: Consenso CMV 2025: dosis alta de ganciclovir aceptable en resistencia de bajo nivel; foscarnet sugerido si carga muy alta y paciente grave.
+- **ALP-5**: Un varón con COL4A5 no es «portador» sino afectado; se cambia a tía materna heterocigota para que el caso sea coherente.
+- **SEG-2**: Consenso BK 2024: tamizaje mensual hasta el mes 9 y trimestral hasta 2 años; >10,000 copias/mL es nefropatía presuntiva.
+- **HTN-ALD-2**: Atribución actualizada a la Endocrine Society 2025 (enfoque probabilístico para omitir la prueba de supresión); la respuesta no cambia.
+- **GRA-1**: Se retira la atribución a la guía Endocrine Society 2016, ya sustituida por la de 2025; el contenido no cambia.
+- **HMT-1**: Referencia de estratificación actualizada a la enmienda AUA/SUFU 2025; la respuesta no cambia.
+- **PIE-1**: IDSA 2025: IVU complicada = infección más allá de la vejiga, no definida por factores del huésped (sexo masculino, diabetes).
+- **PIE-2**: IDSA 2025: duración de 5–7 días con fluoroquinolona o 7 días con otro fármaco eficaz, ya no 10–14 días con betalactámicos.
+- **CDI-1**: Se añade la nomenclatura 2022: diabetes insípida central = deficiencia de AVP (AVP-D).
+- **NDI-1**: Se añade la nomenclatura 2022: diabetes insípida nefrogénica = resistencia a la AVP (AVP-R).
+- **PHX-3**: Matiz por la era de lumasirán/nedosirán: el trasplante renal aislado se explora con ARNi sostenido; aquí sigue indicado el combinado.
+- **IGA-3**: Continuidad con IGA-2 (KDIGO 2025: tratamiento simultáneo): la continuación ya no dice '6 meses de soporte' antes de inmunomodular.
+- **KTV-3**: Continuidad con KTV-2 (ISPD 2020): la explicación E ya no dice que todo Kt/V <1.7 obliga a ajustar; se justifica por ser muy bajo.
+
+## 3. Perlas corregidas (copia la perla nueva)
+
+- **CSP-3**: HipoMg: FEMg >2% = pérdida renal (cisplatino); <2% = digestiva. Refractaria → Mg IV y, a la vez, K y Ca: sin Mg no se corrigen.
+- **IGA-2**: KDIGO 2025: con proteinuria ≥0.5 g/d, trata a la vez la lesión inmunitaria y la nefroprotección; meta <0.5 g/d (ideal <0.3).
+- **PRT-3**: Cilindros de mieloma: bortezomib más dexametasona sin demora; CLL >1500 mg/L hace muy probable el diagnóstico; con <500 mg/L, biopsia.
+- **DP-2**: Mini-PET: caída de D/P Na <0.03 a 60 min indica disfunción de AQP-1; la numeración de tipos varía entre autores.
+- **FSGS-4**: Recurrencia de GEFS ~30 %, en horas o días; los anti-nefrina son hoy el factor circulante mejor estudiado. Tratar con PLEX ± rituximab.
+- **AKI-4**: Post-LRA: reevalúa a los 3 meses TFGe, albuminuria y TA; la LRA eleva unas tres veces el riesgo de ERC terminal.
+- **TAM-1**: Tamizar con TFGe y ACR a diabéticos e hipertensos es costo-efectivo; en la población general hay análisis recientes favorables, sin consenso.
+- **TSR-2**: Refiere para la FAV con TFGe de 15–20 o meses antes de la diálisis prevista; el injerto, 3–6 semanas antes.
+- **HVN-1**: Dato: la HIVAN predomina en personas de ascendencia africana; cerca del 70 % tiene dos variantes de riesgo de APOL1.
+- **PRU-4**: Dato: la difelikefalina IV, al final de la sesión, está aprobada para el prurito asociado a ERC en hemodiálisis.
+- **ANCA-3**: PLEX en ANCA: considéralo con Cr >3.4 mg/dL, diálisis o ascenso rápido, o hemorragia alveolar con hipoxemia; siempre con anti-MBG.
+- **COL-3**: El pamidronato se asocia a GEFS colapsante; el zoledronato, a necrosis tubular aguda dependiente de la dosis y de la velocidad de infusión.
+- **ADM-2**: La linagliptina 5 mg al día no requiere ajuste a ninguna TFG por su eliminación predominantemente biliar.
+- **IM2-3**: DMSA: cicatrices y función relativa; MAG3: renograma y obstrucción con diurético; DTPA: estimación de la TFG.
+- **DP-1**: PET 4 h, D/P creatinina: bajo <0.50; bajo-promedio 0.50–0.64; alto-promedio 0.65–0.81; alto >0.81. Lento: permanencias largas; rápido: cortas o icodextrina.
+- **EPI-2**: México: la DM2 es la primera causa de ERC terminal; predominan la diálisis y el inicio urgente, y el trasplante es insuficiente.
+- **LPH-4**: NOSTONE: la hidroclorotiazida no redujo recurrencias, ni siquiera con hipercalciuria. Si se usa, vigila K, Na, glucosa y urato.
+- **OBS-1**: Obstrucción completa: liberada en una semana, la TFG se recupera casi por completo; tras 2–4 semanas, parcial; después de 12, escasa.
+- **TOX-5**: Dializable: bajo peso molecular, Vd <1 L/kg, unión a proteínas <80 %. Teofilina y carbamazepina: EXTRIP prefiere HD intermitente. Digoxina: Fab.
+- **HMM-1**: En el linfoma, la hipercalcemia suele deberse a calcitriol tumoral; en la leucemia/linfoma T por HTLV-1 predomina el PTHrP.
+- **RAS-2**: CORAL: el stent renal no mejoró eventos cardiovasculares ni renales frente al tratamiento médico óptimo; este va primero.
+- **AEM-3**: PTT en el embarazo imita HELLP: toma muestra de ADAMTS13 antes del recambio plasmático, sin retrasarlo por el resultado.
+- **PK2-5**: Quiste infectado: FQ o TMP-SMX 4–6 semanas ± drenaje. Donante <40 años en riesgo: RM con <5 quistes excluye; si no, genética.
+- **BXC-1**: Antes de biopsiar (SIR 2019, alto riesgo): plaquetas ≥50 000, INR ≤1.5–1.8 y presión controlada, idealmente <140/90.
+- **BXC-3**: Casi todas las fístulas posbiopsia cierran solas; se embolizan si dan hematuria persistente, hipertensión, deterioro renal o falla cardiaca.
+- **PK2-3**: La clase de Mayo usa volumen renal ajustado a talla; la RM o TC son preferibles; el ultrasonido es menos preciso.
+- **PAR-1**: En la membranosa paraneoplásica, la proteinuria suele remitir al tratar el tumor y reaparecer con la recaída.
+- **DGF-4**: KDPI >85 % equivale aproximadamente al antiguo criterio expandido; dura menos, pero en mayores supera seguir en diálisis.
+- **PEW-2**: Desgaste proteico-energético ISRNM: al menos 3 de 4 categorías: bioquímica, masa corporal, masa muscular e ingesta.
+- **ANT-4**: Eliminación renal: dabigatrán ~80 %, edoxabán ~50 %, rivaroxabán ~35 %, apixabán ~27 %; este es el preferido en ERC avanzada.
+- **ALO-1**: Alorreconocimiento directo: APC del donante, rechazo temprano. Indirecto: APC del receptor presenta péptidos del donante; sostiene la respuesta crónica.
+- **SNP-4**: SNCR en niños: sin remisión completa a 4 semanas de prednisona. Biopsia y panel genético; sin variante, ICN más IECA o ARA II.
+- **GLU-1**: Calcio elemental: carbonato 40 %, cloruro 27 %, lactato 13 %, gluconato 9 %; 10 mL de cloruro al 10 % equivalen a tres ámpulas de gluconato.
+- **AZ9-12**: El iptacopán, como los inhibidores de C5, exige vacunar contra meningococo, neumococo y Haemophilus antes de iniciarlo.
+- **AZ16-4**: Banff: cg >0 más DSA más MVI o C4d es RMA crónico activo; sin MVI ni C4d, es RMA crónico.
+- **AZ13-5**: Peritonitis recidivante (mismo germen ≤4 semanas tras tratar) sugiere biofilm en el catéter: considera retirarlo y reinsertarlo.
+- **SAL-2**: Salicilato: hemodiálisis con >100 mg/dL, >90 con falla renal, o ante neurotoxicidad, hipoxemia o pH ≤7.20 (EXTRIP).
+- **CAD-3**: CAD (consenso 2024): con K <3.5 se repone antes de la insulina; con K normal se añade a los líquidos; si está alto, se vigila cada 2 h.
+- **AZ17-9**: Consenso 2024: BK >10 000 copias/mL es nefropatía presuntiva; >1000 sostenida más de 2 semanas es probable.
+- **NEW-12-2**: NOSTONE: la HCTZ no redujo la recurrencia, aunque 63 % tenía hipercalciuria. Resérvala para hipercalciuria persistente con dieta baja en sodio.
+- **PKU-1**: Alcalinizar la orina (pH 7.5–8) atrapa el salicilato ionizado; repón potasio, evita la acetazolamida y dializa si hay criterios EXTRIP.
+- **HPI-3**: Por la vía VEGF existe un riesgo teórico de retinopatía y tumores: evita los HIF-PHI en cáncer activo.
+- **PRL-4**: Pseudomonas con infección del túnel: ISPD sugiere retirar el catéter; dos antipseudomónicos por 3 semanas.
+- **KHD-1**: La muerte súbita y la hospitalización en HD se concentran tras el intervalo largo de fin de semana (~68 h).
+- **MEN-1**: Nefropatía mesoamericana: no hay tratamiento probado; se recomienda hidratación sin bebidas azucaradas, sombra, descanso y evitar AINE.
+- **AZ3-9**: Cada litro de líquido extracelular en exceso contiene ~140 mmol de sodio; la descongestión exige balance negativo de sodio.
+- **GLM-1**: Regla: depósitos subendoteliales, en contacto con la sangre, inflaman (nefrítico); los subepiteliales lesionan al podocito (nefrótico).
+- **NEW-3-2**: Regla: en IC y cirrosis el agua corporal y el LEC aumentan, pero el volumen arterial efectivo baja y se retiene sodio.
+- **AZ16-5**: Regla Banff: g y ptc (actividad) pueden responder al tratamiento; cg, ci y ct (cronicidad) casi no revierten.
+- **AZ20-7**: El monitoreo remoto en DP detecta antes la caída de UF, las alarmas y los recambios omitidos, y permite intervenir a tiempo.
+- **AZ32-1**: ADQI-ICA 2024: el SHR-LRA ya no exige 48 h de albúmina; basta no responder al volumen, sin choque ni daño estructural.
+- **EXT-3**: Paquete contra bacteriemia: higiene de manos, barreras máximas, clorhexidina alcohólica >0.5 %, revisión diaria y retirar el catéter innecesario.
+- **DEJ-5**: Calcifilaxis: mujer, diabetes, obesidad, tiempo en diálisis y AVK elevan el riesgo; incidencia en HD ~3.5–4.5 por 1000 paciente-años.
+- **ANJ-9**: KDIGO 2026 en HD: hierro IV si ferritina ≤500 y TSAT ≤30 %; suspenderlo si ferritina >700 o TSAT ≥40 %.
+- **TRA-5**: CONVINCE (2023): la HDF de alto volumen, ≥23 L de convección por sesión, redujo la mortalidad (HR 0.77).
+- **TRA-1**: KFRE validada a 2 y 5 años; KDIGO 2024: atención multidisciplinaria con riesgo >10 % a 2 años; preparar TRR si >40 %.
+- **CVJ-7**: En IC con FEVI conservada, los iSGLT2 redujeron hospitalización por IC también con ERC (EMPEROR-Preserved, DELIVER); faltan datos en diálisis.
+- **CQJ-12**: VHL tipo 2 (missense): riesgo de feocromocitoma; presión arterial anual desde los 2 años y metanefrinas anuales desde los 5.
+- **RXJ-1**: Doppler de arteria renal: criterios proximales fallan en 10–20 %, distales en <5 %; índice de resistencia normal <0.70.
+- **FRJ-8**: Aminoglucósidos: buscar pico 8–10 veces la CIM; las penicilinas dependen del tiempo sobre la CIM, no del pico.
+- **AZ29-10**: BAN-ADHF suma BUN, creatinina, péptido natriurético, FA, TA diastólica, HTA, diurético en casa y hospitalización previa por IC.
+- **AZ15-4**: Retira el catéter si la bacteriemia es por S. aureus, Pseudomonas u hongos, o si hay sepsis grave o infección del túnel.
+- **AZ32-5**: SHR: hipertensión portal → vasodilatación esplácnica → hipovolemia arterial efectiva → activación neurohumoral → vasoconstricción renal.
+- **AZ8-9**: KDIGO 2024: inmunosupresión total ≥36 meses; belimumab 104 semanas (BLISS-LN); REGENCY: respuesta completa 46 % vs 33 % a 76 semanas.
+- **AZ26-2**: El insulto físico al glomérulo incluye hiperfiltración e hipertensión intraglomerular; los otros son inmunes, metabólicos, genéticos y envejecimiento.
+
+## 4. Referencias
+
+332 preguntas cambiaron de referencia (93 citas viejas quitadas, 272 reemplazadas por la versión vigente o el capítulo de CCN). Si quieres, te genero la lista completa por id.
+
+## Para confirmar en el texto original (fuentes bloqueadas en esta sesión)
+
+- IGA-2 (redacción KDIGO 2025), KTV-2 (ISPD 2020), MTJ-2 (KDIGO 2017 SHUa), CPL-2 (duración en infección del sitio de salida, ISPD 2023).
