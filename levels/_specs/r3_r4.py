@@ -14,7 +14,7 @@ LEVELS = [
    "enter": ("Narrador", "En un ganglio cercano, Mac Limpio y Neutra se unen a tu equipo."),
    "exit": (B, "Baja al túbulo. Ahí verás que no todo es falta de flujo."),
    "card": "LRA KDIGO: ↑Cr ≥0.3 mg/dL en 48 h, ≥1.5× en 7 días o diuresis <0.5 mL/kg/h × 6 h. AKD: alteración <3 meses."},
-  {"name": "Túbulo en Tormenta", "tiles": "proximal", "vignette": "nta", "nurse": True,
+  {"name": "Túbulo en Tormenta", "escena": "nta", "tiles": "proximal", "vignette": "nta", "nurse": True,
    "intro": [(B, "Mira: hay flujo, pero las células tubulares se apagan y se desprenden."), (B, "Inflamación, disfunción microvascular y adaptación metabólica. No solo isquemia.")],
    "npcs": [("Cilindro Granuloso", ["Soy la huella de la necrosis tubular. Con FENa >2 % y sodio urinario alto.", "Pero en sepsis temprana la FENa puede ser baja. No te fíes de un solo número."], "xp", "FENa"),
             ("Furosemida de Estrés", ["1 mg/kg (1.5 si ya tomaba). Si orina menos de 200 mL en 2 horas, mal pronóstico.", "Predigo progresión a estadio 3. No trato la LRA: la pongo a prueba."], "pocion", "prueba de estrés con furosemida"),
@@ -147,7 +147,7 @@ LEVELS = [
 
 {"id": "24", "dir": "24-electrolitos", "title": "Equilibrio hidroelectrolítico", "temas": [24], "boss_n": 9,
  "zones": [
-  {"name": "Cerebro Hinchado", "tiles": "capsula", "vignette": "edema_cerebral", "join": ["furo"],
+  {"name": "Cerebro Hinchado", "escena": "siadh", "tiles": "capsula", "vignette": "edema_cerebral", "join": ["furo"],
    "intro": [(J, "Mujer de 72 años con tiazida. Sodio 108, una convulsión en urgencias."), (J, "Tienes minutos. Pero si corriges de más, la dañas peor."), (B, "Las neuronas ya tiraron sus osmolitos para no hincharse. Esa defensa es la trampa.")],
    "npcs": [("Neurona Adaptada", ["Saqué potasio primero y osmolitos orgánicos después para no hincharme.", "Si me suben el sodio de golpe, me encojo y pierdo mi mielina."], "pocion", "desmielinización osmótica"),
             ("Salina al 3 %", ["Bolo de 100–150 mL en 10 minutos, hasta 3 veces, si hay síntomas graves.", "Mi meta inicial: subir 4 a 6 mEq/L y parar la convulsión."], "xp", "solución hipertónica")],
@@ -159,7 +159,7 @@ LEVELS = [
    "enter": ("Furo", "¡Soy Furo! Con tabletas de sal saco agua libre en SIADH. La urea es otra opción."),
    "exit": (B, "Ahora el potasio. Mata más rápido que el sodio."),
    "card": "Hiponatremia grave: bolo 3 % (100–150 mL), subir 4–6 mEq/L; límite 10/24 h (8 si alto riesgo). Sobrecorrección: desmopresina + agua libre."},
-  {"name": "Río de Potasio", "tiles": "rio", "vignette": "potasio", "nurse": True,
+  {"name": "Río de Potasio", "escena": "tmp_k", "tiles": "rio", "vignette": "potasio", "nurse": True,
    "intro": [(B, "El 98 % del potasio vive dentro de la célula. Insulina y β2 lo meten."), (B, "El riñón lo excreta si llegan sodio y flujo al colector, y hay aldosterona.")],
    "npcs": [("Gluconato de Calcio", ["No bajo el potasio: estabilizo la membrana del miocardio en minutos.", "Úsame si hay cambios en el electrocardiograma."], "pocion", "hiperpotasemia"),
             ("ROMK y BK", ["Somos las salidas de potasio del colector. BK se abre con el flujo alto."], "xp"),

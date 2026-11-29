@@ -54,6 +54,7 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 @keyframes fl{to{background:rgba(42,14,10,.96)}}
 #alert h2{margin:22vh 0 10px;font-size:18px}#alert p{font-size:10px;padding:0 20px;line-height:1.6}
 #tgt{position:absolute;width:88px;height:88px;border-radius:50%;border:4px solid #fff;background:#f2c94c;font-family:inherit;font-size:12px}
+.modal.esc .box{max-width:520px;width:96%;font-size:17px;padding:5px 6px}.modal.esc canvas.escv{display:block!important;width:100%!important;aspect-ratio:160/96!important;object-fit:fill!important;margin:4px 0!important}.esct{font-size:17px;line-height:1.2;min-height:2.5em}.modal.esc .btn{padding:9px 8px}#esa.on{background:#ffe9a0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50}
 .modal .box{max-width:470px;width:92%;font-size:21px;background:var(--x);max-height:80vh;overflow:auto}
 body.quiz canvas{width:42%;margin:0 auto}body.quiz.qbat canvas{width:100%;aspect-ratio:160/32;object-fit:cover;object-position:50% 0}
@@ -85,7 +86,7 @@ body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh -
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -368,7 +369,7 @@ function glyphs(t){t=String(t);return [...t].map(ch=>{let b=ch;try{b=ch.normaliz
 function txt3(t,x,y,c){const ch=[...String(t)];let X=x;glyphs(t).forEach((k,i)=>{const W=F3W[ch[i]];if(W){W.forEach((v,r)=>{for(let b=0;b<5;b++)if(v&(16>>b))px(X+b,y+r,1,1,c)});X+=6;return}
   const ac=accOf(ch[i]||""),low=ch[i]!==(ch[i]||"").toUpperCase();
   for(let r=0;r<k.length;r++){const v=+k[r];if(ac&&r===0&&low)continue;for(let b=0;b<3;b++)if(v&(4>>b))px(X+b,y+r,1,1,c)}
-  if(ac){const yy=y+(low&&ac!=="t"?0:-1);if(ac==="a")px(X+2,yy,1,1,c);else if(ac==="t")px(X,yy,3,1,c);else{px(X,yy,1,1,c);px(X+2,yy,1,1,c)}}X+=4})}
+  if(ac){const yy=y-1;if(ac==="a"){if(low)px(X+1,yy,2,1,c);else px(X+2,yy,1,1,c)}else if(ac==="t")px(X,yy,3,1,c);else{px(X,yy,1,1,c);px(X+2,yy,1,1,c)}}X+=4})}
 /* ===== fuente propia de 4×6 para TODO el texto del lienzo (combate, VS, título, Torre, mapa) =====
    Mayúsculas de 6 px, minúsculas con ascendente/descendente y acentos del español (á é í ó ú ñ ü ¿ ¡). Ancho variable (3–5 px), 8 filas por glifo:
    fila 0–1 acentos, 1–6 mayúscula, 3–6 altura x, 7 descendente. Cada fila es un dígito en base 32 (bit alto = columna izquierda). No depende de Google Fonts. */
@@ -1688,7 +1689,7 @@ function dialog(lines,done){pn.classList.remove("f16");lines=(lines||[]).filter(
  pn.innerHTML='<div class="box"><div class="who">'+esc(w)+'</div>'+esc(t)+'</div><div class="row"><button class="btn" id="nx">A ▶</button><span class="small">'+(i+1)+'/'+lines.length+'</span></div>';const b=$("#nx");KEYA=()=>b.click();b.onclick=()=>{i++;show()}};show()}
 /* ================= zonas ================= */
 function enterZone(zi,keep){OVER=null;S.zone=zi;walkMusic();if(!keep&&zi>0&&S.team.some(c=>c.hp<c.max)){S.team.forEach(c=>c.hp=c.max);setTimeout(()=>toast("💚 Tu equipo descansó al cruzar de zona"),400)}if(!keep){S.x=2;S.y=5;S.dir="right"}buildMap(zi);if(keep&&(!MAP.g[S.y]||MAP.g[S.y][S.x]==="#"||solid(S.x,S.y))){S.x=2;S.y=5}save();const z=STORY.zones[zi];$("#ttl").textContent=META.id+" · "+z.name.toUpperCase();SCENEZ=zi;MODE=S.flags["in_"+zi]?"dialog":"scene";
- const steps=[];if(!S.flags["in_"+zi]){S.flags["in_"+zi]=1;steps.push(cb=>dialog(z.intro,cb));const cs=z.cutscenes.find(c=>c.trigger==="enter");if(cs)steps.push(cb=>dialog(cs.lines,cb));
+ const steps=[];if(!S.flags["in_"+zi]){S.flags["in_"+zi]=1;steps.push(cb=>dialog(z.intro,cb));const cs=z.cutscenes.find(c=>c.trigger==="enter");if(cs)steps.push(cb=>dialog(cs.lines,cb));if(z.escena&&escDef(z.escena))steps.push(cb=>escena(z.escena,cb));
   (JOIN[zi]||[]).forEach(id=>{if(!S.team.find(c=>c.id===id)&&!S.box.find(c=>c.id===id))steps.push(cb=>{const c=mkCrea(id);if(S.team.length<6)S.team.push(c);else S.box.push(c);save();sfx.lvl();modal('<div class="who">¡NUEVA CRIATURA!</div><b>'+esc(CREA[id].name)+'</b> ('+esc(CREA[id].type)+') se unió a tu equipo.<br><span class="small">'+CREA[id].moves.map(m=>esc(m.name)+": "+esc(m.drug_or_mechanism)).join("<br>")+'</span>',cb)})})}
  const run=()=>{if(!steps.length)return toWorld();steps.shift()(run)};run()}
 function exitZone(){held=null;const zi=MAP.zi,z=STORY.zones[zi];const cs=z.cutscenes.find(c=>c.trigger==="exit");
@@ -1732,9 +1733,10 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(clip(main,nMain))+'</div>'+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clip(ex[l],15))+'</div>':perla?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clip(perla,22))+'</div>':'');
   const more=[];if(words(main).length>nMain)more.push(esc(main));if(mine&&words(ex[l]).length>15)more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||words(perla).length>22))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
+  const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste SEGURO':'? dijiste DUDO')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
-  pn.insertAdjacentHTML("beforeend",e);if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false};
+  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false};
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
   const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
@@ -1862,6 +1864,7 @@ let bossQi=0;
 function startBoss(){const ph=bossPhase();S.boss.phase=ph;const pq=()=>{const P0=STORY.boss.phases[bossPhase()-1]||{};let list=PLAN.boss[bossPhase()-1].map(id=>ALL[id]).filter(Boolean);const won=q=>S.srs[q.id]&&S.srs[q.id].last===1&&Date.now()-(S.srs[q.id].t||0)<36e5;let c=list.filter(q=>!won(q));if(!c.length){const ex=topicPick(P0.topics||[P0.name||META.title],6,new Set(list.map(q=>q.id))).filter(q=>!won(q)&&!q.vf);c=ex.length?ex:list}const q=c[bossQi%c.length];bossQi++;return q};
  /* jefe ágil: 1 cuadro por fase (nombre + primera línea); el resto de las líneas solo la primera vez que se ve la fase */
  const P=STORY.boss.phases[ph-1];const L0=((P&&P.lines)||[]).filter(l=>l&&l[1]);const fk="bph"+ph,first=!S.flags[fk];S.flags[fk]=1;save();
+ if(first&&P&&P.escena&&escDef(P.escena)&&!startBoss.esc){startBoss.esc=1;return escena(P.escena,()=>{S.flags[fk]=0;startBoss();startBoss.esc=0})}
  dialog(P?[["FASE "+ph+" · "+P.name+(L0[0]?" · "+L0[0][0]:""),L0[0]?L0[0][1]:"¡Comienza la fase "+ph+"!"],...(first?L0.slice(1,4):[])]:[],()=>{
   battle({kind:"boss",foes:[{name:META.bossShort+" · F"+ph,type:(P&&P.type)||"Molecular",get hp(){return S.boss.hp},set hp(v){S.boss.hp=v;save()},max:100}],qsrc:pq,xp:30,label:"👑 "+META.bossShort.toUpperCase()+" F"+ph})})}
 function bossCheck(msg){const ph=bossPhase();if(S.boss.hp<=0)return bossWin();if(ph!==S.boss.phase){S.boss.phase=ph;sfx.roar();return modal(msg+"<br><b>¡"+esc(META.bossShort)+" "+esc(META.bossChange)+"!</b>",()=>{BAT=null;startBoss()})}menuBattle(msg)}
@@ -1877,7 +1880,7 @@ function ending(){setTimeout(()=>{try{diarioJ()}catch(e){}},2500);duck(0);MODE="
  if($("#e5"))$("#e5").onclick=()=>{const gm=nxL&&nxL.story.meta.gancho;modal('<div class="who">📻 DR. J. · PRÓXIMO CASO</div>'+esc(gm||"Te espera el siguiente riñón.")+(nxL?'':'<br><span class="small">(Ese nivel está en otra versión del archivo.)</span>'),()=>{if(!nxL)return ending();sfx.travel();try{localStorage.setItem("rm_cur",nx);touch("rm_cur")}catch(e){}Promise.all([syncPush(),new Promise(r=>setTimeout(r,800))]).then(()=>location.reload())},nxL?"▶ VAMOS":"OK")};
  $("#e1").onclick=()=>nefrodex(ending);$("#e2").onclick=()=>review(ending);$("#e3").onclick=()=>{/* rejuego: puertas, entrenadores y jefe toman preguntas no vistas del tema del nivel (banco completo) */const keep={srs:S.srs,stats:S.stats,idle:S.idle,voice:S.voice,replay:(S.replay||0)+1};S=Object.assign(fresh(),keep);save();modal("🔁 Rejuego: las puertas, los entrenadores y el jefe traen preguntas nuevas del tema.",()=>location.reload())}}
 /* ================= menú ================= */
-function nefrodex(back){const un=STORY.nefrodex.filter(n=>S.nefro.includes(n.title));pn.innerHTML='<div class="who">NEFRODEX ('+un.length+'/'+STORY.nefrodex.length+')</div>'+(un.length?un.map(n=>'<details class="box small"><summary><b>'+esc(n.title)+'</b></summary>'+esc(n.text)+'</details>').join(""):'<div class="small">Se desbloquea al salir de cada zona.</div>')+'<div class="box small"><b>Escudos de ensayo</b><br>'+STORY.shields.map(s=>'<b>'+esc(s.trial)+':</b> '+esc(s.mnemonic)+' — '+esc(s.result)).join("<br>")+'</div><div class="row"><button class="btn" id="bk">ATRÁS</button></div>';$("#bk").onclick=back}
+function nefrodex(back){const un=STORY.nefrodex.filter(n=>S.nefro.includes(n.title));pn.innerHTML='<div class="who">NEFRODEX ('+un.length+'/'+STORY.nefrodex.length+')</div>'+(un.length?un.map(n=>'<details class="box small"><summary><b>'+esc(n.title)+'</b></summary>'+esc(n.text)+'</details>').join(""):'<div class="small">Se desbloquea al salir de cada zona.</div>')+'<div class="box small"><b>Escudos de ensayo</b><br>'+STORY.shields.map(s=>'<b>'+esc(s.trial)+':</b> '+esc(s.mnemonic)+' — '+esc(s.result)).join("<br>")+'</div><div class="row"><button class="btn alt" id="bmem">🎬 MEMORIA ('+Object.keys(G.mem||{}).filter(k=>escCat()[k]).length+')</button><button class="btn" id="bk">ATRÁS</button></div>';$("#bk").onclick=back;$("#bmem").onclick=()=>memoria(()=>nefrodex(back))}
 function todayFails(){const h0=new Date();h0.setHours(0,0,0,0);return gsIds().filter(id=>GS[id].last===0&&(GS[id].t||0)>=h0.getTime()&&QG(id)).sort((a,b)=>GS[b].t-GS[a].t)}
 function review(back){let ids=dueList();let lab="📚 REPASO";if(!ids.length){ids=todayFails();lab="🔁 ERRORES DE HOY"}if(!ids.length)return modal("No hay vencidas ni errores de hoy. ¡Bien! Haz una ⚔ GUARDIA para ver preguntas nuevas.",back);
  const due=interleave(ids.slice(0,40).map(QG)).slice(0,20);const N=due.length;MODE="dialog";clearAll();music("puzzle");$("#ttl").textContent=lab;OVER=drawTitle;
@@ -2039,9 +2042,10 @@ function mecPick(){const now=Date.now(),M=G.mec||{},L=MECAN||[];const due=L.filt
 function mecHoy(){const M=G.mec||{},h=hoyF();return Object.values(M).some(r=>r.f===h)}
 function mecanismo(back,m){back=back||title;m=m||mecPick();if(!m)return modal("Aún no hay mecanismos en este archivo.",back);held=null;MODE="dialog";clearAll();duck(1);document.body.classList.add("nocv");$("#ttl").textContent="🧠 MECANISMO DEL DÍA";OVER=drawTitle;music("puzzle",{bpm:100});
  pn.innerHTML='<div class="who">🧠 MECANISMO DEL DÍA · '+esc(m.titulo)+'</div><div class="box q">'+esc(m.prompt)+'</div><div class="small">Recuerda la cadena completa: en silencio, en voz alta o escribiéndola. Sin ver nada.</div><textarea id="mectx" placeholder="(opcional) escribe aquí tu cadena" style="width:100%;height:90px;font:15px monospace;margin-top:6px"></textarea><div class="row"><button class="btn big" id="mver">✔ LISTO · VER IDEAS CLAVE</button></div>';
- const v=$("#mver");KEYA=()=>v.click();v.onclick=()=>{const mine=($("#mectx").value||"").trim();const got=new Set();
+ const mesc=Object.values(escCat()).find(e=>(e.mec||[]).includes(m.id));const v=$("#mver");KEYA=()=>v.click();v.onclick=()=>{const mine=($("#mectx").value||"").trim();const got=new Set();
   const draw=()=>{pn.innerHTML='<div class="who">🧠 '+esc(m.titulo)+' · ¿cuáles dijiste?</div>'+(mine?'<div class="box small"><b>Lo tuyo:</b> '+esc(mine)+'</div>':'')+'<div class="small">Toca las ideas que SÍ incluiste (con tus palabras cuenta; si fue vaga, no).</div>'+
-   m.ideas.map((t,i)=>'<button class="opt'+(got.has(i)?' ok':'')+'" data-mi="'+i+'"><b>'+(got.has(i)?'☑':'☐')+'</b>'+esc(t)+'</button>').join("")+(m.ref?'<div class="small">Ref.: '+esc(m.ref)+'</div>':'')+'<div class="row"><button class="btn" id="mok">A · LISTO ▶</button></div>';
+   m.ideas.map((t,i)=>'<button class="opt'+(got.has(i)?' ok':'')+'" data-mi="'+i+'"><b>'+(got.has(i)?'☑':'☐')+'</b>'+esc(t)+'</button>').join("")+(m.ref?'<div class="small">Ref.: '+esc(m.ref)+'</div>':'')+'<div class="row"><button class="btn" id="mok">A · LISTO ▶</button>'+(mesc?'<button class="btn alt" id="mesc">🎬 VER CÓMO PASA</button>':'')+'</div>';
+   if(mesc)$("#mesc").onclick=()=>escena(mesc.id,()=>{const ok=$("#mok");if(ok)KEYA=()=>ok.click()});
    pn.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mi;got.has(i)?got.delete(i):got.add(i);draw()});
    const ok=$("#mok");KEYA=()=>ok.click();ok.onclick=()=>{const fr=got.size/m.ideas.length,now=Date.now();G.mec=G.mec||{};const r=G.mec[m.id]||{b:-1};
     if(fr===1){r.b=Math.min(r.b+1,BOXD.length-1);r.due=now+ivl(r.b)*DAY}else if(fr>=.6){r.b=Math.max(0,r.b);r.due=now+2*DAY}else{r.b=0;r.due=now+DAY}r.last=fr;r.t=now;r.f=hoyF();G.mec[m.id]=r;gsave();fr===1?sfx.lvl():fr>=.6?sfx.ok():sfx.bad();
@@ -2192,7 +2196,7 @@ function avance(k,v){try{const o=JSON.parse(v);if(k==="rm_global")return Object.
   if(k==="rm_torre")return Object.keys(o.floors||{}).length*1e5+(o.best||0)*100+Object.keys((o.run&&o.run.ans)||{}).length;
   if(k==="rm_cur")return 0;if(k==="rm_srs")return Object.keys(o).length;const st=o.stats||{};return (o.done?1e9:0)+(o.boss?1e8-((o.boss.hp||100)*1e5):0)+(o.zone||0)*1e6+(st.n||0)*10+Object.keys(o.flags||{}).length}catch(e){return 0}}
 /* une la partida global: niveles superados de ambas copias y el equipo más avanzado */
-function unirGlobal(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);const best=avance("rm_global",a)>=avance("rm_global",b)?A:B;best.done=Object.assign({},B.done||{},A.done||{});return JSON.stringify(best)}catch(e){return b}}
+function unirGlobal(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);const best=avance("rm_global",a)>=avance("rm_global",b)?A:B;best.done=Object.assign({},B.done||{},A.done||{});best.mem=Object.assign({},B.mem||{},A.mem||{});return JSON.stringify(best)}catch(e){return b}}
 /* une el repaso global: por pregunta gana la respuesta más reciente */
 function unirSrs(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);Object.entries(B).forEach(([id,r])=>{if(id==="_m"){A._m=Object.assign({},r,A._m);return}if(!A[id]||(r.t||0)>(A[id].t||0))A[id]=r});return JSON.stringify(A)}catch(e){return b}}
 /* devuelve cuántas partes cambió; forzar = reemplazar todo con lo importado */
@@ -2241,7 +2245,295 @@ function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).len
 syncInit();
 /* app instalable (solo en la versión alojada con manifest): caché para jugar sin conexión y almacenamiento persistente */
 if(document.querySelector('link[rel=manifest]')&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
-window.__G={exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY};
+/* ================= MEMORIA VISUAL: biblioteca de ACTORES + motor de ESCENAS guionizadas =================
+   ACTORES (ACT): cada uno se dibuja por código una sola vez por estado y cuadro (sprite con contorno, en caché).
+     ACT[n]={w,h,d(o),fr,no,rot}: o={s:estado, c:color '#…', f:{banderas}, k:cuadro}. Estado en datos: "estado|#color|bandera".
+     Banderas de giro para todos: abajo (voltea en vertical), espejo (horizontal), der/izq (gira 90°).
+   ESCENAS (data/escenas.json o story.escenas): {id,titulo,fondo,subtemas[],claves[],mec[],ref,pasos[{r,t,f?,a[]}]}.
+     r = rótulo del lienzo (letra 3×5, ≤38 caracteres) · t = texto del panel (≤90) · f = cambia el fondo (limpia actores) · a = acciones:
+     ["+",id,actor,x,y,estado?,z?] aparece · ["mv",id,x,y,d?] mueve · ["ruta",id,[[x,y]…],d?] · ["une",id,otro,dx,dy,d?] se acopla y lo sigue
+     ["st",id,estado] cambia de estado · ["div",id,nuevo,dx,dy] se divide · ["-",id] desaparece (actor, flujo, flecha, rótulo o barra)
+     ["flujo",id,actor,[[x,y]…],n?,vel?,estado?] partículas en bucle · ["fl",id,x1,y1,x2,y2,color?] flecha · ["tx",id,texto,x,y,color?,placa?]
+     ["bar",id,x,y,w,h,color,valor] medidor 0–1 (repetir para cambiarlo) · ["fx","chispa"|"onda",x,y] · ["hl",id] acento que respira
+     ["sac",id] sacudida de 1 px · ["w",n] espera n cuadros · ["limpia"] quita lo que no es del fondo.
+   Sin destellos: todo aparece y se va con fundido; los acentos respiran, no parpadean. */
+const ACT={};
+function A(n,w,h,d,o){ACT[n]=Object.assign({w,h,d},o||{})}
+function aparse(st){const o={s:"",c:null,f:{}};String(st||"").split("|").forEach(p=>{if(!p)return;if(p[0]==="#")o.c=p;else{if(!o.s)o.s=p;o.f[p]=1}});return o}
+function actSpr(n,st,k){const D=ACT[n];if(!D)return null;k=D.fr?((k|0)%D.fr):0;const o=aparse(st);o.k=k;const rot=o.f.der||o.f.izq;const W=(rot?D.h:D.w)+2,H=(rot?D.w:D.h)+2;
+ return sprite("A|"+n+"|"+(st||"")+"|"+k,W,H,()=>{cx.save();if(o.f.der){cx.translate(W-1,1);cx.rotate(Math.PI/2)}else if(o.f.izq){cx.translate(1,H-1);cx.rotate(-Math.PI/2)}else cx.translate(1,1);
+  if(o.f.abajo){cx.translate(0,D.h);cx.scale(1,-1)}if(o.f.espejo){cx.translate(D.w,0);cx.scale(-1,1)}try{D.d(o)}finally{cx.restore()}},D.no)}
+const P_=(x,y,w,h,c)=>px(x,y,w,h,c);
+/* paleta de la memoria (códigos de la biblia: eosina, hematoxilina, PAS, orina ámbar, sangre carmín) */
+const MC={na:["#f2c531","#a07a10"],k:["#a070e0","#5a2a9a"],cl:["#5ac46a","#2a7a3a"],ca:["#f4f4f4","#9a9aa8"],mg:["#7ad8c8","#2a8a7a"],h:["#ff6a6a","#b02a2a"],hco3:["#5ab4e8","#1f6aa8"],
+ p:["#f08ad8","#9a3a8a"],urea:["#c8c8c8","#6a6a6a"],fe:["#c0783a","#6a3a1a"],cr:["#e8e8a0","#8a8a4a"],li:["#c8c8ff","#5a5ab0"],adeno:["#ffb060","#a05a10"],ampc:["#ffe070","#a08010"]};
+/* ---------- iones y moléculas pequeñas (5×5) ---------- */
+A("ion",5,5,o=>{const s=o.s||"na";
+ if(s==="agua"){P_(2,0,1,1,"#bfeefa");P_(1,1,3,1,"#7fd6ea");circ(2,3,1,"#7fd6ea");P_(1,3,3,2,"#7fd6ea");P_(1,2,1,1,"#e6fbff");return}
+ if(s==="glu"){P_(1,0,3,1,"#ffffff");P_(0,1,5,3,"#ffffff");P_(1,4,3,1,"#ffffff");P_(1,1,3,3,"#f0e6b0");P_(2,2,1,1,"#c0a040");return}
+ if(s==="urea"||s==="cr"){const c=MC[s];P_(0,1,5,3,c[1]);P_(1,0,3,5,c[1]);P_(1,1,3,3,c[0]);return}
+ const c=MC[s]||MC.na;circ(2,2,2,c[1]);P_(1,1,3,3,c[0]);P_(1,1,1,1,tint(c[0],.6))});
+A("alb",7,7,o=>{circ(3,3,3,"#c8a040");circ(3,3,2,"#e8c860");P_(2,1,2,1,"#f8e8a0");P_(4,4,1,1,"#a08030")});
+/* ---------- anticuerpos ---------- */
+function yAb(c,t){const d=tint(c,-.3);P_(4,6,3,5,c);P_(5,7,1,3,d);P_(3,5,5,1,c);for(let i=0;i<4;i++){P_(3-i,4-i,2,2,c);P_(6+i,4-i,2,2,c)}P_(0,0,2,2,t||tint(c,.35));P_(9,0,2,2,t||tint(c,.35));P_(5,5,1,1,"#ffffff")}
+A("igg",11,11,o=>yAb(o.c||"#5a8ae0"));
+A("ritux",11,11,o=>yAb("#30b0a0","#a06a40"));
+A("ecu",11,11,o=>yAb("#9a5ad0","#d0a0f0"));
+A("iga",17,9,o=>{const c=o.c||"#e8a040",d=tint(c,-.3),gd=o.s==="gd";
+ /* dímero: dos monómeros unidos por el Fc con cadena J (punto central); la bisagra de IgA1 lleva O-glucanos con galactosa (blancos) salvo en la Gd-IgA1 */
+ P_(5,3,7,3,c);P_(8,3,1,3,"#ffe070");for(let i=0;i<4;i++){P_(4-i,3-i,1,1,c);P_(4-i,5+i,1,1,c);P_(12+i,3-i,1,1,c);P_(12+i,5+i,1,1,c)}
+ P_(0,0,2,1,d);P_(0,8,2,1,d);P_(15,0,2,1,d);P_(15,8,2,1,d);
+ if(!gd){P_(5,1,1,1,"#ffffff");P_(11,1,1,1,"#ffffff");P_(5,7,1,1,"#ffffff");P_(11,7,1,1,"#ffffff")}else{P_(5,1,1,1,"#7a6a6a");P_(11,7,1,1,"#7a6a6a")}});
+A("igm",17,17,o=>{const c=o.c||"#d07ab0";circ(8,8,2,c);P_(8,8,1,1,"#ffe070");for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;for(let r=3;r<6;r++)P_(8+Math.cos(a)*r,8+Math.sin(a)*r,1,1,c);
+ for(const s of[-.45,.45])for(let r=6;r<9;r++)P_(8+Math.cos(a+s*(r-5)/3)*r,8+Math.sin(a+s*(r-5)/3)*r,1,1,c)}});
+/* inmunocomplejo: antígeno (violeta) entrelazado con anticuerpos */
+A("ic",11,11,o=>{const c=o.c||"#5a8ae0",g=o.f.grande;circ(5,5,g?3:2,"#b07ad8");P_(4,4,1,1,"#e0c0f0");for(const [dx,dy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){for(let r=2;r<5;r++)P_(5+dx*r,5+dy*r,1,1,c);P_(5+dx*5,5+dy*4,1,1,c);P_(5+dx*4,5+dy*5,1,1,c)}if(g){P_(0,5,2,1,c);P_(9,5,2,1,c)}});
+/* ---------- complemento ---------- */
+A("c1q",11,10,o=>{for(let i=0;i<6;i++){const tx=1+i*1.8;line(5,9,tx,2,"#d0a020");circ(tx,1,1,"#f2d060")}P_(4,7,3,3,"#d0a020")});
+A("c3",7,7,o=>{circ(3,3,3,"#c89a10");circ(3,3,2,"#f2c531");P_(2,1,2,1,"#fff0a0")});
+A("c3b",5,5,o=>{circ(2,2,2,"#c08010");P_(1,1,3,3,"#e8a020");P_(1,1,1,1,"#ffe080")});
+A("c3a",3,3,o=>{P_(0,0,3,3,"#ffe080");P_(1,1,1,1,"#c09020")});
+A("c4d",3,3,o=>{P_(0,0,3,3,"#40c060");P_(0,0,1,1,"#a0f0b0")});
+A("c5",7,7,o=>{circ(3,3,3,"#b85a10");circ(3,3,2,"#f08030");P_(2,1,2,1,"#ffc080")});
+A("c5a",3,3,o=>{P_(0,0,3,3,"#ff6040");P_(1,1,1,1,"#ffc0a0")});
+/* C5b-9: poro de ataque a la membrana (barril de C9) que atraviesa la membrana */
+A("c5b9",7,13,o=>{P_(0,0,2,13,"#b03070");P_(5,0,2,13,"#b03070");P_(2,0,3,13,"#fbe0ec");P_(0,0,7,2,"#d04080");P_(1,2,1,9,"#e070a0")});
+/* ---------- antígenos ---------- */
+A("pla2r",5,6,o=>{P_(2,3,1,3,"#a04a10");circ(2,2,2,"#f08a30");P_(1,1,1,1,"#ffc080")});
+A("hla",5,6,o=>{P_(2,3,1,3,"#3a4aa0");P_(0,0,1,3,"#5a7ad8");P_(4,0,1,3,"#5a7ad8");P_(1,2,3,1,"#5a7ad8");P_(2,1,1,1,"#ffe070")});
+A("mpo",3,3,o=>{P_(0,0,3,3,o.s==="pr3"?"#c03a5a":"#3aa040");P_(0,0,1,1,"#c0ffc0")});
+A("col4",5,3,o=>{P_(1,0,3,3,"#2aa0a0");P_(0,1,5,1,"#2aa0a0");P_(2,1,1,1,"#a0f0f0")});
+A("nucleo",7,7,o=>{circ(3,3,3,"#c89ad8");P_(1,2,5,1,"#4a1a6a");P_(1,4,5,1,"#4a1a6a");P_(3,1,1,1,"#4a1a6a")});
+A("tnf",7,7,o=>{for(const [x,y] of [[2,2],[5,2],[3,5]])circ(x,y,2,o.c||"#f06030");P_(3,3,1,1,"#ffd0a0")});
+A("il2",5,5,o=>{P_(0,0,1,5,"#f0a0c0");P_(2,0,1,5,"#e07aa0");P_(4,0,1,5,"#f0a0c0");P_(0,2,5,1,"#e07aa0")});
+A("tcr",7,13,o=>{P_(0,0,3,13,"#40a080");P_(4,0,3,13,"#60c0a0");P_(1,0,1,3,"#c0f0e0");P_(5,0,1,3,"#c0f0e0")});
+A("cd20",3,4,o=>{P_(0,0,1,4,"#40c060");P_(2,0,1,4,"#40c060");P_(0,0,3,1,"#40c060")});
+/* ---------- transportadores y canales (membrana vertical: luz a la izquierda en la apical) ---------- */
+function trp(o,c,kind){const off=o.s==="bloq"||o.f.bloq,cl=o.s==="cerrado";const b=off?mix(c,"#8a8a8a",.55):c,d=tint(b,-.35),l=tint(b,.4);
+ if(kind==="co"){circ(3,3,3,b);circ(7,3,3,b);circ(3,11,3,b);circ(7,11,3,b);P_(1,3,9,9,b);P_(0,4,11,7,b);P_(4,0,3,15,d);P_(5,1,1,13,off?"#5a5a5a":"#fff4d0");P_(1,2,2,1,l);P_(8,2,1,1,l)}
+ else if(kind==="canal"){P_(0,1,4,13,b);P_(5,1,4,13,b);P_(1,0,7,2,d);P_(1,13,7,2,d);P_(4,2,1,11,(cl||off)?d:"#fff8e0");P_(1,3,1,8,l);P_(6,3,1,8,l)}
+ else if(kind==="aqp"){P_(0,0,7,11,b);P_(3,0,1,11,"#e8f8ff");P_(2,0,3,2,"#e8f8ff");P_(2,9,3,2,"#e8f8ff");P_(0,5,1,1,d);P_(6,5,1,1,d);P_(1,1,1,9,l)}
+ else if(kind==="gpcr"){for(let i=0;i<4;i++)P_(i*2,1,1,13,b);P_(0,0,2,1,d);P_(4,0,2,1,d);P_(2,14,2,1,d);P_(6,14,2,1,d);P_(1,7,7,1,l);if(o.s==="ocupado")P_(0,6,8,3,tint(b,.2))}
+ if(off){line(1,1,9,13,"#3a3a3a");}}
+A("nkcc2",11,15,o=>trp(o,"#3ab0c8","co"));A("ncc",11,15,o=>trp(o,"#3aa08a","co"));A("sglt2",11,15,o=>trp(o,"#e06a9a","co"));A("nhe3",11,15,o=>trp(o,"#9ac040","co"));
+A("napi",11,15,o=>trp(o,"#c08ae0","co"));A("ncx",11,15,o=>trp(o,"#a0a0d8","co"));
+A("enac",9,15,o=>trp(o,"#e0a020","canal"));A("romk",9,15,o=>trp(o,"#9b59d0","canal"));A("trpv5",9,15,o=>trp(o,"#d8d8e8","canal"));
+A("aqp1",7,11,o=>trp(o,"#4aa0e0","aqp"));A("aqp3",7,11,o=>trp(o,"#6ab8d8","aqp"));
+A("aqp2",11,11,o=>{if(o.s==="vesic"){ring2(5,5,5,1,"#c89040");circ(5,5,4,"#f8e8f0");P_(3,3,5,5,"#2a70c0");P_(5,3,1,5,"#e8f8ff")}else{P_(2,0,7,11,"#2a70c0");P_(5,0,1,11,"#e8f8ff");P_(4,0,3,2,"#e8f8ff");P_(4,9,3,2,"#e8f8ff");P_(3,1,1,9,"#5a9ae0")}});
+A("v2r",9,15,o=>trp(o,"#5a6ad0","gpcr"));A("at1",9,15,o=>trp(o,"#b04a4a","gpcr"));
+A("nak",13,15,o=>{const b="#f08a3c",d="#a0501a",up=o.k;circ(5,7,5,b);P_(0,3,11,9,b);P_(4,1,3,13,d);P_(5,up?2:6,1,up?5:7,"#fff0d0");circ(11,11,2,"#e8b060");P_(1,3,2,1,"#ffc080");if(o.s!=="bloq"){P_(10,2,3,3,"#f2c531");P_(11,3,1,1,"#a07a10")}},{fr:2});
+A("hatp",13,15,o=>{const b="#d04a4a";P_(0,3,5,9,b);P_(2,2,1,11,"#fff0d0");P_(5,6,2,3,"#a03030");circ(10,7,3,"#e06a6a");P_(9,5,2,1,"#ffb0b0")});
+A("mr",9,9,o=>{const b=o.s==="act"?"#e07040":"#c06040";P_(0,2,9,7,b);P_(2,0,5,3,b);P_(3,2,3,3,"#f8e0d0");P_(1,7,7,1,tint(b,-.3))});
+A("klotho",13,15,o=>{trp({s:"",f:{}},"#4a7ad0","canal");P_(9,2,4,11,"#40b070");P_(10,3,2,9,"#80e0a0")});
+A("epor",7,13,o=>{P_(0,0,3,13,"#d04050");P_(4,0,3,13,"#d04050");P_(1,1,1,11,"#f08a9a");P_(5,1,1,11,"#f08a9a")});
+A("ferro",5,9,o=>{const b=o.s==="int"?"#8a7060":"#b06030";P_(0,0,5,9,b);P_(2,0,1,9,o.s==="int"?"#6a5040":"#ffe0c0");P_(0,0,1,9,tint(b,.3))});
+/* ---------- señalización intracelular ---------- */
+A("fkbp",7,7,o=>{circ(3,3,3,"#4a90c0");circ(3,3,2,"#80c0e0");P_(2,2,1,1,"#e0f4ff")});
+A("cn",13,9,o=>{const off=o.s==="off",b=off?"#9a8a80":"#e07a40";circ(4,4,4,b);circ(10,5,3,off?"#8a8080":"#f0a060");P_(3,2,2,2,tint(b,.4));if(!off)P_(6,4,1,1,"#ffffff")});
+A("nfat",7,7,o=>{circ(3,3,3,"#2a8a4a");circ(3,3,2,"#5ac46a");if(o.s==="p"){for(const [x,y] of [[0,0],[6,0],[0,6]]){P_(x,y,1,1,"#ff4040")}}});
+A("cam",5,5,o=>{circ(2,2,2,"#d0c040");P_(1,1,3,3,"#f0e070");P_(2,2,1,1,"#ffffff")});
+A("hif",7,7,o=>{if(o.s==="deg"){P_(0,1,2,2,"#8a9aa8");P_(4,0,2,2,"#8a9aa8");P_(2,4,3,2,"#8a9aa8")}else{circ(3,3,3,"#2a80c0");circ(3,3,2,"#40a0e0");P_(2,2,1,1,"#c0e8ff")}});
+A("gen",23,7,o=>{const on=o.s==="on";for(let x=0;x<23;x++){const y=Math.round(3+Math.sin(x*.7)*2.4),y2=Math.round(3-Math.sin(x*.7)*2.4);P_(x,y,1,1,"#3a2a6a");P_(x,y2,1,1,on?"#f2c531":"#a090c0");if(x%3===0)P_(x,Math.min(y,y2),1,Math.abs(y-y2)+1,on?"#f8e090":"#c0b0e0")}});
+A("arnm",9,3,o=>{for(let x=0;x<9;x++)P_(x,x%4<2?0:2,1,1,"#e06a9a");P_(0,1,9,1,"#f0a0c0")});
+/* ---------- hormonas ---------- */
+A("adh",9,7,o=>{for(let i=0;i<6;i++){const a=i*Math.PI/3;P_(3+Math.cos(a)*2.4,3+Math.sin(a)*2.4,2,2,i%2?"#f2c531":"#d8a010")}P_(6,3,1,1,"#d8a010");P_(7,4,2,2,"#f2c531")});
+function ster(c,tail){const d=tint(c,-.3);const hx=(x,y)=>{P_(x+1,y,3,1,c);P_(x,y+1,1,3,c);P_(x+4,y+1,1,3,c);P_(x+1,y+4,3,1,c);P_(x+1,y+1,3,3,tint(c,.55))};hx(0,2);hx(4,0);hx(4,4);P_(9,1,3,1,c);P_(9,4,3,1,c);P_(11,1,1,4,c);if(tail){P_(12,0,1,2,d)}P_(4,2,1,3,d)}
+A("aldo",13,7,o=>ster("#e08a20"));A("espiro",13,7,o=>{ster("#5a7ad0",1)});
+A("calcitriol",13,7,o=>{const c="#e0c030";P_(0,3,4,1,c);P_(4,1,1,5,c);P_(5,1,3,1,c);P_(5,5,3,1,c);P_(8,1,1,5,c);P_(9,3,4,1,c);P_(12,1,1,3,c);P_(5,2,3,3,"#f8f0b0")});
+A("angii",13,5,o=>{for(let i=0;i<8;i++){const y=i%2?3:1;circ(1+i*1.6,y,1,i%2?"#f06a6a":"#d04040")}});
+A("pth",7,13,o=>{for(let y=0;y<13;y++){const x=Math.round(3+Math.sin(y*.9)*2.5);P_(x,y,2,1,y%3?"#a070d0":"#d0a0f0")}});
+A("fgf23",9,9,o=>{circ(4,4,4,"#2a8060");circ(4,4,3,"#40a080");P_(3,2,2,1,"#a0e0c0");P_(7,7,2,2,"#2a8060")});
+A("epo",11,11,o=>{circ(5,6,4,"#8a2a7a");circ(5,6,3,"#c04aa0");P_(4,4,2,1,"#f0a0e0");for(const [x,y] of [[0,4],[9,3],[9,8]]){P_(x,y,2,1,"#9ad0f0");P_(x+(x?1:0),y+1,1,1,"#9ad0f0")}});
+A("hepc",7,5,o=>{P_(0,0,1,5,"#d0a030");P_(6,0,1,5,"#d0a030");P_(0,4,7,1,"#d0a030");P_(2,0,1,4,"#f0d070");P_(4,0,1,4,"#f0d070")});
+/* ---------- fármacos (glifos moleculares simplificados, cada uno con su color) ---------- */
+function hexo(x,y,c){P_(x+1,y,3,1,c);P_(x,y+1,1,3,c);P_(x+4,y+1,1,3,c);P_(x+1,y+4,3,1,c);P_(x+1,y+1,3,3,tint(c,.6))}
+A("furo",11,7,o=>{hexo(0,1,"#40b060");P_(5,3,2,1,"#40b060");P_(7,2,3,3,"#40b060");P_(8,3,1,1,"#c0f0c0");P_(2,0,1,1,"#f2c531");P_(10,5,1,2,"#f2c531")});
+A("tiaz",11,7,o=>{hexo(0,1,"#3a90c0");hexo(4,1,"#3a90c0");P_(9,2,2,2,"#f2c531")});
+A("amil",11,7,o=>{hexo(0,1,"#c070c0");P_(5,3,3,1,"#c070c0");P_(8,1,1,5,"#c070c0");P_(9,1,2,1,"#c070c0");P_(9,5,2,1,"#c070c0")});
+A("isglt2",13,7,o=>{hexo(0,1,"#f0f0f0");P_(2,3,1,1,"#c0a040");hexo(4,1,"#e06a9a");P_(9,3,1,1,"#e06a9a");hexo(8,1,"#c05a8a")});
+A("ieca",9,7,o=>{P_(0,3,4,1,"#c0c040");circ(6,3,3,"#a0a030");circ(6,3,2,"#e0e080");P_(0,2,1,3,"#c0c040")});
+A("ara2",11,9,o=>{hexo(0,4,"#c08040");hexo(5,4,"#c08040");P_(6,0,4,3,"#a06020");P_(7,1,2,1,"#f0c090")});
+A("tolv",11,7,o=>{P_(0,1,6,1,"#80c0f0");P_(0,5,6,1,"#80c0f0");P_(0,1,1,5,"#80c0f0");P_(5,1,1,5,"#80c0f0");P_(1,2,4,3,"#d0ecff");hexo(6,1,"#5aa0d8")});
+A("tmp",11,7,o=>{hexo(0,1,"#b0b0c8");P_(5,3,1,1,"#b0b0c8");hexo(6,1,"#9090b0");P_(10,0,1,1,"#e0e0f0")});
+A("tacro",11,11,o=>{ring2(5,5,5,2,"#c0a030");P_(3,3,5,5,"#f8f0c0");P_(9,1,2,2,"#e0c060");P_(0,8,2,2,"#e0c060")});
+A("hifphi",9,7,o=>{hexo(0,1,"#80c060");P_(5,3,4,1,"#80c060");P_(8,2,1,3,"#80c060")});
+/* ---------- células (vista de corte, H&E aproximada) ---------- */
+A("eri",9,9,o=>rbc(4,4,4));
+A("reti",9,9,o=>{rbc(4,4,4);P_(3,3,1,1,"#5a6ad0");P_(5,5,1,1,"#5a6ad0")});
+A("eblasto",9,9,o=>{circ(4,4,4,"#d06a6a");circ(4,4,2,"#3a1a4a");P_(3,3,1,1,"#7a5a9a")});
+A("neutro",17,17,o=>{const net=o.s==="net",act=o.s==="act"||o.f.act;
+ if(net){for(let i=0;i<7;i++){const a=i*.9;circ(8+Math.cos(a)*4,8+Math.sin(a)*4,3,"#f0d4e0")}for(let i=0;i<5;i++)line(8,8,8+Math.cos(i*1.3)*7,8+Math.sin(i*1.3)*7,"#8a6ac0");circ(8,8,2,"#a080d0");return}
+ circ(8,8,8,"#e8c0d4");circ(8,8,7,"#f6dfe8");for(const [x,y] of [[4,4],[12,5],[5,12],[11,12],[8,3],[13,9]])P_(x,y,1,1,"#e0a0c0");
+ const n="#5a2a8a";circ(5,8,2,n);circ(9,6,2,n);circ(11,10,2,n);P_(6,7,3,1,n);P_(9,8,1,2,n);P_(4,7,1,1,"#8a5ab0");
+ if(act)for(let i=0;i<8;i++){const a=i*Math.PI/4+.3;P_(8+Math.cos(a)*7.5,8+Math.sin(a)*7.5,1,1,i%2?"#3aa040":"#c03a5a")}});
+A("net",31,21,o=>{const c="#7a5ab0";line(0,4,30,14,c);line(2,18,28,2,c);line(15,0,13,20,c);line(0,10,30,10,"#9a7ad0");line(6,0,24,20,"#9a7ad0");for(const [x,y] of [[8,7],[20,5],[24,14],[12,15],[16,10],[4,12]])P_(x,y,2,2,"#3aa040");P_(27,8,1,1,"#c03a5a");P_(10,3,1,1,"#c03a5a")},{no:1});
+A("linfB",13,13,o=>{const die=o.s==="muere";const c=die?"#d8dce8":"#b8c8f0";circ(6,6,6,tint(c,-.15));circ(6,6,5,c);
+ if(die){circ(4,5,1,"#5a5a8a");circ(8,7,1,"#5a5a8a");circ(6,3,1,"#5a5a8a");P_(0,2,1,1,c);P_(12,9,1,1,c)}else{circ(6,6,4,"#3a3a8a");P_(5,4,2,1,"#6a6ab0")}
+ if(o.f.cd20&&!die)for(let i=0;i<6;i++){const a=i*Math.PI/3+.5;P_(5+Math.cos(a)*5.5,5+Math.sin(a)*5.5,2,2,"#30d060")}});
+A("linfT",13,13,o=>{const act=o.s==="act",c=act?"#c8f0d8":"#b0e0c8";circ(6,6,6,tint(c,-.2));circ(6,6,5,c);circ(6,6,act?3:4,act?"#4a7a8a":"#2a4a5a");if(act)P_(6,5,1,1,"#d0e0ff");P_(5,4,2,1,"#5a8a9a")});
+A("nk",13,13,o=>{circ(6,6,6,"#c8b860");circ(6,6,5,"#e8d890");circ(5,6,3,"#4a3a6a");for(const [x,y] of [[9,3],[10,8],[3,10],[8,10]])P_(x,y,1,1,"#d03a3a")});
+A("plasma",17,13,o=>{oval(8,6,8,6,"#5a6ac0");oval(8,6,7,5,"#7a8ad8");circ(11,6,3,"#c8d0f8");circ(4,6,3,"#2a2a6a");for(const [x,y] of [[3,5],[5,5],[4,7],[3,7]])P_(x,y,1,1,"#8a8ad0")});
+A("macro",21,17,o=>{const fe=o.s==="fe";oval(10,8,10,8,"#c89078");oval(10,8,9,7,"#e8b8a0");oval(10,9,4,3,"#5a3a6a");P_(9,8,2,1,"#e8b8a0");for(const [x,y] of [[4,4],[15,4],[16,11],[4,12]])circ(x,y,1,"#fbe8e0");
+ if(fe)for(const [x,y] of [[6,7],[14,8],[12,4],[7,12],[15,13],[3,9]])P_(x,y,2,2,"#8a5a2a")});
+A("apopt",13,13,o=>{circ(6,6,5,"#e890a8");circ(6,6,4,"#f0a8c0");for(const [x,y] of [[4,5],[8,4],[6,8]])P_(x,y,2,2,"#3a1a5a");circ(11,2,1,"#f0a8c0");circ(1,10,1,"#f0a8c0");circ(10,11,1,"#f0a8c0")});
+A("plaq",5,3,o=>{oval(2,1,2,1,"#c090c0");P_(2,1,1,1,"#7a4a8a")});
+A("diplo",11,7,o=>{for(const x of[2,8]){oval(x,3,2,3,"#d05a6a");P_(x,2,1,2,"#f0a0a8")}},{});
+A("tumor",15,13,o=>{for(const [x,y] of [[3,3],[8,2],[12,4],[4,8],[9,7],[13,9],[6,11],[10,11]]){circ(x,y,2,"#3a3a7a");P_(x,y,1,1,"#6a6ab0")}});
+A("hipofisis",15,13,o=>{P_(6,0,3,5,"#e0b0a0");oval(4,9,4,3,"#e89a8a");oval(11,9,3,3,"#f4c8a8");P_(11,8,1,1,"#c08a70")});
+A("osteo",17,11,o=>{oval(8,5,6,4,"#b08858");oval(8,5,4,2,"#6a4a3a");for(const [x,y] of [[0,2],[16,3],[2,10],[15,9]])line(8,5,x,y,"#8a6848")});
+A("fibro",19,7,o=>{oval(9,3,9,2,"#d890a8");oval(9,3,4,1,"#4a2a7a");P_(0,3,2,1,"#d890a8");P_(17,3,2,1,"#d890a8")});
+A("hepato",17,15,o=>{P_(2,0,13,15,"#d08a6a");P_(0,3,17,9,"#d08a6a");P_(3,1,11,13,"#e8a888");circ(8,7,2,"#5a3a6a");P_(7,6,1,1,"#a07ab0")});
+A("mesangio",19,15,o=>{const pr=o.s==="prolif",dep=o.f.dep||o.s==="dep";const m="#f0b0c8";if(pr){oval(9,7,9,7,m)}
+ line(9,7,1,2,"#e07aa0",2);line(9,7,17,3,"#e07aa0",2);line(9,7,4,14,"#e07aa0",2);line(9,7,16,13,"#e07aa0",2);circ(9,7,4,"#e07aa0");nucleus(9,7,2);
+ if(pr){circ(4,10,3,"#e07aa0");nucleus(4,10,2);circ(14,4,3,"#e07aa0");nucleus(14,4,2)}
+ if(dep)for(const [x,y] of [[6,3],[12,10],[3,6],[15,8],[10,2]])P_(x,y,2,2,"#e8d030")});
+/* podocito: banda de pedicelos con diafragma de hendidura y cuerpos celulares (160 de ancho) */
+A("podocito",160,14,o=>{const c="#e8a8c8",b=o.s==="borrado"||o.s==="lesion";
+ for(const x of [20,72,124]){oval(x,10,18,4,c);for(const d of [-13,-1,11])P_(x+d,3,3,4,c);nucleus(x,10,3);P_(x-4,8,2,1,"#f4c8dc")}
+ if(b)P_(0,0,160,5,c);else for(let x=0;x<160;x+=6){P_(x,0,5,5,c);P_(x+5,3,1,1,"#7a4a6a")}
+ P_(0,0,160,1,tint(c,.25));if(o.s==="lesion")for(const x of [14,60,104,140])circ(x,8,1,"#ffffff")},{no:0});
+A("endotelio",160,5,o=>{const c=o.s==="lesion"?"#d86a7a":"#e890a8",th=o.s==="act"||o.s==="lesion";P_(0,th?0:1,160,th?5:3,c);
+ for(let x=4;x<160;x+=8)cx.clearRect(x,0,2,5);
+ for(let x=10;x<160;x+=40)P_(x,1,4,3,"#6a3a8a");if(o.s==="lesion")for(let x=26;x<160;x+=50)cx.clearRect(x,0,6,5)});
+/* MBG con lámina densa; espigas hacia el podocito; lineal = IgG a todo lo largo (anti-MBG) */
+A("mbg",160,11,o=>{P_(0,0,160,7,"#c0307a");P_(0,2,160,3,"#901a5a");P_(0,0,160,1,"#d860a0");
+ if(o.s==="espigas")for(let x=3;x<160;x+=9){P_(x,7,2,3,"#c0307a")}
+ if(o.s==="lineal"||o.f.lineal){P_(0,0,160,1,"#40f0c0");P_(0,6,160,1,"#40f0c0");for(let x=1;x<160;x+=3)P_(x,1,1,1,"#2aa0a0")}
+ if(o.s==="rota")cx.clearRect(74,0,10,11)});
+A("tubcel",23,19,o=>{const s=o.s;const c=s==="muerta"?"#d06a88":s==="isq"?"#f8c4d4":"#f0a8c0";
+ if(s==="muerta"){oval(11,11,8,6,c);circ(11,11,2,"#2a0a3a");return}
+ P_(1,4,21,15,c);P_(1,4,1,15,tint(c,-.15));P_(21,4,1,15,tint(c,-.15));
+ if(s==="isq"){circ(6,3,2,c);circ(16,2,3,c);oval(11,10,10,7,c);for(const [x,y] of [[5,12],[17,9]])circ(x,y,1,"#ffffff")}else for(let x=2;x<21;x+=2)P_(x,0,1,4,"#f8d0e0");
+ nucleus(11,12,3);P_(1,18,21,1,"#c890a8")});
+A("cilindro",41,9,o=>{const g=o.s==="granular";const c=g?"#a07848":"#f4ecd0";P_(2,0,37,9,c);P_(0,2,41,5,c);P_(2,1,37,1,tint(c,.3));
+ if(g)for(let i=0;i<26;i++){const h=hsh(i,77);P_(2+h%36,1+(h>>>6)%7,1+(h>>>9)%2,1,(h>>>11)%3?"#5a3a1a":"#d8b080")}else for(let i=0;i<5;i++)P_(5+i*7,4,3,1,"#e0d4b0")});
+A("fibrina",13,9,o=>{line(0,2,12,6,"#f2d060");line(0,7,12,1,"#e8c040");line(3,0,9,8,"#f2d060")},{no:1});
+A("semiluna",41,41,o=>{for(let a=2.0;a<4.4;a+=.12){const x=20+Math.cos(a)*17,y=20+Math.sin(a)*17;circ(x,y,3,"#e8a0c0");if(Math.round(a*10)%3===0)nucleus(x,y,1)}});
+A("lesion",13,5,o=>{P_(0,1,13,3,"#a02030");P_(2,0,9,5,"#c03040");P_(4,2,5,1,"#f2d060")});
+/* arteriola aferente (forma de codo hacia el polo vascular); estados dil · normal · con */
+A("arteriola",66,26,o=>{const w=o.s==="dil"?10:o.s==="con"?1:5;const pts=[[0,5],[34,5],[64,22]];poly(pts,o.s==="con"?"#902a40":"#b04050",w+4);poly(pts,"#d84a40",w);if(w>3)poly(pts,"#e87060",1)});
+/* ---------- FONDOS de escena (capa fija en caché, sin contorno) y actores que traen consigo ---------- */
+const FONDO={};
+function memb(x,y0,y1){for(let y=y0;y<y1;y++){P_(x,y,1,1,"#c89040");P_(x+2,y,1,1,"#c89040");P_(x+1,y,1,1,y%2?"#f2d8a0":"#e8c070")}}
+function hmemb(x0,x1,y){for(let x=x0;x<x1;x++){P_(x,y,1,1,"#c89040");P_(x,y+2,1,1,"#c89040");P_(x,y+1,1,1,x%2?"#f2d8a0":"#e8c070")}}
+FONDO.tubulo={d:()=>{P_(0,0,160,87,"#f8e8e0");P_(0,0,41,87,"#fff0b8");for(let y=12;y<87;y+=9)P_(3+(y*7)%28,y,7,1,"#f4dc98");
+ P_(44,6,72,78,"#f6c8d4");P_(44,6,72,2,"#f9d8e0");P_(108,6,8,78,"#efbccb");oval(84,64,10,6,"#5a3a8a");oval(84,64,9,5,"#7a5aaa");for(const [x,y] of [[80,62],[87,65],[84,61],[90,63]])P_(x,y,1,1,"#4a2a6a");
+ for(const [x,y] of [[106,20],[106,40],[104,56],[106,74],[52,74]]){oval(x,y,3,1,"#e898a8");P_(x-1,y,3,1,"#d07a90")}
+ P_(44,0,72,5,"#fbeef0");memb(41,0,87);memb(116,0,87);hmemb(44,116,5);hmemb(44,116,82);P_(41,0,3,6,"#8a5a2a");P_(41,82,3,5,"#8a5a2a");P_(44,85,72,2,"#fbeef0");
+ P_(119,0,41,87,"#f6d4cc");P_(136,0,24,87,"#e8a098");P_(135,0,1,87,"#d07a88");for(const [x,y] of [[148,22],[146,50],[150,74]])rbc(x,y,3);
+ lbl("LUZ",3,8,"#ffffff");lbl("CÉLULA",50,9,"#ffffff");lbl("SANGRE",124,8,"#ffffff")}};
+FONDO.capilar={d:()=>{P_(0,0,160,87,"#fff6dc");P_(0,0,160,32,"#f6cfc8");for(let y=4;y<30;y+=7)P_((y*13)%120,y,26,1,"#f0bdb6");for(const [x,y,r] of [[30,14,4],[96,10,4],[138,20,4],[64,23,3]])rbc(x,y,r);
+ for(let i=0;i<6;i++)P_(12+i*26,74,8,1,"#f4e8c0");lbl("LUZ CAPILAR",3,3,"#ffffff");lbl("ESPACIO URINARIO",3,78,"#ffffff")},
+ a:[["endo","endotelio",80,34],["mbg","mbg",80,42,"",-1],["podo","podocito",80,52]]};
+FONDO.vaso={d:()=>{P_(0,0,160,87,"#f2bcb6");P_(0,0,160,8,"#c86a7a");for(let x=0;x<160;x+=7)P_(x,3,4,1,"#b05060");P_(0,8,160,3,"#e890a8");for(let x=6;x<160;x+=24)P_(x,9,5,1,"#6a3a8a");
+ P_(0,76,160,3,"#e890a8");for(let x=14;x<160;x+=24)P_(x,77,5,1,"#6a3a8a");P_(0,79,160,8,"#c86a7a");for(let x=3;x<160;x+=7)P_(x,83,4,1,"#b05060");for(let y=18;y<74;y+=9)P_((y*17)%110,y,34,1,"#ecaaa4")}};
+FONDO.glomerulo={d:()=>{P_(0,0,160,87,"#fbe4dc");for(let i=0;i<14;i++)P_((i*37)%156,(i*23)%84,3,2,"#f4ccc4");glom(80,44,40,{n:8});lbl("GLOMÉRULO",3,3,"#ffffff");lbl("BOWMAN",122,78,"#ffffff")}};
+FONDO.henle={d:()=>{for(let y=0;y<87;y++)P_(0,y,160,1,mix("#fdf3e6","#e89a60",y/86));
+ const tube=(x,y0,y1,w,wall,t)=>{P_(x-t,y0,w+2*t,y1-y0,wall);P_(x,y0,w,y1-y0,"#fff6d8")};
+ tube(30,6,72,6,"#7ab0e0",1);tube(62,6,72,8,"#e07aa0",2);P_(29,72,43,10,"#e07aa0");P_(30,72,40,6,"#fff6d8");P_(29,72,2,8,"#7ab0e0");tube(110,0,87,7,"#5a90c8",1);
+ for(let y=10;y<70;y+=6)nucleus(63,y,1);
+ lbl("DESC.",18,0,"#ffffff");lbl("ASC.",58,0,"#ffffff");lbl("COLECTOR",96,0,"#ffffff");lbl("300",138,8,"#ffffff");lbl("600",138,30,"#ffffff");lbl("900",138,52,"#ffffff");lbl("1200",134,76,"#ffffff")}};
+FONDO.ayg={d:()=>{P_(0,0,160,87,"#fbe4dc");glom(122,48,25,{n:7});P_(0,42,93,12,"#e07aa0");P_(0,45,93,6,"#fff4c8");for(let x=74;x<92;x+=3){P_(x,42,2,3,"#c05080");nucleus(x+1,43,1);nucleus(x+1,52,1)}
+ lbl("AF",3,23,"#ffffff");lbl("EF",3,65,"#ffffff");lbl("TAL",3,45,"#ffffff");lbl("MD",76,45,"#ffffff");lbl("PGC",102,6,"#ffffff")},
+ a:[["af","arteriola",68,36,"normal"],["ef","arteriola",68,60,"normal|abajo"]]};
+FONDO.dializador={d:()=>{P_(0,0,160,87,"#ece6f2");P_(0,6,160,2,"#8a8aa0");P_(0,8,160,31,"#e88080");P_(0,18,160,10,"#ee9090");P_(0,39,160,6,"#d8d0c0");for(let x=1;x<160;x+=4)P_(x,40,1,4,"#8a7a6a");
+ P_(0,45,160,31,"#cfe8f8");P_(0,55,160,10,"#dcf0fc");P_(0,76,160,2,"#8a8aa0");lbl("SANGRE →",3,10,"#ffffff");lbl("← DIALIZADO",3,68,"#ffffff");lbl("MEMBRANA",120,39,"#ffffff")}};
+FONDO.peritoneo={d:()=>{P_(0,0,160,87,"#e6f2fa");P_(0,0,160,31,"#f2b8b0");for(const [x,y] of [[12,12],[48,20],[96,10],[132,18]])rbc(x,y,3);P_(0,31,160,6,"#e890a8");
+ cx.clearRect(24,31,6,6);P_(24,31,6,6,"#f8e4cc");for(const x of [62,92,118]){P_(x,31,2,6,"#f8e4cc")}P_(146,31,1,6,"#4aa0e0");
+ P_(0,37,160,14,"#f8e4cc");for(let i=0;i<10;i++)line((i*17)%160,40+(i%3)*3,(i*17)%160+12,42+(i%3)*3,"#e8c8a0");P_(0,51,160,4,"#f0c8a0");for(let x=4;x<160;x+=14)P_(x,52,4,1,"#b08060");
+ lbl("CAPILAR",3,3,"#ffffff");lbl("CAVIDAD PERITONEAL",3,79,"#ffffff")}};
+function epanel(x,t,bg){panel(x,10,48,58,bg,t,"#ffffff");P_(x,10,48,8,"#201c2c");lbl(t,x+2,11,"#ffffff","none")}
+FONDO.ejes={d:()=>{P_(0,0,160,87,"#f4ecf0");epanel(2,"HUESO","#efe0c0");epanel(56,"RIÑÓN","#f8e0e4");epanel(110,"PARATIROIDES","#f4e0d0");
+ for(let i=0;i<9;i++)oval(8+(i*13)%40,24+(i*11)%40,4,2,"#e0c898");P_(58,18,44,8,"#fff0b8");P_(58,28,44,36,"#f6c8d4");for(let x=58;x<102;x+=2)P_(x,26,1,2,"#f0b0c8");oval(80,48,6,4,"#5a3a8a");
+ oval(134,40,18,20,"#e8a0a0");oval(124,30,4,3,"#d89050");oval(144,52,4,3,"#d89050");
+ P_(0,72,160,12,"#c03a3a");P_(0,74,160,8,"#e86a6a");lbl("SANGRE",3,75,"#ffffff")},
+ a:[["osteo","osteo",26,44],["napi1","napi",68,27,"izq"],["napi2","napi",90,27,"izq"]]};
+FONDO.epo={d:()=>{P_(0,0,160,87,"#f4ecf0");epanel(2,"RIÑÓN","#f8e0e4");epanel(56,"MÉDULA","#f8e8f0");epanel(110,"HÍGADO","#f0dcd0");
+ for(const [x,y] of [[12,28],[38,30],[14,58],[40,58]])tubX(x,y,7);for(const [x,y] of [[64,26],[94,62],[98,30]])circ(x,y,5,"#ffffff");
+ P_(0,72,160,12,"#c03a3a");P_(0,74,160,8,"#e86a6a");lbl("SANGRE",3,75,"#ffffff")},
+ a:[["fib","fibro",26,44],["hep","hepato",134,40],["mac","macro",82,56]]};
+FONDO.tcel={d:()=>{P_(0,0,160,87,"#dff2e8");P_(0,0,160,10,"#f4ecd8");hmemb(0,160,10);oval(118,58,36,22,"#6a5aa8");oval(118,58,35,21,"#8a7ac0");for(let i=0;i<9;i++)P_(84+i*8,36+(i%2),2,2,"#5a4a90");
+ lbl("FUERA",3,1,"#ffffff");lbl("CITOPLASMA",3,78,"#ffffff");lbl("NÚCLEO",104,42,"#ffffff")},a:[["gen","gen",118,66]]};
+FONDO.tubo={d:()=>{P_(0,0,160,87,"#f8e4d8");P_(0,25,160,38,"#fff0c0");for(let y=30;y<60;y+=7)P_((y*11)%120,y,30,1,"#f6e0a0");P_(0,4,160,1,"#c0a0b0");P_(0,84,160,1,"#c0a0b0")},
+ a:[0,1,2,3,4,5,6].flatMap(i=>[["c"+i,"tubcel",11+i*23,15,"sano|abajo"],["d"+i,"tubcel",11+i*23,73,"sano"]])};
+function fondoSpr(n){const F=FONDO[n]||FONDO.vaso;return sprite("EF|"+n,160,96,F.d,true)}
+/* ---------- motor de escenas ---------- */
+let ESCC=null;
+function escCat(){if(!ESCC){ESCC={};(typeof ESCENAS!=="undefined"?ESCENAS:[]).forEach(e=>ESCC[e.id]=e);(LEVELS||[]).forEach(L=>((L.story||{}).escenas||[]).forEach(e=>{if(e&&e.id&&!ESCC[e.id])ESCC[e.id]=e}))}return ESCC}
+function escDef(id){if(id&&typeof id==="object")return id;return escCat()[id]||null}
+const ease=k=>k<=0?0:k>=1?1:k*k*(3-2*k);
+function escNew(D,g){const E={D,g,i:0,T:0,act:{},fl:{},ar:{},tx:{},bar:{},fx:[],hl:{},q:[],end:0,bg:D.fondo};escBg(E);return E}
+function escBg(E){E.act={};E.fl={};E.ar={};E.tx={};E.bar={};E.fx=[];E.hl={};const F=FONDO[E.bg];((F&&F.a)||[]).forEach(a=>escOp(E,["+",a[0],a[1],a[2],a[3],a[4]||"",a[5]||-2],true,1))}
+function escPos(E,a){if(a.par){const p=E.act[a.par];if(p){const [px0,py0]=escPos(E,p);const tx=px0+a.dx,ty=py0+a.dy;if(E.T>=a.t0+a.d)return[tx,ty];const k=ease((E.T-a.t0)/a.d);return[a.x0+(tx-a.x0)*k,a.y0+(ty-a.y0)*k]}}
+ if(a.path&&E.T<a.t0+a.d){const k=ease((E.T-a.t0)/a.d);return along(a.path,Math.min(.9999,k))}if(E.T<a.t0+a.d){const k=ease((E.T-a.t0)/a.d);return[a.x0+(a.x-a.x0)*k,a.y0+(a.y-a.y0)*k]}return[a.x,a.y]}
+function escOp(E,op,inst,bgA){const T=E.T,k=op[0],id=op[1];const a=E.act[id];const D0=n=>inst?0:(n==null?40:n);let dur=0;
+ switch(k){
+ case"+":{E.act[id]={id,a:op[2],st:op[5]||"",x:op[3],y:op[4],x0:op[3],y0:op[4],t0:T,d:0,al:inst?1:0,fi:inst?0:1,z:op[6]||0,bg:!!bgA,born:T};dur=10;break}
+ case"mv":if(a){const [x,y]=escPos(E,a);Object.assign(a,{x0:x,y0:y,x:op[2],y:op[3],t0:T,d:D0(op[4]),path:null,par:null});dur=a.d}break;
+ case"ruta":if(a){const pts=op[2];const [x,y]=escPos(E,a);Object.assign(a,{path:[[x,y],...pts],x0:x,y0:y,x:pts[pts.length-1][0],y:pts[pts.length-1][1],t0:T,d:D0(op[3]),par:null});dur=a.d}break;
+ case"une":if(a&&E.act[op[2]]){const [x,y]=escPos(E,a);Object.assign(a,{par:op[2],dx:op[3]||0,dy:op[4]||0,x0:x,y0:y,t0:T,d:D0(op[5]),path:null});dur=a.d}break;
+ case"st":if(a){a.pst=a.st;a.st=op[2]||"";a.ts=inst?-99:T}dur=8;break;
+ case"div":if(a){const [x,y]=escPos(E,a);E.act[op[2]]=Object.assign({},a,{id:op[2],x0:x,y0:y,x:x+(op[3]||0),y:y+(op[4]||0),t0:T,d:D0(30),par:null,path:null,bg:false});dur=30}break;
+ case"-":for(const M of [E.act,E.fl,E.ar,E.tx,E.bar]){const o=M[id];if(!o)continue;if(inst)delete M[id];else{o.fo=T}}dur=10;break;
+ case"flujo":E.fl[id]={a:op[2],pts:op[3],n:op[4]||4,sp:op[5]||.01,st:op[6]||"",t0:T-(inst?400:0)};break;
+ case"fl":E.ar[id]={x1:op[2],y1:op[3],x2:op[4],y2:op[5],c:op[6]||"#201c2c",t0:inst?-99:T};dur=10;break;
+ case"tx":E.tx[id]={s:op[2],x:op[3],y:op[4],c:op[5]||"#ffffff",p:op[6]||"",t0:inst?-99:T};dur=10;break;
+ case"bar":{const b=E.bar[id];const v=op[7];if(b&&!inst){const cur=b.v0+(b.v-b.v0)*ease((T-b.t0)/30);Object.assign(b,{v0:cur,v,t0:T})}else E.bar[id]={x:op[2],y:op[3],w:op[4],h:op[5],c:op[6],v0:v,v,t0:T};dur=30;break}
+ case"fx":if(!inst)E.fx.push({k:op[1],x:op[2],y:op[3],t0:T});dur=20;break;
+ case"hl":E.hl[id]=1;break;
+ case"sac":if(a&&!inst)a.wob=T;dur=16;break;
+ case"limpia":for(const M of [E.act,E.fl,E.ar,E.tx,E.bar])for(const j in M)if(!(M===E.act&&M[j].bg)){if(inst)delete M[j];else M[j].fo=T}dur=10;break}
+ return dur}
+/* prepara el paso i: rehace en silencio los pasos anteriores y programa las acciones del paso */
+function escGo(E,i){E.T=0;E.bg=E.D.fondo;escBg(E);for(let j=0;j<i;j++)escRun(E,j,true);E.i=i;E.T=1000;escRun(E,i,false)}
+function escRun(E,i,inst){const P=E.D.pasos[i];if(!P)return;if(P.f&&P.f!==E.bg){E.bg=P.f;escBg(E)}E.hl={};let at=0,end=0;E.q=[];
+ for(const op of P.a||[]){if(op[0]==="w"){at+=op[1]||0;continue}if(inst)escOp(E,op,true);else E.q.push([E.T+at,op])}
+ if(inst){for(const M of [E.act,E.fl,E.ar,E.tx,E.bar])for(const j in M)if(M[j].fo!=null)delete M[j];E.fx=[];return}E.end=E.T+at+60;E.t0=E.T}
+function escTick(E){E.T++;while(E.q.length&&E.q[0][0]<=E.T){const op=E.q.shift()[1];const d=escOp(E,op,false);E.end=Math.max(E.end,E.T+d+40)}
+ for(const M of [E.act,E.fl,E.ar,E.tx,E.bar])for(const j in M)if(M[j].fo!=null&&E.T-M[j].fo>12)delete M[j];E.fx=E.fx.filter(f=>E.T-f.t0<24)}
+function escAlpha(o,T){let al=o.fi?Math.min(1,(T-o.born)/10):1;if(o.fo!=null)al*=Math.max(0,1-(T-o.fo)/12);return al}
+function escDraw(E){const old=cx;cx=E.g;try{const T=E.T;cx.globalAlpha=1;stamp(fondoSpr(E.bg),0,0);
+ for(const j in E.bar){const b=E.bar[j];const v=b.v0+(b.v-b.v0)*ease((T-b.t0)/30);cx.globalAlpha=escAlpha({born:b.t0,fi:1,fo:b.fo},T);px(b.x-1,b.y-1,b.w+2,b.h+2,OLC);px(b.x,b.y,b.w,b.h,"#ffffff");px(b.x,b.y,Math.round(b.w*Math.max(0,Math.min(1,v))),b.h,b.c)}
+ for(const j in E.fl){const F=E.fl[j];const al=F.fo!=null?Math.max(0,1-(T-F.fo)/12):1;for(let i=0;i<F.n;i++){const s0=(T-F.t0)*F.sp-i/F.n;if(s0<0)continue;const s=s0%1;const [x,y]=along(F.pts,s);
+   cx.globalAlpha=al*Math.min(1,s*8,(1-s)*8);const sp=actSpr(F.a,F.st,T>>3);if(sp)stamp(sp,x-(sp.width>>1),y-(sp.height>>1))}}
+ const L=Object.values(E.act).sort((a,b)=>(a.z||0)-(b.z||0));
+ for(const a of L){let [x,y]=escPos(E,a);if(a.wob!=null&&T-a.wob<16)x+=((T-a.wob)>>1)%2?1:-1;const al=escAlpha(a,T);const sp=actSpr(a.a,a.st,T>>3);if(!sp)continue;
+  const tr=a.ts!=null&&T-a.ts<8&&a.pst!=null;if(tr){const sp0=actSpr(a.a,a.pst,T>>3);const k=(T-a.ts)/8;cx.globalAlpha=al*(1-k);if(sp0)stamp(sp0,x-(sp0.width>>1),y-(sp0.height>>1));cx.globalAlpha=al*k}else cx.globalAlpha=al;
+  stamp(sp,x-(sp.width>>1),y-(sp.height>>1));if(E.hl[a.id]){cx.globalAlpha=1;hl(x,y,Math.max(sp.width,sp.height)/2+1,T)}}
+ cx.globalAlpha=1;for(const j in E.ar){const r=E.ar[j];cx.globalAlpha=escAlpha({born:r.t0,fi:1,fo:r.fo},T);arrow(r.x1,r.y1,r.x2,r.y2,r.c);const s=((T-r.t0)*.02)%1;px(r.x1+(r.x2-r.x1)*s-1,r.y1+(r.y2-r.y1)*s-1,2,2,r.c)}
+ for(const f of E.fx){const k=(T-f.t0)/24;cx.globalAlpha=Math.max(0,1-k);if(f.k==="onda")ring2(f.x,f.y,2+k*12,1,"#ffffff");else for(let i=0;i<8;i++){const a=i*Math.PI/4;px(f.x+Math.cos(a)*(3+k*9),f.y+Math.sin(a)*(3+k*9),1,1,"#ffea33")}}
+ for(const j in E.tx){const t=E.tx[j];cx.globalAlpha=escAlpha({born:t.t0,fi:1,fo:t.fo},T);lbl(t.s,t.x,t.y,t.c,t.p||undefined)}
+ cx.globalAlpha=1;const P=E.D.pasos[E.i]||{};px(0,87,160,9,OLC);const r=P.r||"";lbl(r,Math.max(1,(160-w3(r))>>1),89,"#ffea33","none")}finally{cx.globalAlpha=1;cx=old}}
+/* ¿qué escena explica esta pregunta? subtema/tema (3 puntos) y palabras clave en enunciado + opción correcta (2 c/u) */
+const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function escDe(q){if(!q)return null;const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),txt=nrm((q.enunciado||"")+" "+((q.opciones||{})[q.clave]||"")+" "+(q.exp||""));let best=null,bs=1;
+ for(const e of Object.values(escCat())){let s=0;(e.subtemas||[]).forEach(k=>{if(sub.includes(nrm(k)))s+=3});(e.claves||[]).forEach(k=>{if(txt.includes(nrm(k)))s+=2});if(s>bs){bs=s;best=e}}return best}
+function memVista(id){G.mem=G.mem||{};if(!G.mem[id]){G.mem[id]=Date.now();gsave()}}
+let ESC=null;
+/* reproductor: capa modal con su propio lienzo de 160×96; ▶ avanza (o AUTO), ◀ regresa, ↺ repite el paso */
+function escena(id,done,o){o=o||{};const D=escDef(id);if(!D||!(D.pasos||[]).length){done&&done();return}if(ESC){ESC.close(true)}
+ const pk=KEYA,pnv=KEYNAV;const d=document.createElement("div");d.className="modal esc";
+ d.innerHTML='<div class="box"><div class="who" id="esh"></div><canvas class="escv" width="160" height="96"></canvas><div class="esct" id="est"></div><div class="row"><button class="btn" id="esn">▶</button><button class="btn alt" id="esb">◀</button><button class="btn alt" id="esr">↺</button><button class="btn alt" id="esa">AUTO</button><button class="btn alt" id="esx">✕</button></div>'+(D.ref?'<div class="small">Ref.: '+esc(D.ref)+'</div>':'')+'</div>';
+ document.body.appendChild(d);const cvs=d.querySelector("canvas");let g=null;try{g=cvs.getContext("2d")}catch(e){}if(g)g.imageSmoothingEnabled=false;
+ const E=escNew(D,g||cx);ESC=E;let auto=false,live=true;
+ const show=()=>{const P=D.pasos[E.i];$("#esh").textContent="🎬 "+D.titulo+" · "+(E.i+1)+"/"+D.pasos.length;$("#est").textContent=P.t||"";$("#esn").textContent=E.i+1<D.pasos.length?"▶ SIGUIENTE":"✔ LISTO";$("#esb").disabled=E.i===0;say(P.t||"")};
+ const go=i=>{escGo(E,i);show()};
+ const next=()=>{if(E.i+1<D.pasos.length)go(E.i+1);else E.close()};
+ E.close=silent=>{if(!live)return;live=false;ESC=null;d.remove();memVista(D.id||D.titulo);KEYA=pk;KEYNAV=pnv;if(!silent)done&&done()};
+ $("#esn").onclick=next;$("#esb").onclick=()=>{if(E.i>0)go(E.i-1)};$("#esr").onclick=()=>go(E.i);$("#esx").onclick=()=>E.close();
+ $("#esa").onclick=()=>{auto=!auto;$("#esa").classList.toggle("on",auto);$("#esa").textContent=auto?"AUTO ✓":"AUTO"};
+ KEYA=next;KEYNAV=dr=>{if(dr==="right"||dr==="down")next();else if(E.i>0)go(E.i-1)};
+ const tick=()=>{if(!live)return;escTick(E);if(g)escDraw(E);if(auto&&E.T>E.end+60&&!E.q.length){if(E.i+1<D.pasos.length)go(E.i+1);else{auto=false;$("#esa").textContent="AUTO"}}requestAnimationFrame(tick)};
+ go(0);requestAnimationFrame(tick);return E}
+/* reproduce una escena entera sin interfaz (pruebas y capturas): devuelve los errores */
+function escSim(id,per,g){const D=escDef(id);const E=escNew(D,g||cx);const errs=[];for(let i=0;i<D.pasos.length;i++){try{escGo(E,i);for(let t=0;t<(per||200);t++){escTick(E);escDraw(E)}}catch(e){errs.push(D.id+" paso "+(i+1)+": "+e.message)}}return errs}
+/* MEMORIA: escenas ya vistas, consultables desde la Nefrodex */
+function memoria(back){const C=escCat(),all=Object.values(C),seen=all.filter(e=>(G.mem||{})[e.id]);
+ pn.innerHTML='<div class="who">🎬 MEMORIA ('+seen.length+'/'+all.length+')</div><div class="small">Cada mecanismo que ves en el juego queda aquí para repasarlo.</div>'+
+  (seen.length?seen.map(e=>'<button class="opt" data-esc="'+esc(e.id)+'"><b>🎬</b>'+esc(e.titulo)+'</button>').join(""):'<div class="box small">Aún no has visto escenas. Aparecen al entrar a ciertas zonas, en las fases del jefe y con «🎬 Ver cómo pasa» tras fallar.</div>')+
+  '<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>escena(b.dataset.esc,()=>{}));$("#bk").onclick=back}
+window.__G={exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 title();requestAnimationFrame(loop);
 </script>
 </body>

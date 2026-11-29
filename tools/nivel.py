@@ -149,7 +149,7 @@ def build(S):
                       "signs": [list(s) for s in Z.get("signs", [])], "trainers": trainers,
                       "wild": [{"name": w[0], "type": w[1], "topic": w[0]} for w in Z["wild"]],
                       "gates": [{"after": trainers[-1]["id"] if trainers else None, "topic": Z["gate"][0], "text": L(Z["gate"][1])}] if Z.get("gate") else [],
-                      "minigames": mg, "cutscenes": cuts, "card": Z["card"]})
+                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {})})
     # series sobrantes: entrenadores automáticos repartidos (máx. 3 por zona); lo demás alimenta las puertas
     k = 0
     while rest and any(len(z["trainers"]) < S.get("max_tr", 3) for z in zones):
@@ -185,7 +185,7 @@ def build(S):
              "cast": cast, "zones": zones,
              "boss": {"name": B["name"], "color": B.get("color", "#c23a7a"), "dark": B.get("dark", "#6a1f5e"), "heads": B.get("heads", 1), "form": B.get("form", "defensor"), "crescent": bool(B.get("crescent")),
                       "intro": L(B["intro"]), "outro": L(B["outro"]),
-                      "phases": [{"name": P[0], "type": types[i % 4], "lines": L([P[1]]), "topics": [P[0]], "questions": per[i]} for i, P in enumerate(B["phases"])]},
+                      "phases": [{"name": P[0], "type": types[i % 4], "lines": L([P[1]]), "topics": [P[0]], "questions": per[i], **({"escena": B["escenas"][i]} if i < len(B.get("escenas") or []) and B["escenas"][i] else {})} for i, P in enumerate(B["phases"])]},
              "creatures": [], "typeChart": {}, "shields": [{"trial": s[0], "mnemonic": s[1], "result": s[2]} for s in S.get("shields", [])],
              "nefrodex": ([{"title": n[0], "text": n[1]} for n in S.get("nefrodex", [])] or [{"title": z["name"], "text": z["card"]} for z in zones]) + perlas(bank)}
     pasto = [{"id": f"P2-{i+1}", "vf": True, "enunciado": p[0], "clave": p[1], "exp": p[2], "tema": S["title"], "nivel": "moderada", **({"referencia": p[3]} if len(p) > 3 else {})} for i, p in enumerate(S["vf"])]

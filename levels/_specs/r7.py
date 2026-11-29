@@ -27,7 +27,7 @@ LEVELS = [
    "minis": [("memorama", "Cuadro vascular y pista", [("Ateroembolia", "Tras cateterismo; eosinofilia, livedo"), ("Infarto renal", "FA; LDH alta, dolor súbito"), ("Displasia fibromuscular", "Mujer joven; collar de cuentas"), ("Crisis esclerodérmica", "IECA"), ("SAF", "Trombosis y MAT; anticoagulación"), ("Nefroangioesclerosis", "HTA crónica; hialinosis")])],
    "exit": (J, "ADAMTS13 de 62 %. Es SHU atípico. Falta leer sus genes."),
    "card": "Estenosis ateroesclerótica: tratamiento médico (ASTRAL, CORAL). Ateroembolia: poscateterismo, eosinofilia. Crisis esclerodérmica: IECA."},
-  {"name": "Laboratorio del Complemento Heredado", "tiles": "capsula", "vignette": "complemento",
+  {"name": "Laboratorio del Complemento Heredado", "escena": "eculizumab", "tiles": "capsula", "vignette": "complemento",
    "intro": [(J, "Giro: variante en CFH. Y su hermana de 30 quiere donarle un riñón algún día."), (B, "Antes de suspender el anti-C5 o aceptar donante, mira la genética.")],
    "npcs": [("Variante CFH", ["Soy la variante de más riesgo: recaigo si me quitan el freno.", "Con CFH, suspender el anti-C5 se hace con cautela y vigilancia estrecha."], "xp", "genética del SHUa"),
             ("Hermana Donante", ["Si porto la misma variante, donar me puede dar SHUa a mí.", "Primero el estudio genético; después decidimos."], "pocion", "donante emparentado")],
