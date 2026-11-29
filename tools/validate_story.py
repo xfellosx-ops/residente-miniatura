@@ -23,12 +23,20 @@ d.setdefault("typeChart", {}); d["typeChart"] = {**R["typeChart"], **d["typeChar
 for c in d["creatures"]:
     for m in c["moves"]:
         if m["type"] not in d["typeChart"]: err.append((c["id"], "tipo de movimiento sin typeChart", m["type"]))
+COND = _re.compile(r"^[\w.-]+=\d+$")
 def chk(lines, where):
+    """[quién, texto] o [quién, texto, "decision=n"] (línea condicional: solo si el jugador eligió la opción n)."""
     global frames
     for l in lines:
         frames += 1
-        if not (isinstance(l, list) and len(l) == 2): err.append((where, "formato", l))
+        if not (isinstance(l, list) and (len(l) == 2 or (len(l) == 3 and isinstance(l[2], str) and COND.match(l[2])))): err.append((where, "formato", l))
         elif len(l[1]) > 90: err.append((where, len(l[1]), l[1]))
+def nf(lines):
+    """Cuadros que se ven seguidos: las líneas condicionales de una misma decisión son alternativas (cuenta la rama más larga)."""
+    base = sum(1 for l in lines if len(l) == 2); by = {}
+    for l in lines:
+        if len(l) == 3: k, v = l[2].split("="); by.setdefault(k, {}).setdefault(v, 0); by[k][v] += 1
+    return base + sum(max(x.values()) for x in by.values())
 nz = nt = nn = nw = nm = 0
 for z in d["zones"]:
     nz += 1
@@ -45,7 +53,27 @@ for z in d["zones"]:
         for L in v.get("layers", []):
             if L.get("k") not in LAYERS: err.append((z["id"], "capa de viñeta", L.get("k")))
     enter = next((c for c in z["cutscenes"] if c["trigger"] == "enter"), None)
-    if len(z["intro"]) + (len(enter["lines"]) if enter else 0) > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
+    exitc = next((c for c in z["cutscenes"] if c["trigger"] == "exit"), None)
+    D = z.get("decision"); ne = nf(enter["lines"]) if enter else 0; nx = nf(exitc["lines"]) if exitc else 0
+    if D:
+        if not D.get("id"): err.append((z["id"], "decision sin id"))
+        if D.get("when", "exit") not in ("enter", "exit"): err.append((z["id"], "decision.when debe ser enter o exit"))
+        if not D.get("prompt"): err.append((z["id"], "decision sin prompt"))
+        chk(D.get("prompt", []), z["id"] + ".decision")
+        if not (2 <= len(D.get("options", [])) <= 3): err.append((z["id"], "decision con 2–3 opciones"))
+        for o in D.get("options", []):
+            if not o.get("label") or len(o["label"]) > 60: err.append((z["id"], "opción de decisión vacía o >60", o.get("label")))
+            chk(o.get("lines", []), z["id"] + ".decision")
+        mo = max([nf(o.get("lines", [])) for o in D.get("options", [])] or [0])
+        if D.get("when") == "enter":
+            if nf(z["intro"]) + nf(D.get("prompt", [])) > 4: warn.append((z["id"], "intro + pregunta de la decisión > 4 cuadros"))
+            if mo + ne > 4: warn.append((z["id"], "consecuencia + escena de entrada > 4 cuadros"))
+        else:
+            if nf(z["intro"]) + ne > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
+            if nf(D.get("prompt", [])) > 4: warn.append((z["id"], "pregunta de la decisión > 4 cuadros"))
+            if mo + nx > 4: warn.append((z["id"], "consecuencia + salida > 4 cuadros"))
+    elif nf(z["intro"]) + ne > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
+    if not D and nx > 4: warn.append((z["id"], "más de 4 cuadros seguidos al salir"))
     for n in z["npcs"]:
         nn += 1; chk(n["lines"], z["id"] + "." + n["id"])
         if n["gift"] not in ("pocion", "xp", None): err.append((n["id"], "gift"))
@@ -68,7 +96,9 @@ for z in d["zones"]:
             err.append((c["trigger"], "trigger"))
 if d["boss"].get("form") and d["boss"]["form"] not in BOSS_FORMS: err.append(("boss", "forma desconocida", d["boss"]["form"]))
 chk(d["boss"]["intro"], "boss"); chk(d["boss"]["outro"], "boss")
-if len(d["boss"]["intro"]) + 1 + len(d["boss"]["phases"][0]["lines"]) > 4: warn.append(("boss", "intro + fase 1 > 4 cuadros"))
+# la fase 1 muestra su primera línea junto al nombre de la fase (1 cuadro) y, la primera vez, hasta 3 más
+if nf(d["boss"]["intro"]) + min(4, len(d["boss"]["phases"][0]["lines"])) > 4: warn.append(("boss", "intro + fase 1 > 4 cuadros"))
+if nf(d["boss"]["outro"]) > 4: warn.append(("boss", "outro > 4 cuadros"))
 for p in d["boss"]["phases"]:
     if not (p.get("questions") or p.get("series") or p.get("pick") or p.get("topics")): err.append(("boss." + p["name"], "sin preguntas"))
 for p in d["boss"]["phases"]: chk(p["lines"], "boss." + p["name"])

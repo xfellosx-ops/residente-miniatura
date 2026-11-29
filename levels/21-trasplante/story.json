@@ -139,8 +139,8 @@
    "color": "#8D6E63"
   },
   "hemo": {
-   "name": "Director de Hemo-Eterna",
-   "role": "Villano corporativo",
+   "name": "Director Ceniza",
+   "role": "Director de Hemo-Eterna",
    "color": "#1A1A2E"
   }
  },
@@ -242,23 +242,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "endo",
-     "specialty": "Endocrinología",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "HLA",
      "intro": [
       [
-       "Dr. Tiro Glándula",
-       "Hormona que veo, hormona que repongo."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Tiro Glándula",
+       "Dra. Sara Esquistocito",
        "Mi caso: Sensibilización y cPRA"
       ]
      ],
      "defeat": [
       [
-       "Dr. Tiro Glándula",
-       "Primero el riñón, luego el frasco. Sigue."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -266,23 +266,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "onco",
+     "specialty": "Oncología",
      "serie": "EPO",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Mitosis Lara",
        "Mi caso: Producción renal de eritropoyetina"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -569,23 +569,23 @@
     },
     {
      "id": "t1_1",
-     "cast": "infecto",
-     "specialty": "Infectología",
+     "cast": "pato",
+     "specialty": "Patología",
      "serie": "NTX",
      "intro": [
       [
-       "Dr. Félix Cultivo",
-       "Ningún cultivo me falta. Riñón, ¿qué es eso?"
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
       ],
       [
-       "Dr. Félix Cultivo",
+       "Dra. Iris Hematoxilina",
        "Mi caso: Neoplasia en receptora: ajuste de inmunosupresión"
       ]
      ],
      "defeat": [
       [
-       "Dr. Félix Cultivo",
-       "Ajustar la dosis también cura. Lo anoto."
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -593,23 +593,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "hema",
-     "specialty": "Hematología",
+     "cast": "gine",
+     "specialty": "Ginecología",
      "serie": "AMR",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
       ],
       [
-       "Dra. Sara Esquistocito",
+       "Dra. Lucía Bravo",
        "Mi caso: Rechazo humoral agudo: diagnóstico"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
       ]
      ],
      "questionTopics": [],
@@ -643,6 +643,10 @@
      "after": "t1_0",
      "topic": "Rechazo: clasificación de Banff y tratamiento",
      "text": [
+      [
+       "Valeria",
+       "Encontré algo en el sótano de Hemo-Eterna. Te lo enseño al salir. Primero, Banff."
+      ],
       [
        "Sabio Brenn",
        "Banff 2024 ya no ve casillas: ve el rechazo como un espectro de fenotipos."
@@ -732,19 +736,19 @@
      "lines": [
       [
        "Valeria",
-       "En el sótano de Hemo-Eterna guardan expedientes. Uno es de Elisa."
-      ],
-      [
-       "Valeria",
-       "Hoja de indicaciones, letra de J.: «antifosfolípidos: no». La guardaban para callarlo."
+       "Foto del sótano de Hemo-Eterna. Hoja de Elisa, letra de J.: «antifosfolípidos: no»."
       ],
       [
        "Tú",
-       "Doctor… ¿es su letra?"
+       "Usted me dijo que los pidió. Que el resultado nunca llegó."
       ],
       [
        "Dr. J.",
-       "Sí. Diez años culpé a Hemo-Eterna para no leer esa hoja. Se acabó."
+       "Lo conté tantas veces que me lo creí. Nunca llegó porque nunca lo pedí."
+      ],
+      [
+       "Dr. J.",
+       "Diez años persiguiendo a Hemo-Eterna para no leer mi propia letra."
       ]
      ]
     }
@@ -767,12 +771,20 @@
    "nurse": false,
    "intro": [
     [
-     "Sabio Brenn",
-     "Virus BK: nefropatía con células señuelo. No hay antiviral: se reduce la inmunosupresión."
+     "Valeria",
+     "Guardaban la hoja para callarlo. Si los denunciaba, salía su letra."
+    ],
+    [
+     "Enfermera Lupita",
+     "Doctor… Don Ezequiel murió en marzo, en su casa. Su hija mandó foto del vals."
+    ],
+    [
+     "Tú",
+     "Sin máquina y sin dolor. Lo que pidió."
     ],
     [
      "Sabio Brenn",
-     "CMV: máximo riesgo donante positivo con receptor negativo. Valganciclovir."
+     "Virus BK: células señuelo. No hay antiviral: se reduce la inmunosupresión."
     ]
    ],
    "npcs": [
@@ -855,17 +867,17 @@
     {
      "id": "t2_1",
      "cast": "hemo",
-     "specialty": "Villano corporativo",
+     "specialty": "Director de Hemo-Eterna",
      "serie": "DVV",
      "intro": [
       [
-       "Director de Hemo-Eterna",
+       "Director Ceniza",
        "El trasplante es caro y riesgoso. Mejor que sigan conmigo."
       ]
      ],
      "defeat": [
       [
-       "Director de Hemo-Eterna",
+       "Director Ceniza",
        "Mejor supervivencia y calidad de vida… ya no tengo argumentos."
       ]
      ],
@@ -874,23 +886,23 @@
     },
     {
      "id": "t2_2",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "radio",
+     "specialty": "Radiología",
      "serie": "INM",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Hugo Contraste",
        "Mi caso: Inducción: elección según riesgo"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -987,7 +999,7 @@
    ],
    [
     "Valeria",
-    "Riesgo, inmunosupresión, biopsia. Vamos juntos."
+    "Mi papá está en lista esperando un riñón como este. No lo vamos a perder."
    ]
   ],
   "outro": [
@@ -997,10 +1009,10 @@
    ],
    [
     "Dr. J.",
-    "Mañana llevo la hoja de Elisa al comité. Con mi firma."
+    "Mañana llevo la foto de la hoja al comité. Con mi firma debajo de la suya."
    ],
    [
-    "Director",
+    "Director Ceniza",
     "Mi injerto duró tres años. Desde entonces vendo lo único que no falla: la silla."
    ],
    [

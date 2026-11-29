@@ -139,8 +139,8 @@
    "color": "#8D6E63"
   },
   "hemo": {
-   "name": "Director de Hemo-Eterna",
-   "role": "Villano corporativo",
+   "name": "Director Ceniza",
+   "role": "Director de Hemo-Eterna",
    "color": "#1A1A2E"
   }
  },
@@ -239,7 +239,7 @@
      "defeat": [
       [
        "Dr. Max Presor",
-       "¿Flujo renal normal y aun así se apaga? …Cierro la llave del suero."
+       "¿Flujo normal y aun así se apaga? …Cierro la llave. Ya no soy el del otro litro."
       ]
      ],
      "questionTopics": [],
@@ -247,23 +247,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "endo",
-     "specialty": "Endocrinología",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "BMK",
      "intro": [
       [
-       "Dr. Tiro Glándula",
-       "Hormona que veo, hormona que repongo."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Tiro Glándula",
+       "Dra. Sara Esquistocito",
        "Mi caso: Biomarcadores de detención del ciclo celular: TIMP-2 por IGFBP-7"
       ]
      ],
      "defeat": [
       [
-       "Dr. Tiro Glándula",
-       "Primero el riñón, luego el frasco. Sigue."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -271,23 +271,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "onco",
+     "specialty": "Oncología",
      "serie": "AZ1-1",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Mitosis Lara",
        "Mi caso: KDIGO 2026: LRA estructural (B1)"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -403,22 +403,47 @@
        "En un ganglio cercano, Mac Limpio y Neutra se unen a tu equipo."
       ]
      ]
-    },
-    {
-     "trigger": "exit",
-     "lines": [
-      [
-       "Tú",
-       "Prerrenal. Otro litro y listo."
-      ],
-      [
-       "Sabio Brenn",
-       "¿Seguro? Baja al túbulo. Ahí verás que no todo es falta de flujo."
-      ]
-     ]
     }
    ],
-   "card": "LRA KDIGO: ↑Cr ≥0.3 mg/dL en 48 h, ≥1.5× en 7 días o diuresis <0.5 mL/kg/h × 6 h. AKD: alteración <3 meses."
+   "card": "LRA KDIGO: ↑Cr ≥0.3 mg/dL en 48 h, ≥1.5× en 7 días o diuresis <0.5 mL/kg/h × 6 h. AKD: alteración <3 meses.",
+   "decision": {
+    "id": "6-litro",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Cuatro litros y la bolsa sigue vacía. Tú decides, residente."
+     ]
+    ],
+    "options": [
+     {
+      "label": "Prerrenal. Otro litro y listo.",
+      "lines": [
+       [
+        "Narrador",
+        "El litro entra. La orina no sale. A la hora: crepitantes y saturación de 88 %."
+       ],
+       [
+        "Sabio Brenn",
+        "Ese litro no era sed. Baja al túbulo y mira por qué."
+       ]
+      ]
+     },
+     {
+      "label": "Cierro el suero. Miro el sedimento.",
+      "lines": [
+       [
+        "Narrador",
+        "Cilindros granulosos pardos. No era sed: era el túbulo."
+       ],
+       [
+        "Sabio Brenn",
+        "Bien frenado. Baja al túbulo y míralo de cerca."
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "z2",
@@ -522,23 +547,23 @@
     },
     {
      "id": "t1_1",
-     "cast": "infecto",
-     "specialty": "Infectología",
+     "cast": "pato",
+     "specialty": "Patología",
      "serie": "AKI",
      "intro": [
       [
-       "Dr. Félix Cultivo",
-       "Ningún cultivo me falta. Riñón, ¿qué es eso?"
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
       ],
       [
-       "Dr. Félix Cultivo",
+       "Dra. Iris Hematoxilina",
        "Mi caso: LRA: prerrenal vs necrosis tubular con diurético"
       ]
      ],
      "defeat": [
       [
-       "Dr. Félix Cultivo",
-       "Ajustar la dosis también cura. Lo anoto."
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -546,23 +571,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "hema",
-     "specialty": "Hematología",
+     "cast": "gine",
+     "specialty": "Ginecología",
      "serie": "AKS-2",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
       ],
       [
-       "Dra. Sara Esquistocito",
+       "Dra. Lucía Bravo",
        "Mi caso: Anuria: diagnóstico diferencial"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
       ]
      ],
      "questionTopics": [],
@@ -823,23 +848,23 @@
     },
     {
      "id": "t2_2",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "radio",
+     "specialty": "Radiología",
      "serie": "AKS-1",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Hugo Contraste",
        "Mi caso: FENa baja con necrosis tubular"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -1027,17 +1052,23 @@
    ],
    [
     "Dr. J.",
-    "Diagnóstico, soporte y momento de la máquina. En ese orden."
+    "Cama 4 otra vez. No voy a ver esa cama vacía dos veces."
    ]
   ],
   "outro": [
    [
     "La Tormenta",
-    "Amaino… pero vuelvo si nadie lo cita en 3 meses."
+    "Amaino. Dejo nefronas cansadas. ¿Quién lo va a citar a los 3 meses?"
    ],
    [
     "Don Rigo",
-    "Ya orino solo, doctor. ¿Me deja bailar en la boda?"
+    "Ya orino solo, doctor. ¿Me deja bailar en la boda?",
+    "6-litro=1"
+   ],
+   [
+    "Don Rigo",
+    "Ya orino solo. Dicen que esa noche casi me ahogan con suero. ¿Bailo en la boda?",
+    "6-litro=0"
    ],
    [
     "Sabio Brenn",

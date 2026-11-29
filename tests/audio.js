@@ -10,13 +10,13 @@ const path=require('path');const {chromium}=require('playwright');
  if(!(s0==='🔊'&&s1==='🔉'&&s2==='🔇'&&s3==='🔊'))fail('ciclo del botón '+[s0,s1,s2,s3]);
  await p.click('#bSnd');await p.click('#bSnd');await p.reload();await p.waitForTimeout(300);if(await p.textContent('#bSnd')!=='🔇')fail('no recuerda el silencio');
  await p.click('#bSnd');
- await p.click('#t1');for(let i=0;i<12&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>pressA());await p.waitForTimeout(80)}
+ await p.click('#t1');for(let i=0;i<12&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await p.waitForTimeout(80)}
  if(await mus()!=='walk')fail('sin música de caminata: '+await mus());
  await p.evaluate(()=>startWild());await p.waitForTimeout(100);if(await mus()!=='wild')fail('sin música de combate');
  await p.evaluate(()=>sfx.power('player','Alquilante'));
  await p.click('#bMenu');if(!(await p.$('#hY')))fail('sin opción de inicio en combate');await p.click('#hY');await p.waitForTimeout(100);
  if((await p.evaluate(()=>MODE))!=='title'||(await mus())!=='title')fail('no volvió al título desde combate');
- await p.click('#t1');for(let i=0;i<12&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>pressA());await p.waitForTimeout(80)}
+ await p.click('#t1');for(let i=0;i<12&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await p.waitForTimeout(80)}
  await p.click('#bMenu');await p.click('#m9');if((await p.evaluate(()=>MODE))!=='title')fail('🏠 INICIO del menú no volvió al título');
  await p.evaluate(()=>mapa(title));if(await mus()!=='map')fail('sin música de mapa');
  await p.evaluate(()=>torre(title));if(await mus()!=='torre')fail('sin música de torre');
