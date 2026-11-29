@@ -26,6 +26,8 @@ except Exception: BUILD = "0"
 BUILD = str(int(BUILD) + 1) + " · " + datetime.date.today().strftime("%d/%m")
 ROSTER = json.loads((root / "data/criaturas.json").read_text(encoding="utf-8"))
 
+_tp = root / "data/tesis.json"
+TESIS = json.loads(_tp.read_text(encoding="utf-8")) if _tp.exists() else {}
 CORR = {k: v for k, v in json.loads((root / "data/correcciones.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 ARCO = json.loads((root / "data/arco.json").read_text(encoding="utf-8"))
 # final del juego (texto de victoria/derrota del examen y epílogo), en data/arco.json["_final"]
@@ -47,6 +49,7 @@ def level(lvl):
     story["typeChart"] = {**ROSTER["typeChart"], **story.get("typeChart", {})}
     bank = load(lvl, "q_banco.json", [])
     for q in bank:
+        if q.get("id") in TESIS: q["tesis"] = TESIS[q["id"]]
         c = CORR.get(q.get("id"))
         if c:
             for f in ("opciones", "explicaciones"): q.setdefault(f, {}).update(c.get(f, {}))
