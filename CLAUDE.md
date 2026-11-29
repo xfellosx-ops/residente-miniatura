@@ -13,6 +13,7 @@ Videojuego educativo estilo Pokémon Gen III (HTML/JS, canvas 160×96) para que 
 ## Reglas que no se negocian
 1. **Idioma:** todo el contenido en español de México; términos médicos internacionales en su forma habitual.
 2. **Exactitud médica:** cada pregunta lleva referencia (guía KDIGO/ISPD/Banff vigente o ensayo). Verifica en la web lo que no sea seguro; no cites PMID de memoria. Si un borrador KDIGO se apoya en ensayos ya publicados, la respuesta correcta sigue la evidencia nueva y se añade la nota "Ley anterior".
+   **Fuentes (política de Alfredo):** el examen pesa sobre todo *Comprehensive Clinical Nephrology* (7.ª ed.), KDIGO (incluidos borradores aún no publicados) y Actualízate IMIN. Lo demás debe ser de ≤5 años; un artículo o guía más antiguo se queda solo si es parteaguas, ensayo base del tratamiento actual, rendimiento diagnóstico vigente, o guía relevante que no se ha actualizado. Estado de guías: `docs/GUIAS_VIGENTES.md`.
 3. **Sin sesgo de longitud:** la opción correcta no puede ser la más larga en más del 25 % de las preguntas; opciones dentro de ±25 % de la longitud media. Corre el validador.
 4. **Narcolepsia del jugador:** cuadros de diálogo ≤90 caracteres, máximo 4 cuadros seguidos sin interacción, explicación visible ≤40 palabras (el resto en "Ver más"). No quitar la alarma de inactividad ni el DESPERTADOR.
 5. **El conocimiento pesa más que la destreza:** un ataque solo ocurre si se acierta la pregunta.
