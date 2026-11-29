@@ -2024,7 +2024,7 @@ $("#bA").onpointerdown=e=>{e.preventDefault();unlockAudio();pressA()};
 document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();unlockAudio();if(KEYNAV&&MODE!=="world")return KEYNAV(d);if(MODE==="world")held=d};["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
 /* ================= título ================= */
 function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 123 · 29/11</div>'+hoyBox()+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 126 · 29/11</div>'+hoyBox()+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row">'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO DEL DÍA'+(mecHoy()?' ✓':'')+'</button>':'')+'<button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR+' (récord '+(G.cddMax||G.cddR)+')':'')+'</button><button class="btn alt" id="t3">REPASO ('+dueCount()+')</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div>'+
@@ -2073,7 +2073,7 @@ function guardiaList(n=20,temas){const out=[],have=new Set();const add=q=>{if(q&
  const due=()=>dueList().map(QG).filter(q=>q&&!q.vf);const fresh=q=>!GS[q.id]&&!have.has(q.id)&&(!q.serie_id||q.orden===1);
  if(!temas&&lowA()){interleave(due().slice(0,40)).slice(0,n).forEach(add);if(!out.length)todayFails().map(QG).filter(q=>q&&!q.vf).slice(0,n).forEach(add);
   /* sin vencidas ni fallos: recordadas de examen ya vistas (las que más pronto vencen), nunca una guardia vacía */
-  if(out.length<Math.min(n,8))gsIds().map(id=>[QG(id),GS[id]]).filter(([q,r])=>q&&!q.vf&&isRecall(q)&&(!q.serie_id||q.orden===1)).sort((x,y)=>(x[1].due||0)-(y[1].due||0)).slice(0,n).forEach(([q])=>addS(q));
+  if(out.length<Math.min(n,8))gsIds().map(id=>[QG(id),GS[id]]).filter(([q,r])=>q&&!q.vf&&isRecall(q)&&(!q.serie_id||q.orden===1)).sort((x,y)=>(x[1].due||0)-(y[1].due||0)).slice(0,n).forEach(([q])=>add(q));
   if(!out.length)Object.values(TB).filter(q=>isRecall(q)&&!q.vf&&(!q.serie_id||q.orden===1)).sort((x,y)=>(y.peso||0)-(x.peso||0)).slice(0,Math.min(n,8)).forEach(addS);return out}
  if(!temas){const D=diaHoy();const nq=Math.max(6,Math.min(n,(D.per||0)-(D.nw||0)));interleave(due().slice(0,30)).slice(0,n-nq).forEach(add);const cap=out.length+Math.ceil(nq/2);
   Object.values(TB).filter(q=>isRecall(q)&&fresh(q)).map(q=>[q,(q.peso||0)+Math.random()*30]).sort((a,b)=>b[1]-a[1]).forEach(([q])=>{if(out.length<cap&&fresh(q))addS(q)})}
