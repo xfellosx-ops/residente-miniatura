@@ -111,8 +111,9 @@ const cleanEx=t=>String(t||"").replace(/^\s*(Correct[oa]|Incorrect[oa]|Falso|Ver
 const words=s=>String(s||"").split(/\s+/).filter(Boolean);
 const clip=(s,n)=>{const w=words(s);return w.length<=n?s:w.slice(0,n).join(" ")+"…"};
 /* recorte por ideas completas: frases enteras mientras quepan; si la primera no cabe, se corta en la última coma o punto y coma dentro del límite */
-const clipS=(s,n)=>{s=String(s||"");if(words(s).length<=n)return s;const fr=s.match(/[^.;:!?]+[.;:!?]+(\s|$)/g)||[s];let out="";for(const f of fr){if(words(out+f).length>n)break;out+=f}if(out.trim())return out.trim();
- const w=words(s).slice(0,n).join(" "),k=Math.max(w.lastIndexOf(","),w.lastIndexOf(";"),w.lastIndexOf(" —"));return (k>w.length*.45?w.slice(0,k):w)+"…"};
+const clipS=(s,n)=>{s=String(s||"");if(words(s).length<=n)return s;/* frases: corta solo en . ! ? seguidos de espacio y mayúscula (no en decimales, ni en ; o :) */
+ const fr=s.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);let out="";for(const f of fr){const t=out?out+" "+f:f;if(words(t).length>n)break;out=t}if(out)return out;
+ const w=words(s).slice(0,n).join(" "),k=Math.max(w.lastIndexOf(", "),w.lastIndexOf("; "),w.lastIndexOf(" —"));return (k>w.length*.45?w.slice(0,k):w)+"…"};
 /* timers registrados (se limpian al cambiar de pantalla) */
 const T={iv:new Set(),to:new Set()};
 function every(fn,ms){const id=setInterval(fn,ms);T.iv.add(id);return id}
@@ -218,9 +219,11 @@ function grade(q,ok,o={}){const now=Date.now(),c=o.conf;const again=()=>{if(!ok)
  save();gssave();hud()}
 const pick=a=>a[Math.random()*a.length|0];
 const QG=id=>ALL[id]||TB[id];
+/* series vistas en esta sesión: si llega un paso posterior sin haber visto los anteriores, el caso previo se muestra abierto */
+const SESSER=new Set();
 function nextPasto(){const now=Date.now();const i=sessQ.findIndex(s=>s.at<=sessN);if(i>=0){const id=sessQ.splice(i,1)[0].id;if(ALL[id])return ALL[id]}
  /* 1) vencidas del nivel (también opción múltiple) · 2) V/F nuevas · 3) opción múltiple nunca vista del banco del nivel */
- const recent=q=>GS[q.id]&&now-(GS[q.id].t||0)<6e5;const due=Object.values(ALL).filter(q=>GS[q.id]&&GS[q.id].due<=now&&!recent(q));if(due.length&&Math.random()<.7)return pick(due);
+ const recent=q=>GS[q.id]&&now-(GS[q.id].t||0)<6e5;const due=Object.values(ALL).filter(q=>GS[q.id]&&GS[q.id].due<=now&&!recent(q)&&(!q.serie_id||q.orden===1));if(due.length&&Math.random()<.7)return pick(due);
  const fv=PASTO.filter(q=>!GS[q.id]),fm=MCQX.filter(q=>!GS[q.id]&&!q.vf&&(!q.serie_id||q.orden===1));
  if(fv.length&&(!fm.length||Math.random()<.4))return pick(fv);if(fm.length)return pick(fm);if(due.length)return pick(due);const old=PASTO.filter(q=>!recent(q));return pick(old.length?old:PASTO)}
 /* vencidas en TODO el juego (las que existen en este archivo) */
@@ -1826,10 +1829,11 @@ const dupOf=(a,b)=>{const A=toks(a),B=toks(b);if(!A.size)return true;let k=0;A.f
    Tras responder, CONTINUAR se reemplaza por ✔ SEGURO / ? DUDÉ (y 😴 SUEÑO si falló): la apuesta de confianza no añade toques. */
 function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");document.body.classList.toggle("nocv",!BAT);const vf=!!q.vf,opts=vf?{V:"Verdadero",F:"Falso"}:q.opciones,L=Object.keys(opts);const ctx=ctxOf(q);
  let h=(label?'<div class="who">'+esc(label)+'</div>':'');if(isRecall(q))h+='<span class="tag">RECORDADA EXAMEN</span>';if((q.peso||0)>=70)h+='<span class="tag">ALTO PESO</span>';
- if(ctx.length){const last=ctx[ctx.length-1],prev=ctx.slice(0,-1);h+='<div class="box case'+(words(last).length>45?' long':'')+'">'+(prev.length?'<details><summary class="small">▸ Caso previo (tócalo para verlo)</summary><span class="small">'+prev.map(esc).join("<br>")+'</span></details><div class="small" style="margin:4px 0 2px;border-top:1px dashed currentColor;padding-top:3px"><b>▼ AHORA</b></div>':'')+esc(last)+'</div>'}
+ if(ctx.length){const last=ctx[ctx.length-1],prev=ctx.slice(0,-1);h+='<div class="box case'+(words(last).length>45?' long':'')+'">'+(prev.length?'<details'+(q.serie_id&&!SESSER.has(q.serie_id)?' open':'')+'><summary class="small">▸ Caso previo (tócalo para verlo)</summary><span class="small">'+prev.map(esc).join("<br>")+'</span></details><div class="small" style="margin:4px 0 2px;border-top:1px dashed currentColor;padding-top:3px"><b>▼ AHORA</b></div>':'')+esc(last)+'</div>'}
+ if(q.serie_id)SESSER.add(q.serie_id);
  if(timer)h+='<div class="row" style="align-items:center;margin:3px 0"><span id="tmn" style="font-weight:bold;min-width:52px">⏱ '+timer+' s</span><div class="bar" style="flex:1"><i id="tm" style="width:100%"></i></div></div>';
  const gen=!!o2.gen&&!vf&&!timer&&!q.serie_id&&(isRecall(q)||(q.peso||0)>=70)&&(GENC++%3===0);
- h+='<div class="q" data-id="'+esc(q.id)+'">'+esc(q.enunciado)+'</div>'+(o2.noconf?'':'<div class="row" id="dz"><button class="btn alt chip" id="dudo">? ADIVINO</button><span class="small">'+((G.flags||{}).dz?'márcalo ANTES si no estás seguro':'Márcalo ANTES de responder si no estás seguro: lo adivinado vuelve antes aunque aciertes.')+'</span></div>')+(gen?'<button class="btn big alt" id="gen">🧠 PIENSA TU RESPUESTA · TOCA PARA VER OPCIONES</button><div id="ops" hidden>':'<div id="ops">')+(vf?'<div class="grid2">':'')+L.map((k,i)=>'<button class="opt" data-l="'+k+'"><b>'+(vf?(i+1):k)+'</b>'+esc(opts[k])+'</button>').join("")+(vf?'</div>':'')+'</div>';
+ h+='<div class="q" data-id="'+esc(q.id)+'">'+esc(q.enunciado)+'</div>'+(o2.noconf?'':'<div class="row" id="dz"><button class="btn alt chip" id="sabe">✔ LO SÉ</button><button class="btn alt chip" id="dudo">? ADIVINO</button><span class="small">'+((G.flags||{}).dz?'opcional, ANTES de responder':'Opcional, ANTES de responder: ADIVINO la trae antes aunque aciertes; LO SÉ mide tu calibración. Sin marcar no cuenta para la calibración.')+'</span></div>')+(gen?'<button class="btn big alt" id="gen">🧠 PIENSA TU RESPUESTA · TOCA PARA VER OPCIONES</button><div id="ops" hidden>':'<div id="ops">')+(vf?'<div class="grid2">':'')+L.map((k,i)=>'<button class="opt" data-l="'+k+'"><b>'+(vf?(i+1):k)+'</b>'+esc(opts[k])+'</button>').join("")+(vf?'</div>':'')+'</div>';
  pn.innerHTML=h;pn.scrollTop=0;say(q.enunciado);if(!o2.noconf){G.flags=G.flags||{};G.flags.dz=1}let over=false,left=timer||0;let sel=-1;let t0=performance.now();
  const nW=words(ctx.slice(-1).join(" ")+" "+q.enunciado+" "+Object.values(opts).join(" ")).length;
  if(gen){const g=$("#gen");KEYA=()=>g.click();g.onclick=()=>{g.remove();$("#ops").hidden=false;t0=performance.now();KEYA=()=>{if(sel>=0)btns[sel].click()}}}
@@ -1850,15 +1854,17 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   const more=[];if(vis!==main)more.push(esc(main));if(mine&&clipS(ex[l],nMine)!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||clipS(perla,nPer)!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
   const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
-  e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste SEGURO':'? dijiste DUDO')+'</span>')+'</div>';
+  e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
   pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false};
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
   const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
- /* confianza ANTES de ver la respuesta, en 2 toques: la ficha «? ADIVINO» se marca antes de tocar la opción; sin ella, la respuesta cuenta como LO SÉ */
- let guess=false;const dch=$("#dudo");if(dch)dch.onclick=()=>{guess=!guess;dch.classList.toggle("on",guess);dch.textContent=guess?"? ADIVINO ✓":"? ADIVINO"};
- const tShow=performance.now();pn.dataset.ts=String(Date.now());btns.forEach(b=>b.onclick=()=>{if(performance.now()-tShow<450)return;answer(b.dataset.l,o2.noconf?undefined:(guess?0:1))})}
+ /* confianza ANTES de ver la respuesta: «✔ LO SÉ» o «? ADIVINO» (opcionales) antes de tocar la opción */
+ /* tres estados: sin marcar (no cuenta para calibración ni como error confiado), LO SÉ (1) o ADIVINO (0) */
+ let guess=false,sure=false;const dch=$("#dudo"),sch=$("#sabe");const paint=()=>{if(dch){dch.classList.toggle("on",guess);dch.textContent=guess?"? ADIVINO ✓":"? ADIVINO"}if(sch)sch.classList.toggle("on",sure)};
+ if(dch)dch.onclick=()=>{guess=!guess;if(guess)sure=false;paint()};if(sch)sch.onclick=()=>{sure=!sure;if(sure)guess=false;paint()};
+ const tShow=performance.now();pn.dataset.ts=String(Date.now());btns.forEach(b=>b.onclick=()=>{if(performance.now()-tShow<450)return;answer(b.dataset.l,o2.noconf?undefined:(guess?0:sure?1:undefined))})}
 let KEYNAV=null;
 function quick(q,label,cb){MODE=MODE==="world"?"dialog":MODE;renderQ(q,label,0,cb)}
 /* ================= XP ================= */
@@ -2036,7 +2042,7 @@ $("#bA").onpointerdown=e=>{e.preventDefault();unlockAudio();pressA()};
 document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();unlockAudio();if(KEYNAV&&MODE!=="world")return KEYNAV(d);if(MODE==="world")held=d};["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
 /* ================= título ================= */
 function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 144 · 29/11</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 146 · 29/11</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row"><button class="btn alt" id="t3">REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
@@ -2078,7 +2084,8 @@ function logros(){const L=G.logros=G.logros||{};const T0=tLoad();const T=temaSta
 function runList(qs,labelOf,onEnd,o={}){let i=0,ok=0,first=0;const re=new Map(),res=[];
  const step=()=>{if(i>=qs.length){duck(0);return onEnd({ok,n:first,res})}const q=qs[i];const e=re.get(q.id),again=!!(e&&e.pend);
   renderQ(q,labelOf(q,first,qs,again),0,(r,c)=>{const E=re.get(q.id)||{k:0,pend:false};if(!again){first++;if(r)ok++;res.push([q,r,c])}
-   if(!r&&E.k<3){E.k++;E.pend=true;qs.splice(Math.min(qs.length,i+4+(Math.random()*3|0)),0,q)}else E.pend=false;re.set(q.id,E);i++;step()},{glob:!ALL[q.id],soft:again,gen:o.gen})};step()}
+   /* reaprendizaje solo con al menos 3 preguntas de por medio; si la lista ya se acaba, la fallada queda para mañana (grade ya la vence en 1 día) */
+   if(!r&&E.k<3&&qs.length-(i+1)>=3){E.k++;E.pend=true;qs.splice(Math.min(qs.length,i+4+(Math.random()*3|0)),0,q)}else E.pend=false;re.set(q.id,E);i++;step()},{glob:!ALL[q.id],soft:again,gen:o.gen})};step()}
 
 /* ================= GUARDIA DE HOY: 20 preguntas del banco completo, sin caminar ================= */
 /* orden: vencidas (intercaladas) → cuota de nuevas del día (recordadas de examen y alto peso primero) → series nuevas de los temas con más prioridad.
@@ -2318,11 +2325,11 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
   $("#tq").onclick=()=>{KEYNAV=null;sv();clearAll();duck(0);torre(back)};
   let tpre=-1,ttm=0;const tans=(b,cf)=>{const dz=$("#tdz");dz&&dz.remove();const l=b.dataset.l;R.ans[q.id]=l;R.i++;KEYNAV=null;sv();const ok=l===q.clave;if(!R.fb){grade(q,ok,{glob:1});return show()}ok?sfx.ok():sfx.bad();$("#tq").remove();
    btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";
-   pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(clip(main,ok?40:22))+'</div>'+(!ok&&ex[l]?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],nMine))+'</div>':'')+(perla||words(main).length>(ok?40:22)?'<details class="box small"><summary>▸ Ver más</summary>'+(words(main).length>(ok?40:22)?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
+   pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(q.tesis&&clipS(main,ok?40:22)!==main?q.tesis:clipS(main,ok?40:22))+'</div>'+(!ok&&ex[l]?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],15))+'</div>':'')+(perla||words(main).length>(ok?40:22)?'<details class="box small"><summary>▸ Ver más</summary>'+(words(main).length>(ok?40:22)?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
    const f=c=>{grade(q,ok,{glob:1,conf:c});if(!ok&&c===1)toast("⚠ ERROR CONFIADO: vuelve mañana");show()};const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>f(cf);$("#sue").onclick=()=>{sueno();f(2)};c.scrollIntoView&&c.scrollIntoView({block:"nearest"})};
-  /* examen: un toque (sin retroalimentación). Con retroalimentación: la ficha «? ADIVINO» se marca ANTES de tocar la opción; sin ella, un toque = LO SÉ. La ficha se reinicia en cada pregunta. */
-  let tg=false;if(R.fb&&btns[0]){btns[0].insertAdjacentHTML("beforebegin",'<div class="row" id="tdz"><button class="btn alt chip" id="tdudo">? ADIVINO</button><span class="small">márcalo ANTES si no estás seguro</span></div>');const ch=$("#tdudo");ch.onclick=()=>{tg=!tg;ch.classList.toggle("on",tg);ch.textContent=tg?"? ADIVINO ✓":"? ADIVINO"}}
-  btns.forEach(b=>b.onclick=()=>tans(b,R.fb?(tg?0:1):undefined))};
+  /* examen: un toque (sin retroalimentación). Con retroalimentación: «✔ LO SÉ» o «? ADIVINO» se marcan ANTES de tocar la opción; sin marcar no cuenta para la calibración. Se reinicia en cada pregunta. */
+  let tg=false,ts=false;if(R.fb&&btns[0]){btns[0].insertAdjacentHTML("beforebegin",'<div class="row" id="tdz"><button class="btn alt chip" id="tsabe">✔ LO SÉ</button><button class="btn alt chip" id="tdudo">? ADIVINO</button><span class="small">opcional, ANTES de responder</span></div>');const ch=$("#tdudo"),cs=$("#tsabe");const pt=()=>{ch.classList.toggle("on",tg);ch.textContent=tg?"? ADIVINO ✓":"? ADIVINO";cs.classList.toggle("on",ts)};ch.onclick=()=>{tg=!tg;if(tg)ts=false;pt()};cs.onclick=()=>{ts=!ts;if(ts)tg=false;pt()}}
+  btns.forEach(b=>b.onclick=()=>tans(b,R.fb?(tg?0:ts?1:undefined):undefined))};
  show()}
 function fmtClock(s){s=Math.max(0,s|0);const h=(s/3600)|0,m=((s%3600)/60)|0,x=s%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")}
 /* ================= Partida: exportar, importar, sincronizar entre dispositivos y descargar ================= */
