@@ -400,6 +400,10 @@
       ],
       [
        "Dr. J.",
+       "Elisa estudiaba Enfermería. Quería trabajar de noche, aquí. En urgencias."
+      ],
+      [
+       "Dr. J.",
        "Miniaturízate. Y esta vez, residente, no cierres el caso en el glomérulo."
       ],
       [
@@ -2506,7 +2510,47 @@
     ]
    ],
    "vignette": "capsula_semiluna",
-   "nurse": false
+   "nurse": false,
+   "decision": {
+    "id": "9-5-saf",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Clase IV. Pulsos y ciclofosfamida. Cierra el caso, residente."
+     ]
+    ],
+    "options": [
+     {
+      "label": "Cerrado. Pulsos hoy.",
+      "tag": "corre",
+      "lines": [
+       [
+        "Narrador",
+        "Pulsos de metilprednisolona. Pasan tres días. La creatinina de Sofía no baja."
+       ],
+       [
+        "Dr. J.",
+        "…Igual que aquella vez."
+       ]
+      ]
+     },
+     {
+      "label": "Antes: antifosfolípidos y frotis.",
+      "tag": "frena",
+      "lines": [
+       [
+        "Narrador",
+        "Triple positivo. Hay trombos en la laminilla. Sofía se anticoagula."
+       ],
+       [
+        "Narrador",
+        "En la radio, J. calla un rato largo."
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "z10",
@@ -2995,12 +3039,18 @@
     "Estoy… tranquilo. No me fui. Sigo aquí, vigilando. Pero ya sé quién es de la casa."
    ],
    [
-    "Sabio Brenn",
-    "Eso es remisión, hijo: una tregua que se cuida con años de mantenimiento."
+    "Sofía",
+    "¿Un anticoagulante por algo que no me duele? …Mi mamá dice que sí."
    ],
    [
     "Dr. J.",
-    "Lo hiciste. Viste lo que yo no vi. …Elisa estaría contenta."
+    "Pediste algo que yo no pedí. …No me preguntes qué. Todavía no.",
+    "9-5-saf=1"
+   ],
+   [
+    "Dr. J.",
+    "La anticoagulamos tarde, pero llegamos. …No me preguntes más. Todavía no.",
+    "9-5-saf=0"
    ],
    [
     "Valeria",

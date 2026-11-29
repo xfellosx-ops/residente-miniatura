@@ -23,7 +23,7 @@ d.setdefault("typeChart", {}); d["typeChart"] = {**R["typeChart"], **d["typeChar
 for c in d["creatures"]:
     for m in c["moves"]:
         if m["type"] not in d["typeChart"]: err.append((c["id"], "tipo de movimiento sin typeChart", m["type"]))
-COND = _re.compile(r"^[\w.-]+=\d+$")
+COND = _re.compile(r"^([\w.-]+=\d+|@\w+(>|<=)\w+)$")
 def chk(lines, where):
     """[quién, texto] o [quién, texto, "decision=n"] (línea condicional: solo si el jugador eligió la opción n)."""
     global frames
@@ -35,7 +35,10 @@ def nf(lines):
     """Cuadros que se ven seguidos: las líneas condicionales de una misma decisión son alternativas (cuenta la rama más larga)."""
     base = sum(1 for l in lines if len(l) == 2); by = {}
     for l in lines:
-        if len(l) == 3: k, v = l[2].split("="); by.setdefault(k, {}).setdefault(v, 0); by[k][v] += 1
+        if len(l) == 3:
+            m = _re.match(r"^@(\w+)(>|<=)(\w+)$", l[2])
+            k, v = ("@" + "|".join(sorted([m.group(1), m.group(3)])), m.group(2)) if m else l[2].split("=")
+            by.setdefault(k, {}).setdefault(v, 0); by[k][v] += 1
     return base + sum(max(x.values()) for x in by.values())
 nz = nt = nn = nw = nm = 0
 for z in d["zones"]:
@@ -63,6 +66,7 @@ for z in d["zones"]:
         if not (2 <= len(D.get("options", [])) <= 3): err.append((z["id"], "decision con 2–3 opciones"))
         for o in D.get("options", []):
             if not o.get("label") or len(o["label"]) > 60: err.append((z["id"], "opción de decisión vacía o >60", o.get("label")))
+            if "tag" in o and not (isinstance(o["tag"], str) and _re.match(r"^\w+$", o["tag"])): err.append((z["id"], "tag de decisión inválido", o.get("tag")))
             chk(o.get("lines", []), z["id"] + ".decision")
         mo = max([nf(o.get("lines", [])) for o in D.get("options", [])] or [0])
         if D.get("when") == "enter":

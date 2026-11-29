@@ -407,12 +407,16 @@
    "nurse": true,
    "intro": [
     [
-     "Don Melchor",
-     "Me dijeron «firme aquí» y me conectaron. Nadie me explicó qué hace esta máquina."
+     "Don Héctor",
+     "Silla 9, tres veces por semana. ¿Se acuerda de mí, doctor? El pintor."
     ],
     [
-     "Sabio Brenn",
-     "Si bajas la urea de golpe, el cerebro queda hiperosmolar y se hincha."
+     "Papá de Valeria",
+     "Mi hija trabaja aquí. Dice que no firme nada, que aquí no mandan a trasplante."
+    ],
+    [
+     "Don Melchor",
+     "A mí me dijeron «firme aquí» y me conectaron. Nadie me explicó la máquina."
     ],
     [
      "Sabio Brenn",
@@ -426,11 +430,11 @@
      "lines": [
       [
        "Don Héctor",
-       "¿Se acuerda de mí? El pintor de coches. El pulmón ya no sangra."
+       "El pulmón ya no sangra. El riñón no regresó. Ya no pinto: me tiemblan las manos."
       ],
       [
        "Don Héctor",
-       "El riñón no regresó. Ahora vengo aquí tres veces por semana. Silla 9."
+       "Aquí nadie me ha hablado de trasplante. ¿Usted sí me lo diría?"
       ]
      ],
      "gift": "xp",
@@ -442,11 +446,11 @@
      "lines": [
       [
        "Papá de Valeria",
-       "Mi hija trabaja aquí. Me dijo que no firmara nada."
+       "Yo ya había firmado todo cuando me lo dijo."
       ],
       [
        "Papá de Valeria",
-       "Yo ya había firmado todo. Ella dice que me va a meter a lista de trasplante."
+       "Valeria se sabe mis análisis de memoria. Dice que ahora quiere entenderlos."
       ]
      ],
      "gift": "pocion",
@@ -691,17 +695,7 @@
      "pairs": []
     }
    ],
-   "cutscenes": [
-    {
-     "trigger": "enter",
-     "lines": [
-      [
-       "Valeria (mensaje)",
-       "Trabajo en Hemo-Eterna. No firmes nada. Aquí no refieren a nadie a trasplante."
-      ]
-     ]
-    }
-   ],
+   "cutscenes": [],
    "card": "Primera sesión: corta y lenta (URR 30–40 %). Hipotensión: UF <13 mL/kg/h, dializado frío. Adecuación: spKt/V ≥1.2. Reacción tipo A: no retornar sangre.",
    "escena": "dializador",
    "decision": {
@@ -725,7 +719,8 @@
         "Sabio Brenn",
         "Sobrevivió. El cerebro no perdona la prisa. Ahora necesita un acceso."
        ]
-      ]
+      ],
+      "tag": "corre"
      },
      {
       "label": "Dos horas a flujo bajo. Es su primera vez.",
@@ -738,7 +733,8 @@
         "Director Ceniza",
         "Dos horas. Ineficiente. Lo anoto en su expediente, residente."
        ]
-      ]
+      ],
+      "tag": "frena"
      }
     ]
    }
@@ -825,7 +821,7 @@
      "defeat": [
       [
        "Dr. Rocco Filo",
-       "Más infección y más muerte… fístula primero cuando se pueda."
+       "Fístula primero. A mi papá le pusieron catéter tres años. Ojalá alguien me hubiera retado."
       ]
      ],
      "questionTopics": [],

@@ -1796,7 +1796,10 @@ function interact(){const [dx,dy]=DIRS[S.dir];const x=S.x+dx,y=S.y+dy;
 function toWorld(){clearAll();MODE="world";duck(0);walkMusic();const z=STORY.zones[MAP.zi];pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small">Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.</div>';KEYA=interact;hud()}
 /* ================= diálogo ================= */
 /* líneas condicionales: [quién, texto, "id=n"] solo se muestran si en G.dec el jugador eligió la opción n de la decisión id */
-function decOk(c){if(!c||typeof c!=="string")return true;const m=/^(.+)=(\d+)$/.exec(c);if(!m)return true;const v=(G.dec||{})[m[1]];return v!=null&&String(v)===m[2]}
+/* "@a>b" / "@a<=b": compara cuántas decisiones del jugador llevan la etiqueta a contra la b (G.decT: tag de cada opción elegida) */
+function decCnt(t){return Object.values(G.decT||{}).filter(x=>x===t).length}
+function decOk(c){if(!c||typeof c!=="string")return true;let m=/^@(\w+)(>|<=)(\w+)$/.exec(c);if(m){const a=decCnt(m[1]),b=decCnt(m[3]);return m[2]===">"?a>b:a<=b}
+ m=/^(.+)=(\d+)$/.exec(c);if(!m)return true;const v=(G.dec||{})[m[1]];return v!=null&&String(v)===m[2]}
 function dialog(lines,done){pn.classList.remove("f16");lines=(lines||[]).filter(l=>l&&l[1]&&decOk(l[2]));let i=0;MODE=MODE==="world"?"dialog":MODE;const show=()=>{if(i>=lines.length){KEYA=null;done&&done();return}const [w,t]=lines[i];say(t);
  pn.innerHTML='<div class="box"><div class="who">'+esc(w)+'</div>'+esc(t)+'</div><div class="row"><button class="btn" id="nx">A ▶</button><span class="small">'+(i+1)+'/'+lines.length+'</span></div>';const b=$("#nx");KEYA=()=>b.click();b.onclick=()=>{i++;show()}};show()}
 /* decisión narrativa de una zona (story.zones[i].decision): 2–3 conductas clínicas con su consecuencia. No da ataques ni puntos:
@@ -1805,7 +1808,7 @@ function decide(D,cb){const fk="dec:"+D.id;if(!D||!D.options||S.flags[fk]!=null)
  dialog(pr.slice(0,-1),()=>{const P=pr[pr.length-1]||["Tú","¿Qué haces?"];say(P[1]);
   pn.innerHTML='<div class="box"><div class="who">⚖ TÚ DECIDES · '+esc(P[0])+'</div>'+esc(P[1])+'</div>'+D.options.map((o,i)=>'<button class="opt" data-dec="'+i+'"><b>'+(i+1)+'</b>'+esc(o.label)+'</button>').join("")+'<div class="small">Es conducta, no examen: lo que elijas cambia lo que pasa después.</div>';
   const bs=[...pn.querySelectorAll("[data-dec]")];let sel=-1;KEYA=()=>{if(sel>=0)bs[sel].click()};KEYNAV=d=>{sel=(sel+(d==="down"||d==="right"?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle("sel",i===sel))};
-  bs.forEach(b=>b.onclick=()=>{KEYNAV=null;KEYA=null;const i=+b.dataset.dec;S.flags[fk]=i;G.dec=G.dec||{};G.dec[D.id]=i;gsave();save();sfx.door();dialog(D.options[i].lines||[],cb)})})}
+  bs.forEach(b=>b.onclick=()=>{KEYNAV=null;KEYA=null;const i=+b.dataset.dec;S.flags[fk]=i;G.dec=G.dec||{};G.dec[D.id]=i;G.decT=G.decT||{};if(D.options[i].tag)G.decT[D.id]=D.options[i].tag;else delete G.decT[D.id];gsave();save();sfx.door();dialog(D.options[i].lines||[],cb)})})}
 /* ================= zonas ================= */
 function enterZone(zi,keep){OVER=null;S.zone=zi;walkMusic();if(!keep&&zi>0&&S.team.some(c=>c.hp<c.max)){S.team.forEach(c=>c.hp=c.max);setTimeout(()=>toast("💚 Tu equipo descansó al cruzar de zona"),400)}if(!keep){S.x=2;S.y=5;S.dir="right"}buildMap(zi);if(keep&&(!MAP.g[S.y]||MAP.g[S.y][S.x]==="#"||solid(S.x,S.y))){S.x=2;S.y=5}save();const z=STORY.zones[zi];$("#ttl").textContent=META.id+" · "+z.name.toUpperCase();SCENEZ=zi;MODE=S.flags["in_"+zi]?"dialog":"scene";
  const steps=[];if(!S.flags["in_"+zi]){S.flags["in_"+zi]=1;steps.push(cb=>dialog(z.intro,cb));if(z.decision&&z.decision.when==="enter")steps.push(cb=>decide(z.decision,cb));const cs=z.cutscenes.find(c=>c.trigger==="enter");if(cs)steps.push(cb=>dialog(cs.lines,cb));if(z.escena&&escDef(z.escena))steps.push(cb=>escena(z.escena,cb));
@@ -2296,7 +2299,10 @@ function torre(back){duck(0);MODE="dialog";clearAll();held=null;music("torre");c
    por piso (pisos[k-1]; el examen y el parcial usan la última). {tema} = el tema con más prioridad de estudio del jugador (temaStats). */
 function torreDebil(){const T=Object.values(temaStats()).filter(t=>t.tot).sort((a,b)=>b.pri-a.pri);return T[0]?shortT(T[0].name):"lo que más dudas"}
 function torreVoz(run,cb){const T0=tLoad(),tema=torreDebil(),fx=l=>[l[0],String(l[1]).replace(/\{tema\}/g,tema)];let L=[];
- if((run.kind==="exam"||run.floor===6)&&!T0.prol&&(FINAL.prologo||[]).length){L=FINAL.prologo.slice(0,4);T0.prol=1;tSave(T0)}
+ /* prologo_req: id de nivel que debe estar superado para el prólogo verdadero; antes se oye prologo_antes (una vez) */
+ const fin=run.kind==="exam"||run.floor===6,listo=!FINAL.prologo_req||G.done[FINAL.prologo_req];
+ if(fin&&listo&&!T0.prol&&(FINAL.prologo||[]).length){L=FINAL.prologo.slice(0,4);T0.prol=1;tSave(T0)}
+ else if(fin&&!listo&&!T0.prolA&&(FINAL.prologo_antes||[]).length){L=FINAL.prologo_antes.slice(0,4);T0.prolA=1;tSave(T0)}
  else if(run.kind!=="rev"){const P=FINAL.pisos||[];const t=P[run.kind==="floor"?Math.min(P.length,run.floor)-1:P.length-1];if(t)L=[t]}
  if(!L.length)return cb();MODE="dialog";OVER=drawTorre;dialog(L.map(fx),cb)}
 const EPILOGO=(FINAL&&FINAL.epilogo)||[];
