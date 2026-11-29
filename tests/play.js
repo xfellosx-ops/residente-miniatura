@@ -20,6 +20,7 @@ function step(){ticks++;
  if(g.MODE==='river'&&g.RIV){const R=g.RIV,r=R.rounds[R.i];if(r){const want=r.opts.indexOf(r.ans);const sel=[...d.querySelectorAll('.opt')];if(sel[want])sel[want].click()}return}
  // question
  const q=$('.q');const opts=[...d.querySelectorAll('.opt:not([disabled])')];
+ if(q&&opts.length&&opts[0].dataset.l&&Date.now()-(+$('#pn').dataset.ts||0)<470)return;
  if(q&&opts.length&&opts[0].dataset.l){const Q=(q.dataset.id&&g.ALL[q.dataset.id])||Object.values(g.ALL).find(x=>x.enunciado===q.textContent);if(!Q){console.log('unknown',q.textContent.slice(0,50));process.exit(1)}
    stats.q++;let pick=Q.clave;if(MODEARG==='errors'&&Math.random()<.35){pick=opts.map(o=>o.dataset.l).find(l=>l!==Q.clave);stats.wrong++}
    opts.find(o=>o.dataset.l===pick).click();return}
