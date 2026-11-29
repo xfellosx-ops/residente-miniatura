@@ -164,16 +164,16 @@
    "nurse": false,
    "intro": [
     [
-     "Dr. J.",
-     "Primer paciente crítico: varón de 58 años, choque séptico por neumonía."
+     "Enfermera Lupita",
+     "¡Cama 4! Presión de 70/40 y la bolsa de orina vacía desde la noche."
     ],
     [
      "Dr. J.",
-     "Creatinina de 0.9 a 2.9 en 48 horas y orina 0.3 mL/kg/h. Entras ya."
+     "Don Rigo, 58, trailero. Neumonía y choque. Creatinina de 0.9 a 2.9 en 48 h."
     ],
     [
-     "Sabio Brenn",
-     "Clasifica primero. KDIGO usa creatinina y diuresis, lo que sea peor."
+     "Don Rigo",
+     "Mi hija se casa en tres semanas. Prométame que la llevo al altar."
     ]
    ],
    "npcs": [
@@ -204,6 +204,10 @@
       [
        "Diuresis Horaria",
        "Menos de 0.3 por 24 horas, o anuria por 12, es estadio 3."
+      ],
+      [
+       "Diuresis Horaria",
+       "Creatinina o diuresis: manda el criterio que dé el estadio más alto."
       ]
      ],
      "gift": "xp",
@@ -229,13 +233,13 @@
      "intro": [
       [
        "Dr. Max Presor",
-       "LRA séptica es hipoperfusión. Más líquidos y más norepinefrina."
+       "Más 4 litros y no orina. ¡Otro litro! Ese riñón tiene sed, y yo tengo prisa."
       ]
      ],
      "defeat": [
       [
        "Dr. Max Presor",
-       "¿Con flujo renal normal también ocurre? Me cambiaste el esquema."
+       "¿Flujo renal normal y aun así se apaga? …Cierro la llave del suero."
       ]
      ],
      "questionTopics": [],
@@ -693,7 +697,11 @@
      "lines": [
       [
        "Dr. J.",
-       "Potasio 6.8 y pH 7.08. Es hora de la máquina."
+       "Potasio 6.8 y pH 7.08 pese al tratamiento médico."
+      ],
+      [
+       "Don Rigo",
+       "Doctor… ¿me van a conectar a una máquina? ¿Para siempre?"
       ]
      ]
     }
@@ -796,13 +804,13 @@
      "intro": [
       [
        "Dra. Valeria Montes",
-       "Estadio 3 de KDIGO: diálisis ya. Lo tengo en tarjeta."
+       "Estadio 3 = diálisis. Tarjeta 214. Yo no dudo: dudar mata pacientes."
       ]
      ],
      "defeat": [
       [
        "Dra. Valeria Montes",
-       "¿Indicación, no estadio? …Eso no venía en mi tarjeta."
+       "¿Indicación, no estadio? …Mi tarjeta no conocía a Don Rigo."
       ]
      ],
      "questionTopics": [],
@@ -1010,7 +1018,7 @@
   "intro": [
    [
     "La Tormenta",
-    "No necesito cortar el flujo. Me basta con encender cada célula."
+    "No corto el flujo, doctor. Enciendo cada célula. ¿Y la boda? Qué lástima."
    ],
    [
     "Dr. J.",
@@ -1023,16 +1031,16 @@
     "Amaino… pero vuelvo si nadie lo cita en 3 meses."
    ],
    [
+    "Don Rigo",
+    "Ya orino solo, doctor. ¿Me deja bailar en la boda?"
+   ],
+   [
     "Sabio Brenn",
-    "Sobrevivió. Pero tras una LRA el riesgo de ERC sube: cítalo a 3 meses."
+    "Que baile. Y cítalo a los 3 meses: tras una LRA, el riesgo de ERC sube."
    ],
    [
     "Dr. J.",
-    "Alguien financió este desastre. Vi a unos tipos raros en la farmacia."
-   ],
-   [
-    "Dr. J.",
-    "Mi primer caso grave también fue en la cama 4. Te cuento luego."
+    "Mi primer caso grave también fue en la cama 4. A ella no la salvé."
    ]
   ],
   "phases": [
