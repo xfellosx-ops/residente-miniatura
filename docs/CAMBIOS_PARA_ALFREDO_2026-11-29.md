@@ -155,3 +155,5 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **PK2-1** (cambia respuesta u opciones): D («la hipertensión descarta… siempre normal») era absurdo; se reescribe con un umbral falso.
 - **PK2-4** (cambia respuesta u opciones): A (meta 160/100 que «protege contra los quistes») era absurdo; se reescribe plausible.
 - **TMS-4** (cambia respuesta u opciones): B («sin riesgo de recurrencia») y E («el riesgo desaparece») eran absurdos; se reescriben plausibles.
+- **LPH-2**: el fosfato de calcio está sobrerrepresentado en el HPT primario, no predomina (explicación).
+- **LMA-2** (cambia opción): «la mayoría» → «cerca de la mitad» de los cálculos distales de 5–7 mm se expulsa.
