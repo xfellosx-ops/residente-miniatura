@@ -10,7 +10,7 @@ const path=require('path');const {chromium}=require('playwright');
  const live=async()=>(await warn(),true)&&!!(await p.$('.q'))&&(!!(await p.$('.opt[data-l]:not([disabled])'))||!!(await p.$('#gen')))&&!(await p.$('.modal'));
  const clr=async()=>{for(let i=0;i<4&&await p.$('.modal button');i++)await p.click('.modal button')};
  const answer=async(right,conf='#cont')=>{if(await p.$('#gen'))await p.click('#gen');const l=await p.evaluate(r=>{const id=document.querySelector('.q').dataset.id;const q=window.__G.TB[id]||window.__G.ALL[id];return r?q.clave:Object.keys(q.opciones).find(k=>k!==q.clave)},right);const o='.opt[data-l="'+l+'"]';
-  if(!(await p.$('#dudo')))fail('sin ficha ? ADIVINO antes de la respuesta');if(conf==='#dud')await p.click('#dudo');await p.waitForTimeout(470);await p.click(o);
+  if(!(await p.$('#dudo')))fail('sin ficha ? ADIVINO antes de la respuesta');if(conf==='#dud')await p.click('#dudo');else if(conf!=='nada'){if(!(await p.$('#sabe')))fail('sin ficha ✔ LO SÉ');else await p.click('#sabe')}await p.waitForTimeout(470);await p.click(o);
   if(!(await p.$('#cont')))fail('sin CONTINUAR');await p.click('#cont')};
  // GUARDIA: predicción → 20 camas; los fallos (con SEGURO = error confiado) vuelven 3–5 preguntas después
  await p.click('#tg');if(!(await p.$('[data-pr]')))fail('sin predicción antes de la guardia');else await p.click('[data-pr="14"]');
@@ -19,6 +19,8 @@ const path=require('path');const {chromium}=require('playwright');
  const txt=await p.textContent('#pn');if(!/\/20 pacientes estables/.test(txt))fail('sin pacientes estables: '+txt.slice(0,80));if(!/Predijiste 14/.test(txt))fail('sin predicho vs real');
  const st=await p.evaluate(()=>({gs:gsIds().length,dia:G.dia.n,ec:gsIds().filter(i=>GS[i].ec).length,cal:Object.keys(G.cal||{}).length}));if(st.gs<20||st.dia<20)fail('no alimentó el repaso global '+JSON.stringify(st));
  if(!st.ec)fail('el error con SEGURO no quedó como error confiado');if(!st.cal)fail('sin calibración por tema');
+ // sin marcar confianza: un error no cuenta como error confiado ni entra a la calibración
+ {const ec0=await p.evaluate(()=>gsIds().filter(i=>GS[i].ec).length);await p.evaluate(()=>casoDia(title));if(await live()){await answer(false,'nada');const ec1=await p.evaluate(()=>gsIds().filter(i=>GS[i].ec).length);if(ec1!==ec0)fail('sin marcar contó como error confiado')}await clr();await p.evaluate(()=>{G.cdd=null;gsave()})}
  // DUDÉ: acierto con duda no sube de caja y vuelve pronto
  const du=await p.evaluate(()=>{const q=Object.values(window.__G.TB).find(q=>!GS[q.id]);GS[q.id]={b:3,due:Date.now()-1,t:Date.now()-5*864e5,last:1};grade(q,true,{glob:1,conf:0});const r=GS[q.id];return{b:r.b,d:(r.due-Date.now())/864e5,ln:r.ln}});
  if(du.b!==3||du.d>2.01)fail('DUDÉ promovió la pregunta '+JSON.stringify(du));if(du.ln!==1)fail('sin exactitud a largo plazo');
