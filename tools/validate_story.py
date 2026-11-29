@@ -9,6 +9,9 @@ MG = set("stones river memorama algoritmo indices clasif calc".split())
 WT = set("Innato Humoral Celular Complemento Inmunocomplejo Molecular".split()) | set(d.get("enemyTypes") or {})
 VIG = set(_re.findall(r"^VIG\.(\w+)=", _ENG, _re.M)) | set(_re.findall(r"VIG\.(\w+)=t=>", _ENG))
 LAYERS = set("rect circ ring stripes cells drift orbit pulse grow person".split())
+# escenas de la MEMORIA visual: data/escenas.json + las propias del nivel (story.escenas)
+_ES = _pl.Path(__file__).parent.parent / "data/escenas.json"
+ESC = {e["id"] for e in (json.load(open(_ES, encoding="utf-8")) if _ES.exists() else [])} | {e.get("id") for e in d.get("escenas", [])}
 err = []; warn = []; frames = 0
 meta = d.get("meta") or {}
 for k in ("id", "title", "key"):
@@ -37,6 +40,7 @@ for z in d["zones"]:
     chk(z.get("signs", []), z["id"] + ".signs")
     v = z.get("vignette")
     if isinstance(v, str) and v not in VIG: err.append((z["id"], "viñeta desconocida", v))
+    if z.get("escena") and z["escena"] not in ESC: err.append((z["id"], "escena desconocida", z["escena"]))
     if isinstance(v, dict):
         for L in v.get("layers", []):
             if L.get("k") not in LAYERS: err.append((z["id"], "capa de viñeta", L.get("k")))
@@ -68,6 +72,8 @@ if len(d["boss"]["intro"]) + 1 + len(d["boss"]["phases"][0]["lines"]) > 4: warn.
 for p in d["boss"]["phases"]:
     if not (p.get("questions") or p.get("series") or p.get("pick") or p.get("topics")): err.append(("boss." + p["name"], "sin preguntas"))
 for p in d["boss"]["phases"]: chk(p["lines"], "boss." + p["name"])
+for p in d["boss"]["phases"]:
+    if p.get("escena") and p["escena"] not in ESC: err.append(("boss." + p["name"], "escena desconocida", p["escena"]))
 for e in d["nefrodex"]:
     if len(e["text"].split()) > 60: err.append((e["title"], "palabras", len(e["text"].split())))
 print("zonas", nz, [z["id"] for z in d["zones"]])
