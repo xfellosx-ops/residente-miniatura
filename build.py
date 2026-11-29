@@ -28,6 +28,8 @@ ROSTER = json.loads((root / "data/criaturas.json").read_text(encoding="utf-8"))
 
 CORR = {k: v for k, v in json.loads((root / "data/correcciones.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 ARCO = json.loads((root / "data/arco.json").read_text(encoding="utf-8"))
+# final del juego (texto de victoria/derrota del examen y epílogo), en data/arco.json["_final"]
+FINAL = ARCO.get("_final", {})
 def load(lvl, name, default):
     f = lvl / name
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else default
@@ -55,7 +57,7 @@ def level(lvl):
 dump = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 PWA_HEAD = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2b1420"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
 def write(levels, title, names, pwa=False):
-    out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS))
+    out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__FINAL__", dump(FINAL))
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)
     for n in names: (root / "dist" / n).write_text(out, encoding="utf-8")

@@ -87,7 +87,7 @@ body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh -
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, FINAL=__FINAL__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -2222,7 +2222,8 @@ function torre(back){duck(0);MODE="dialog";clearAll();held=null;music("torre");c
  pn.querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>modal("Simulacro parcial: 100 preguntas, 120 minutos, sin explicación hasta el final. ¿Listo?",()=>go({label:"Parcial",ids:torreBuild(100),i:0,ans:{},fb:false,kind:"parcial",left:100*72}),"EMPEZAR"));
  pn.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const s=+b.dataset.ex;modal((lowA()?"🟠 <b>Alerta baja:</b> no se calificará y el resultado subestimará lo que sabes. Mejor DESPERTADOR primero.<br>":"")+"Examen completo: 300 preguntas, "+Math.round(300*s/60)+" minutos. El avance se guarda si cierras. ¿Listo?",()=>go({label:"Examen",ids:torreBuild(300),i:0,ans:{},fb:false,kind:"exam",left:300*s}),"EMPEZAR")});
  $("#bk").onclick=back;KEYA=null}
-const EPILOGO=[["Residente","Ya no memorizo algoritmos. Pregunto por qué."],["Dr. J.","Elisa, esta vez sí lo vimos a tiempo."],["Valeria","Entender le ganó a memorizar."],["Sabio Brenn","Cada nefrona salvada aligera a las demás."],["El Consejo","Su cabina de radio está lista, doctor."]];
+/* final del juego: data/arco.json["_final"] (epílogo ≤4 cuadros y textos del examen) */
+const EPILOGO=(FINAL&&FINAL.epilogo)||[];
 function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE="dialog";clearAll();music("torre",{bpm:120});OVER=drawTorre;const sv=()=>{T0.run=R;tSave(T0)};
  if(R.left!=null)every(()=>{if(alertOn)return;R.left--;const e=$("#tclk");if(e)e.textContent=fmtClock(R.left);if(R.left%15===0)sv();if(R.left<=0){clearAll();fin()}},1000);
  const fin=()=>{clearAll();duck(0);OVER=drawTorre;const ids=R.ids,ok=ids.filter(id=>R.ans[id]===TB[id].clave).length,pct=Math.round(100*ok/ids.length);T0.fails=T0.fails||{};ids.forEach(id=>{if(R.ans[id]===TB[id].clave)delete T0.fails[id];else T0.fails[id]=1});
@@ -2231,8 +2232,8 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
   const weak=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);const rows=weak.map(([k,v])=>esc(v[2])+': '+v[0]+'/'+v[1]).join("<br>");
   const comp=Object.entries(bo).filter(x=>x[1][1]>=2).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,12).map(([k,v])=>{const pv=prevO&&prevO.by&&prevO.by[k]&&(R.kind==="exam"||R.kind==="parcial")?prevO.by[k]:null;return'<b>'+Math.round(100*v[0]/v[1])+' %</b>'+(pv?' (antes '+Math.round(100*pv[0]/pv[1])+' %'+(v[0]/v[1]>pv[0]/pv[1]?' ↑':v[0]/v[1]<pv[0]/pv[1]?' ↓':'')+')':'')+' '+esc(clip(COMPET[k]||k,14))+' ('+v[0]+'/'+v[1]+')'}).join("<br>");
   const wrong=ids.filter(id=>R.ans[id]!==TB[id].clave&&R.ans[id]!=null),win=R.kind==="exam"&&pct>=70;
-  pn.innerHTML='<div class="who">'+esc(R.label.toUpperCase())+' · RESULTADO</div><div class="box"><b>'+ok+' / '+ids.length+' ('+pct+' %)</b>'+(R.kind==="exam"?'<br>'+(win?'La Esclerosis cae. El director despierta y Hemo-Eterna se disuelve.':'La Esclerosis resiste. Repasa lo más débil y vuelve.'):'')+'</div>'+
-   (win?'<div class="row"><button class="btn big" id="tep">▶ EPÍLOGO</button></div>':'')+
+  pn.innerHTML='<div class="who">'+esc(R.label.toUpperCase())+' · RESULTADO</div><div class="box"><b>'+ok+' / '+ids.length+' ('+pct+' %)</b>'+(R.kind==="exam"?'<br>'+esc(win?(FINAL.victoria||'La Esclerosis cae.'):(FINAL.derrota||'La Esclerosis resiste. Repasa lo más débil y vuelve.')):'')+'</div>'+
+   (win&&EPILOGO.length?'<div class="row"><button class="btn big" id="tep">▶ EPÍLOGO</button></div>':'')+
    (wrong.length?'<div class="row"><button class="btn" id="trf">🔁 REVISAR FALLADAS ('+wrong.length+')</button></div>':'')+
    '<div class="row">'+weak.slice(0,3).map(([k,v])=>'<button class="btn alt" data-tt="'+esc(k)+'">🎯 '+esc(shortT(v[2]))+'</button>').join("")+'</div>'+
    '<details class="box small"'+(R.kind==="exam"?' open':'')+'><summary>▸ Por tema, del más débil al más fuerte</summary>'+rows+'</details>'+(comp?'<details class="box small"><summary>▸ Por competencia del Consejo (las más débiles)</summary>'+comp+'</details>':'')+'<div class="row"><button class="btn" id="tb">VOLVER A LA TORRE</button></div>';
