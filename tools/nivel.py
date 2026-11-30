@@ -142,6 +142,10 @@ def build(S):
             ntr += 1; tid = f"t{zi}_{len(trainers)}"
             trainers.append({"id": tid, "cast": T[0], "specialty": cast[T[0]]["role"].replace("Residente de ", ""), "serie": s,
                              "intro": L([(cast[T[0]]["name"].split(" '")[0], T[1])]), "defeat": L([(cast[T[0]]["name"].split(" '")[0], T[2])]), "questionTopics": [], "n": n})
+        # "after": [(índice del entrenador en la spec, [líneas])] → escena tras vencerlo
+        for ti, ls in Z.get("after", []):
+            if ti < len(trainers): cuts.append({"trigger": "after_trainer:" + trainers[ti]["id"], "lines": L(ls)})
+            else: sys.exit(f"{S['id']} {Z['name']}: 'after' apunta al entrenador {ti}, que no existe")
         if Z.get("enter"): cuts.append({"trigger": "enter", "lines": L(Z["enter"] if isinstance(Z["enter"], list) else [Z["enter"]])})
         if Z.get("exit"): cuts.append({"trigger": "exit", "lines": L(Z["exit"] if isinstance(Z["exit"], list) else [Z["exit"]])})
         mg = []

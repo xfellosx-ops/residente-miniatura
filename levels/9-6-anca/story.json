@@ -176,7 +176,7 @@
      "defeat": [
       [
        "Dra. Carmen Triaje",
-       "Pulsos antes que el resultado. Eso no es prisa: es GNRP. Me tardé en verlo."
+       "Tratar antes que el resultado. Me tardé años en ver la diferencia con correr."
       ]
      ],
      "questionTopics": [
@@ -273,7 +273,43 @@
      ]
     }
    ],
-   "card": "Síndrome pulmón-riñón: ANCA > anti-MBG > LES. GNRP grave: pulsos sin esperar, biopsia en cuanto se pueda, TMP-SMX con la inducción."
+   "card": "Síndrome pulmón-riñón: ANCA > anti-MBG > LES. GNRP grave: pulsos sin esperar, biopsia en cuanto se pueda, TMP-SMX con la inducción.",
+   "decision": {
+    "id": "9-6-pulsos",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "La biopsia es mañana a las 8. ¿Esperas el resultado o pulsos hoy?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "Espero la biopsia: no quiero correr.",
+      "tag": "mal",
+      "lines": [
+       [
+        "Narrador",
+        "En la noche vuelve a escupir sangre. Semilunas en el 80 %."
+       ],
+       [
+        "Dr. J.",
+        "Dudar también cobra."
+       ]
+      ]
+     },
+     {
+      "label": "Pulsos y recambio hoy.",
+      "tag": "bien",
+      "lines": [
+       [
+        "Dra. Carmen Triaje",
+        "Eso no es prisa. Es GNRP."
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "z2",
@@ -1264,7 +1300,7 @@
    ],
    [
     "Dr. J.",
-    "Recuerda: induces como anti-MBG y mantienes como ANCA."
+    "Pintó coches treinta años. Hoy no puede sostener la brocha."
    ]
   ],
   "phases": [

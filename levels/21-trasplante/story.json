@@ -168,7 +168,7 @@
     ],
     [
      "Dr. J.",
-     "Ana, 35. Es el riñón de Marisol, el que calibraste. Creatinina 1.9 y DSA de novo."
+     "Ana, 35. Riñón de Marisol: el simulador falló, lo corregimos y se operó. Hoy, DSA de novo."
     ],
     [
      "Valeria",
@@ -645,7 +645,7 @@
      "text": [
       [
        "Valeria",
-       "Encontré algo en el sótano de Hemo-Eterna. Te lo enseño al salir. Primero, Banff."
+       "No le digas nada todavía. Que lo diga él. Primero, Banff."
       ],
       [
        "Sabio Brenn",
@@ -732,12 +732,21 @@
    ],
    "cutscenes": [
     {
-     "trigger": "exit",
+     "trigger": "after_trainer:t1_0",
      "lines": [
       [
        "Valeria",
        "Foto del sótano de Hemo-Eterna. Hoja de Elisa, letra de J.: «antifosfolípidos: no»."
       ],
+      [
+       "Valeria",
+       "Compárala con cualquier receta suya. Es su letra."
+      ]
+     ]
+    },
+    {
+     "trigger": "exit",
+     "lines": [
       [
        "Tú",
        "Usted me dijo que los pidió. Que el resultado nunca llegó."
@@ -749,6 +758,10 @@
       [
        "Dr. J.",
        "Diez años persiguiendo a Hemo-Eterna para no leer mi propia letra."
+      ],
+      [
+       "Tú",
+       "Me confiesa lo chico cada semana, doctor. Lo grande lo guardó diez años."
       ]
      ]
     }
