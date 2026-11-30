@@ -130,16 +130,6 @@
    "role": "Aliada: 'la prima buena' del calcineurínico",
    "color": "#5DADE2"
   },
-  "elisa": {
-   "name": "Elisa",
-   "role": "Paciente perdida del Dr. J. (fantasma)",
-   "color": "#CFE8F3",
-   "look": {
-    "hair": "#8a5a3a",
-    "pony": 1,
-    "shirt": 1
-   }
-  },
   "perpetuo": {
    "name": "Ing. Perpetuo Diálisis",
    "role": "Director de Hemo-Eterna, poseído",
@@ -2523,7 +2513,7 @@
     "options": [
      {
       "label": "Cerrado. Pulsos hoy.",
-      "tag": "corre",
+      "tag": "mal",
       "lines": [
        [
         "Narrador",
@@ -2537,7 +2527,7 @@
      },
      {
       "label": "Antes: antifosfolípidos y frotis.",
-      "tag": "frena",
+      "tag": "bien",
       "lines": [
        [
         "Narrador",
@@ -2619,19 +2609,25 @@
     },
     {
      "id": "npc3",
-     "name": "Fantasma de Elisa",
+     "name": "Arteriola Ocluida",
      "lines": [
       [
-       "Elisa",
-       "¿Tú también vienes del Dr. J.? Él trató mi lupus muy bien. Pero no vio esto."
+       "Arteriola Ocluida",
+       "Me taparon desde adentro. No era solo inflamación: era coágulo."
       ],
       [
-       "Elisa",
-       "Mis arteriolas se taparon. No era sólo inflamación. Era coágulo."
+       "Dr. J.",
+       "Sus arteriolas estaban así. Yo vi semilunas. Esto no lo vi."
       ],
       [
        "Tú",
-       "Entonces Sofía también. Pidan anticoagulante lúpico y anticardiolipinas. Ya."
+       "Entonces Sofía también. Pidan anticoagulante lúpico y anticardiolipinas. Ya.",
+       "9-5-saf=0"
+      ],
+      [
+       "Tú",
+       "Por eso pedí sus antifosfolípidos. Sofía ya está anticoagulada.",
+       "9-5-saf=1"
       ]
      ],
      "gift": null,
@@ -3054,7 +3050,13 @@
    ],
    [
     "Valeria",
-    "Te tocó un lupus fácil. El ANCA será mío. Ya verás."
+    "Te tocó un lupus fácil. El ANCA será mío. Ya verás.",
+    "9-5-saf=1"
+   ],
+   [
+    "Valeria",
+    "¿Pulsos sin antifosfolípidos? Hasta yo los habría pedido. …Creo. El ANCA es mío.",
+    "9-5-saf=0"
    ]
   ],
   "color": "#c23a7a",

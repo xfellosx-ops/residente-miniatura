@@ -23,7 +23,7 @@ d.setdefault("typeChart", {}); d["typeChart"] = {**R["typeChart"], **d["typeChar
 for c in d["creatures"]:
     for m in c["moves"]:
         if m["type"] not in d["typeChart"]: err.append((c["id"], "tipo de movimiento sin typeChart", m["type"]))
-COND = _re.compile(r"^([\w.-]+=\d+|@\w+(>|<=)\w+)$")
+COND = _re.compile(r"^([\w.-]+=(\d+|-)|@\w+(>|<=)\w+)$")
 def chk(lines, where):
     """[quién, texto] o [quién, texto, "decision=n"] (línea condicional: solo si el jugador eligió la opción n)."""
     global frames

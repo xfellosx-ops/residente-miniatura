@@ -22,11 +22,14 @@ if($('#tb'))$('#tb').click();if(!/Revancha de errores \(30\)/.test($('#pn').text
 d.querySelector('[data-fl="1"]').click();const p1=voz();if(!/Esclerosis/.test(p1)||/\{tema\}/.test(p1))fail('piso 1 sin voz de La Esclerosis: '+p1.slice(0,80));n=0;while($('.q[data-torre]')&&n<60){const q=g.TB[$('.q').dataset.id];d.querySelector('.opt[data-l="'+q.clave+'"]').click();if(!$('#cont'))fail('sin explicación');$('#cont').click();n++}
 if(n!==50||!/50 \/ 50/.test($('#pn').textContent))fail('piso: '+n+' '+$('#pn').textContent.slice(0,60));
 // con el 21 superado, el prólogo verdadero (la hoja) sale una vez antes del piso 6
-g.G.done['21']=1;let pv='';g.torreVoz({kind:'floor',floor:6},()=>{});pv=voz();if(!/comité/.test(pv))fail('sin prólogo verdadero tras el 21: '+pv.slice(0,80));
-g.torreVoz({kind:'floor',floor:6},()=>{});const p6=voz();if(/comité/.test(p6))fail('el prólogo verdadero se repitió');
+g.G.done['21']=1;let pv='';g.torreVoz({kind:'floor',floor:6},()=>{});pv=voz();if(!/Rómpala/.test(pv))fail('sin prólogo verdadero tras el 21: '+pv.slice(0,80));
+// decisión de la Torre (_final.decision): el jugador como testigo; su consecuencia sale en el epílogo
+const tb=[...d.querySelectorAll('[data-dec]')];if(tb.length!==2)fail('sin decisión de la Torre ('+tb.length+')');else{tb[0].click();const cq=voz();if(!/voz alta/.test(cq)||/\{tema\}/.test(cq))fail('consecuencia de la decisión: '+cq.slice(0,80));if(g.G.dec['torre-hoja']!==0)fail('no guardó la decisión de la Torre')}
+g.torreVoz({kind:'floor',floor:6},()=>{});const p6=voz();if(/Rómpala/.test(p6)||d.querySelector('[data-dec]'))fail('el prólogo o la decisión se repitieron');
 // epílogo: variante según cuántas decisiones frenaron o corrieron
 const epi=dec=>{g.G.decT=dec;w.eval('dialog(EPILOGO,()=>{})');return voz()};
-if(!/Frenaste/.test(epi({a:'frena',b:'frena',c:'corre'})))fail('epílogo sin la variante de frenar');
-if(!/Todavía corres/.test(epi({a:'corre',b:'frena'})))fail('epílogo sin la variante de correr');
+const e1=epi({a:'bien',b:'bien',c:'mal'});if(!/cuando tocaba/.test(e1))fail('epílogo sin la variante de acertar');if(!/en voz alta/.test(e1))fail('el epílogo no recuerda la decisión de la Torre');
+if(!/cuando tocaba/.test(epi({a:'frena',b:'frena'})))fail('partidas viejas (frena/corre) no cuentan como bien/mal');
+if(!/equivocaste de ritmo/.test(epi({a:'mal',b:'bien'})))fail('epílogo sin la variante de errar');
 if(w.__errs.length)fail(w.__errs.join(' | '));
 console.log(bad?'TORRE FALLA':'TORRE PASA','banco',Object.keys(g.TB).length,'temas',temas.size);process.exit(bad?1:0);
