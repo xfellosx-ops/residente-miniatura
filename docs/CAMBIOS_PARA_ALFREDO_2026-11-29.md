@@ -157,3 +157,10 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **TMS-4** (cambia respuesta u opciones): B («sin riesgo de recurrencia») y E («el riesgo desaparece») eran absurdos; se reescriben plausibles.
 - **LPH-2**: el fosfato de calcio está sobrerrepresentado en el HPT primario, no predomina (explicación).
 - **LMA-2** (cambia opción): «la mayoría» → «cerca de la mitad» de los cálculos distales de 5–7 mm se expulsa.
+
+## 6. Ronda 8 (30-nov)
+
+- **IMJ-6** (cambia opción): «No la reduce» era absoluto; la conversión a micofenolato entérico alivia síntomas digestivos referidos.
+- **ACB-2**: pH 7.0 (bicarbonaturia) era incoherente con Na y K urinarios bajos; se pasa a fase de mantenimiento.
+- **AZ28-9**: Gupta 2025 es cohorte retrospectiva, no estudio prospectivo; el ensayo aleatorizado sigue en curso.
+- 37 enunciados ya no citan a Johnson (se pregunta la conducta); 16 preguntas sin anglicismos («sedimento inactivo», «furosemida»).

@@ -1922,7 +1922,8 @@ function interact(){const [dx,dy]=DIRS[S.dir];const x=S.x+dx,y=S.y+dy;
  const o=MAP.objs.find(o=>{const p=o.k==="trainer"?trainerPos(o):o;return p.x===x&&p.y===y&&!objGone(o)});if(!o)return;held=null;
  if(o.k==="sign"){MODE="dialog";return dialog([SIGNS[MAP.zi][o.i]],toWorld)}if(o.k==="npc")return talkNPC(o);if(o.k==="nurse")return nurse();if(o.k==="trainer")return S.flags[o.id]?dialog(STORY.zones[MAP.zi].trainers[o.ti].defeat,toWorld):startTrainer(o);
  if(o.k==="gate")return gate(o);if(o.k==="mini")return startMini(o)}
-function toWorld(){clearAll();MODE="world";duck(0);walkMusic();const z=STORY.zones[MAP.zi];pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small">Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.</div>';KEYA=interact;hud()}
+function toWorld(){clearAll();MODE="world";duck(0);walkMusic();const z=STORY.zones[MAP.zi];/* la ayuda de controles solo las 2 primeras veces; luego, la zona y su propósito */
+ G.tut=(G.tut||0)+1;if(G.tut<=3)gsave();pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small">'+(G.tut<=2?'Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.':'Zona '+(MAP.zi+1)+'/'+STORY.zones.length+' · A = hablar')+'</div>';KEYA=interact;hud()}
 /* ================= diálogo ================= */
 /* líneas condicionales: [quién, texto, "id=n"] solo se muestran si en G.dec el jugador eligió la opción n de la decisión id */
 /* "@a>b" / "@a<=b": compara cuántas decisiones del jugador llevan la etiqueta a contra la b (G.decT: tag de cada opción elegida) */
@@ -1976,7 +1977,9 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   const ms=performance.now()-t0,rate=ms/Math.max(8,nW);let slow=false;
   if(l!==null&&!o2.soft){if(LAT.length>=5&&ms>20000&&rate>2.5*med(LAT)){slow=true;G.alh=(G.alh||[]).concat(Date.now()).slice(-60);gsave();if(sleepy())setLow(20,"tardas mucho en responder")}else LAT=LAT.concat(rate).slice(-30)}
   const plain=l===null||slow;ok?sfx.ok():(sfx.bad(),vib(120));
-  btns.forEach(b=>{b.disabled=true;if(b.dataset.l===q.clave)b.classList.add("ok");else if(b.dataset.l===l)b.classList.add("bad")});
+  btns.forEach(b=>{b.disabled=true;if(b.dataset.l===q.clave)b.classList.add("ok");else if(b.dataset.l===l)b.classList.add("bad");else if(!vf)b.hidden=true});
+  /* narcolepsia: tras responder quedan visibles solo tu opción y la correcta; las demás, a un toque */
+  if(!vf&&btns.some(b=>b.hidden)){const lst=btns[btns.length-1];lst.insertAdjacentHTML("afterend",'<button class="btn alt chip" id="otras">▸ ver las otras '+btns.filter(b=>b.hidden).length+' opciones</button>');const ot=$("#otras");ot.onclick=()=>{btns.forEach(b=>b.hidden=false);ot.remove()}}
   const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=vf?q.exp:(ex[q.clave]||q.exp||"");
   /* regla 4: lo visible ≤40 palabras. Acierto: explicación 18 + perla 22 (o 40 sin perla). Error: lo correcto 22 + por qué su opción no 15; la perla pasa a "Ver más" (Butler 2013).
      Si la perla repite la explicación, no se muestra. */
