@@ -164,3 +164,7 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **ACB-2**: pH 7.0 (bicarbonaturia) era incoherente con Na y K urinarios bajos; se pasa a fase de mantenimiento.
 - **AZ28-9**: Gupta 2025 es cohorte retrospectiva, no estudio prospectivo; el ensayo aleatorizado sigue en curso.
 - 37 enunciados ya no citan a Johnson (se pregunta la conducta); 16 preguntas sin anglicismos («sedimento inactivo», «furosemida»).
+- **EVC-10** (cambia opción D): KDIGO CKD-MBD 2017 vigila Ca, P, PTH y FA desde G3a; la D era una segunda correcta. Ahora D es falsa («cada mes desde G3a»).
+- **IMJ-2** (cambia opción B): en TRANSFORM everolimus fue no inferior; la B era defendible. Ahora dice que mejoró la TFGe (falso).
+- **IVJ-7**: la sonda lleva 3 semanas (IDSA: recambiar antes del cultivo si lleva >2 semanas).
+- 120 preguntas generadas por IA ya tienen viñeta clínica de 2–3 líneas; 28 quedan como «dato» de memoria y no entran a la Torre.

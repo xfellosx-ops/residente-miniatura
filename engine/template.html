@@ -2410,7 +2410,8 @@ function tSeries(id){return Object.values(TB).filter(q=>q.serie_id===id).sort((a
 function tLoad(){try{return JSON.parse(localStorage.getItem(TKEY))||{}}catch(e){return {}}}
 function tSave(o){try{localStorage.setItem(TKEY,JSON.stringify(o));touch(TKEY)}catch(e){}}
 /* muestra ponderada por el peso de cada tema en el temario; los casos seriados van completos y en orden */
-function torreBuild(n){const by={},seen=new Set();Object.values(TB).sort((a,b)=>a.orden-b.orden).forEach(q=>{if(seen.has(q.serie_id))return;seen.add(q.serie_id);(by[q.tema_id]=by[q.tema_id]||new Set()).add(q.serie_id)});
+/* la Torre simula el examen: no usa reactivos de pura memoria (nivel «dato») */
+function torreBuild(n){const by={},seen=new Set();Object.values(TB).filter(q=>q.nivel!=="dato").sort((a,b)=>a.orden-b.orden).forEach(q=>{if(seen.has(q.serie_id))return;seen.add(q.serie_id);(by[q.tema_id]=by[q.tema_id]||new Set()).add(q.serie_id)});
  const tot=Object.keys(by).reduce((a,k)=>a+(TEMARIO[k]||10),0);const out=[];let left=[];
  Object.keys(by).forEach(k=>{let quota=Math.round(n*(TEMARIO[k]||10)/tot),c=0;shuf([...by[k]]).forEach(s=>{const qs=tSeries(s);if(c<quota){out.push(qs);c+=qs.length}else left.push(qs)})});
  let flat=shuf(out);let cnt=flat.reduce((a,s)=>a+s.length,0);left=shuf(left);
