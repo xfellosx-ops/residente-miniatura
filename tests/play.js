@@ -57,7 +57,7 @@ function step(){ticks++;
    const block=M.objs.filter(o=>['trainer','gate','mini'].includes(o.k)&&!gone(o)).sort((a,b)=>a.x-b.x)[0];
    const pass=(x,y)=>{if(x<0||y<0||x>=M.W||y>=M.H)return false;const t=M.g[y][x];if(M.objs.some(o=>['npc','sign','nurse'].includes(o.k)&&o.x===x&&o.y===y))return false;if(M.objs.some(o=>o.k==='trainer'&&S.flags[o.id]&&o.x===x&&o.y-1===y))return false;
      if(t==='#'){const o=M.objs.find(o=>o.x===x&&o.y===y&&['trainer','gate','mini'].includes(o.k));return !!o&&gone(o)}return true};
-   let tx,ty;if(block){tx=block.x-1;ty=block.y}else{ty=5;tx=M.W-1}
+   let tx,ty;if(block){tx=block.x-1;ty=block.y}else{ty=M.exit?M.exit[1]:5;tx=M.W-1}
    if(S.x===tx&&S.y===ty){if(block){if(S.dir!=='right'){key('ArrowRight');setTimeout(()=>key('ArrowRight','keyup'),2)}else key('z')}return}
    // BFS
    const Q=[[S.x,S.y]],prev={};prev[S.x+','+S.y]=null;let found=false;while(Q.length){const [x,y]=Q.shift();if(x===tx&&y===ty){found=true;break}for(const [dx,dy,k] of [[1,0],[0,1],[0,-1],[-1,0]]){const nx=x+dx,ny=y+dy,kk=nx+','+ny;if(kk in prev)continue;if(!pass(nx,ny))continue;prev[kk]=[x,y];Q.push([nx,ny])}}
