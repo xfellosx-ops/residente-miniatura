@@ -1,0 +1,23 @@
+// Pasar la partida entre dos dispositivos con un archivo: A exporta (📤 ENVIAR), B lo abre (📥 ABRIR PARTIDA) y recibe el avance.
+// Ida y vuelta: lo del día se suma sin contarse dos veces; nefronas, mecanismos y calibración no se pierden.
+const path=require('path'),fs=require('fs'),os=require('os');const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();let bad=0;const fail=m=>{console.log('PARTIDA: '+m);bad++};const url='file://'+path.join(__dirname,'..','dist','index.html');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rm-'));
+ const dev=async()=>{const c=await b.newContext({viewport:{width:400,height:860}}),p=await c.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await p.goto(url);await p.waitForTimeout(300);return p};
+ const abrir=async(P,data,n)=>{const f=path.join(dir,'p'+n+'.json');fs.writeFileSync(f,data);await P.evaluate(()=>partida(title));await P.setInputFiles('#pfile',f);await P.waitForTimeout(1500);await P.evaluate(()=>{document.querySelectorAll('.modal').forEach(x=>x.parentNode.removeChild(x))})};
+ const A=await dev(),B=await dev();
+ // A: 1 nivel, 20 preguntas hoy, 150 nefronas
+ await A.evaluate(()=>{G.done["1"]=1;G.racha=4;G.rachaF=hoyF();const D=diaHoy();D.n=20;D.ok=15;G.nef=150;gsave();GS["PRUEBA-1"]={b:3,due:Date.now()+864e5,t:Date.now(),last:1};gssave()});
+ await A.evaluate(()=>partida(title));if(!(await A.$('#p6'))||!(await A.$('#p7')))fail('sin botones ENVIAR/ABRIR');
+ // B: 40 preguntas hoy, 310 nefronas, 1 mecanismo, calibración
+ await B.evaluate(()=>{const D=diaHoy();D.n=40;D.ok=30;G.nef=310;G.mec={M01:{b:1,due:Date.now()+864e5,t:Date.now(),last:1}};G.cal={X:{s:[3,4],d:[1,2]}};gsave()});
+ await abrir(A,await B.evaluate(()=>window.__G.exportar()),1);
+ let r=await A.evaluate(()=>({done:!!G.done["1"],gs:!!GS["PRUEBA-1"],n:G.dia.n,ok:G.dia.ok,nef:G.nef,mec:Object.keys(G.mec||{}).length,cal:!!(G.cal||{}).X,racha:G.racha}));
+ if(!r.done||!r.gs)fail('se perdió el avance propio '+JSON.stringify(r));if(r.n!==60||r.ok!==45)fail('el día no se sumó (esperaba 60/45) '+JSON.stringify(r));
+ if(r.nef!==310||!r.mec||!r.cal)fail('se perdieron nefronas, mecanismo o calibración '+JSON.stringify(r));if(r.racha!==4)fail('se perdió la racha '+JSON.stringify(r));
+ // vuelta: A envía a B; B no debe contar dos veces sus propias 40
+ await abrir(B,await A.evaluate(()=>window.__G.exportar()),2);
+ r=await B.evaluate(()=>({done:!!G.done["1"],gs:!!GS["PRUEBA-1"],n:G.dia.n}));if(!r.done||!r.gs)fail('el otro dispositivo no recibió el avance '+JSON.stringify(r));if(r.n!==60)fail('la vuelta contó doble o perdió (esperaba 60) '+JSON.stringify(r));
+ // abrir el mismo archivo otra vez no cambia nada
+ await abrir(B,await A.evaluate(()=>window.__G.exportar()),3);r=await B.evaluate(()=>G.dia.n);if(r!==60)fail('reabrir el archivo sumó otra vez: '+r);
+ console.log(bad?'PARTIDA FALLA':'PARTIDA PASA');await b.close();process.exit(bad?1:0)})();
