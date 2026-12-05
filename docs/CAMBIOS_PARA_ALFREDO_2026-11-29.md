@@ -168,3 +168,26 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **IMJ-2** (cambia opción B): en TRANSFORM everolimus fue no inferior; la B era defendible. Ahora dice que mejoró la TFGe (falso).
 - **IVJ-7**: la sonda lleva 3 semanas (IDSA: recambiar antes del cultivo si lleva >2 semanas).
 - 120 preguntas generadas por IA ya tienen viñeta clínica de 2–3 líneas; 28 quedan como «dato» de memoria y no entran a la Torre.
+
+## 7. Mnemotecnias revisadas (5-dic)
+
+- **MM-1** (reescribir): Tira negativa con proteinuria alta = cadenas ligeras. FLC >1,500 mg/L sugiere riñón de mieloma; <500, biopsia. CRAB: hiperCalcemia, daño Renal, Anemia, hueso (Bone).
+- **AZ9-1** (reescribir): MEST-C: hipercelularidad Mesangial y Endocapilar, esclerosis Segmentaria, atrofia Tubular (T0 ≤25 %, T1 26–50 %, T2 >50 %) y Crescents (semilunas).
+- **ERC-1** (reescribir): Regla: clasifica la ERC con CGA: Causa, categoría G de TFG (G1–G5) y categoría A de albuminuria (A1–A3).
+- **NSA-3** (reescribir): POSTCARDS (necrosis papilar): Pielonefritis, Obstrucción, drepanocitosis (Sickle), TB, Cirrosis, Analgésicos, trombosis Renal, Diabetes y vasculitis Sistémica.
+- **IAR-3** (reescribir): Días de enfermedad, SADMANS: Sulfonilureas, IECA (ACE), Diuréticos, Metformina, ARA, AINE (NSAID) e iSGLT2: pausarlos si hay vómito, diarrea o fiebre.
+- **AZ23-4** (sustituir): DRIP: reducir el peso seco bajó la PA ambulatoria porque en hemodiálisis la hipertensión depende sobre todo del volumen.
+- **HTM-1** (sustituir): Liddle: el ENaC no se retira de la membrana y absorbe sodio sin aldosterona; por eso responde a amilorida y no a espironolactona.
+- **HTM-4** (reescribir): Gordon es el espejo de Gitelman: NCC hiperactivo en vez de inactivo; por eso HTA, hiperpotasemia y acidosis, y responde a tiazida.
+- **CMP-4** (sustituir): AN69, de carga negativa, activa el sistema de contacto y genera bradicinina; el IECA impide degradarla. Cambia membrana o fármaco.
+- **NPH-4** (reescribir): ADTKD: UMOD (asa gruesa) → hiperuricemia y gota; MUC1 → solo riñón; REN (renina baja) → hiperpotasemia y anemia; HNF1B → MODY, quistes, hipomagnesemia.
+- **ECO-2** (quitar): ERC con riñones de tamaño normal o grande: diabetes, amiloidosis, VIH, poliquistosis, infiltración u obstrucción; el tamaño no descarta cronicidad.
+- **NAF-2** (reescribir): Von Kossa marca el fosfato de calcio, que no polariza; el oxalato de calcio se reconoce por su birrefringencia con luz polarizada.
+- **RMN-2** (sustituir): Recurrente: vuelve la enfermedad original (PLA2R+, IgG4). De novo: es aloinmune, se asocia con DSA y rechazo, PLA2R− con IgG1.
+- **MDP-1** (reescribir): DPCA: recambios manuales de día y una permanencia nocturna larga. DPA: la cicladora recambia de noche; «día húmedo» = líquido de día.
+- **MEM-1** (sustituir): Ley de Fick: la difusión sube con gradiente, área y permeabilidad; el soluto grande difunde poco y sale mejor por convección (UF).
+- **AZ4-6** (sustituir): El sodio retenido sube el gasto y la TA (TA = GC × RVP); con corazón sano, la natriuresis por presión evita el edema.
+- **AZ8-7** (reescribir): Metas KDIGO 2024 en nefritis lúpica a 3, 6 y 12 meses: proteinuria −25 %, −50 % y UPCR <0.5 g/g.
+- **AZ17-6** (reescribir): 200/100: el D+/R−, de mayor riesgo, lleva el doble: 200 días de valganciclovir (IMPACT); el R+, 100 días.
+- **AZ19-7** (sustituir): BA urinaria = Na + K − Cl. Negativa = mucho NH4Cl: el riñón acidifica bien y la pérdida es intestinal. Positiva: ATR distal.
+- **AZ30-1** (sustituir): Riesgo inmunológico: ABO, prueba cruzada y DSA miden anticuerpos actuales; desajuste HLA y sensibilización (embarazo, transfusión, trasplante) anticipan los futuros.

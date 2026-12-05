@@ -112,7 +112,7 @@ S93 = {
      "C": "La nefropatía diabética no produce depósitos subepiteliales.",
      "D": "El tacrolimus causa arteriolopatía y fibrosis, no membranosa.",
      "E": "El BK causa nefritis tubulointersticial, no depósitos subepiteliales."},
-    "Mnemotecnia: membranosa en el injerto PLA2R+ = recurrencia; PLA2R− con DSA = de novo («de novo, de anticuerpos»).", [KD21, JOHN])]},
+    "Membranosa en el injerto: PLA2R+ = recurrencia (vuelve la autoinmunidad); PLA2R− con DSA = de novo (aloinmune, contra el donante).", [KD21, JOHN])]},
 }
 
 S97 = {
@@ -136,7 +136,7 @@ S97 = {
      "C": "El esteroide solo no controla el clon.",
      "D": "El recambio no trata el clon ni la lesión glomerular.",
      "E": "El daño renal no depende del tamaño del clon."},
-    "Mnemotecnia MGRS: «clon chico, riñón grande»: se trata por el daño renal, no por la carga tumoral.", [IKMG]),
+    "Mnemotecnia MGRS: «clon chico, daño renal grande»: se trata por el daño renal, no por la carga tumoral.", [IKMG]),
    ("Llega a ERC terminal y pide un trasplante sin haber tratado el clon.", "¿Qué se le debe explicar?",
     {"A": "El trasplante cura la MGRS al cambiar de riñón", "B": "Puede trasplantarse sin riesgo si usa tacrolimus", "C": "Está contraindicado de por vida por la paraproteína",
      "D": "Alto riesgo de recurrencia: controlar antes el clon", "E": "Solo puede recibir un riñón de donante fallecido"}, "D",
@@ -166,7 +166,7 @@ S97 = {
      "C": "Las cadenas pesadas solas no cristalizan en el proximal.",
      "D": "El depósito es monoclonal, no policlonal.",
      "E": "La cistinosis da cristales de cistina, pero aquí hay cadena κ libre elevada."},
-    "Mnemotecnia: «Kappa Kristaliza»: Fanconi y cristales proximales, κ; amiloide AL, λ.",
+    "Mnemotecnia: cristal en griego (κρύσταλλος) empieza con kappa: Fanconi con cristales, κ; el amiloide AL es sobre todo λ.",
     [IKMG, "Messiaen T et al. Adult Fanconi syndrome secondary to light chain gammopathy. Medicine (Baltimore) 2000;79:135-54"]),
    ("La TFGe es de 55 y no cumple criterios de mieloma.", "¿Cuál es el manejo más adecuado?",
     {"A": "Solo reponer fosfato y álcali, sin tratar el clon", "B": "Tratar el clon, reponer fosfato y bicarbonato oral", "C": "Esperar a que cumpla criterios de mieloma múltiple",
