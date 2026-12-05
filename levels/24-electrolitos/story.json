@@ -480,7 +480,39 @@
     }
    ],
    "card": "Hiponatremia grave: bolo 3 % (100–150 mL), subir 4–6 mEq/L; límite 10/24 h (8 si alto riesgo). Sobrecorrección: desmopresina + agua libre.",
-   "escena": "siadh"
+   "escena": "siadh",
+   "decision": {
+    "id": "24-bolo",
+    "when": "enter",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Convulsiona. ¿Bolo de 3 % ya, o esperamos osmolalidad y volemia?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "Bolo de 3 % ya.",
+      "lines": [
+       [
+        "Sabio Brenn",
+        "Primero el cerebro. Las dudas, después del bolo."
+       ]
+      ],
+      "tag": "bien"
+     },
+     {
+      "label": "Primero los laboratorios.",
+      "lines": [
+       [
+        "Narrador",
+        "Segunda convulsión mientras llega el laboratorio. Bolo de 3 %, por fin."
+       ]
+      ],
+      "tag": "mal"
+     }
+    ]
+   }
   },
   {
    "id": "z2",
