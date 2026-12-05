@@ -141,7 +141,7 @@ LEVELS = [
  "boss": {"name": "La Marea de Starling", "form": "ola", "short": "Marea", "color": "#3a8ad8", "dark": "#123a66",
   "intro": [("La Marea", "Subo y bajo entre compartimentos. ¿Sabes dónde estoy ahora?"), (J, "Último simulacro. Desde mañana, fallar tiene nombre y apellido.")],
   "phases": [("Compartimentos", ("La Marea", "¿Adentro o afuera?")), ("Sensores", ("La Marea", "¿Quién me detecta?")), ("Edema", ("La Marea", "Ahora inundo los tobillos.")), ("Conducta", ("El Simulador", "Error. La copia de Marisol no coincide. Cirugía en pausa."))],
-  "outro": [("La Marea", "Bajo… y Don Chema por fin orina."), ("Enfermera Lupita", "¡Doctor J.! Una señora con litio tiembla en urgencias. Es real."), ("Tú", "¿Real? Por fin. Un día voy a llevar un caso sin su radio, doctor."), (J, "El día que aprendas a dudar. Apaga el simulador: desde hoy, fallar cuesta.")]},
+  "outro": [("La Marea", "Bajo… y Don Chema por fin orina."), ("Marisol", "¿En pausa? Ana ya hizo maleta, doctor. …¿Qué no coincide?"), ("Tú", "Un día voy a llevar un caso sin su radio, doctor. Y sin simulador."), (J, "El día que aprendas a dudar. Apago la máquina: mañana llega un caso real.")]},
  "vf": [("Dos tercios del agua corporal total son intracelulares.", "V", "El tercio restante es extracelular.", "Brenner and Rector's The Kidney, 11.ª ed."),
         ("El plasma representa tres cuartas partes del líquido extracelular.", "F", "Es una cuarta parte; el intersticio, tres cuartas.", "Brenner and Rector's The Kidney, 11.ª ed."),
         ("La urea contribuye a la tonicidad del plasma.", "F", "Es un osmol ineficaz: cruza membranas libremente.", "Brenner and Rector's The Kidney, 11.ª ed."),

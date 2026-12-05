@@ -124,7 +124,7 @@ LEVELS = [
    "card": "Preeclampsia: sFlt-1 ↑, PlGF ↓, endoteliosis. Diferencial con nefritis lúpica (C3/C4, sedimento) y SHUa. ERC: aspirina, PA <140/90."}],
  "boss": {"name": "La Placenta Sombría", "form": "masa", "short": "Placenta", "color": "#703878", "dark": "#200820",
   "intro": [("La Placenta", "Me falta sangre. Así que le quito el VEGF a todo su endotelio."), (J, "Dos latidos en el monitor. Si nos equivocamos, perdemos a los dos.")],
-  "phases": [("Fisiología normal", ("La Placenta", "¿Sabes qué es normal aquí?")), ("Diferencial", ("La Placenta", "¿Soy yo o es su lupus?")), ("Manejo", ("La Placenta", "¿Cuándo me sacas?")), ("ERC y embarazo", ("La Placenta", "Ella ya tenía ERC."))],
+  "phases": [("Fisiología normal", ("La Placenta", "¿Sabes qué es normal aquí?")), ("Diferencial", ("La Placenta", "¿Soy yo o es su lupus?")), ("Manejo", ("Daniela", "Treinta y dos semanas. ¿Ya es suficiente para que respire sola?")), ("ERC y embarazo", ("La Placenta", "Ella ya tenía ERC."))],
   "outro": [("La Placenta", "Me voy con el parto."), (B, "Nació a las 32 semanas. La madre conservó su TFG. Dos pacientes, dos victorias.")]},
  "vf": [("En el embarazo normal la TFG aumenta cerca de 50 %.", "V", "Por eso la creatinina baja a 0.4–0.6 mg/dL.", "Comprehensive Clinical Nephrology, 7.ª ed."),
         ("Una creatinina de 1.0 mg/dL es normal en el embarazo.", "F", "Ya indica disminución de la TFG.", "Comprehensive Clinical Nephrology, 7.ª ed."),
