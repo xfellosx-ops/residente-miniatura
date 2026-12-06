@@ -203,3 +203,5 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - 196 preguntas del manual IMIN que solo preguntaban un dato ahora tienen viñeta clínica; 9 quedan como «dato» (fuera de la Torre).
 - **AZ10-2** (cambia opción C): la C también se leía como dosis reducida de glucocorticoide; ahora es «Solo pulsos de metilprednisolona, sin prednisona oral».
 - Revisar: AZ11-1/AZ11-10 (TURING: HR 0.22 y 3 dosis de 1 g sin artículo completo); AZ17-6 (200 días vs 6 meses de profilaxis CMV, igualar con TX-CMV-1).
+- **AZ5-7**: el caso fija el Qb en 250 mL/min (máximo del catéter); antes «aumentar el Qb» también era defendible.
+- **AZ25-6**: el enunciado nombra la guía ESC/EAS (meta c-LDL <55); KDIGO no usa metas de c-LDL.

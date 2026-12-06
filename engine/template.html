@@ -164,7 +164,7 @@ const hoyF=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+"-"+(d.ge
 const JAN3=new Date(2027,0,3).getTime();
 function ritmo(){const un=Object.values(TB).filter(q=>!GS[q.id]).length;const d=Math.max(1,Math.ceil((JAN3-Date.now())/DAY));return{un,d,per:Math.min(70,Math.ceil(un/d))}}
 function metaDia(){const D=G.dia;if(D&&D.f===hoyF()&&D.meta)return D.meta;return Math.max(30,Math.min(90,ritmo().per+dueCount()))}
-function diaHoy(){const h=hoyF();if(!G.dia||G.dia.f!==h){if(G.rachaF&&G.rachaF===hoyF(Date.now()-2*DAY)&&(G.relevo||0)>0){G.relevo--;G.rachaF=hoyF(Date.now()-DAY);setTimeout(()=>toast("🩺 Un residente de relevo cubrió tu guardia de ayer: la racha sigue"),1500)}const m=metaDia(),r=ritmo();G.dia={f:h,n:0,ok:0,nw:0,meta:m,per:r.per,dv:myDev()}}if(!G.dia.meta)G.dia.meta=metaDia();if(G.dia.per==null)G.dia.per=ritmo().per;return G.dia}
+function diaHoy(){const h=hoyF();if(!G.dia||G.dia.f!==h){if(G.rachaF&&G.rachaF===hoyF(Date.now()-2*DAY)&&(G.relevo||0)>0){G.relevo--;G.rachaF=hoyF(Date.now()-DAY);setTimeout(()=>toast("🩺 Un residente de relevo cubrió tu guardia de ayer: la racha sigue"),1500)}const m=metaDia(),r=ritmo();G.dia={f:h,n:0,ok:0,nw:0,meta:m,per:r.per,dv:myDev()}}normDia(G.dia);if(!G.dia.meta)G.dia.meta=metaDia();if(G.dia.per==null)G.dia.per=ritmo().per;return G.dia}
 function racha(){return G.rachaF===hoyF()||G.rachaF===hoyF(Date.now()-DAY)?(G.racha||0):0}
 /* en combate el aviso baja para no tapar nombre y PS del enemigo */
 function toast(t){const d=document.createElement("div");d.className="toast"+(MODE==="battle"?" low":"");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
@@ -2752,7 +2752,10 @@ function avance(k,v){try{const o=JSON.parse(v);if(k==="rm_global")return Object.
 /* cada dispositivo tiene su id (no se sincroniza) para sumar el avance del día sin contar dos veces */
 function myDev(){try{let d=localStorage.getItem("rm_dev");if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem("rm_dev",d)}return d}catch(e){return "x"}}
 const fT=f=>f?new Date(String(f).replace(/-/g,"/")).getTime()||0:0;
-function unirDia(L,R){if(!R)return L;if(!L)return R;if(L.f!==R.f)return fT(R.f)>fT(L.f)?R:L;const me=myDev(),sum=o=>Object.values(o||{}).reduce((a,v)=>[a[0]+v[0],a[1]+v[1],a[2]+v[2]],[0,0,0]),tri=D=>[D.n||0,D.ok||0,D.nw||0];
+/* un día con la etiqueta de otro dispositivo (llegó entero por código o archivo): lo de ese dispositivo pasa a «base» y este cuenta desde ahí como propio */
+function normDia(D){const me=myDev();if(!D||D.dv===me)return D;if(!D.dv){D.dv=me;return D}const b=Object.assign({},D.base||{}),s=Object.values(b).reduce((a,v)=>[a[0]+v[0],a[1]+v[1],a[2]+v[2]],[0,0,0]);
+ const own=[(D.n||0)-s[0],(D.ok||0)-s[1],(D.nw||0)-s[2]].map(x=>Math.max(0,x)),o=b[D.dv]||[0,0,0];b[D.dv]=own.map((x,i)=>Math.max(x,o[i]));D.base=b;D.dv=me;return D}
+function unirDia(L,R){if(!R)return L;if(!L)return normDia(Object.assign({},R));L=normDia(Object.assign({},L));if(L.f!==R.f)return fT(R.f)>fT(L.f)?R:L;const me=myDev(),sum=o=>Object.values(o||{}).reduce((a,v)=>[a[0]+v[0],a[1]+v[1],a[2]+v[2]],[0,0,0]),tri=D=>[D.n||0,D.ok||0,D.nw||0];
  const sL=sum(L.base),own=tri(L).map((x,i)=>x-sL[i]),sR=sum(R.base),rm=Object.assign({},R.base);rm[R.dv||"r?"]=tri(R).map((x,i)=>Math.max(0,x-sR[i]));
  const base=Object.assign({},L.base);Object.entries(rm).forEach(([k,v])=>{if(k===me)return;const o=base[k]||[0,0,0];base[k]=v.map((x,i)=>Math.max(x,o[i]))});
  const t=sum(base),out=Object.assign({},R,L,{base,dv:me});out.n=own[0]+t[0];out.ok=own[1]+t[1];out.nw=own[2]+t[2];return out}
@@ -2820,9 +2823,10 @@ function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).len
   try{await navigator.clipboard.writeText(c);ok()}catch(e){const d=$("#pio").closest("details");if(d)d.open=true;io.select();try{document.execCommand("copy");ok()}catch(x){msg("Selecciona el texto del cuadro y cópialo.")}}};
  $("#p9").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!/^\s*(RM[01]:|\{)/.test(t)){const d=$("#pio").closest("details");if(d)d.open=true;io.focus();return msg("No pude leer el portapapeles: pega el código en el cuadro y toca IMPORTAR LO MÁS NUEVO.")}io.value=t.trim();$("#p3").click()};
  $("#pfile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let t="";try{t=await f.text()}catch(x){return msg("No pude leer el archivo.")}io.value=t.trim();$("#p3").click()};
- $("#p3").onclick=async()=>{let n;try{n=importar(await leerCodigo(io.value))}catch(e){return msg("El texto no es un código de partida válido. Revisa que lo pegaste completo.")}
-  if(n){msg("Importado. Recargando…");return later(()=>location.reload(),600)}
-  msg("Este dispositivo ya tiene igual o más avance que el código.");if(!$("#p5"))$("#p3").insertAdjacentHTML("afterend",'<button class="btn red" id="p5">REEMPLAZAR TODO CON EL CÓDIGO</button>');
+ $("#p3").onclick=async()=>{let n;const cnt=()=>{try{const g=JSON.parse(localStorage.getItem("rm_srs")||"{}"),G2=JSON.parse(localStorage.getItem("rm_global")||"{}");return{gs:Object.keys(g).filter(k=>k!=="_m").length,hoy:(G2.dia&&G2.dia.f===hoyF())?G2.dia.n||0:0,lv:Object.keys(G2.done||{}).length}}catch(e){return{gs:0,hoy:0,lv:0}}};const c0=cnt();
+  try{n=importar(await leerCodigo(io.value))}catch(e){sfx.bad();msg("Código inválido.");return modal('<div class="who">❌ CÓDIGO INCOMPLETO O DAÑADO</div>'+(e&&e.message==="parcial"?'Un código de solo cambios no puede reemplazar toda la partida.':'No pude leerlo. Vuelve a copiarlo completo en el otro dispositivo (📋 COPIAR MI AVANCE) y pégalo otra vez.'))}
+  if(n){const c1=cnt();sfx.ok();return modal('<div class="who">✅ AVANCE RECIBIDO</div>Repaso: '+c1.gs+' preguntas ('+(c1.gs-c0.gs>=0?'+':'')+(c1.gs-c0.gs)+')<br>Hoy: '+c1.hoy+' preguntas<br>Niveles: '+c1.lv,()=>location.reload(),"OK")}
+  msg("Este dispositivo ya tiene igual o más avance que el código.");modal('<div class="who">✔ YA ESTABAS AL DÍA</div>Este dispositivo ya tiene todo lo que trae el código.');if(!$("#p5"))$("#p3").insertAdjacentHTML("afterend",'<button class="btn red" id="p5">REEMPLAZAR TODO CON EL CÓDIGO</button>');
   $("#p5").onclick=()=>modal("Se borrará el avance de este dispositivo y quedará exactamente el del código. ¿Seguro?",async()=>{try{importar(await leerCodigo(io.value),true);msg("Reemplazado. Recargando…");later(()=>location.reload(),600)}catch(e){msg("El texto no es un código de partida válido.")}},"SÍ, REEMPLAZAR")};
  $("#p4").onclick=async()=>{msg(await bajar("residente-miniatura.html",gameFile(),"text/html")?"Juego descargado. Ábrelo desde tus archivos con el navegador.":"No se descargó.")};
  $("#bk").onclick=back;KEYA=null}

@@ -4,7 +4,8 @@ const path=require('path'),fs=require('fs'),os=require('os');const {chromium}=re
 (async()=>{const b=await chromium.launch();let bad=0;const fail=m=>{console.log('PARTIDA: '+m);bad++};const url='file://'+path.join(__dirname,'..','dist','index.html');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rm-'));
  const dev=async()=>{const c=await b.newContext({viewport:{width:400,height:860}}),p=await c.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await p.goto(url);await p.waitForTimeout(300);return p};
- const abrir=async(P,data,n)=>{const f=path.join(dir,'p'+n+'.json');fs.writeFileSync(f,data);await P.evaluate(()=>partida(title));await P.setInputFiles('#pfile',f);await P.waitForTimeout(1500);await P.evaluate(()=>{document.querySelectorAll('.modal').forEach(x=>x.parentNode.removeChild(x))})};
+const okm=async P=>{const m=await P.$('.modal button');if(m){await Promise.all([P.waitForNavigation({timeout:4000}).catch(()=>{}),m.click()]);await P.waitForTimeout(500)}};
+ const abrir=async(P,data,n)=>{const f=path.join(dir,'p'+n+'.json');fs.writeFileSync(f,data);await P.evaluate(()=>partida(title));await P.setInputFiles('#pfile',f);await P.waitForTimeout(1500);await okm(P)};
  const A=await dev(),B=await dev();
  // A: 1 nivel, 20 preguntas hoy, 150 nefronas
  await A.evaluate(()=>{G.done["1"]=1;G.racha=4;G.rachaF=hoyF();const D=diaHoy();D.n=20;D.ok=15;G.nef=150;gsave();GS["PRUEBA-1"]={b:3,due:Date.now()+864e5,t:Date.now(),last:1};gssave()});
@@ -27,8 +28,15 @@ const path=require('path'),fs=require('fs'),os=require('os');const {chromium}=re
  await C.evaluate(()=>{GS["NUEVA-1"]={b:0,due:Date.now(),t:Date.now()+1000,last:0};gssave()});
  const delta=await C.evaluate(()=>codigoCorto(false)),raw=await C.evaluate(()=>window.__G.exportar().length);
  if(!/^RM[01]:/.test(full)||delta.length*3>full.length)fail('el código de cambios no es corto: '+delta.length+' vs '+full.length);if(full.length*2>raw)fail('el código completo no se comprimió: '+full.length+' vs '+raw);
- const imp=async(P,c)=>{await P.evaluate(()=>partida(title));await P.evaluate(c=>{document.querySelector('#pio').value=c},c);await P.evaluate(()=>document.querySelector('#p3').click());await P.waitForTimeout(1200);await P.evaluate(()=>{document.querySelectorAll('.modal').forEach(x=>x.parentNode.removeChild(x))})};
+ const imp=async(P,c)=>{await P.evaluate(()=>partida(title));await P.evaluate(c=>{document.querySelector('#pio').value=c},c);await P.evaluate(()=>document.querySelector('#p3').click());await P.waitForTimeout(1200);await okm(P)};
  await imp(Dd,full);await imp(Dd,delta);const rr=await Dd.evaluate(()=>({n:Object.keys(GS).filter(k=>/^Q\d/.test(k)).length,nueva:!!GS["NUEVA-1"],lv:!!G.done["2"]}));
  if(rr.n!==400||!rr.nueva||!rr.lv)fail('el código corto no trajo todo '+JSON.stringify(rr));
  const prot=await Dd.evaluate(async d=>{try{importar(await leerCodigo(d),true);return 'reemplazó'}catch(e){return e.message}},delta);if(prot!=='parcial')fail('un código parcial pudo reemplazar todo: '+prot);
+ // «Hoy» por código corto: A juega 20 → B recibe → B juega 24 → A recibe (44 en ambos) → B pega su propio código (sigue en 44)
+ {const X=await dev(),Y=await dev();const jugar=(P,n)=>P.evaluate(n=>{Object.values(window.__G.TB).filter(q=>!GS[q.id]).slice(0,n).forEach((q,i)=>grade(q,i%2===0,{glob:1,conf:1}));gsave();gssave()},n);
+  const cop=P=>P.evaluate(async()=>{const c=await codigoCorto(!localStorage.getItem("rm_mark"));localStorage.setItem("rm_mark",String(Date.now()));return c});const hoy=P=>P.evaluate(()=>diaHoy().n);
+  await jugar(X,20);await imp(Y,await cop(X));await jugar(Y,24);const cy=await cop(Y);await imp(X,cy);const hx=await hoy(X);await imp(Y,cy);const hy=await hoy(Y);
+  if(hx!==44||hy!==44)fail('«Hoy» mal sumado por código corto: A='+hx+' B='+hy+' (esperado 44 y 44)');
+  await X.evaluate(()=>partida(title));await X.evaluate(()=>{document.querySelector('#pio').value='RM1:basura123'});await X.evaluate(()=>document.querySelector('#p3').click());await X.waitForTimeout(600);
+  if(!/INCOMPLETO O DAÑADO/.test(await X.evaluate(()=>(document.querySelector('.modal')||{}).textContent||'')))fail('código inválido sin aviso claro')}
  console.log(bad?'PARTIDA FALLA':'PARTIDA PASA');await b.close();process.exit(bad?1:0)})();
