@@ -26,6 +26,8 @@ except Exception: BUILD = "0"
 BUILD = str(int(BUILD) + 1) + " · " + datetime.date.today().strftime("%d/%m")
 ROSTER = json.loads((root / "data/criaturas.json").read_text(encoding="utf-8"))
 
+import re as _re
+KAL = lambda t: _re.sub(r"([Hh]ip[eo]r?)kalemia", lambda m: m.group(1) + "potasemia", _re.sub(r"([Hh])ipokalemia", r"\1ipopotasemia", t))
 _tp = root / "data/tesis.json"
 TESIS = json.loads(_tp.read_text(encoding="utf-8")) if _tp.exists() else {}
 CORR = {k: v for k, v in json.loads((root / "data/correcciones.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
@@ -55,12 +57,21 @@ def level(lvl):
             for f in ("opciones", "explicaciones"): q.setdefault(f, {}).update(c.get(f, {}))
             for f in ("enunciado", "clave", "perla", "caso", "continuacion", "referencias", "tema_id", "tema", "subtema", "obj", "nivel"):
                 if f in c: q[f] = c[f]
+        # enunciado partido (caso que termina en coma y enunciado en minúscula): se une en una sola pregunta
+        if (q.get("caso") or "").rstrip().endswith(",") and q.get("enunciado"):
+            q["enunciado"] = q["caso"].rstrip() + " " + q["enunciado"]; q["caso"] = ""
+        # español de México: hipopotasemia / hiperpotasemia
+        for f in ("enunciado", "caso", "continuacion", "perla", "tesis"):
+            if isinstance(q.get(f), str): q[f] = KAL(q[f])
+        for f in ("opciones", "explicaciones"):
+            if isinstance(q.get(f), dict): q[f] = {k: KAL(v) for k, v in q[f].items()}
     return {"story": story, "q1": load(lvl, "q_base.json", {}), "q2": load(lvl, "q_extra.json", {}), "bank": bank}
 
 dump = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 PWA_HEAD = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2b1420"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
 def write(levels, title, names, pwa=False):
     out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__FINAL__", dump(FINAL))
+    out = KAL(out)  # hipopotasemia/hiperpotasemia en todo el contenido
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)
     for n in names: (root / "dist" / n).write_text(out, encoding="utf-8")

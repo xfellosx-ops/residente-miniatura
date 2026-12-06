@@ -191,3 +191,9 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **AZ17-6** (reescribir): 200/100: el D+/R−, de mayor riesgo, lleva el doble: 200 días de valganciclovir (IMPACT); el R+, 100 días.
 - **AZ19-7** (sustituir): BA urinaria = Na + K − Cl. Negativa = mucho NH4Cl: el riñón acidifica bien y la pérdida es intestinal. Positiva: ATR distal.
 - **AZ30-1** (sustituir): Riesgo inmunológico: ABO, prueba cruzada y DSA miden anticuerpos actuales; desajuste HLA y sensibilización (embarazo, transfusión, trasplante) anticipan los futuros.
+
+## 8. Ronda 6 (6-dic)
+
+- **IVJ-13** (cambia opción A): etambutol 3 veces por semana después de cada HD (ATS/CDC/IDSA 2016), no cada 48 h.
+- 34 preguntas del manual IMIN tenían el enunciado partido entre «caso» y «enunciado»; el juego ahora los une.
+- «hipokalemia/hiperkalemia» → «hipopotasemia/hiperpotasemia» en todo el juego.
