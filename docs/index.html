@@ -906,10 +906,12 @@ function floorTile(tl,sx,sy,x,y,th){const f=th.f,sh=tint(f,-.2),sh2=tint(f,-.1);
  if(isWall(x-1,y))px(sx,sy,1,16,sh2);if(isWall(x+1,y))px(sx+15,sy,1,16,tint(f,.12));
  if(tl==="proximal"&&isWall(x,y+1))for(let i=1;i<16;i+=2)px(sx+i,sy+13,1,3,mix(f,"#e48aa8",.4))}
 /* líquido (torrente sanguíneo, charco, baño): ondas horizontales tramadas */
+/* torrente turbulento de la fístula: remolinos (espirales) en vez de ondas paralelas */
+function swirlTone(x,y){const cx0=(x>>4)*16+8,cy0=(y>>4)*16+8,dx=x-cx0,dy=y-cy0,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx),v=Math.sin(r*.9-a*2+((x>>4)+(y>>4))*1.7)*.5+.5+BAY[(x&3)+((y&3)<<2)]/40;return v>1?3:v>.72?2:v<.2?0:1}
 function liqTone(x,y){const v=Math.sin(x*.21+Math.sin(y*.9)*1.6+y*.45)*.5+.5+BAY[(x&3)+((y&3)<<2)]/40;return v>1.02?3:v>.8?2:v<.18?0:1}
 function liqTile(sx,sy,x,y,th,kind){const up=y>0&&kind[y-1][x]!==3;if(up){px(sx,sy,16,2,tint(th.w,-.3));px(sx,sy+2,16,1,"rgba(255,255,255,.35)")}if(x>0&&kind[y][x-1]===1)px(sx,sy,1,16,"rgba(0,0,0,.2)")}
 /* detalle del suelo cada 3–5 casillas: célula tenue, grieta o charquito (1–2 px, sin tapar el camino) */
-function floorDetail(sx,sy,x,y,th,tl){const h=hsh(x*7+3,y*13+5);if(h%4)return;const f=th.f,dk=tint(f,-.13),lt=tint(f,.1),ox=2+(h>>>3)%9,oy=3+(h>>>7)%8,k=(h>>>11)%3;
+function floorDetail(sx,sy,x,y,th,tl){const h=hsh(x*7+3,y*13+5);if(h%3)return;if(MAP.look==="fistula"&&h%2){const X=sx+3+(h>>>4)%9,Y=sy+4+(h>>>8)%8;px(X,Y,2,2,"#7a2a4a");px(X+4,Y+1,2,2,"#7a2a4a");px(X+1,Y+3,4,1,"#c8a0b8");return}const f=th.f,dk=tint(f,-.13),lt=tint(f,.1),ox=2+(h>>>3)%9,oy=3+(h>>>7)%8,k=(h>>>11)%3;
  if(k===0){ring2(sx+ox+2,sy+oy+2,2,1,dk);px(sx+ox+2,sy+oy+2,1,1,tint(f,-.22))}else if(k===1){let xx=sx+ox,yy=sy+oy;for(let i=0;i<5;i++){px(xx,yy,1,1,dk);xx+=1;yy+=(i%2?1:-1)*((h>>>(13+i))&1)}}else{px(sx+ox,sy+oy,3,1,mix(f,"#7ab8e0",.3));px(sx+ox+1,sy+oy-1,2,1,lt)}}
 /* puente sobre el torrente: tablones con barandal */
 function bridgeTile(sx,sy,th){const c=tint(th.w,.25),d=tint(th.w,-.2);px(sx+2,sy,12,16,c);for(let y=1;y<16;y+=4)px(sx+2,sy+y,12,1,d);px(sx+1,sy,1,16,d);px(sx+14,sy,1,16,d);px(sx,sy,1,16,tint(th.w,-.4));px(sx+15,sy,1,16,tint(th.w,-.4))}
@@ -923,6 +925,8 @@ const HITO={
  tubG:(k,th,tl)=>{const X=24*k,Y=23*k;circ(X,Y,22*k,"#e8d0d8");circ(X,Y,21*k,tl==="henle"||tl==="colector"?"#9ac0e0":"#e48aa8");for(let i=0;i<14;i++){const a=i*Math.PI/7;circ(X+Math.cos(a)*15*k,Y+Math.sin(a)*15*k,Math.max(1,2*k),"#4a2a7a")}
   circ(X,Y,10*k,"#fff0b0");if(tl==="proximal")for(let i=0;i<28;i++){const a=i*Math.PI/14;px(X+Math.cos(a)*10*k,Y+Math.sin(a)*10*k,1,1,"#f8d0e0")}circ(X+3*k,Y+2*k,Math.max(1,2*k),"#e8c84a")},
  /* folículo linfoide: corona de linfocitos y centro germinal claro */
+ agujasG:k=>{const P=(a,b,w,h,c)=>px(a*k,b*k,Math.max(1,w*k),Math.max(1,h*k),c);P(2,30,44,10,"#8a2a3a");P(2,31,44,8,"#c86070");for(const [x,c,cc] of [[14,"#e04040","#ff8080"],[32,"#3a6ad0","#90b0ff"]]){line(x*k,6*k,(x+4)*k,30*k,"#c8ccd8",2);P(x-3,2,8,6,c);P(x-2,3,6,4,cc);line((x+1)*k,2*k,(x-6)*k,-4*k,c,2)}
+  for(let i=0;i<3;i++)ring2(24*k,35*k,(4+i*4)*k,1,"#ffd0d0")},
  folG:k=>{const X=24*k,Y=24*k;circ(X,Y,22*k,"#3a2060");for(let i=0;i<120;i++){const h=hsh(i,9),a=(h%628)/100,r=(10+(h>>>10)%12)*k;px(X+Math.cos(a)*r,Y+Math.sin(a)*r,1,1,"#9a80c8")}circ(X,Y,11*k,"#d8cce8");for(let i=0;i<10;i++){const h=hsh(i,3);circ(X-8*k+(h%16)*k,Y-8*k+((h>>>5)%16)*k,Math.max(1,2*k),"#b8a8d8")}circ(X+3*k,Y-2*k,Math.max(1,3*k),"#f0e0f0");px(X+2*k,Y-3*k,2,2,"#3a1a4a")},
  /* folículo piloso con glándula sebácea en la piel */
  pielG:k=>{const X=24*k;px(0,6*k,48*k,6*k,"#f6dcc0");px(0,12*k,48*k,4*k,"#e8a8a0");px(0,16*k,48*k,2*k,"#7a4a8a");px(X-4*k,0,8*k,44*k,"#7a4a3a");px(X-2*k,0,4*k,44*k,"#3a2a2a");oval(X,44*k,7*k,4*k,"#c8907a");oval(X+12*k,30*k,7*k,5*k,"#f2e2b0");for(let i=0;i<5;i++)circ(X+9*k+(i%3)*3*k,28*k+(i>>1)*3*k,Math.max(1,k),"#d8c088")},
@@ -931,17 +935,17 @@ const HITO={
  geoda:(k,th)=>{const c=th.g,d=tint(th.w,-.2);oval(24*k,40*k,22*k,7*k,d);for(const [x,h,w] of [[10,26,6],[18,36,7],[27,30,6],[35,22,5],[41,14,4],[6,14,4]]){const X=x*k,B=40*k,T=B-h*k,ww=w*k;for(let y=T;y<B;y++){const f=(y-T)/(h*k);const half=Math.max(1,Math.round(ww*Math.min(1,f*2.2)));px(X-half,y,half,1,tint(c,.25));px(X,y,half,1,tint(c,-.15))}px(X-1,T+2,1,Math.max(2,h*k*.4),"#ffffff")}}};
 /* construye el fondo estático de la zona */
 function worldBG(){if(MAP._bg)return MAP._bg;const th=MAP.theme,tl=MAP.tiles,W=MAP.W*16,H=MAP.H*16;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
- const LK=MAP.look||"",FL0=FLOORL[LK],wp=WPAT[tl]||"noise",fp=FL0?(FL0[1]==="endoH"&&MAP.vo&&MAP.vo!=="h"?"endoV":FL0[1]):MAP.arch==="tub"||MAP.arch==="glom"?"lumen":FPAT[tl]||"earth",WC=[tint(th.w,-.07),th.w,tint(th.w,.06),tint(th.w,-.17)].map(rgb),f0=FL0?FL0[0]:MAP.arch==="tub"?"#f8eab0":MAP.arch==="glom"?"#efe0f2":MAP.arch==="vaso"?"#f2d2c6":tint(th.f,lum(th.f)>215?-.2:lum(th.f)>200?-.14:-.08),FC=(LK==="vaso"||LK==="fistula"||LK==="ganglio"||LK==="piel"?[tint(f0,-.18),f0,tint(f0,.14)]:LK==="glom"?[tint(f0,-.1),f0,tint(f0,.12)]:[tint(f0,-.11),f0,tint(f0,.14)]).map(rgb),GC=rgb(th.g);
- const blood=LK==="vaso"||LK==="fistula"||(MAP.arch==="vaso"&&tl!=="dializador"),lq=blood?"#b82830":LK==="peri"?"#e2cf86":tl==="dializador"?"#7ad0e0":mix(th.f,tl==="peritoneo"?"#e8c060":"#3a78b8",.55),LQ=[tint(lq,-.18),lq,tint(lq,.2),tint(lq,.45)].map(rgb);
+ const LK=MAP.look||"",LB=LK.split(":")[0],FL0=FLOORL[LK]||FLOORL[LB],wp=WPAT[tl]||"noise",fp=FL0?(FL0[1]==="endoH"&&MAP.vo&&MAP.vo!=="h"?"endoV":FL0[1]):MAP.arch==="tub"||MAP.arch==="glom"?"lumen":FPAT[tl]||"earth",WC=[tint(th.w,-.07),th.w,tint(th.w,.06),tint(th.w,-.17)].map(rgb),f0=FL0?FL0[0]:MAP.arch==="tub"?"#f8eab0":MAP.arch==="glom"?"#efe0f2":MAP.arch==="vaso"?"#f2d2c6":tint(th.f,lum(th.f)>215?-.2:lum(th.f)>200?-.14:-.08),FC=(LK==="vaso"||LK==="fistula"||LK==="ganglio"||LK==="piel"?[tint(f0,-.18),f0,tint(f0,.14)]:LK==="glom"?[tint(f0,-.1),f0,tint(f0,.12)]:[tint(f0,-.11),f0,tint(f0,.14)]).map(rgb),GC=rgb(th.g);
+ const blood=LK==="vaso"||LK==="fistula"||(MAP.arch==="vaso"&&tl!=="dializador"),lq=LK==="fistula"?"#9a2a5a":blood?"#b82830":LK==="peri"?"#cfe8d4":LK==="glom:bowman"?"#b8d6f0":tl==="dializador"?"#7ad0e0":mix(th.f,tl==="peritoneo"?"#e8c060":"#3a78b8",.55),LQ=[tint(lq,-.18),lq,tint(lq,.2),tint(lq,.45)].map(rgb);
  const seeds=new Map(),S=(a,b)=>{const k=a*4099+b;let v=seeds.get(k);if(v===undefined){v=hsh(a+911,b+313);seeds.set(k,v)}return v};
  if(MAP.arch==="glom"&&!MAP._isl){const out=new Set(),Q=[];for(let y=0;y<MAP.H;y++)for(let x=0;x<MAP.W;x++)if((x===0||y===0||x===MAP.W-1||y===MAP.H-1)&&MAP.g[y][x]==="#"){out.add(x+","+y);Q.push([x,y])}
   while(Q.length){const [x,y]=Q.shift();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=MAP.W||ny>=MAP.H||out.has(nx+","+ny)||!isWall(nx,ny))continue;out.add(nx+","+ny);Q.push([nx,ny])}}
   MAP._isl=new Set();for(let y=0;y<MAP.H;y++)for(let x=0;x<MAP.W;x++)if(isWall(x,y)&&!out.has(x+","+y))MAP._isl.add(x+","+y)}
  const kind=[];for(let y=0;y<MAP.H;y++){kind.push([]);for(let x=0;x<MAP.W;x++){const t=MAP.g[y][x];kind[y].push(t==="#"?(MAP.wt&&MAP.wt.has(x+","+y)?3:isWall(x,y)?0:1):t===","?2:1)}}
- try{const im=g.createImageData(W,H),d=im.data;for(let y=0;y<H;y++){const ky=kind[y>>4];for(let x=0;x<W;x++){const k=ky[x>>4],i=(y*W+x)*4;const c3=k===0?WC[wallTone(wp,x,y,S)]:k===2?GC:k===3?LQ[liqTone(x,y)]:FC[floorTone(fp,x,y)];d[i]=c3[0];d[i+1]=c3[1];d[i+2]=c3[2];d[i+3]=255}}g.putImageData(im,0,0)}catch(e){g.fillStyle=th.w;g.fillRect(0,0,W,H)}
+ try{const im=g.createImageData(W,H),d=im.data;for(let y=0;y<H;y++){const ky=kind[y>>4];for(let x=0;x<W;x++){const k=ky[x>>4],i=(y*W+x)*4;const c3=k===0?WC[wallTone(wp,x,y,S)]:k===2?GC:k===3?LQ[LK==="fistula"?swirlTone(x,y):liqTone(x,y)]:FC[floorTone(fp,x,y)];d[i]=c3[0];d[i+1]=c3[1];d[i+2]=c3[2];d[i+3]=255}}g.putImageData(im,0,0)}catch(e){g.fillStyle=th.w;g.fillRect(0,0,W,H)}
  const old=cx;cx=g;const mon=[];try{
-  for(let y=0;y<MAP.H;y++)for(let x=0;x<MAP.W;x++){const sx=x*16,sy=y*16;if(kind[y][x]===0){const WF={tub:tubWall,glom:glomWall,ganglio:gangWall,vaso:vasoWall,fistula:fistWall,capilar:capWall,piel:pielWall,peri:periWall}[LK]||(MAP.arch==="tub"?tubWall:MAP.arch==="glom"?glomWall:MAP.arch==="vaso"?vasoWall:null);if(WF)WF(sx,sy,x,y);else{wallTile(sx,sy,x,y,th);if(LK.startsWith("hosp")&&!isWall(x,y+1)&&MAP.g[y+1]&&hsh(x,y*5)%3===0)hospWindow(sx,sy,LK,x,y)}}else if(kind[y][x]===3)liqTile(sx,sy,x,y,th,kind);else if(kind[y][x]===1){floorTile(tl,sx,sy,x,y,th);if(MAP.g[y][x]==="."&&!(MAP.br&&MAP.br.has(x+","+y)))floorDetail(sx,sy,x,y,th,tl);if(MAP.br&&MAP.br.has(x+","+y))bridgeTile(sx,sy,th);if(MAP.g[y][x]==="E")stamp(exitSprite(),sx,sy)}}
-  if(LK==="glom")glomTuft();
+  for(let y=0;y<MAP.H;y++)for(let x=0;x<MAP.W;x++){const sx=x*16,sy=y*16;if(kind[y][x]===0){const WF={tub:tubWall,glom:glomWall,ganglio:gangWall,vaso:vasoWall,fistula:fistWall,capilar:capWall,piel:pielWall,peri:periWall}[LB]||(MAP.arch==="tub"?tubWall:MAP.arch==="glom"?glomWall:MAP.arch==="vaso"?vasoWall:null);if(WF)WF(sx,sy,x,y);else{wallTile(sx,sy,x,y,th);if(LK.startsWith("hosp")&&!isWall(x,y+1)&&MAP.g[y+1]&&hsh(x,y*5)%3===0)hospWindow(sx,sy,LK,x,y)}}else if(kind[y][x]===3)liqTile(sx,sy,x,y,th,kind);else if(kind[y][x]===1){floorTile(tl,sx,sy,x,y,th);if(MAP.g[y][x]==="."&&!(MAP.br&&MAP.br.has(x+","+y)))floorDetail(sx,sy,x,y,th,tl);if(MAP.br&&MAP.br.has(x+","+y))bridgeTile(sx,sy,th);if(MAP.g[y][x]==="E")stamp(exitSprite(),sx,sy)}}
+  if(LB==="glom")glomTuft();
   /* hito propio de la zona (48×48 o 32×32) apoyado en el suelo con su sombra */
   const HI=MAP.hito,hiSet=new Set();if(HI){const P2=HI.n*16;for(let j=0;j<HI.n;j++)for(let i=0;i<HI.n;i++)hiSet.add((HI.x+i)+","+(HI.y+j));g.globalAlpha=.3;oval(HI.x*16+P2/2,HI.y*16+P2+1,P2/2-3,3,"#000");g.globalAlpha=1;
    stamp(sprite("hito|"+HI.k+"|"+P2+"|"+tl,P2,P2,()=>(HITO[HI.k]||HITO.geoda)(P2/48,th,tl)),HI.x*16,HI.y*16)}
@@ -1413,17 +1417,17 @@ const ARCH={tubulo:["tub","tub","cueva"],proximal:["tub","tub","glom"],henle:["t
  playa:["cueva","vaso"],pantano:["cueva","cueva","vaso"],bosque:["cueva","glom"],ruinas:["hosp","cueva"]};
 /* ESCENARIO DE CADA ZONA según su nombre (genérico: palabras de anatomía, nunca niveles concretos); si nada coincide, según su estructura (tiles).
    Cada escenario tiene trazado, paleta, silueta de muro y algo que fluye propios. */
-const SCENE=[[/ovillo|glomerul|bowman|mesangi|endocapilar|espigas|diafragma|podocit|semiluna|yuxtaglomerular|hiperfiltr/,"glom"],[/capilar|starling|peritubular/,"capilar"],
+const SCENE=[[/bowman/,"glom:bowman"],[/colageno|semiluna|necrosante|espigas/,"glom:col4"],[/podocit|acantilado|diafragma|hendidura/,"glom:podo"],[/ovillo|glomerul|bowman|mesangi|endocapilar|espigas|diafragma|podocit|semiluna|yuxtaglomerular|hiperfiltr/,"glom"],[/capilar|starling|peritubular/,"capilar"],
  [/fistula|acceso vascular|extracorp/,"fistula"],[/cavidad|periton|tres poros/,"peri"],[/\bpiel\b|dermic|cutane|mucosa/,"piel"],[/ganglio|linfati|del clon|\bbazo\b/,"ganglio"],
  [/arteria|\bvenas?\b|sanguine|torrente|placenta|vascular|endotelio/,"vaso"],[/tubul|\btubo|henle|colector|proximal|urotelio|vejiga|cilio|cristales|bicarbonato|diuretic|presa/,"tub"],
  [/hemodialisis|planta de agua|maquina de reemplazo/,"hosp:dial"],[/laboratorio|imagen|biopsia|microscop|ecuaciones/,"hosp:lab"],[/terapia intensiva|urgencias|\buci\b/,"hosp:uci"],[/quirofano|donante/,"hosp:qx"]];
 const LAYOUT={glom:"glom",ganglio:"glom",capilar:"tub",fistula:"vaso",vaso:"vaso",peri:"cueva",piel:"cueva",cueva:"cueva",tub:"tub",hosp:"hosp"};
-const HITOL={glom:"glomG",ganglio:"folG",piel:"pielG",capilar:"bifur",fistula:"bifur",peri:"periG",vaso:"bifur",tub:"tubG",cueva:"geoda",hosp:"dialG"};
+const HITOL={fistula:"agujasG",glom:"glomG",ganglio:"folG",piel:"pielG",capilar:"bifur",peri:"periG",vaso:"bifur",tub:"tubG",cueva:"geoda",hosp:"dialG"};
 function sceneOf(z,R){if(z.look)return z.look;const n=nrm(z.name||"");for(const [re,k] of SCENE)if(re.test(n))return k;
  return SCENET[z.tiles]||"cueva"}
 const SCENET={rio:"vaso",delta:"glom",capsula:"glom",acantilado:"glom",injerto:"tub",intersticio:"tub",tubulo:"tub",proximal:"tub",henle:"tub",colector:"tub",peritoneo:"peri",dializador:"hosp:dial",hospital:"hosp:sala"};
 /* suelo propio de cada escenario: color y patrón */
-const FLOORL={tub:["#f8eab0","lumen"],glom:["#efe0f2","lumen"],vaso:["#f2d2c6","endoH"],fistula:["#f0cfc6","endoH"],capilar:["#fbe6e2","plasma"],piel:["#f2c8bc","fibril"],ganglio:["#e0dcf2","mesh"],peri:["#f6ead2","fibril"],
+const FLOORL={"glom:bowman":["#f6f2fb","lumen"],"glom:col4":["#ecdcee","lumen"],"glom:podo":["#efe0f2","lumen"],tub:["#f8eab0","lumen"],glom:["#efe0f2","lumen"],vaso:["#f2d2c6","endoH"],fistula:["#ead8e6","endoH"],capilar:["#fbe6e2","plasma"],piel:["#f2c8bc","fibril"],ganglio:["#e0dcf2","mesh"],peri:["#f6ead2","fibril"],
  "hosp:dial":["#d4e8ea","tiles"],"hosp:lab":["#eef1f6","tiles"],"hosp:uci":["#d6eadc","tiles"],"hosp:qx":["#c6e0d6","tiles"]};
 const HOSPW={"hosp:dial":"#4f7f8f","hosp:lab":"#7a8098","hosp:uci":"#5a8a72","hosp:qx":"#3f7a70","hosp:sala":null};
 const HITOK={tub:"tubG",vaso:"bifur",glom:"glomG",hosp:"dialG",cueva:"geoda"};let ARCH_PREV=null;
@@ -1438,6 +1442,7 @@ const TUBKW={"PROXIMAL":/proximal|fanconi|sglt|glucosur|fosfat|aminoac|acidosis 
  "COL. CORTICAL":/cortical|enac|aldosteron|potasio/,"COL. MEDULAR":/medular|adh|vasopresin|acuaporin/,"PAPILA":/papila|necrosis papilar/};
 function tubSt(n){return /PROX/.test(n)?"prox":/DESC|FINA/.test(n)?"thin":/GRUESA|DISTAL|ASA DE/.test(n)?(/ASA DE/.test(n)?"thin":"dist"):"col"}
 function lookTheme(th,look){const w=HOSPW[look];if(w)th=Object.assign({},th,{w});const f=FLOORL[look];if(f&&look.startsWith("hosp"))th=Object.assign({},th,{f:f[0]});return th}
+let MAP_ANEU=null;
 function buildMap(zi){const z=STORY.zones[zi];const ev=[];const tr=z.trainers.slice(),gs=z.gates.slice(),mg=z.minigames.slice();
  if(mg.length)ev.push({k:"mini",i:0});
  tr.forEach((t,ti)=>{ev.push({k:"trainer",id:t.id,ti});gs.forEach((g,gi)=>{if(g.after===t.id)ev.push({k:"gate",gi})});if(mg[ti+1])ev.push({k:"mini",i:ti+1})});
@@ -1446,7 +1451,7 @@ function buildMap(zi){const z=STORY.zones[zi];const ev=[];const tr=z.trainers.sl
     elegidos con semilla por nivel+zona. La zona es una fila de tramos; entre dos tramos hay una columna de muro con una sola puerta y en ella el bloqueo
     (entrenador, puerta o cristal), así que el orden y la jugabilidad no dependen del dibujo. Cada zona lleva un hito propio de 48×48. */
  const seed=zi*131+[...META.id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%99991,7),R=rng(seed+17),ri=(a,b)=>a+Math.floor(R()*(b-a+1));
- const look=sceneOf(z,R),arch=z.layout||LAYOUT[look.split(":")[0]]||"cueva";
+ MAP_ANEU=[];const look=sceneOf(z,R),arch=z.layout||LAYOUT[look.split(":")[0]]||"cueva";
  const VO=arch==="vaso"?(look==="fistula"?"h":["h","v","d"][Math.floor(R()*3)]):"",H=arch==="vaso"?(VO==="h"?13:12):arch==="hosp"?12:11+(R()<.5?1:0),nS=ev.length+1,SW=[];for(let k=0;k<nS;k++)SW.push(arch==="glom"?ri(10,12):ri(9,12));
  const B=[0];SW.forEach(w=>B.push(B[B.length-1]+w+1));const W=B[nS]+1;const g=[];for(let y=0;y<H;y++){g.push([]);for(let x=0;x<W;x++)g[y].push("#")}
  const WT=new Set(),BR=new Set(),K=(x,y)=>x+","+y;
@@ -1467,6 +1472,9 @@ function buildMap(zi){const z=STORY.zones[zi];const ev=[];const tr=z.trainers.sl
   else if(arch==="vaso"&&VO!=="h"){/* vaso ancho cruzado por un torrente vertical o diagonal, con un puente */
    for(let x=x0;x<=x1;x++){const a=R()<.35?1:0,b=R()<.35?1:0;for(let y=2-a;y<=H-3+b;y++)fl(x,y)}
    const c0=x0+Math.floor(w/2)-(VO==="d"?2:0),yb=ri(2,H-3);for(let y=1;y<H-1;y++){const xx=c0+(VO==="d"?Math.floor((y-1)/2.5):0);if(y===yb){fl(xx,y);fl(xx+1,y);BR.add(K(xx,y));BR.add(K(xx+1,y))}else{if(xx>x0&&xx+1<x1){wat(xx,y);wat(xx+1,y)}}}}
+  else if(arch==="vaso"&&look==="fistula"){/* fístula: torrente con aneurismas (bolsas del torrente) y un puente */
+   for(let x=x0;x<=x1;x++){for(let y=rv[0]-3;y<rv[0];y++)fl(x,y);for(let y=rv[1]+1;y<=rv[1]+3;y++)fl(x,y)}const ax=ri(x0+2,x1-3);for(const [dx,dy] of [[0,-1],[1,-1],[0,2],[1,2]])wat(ax+dx,rv[0]+dy);(MAP_ANEU=MAP_ANEU||[]).push([ax+1,rv[0]+.5]);
+   const bx=ax>x0+w/2?x0+2:x1-2;for(const y of rv){fl(bx,y);BR.add(K(bx,y))}}
   else if(arch==="vaso"){/* orillas a ambos lados del torrente, con bordes irregulares y 1–2 puentes */
    for(let x=x0;x<=x1;x++){const a=R()<.3?1:0,b=R()<.3?1:0;for(let y=rv[0]-3+a;y<rv[0];y++)fl(x,y);for(let y=rv[1]+1;y<=rv[1]+3-b;y++)fl(x,y);if(R()<.2)fl(x,rv[0]-4);if(R()<.2)fl(x,rv[1]+4)}
    const nb=R()<.5?1:2;for(let n=0;n<nb;n++){const bx=x0+2+Math.floor((w-3)*(n+.5)/nb);for(const y of rv){fl(bx,y);BR.add(K(bx,y))}}}
@@ -1515,17 +1523,23 @@ function buildMap(zi){const z=STORY.zones[zi];const ev=[];const tr=z.trainers.sl
  {const idx=new Map();[...P].forEach((k,i)=>idx.set(k,i));const seen=new Set();for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const k0=K(x,y);if(!open(x,y)||P.has(k0)||seen.has(k0)||g[y][x]==="E")continue;
   const comp=[],Q=[[x,y]];seen.add(k0);let lo=1e9,hi=-1,spec=false;while(Q.length){const [a,b]=Q.shift();comp.push([a,b]);if(keep.has(K(a,b)))spec=true;
    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const na=a+dx,nb=b+dy,kk=K(na,nb);if(P.has(kk)){const i=idx.get(kk);lo=Math.min(lo,i);hi=Math.max(hi,i)}else if(open(na,nb)&&!seen.has(kk)&&g[nb][na]!=="E"){seen.add(kk);Q.push([na,nb])}}}
-  if(!spec&&hi-lo<6+comp.length)comp.forEach(([a,b])=>{g[b][a]="#";BR.delete(K(a,b))})}}prune();reachAll();
+  if(!spec&&hi-lo<4)comp.forEach(([a,b])=>{g[b][a]="#";BR.delete(K(a,b))})}}prune();reachAll();
+ if(look==="peri"||look==="glom:bowman"){for(let k=0;k<nS;k++){const x0=B[k]+1,x1=B[k+1]-1;let made=0;for(let t=0;t<30&&made<2;t++){const x=ri(x0+1,x1-1),y=ri(2,H-3);if(!open(x,y)||P.has(K(x,y))||keep.has(K(x,y)))continue;
+   const cl=[[x,y]],seen2=new Set([K(x,y)]);for(let q=0;q<cl.length&&cl.length<7;q++){const [a,b]=cl[q];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const na=a+dx,nb=b+dy;if(na<x0||na>x1||seen2.has(K(na,nb))||!open(na,nb)||P.has(K(na,nb))||keep.has(K(na,nb)))continue;seen2.add(K(na,nb));cl.push([na,nb])}}
+   if(cl.length>=3){cl.forEach(([a,b])=>wat(a,b));made++}}}}
+ if(look==="capilar")for(const k of [...P]){const [x,y]=k.split(",").map(Number);if(B.includes(x)||B.includes(x-1)||B.includes(x+1)||keep.has(k))continue;
+   const v=open(x,y-1)||open(x,y+1),hz=open(x-1,y)||open(x+1,y);const opt=[];if(!open(x,y-1)&&!open(x,y+1))opt.push([x,y+1],[x,y-1]);if(!open(x-1,y)&&!open(x+1,y))opt.push([x+1,y],[x-1,y]);
+   for(const [a,b] of opt){if(b<1||b>H-2||B.includes(a)||isBlk(a,b)||WT.has(K(a,b))||(hito&&a>=hito.x&&a<hito.x+3&&b>=hito.y&&b<hito.y+3))continue;g[b][a]=".";break}}
  /* RAMALES con premio: 1–2 por zona, de 5–9 casillas, que terminan en un objeto de estudio (no hay otros ramales) */
  const branchStart=(k)=>{const x0=B[k]+1,x1=B[k+1]-1;const c=[];for(let y=1;y<H-1;y++)for(let x=x0+1;x<x1;x++)if(open(x,y)&&!keep.has(K(x,y))&&!objs.some(o=>Math.abs(o.x-x)<=2))c.push([x,y]);return c};
  const objKinds=OBJK[arch]||OBJK.cueva;let nOb=0;const want=1+(R()<.55?1:0),segs=[...Array(nS).keys()].sort(()=>R()-.5);
  const freeW=(x,y,fx,fy)=>x>=1&&x<=W-2&&y>=1&&y<=H-2&&g[y][x]==="#"&&!WT.has(K(x,y))&&!isBlk(x,y)&&!(hito&&x>=hito.x&&x<hito.x+3&&y>=hito.y&&y<hito.y+3)&&[[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dy])=>(x+dx===fx&&y+dy===fy)||!pass(x+dx,y+dy));
- for(const k of segs){if(nOb>=want)break;const x0=B[k]+1,x1=B[k+1]-1,C=branchStart(k);for(let t=0;t<14&&nOb<want;t++){if(!C.length)break;const [sx0,sy0]=C[Math.floor(R()*C.length)];
+ for(const k of segs){if(nOb>=want)break;const x0=B[k]+1,x1=B[k+1]-1,C=branchStart(k);for(let t=0;t<40&&nOb<want;t++){if(!C.length)break;const [sx0,sy0]=C[Math.floor(R()*C.length)];
    for(const [dx,dy] of [[0,-1],[0,1],[1,0],[-1,0]].sort(()=>R()-.5)){let x=sx0,y=sy0,px0=x,py0=y,d=[dx,dy];const cells=[];const L=ri(5,9);
     for(let s=0;s<L;s++){const opts3=[d,[d[1],d[0]],[-d[1],-d[0]]].filter(q=>!(q[0]===0&&q[1]===0));const order=s<2?[d]:opts3.sort(()=>R()-.5);let moved=false;
      for(const q of order){const nx=x+q[0],ny=y+q[1];if(nx<x0||nx>x1)continue;if(freeW(nx,ny,x,y)){px0=x;py0=y;x=nx;y=ny;g[y][x]=".";cells.push([x,y]);d=q;moved=true;break}}if(!moved)break}
     /* el objeto va en la casilla siguiente a la punta, también rodeada de muro */
-    let ob=null;if(cells.length>=5)for(const q of [d,[d[1],d[0]],[-d[1],-d[0]]]){const nx=x+q[0],ny=y+q[1];if(nx>=x0&&nx<=x1&&freeW(nx,ny,x,y)){ob=[nx,ny];break}}
+    let ob=null;if(cells.length>=4)for(const q of [d,[d[1],d[0]],[-d[1],-d[0]]]){const nx=x+q[0],ny=y+q[1];if(nx>=x0&&nx<=x1&&freeW(nx,ny,x,y)){ob=[nx,ny];break}}
     if(!ob){cells.forEach(([a,b])=>g[b][a]="#");continue}
     objs.push({k:"obj",i:nOb,x:ob[0],y:ob[1],t:objKinds[nOb%objKinds.length]});nOb++;break}}}
  /* hierba en manchas sobre el camino (no frente a un bloqueo) */
@@ -1547,7 +1561,7 @@ function buildMap(zi){const z=STORY.zones[zi];const ev=[];const tr=z.trainers.sl
   const known=inf.map((v,k)=>[k,v]).filter(q=>q[1]!=null),mono=known.every((q,i)=>!i||q[1]>=known[i-1][1]);let st=base.slice();
   if(mono&&known.length){st=base.map((b,k)=>{const prev=known.filter(q=>q[0]<=k).pop(),next=known.find(q=>q[0]>=k);return prev&&prev[0]===k?prev[1]:Math.max(prev?prev[1]:0,Math.min(next?next[1]:ST.length-1,b))});for(let k=1;k<nS;k++)st[k]=Math.max(st[k],st[k-1])}
   seg=st.map((s,k)=>({x0:B[k]+1,x1:B[k+1]-1,name:ST[s]}))}
- MAP={zi,W,H,g,objs,theme:lookTheme(themeOf(z),look),tiles:z.tiles,arch,look,vo:VO,start,exit:[W-1,ye],wt:WT,br:BR,hito,seg}}
+ MAP={aneu:MAP_ANEU,path:[...P].reverse(),zi,W,H,g,objs,theme:lookTheme(themeOf(z),look),tiles:z.tiles,arch,look,vo:VO,start,exit:[W-1,ye],wt:WT,br:BR,hito,seg}}
 function objAt(x,y){return MAP.objs.find(o=>o.x===x&&o.y===y&&!objGone(o))}
 function objGone(o){if(o.k==="trainer")return false;if(o.k==="gate")return !!S.flags["g_"+MAP.zi+"_"+o.gi];if(o.k==="mini")return !!S.flags["m_"+MAP.zi+"_"+o.i];return false}
 function solid(x,y){if(x<0||y<0||x>=MAP.W||y>=MAP.H)return true;const t=MAP.g[y][x];
@@ -1877,7 +1891,8 @@ VIG.tumor=t=>{px(0,0,160,96,"#fcd0cc");vlayer("tum",()=>{for(let i=0;i<15;i++){c
 const FXT=38,FXC=10,FXI=28;
 /* efecto propio de un movimiento (move.fx) → tipo cuyo sonido y color usa */
 const FXBASE={SondaPulso:"Sonda",SondaFiltro:"Sonda",Eferente:"Nefroprotector",NCC:"Diurético",FactorB:"Anti-complemento",NFAT:"Podoprotector",IFNAR:"Anti-citocina",NET:"Fagocito"};
-function playFx(kind,type,cb){sfx.power(kind,FXBASE[type]||type);if(!BAT)return cb();BAT.fx={kind,type,t:0,cb}}
+let SONDAI=0;
+function playFx(kind,type,cb){if(kind!=="foe"&&/^Sonda/.test(type))type=["Sonda","SondaPulso","SondaFiltro"][SONDAI++%3];sfx.power(kind,FXBASE[type]||type);if(!BAT)return cb();BAT.fx={kind,type,t:0,cb}}
 const FXCOL={Fagocito:"#ffffff",Depurador:"#f2c94c",Humoral:"#7fa8ff",Regulador:"#6ad1e3",Supresor:"#6ad1e3",Antimetabolito:"#c8ccd8",Endosomal:"#9bc0ff",Podoprotector:"#b9a6ff","Anti-citocina":"#f2c94c",Depletor:"#ff7a5a",Alquilante:"#fff3a0",
  Glucocorticoide:"#ffd84a",Recambio:"#f2d27a","Anti-C5aR":"#9be07a","Diurético":"#5ab4e8",Nefroprotector:"#7fd6ea",Sonda:"#5cff8a","Anti-complemento":"#e86aa8"};
 /* PROYECTIL PROPIO de cada tipo de aliado (15×15, contorno automático): la silueta sugiere el mecanismo */
@@ -2041,8 +2056,14 @@ function drawWorld(){const th=MAP.theme,z=STORY.zones[MAP.zi],tl=MAP.tiles;let r
  /* filtrado que sale del ovillo hacia la cápsula de Bowman */
  if(LK==="glom"&&MAP._isl)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(MAP.g[y][x]==="#")continue;for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]])if(MAP._isl.has((x+dx)+","+(y+dy))){const h=hsh(x,y),d=((frame*.35+(h%16))%14);px(x*TILE-cX+8-dx*d+(dy?((h>>>4)%7)-3:0),y*TILE-cY+8-dy*d+(dx?((h>>>4)%7)-3:0),2,1,"#e8b830")}}
  /* turbulencia en la fístula: remolinos en el torrente */
- if(LK==="fistula"&&MAP.wt)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)&&hsh(x,y)%2){const a=frame*.12+hsh(x,y)%7;ring2(x*TILE-cX+8+Math.cos(a)*3,y*TILE-cY+8+Math.sin(a)*3,3,1,"#f08070")}
- if(MAP.arch==="vaso"&&MAP.wt){const hz=MAP.vo==="h";for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(!MAP.wt.has(x+","+y))continue;for(let k=0;k<2;k++){const h=hsh(x*3+k,y),o=((frame*.6+(h%16)+k*8)%16),sx=x*TILE-cX+(hz?o:4+(h>>>5)%8),sy=y*TILE-cY+(hz?4+(h>>>5)%8:o);rbc(sx,sy,2)}}}
+ if(LK==="fistula"&&MAP.wt)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y),a=frame*.14*(h%2?1:-1)+h%7;ring2(x*TILE-cX+8+Math.cos(a)*3,y*TILE-cY+8+Math.sin(a)*3,3,1,"#f08070");rbc(x*TILE-cX+8+Math.cos(a+3)*5,y*TILE-cY+8+Math.sin(a+3)*5,2)}
+ /* thrill: ondas concéntricas que laten desde cada aneurisma */
+ if(LK==="fistula")for(const [ax,ay] of (MAP.aneu||[])){const X=ax*TILE-cX,Y=ay*TILE-cY+8;if(X<-40||X>200)continue;for(let k=0;k<3;k++){const r=((frame*.5+k*10)%30);cx.globalAlpha=Math.max(0,1-r/30);ring2(X,Y,r+6,1,"#ffd0d0");cx.globalAlpha=1}}
+ /* capilar: eritrocitos en fila india siguiendo la luz */
+ if(LK==="capilar"&&MAP.path){const Pp=MAP.path,n=Pp.length,t=frame*.05;for(let i=0;i<n;i+=3){const u=(i+t)%n,i0=Math.floor(u),i1=Math.min(n-1,i0+1),f=u-i0,[ax,ay]=Pp[i0].split(",").map(Number),[bx,by]=Pp[i1].split(",").map(Number);const X=(ax+(bx-ax)*f)*TILE-cX+8,Y=(ay+(by-ay)*f)*TILE-cY+8;if(X<-8||X>168||Y<-8||Y>104)continue;oval(X,Y,3,2,"#8a1a20");oval(X,Y,3,2,"#c83a36");px(X-1,Y,2,1,"#f0908a")}}
+ /* peritoneo: burbujas de glucosa que suben en el líquido de diálisis */
+ if(LK==="peri"&&MAP.wt)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y);for(let k=0;k<2;k++){const o=(frame*.4+(h%16)+k*8)%16;ring2(x*TILE-cX+3+((h>>>4)%10)+k*3,y*TILE-cY+15-o,1+k,1,"#ffffff")}}
+ if(MAP.arch==="vaso"&&MAP.wt&&LK!=="fistula"){const hz=MAP.vo==="h";for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(!MAP.wt.has(x+","+y))continue;for(let k=0;k<2;k++){const h=hsh(x*3+k,y),o=((frame*.6+(h%16)+k*8)%16),sx=x*TILE-cX+(hz?o:4+(h>>>5)%8),sy=y*TILE-cY+(hz?4+(h>>>5)%8:o);rbc(sx,sy,2)}}}
  const FL={capilar:["#d84a40",.45,1],ganglio:["#5a3a9a",.2],piel:["#f8e0c0",.15],peri:["#fffbe8",.18],glom:["#f2d060",.28]}[LK]||(MAP.arch==="tub"?FLOWT.tubulo:MAP.arch==="vaso"?FLOWT.rio:FLOWT[tl]);if(FL){for(let i=0;i<16;i++){const h=hsh(i,MAP.zi+7),wx=Math.floor(camX/192)*192+(((h%192)+frame*FL[1]*(1+(i%3)*.3))%192)+(i&1?192:0)-96,wy=camY+((h>>>10)%96)+Math.sin((frame+i*40)/30)*2,gx=wx>>4,gy=wy>>4;
   if(MAP.g[gy]&&MAP.g[gy][gx]&&MAP.g[gy][gx]!=="#"){const sx=wx-camX,sy=wy-camY;if(sx>=0&&sx<160&&sy>=0&&sy<96){if(FL[2])rbc(sx,sy,1);else px(sx,sy,1+(i%2),1,FL[0])}}}}
  MAP.objs.forEach(o=>{const p=o.k==="trainer"?trainerPos(o):o;const sx=p.x*TILE-camX,sy=p.y*TILE-camY;if(sx<-16||sx>160||sy<-16||sy>96)return;
@@ -2096,7 +2117,16 @@ function vasoWall(sx,sy,x,y){const lq=(a,b)=>MAP.wt&&MAP.wt.has(a+","+b),S=opn(x
  if(N){px(sx,sy,16,2,"#f8d4d8");for(let i=(x&1);i<16;i+=4)px(sx+i,sy+2,2,1,"#f0c0c8")}
  if(W){px(sx,sy,2,S?6:16,"#f8d4d8");px(sx+2,sy,1,S?6:16,"#f2d070")}if(E){px(sx+14,sy,2,S?6:16,"#f8d4d8");px(sx+13,sy,1,S?6:16,"#f2d070")}}
 /* ===== GLOMÉRULO: ovillo (isla) de asas capilares con volumen; cápsula de Bowman alrededor ===== */
-function glomWall(sx,sy,x,y){const isl=MAP._isl&&MAP._isl.has(x+","+y),S=opn(x,y+1),N=opn(x,y-1),E=opn(x+1,y),W=opn(x-1,y),h=hsh(x*7+2,y*13+5);
+/* variantes del glomérulo por zona: «podo» pies podocitarios en peine con diafragma de hendidura; «col4» colágeno IV en malla y semilunas; «bowman» cápsula parietal gruesa (el lago de filtrado es líquido) */
+function glomVar(sx,sy,x,y){const V=(MAP.look||"").split(":")[1];if(!V)return;const isl=MAP._isl&&MAP._isl.has(x+","+y),S=opn(x,y+1),N=opn(x,y-1),E=opn(x+1,y),W=opn(x-1,y),h=hsh(x*3+1,y*5);
+ if(V==="podo"&&isl&&S){px(sx,sy+8,16,3,"#c8a0e0");for(let i=2;i<16;i+=6)px(sx+i,sy+9,2,1,"#5a2a8a");for(let i=0;i<16;i++)px(sx+i,sy+11,1,5,i%2?"#5a2a6a":"#ecd8fa");px(sx,sy+15,16,1,"#5a2a6a")}
+ if(V==="podo"&&!isl&&S)for(let i=0;i<16;i+=2)px(sx+i,sy+14,1,2,"#e8d0f8");
+ if(V==="col4"){if(!isl){for(let k=-16;k<16;k+=5){line(sx+Math.max(0,k),sy+Math.max(0,-k),sx+Math.min(15,15+k),sy+Math.min(15,15-k),"#c86aa0");line(sx+Math.max(0,k),sy+Math.min(15,15+k),sx+Math.min(15,15+k),sy+Math.max(0,-k),"#a85890")}}
+  else if(S||N||E||W){const cx0=sx+8,cy0=sy+(S?14:N?1:8);for(let a=0;a<3.14;a+=.35){const X=cx0+Math.cos(a+(N?3.14:0))*7,Y=cy0-Math.sin(a+(N?3.14:0))*(S||N?5:7);circ(X,Y,2,"#f0a8c0");px(X,Y,1,1,"#5a2a7a")}}}
+ if(V==="bowman"&&!isl&&(S||N||E||W)){for(const [d,o] of [["S",S],["N",N],["E",E],["W",W]])if(o){const H2=d==="S"||d==="N";for(let a=0;a<16;a++)for(let b=0;b<5;b++){const X=H2?a:(d==="E"?15-b:b),Y=H2?(d==="S"?15-b:b):a;px(sx+X,sy+Y,1,1,b===4?"#c0307a":b===0?"#fff4fa":"#f4c8dc")}
+  for(let a=2;a<16;a+=5){const X=H2?a:(d==="E"?13:2),Y=H2?(d==="S"?13:2):a;px(sx+X,sy+Y,H2?3:2,2,"#7a4a8a")}}}}
+function glomWall(sx,sy,x,y){glomWall0(sx,sy,x,y);glomVar(sx,sy,x,y)}
+function glomWall0(sx,sy,x,y){const isl=MAP._isl&&MAP._isl.has(x+","+y),S=opn(x,y+1),N=opn(x,y-1),E=opn(x+1,y),W=opn(x-1,y),h=hsh(x*7+2,y*13+5);
  if(isl){/* ovillo: mesangio PAS con asas abiertas (eritrocitos) en posiciones que cambian por casilla */px(sx,sy,16,16,"#d870a8");
   const L=[[4,4],[12,4],[8,10],[3,12],[13,12]];L.forEach(([a,b],i)=>{if((h>>i)&1&&i>1)return;const xa=a+((h>>>(4+i))%3)-1,yb=b+((h>>>(8+i))%3)-1;circ(sx+xa,sy+yb,3,"#9a2060");circ(sx+xa,sy+yb,2,"#fbe4ee");if((h+i)%3===0){px(sx+xa-1,sy+yb-1,2,2,"#d84a40");px(sx+xa,sy+yb-1,1,1,"#f0a08c")}});
   if(h%4===0){px(sx+7,sy+7,2,2,"#4a2a7a")}
@@ -2143,19 +2173,21 @@ function gangWall(sx,sy,x,y){const isl=MAP._isl&&MAP._isl.has(x+","+y),S=opn(x,y
  if(S){const F=7;px(sx,sy+F-1,16,1,isl?"#f0e8f8":"#8a70b8");for(let r=F;r<16;r++)px(sx,sy+r,16,1,isl?(r<13?"#c8b8e0":"#a890c8"):(r<13?"#4a3078":"#3a2060"));for(let i=1;i<16;i+=3)circ(sx+i,sy+14,1,isl?"#7a5ab0":"#1e1040");px(sx,sy+15,16,1,"#e8e0f8")}
  if(N)for(let i=0;i<16;i+=3)px(sx+i,sy,2,1,"#e8e0f8");if(W)px(sx,sy,1,16,"#e8e0f8");if(E)px(sx+15,sy,1,16,"#e8e0f8")}
 /* CAPILAR: intersticio pálido con pericitos; pared = endotelio fino con núcleos que abultan hacia la luz */
-function capWall(sx,sy,x,y){const S=opn(x,y+1),N=opn(x,y-1),E=opn(x+1,y),W=opn(x-1,y),h=hsh(x*5,y*9+2);px(sx,sy,16,16,"#f3dcd8");for(let j=0;j<16;j+=4)px(sx+(h+j)%8,sy+j,8,1,"#ead0cc");if(h%4===0){oval(sx+8,sy+8,5,1,"#d8a8b0");px(sx+7,sy+8,2,1,"#7a4a8a")}
- const band=(d)=>{const H2=d==="S"||d==="N";for(let a=0;a<16;a++)for(let b=0;b<3;b++){const X=H2?a:(d==="E"?15-b:b),Y=H2?(d==="S"?15-b:b):a;px(sx+X,sy+Y,1,1,b===2?"#c06080":"#f6c0c8")}
-  for(let a=3;a<16;a+=7){const X=H2?a:(d==="E"?12:1),Y=H2?(d==="S"?12:1):a;px(sx+X,sy+Y,H2?3:2,H2?2:3,"#6a3a8a")}};if(S)band("S");if(N)band("N");if(E)band("E");if(W)band("W")}
-/* FÍSTULA: vena arterializada — pared gruesa con neoíntima fibrosa clara sobre una media hipertrofiada; flujo turbulento */
-function fistWall(sx,sy,x,y){const S=opL(x,y+1),N=opL(x,y-1),E=opL(x+1,y),W=opL(x-1,y),h=hsh(x*7,y*13);const top=tint("#7a2434",((h%5)-2)*.03);px(sx,sy,16,16,top);for(let j=2;j<16;j+=4)px(sx,sy+j,16,1,tint(top,.12));if(h%5===0)ring2(sx+8,sy+8,4,1,"#c86070");
- if(S){const F=5;for(let r=F;r<16;r++)px(sx,sy+r,16,1,r<9?"#a83a4a":r<14?((r%2)?"#f2d2cc":"#e8bcb8"):"#fbe4e4");for(let i=(x&1)*3;i<16;i+=6)px(sx+i,sy+11,3,1,"#8a5a7a");px(sx,sy+F-1,16,1,"#d07080")}
- if(N)px(sx,sy,16,3,"#f2d2cc");if(W)px(sx,sy,3,S?5:16,"#f2d2cc");if(E)px(sx+13,sy,3,S?5:16,"#f2d2cc")}
-/* PERITONEO: mesotelio plano con microvellosidades sobre tejido conectivo y grasa (adipocitos grandes) */
-function periWall(sx,sy,x,y){const S=opL(x,y+1),N=opL(x,y-1),E=opL(x+1,y),W=opL(x-1,y),h=hsh(x*3,y*17+3);px(sx,sy,16,16,"#f2dfa8");
- for(const [a,b] of [[4,4],[12,5],[5,12],[12,12]]){const o=(h>>>(a+b))%3-1;ring2(sx+a+o,sy+b,4,1,"#d8b878")}if(h%4===1){circ(sx+8,sy+8,2,"#c86a7a");px(sx+8,sy+8,1,1,"#f0c0c0")}
- if(S){const F=7;px(sx,sy+F,16,5,"#e8b8a0");for(let i=0;i<16;i+=3)px(sx+i,sy+F+1,4,1,"#d8a090");px(sx,sy+F+5,16,2,"#f8e8e0");for(let i=1;i<16;i+=5)px(sx+i,sy+F+5,3,1,"#7a4a8a");for(let i=0;i<16;i+=2)px(sx+i,sy+15,1,1,"#fff8f0");px(sx,sy+F-1,16,1,"#fff4d8")}
- if(N)px(sx,sy,16,2,"#f8e8e0");if(W)px(sx,sy,2,S?7:16,"#f8e8e0");if(E)px(sx+14,sy,2,S?7:16,"#f8e8e0")}
-/* HOSPITAL: ventanal en la cara frontal con el equipo de la sala detrás del vidrio (fondo, no se usa) */
+function capWall(sx,sy,x,y){const S=opn(x,y+1),N=opn(x,y-1),E=opn(x+1,y),W=opn(x-1,y),h=hsh(x*5,y*9+2);const top=tint("#aab6c8",((h%5)-2)*.025);px(sx,sy,16,16,top);
+ for(let j=1;j<16;j+=3)px(sx+(h+j*3)%10,sy+j,7,1,tint(top,.1));if(h%6===0){px(sx+4,sy+9,8,1,tint(top,-.2));px(sx+6,sy+11,6,1,tint(top,-.2))}
+ const band=(d)=>{const H2=d==="S"||d==="N";for(let a=0;a<16;a++)for(let b=0;b<4;b++){const X=H2?a:(d==="E"?15-b:b),Y=H2?(d==="S"?15-b:b):a;px(sx+X,sy+Y,1,1,b===3?"#6a7a9a":b===2?"#e8c8d0":"#fae6ea")}
+  for(let a=2+((x+y)&3);a<16;a+=8){const X=H2?a:(d==="E"?14:1),Y=H2?(d==="S"?14:1):a;px(sx+X,sy+Y,H2?5:1,H2?1:5,"#5a3a8a")}
+  /* pericito: célula alargada oscura por fuera del endotelio */if(h%3===0){const X=H2?4:(d==="E"?10:5),Y=H2?(d==="S"?10:5):4;px(sx+X,sy+Y,H2?7:2,H2?2:7,"#4a4a6a");px(sx+X+(H2?3:0),sy+Y+(H2?0:3),2,2,"#2a2a4a")}};
+ if(S){const F=8;px(sx,sy+F-1,16,1,tint(top,.25));for(let r=F;r<12;r++)px(sx,sy+r,16,1,tint(top,-.12-(r-F)*.03))}if(S)band("S");if(N)band("N");if(E)band("E");if(W)band("W")}
+function fistWall(sx,sy,x,y){const S=opL(x,y+1),N=opL(x,y-1),E=opL(x+1,y),W=opL(x-1,y),h=hsh(x*7,y*13);const top=tint("#4e2650",((h%5)-2)*.03);px(sx,sy,16,16,top);
+ for(let j=1;j<16;j+=2)px(sx,sy+j,16,1,j%4===1?tint(top,.14):tint(top,.05));if(h%4===0)for(let i=0;i<3;i++)ring2(sx+8,sy+8,2+i*2,1,"#a84050");
+ if(S){const F=4;px(sx,sy+F-1,16,1,"#d07080");for(let r=F;r<16;r++)px(sx,sy+r,16,1,r<7?"#7a3a6a":r<14?((r%2)?"#efdcef":"#dcc0dc"):"#fff4fa");for(let i=(x&1)*3;i<16;i+=6)px(sx+i,sy+10,4,1,"#8a5a7a")}
+ if(N){px(sx,sy,16,4,"#f6dcd4");px(sx,sy+4,16,1,"#e8b8b0")}if(W)px(sx,sy,4,S?4:16,"#f6dcd4");if(E)px(sx+12,sy,4,S?4:16,"#f6dcd4")}
+function periWall(sx,sy,x,y){const S=opL(x,y+1),N=opL(x,y-1),E=opL(x+1,y),W=opL(x-1,y),h=hsh(x*3,y*17+3);px(sx,sy,16,16,"#c87868");
+ const ox=(h%5)-2,oy=((h>>>3)%5)-2;circ(sx+8+ox,sy+8+oy,8,"#b05a50");circ(sx+8+ox,sy+8+oy,7,"#e8a090");circ(sx+8+ox,sy+8+oy,4,"#f4c4b0");for(let a=0;a<6.28;a+=.7)px(sx+8+ox+Math.cos(a)*5.5,sy+8+oy+Math.sin(a)*5.5,1,2,"#c86a60");circ(sx+8+ox,sy+8+oy,2,"#fbe0d0");
+ if(h%4===0){circ(sx+2,sy+14,3,"#f2d890");circ(sx+3,sy+13,1,"#fff0c0")}
+ if(S){const F=8;px(sx,sy+F-1,16,1,"#f8d0c0");for(let r=F;r<15;r++)px(sx,sy+r,16,1,r<12?"#d8907e":"#f6dcd2");for(let i=1;i<16;i+=5)px(sx+i,sy+F+3,3,1,"#7a4a8a");for(let i=0;i<16;i++)px(sx+i,sy+15,1,1,i%2?"#ffffff":"#f6dcd2")}
+ if(N){px(sx,sy,16,2,"#f6dcd2");for(let i=0;i<16;i+=2)px(sx+i,sy+2,1,1,"#ffffff")}if(W)px(sx,sy,2,S?8:16,"#f6dcd2");if(E)px(sx+14,sy,2,S?8:16,"#f6dcd2")}
 function hospWindow(sx,sy,look,x,y){const F=6;px(sx+1,sy+F,14,9,"#2a2f3a");px(sx+2,sy+F+1,12,7,"#9ab8c8");px(sx+2,sy+F+1,12,1,"#c8dce6");const sil="#5a6a7a";
  switch(look){case"hosp:dial":px(sx+3,sy+F+4,4,3,"#7a5a4a");px(sx+3,sy+F+3,1,2,"#7a5a4a");px(sx+9,sy+F+2,4,6,sil);px(sx+10,sy+F+3,2,1,"#5cff8a");break;
   case"hosp:lab":px(sx+2,sy+F+6,12,1,sil);px(sx+4,sy+F+3,2,3,"#d8f0f8");px(sx+4,sy+F+5,2,1,"#f2c531");px(sx+9,sy+F+2,3,4,sil);break;
@@ -2427,7 +2459,7 @@ $("#bA").onpointerdown=e=>{e.preventDefault();unlockAudio();pressA()};
 document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();unlockAudio();if(KEYNAV&&MODE!=="world")return KEYNAV(d);if(MODE==="world")held=d};["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
 /* ================= título ================= */
 function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 189 · 06/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 190 · 06/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row icos"><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
@@ -3132,7 +3164,7 @@ function escDraw(E){const old=cx;if(!E.off){try{E.off=document.createElement("ca
   /* el encuadre incluye los rótulos del paso: si no caben a ×2, se acerca menos */
   if(fo){let x0=fo[0]-8,x1=fo[0]+8,y0=fo[1]-8,y1=fo[1]+8;for(const t of Object.values(E.tx))if(t.t0>=0){x0=Math.min(x0,t.x-2);x1=Math.max(x1,t.x+w3(t.s)+2);y0=Math.min(y0,t.y-2);y1=Math.max(y1,t.y+8)}
    /* rótulo de contexto (SANGRE, BAÑO, LUZ…): el del fondo más cercano al foco entra en el encuadre si no obliga a alejarse demasiado */
-   {let best=null,bd=1e9;for(const l of fondoLb(E.bg)){const d=Math.hypot(l.x+w3(l.t)/2-fo[0],l.y-fo[1]);if(d<bd){bd=d;best=l}}if(best){const a0=Math.min(x0,best.x-2),a1=Math.max(x1,best.x+w3(best.t)+2),b0=Math.min(y0,best.y-2),b1=Math.max(y1,best.y+8);if(Math.min(160/(a1-a0),87/(b1-b0))>=1.3){x0=a0;x1=a1;y0=b0;y1=b1}}}
+   {let best=null,bd=1e9;for(const l of fondoLb(E.bg)){const d=Math.hypot(l.x+w3(l.t)/2-fo[0],l.y-fo[1]);if(d<bd){bd=d;best=l}}if(best){const a0=Math.min(x0,best.x-2),a1=Math.max(x1,best.x+w3(best.t)+2),b0=Math.min(y0,best.y-2),b1=Math.max(y1,best.y+8);if(Math.min(160/(a1-a0),87/(b1-b0))>=1.1){x0=a0;x1=a1;y0=b0;y1=b1}}}
    const zmax=Math.max(1,Math.min(2,160/(x1-x0),87/(y1-y0)));z=1+(z-1)*(zmax-1);fo=z>1.01?[(x0+x1)/2,(y0+y1)/2]:null}
   if(fo){const sw=160/z,sh=87/z,sx=Math.max(0,Math.min(160-sw,fo[0]-sw/2)),sy=Math.max(0,Math.min(87-sh,fo[1]-sh/2));cx.drawImage(E.off,sx,sy,sw,sh,0,0,160,87);tf={z,sx,sy};cx.globalAlpha=.5;px(0,0,160,1,"#ffffff");px(0,86,160,1,"#ffffff");px(0,0,1,87,"#ffffff");px(159,0,1,87,"#ffffff");cx.globalAlpha=1}
   else cx.drawImage(E.off,0,0,160,87,0,0,160,87);escLabels(E,drawn,tf)}else escLabels(E,drawn,{z:1,sx:0,sy:0});

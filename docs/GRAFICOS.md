@@ -115,3 +115,11 @@ python3 build.py --pwa      # actualiza la app instalable en docs/
 - **Glomérulo**: `glomTuft` dibuja el ovillo como lóbulos de asas con eritrocitos unidos por tallos de mesangio; el filtrado sale del ovillo hacia la cápsula.
 - **Bolsas**: el suelo fuera del camino que solo toca un tramo corto de él se rellena (no quedan callejones de 2 de ancho sin objeto).
 - Cajas de combate: el nivel va siempre en la fila de la barra, con 2 px de margen; la Sonda cambia de silueta por región (plato de radar, pinzas, periscopio con orugas).
+
+## Ronda 14 (prueba ciega: capilar, peritoneo, fístula y glomérulo por zona)
+- **Capilar** (`capWall`): matriz azul gris, endotelio fino con núcleos aplanados a ambos lados de la luz y pericitos; pasillo de 2 casillas; eritrocitos en fila india que recorren el camino (`MAP.path`).
+- **Peritoneo** (`periWall`): el muro son asas intestinales con pliegues de mucosa y epiplón; cara frontal de mesotelio con microvellosidades; charcos grandes de líquido de diálisis junto al camino con burbujas de glucosa que suben.
+- **Fístula** (`fistWall`, `swirlTone`): vena arterializada violácea de pared gruesa, aneurismas (bolsas del torrente) con thrill en ondas concéntricas, remolinos en vez de torrente lineal, huellas de punción en el suelo y agujas de diálisis como hito (`agujasG`).
+- **Glomérulo por zona** (`glomVar`): «bowman» (cápsula parietal gruesa y lago de filtrado azul claro), «podo» (pies podocitarios en peine con diafragma de hendidura), «col4» (colágeno IV en malla y semilunas), elegidos por palabras del nombre.
+- **Bolsas**: solo se rellena lo que toca un tramo corto (<4 casillas) del camino; los carriles paralelos se conservan (pasillos de 2).
+- Suelos con detalle cada ~3 casillas; la Sonda rota sus tres efectos; el rótulo de contexto entra en el zoom aunque haya que alejarse un poco.
