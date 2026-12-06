@@ -2347,7 +2347,7 @@ $("#bA").onpointerdown=e=>{e.preventDefault();unlockAudio();pressA()};
 document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();unlockAudio();if(KEYNAV&&MODE!=="world")return KEYNAV(d);if(MODE==="world")held=d};["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
 /* ================= título ================= */
 function title(){MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 179 · 06/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 180 · 06/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row icos"><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
@@ -2651,6 +2651,16 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
 function fmtClock(s){s=Math.max(0,s|0);const h=(s/3600)|0,m=((s%3600)/60)|0,x=s%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")}
 /* ================= Partida: exportar, importar, sincronizar entre dispositivos y descargar ================= */
 const SKEYS=["rm_global","rm_torre","rm_cur","rm_srs",...LEVELS.map(l=>l.story.meta.key)];
+/* código corto: solo lo que cambió desde el último código de este dispositivo (rm_mark), comprimido (deflate) en base64url.
+   Como la unión es pregunta por pregunta, un código parcial se junta bien; «TODO» manda la partida completa. */
+function exportarDelta(todo){const since=todo?0:(+localStorage.getItem("rm_mark")||0)-6e4,d={},ts=tsGet();
+ SKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v==null)return;if(k==="rm_global"){d[k]={v,t:ts[k]||1};return}
+  if(k==="rm_srs"&&since>0){try{const o=JSON.parse(v),r={};Object.entries(o).forEach(([id,x])=>{if(id==="_m"||((x&&x.t)||0)>since)r[id]=x});d[k]={v:JSON.stringify(r),t:ts[k]||1}}catch(e){}return}
+  if(since<=0||(ts[k]||0)>since)d[k]={v,t:ts[k]||1}});return JSON.stringify({juego:"residente-miniatura",v:1,fecha:new Date().toISOString(),parcial:since>0,d})}
+const b64u={en:b=>{let s="";const a=new Uint8Array(b);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},
+ de:t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const s=atob(t),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}};
+async function codigoCorto(todo){const j=exportarDelta(todo);try{if(typeof CompressionStream==="undefined")throw 0;const b=await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();return "RM1:"+b64u.en(b)}catch(e){return "RM0:"+b64u.en(new TextEncoder().encode(j))}}
+async function leerCodigo(t){t=(t||"").trim().replace(/\s+/g,"");if(t.startsWith("RM1:")){const b=b64u.de(t.slice(4));return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}if(t.startsWith("RM0:"))return new TextDecoder().decode(b64u.de(t.slice(4)));return t}
 function exportar(){const d={},ts=tsGet();SKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)d[k]={v,t:ts[k]||1}});return JSON.stringify({juego:"residente-miniatura",v:1,fecha:new Date().toISOString(),d})}
 /* importa solo lo que sea más nuevo que lo local (o todo, si forzar); devuelve cuántas claves cambió */
 /* ¿Qué copia tiene más avance? Se compara el avance real (no solo la hora): preguntas respondidas, zona, jefe y nivel superado.
@@ -2682,7 +2692,7 @@ function unirGlobal(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);const best=av
 /* une el repaso global: por pregunta gana la respuesta más reciente */
 function unirSrs(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);Object.entries(B).forEach(([id,r])=>{if(id==="_m"){A._m=Object.assign({},r,A._m);return}if(!A[id]||(r.t||0)>(A[id].t||0))A[id]=r});return JSON.stringify(A)}catch(e){return b}}
 /* devuelve cuántas partes cambió; forzar = reemplazar todo con lo importado */
-function importar(txt,forzar){const o=JSON.parse(txt);if(!o||o.juego!=="residente-miniatura"||!o.d)throw new Error("formato");const ts=tsGet();let n=0;
+function importar(txt,forzar){const o=JSON.parse(txt);if(!o||o.juego!=="residente-miniatura"||!o.d)throw new Error("formato");if(forzar&&o.parcial)throw new Error("parcial");const ts=tsGet();let n=0;
  Object.entries(o.d).forEach(([k,x])=>{if(!SKEYS.includes(k)||!x||typeof x.v!=="string")return;const loc=localStorage.getItem(k);let nv=null;
   if(forzar||loc==null)nv=x.v;
   else if(k==="rm_global"){const u=unirGlobal(loc,x.v);if(u!==loc)nv=u}
@@ -2712,7 +2722,7 @@ async function bajar(filename,data,type){try{const dl=window.claude&&claude.use?
 function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).length;
  pn.innerHTML='<div class="who">💾 PARTIDA</div><div class="box small">Niveles superados: '+nlv+'/'+LEVELS.length+'. Tu avance vive en este dispositivo.<br><b>Nube:</b> <span id="syncmsg">'+esc(SYNC.msg)+'</span></div>'+
   (SYNC.col?'<div class="row"><button class="btn" id="p0">☁ SINCRONIZAR AHORA</button></div>':'')+
-  '<div class="who">PASAR A OTRO DISPOSITIVO</div><div class="small">1) Aquí: ENVIAR (por Quick Share, WhatsApp o Drive). 2) En el otro: ABRIR PARTIDA y elige el archivo. Se junta lo mejor de los dos.</div><div class="row"><button class="btn big" id="p6">📤 ENVIAR MI PARTIDA</button></div><div class="row"><button class="btn big alt" id="p7">📥 ABRIR PARTIDA RECIBIDA</button><input type="file" id="pfile" accept=".json,application/json,text/plain" hidden></div>'+
+  '<div class="who">PASAR A OTRO DISPOSITIVO</div><div class="small"><b>Lo más fácil:</b> aquí toca 📋 COPIAR MI AVANCE y mándatelo por WhatsApp o Notas; en el otro, cópialo y toca 📋 PEGAR AVANCE. Solo viaja lo que cambió desde la última vez, comprimido. Se junta lo mejor de los dos.</div><div class="row"><button class="btn big" id="p8">📋 COPIAR MI AVANCE</button><button class="btn big alt" id="p9">📋 PEGAR AVANCE</button></div><div class="row small"><label><input type="checkbox" id="ptodo"> mandar TODO (si el otro dispositivo no recibió el código anterior)</label></div><div class="small">O con archivo:</div><div class="row"><button class="btn big" id="p6">📤 ENVIAR MI PARTIDA</button></div><div class="row"><button class="btn big alt" id="p7">📥 ABRIR PARTIDA RECIBIDA</button><input type="file" id="pfile" accept=".json,application/json,text/plain" hidden></div>'+
   '<details class="small"><summary>▸ Otras formas (código o archivo)</summary><div class="row"><button class="btn alt" id="p1">COPIAR CÓDIGO</button><button class="btn alt" id="p2">GUARDAR ARCHIVO</button></div><textarea id="pio" spellcheck="false" placeholder="Pega aquí el código de tu otra partida" style="width:100%;height:70px;font:12px monospace;margin-top:6px"></textarea><div class="row"><button class="btn alt" id="p3">IMPORTAR LO MÁS NUEVO</button></div></details>'+
   '<div class="who" style="margin-top:6px">JUGAR SIN CONEXIÓN</div><div class="small">Descarga el juego en un archivo y ábrelo con tu navegador. Ahí no hay nube: usa el código para traer y llevar tu avance.</div><div class="row"><button class="btn alt" id="p4">⬇ DESCARGAR JUEGO</button><button class="btn" id="bk">ATRÁS</button></div><div class="small" id="pmsg"></div>';
  const msg=m=>{$("#pmsg").textContent=m},io=$("#pio");
@@ -2725,11 +2735,15 @@ function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).len
   msg(await bajar(nm,data,"application/json")?"Archivo guardado en Descargas. Mándalo al otro dispositivo y ábrelo con ABRIR PARTIDA.":"No se pudo guardar.")};
  /* abrir: elige el archivo recibido y se junta con lo de aquí */
  $("#p7").onclick=()=>$("#pfile").click();
+ $("#p8").onclick=async()=>{G.bk=Date.now();gsave();const todo=$("#ptodo").checked||!localStorage.getItem("rm_mark");const c=await codigoCorto(todo);io.value=c;
+  const ok=()=>{try{localStorage.setItem("rm_mark",String(Date.now()))}catch(e){}msg("📋 Copiado ("+c.length.toLocaleString("es-MX")+" caracteres"+(todo?", partida completa":", solo cambios")+"). Pégalo en el otro dispositivo con 📋 PEGAR AVANCE.")};
+  try{await navigator.clipboard.writeText(c);ok()}catch(e){const d=$("#pio").closest("details");if(d)d.open=true;io.select();try{document.execCommand("copy");ok()}catch(x){msg("Selecciona el texto del cuadro y cópialo.")}}};
+ $("#p9").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!/^\s*(RM[01]:|\{)/.test(t)){const d=$("#pio").closest("details");if(d)d.open=true;io.focus();return msg("No pude leer el portapapeles: pega el código en el cuadro y toca IMPORTAR LO MÁS NUEVO.")}io.value=t.trim();$("#p3").click()};
  $("#pfile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let t="";try{t=await f.text()}catch(x){return msg("No pude leer el archivo.")}io.value=t.trim();$("#p3").click()};
- $("#p3").onclick=()=>{let n;try{n=importar(io.value.trim())}catch(e){return msg("El texto no es un código de partida válido. Revisa que lo pegaste completo.")}
+ $("#p3").onclick=async()=>{let n;try{n=importar(await leerCodigo(io.value))}catch(e){return msg("El texto no es un código de partida válido. Revisa que lo pegaste completo.")}
   if(n){msg("Importado. Recargando…");return later(()=>location.reload(),600)}
   msg("Este dispositivo ya tiene igual o más avance que el código.");if(!$("#p5"))$("#p3").insertAdjacentHTML("afterend",'<button class="btn red" id="p5">REEMPLAZAR TODO CON EL CÓDIGO</button>');
-  $("#p5").onclick=()=>modal("Se borrará el avance de este dispositivo y quedará exactamente el del código. ¿Seguro?",()=>{try{importar(io.value.trim(),true);msg("Reemplazado. Recargando…");later(()=>location.reload(),600)}catch(e){msg("El texto no es un código de partida válido.")}},"SÍ, REEMPLAZAR")};
+  $("#p5").onclick=()=>modal("Se borrará el avance de este dispositivo y quedará exactamente el del código. ¿Seguro?",async()=>{try{importar(await leerCodigo(io.value),true);msg("Reemplazado. Recargando…");later(()=>location.reload(),600)}catch(e){msg("El texto no es un código de partida válido.")}},"SÍ, REEMPLAZAR")};
  $("#p4").onclick=async()=>{msg(await bajar("residente-miniatura.html",gameFile(),"text/html")?"Juego descargado. Ábrelo desde tus archivos con el navegador.":"No se descargó.")};
  $("#bk").onclick=back;KEYA=null}
 syncInit();

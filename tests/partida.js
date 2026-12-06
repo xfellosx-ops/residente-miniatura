@@ -20,4 +20,15 @@ const path=require('path'),fs=require('fs'),os=require('os');const {chromium}=re
  r=await B.evaluate(()=>({done:!!G.done["1"],gs:!!GS["PRUEBA-1"],n:G.dia.n}));if(!r.done||!r.gs)fail('el otro dispositivo no recibió el avance '+JSON.stringify(r));if(r.n!==60)fail('la vuelta contó doble o perdió (esperaba 60) '+JSON.stringify(r));
  // abrir el mismo archivo otra vez no cambia nada
  await abrir(B,await A.evaluate(()=>window.__G.exportar()),3);r=await B.evaluate(()=>G.dia.n);if(r!==60)fail('reabrir el archivo sumó otra vez: '+r);
+ // código corto: el primero manda todo; el siguiente, solo lo nuevo (mucho más corto) y se junta igual
+ const C=await dev(),Dd=await dev();
+ await C.evaluate(()=>{for(let i=0;i<400;i++)GS["Q"+i]={b:2,due:Date.now()+864e5,t:Date.now()-5*864e5,last:1};gssave();G.done["2"]=1;gsave()});
+ const full=await C.evaluate(async()=>{const c=await codigoCorto(true);localStorage.setItem("rm_mark",String(Date.now()));return c});
+ await C.evaluate(()=>{GS["NUEVA-1"]={b:0,due:Date.now(),t:Date.now()+1000,last:0};gssave()});
+ const delta=await C.evaluate(()=>codigoCorto(false)),raw=await C.evaluate(()=>window.__G.exportar().length);
+ if(!/^RM[01]:/.test(full)||delta.length*3>full.length)fail('el código de cambios no es corto: '+delta.length+' vs '+full.length);if(full.length*2>raw)fail('el código completo no se comprimió: '+full.length+' vs '+raw);
+ const imp=async(P,c)=>{await P.evaluate(()=>partida(title));await P.evaluate(c=>{document.querySelector('#pio').value=c},c);await P.evaluate(()=>document.querySelector('#p3').click());await P.waitForTimeout(1200);await P.evaluate(()=>{document.querySelectorAll('.modal').forEach(x=>x.parentNode.removeChild(x))})};
+ await imp(Dd,full);await imp(Dd,delta);const rr=await Dd.evaluate(()=>({n:Object.keys(GS).filter(k=>/^Q\d/.test(k)).length,nueva:!!GS["NUEVA-1"],lv:!!G.done["2"]}));
+ if(rr.n!==400||!rr.nueva||!rr.lv)fail('el código corto no trajo todo '+JSON.stringify(rr));
+ const prot=await Dd.evaluate(async d=>{try{importar(await leerCodigo(d),true);return 'reemplazó'}catch(e){return e.message}},delta);if(prot!=='parcial')fail('un código parcial pudo reemplazar todo: '+prot);
  console.log(bad?'PARTIDA FALLA':'PARTIDA PASA');await b.close();process.exit(bad?1:0)})();
