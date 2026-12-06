@@ -61,4 +61,9 @@ const root=path.join(__dirname,'..');
  // 7) Memoria desde la Nefrodex
  await p.evaluate(()=>{__G.nefrodex(()=>{})});if(!await p.$('#bmem'))fail('Nefrodex sin botón MEMORIA');else{await p.click('#bmem');const n=await p.$$('[data-esc]');if(n.length<1)fail('Memoria sin escenas vistas');else{await n[0].click();if(!await p.$('.modal.esc'))fail('Memoria no reproduce')}}
  if(errs.length)fail('errores de página: '+errs.slice(0,3).join(' | '));
+ // la escena tras un fallo corresponde a la pregunta: palabras completas («mpo» no está en «tiempo») y nunca la de otra enfermedad
+ {const m=await p.evaluate(()=>{const lup={subtema:'Nefritis lúpica',tema:'Enfermedades glomerulares',enunciado:'Al mismo tiempo, mujer con anti-ADN y hematuria. ¿Conducta?',opciones:{A:'Micofenolato y esteroide'},clave:'A'};
+  const gen={subtema:'Trastornos del potasio',tema:'Electrolitos',enunciado:'Rabdomiólisis con potasio de 6.8 en poco tiempo',opciones:{A:'Gluconato de calcio'},clave:'A'};
+  const x=escDe(lup),y=escDe(gen);let c=0;Object.values(window.__G.TB).forEach(q=>{const e=escDe(q);if(e&&e.id==='anca'&&/lup/i.test((q.subtema||'')+(q.tema||'')))c++});return{lup:x&&x.id,gen:y&&y.id,cruces:c}});
+  if(m.lup!=='lupus')fail('pregunta de lupus con escena '+m.lup);if(m.gen==='tmp_k')fail('hiperpotasemia genérica con la escena del trimetoprim');if(m.cruces)fail(m.cruces+' preguntas de lupus con escena de ANCA')}
  console.log(bad?'ESCENAS FALLA':'ESCENAS PASA',ids.size,'escenas');await b.close();process.exit(bad?1:0)})();

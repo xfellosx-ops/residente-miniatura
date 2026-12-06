@@ -3038,8 +3038,11 @@ function escLegend(E){const leg=E.leg||(E.leg=escLeg(E.D));px(0,96,160,cx.canvas
  for(const s of leg){const sp=actSpr("ion",s,0),n=IONN[s],w=w3(n);if(x+sp.width+2+w>159)break;stamp(sp,x,97);lbl(n,x+sp.width+1,98,"#f0ecff","none");x+=sp.width+w+6}}
 /* ¿qué escena explica esta pregunta? subtema/tema (3 puntos) y palabras clave en enunciado + opción correcta (2 c/u) */
 const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-function escDe(q){if(!q)return null;const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),txt=nrm((q.enunciado||"")+" "+((q.opciones||{})[q.clave]||"")+" "+(q.exp||""));let best=null,bs=1;
- for(const e of Object.values(escCat())){let s=0;(e.subtemas||[]).forEach(k=>{if(sub.includes(nrm(k)))s+=3});(e.claves||[]).forEach(k=>{if(txt.includes(nrm(k)))s+=2});if(s>bs){bs=s;best=e}}return best}
+/* escena para una pregunta: palabras completas (no fragmentos: «mpo» no es «tiempo»), solo subtema, enunciado y respuesta correcta,
+   y debe coincidir el subtema o la respuesta correcta (una mención en el enunciado no basta) */
+function escDe(q){if(!q)return null;const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),enu=nrm(q.enunciado||""),cor=nrm((q.opciones||{})[q.clave]||"");
+ const has=(k,t)=>new RegExp("(^|[^a-z0-9])"+nrm(k).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+"($|[^a-z0-9])").test(t);let best=null,bs=2;
+ for(const e of Object.values(escCat())){const C=e.claves||[];const ss=(e.subtemas||[]).filter(k=>has(k,sub)).length*4+C.filter(k=>has(k,sub)).length*3,sc=C.filter(k=>has(k,cor)).length*3;if(!ss&&!sc)continue;const s=ss+sc+C.filter(k=>has(k,enu)).length;if(s>bs){bs=s;best=e}}return best}
 function memVista(id){G.mem=G.mem||{};if(!G.mem[id]){G.mem[id]=Date.now();gsave()}}
 let ESC=null;
 /* reproductor: capa modal con su propio lienzo de 160×96; ▶ avanza (o AUTO), ◀ regresa, ↺ repite el paso */
