@@ -87,7 +87,7 @@ LEVELS = [
    "exit": (J, "Don Ezequiel quiere hablar contigo. Tiene una decisión."),
    "card": "Anemia: hierro primero; AEE sin superar Hb 11.5. Bicarbonato si <18. ERC-MBD: fósforo hacia lo normal, evitar hipercalcemia. Quelantes de K para sostener iSRAA."},
   {"name": "Sala de Decisiones", "tiles": "hospital", "vignette": "tfg_declive",
-   "intro": [("Don Ezequiel", "Doctor, no quiero la máquina. Quiero estar en mi casa, con mis nietos."), ("Tú", "Mi papá esperó seis horas en un pasillo; desde entonces corro. …Cuénteme de sus nietos."), (J, "Manejo conservador integral: es un tratamiento, no un abandono.")],
+   "intro": [("Don Ezequiel", "Doctor, no quiero la máquina. Quiero estar en mi casa, con mis nietos."), ("Tú", "Mi papá esperó seis horas en un pasillo; desde entonces corro. …Cuénteme de sus nietos."), ("Don Ezequiel", "Entonces usted sabe lo que es esperar. Siéntese, pues."), (J, "Manejo conservador integral: es un tratamiento, no un abandono.")],
    "npcs": [("Hija de Don Ezequiel", ["¿Si no se dializa lo van a dejar sin atención?", "¿Va a sufrir?"], "pocion"),
             ("Paliativista", ["Tratamos disnea, prurito, náusea y dolor. Y planeamos por adelantado.", "En mayores frágiles con comorbilidad, la diálisis puede no alargar la vida."], "xp", "manejo conservador")],
    "signs": [("Letrero · Dolor en ERC", "Evitar AINE y morfina. Paracetamol; fentanilo o buprenorfina si hace falta opioide."), ("Letrero · Inicio de diálisis", "Por síntomas, no por una cifra de TFG (IDEAL).")],
