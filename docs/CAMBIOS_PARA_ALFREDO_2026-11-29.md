@@ -197,3 +197,9 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **IVJ-13** (cambia opción A): etambutol 3 veces por semana después de cada HD (ATS/CDC/IDSA 2016), no cada 48 h.
 - 34 preguntas del manual IMIN tenían el enunciado partido entre «caso» y «enunciado»; el juego ahora los une.
 - «hipokalemia/hiperkalemia» → «hipopotasemia/hiperpotasemia» en todo el juego.
+
+## 9. Casos para preguntas IMIN (6-dic)
+
+- 196 preguntas del manual IMIN que solo preguntaban un dato ahora tienen viñeta clínica; 9 quedan como «dato» (fuera de la Torre).
+- **AZ10-2** (cambia opción C): la C también se leía como dosis reducida de glucocorticoide; ahora es «Solo pulsos de metilprednisolona, sin prednisona oral».
+- Revisar: AZ11-1/AZ11-10 (TURING: HR 0.22 y 3 dosis de 1 g sin artículo completo); AZ17-6 (200 días vs 6 meses de profilaxis CMV, igualar con TX-CMV-1).
