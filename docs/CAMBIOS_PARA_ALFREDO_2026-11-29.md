@@ -205,3 +205,9 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - Revisar: AZ11-1/AZ11-10 (TURING: HR 0.22 y 3 dosis de 1 g sin artículo completo); AZ17-6 (200 días vs 6 meses de profilaxis CMV, igualar con TX-CMV-1).
 - **AZ5-7**: el caso fija el Qb en 250 mL/min (máximo del catéter); antes «aumentar el Qb» también era defendible.
 - **AZ25-6**: el enunciado nombra la guía ESC/EAS (meta c-LDL <55); KDIGO no usa metas de c-LDL.
+
+## 10. Ronda 9 (6-dic)
+
+- **AZ20-6** (cambia opción E): «Agregar un recambio con 1.5 %» también aumentaba algo la UF; ahora E = «Cambiar a solución de aminoácidos al 1.1 %».
+- **UTC-3** (cambia opción C): la C no era un antibiótico; ahora es ciprofloxacino ajustado si la resistencia local es baja.
+- **AZ5-7**: la explicación aclara que el umbral de fracción de filtración varía según la fuente (20–25 % IMIN; hasta 30 % CCN).
