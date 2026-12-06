@@ -28,6 +28,8 @@ ROSTER = json.loads((root / "data/criaturas.json").read_text(encoding="utf-8"))
 
 import re as _re
 KAL = lambda t: _re.sub(r"([Hh]ip[eo]r?)kalemia", lambda m: m.group(1) + "potasemia", _re.sub(r"([Hh])ipokalemia", r"\1ipopotasemia", t))
+_em = root / "data/escena_map.json"
+ESCMAP = {k: v for k, v in json.loads(_em.read_text(encoding="utf-8")).items() if not k.startswith("_")} if _em.exists() else {}
 _tp = root / "data/tesis.json"
 TESIS = json.loads(_tp.read_text(encoding="utf-8")) if _tp.exists() else {}
 CORR = {k: v for k, v in json.loads((root / "data/correcciones.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
@@ -52,6 +54,7 @@ def level(lvl):
     bank = load(lvl, "q_banco.json", [])
     for q in bank:
         if q.get("id") in TESIS: q["tesis"] = TESIS[q["id"]]
+        if q.get("id") in ESCMAP: q["escena"] = ESCMAP[q["id"]] or ""
         c = CORR.get(q.get("id"))
         if c:
             for f in ("opciones", "explicaciones"): q.setdefault(f, {}).update(c.get(f, {}))
