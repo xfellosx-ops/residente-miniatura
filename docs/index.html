@@ -145,6 +145,8 @@ function fresh(){const f=JSON.parse(JSON.stringify(DEF));if(G.team&&G.team.lengt
 let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.team)return Object.assign(fresh(),s)}catch(e){}return fresh()})();
 /* el equipo es uno solo para todo el juego (la partida de cada nivel guarda solo su avance) */
 if(G.team&&G.team.length){S.team=G.team;S.box=G.box||[]}else if(S.team.length){G.team=S.team;G.box=S.box;gsave()}
+/* una vez: las criaturas que quedaron en reserva en nivel 3 suben al promedio del equipo (antes no había forma de usarlas) */
+if(!G.boxFix&&S.box&&S.box.length&&S.team.length){const av=Math.round(S.team.reduce((x,y)=>x+y.lvl,0)/S.team.length);S.box.forEach(c=>{if(c.lvl<av){c.lvl=av;c.max=30+4*(c.lvl-3);c.hp=c.max}});G.boxFix=1;G.box=S.box;gsave()}
 S.team.forEach(c=>{if(c.hp<1)c.hp=1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));touch(KEY)}catch(e){}if(S.team.length){G.team=S.team;G.box=S.box;gsave()}}
 function mkCrea(id){const c=CREA[id];return{id,lvl:3,xp:0,max:30,hp:30,evo:false}}
@@ -2241,7 +2243,7 @@ function decide(D,cb){const fk="dec:"+D.id;if(!D||!D.options||S.flags[fk]!=null)
 /* ================= zonas ================= */
 function enterZone(zi,keep){OVER=null;S.zone=zi;walkMusic();if(!keep&&zi>0&&S.team.some(c=>c.hp<c.max)){S.team.forEach(c=>c.hp=c.max);setTimeout(()=>toast("💚 Tu equipo descansó al cruzar de zona"),400)}buildMap(zi);if(!keep){S.x=MAP.start[0];S.y=MAP.start[1];S.dir="right"}if(keep&&(!MAP.g[S.y]||MAP.g[S.y][S.x]==="#"||solid(S.x,S.y))){S.x=MAP.start[0];S.y=MAP.start[1]}save();const z=STORY.zones[zi];$("#ttl").textContent=META.id+" · "+z.name.toUpperCase();SCENEZ=zi;MODE=S.flags["in_"+zi]?"dialog":"scene";
  const steps=[];if(!S.flags["in_"+zi]){S.flags["in_"+zi]=1;steps.push(cb=>dialog(z.intro,cb));if(z.decision&&z.decision.when==="enter")steps.push(cb=>decide(z.decision,cb));const cs=z.cutscenes.find(c=>c.trigger==="enter");if(cs)steps.push(cb=>dialog(cs.lines,cb));if(z.escena&&escDef(z.escena))steps.push(cb=>escena(z.escena,cb));
-  (JOIN[zi]||[]).forEach(id=>{if(!S.team.find(c=>c.id===id)&&!S.box.find(c=>c.id===id))steps.push(cb=>{const c=mkCrea(id);if(S.team.length<6)S.team.push(c);else S.box.push(c);save();sfx.lvl();modal('<div class="who">¡NUEVA CRIATURA!</div><b>'+esc(CREA[id].name)+'</b> ('+esc(CREA[id].type)+') se unió a tu equipo.<br><span class="small">'+CREA[id].moves.map(m=>esc(m.name)+": "+esc(m.drug_or_mechanism)).join("<br>")+'</span>',cb)})})}
+  (JOIN[zi]||[]).forEach(id=>{if(!S.team.find(c=>c.id===id)&&!S.box.find(c=>c.id===id))steps.push(cb=>{const c=mkCrea(id);/* llega al nivel promedio del equipo para que sirva */const av=S.team.length?Math.round(S.team.reduce((x,y)=>x+y.lvl,0)/S.team.length):c.lvl;if(av>c.lvl){c.lvl=av;c.max=30+4*(c.lvl-3);c.hp=c.max}const full=S.team.length>=6;if(!full)S.team.push(c);else S.box.push(c);save();sfx.lvl();modal('<div class="who">¡NUEVA CRIATURA!</div><b>'+esc(CREA[id].name)+'</b> ('+esc(CREA[id].type)+') '+(full?'llegó a tu <b>📦 RESERVA</b> (el equipo ya tiene 6). Para usarla: <b>MENÚ → EQUIPO</b>, marca a quién sale y toca la nueva.':'se unió a tu equipo.')+'<br><span class="small">'+CREA[id].moves.map(m=>esc(m.name)+": "+esc(m.drug_or_mechanism)).join("<br>")+'</span>',cb)})})}
  const run=()=>{if(!steps.length)return toWorld();steps.shift()(run)};run()}
 function exitZone(){held=null;const zi=MAP.zi,z=STORY.zones[zi];const cs=z.cutscenes.find(c=>c.trigger==="exit");
  const unlock=STORY.nefrodex.filter((_,i)=>Math.floor(i*STORY.zones.length/STORY.nefrodex.length)===zi);unlock.forEach(n=>{if(!S.nefro.includes(n.title))S.nefro.push(n.title)});save();
@@ -2336,11 +2338,17 @@ function useMove(m){const q=(BAT.risk&&riskQ())||BAT.nextQ||BAT.qsrc();BAT.nextQ
 function foeTurnNoQ(msg,heavy){const a=active();const ph=BAT&&BAT.kind==="boss"?bossPhase():0;const d=Math.round(a.max*(heavy?(ph===4?.5:.35):.2));a.hp=Math.max(0,a.hp-d);save();hud();vib([60,30,60]);
  if(a.hp<=0){sfx.faint();if(!active())return lose();return menuBattle(msg+" "+cName(a)+" se debilitó. Sale "+cName(active())+".")}menuBattle(msg+" −"+d+" PS.")}
 
-function teamMenu(back){let sel=0;const a=active();const draw=()=>{const c=S.team[sel];
- pn.innerHTML='<div class="who">EQUIPO · toca una criatura y luego ENVIAR</div>'+S.team.map((c,i)=>'<button class="opt '+(i===sel?'sel':'')+'" data-i="'+i+'" '+(c.hp<=0?'disabled':'')+'><b>'+(c===a?'★':(i+1))+'</b>'+esc(cName(c))+' · Nv'+c.lvl+' · PS '+c.hp+'/'+c.max+'<br><span class="small">'+esc(CREA[c.id].type)+(c===a?' · EN COMBATE':'')+' — '+esc(CREA[c.id].moves.map(m=>m.name).join(", "))+'</span></button>').join("")+
-  '<div class="row"><button class="btn" id="go">'+(S.team[sel]===a?'YA ESTÁ EN COMBATE':'ENVIAR A '+esc(cName(c)).toUpperCase())+'</button><button class="btn alt" id="bk">ATRÁS</button></div>';
- pn.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});KEYNAV=d=>{sel=(sel+(d==="down"||d==="right"?1:-1)+S.team.length)%S.team.length;draw()};
- const goB=$("#go");KEYA=()=>goB.click();goB.onclick=()=>{KEYNAV=null;const c=S.team[sel];if(c===a||c.hp<=0)return back("");S.team.splice(sel,1);S.team.unshift(c);save();hud();sfx.ok();back("¡Adelante, "+cName(c)+"! Sale en lugar de "+cName(a)+".")};$("#bk").onclick=()=>{KEYNAV=null;back("")}};
+/* EQUIPO (6) + RESERVA: en combate se envía una criatura del equipo; fuera de combate se puede cambiar cualquiera del equipo por una de la reserva */
+function teamMenu(back){let sel=0,rs=-1;const a=active(),inB=MODE==="battle"||!!BAT;const card=(c,ex)=>esc(cName(c))+' · Nv'+c.lvl+' · PS '+c.hp+'/'+c.max+'<br><span class="small">'+esc(CREA[c.id].type)+ex+' — '+esc(CREA[c.id].moves.map(m=>m.name).join(", "))+'</span>';
+ const draw=()=>{const c=S.team[sel],r=rs>=0?S.box[rs]:null;
+  pn.innerHTML='<div class="who">EQUIPO ('+S.team.length+'/6) · toca una criatura'+(inB?' y luego ENVIAR':'')+'</div>'+S.team.map((c,i)=>'<button class="opt '+(i===sel?'sel':'')+'" data-i="'+i+'" '+(inB&&c.hp<=0?'disabled':'')+'><b>'+(c===a?'★':(i+1))+'</b>'+card(c,c===a?' · EN COMBATE':'')+'</button>').join("")+
+  (S.box.length?'<div class="who" style="margin-top:6px">📦 RESERVA ('+S.box.length+')'+(inB?' · se cambia fuera de combate':' · toca una para cambiarla por la del equipo marcada')+'</div>'+S.box.map((c,i)=>'<button class="opt '+(i===rs?'sel':'')+'" data-r="'+i+'" '+(inB?'disabled':'')+'><b>R'+(i+1)+'</b>'+card(c,'')+'</button>').join(""):'')+
+  '<div class="row">'+(r&&!inB?'<button class="btn" id="sw">⇄ '+esc(cName(c)).toUpperCase()+' A RESERVA · '+esc(cName(r)).toUpperCase()+' AL EQUIPO</button>':inB?'<button class="btn" id="go">'+(c===a?'YA ESTÁ EN COMBATE':'ENVIAR A '+esc(cName(c)).toUpperCase())+'</button>':(sel>0?'<button class="btn" id="go">⭐ PONER PRIMERO A '+esc(cName(c)).toUpperCase()+'</button>':''))+'<button class="btn alt" id="bk">ATRÁS</button></div>';
+  pn.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});pn.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rs=+b.dataset.r===rs?-1:+b.dataset.r;draw()});
+  KEYNAV=d=>{sel=(sel+(d==="down"||d==="right"?1:-1)+S.team.length)%S.team.length;draw()};
+  const sw=$("#sw");if(sw){KEYA=()=>sw.click();sw.onclick=()=>{const t=S.team[sel],b=S.box[rs];S.team[sel]=b;S.box[rs]=t;rs=-1;save();hud();sfx.ok();toast("⇄ "+cName(b)+" entra al equipo; "+cName(t)+" pasa a la reserva");draw()}}
+  const goB=$("#go");if(goB){KEYA=()=>goB.click();goB.onclick=()=>{const c=S.team[sel];if(inB){KEYNAV=null;if(c===a||c.hp<=0)return back("");S.team.splice(sel,1);S.team.unshift(c);save();hud();sfx.ok();return back("¡Adelante, "+cName(c)+"! Sale en lugar de "+cName(a)+".")}S.team.splice(sel,1);S.team.unshift(c);sel=0;save();hud();sfx.ok();draw()}}
+  $("#bk").onclick=()=>{KEYNAV=null;back("")}};
  sel=Math.max(0,S.team.indexOf(a));draw()}
 let BAT0=null;
 function winBattle(msg){const b=BAT;BAT0=b;BAT=null;LASTBAT=b;sfx.lvl();music("victory");modal(msg+'<br>Ganaste '+b.xp*b.foes.length+' XP en total.',()=>{if(b.win)b.win();else toWorld()})}
@@ -2478,7 +2486,7 @@ document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpo
 /* aviso pendiente tras recargar (p. ej. al recibir un avance) */
 function avisoPend(){try{const m=sessionStorage.getItem("rm_aviso");if(m){sessionStorage.removeItem("rm_aviso");setTimeout(()=>{sfx.ok();modal(m)},300)}}catch(e){}}
 function title(){avisoPend();MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 195 · 07/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 197 · 07/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row icos"><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
@@ -2690,7 +2698,7 @@ function rboss(r,back){const qs=rbossQs(r),name=r.boss||"Jefe de región";if(qs.
    win:()=>{const b=BAT0,ratio=(b.hits||0)/Math.max(1,b.asked||1),first=!(G.rboss||{})[r.id];G.rboss=G.rboss||{};G.rboss[r.id]={t:Date.now(),ok:b.hits||0,n:b.asked||0};const nef=Math.round(3000*ratio);G.nef=(G.nef||0)+nef;G.fichas=(G.fichas||0)+1;
     if(first)S.team.forEach(c=>addXP(c,Math.max(1,need(c.lvl)-c.xp)));S.team.forEach(c=>c.hp=c.max);
     /* criatura legendaria de la región (regiones.json "legendaria"): se une la primera vez */
-    const lg=r.legendaria&&CREA[r.legendaria]&&!S.team.concat(S.box).some(c=>c.id===r.legendaria)?r.legendaria:null;if(lg){const c=mkCrea(lg);c.lvl=Math.max(c.lvl,...S.team.map(x=>x.lvl));c.max=30+4*(c.lvl-3);c.hp=c.max;if(S.team.length<6)S.team.push(c);else S.box.push(c);G.leg=G.leg||{};G.leg[lg]=Date.now()}
+    const lg=r.legendaria&&CREA[r.legendaria]&&!S.team.concat(S.box).some(c=>c.id===r.legendaria)?r.legendaria:null;if(lg){const c=mkCrea(lg);c.lvl=Math.max(c.lvl,...S.team.map(x=>x.lvl));c.max=30+4*(c.lvl-3);c.hp=c.max;if(S.team.length<6)S.team.push(c);else{S.box.push(c);setTimeout(()=>toast("👑 "+cName(c)+" llegó a tu 📦 RESERVA: MENÚ → EQUIPO para usarla"),1800)}G.leg=G.leg||{};G.leg[lg]=Date.now()}
     save();gsave();logros();
     dialog([[name,r.outro||"Entendiste el mecanismo. Te dejo pasar."],["Dr. J.","+"+nef.toLocaleString("es-MX")+" nefronas y 🎫 ficha de revivir"+(first?". Tu equipo sube un nivel.":".")]],()=>lg?modal('<div class="who">✨ CRIATURA LEGENDARIA</div><b>'+esc(CREA[lg].name)+'</b> se unió '+(S.team.some(c=>c.id===lg)?'a tu equipo':'a tu caja')+'.',()=>mapa(back)):mapa(back))}}))}
 /* mapa de regiones: elegir nivel recarga la página con ese nivel */
