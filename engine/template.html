@@ -2305,7 +2305,7 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
  if(ctx.length){const last=ctx[ctx.length-1],prev=ctx.slice(0,-1);h+='<div class="box case'+(words(last).length>45?' long':'')+'">'+(prev.length?'<details'+(q.serie_id&&!SESSER.has(q.serie_id)?' open':'')+'><summary class="small">▸ Caso previo (tócalo para verlo)</summary><span class="small">'+prev.map(esc).join("<br>")+'</span></details><div class="small" style="margin:4px 0 2px;border-top:1px dashed currentColor;padding-top:3px"><b>▼ AHORA</b></div>':'')+esc(last)+'</div>'}
  if(q.serie_id)SESSER.add(q.serie_id);
  if(timer)h+='<div class="row" style="align-items:center;margin:3px 0"><span id="tmn" style="font-weight:bold;min-width:52px">⏱ '+timer+' s</span><div class="bar" style="flex:1"><i id="tm" style="width:100%"></i></div></div>';
- const gen=!!o2.gen&&!vf&&!timer&&!q.serie_id&&(isRecall(q)||(q.peso||0)>=70)&&(GENC++%3===0);
+ const gen=!!o2.gen&&!vf&&!timer&&(esSuelta(q)||q.orden===1)&&(isRecall(q)||(q.peso||0)>=70)&&(GENC++%3===0);
  h+='<div class="q" data-id="'+esc(q.id)+'">'+esc(q.enunciado)+'</div>'+(o2.noconf?'':'<div class="row" id="dz"><button class="btn alt chip" id="sabe">✔ LO SÉ</button><button class="btn alt chip" id="dudo">? ADIVINO</button><span class="small">'+((G.flags||{}).dz?'opcional, ANTES de responder':'Opcional, ANTES de responder: ADIVINO la trae antes aunque aciertes; LO SÉ mide tu calibración. Sin marcar no cuenta para la calibración.')+'</span></div>')+(gen?'<button class="btn big alt" id="gen">🧠 PIENSA TU RESPUESTA · TOCA PARA VER OPCIONES</button><div id="ops" hidden>':'<div id="ops">')+(vf?'<div class="grid2">':'')+L.map((k,i)=>'<button class="opt" data-l="'+k+'"><b>'+(vf?(i+1):k)+'</b>'+esc(opts[k])+'</button>').join("")+(vf?'</div>':'')+'</div>';
  pn.innerHTML=h;pn.scrollTop=0;say(q.enunciado);if(!o2.noconf){G.flags=G.flags||{};G.flags.dz=1}let over=false,left=timer||0;let sel=-1;let t0=performance.now();
  const nW=words(ctx.slice(-1).join(" ")+" "+q.enunciado+" "+Object.values(opts).join(" ")).length;
@@ -2595,10 +2595,10 @@ function guardia(back,temas,label){held=null;MODE="dialog";clearAll();music("puz
  let JT=null;if(!temas&&qs.length>=10&&!lowA()){const have=new Set(qs.map(q=>q.id)),T=Object.values(temaStats()).filter(t=>t.seen>=3).sort((x,y)=>x.ok/x.seen-y.ok/y.seen);
   /* las recordadas de examen vienen en series: el jefe es la serie completa (2–4 preguntas) del tema más débil, que no esté vencida en el futuro */
   for(const t of T){const c=Object.values(TB).filter(q=>q.tema_id==t.id&&isRecall(q)&&!q.vf&&(!q.serie_id||q.orden===1)&&!have.has(q.id)&&!(GS[q.id]&&GS[q.id].due>Date.now()));if(c.length){const h=pick(c);JT=(h.serie_id?tSeries(h.serie_id):[h]).filter(q=>!have.has(q.id)).slice(0,4);break}}
-  if(JT&&JT.length){while(qs.length&&qs.length+JT.length>20&&!qs[qs.length-1].serie_id)qs.pop();qs.push(...JT)}else JT=null}
+  if(JT&&JT.length){/* hace sitio quitando del final preguntas sueltas o series completas (nunca una serie a medias) */while(qs.length>8&&qs.length+JT.length>20){const l=qs[qs.length-1];if(esSuelta(l)){qs.pop();continue}const sid=l.serie_id;for(let i=qs.length-1;i>=0;i--)if(qs[i].serie_id===sid)qs.splice(i,1)}qs.push(...JT)}else JT=null}
  /* 🚨 a media guardia: la cama 10 es una interconsulta urgente (pregunta suelta, no de serie), con bono */
  /* «suelta» = su serie tiene una sola pregunta (en el banco todas llevan serie_id) */
- const sola=q=>!q.serie_id||tSeries(q.serie_id).length<=1;let IC=!temas&&qs.length>=12?qs.slice(8,12).find(q=>sola(q)&&!(JT||[]).includes(q)):null;
+ const sola=esSuelta;let IC=!temas&&qs.length>=12?qs.slice(8,12).find(q=>sola(q)&&!(JT||[]).includes(q)):null;
  if(!IC&&!temas&&qs.length>=12){const have=new Set(qs.map(q=>q.id)),c=Object.values(TB).filter(q=>sola(q)&&!q.vf&&!have.has(q.id)&&!(GS[q.id]&&GS[q.id].due>Date.now()));if(c.length){IC=pick(c);qs.splice(9,0,IC);/* conserva el tamaño: sale la última cama que no es del jefe */for(let i=qs.length-1;i>9;i--){if(!(JT||[]).includes(qs[i])){qs.splice(i,1);break}}}}
  const N=qs.length,t0=Date.now();
  const run=pred=>runList(qs,(q,k,list,again)=>(q===IC&&!again?("🚨 INTERCONSULTA URGENTE · cama "+(k+1)+"/"+N+" · "+(q.tema||"").slice(0,22)):JT&&JT.includes(q)&&!again?("👑 JEFE DE TURNO "+(JT.indexOf(q)+1)+"/"+JT.length+" · tu tema más débil: "+(q.tema||"").slice(0,26)):(label||"⚔ GUARDIA")+" · "+(again?"🔁 reingreso":"🛏 cama "+(k+1)+"/"+N)+" · "+(q.tema||"").slice(0,24)),R=>{const min=Math.max(1,(Date.now()-t0)/6e4);sfx.lvl();
@@ -2757,6 +2757,8 @@ function mapa(back){duck(0);window._TS=null;MODE="dialog";clearAll();music("map"
  $("#bk").onclick=back;$("#bk2").onclick=back;KEYA=back}
 /* ================= Torre del Consejo: 300 preguntas mezcladas de todos los niveles ================= */
 const TKEY="rm_torre";
+/* en el banco toda pregunta trae serie_id, aun las sueltas: «suelta» = su serie tiene una sola pregunta */
+let SERN=null;function esSuelta(q){if(!q||!q.serie_id)return true;if(!SERN){SERN={};Object.values(TB).forEach(x=>{if(x.serie_id)SERN[x.serie_id]=(SERN[x.serie_id]||0)+1})}return (SERN[q.serie_id]||1)<=1}
 function tSeries(id){return Object.values(TB).filter(q=>q.serie_id===id).sort((a,b)=>a.orden-b.orden)}
 function tLoad(){try{return JSON.parse(localStorage.getItem(TKEY))||{}}catch(e){return {}}}
 function tSave(o){try{localStorage.setItem(TKEY,JSON.stringify(o));touch(TKEY)}catch(e){}}

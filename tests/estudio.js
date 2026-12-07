@@ -20,9 +20,9 @@ const path=require('path');const {chromium}=require('playwright');
  const st=await p.evaluate(()=>({gs:gsIds().length,dia:G.dia.n,ec:gsIds().filter(i=>GS[i].ec).length,cal:Object.keys(G.cal||{}).length}));if(st.gs<20||st.dia<20)fail('no alimentó el repaso global '+JSON.stringify(st));
  if(!st.ec)fail('el error con SEGURO no quedó como error confiado');if(!st.cal)fail('sin calibración por tema');
  // 👑 jefe de turno: la segunda guardia (ya con temas vistos) termina con una serie recordada de examen del tema más débil
- {await clr();await p.evaluate(()=>{G.lowUntil=0;gsave();guardia(title)});if(await p.$('[data-pr]'))await p.click('[data-pr="14"]');let jt=false,ic=false,g=0;
-  while(await live()&&g<70){const w=await p.textContent('#pn');if(/JEFE DE TURNO/.test(w))jt=true;if(/INTERCONSULTA URGENTE/.test(w))ic=true;await answer(true);g++}
-  if(!jt)fail('la guardia no mostró el 👑 JEFE DE TURNO');if(!ic)fail('la guardia no mostró la 🚨 INTERCONSULTA URGENTE');if(!/Jefe de turno/.test(await p.textContent('#pn')))fail('sin resultado del jefe de turno');await clr()}
+ {await clr();await p.evaluate(()=>{G.lowUntil=0;gsave();guardia(title)});if(await p.$('[data-pr]'))await p.click('[data-pr="14"]');let jt=false,ic=false,gen=0,g=0;
+  while(await live()&&g<70){const w=await p.textContent('#pn');if(/JEFE DE TURNO/.test(w))jt=true;if(/INTERCONSULTA URGENTE/.test(w))ic=true;if(await p.$('#gen'))gen++;await answer(true);g++}
+  if(!jt)fail('la guardia no mostró el 👑 JEFE DE TURNO');if(!ic)fail('la guardia no mostró la 🚨 INTERCONSULTA URGENTE');if(!gen)fail('la guardia nunca ocultó las opciones (🧠 PIENSA TU RESPUESTA)');const camas=await p.evaluate(()=>(document.querySelector('#pn').textContent.match(/(\d+)\/(\d+) pacientes/)||[])[2]);if(camas&&+camas>21)fail('la guardia creció a '+camas+' camas');if(!/Jefe de turno/.test(await p.textContent('#pn')))fail('sin resultado del jefe de turno');await clr()}
  // sin marcar confianza: un error no cuenta como error confiado ni entra a la calibración
  {const ec0=await p.evaluate(()=>gsIds().filter(i=>GS[i].ec).length);await p.evaluate(()=>casoDia(title));if(await live()){await answer(false,'nada');const ec1=await p.evaluate(()=>gsIds().filter(i=>GS[i].ec).length);if(ec1!==ec0)fail('sin marcar contó como error confiado')}await clr();await p.evaluate(()=>{G.cdd=null;gsave()})}
  // DUDÉ: acierto con duda no sube de caja y vuelve pronto
