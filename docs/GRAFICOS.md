@@ -123,3 +123,10 @@ python3 build.py --pwa      # actualiza la app instalable en docs/
 - **Glomérulo por zona** (`glomVar`): «bowman» (cápsula parietal gruesa y lago de filtrado azul claro), «podo» (pies podocitarios en peine con diafragma de hendidura), «col4» (colágeno IV en malla y semilunas), elegidos por palabras del nombre.
 - **Bolsas**: solo se rellena lo que toca un tramo corto (<4 casillas) del camino; los carriles paralelos se conservan (pasillos de 2).
 - Suelos con detalle cada ~3 casillas; la Sonda rota sus tres efectos; el rótulo de contexto entra en el zoom aunque haya que alejarse un poco.
+
+## Ronda 15
+- **Escenas sin dos escalas de píxel**: el lienzo ya no se amplía. El acercamiento es una **lupa**: la escena queda 1:1 y el actor clave aparece completo, ampliado con detalle propio (`sprX2`, Scale2x/EPX), en un recuadro con su nombre, al lado que no tapa al actor ni a los rótulos del paso. El actor con acento también usa `sprX2`. Los fondos de escena llevan una capa media de fibras y células de fondo de bajo contraste (`fondoDepth`).
+- **Cuevas distintas por nombre** (`SCENE2`, `LOOKTH`, `caveVar`): «ruinas/hematoxilina» (violeta, columnas rotas), «océano/mar» (agua, membranas y LIC/LEC, lagos), «pantano/sedimento» (lodo, burbujas, charcos de edema), «valle/mantenimiento» (estratos verde ocre). **Intersticio viral** (`tub:viral`, `viralOver`): células con núcleo en ojo de búho (CMV) y en vidrio esmerilado (BK).
+- **Laboratorio** con hito según el nivel: centrífuga, microscopio, cristales o citómetro.
+- **Combate**: el fondo de entrenadores y salvajes sigue el escenario de la zona (`LOOKBG`); cuadro de golpe aplastado y teñido de rojo, cuadro de ataque con brillo del color del tipo (`tintSpr`).
+- Detalle de suelo visible cada ~3 casillas con el color real del suelo (y marcas de uso en el piso del hospital).
