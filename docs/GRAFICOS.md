@@ -130,3 +130,10 @@ python3 build.py --pwa      # actualiza la app instalable en docs/
 - **Laboratorio** con hito según el nivel: centrífuga, microscopio, cristales o citómetro.
 - **Combate**: el fondo de entrenadores y salvajes sigue el escenario de la zona (`LOOKBG`); cuadro de golpe aplastado y teñido de rojo, cuadro de ataque con brillo del color del tipo (`tintSpr`).
 - Detalle de suelo visible cada ~3 casillas con el color real del suelo (y marcas de uso en el piso del hospital).
+
+## Ronda 16
+- **Lupa sin solapes**: se coloca antes que los rótulos, en el lugar que menos tapa (actor, rótulos del paso y del fondo, otros actores; también esquinas); para `escLabels` es zona prohibida (los rótulos se mueven arriba/abajo o a los lados) y el actor ampliado no repite su nombre fuera ni dentro si la escena ya lo nombra. `E._lab`/`E._lens` registran lo dibujado; un script recorre las 23 escenas paso a paso y comprueba 0 solapes y 0 duplicados.
+- **Escenarios**: `urotelio` (lámina propia, células intermedias y en paraguas binucleadas con bacterias adheridas, luz vesical con orina turbia; hito `uroG`), `tub:inflam` (intersticio enrojecido con edema y neutrófilos, cilindros leucocitarios en la luz), `tub:crist` (cristales de oxalato y ácido úrico en la luz). Laboratorio: su equipo (centrífuga, citómetro, cristales o microscopio) va en el primer encuadre y se usa con A (objeto de estudio `equipo`).
+- **Reposo de criaturas en 4 cuadros** (`idleFam`): el engrane/red/virus gira, pergamino y cilindros ondean, bacilos mueven los flagelos, la gota tiembla, las células pulsan, las moléculas vibran.
+- **Jefes**: primer plano propio por arena (asas con depósitos, capilar peritubular, epitelio, cristales, andamio y líneas, urotelio) y rugido de entrada en 2 cuadros con ondas y temblor.
+- Fondo de escena «vaso» con eritrocitos de fondo de bajo contraste y núcleos endoteliales que abultan en la pared.
