@@ -103,7 +103,7 @@ details.mas{margin:6px 0}details.mas>summary.btn{display:block;width:100%;text-a
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, FINAL=__FINAL__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -2328,13 +2328,13 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(vis)+'</div>'+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],nMine))+'</div>':showP?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clipS(perla,nPer))+'</div>':'');
   const more=[];if(vis!==main)more.push(esc(main));if(mine&&clipS(ex[l],nMine)!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||clipS(perla,nPer)!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
-  const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
+  if(imgDe(q))e+='<div id="qimg"></div>';const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
   pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false};
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
-  const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
+  pintaImg(q,$("#qimg"));const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
  /* confianza ANTES de ver la respuesta: «✔ LO SÉ» o «? ADIVINO» (opcionales) antes de tocar la opción */
  /* tres estados: sin marcar (no cuenta para calibración ni como error confiado), LO SÉ (1) o ADIVINO (0) */
  let guess=false,sure=false;const dch=$("#dudo"),sch=$("#sabe");const paint=()=>{if(dch){dch.classList.toggle("on",guess);dch.textContent=guess?"? ADIVINO ✓":"? ADIVINO"}if(sch)sch.classList.toggle("on",sure)};
@@ -2524,6 +2524,18 @@ document.querySelectorAll(".dpad button").forEach(b=>{const d=b.dataset.d;b.onpo
 /* ================= título ================= */
 /* aviso pendiente tras recargar (p. ej. al recibir un avance) */
 function avisoPend(){try{const m=sessionStorage.getItem("rm_aviso");if(m){sessionStorage.removeItem("rm_aviso");setTimeout(()=>{sfx.ok();modal(m)},300)}}catch(e){}}
+/* ===== IMÁGENES DE ESTUDIO: paquete PERSONAL que el usuario carga desde su dispositivo (figuras de sus libros).
+   No viajan en el juego ni en el repositorio (derechos de autor y peso): se guardan en IndexedDB de ese dispositivo.
+   data/imagenes_map.json dice qué figura acompaña a cada pregunta {id: {f: archivo, pie, src}}; una figura puede servir a varias. ===== */
+const IDBI={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((ok,ko)=>{try{const r=indexedDB.open("rm_img",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>{this.db=r.result;ok(r.result)};r.onerror=()=>ko(r.error)}catch(e){ko(e)}})},
+ put(k,v){return this.open().then(db=>new Promise((ok,ko)=>{const t=db.transaction("f","readwrite");t.objectStore("f").put(v,k);t.oncomplete=ok;t.onerror=()=>ko(t.error)}))},
+ get(k){return this.open().then(db=>new Promise(ok=>{const r=db.transaction("f").objectStore("f").get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})).catch(()=>null)},
+ count(){return this.open().then(db=>new Promise(ok=>{const r=db.transaction("f").objectStore("f").count();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(0)})).catch(()=>0)}};
+function imgDe(q){return q&&IMGMAP[q.id]||null}
+/* muestra la figura (si este dispositivo tiene el paquete) dentro del contenedor dado */
+function pintaImg(q,el){const m=imgDe(q);if(!m||!el)return;IDBI.get(m.f).then(b=>{if(!b||!el.isConnected)return;const u=URL.createObjectURL(b);
+ el.innerHTML='<details class="box small" open><summary>📷 Imagen de referencia</summary><img src="'+u+'" alt="" style="max-width:100%;image-rendering:auto;display:block;margin:4px auto">'+(m.pie?'<div class="small">'+esc(m.pie)+'</div>':'')+(m.src?'<div class="small" style="opacity:.7">Fuente: '+esc(m.src)+' (uso personal)</div>':'')+'</details>'})}
+async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name,f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}
 function title(){avisoPend();MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
  pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión __BUILD__</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
@@ -2911,7 +2923,7 @@ function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).len
   (SYNC.col?'<div class="row"><button class="btn" id="p0">☁ SINCRONIZAR AHORA</button></div>':'')+
   '<div class="who">PASAR A OTRO DISPOSITIVO</div><div class="small"><b>Lo más fácil:</b> aquí toca 📋 COPIAR MI AVANCE y mándatelo por WhatsApp o Notas; en el otro, cópialo y toca 📋 PEGAR AVANCE. Solo viaja lo que cambió desde la última vez, comprimido. Se junta lo mejor de los dos.</div><div class="row"><button class="btn big" id="p8">📋 COPIAR MI AVANCE</button><button class="btn big alt" id="p9">📋 PEGAR AVANCE</button></div><div class="row small"><label><input type="checkbox" id="ptodo"> mandar TODO (si el otro dispositivo no recibió el código anterior)</label></div><div class="small">O con archivo:</div><div class="row"><button class="btn big" id="p6">📤 ENVIAR MI PARTIDA</button></div><div class="row"><button class="btn big alt" id="p7">📥 ABRIR PARTIDA RECIBIDA</button><input type="file" id="pfile" accept=".json,application/json,text/plain" hidden></div>'+
   '<details class="small"><summary>▸ Otras formas (código o archivo)</summary><div class="row"><button class="btn alt" id="p1">COPIAR CÓDIGO</button><button class="btn alt" id="p2">GUARDAR ARCHIVO</button></div><textarea id="pio" spellcheck="false" placeholder="Pega aquí el código de tu otra partida" style="width:100%;height:70px;font:12px monospace;margin-top:6px"></textarea><div class="row"><button class="btn alt" id="p3">IMPORTAR LO MÁS NUEVO</button></div></details>'+
-  '<div class="who" style="margin-top:6px">JUGAR SIN CONEXIÓN</div><div class="small">Descarga el juego en un archivo y ábrelo con tu navegador. Ahí no hay nube: usa el código para traer y llevar tu avance.</div><div class="row"><button class="btn alt" id="p4">⬇ DESCARGAR JUEGO</button><button class="btn" id="bk">ATRÁS</button></div><div class="small" id="pmsg"></div>';
+  '<div class="who" style="margin-top:6px">📷 IMÁGENES DE ESTUDIO</div><div class="small">Tu paquete personal de figuras (las que extrajiste de tus libros). Se guardan solo en este dispositivo. Elige todos los archivos .webp de la carpeta.</div><div class="row"><button class="btn alt" id="pimg">📷 CARGAR IMÁGENES</button><input type="file" id="pimgf" accept="image/*" multiple hidden></div><div class="who" style="margin-top:6px">JUGAR SIN CONEXIÓN</div><div class="small">Descarga el juego en un archivo y ábrelo con tu navegador. Ahí no hay nube: usa el código para traer y llevar tu avance.</div><div class="row"><button class="btn alt" id="p4">⬇ DESCARGAR JUEGO</button><button class="btn" id="bk">ATRÁS</button></div><div class="small" id="pmsg"></div>';
  const msg=m=>{$("#pmsg").textContent=m},io=$("#pio");
  if($("#p0"))$("#p0").onclick=async()=>{try{await syncPull()}catch(e){}await syncPush()};
  $("#p1").onclick=()=>{G.bk=Date.now();gsave();io.value=exportar();try{navigator.clipboard.writeText(io.value).then(()=>msg("Código copiado. Pégalo en PARTIDA del otro dispositivo."),()=>{io.select();msg("Selecciona y copia el texto.")})}catch(e){io.select();msg("Selecciona y copia el texto.")}};
@@ -2922,6 +2934,7 @@ function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).len
   msg(await bajar(nm,data,"application/json")?"Archivo guardado en Descargas. Mándalo al otro dispositivo y ábrelo con ABRIR PARTIDA.":"No se pudo guardar.")};
  /* abrir: elige el archivo recibido y se junta con lo de aquí */
  $("#p7").onclick=()=>$("#pfile").click();
+ $("#pimg").onclick=()=>$("#pimgf").click();$("#pimgf").onchange=e=>{const fs=[...(e.target.files||[])];if(fs.length)cargarImgs(fs,msg)};
  $("#p8").onclick=async()=>{G.bk=Date.now();gsave();const todo=$("#ptodo").checked||!localStorage.getItem("rm_mark");const c=await codigoCorto(todo);io.value=c;
   const ok=()=>{try{localStorage.setItem("rm_mark",String(Date.now()))}catch(e){}msg("📋 Copiado ("+c.length.toLocaleString("es-MX")+" caracteres"+(todo?", partida completa":", solo cambios")+"). Pégalo en el otro dispositivo con 📋 PEGAR AVANCE.")};
   try{await navigator.clipboard.writeText(c);ok()}catch(e){const d=$("#pio").closest("details");if(d)d.open=true;io.select();try{document.execCommand("copy");ok()}catch(x){msg("Selecciona el texto del cuadro y cópialo.")}}};

@@ -36,6 +36,8 @@ CORR = {k: v for k, v in json.loads((root / "data/correcciones.json").read_text(
 ARCO = json.loads((root / "data/arco.json").read_text(encoding="utf-8"))
 # final del juego (texto de victoria/derrota del examen y epílogo), en data/arco.json["_final"]
 FINAL = ARCO.get("_final", {})
+_im = root / "data/imagenes_map.json"
+IMGMAP = {k: v for k, v in json.loads(_im.read_text(encoding="utf-8")).items() if not k.startswith("_")} if _im.exists() else {}
 def load(lvl, name, default):
     f = lvl / name
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else default
@@ -72,8 +74,29 @@ def level(lvl):
 
 dump = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 PWA_HEAD = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2b1420"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
+_el = root / "data/imagenes_elegidas.json"
+ELEG = json.loads(_el.read_text(encoding="utf-8")) if _el.exists() else {}
+CONC = {k: v for k, v in json.loads((root / "data/imagenes_conceptos.json").read_text(encoding="utf-8")).items() if not k.startswith("_")} if (root / "data/imagenes_conceptos.json").exists() else {}
+def _n(t):
+    import unicodedata
+    return unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+def asignar_imagenes(levels):
+    """figura de concepto → todas las preguntas cuyo subtema/enunciado/respuesta lo nombran (gana el subtema)"""
+    if not ELEG: return
+    for L in levels:
+        qs = list(L.get("bank") or []) + [q for q in (L.get("q2") or {}).values() if isinstance(q, dict)] if isinstance(L.get("q2"), dict) else list(L.get("bank") or [])
+        for q in qs:
+            if not isinstance(q, dict) or q.get("id") in IMGMAP: continue
+            sub, enu = _n(q.get("subtema")) + " " + _n(q.get("tema")), _n(q.get("enunciado")) + " " + _n((q.get("opciones") or {}).get(q.get("clave"), ""))
+            best, bs = None, 0
+            for c, d in CONC.items():
+                if c not in ELEG: continue
+                sc = sum(3 for k in d["es"] if _n(k) in sub) + sum(1 for k in d["es"] if _n(k) in enu)
+                if sc > bs: best, bs = c, sc
+            if best: IMGMAP[q["id"]] = ELEG[best] if isinstance(ELEG[best], dict) else ELEG[best][0]
 def write(levels, title, names, pwa=False):
-    out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__FINAL__", dump(FINAL))
+    asignar_imagenes(levels)
+    out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP))
     out = KAL(out)  # hipopotasemia/hiperpotasemia en todo el contenido
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)
