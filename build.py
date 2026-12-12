@@ -80,6 +80,9 @@ CONC = {k: v for k, v in json.loads((root / "data/imagenes_conceptos.json").read
 def _n(t):
     import unicodedata
     return unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+def _hay(k, t):
+    """palabra clave al inicio de palabra ('iga' no entra en 'hígado' ni 'irrigación')"""
+    return _re.search(r"(?<![a-z0-9])" + _re.escape(_n(k).strip()), t) is not None
 def asignar_imagenes(levels):
     """figura de concepto → todas las preguntas cuyo subtema/enunciado/respuesta lo nombran (gana el subtema)"""
     if not ELEG: return
@@ -91,9 +94,11 @@ def asignar_imagenes(levels):
             best, bs = None, 0
             for c, d in CONC.items():
                 if c not in ELEG: continue
-                hs = sum(3 for k in d["es"] if _n(k) in _n(q.get("subtema")))
+                st = _n(q.get("subtema"))
+                if any(_hay(k, st) for k in d.get("no_es", [])): continue
+                hs = sum(3 for k in d["es"] if _hay(k, st))
                 if not hs: continue  # la figura solo se muestra si el tema de la pregunta es ese concepto
-                sc = hs + sum(1 for k in d["es"] if _n(k) in enu)
+                sc = hs + sum(1 for k in d["es"] if _hay(k, enu))
                 if sc > bs: best, bs = c, sc
             if best: IMGMAP[q["id"]] = ELEG[best] if isinstance(ELEG[best], dict) else ELEG[best][0]
 def write(levels, title, names, pwa=False):
