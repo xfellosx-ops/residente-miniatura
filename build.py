@@ -91,7 +91,9 @@ def asignar_imagenes(levels):
             best, bs = None, 0
             for c, d in CONC.items():
                 if c not in ELEG: continue
-                sc = sum(3 for k in d["es"] if _n(k) in sub) + sum(1 for k in d["es"] if _n(k) in enu)
+                hs = sum(3 for k in d["es"] if _n(k) in _n(q.get("subtema")))
+                if not hs: continue  # la figura solo se muestra si el tema de la pregunta es ese concepto
+                sc = hs + sum(1 for k in d["es"] if _n(k) in enu)
                 if sc > bs: best, bs = c, sc
             if best: IMGMAP[q["id"]] = ELEG[best] if isinstance(ELEG[best], dict) else ELEG[best][0]
 def write(levels, title, names, pwa=False):

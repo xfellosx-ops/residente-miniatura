@@ -27,7 +27,7 @@ ANIMAL = ['animal', 'model', 'mouse', 'mice', 'rat ', 'rats', 'opossum', 'rabbit
 
 def puntaje(pie, claves, archivo='', cap=(), no=()):
     p, a = nrm(pie), nrm(archivo)
-    capitulo = a.split('_p')[0] if '_p' in a else a       # p. ej. cap020_iga_nephropathy
+    capitulo = re.split(r'_p\d+', a)[0]                  # p. ej. cap020_iga_nephropathy (corta en _p + número de página)
     sc = sum(5 for k in cap if nrm(k) in capitulo)         # el capítulo es la señal más fuerte
     sp = sum(3 for k in claves if nrm(k) in p)
     if sc == 0 and sp == 0:
@@ -81,7 +81,9 @@ def main():
     elegidas, faltan = {}, []
     for c, d in C.items():
         cand = sorted(((puntaje(f['pie'], d['en'] + d.get('es', []), f['archivo'], d.get('cap', []), d.get('no', [])), f) for f in filas), key=lambda x: -x[0])
-        cand = [f for s, f in cand if s > 0][:a.por]
+        # si hay figuras del capítulo propio del concepto, se elige solo entre ellas
+        del_cap = [(s, f) for s, f in cand if s > 0 and any(nrm(k) in re.split(r'_p\d+', nrm(f['archivo']))[0] for k in d.get('cap', []))]
+        cand = [f for s, f in (del_cap or cand) if s > 0][:a.por]
         if not cand:
             faltan.append(c); continue
         lista = []
