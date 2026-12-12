@@ -41,17 +41,17 @@ def candidatas(q):
 def main():
     dst = Path(sys.argv[1]); dst.mkdir(parents=True, exist_ok=True)
     C = {k: v for k, v in json.load(open(root / "data/imagenes_libres_conceptos.json", encoding="utf-8")).items() if not k.startswith("_")}
-    solo = sys.argv[2:]
+    solo = [a for a in sys.argv[2:] if not a.startswith('--')]
     res = json.load(open(dst / "candidatas.json")) if (dst / "candidatas.json").exists() else {}
     for c, d in C.items():
-        if solo and c not in solo or (c in res and not solo): continue
+        if solo and c not in solo or (c in res and res[c] and not solo): continue
         vistos, lista = set(), []
         for q in d["q"]:
             for x in candidatas(q):
                 if x["titulo"] not in vistos and len(lista) < N:
                     vistos.add(x["titulo"]); lista.append(x)
             time.sleep(0.5)
-        for i, x in enumerate(lista):
+        for i, x in enumerate(lista if '--bajar' in sys.argv else []):
             f = dst / f"{c}_{i}.jpg"
             x["local"] = None
             for k in range(4):

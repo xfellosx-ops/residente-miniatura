@@ -83,24 +83,36 @@ def _n(t):
 def _hay(k, t):
     """palabra clave al inicio de palabra ('iga' no entra en 'hígado' ni 'irrigación')"""
     return _re.search(r"(?<![a-z0-9])" + _re.escape(_n(k).strip()), t) is not None
+_lb = root / "data/imagenes_libres.json"
+LIBRES = {k: v for k, v in json.loads(_lb.read_text(encoding="utf-8")).items() if not k.startswith("_")} if _lb.exists() else {}
+_lc = root / "data/imagenes_libres_conceptos.json"
+CONCL = {k: v for k, v in json.loads(_lc.read_text(encoding="utf-8")).items() if not k.startswith("_")} if _lc.exists() else {}
+def _mejor(q, conc, disp):
+    """concepto cuya palabra clave está en el subtema de la pregunta (obligatorio); desempata el enunciado y la respuesta"""
+    st = _n(q.get("subtema"))
+    enu = _n(q.get("enunciado")) + " " + _n((q.get("opciones") or {}).get(q.get("clave"), ""))
+    best, bs = None, 0
+    for c, d in conc.items():
+        if c not in disp or any(_hay(k, st) for k in d.get("no_es", [])): continue
+        hs = sum(3 for k in d["es"] if _hay(k, st))
+        if not hs: continue
+        sc = hs + sum(1 for k in d["es"] if _hay(k, enu))
+        if sc > bs: best, bs = c, sc
+    return best
 def asignar_imagenes(levels):
-    """figura de concepto → todas las preguntas cuyo subtema/enunciado/respuesta lo nombran (gana el subtema)"""
-    if not ELEG: return
+    """figura del atlas personal y/o imagen libre (Commons) → preguntas cuyo subtema nombra el concepto"""
     for L in levels:
-        qs = list(L.get("bank") or []) + [q for q in (L.get("q2") or {}).values() if isinstance(q, dict)] if isinstance(L.get("q2"), dict) else list(L.get("bank") or [])
+        qs = list(L.get("bank") or []) + ([q for q in L["q2"].values() if isinstance(q, dict)] if isinstance(L.get("q2"), dict) else [])
         for q in qs:
-            if not isinstance(q, dict) or q.get("id") in IMGMAP: continue
-            sub, enu = _n(q.get("subtema")) + " " + _n(q.get("tema")), _n(q.get("enunciado")) + " " + _n((q.get("opciones") or {}).get(q.get("clave"), ""))
-            best, bs = None, 0
-            for c, d in CONC.items():
-                if c not in ELEG: continue
-                st = _n(q.get("subtema"))
-                if any(_hay(k, st) for k in d.get("no_es", [])): continue
-                hs = sum(3 for k in d["es"] if _hay(k, st))
-                if not hs: continue  # la figura solo se muestra si el tema de la pregunta es ese concepto
-                sc = hs + sum(1 for k in d["es"] if _hay(k, enu))
-                if sc > bs: best, bs = c, sc
-            if best: IMGMAP[q["id"]] = ELEG[best] if isinstance(ELEG[best], dict) else ELEG[best][0]
+            if not isinstance(q, dict) or not q.get("id"): continue
+            m = dict(IMGMAP.get(q["id"]) or {})
+            if not m and ELEG:
+                c = _mejor(q, CONC, ELEG)
+                if c: m = dict(ELEG[c] if isinstance(ELEG[c], dict) else ELEG[c][0])
+            if LIBRES:
+                c = _mejor(q, CONCL, LIBRES)
+                if c: m["libre"] = LIBRES[c]
+            if m: IMGMAP[q["id"]] = m
 def write(levels, title, names, pwa=False):
     asignar_imagenes(levels)
     out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP))
@@ -108,6 +120,7 @@ def write(levels, title, names, pwa=False):
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)
     for n in names: (root / "dist" / n).write_text(out, encoding="utf-8")
+    copiar_img(root / "dist")
     print("dist/" + " y dist/".join(names), len(out), "bytes,", len(levels), "nivel(es)")
 
 def png(size):
@@ -128,12 +141,22 @@ def png(size):
     ch = lambda k, d: struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d) & 0xffffffff)
     return b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)) + ch(b"IDAT", zlib.compress(rows, 9)) + ch(b"IEND", b"")
 
+def copiar_img(dest):
+    """imágenes libres (Commons, con licencia CC/dominio público) junto a la página: dest/img/"""
+    import shutil
+    src = root / "data/img_libres"
+    if not src.exists(): return
+    (dest / "img").mkdir(parents=True, exist_ok=True)
+    for f in src.glob("*.webp"):
+        t = dest / "img" / f.name
+        if not t.exists() or t.stat().st_size != f.stat().st_size: shutil.copy2(f, t)
 def pwa_site(out):
     """Sitio estático instalable en docs/ (GitHub Pages, rama + carpeta /docs): juego + manifest + service worker + iconos."""
     import hashlib
     site = root / "docs"
     (site / "index.html").write_text(out, encoding="utf-8")
     (site / ".nojekyll").write_text("")
+    copiar_img(site)
     for s in (192, 512): (site / f"icon-{s}.png").write_bytes(png(s))
     (site / "manifest.webmanifest").write_text(json.dumps({"name": "El Residente Miniatura", "short_name": "Residente", "lang": "es-MX", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
         "background_color": "#2b2a33", "theme_color": "#2b1420", "icons": [{"src": f"icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": "any maskable"} for s in (192, 512)]}, ensure_ascii=False, indent=1), encoding="utf-8")
