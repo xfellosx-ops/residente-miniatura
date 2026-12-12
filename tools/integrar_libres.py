@@ -11,13 +11,15 @@ CON = json.load(open(root / "data/imagenes_libres_conceptos.json", encoding="utf
 out = root / "data/img_libres"; out.mkdir(parents=True, exist_ok=True)
 jp = root / "data/imagenes_libres.json"
 L = json.load(open(jp, encoding="utf-8")) if jp.exists() else {"_doc": "Imágenes libres de Wikimedia Commons (CC/dominio público) por concepto; se muestran con autor, licencia y enlace."}
+falla = []
 for c, e in sel.items():
     x = C[c][e["i"]]
+    if c in L and (out / f"{c}.webp").exists(): continue
     f = D / f"{c}_{e['i']}.jpg"
-    url = x["thumb"]
-    if "/thumb/" not in url and (x.get("w") or 9999) > 480:
+    url = x["thumb"].split("?")[0]
+    if "/thumb/" not in url and (x.get("w") or 9999) > 500:
         a, b = url.split("/commons/", 1); n = b.rsplit("/", 1)[1]
-        url = f"{a}/commons/thumb/{b}/480px-{n}" + (".png" if n.lower().endswith((".tif", ".tiff")) else "")
+        url = f"{a}/commons/thumb/{b}/500px-{n}" + (".png" if n.lower().endswith((".tif", ".tiff")) else "")
     if not f.exists():
         for k in range(6):
             try:
@@ -25,10 +27,13 @@ for c, e in sel.items():
             except Exception as err:
                 time.sleep(30 * (k + 1) if "429" in str(err) else 3)
         time.sleep(2)
+    if not f.exists():
+        falla.append(c); print("sin descargar:", c, url, flush=True); continue
     im = Image.open(f).convert("RGB")
     if im.width > 480: im = im.resize((480, round(im.height * 480 / im.width)))
     im.save(out / f"{c}.webp", "WEBP", quality=72, method=6)
     autor = re.sub(r"\s*\(talk\)|\s*\(Talk\)", "", x["autor"] or "Autor en Commons").strip()[:60]
+    json.dump(L, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     L[c] = {"u": f"img/{c}.webp", "m": CON[c]["m"], "pie": e["pie"], "autor": autor, "lic": x["licencia"], "link": x["pagina"]}
 json.dump(L, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(len(L) - 1, "imágenes libres;", round(sum(f.stat().st_size for f in out.glob("*.webp")) / 1e3), "kB")
+print("fallaron:", falla); print(len(L) - 1, "imágenes libres;", round(sum(f.stat().st_size for f in out.glob("*.webp")) / 1e3), "kB")
