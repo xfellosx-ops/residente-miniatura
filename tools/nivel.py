@@ -5,6 +5,9 @@ Uso: python3 tools/nivel.py            (regenera todos los niveles con spec)"""
 import json, pathlib, importlib.util, sys
 ROOT = pathlib.Path(__file__).parent.parent
 BANK = json.loads((ROOT / "data/bank.json").read_text(encoding="utf-8"))
+# preguntas nuevas escritas para el juego (mismo esquema que bank.json): se reparten igual que las del banco
+_bj = ROOT / "data/bank_juego.json"
+if _bj.exists(): BANK += json.loads(_bj.read_text(encoding="utf-8"))
 PAL = {"hospital": ["#E0F8F0", "#88C8B0", "#3A7868", "#102820"], "playa": ["#FFF4D6", "#F2C27A", "#B5651D", "#4A2508"],
        "pantano": ["#E8D8F0", "#A080C0", "#583878", "#201030"], "bosque": ["#E0F8D0", "#88C070", "#346856", "#081820"],
        "rio": ["#F8D8D8", "#E07070", "#982828", "#380808"], "delta": ["#FCE4EC", "#F48FB1", "#AD1457", "#3A0418"],

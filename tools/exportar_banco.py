@@ -5,6 +5,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 import re as _re
 B = json.loads((root / "data/bank.json").read_text(encoding="utf-8"))
+if (root / "data/bank_juego.json").exists(): B += json.loads((root / "data/bank_juego.json").read_text(encoding="utf-8"))
 CORR = {k: v for k, v in json.loads((root / "data/correcciones.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 TP = root / "data/tesis.json"; TESIS = json.loads(TP.read_text(encoding="utf-8")) if TP.exists() else {}
 KAL = lambda t: _re.sub(r"([Hh]ip[eo]r?)kalemia", lambda m: m.group(1) + "potasemia", _re.sub(r"([Hh])ipokalemia", r"\1ipopotasemia", t))
