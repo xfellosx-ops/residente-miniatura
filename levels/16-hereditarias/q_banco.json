@@ -2901,6 +2901,122 @@
   "tipo_item": "nueva"
  },
  {
+  "id": "BC-ZEB-1",
+  "serie_id": "BC-ZEB",
+  "orden": 1,
+  "tema": "Enfermedades hereditarias del riñón",
+  "subtema": "Fabry: fenocopia por hidroxicloroquina",
+  "dificultad": "dificil",
+  "caso": "Mujer de 42 años con LES de 12 años de evolución, tratada sin interrupción con hidroxicloroquina 400 mg/día y micofenolato. Proteinuria 1.8 g/día, creatinina 0.9 mg/dL, C3 y C4 normales, anti-DNA negativo. Biopsia: nefritis lúpica clase V; en microscopía electrónica, escasas inclusiones lamelares concéntricas («cuerpos de cebra») en podocitos y algunos cuerpos curvilíneos. No tiene acroparestesias, angioqueratomas ni córnea verticilata.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la interpretación más probable de las inclusiones lamelares?",
+  "opciones": {
+   "A": "Enfermedad de Fabry clásica no diagnosticada por deficiencia de α-galactosidasa A",
+   "B": "Depósitos subepiteliales de inmunocomplejos de la clase V lúpica",
+   "C": "Fosfolipidosis por hidroxicloroquina que imita a la enfermedad de Fabry",
+   "D": "Toxicidad lisosomal por micofenolato con vacuolización del podocito",
+   "E": "Inclusiones tubulorreticulares inducidas por interferón en el lupus"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Es posible, pero sin manifestaciones sistémicas, con pocas inclusiones y cuerpos curvilíneos lo más probable es el fármaco; Fabry se descarta con GLA.",
+   "B": "Los inmunocomplejos son depósitos electrodensos amorfos, no inclusiones lamelares intracitoplasmáticas.",
+   "C": "Los antimaláricos (anfifílicos catiónicos) inhiben enzimas lisosomales y producen cuerpos de cebra; los cuerpos curvilíneos, el uso prolongado y la ausencia de datos sistémicos de Fabry apoyan la fenocopia.",
+   "D": "El micofenolato no produce fosfolipidosis ni cuerpos de cebra; la vacuolización isométrica es propia de los inhibidores de calcineurina.",
+   "E": "Son estructuras endoteliales en el retículo endoplásmico, no lamelas concéntricas en lisosomas del podocito."
+  },
+  "perla": "Cuerpos de cebra no son exclusivos de Fabry: hidroxicloroquina, amiodarona y otros anfifílicos catiónicos los imitan; confirmar con gen GLA.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally J, Floege J, Tonelli M, Johnson RJ; Elsevier 2023), cap. Enfermedad de Fabry",
+   "Lupus nephritis and hydroxychloroquine-associated zebra bodies: not just in Fabry disease. Kidney Int Rep 2021 (serie de 5 casos; PMC8178476)"
+  ],
+  "origen": [
+   "Banco de casos (dic 2026)"
+  ],
+  "tipo_item": "juego",
+  "sub": "16.c.ii",
+  "tema_id": 16,
+  "obj": "16.o3",
+  "peso": 55
+ },
+ {
+  "id": "BC-ZEB-2",
+  "serie_id": "BC-ZEB",
+  "orden": 2,
+  "tema": "Enfermedades hereditarias del riñón",
+  "subtema": "Fabry: fenocopia por hidroxicloroquina",
+  "dificultad": "moderada",
+  "caso": "",
+  "continuacion": "La paciente pregunta si debe estudiarse para Fabry, porque una tía materna murió joven de infarto cerebral.",
+  "enunciado": "¿Qué estudio aclara mejor el diagnóstico diferencial en ella?",
+  "opciones": {
+   "A": "Secuenciación del gen GLA con medición de lyso-Gb3 en el plasma",
+   "B": "Actividad de α-galactosidasa A en leucocitos como prueba única",
+   "C": "Biopsia de piel con microscopía electrónica en busca de lamelas",
+   "D": "Niveles séricos de hidroxicloroquina para demostrar acumulación",
+   "E": "Repetir la biopsia renal a los tres meses sin suspender el fármaco"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "En mujeres la actividad de α-galactosidasa A puede ser normal por la inactivación del X; la secuenciación de GLA y el lyso-Gb3 confirman o descartan Fabry.",
+   "B": "Útil en varones; en mujeres un resultado normal no excluye Fabry, por lo que no basta como prueba única.",
+   "C": "También mostraría inclusiones si hay fosfolipidosis farmacológica; no distingue la causa.",
+   "D": "Los niveles no diferencian la fenocopia de una enfermedad de Fabry coexistente.",
+   "E": "No aporta información diagnóstica nueva y expone a riesgo innecesario."
+  },
+  "perla": "Mujer con sospecha de Fabry: secuenciar GLA y medir lyso-Gb3; la actividad enzimática normal no la descarta.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally J, Floege J, Tonelli M, Johnson RJ; Elsevier 2023), cap. Enfermedad de Fabry",
+   "Lupus nephritis and hydroxychloroquine-associated zebra bodies: not just in Fabry disease. Kidney Int Rep 2021 (PMC8178476)"
+  ],
+  "origen": [
+   "Banco de casos (dic 2026)"
+  ],
+  "tipo_item": "juego",
+  "sub": "16.c.ii",
+  "tema_id": 16,
+  "obj": "16.o3",
+  "peso": 55
+ },
+ {
+  "id": "BC-FAB-1",
+  "serie_id": "BC-FAB",
+  "orden": 1,
+  "tema": "Enfermedades hereditarias del riñón",
+  "subtema": "Fabry: trasplante renal",
+  "dificultad": "moderada",
+  "caso": "Hombre de 41 años con enfermedad de Fabry clásica (variante truncante de GLA), en hemodiálisis desde hace 2 años y en terapia de reemplazo enzimático con agalsidasa beta. Tiene hipertrofia ventricular izquierda con realce tardío inferolateral en la RM cardiaca y un AIT a los 36 años. Su esposa, compatible, desea donarle un riñón.",
+  "continuacion": "",
+  "enunciado": "¿Qué afirmación sobre el trasplante en este paciente es correcta?",
+  "opciones": {
+   "A": "La enfermedad recurre en el injerto y suele causar su pérdida en los primeros cinco años",
+   "B": "Debe suspenderse la terapia enzimática porque el riñón sano corrige el defecto",
+   "C": "El trasplante está contraindicado mientras persista la hipertrofia ventricular",
+   "D": "Injerto similar a otras causas; dominan los eventos cardiacos y cerebrovasculares",
+   "E": "La principal complicación postrasplante es el rechazo por anticuerpos contra Gb3"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Puede haber depósitos leves de Gb3 de origen del receptor, pero sin pérdida clínica del injerto.",
+   "B": "El injerto no corrige la deficiencia sistémica; corazón y cerebro siguen expuestos, así que la terapia continúa.",
+   "C": "La miocardiopatía obliga a evaluación cardiológica cuidadosa, pero no contraindica el trasplante.",
+   "D": "La supervivencia del injerto es similar a la de otras nefropatías; la morbimortalidad postrasplante depende sobre todo de cardiopatía, arritmias e ictus, por lo que se mantiene la terapia específica.",
+   "E": "No existe un rechazo específico dirigido contra Gb3; el riesgo inmunológico es el habitual."
+  },
+  "perla": "Fabry trasplantado: el injerto va bien; la muerte y las complicaciones son cardiacas y cerebrovasculares. Mantener terapia específica.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally J, Floege J, Tonelli M, Johnson RJ; Elsevier 2023), cap. Enfermedad de Fabry"
+  ],
+  "origen": [
+   "Banco de casos (dic 2026)"
+  ],
+  "tipo_item": "juego",
+  "sub": "16.c.ii",
+  "tema_id": 16,
+  "obj": "16.o3",
+  "peso": 55
+ },
+ {
   "id": "ACB-1",
   "serie_id": "ACB",
   "orden": 1,

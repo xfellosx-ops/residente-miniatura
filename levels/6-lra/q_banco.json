@@ -6212,6 +6212,84 @@
   "tipo_item": "nueva"
  },
  {
+  "id": "BC-CRS-1",
+  "serie_id": "BC-CRS",
+  "orden": 1,
+  "tema": "Daño renal agudo",
+  "subtema": "LRA: corrección por sobrecarga hídrica",
+  "dificultad": "moderada",
+  "caso": "Hombre de 70 kg con infarto agudo de miocardio y choque cardiogénico, 72 h en la UCI. Creatinina basal 1.0 mg/dL; hoy 2.4 mg/dL. Balance hídrico acumulado de +4.2 L. Diuresis de 0.4 mL/kg/h en las últimas 14 horas.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la creatinina corregida por el balance hídrico?",
+  "opciones": {
+   "A": "2.64 mg/dL",
+   "B": "2.16 mg/dL",
+   "C": "2.40 mg/dL",
+   "D": "3.12 mg/dL",
+   "E": "2.88 mg/dL"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Cr corregida = Cr × [1 + balance/(0.6 × peso)] = 2.4 × [1 + 4.2/42] = 2.4 × 1.1 = 2.64 mg/dL.",
+   "B": "Resulta de restar en lugar de sumar el efecto de dilución.",
+   "C": "Es la medida sin corregir; la sobrecarga diluye la creatinina.",
+   "D": "Corresponde a usar el agua corporal de 42 L como 14 L, un error de cálculo.",
+   "E": "Resulta de corregir con el doble del balance acumulado."
+  },
+  "perla": "Cr corregida = Cr medida × [1 + balance acumulado / (0.6 × peso)]; la sobrecarga subestima la LRA.",
+  "referencias": [
+   "Macedo E et al. Fluid accumulation, recognition and staging of acute kidney injury in critically-ill patients. Crit Care 2010;14:R82 (método vigente)",
+   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally J, Floege J, Tonelli M, Johnson RJ; Elsevier 2023), cap. Lesión renal aguda"
+  ],
+  "origen": [
+   "Banco de casos (dic 2026)"
+  ],
+  "tipo_item": "juego",
+  "sub": "6.0",
+  "tema_id": 6,
+  "obj": "6.o1",
+  "peso": 55
+ },
+ {
+  "id": "BC-CRS-2",
+  "serie_id": "BC-CRS",
+  "orden": 2,
+  "tema": "Daño renal agudo",
+  "subtema": "LRA: corrección por sobrecarga hídrica",
+  "dificultad": "moderada",
+  "caso": "",
+  "continuacion": "El intensivista pide clasificar la lesión con el criterio histórico.",
+  "enunciado": "Con la creatinina corregida y la diuresis, ¿en qué categoría de RIFLE se clasifica?",
+  "opciones": {
+   "A": "Riesgo: creatinina 1.5 veces la basal u oliguria de 6 horas",
+   "B": "Falla: creatinina tres veces la basal u oliguria de 24 horas",
+   "C": "Pérdida: falla renal persistente durante más de cuatro semanas",
+   "D": "Terminal: falla renal persistente durante más de tres meses",
+   "E": "Lesión: creatinina dos veces la basal u oliguria de 12 horas"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Risk requiere 1.5 veces; el paciente ya supera el doble de la basal.",
+   "B": "Failure exige ≥3 veces la basal, Cr ≥4 con ascenso agudo, o anuria 12 h.",
+   "C": "Loss es un desenlace temporal, no aplica a las 72 h.",
+   "D": "ESKD es un desenlace crónico, no aplica a este momento.",
+   "E": "Injury: creatinina ≥2 veces la basal (2.64), caída de TFG >50% o diuresis <0.5 mL/kg/h por 12 h. Equivale a KDIGO estadio 2."
+  },
+  "perla": "RIFLE: Risk ×1.5, Injury ×2, Failure ×3; Loss >4 semanas y ESKD >3 meses son desenlaces.",
+  "referencias": [
+   "Bellomo R et al. Acute renal failure – definition, outcome measures... the ADQI group (RIFLE). Crit Care 2004;8:R204–R212 (clasificación parteaguas)",
+   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally J, Floege J, Tonelli M, Johnson RJ; Elsevier 2023), cap. Lesión renal aguda"
+  ],
+  "origen": [
+   "Banco de casos (dic 2026)"
+  ],
+  "tipo_item": "juego",
+  "sub": "6.0",
+  "tema_id": 6,
+  "obj": "6.o1",
+  "peso": 55
+ },
+ {
   "id": "SEA-4",
   "serie_id": "SEA",
   "orden": 4,

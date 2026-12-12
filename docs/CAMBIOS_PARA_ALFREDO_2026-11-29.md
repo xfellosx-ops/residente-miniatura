@@ -220,3 +220,8 @@ Datos que el redactor no pudo confirmar en una fuente primaria (revísalos tú):
 3. Consenso internacional de DMPT 2024 sobre iSGLT2 y duración del periodo temprano (TXJ-LP-1, LP-2).
 4. Umbral de "AMR probable" de Banff 2022 (TXJ-AMR-1) y grados de TCMR (TXJ-TCMR).
 5. Títulos objetivo en ABO incompatible (≈1:8–1:16; varían por centro).
+
+## 12. Banco de casos que mandaste (12 dic 2026)
+De ~377 ítems, ~332 ya estaban en el banco y se omitieron; 29 preguntas nuevas en 16 series (ids `BC-…`, peso 55, por debajo de las recordadas) quedaron en `data/bank_juego.json`.
+Tu archivo trae datos viejos que NO se copiaron (nuestro banco ya tiene el vigente): DP 56–58 % en IMSS (hoy 46 %), tolvaptán con TFGe ≥30 (KDIGO 2025: ≥25), proteína en DP 1.2–1.3 g/kg (KDOQI 2020: 1.0–1.2), meta de proteinuria en IgA >1 g/d (KDIGO 2025: <0.5 g/d), tamizaje de BK solo el primer año (hoy hasta 24 meses).
+Pendientes para revisar: HTN-ALD-1 (actualizar a Endocrine Society 2025: tamizar a todo hipertenso, sin suspender la mayoría de fármacos), ANE-1/ANE-2 (umbrales de hierro de KDIGO 2026 de anemia), y la velocidad de corrección en hipernatremia aguda hospitalaria.
