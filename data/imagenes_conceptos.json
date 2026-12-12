@@ -1,42 +1,621 @@
 {
- "_nota": "Conceptos con imagen. 'es': palabras en el subtema/enunciado/respuesta de la pregunta (español). 'en': palabras en el pie de figura del libro (inglés o español). tools/elegir_imagenes.py elige en la PC de Alfredo la mejor figura por concepto y escribe imagenes_elegidas.json {concepto: {f, pie, src}}; build.py asigna esa figura a todas las preguntas del concepto. Las figuras no van al repositorio.",
- "membranosa": {"es": ["membranosa"], "en": ["membranous", "pla2r", "spikes", "subepithelial deposit"]},
- "lupus_iv": {"es": ["nefritis lupica", "nefritis lúpica", "lupus"], "en": ["lupus nephritis", "wire loop", "class iv", "full house"]},
- "iga": {"es": ["nefropatia por iga", "nefropatía por iga", "iga"], "en": ["iga nephropathy", "mesangial iga", "iga deposits"]},
- "vasculitis_iga": {"es": ["vasculitis por iga", "schonlein", "schönlein"], "en": ["iga vasculitis", "henoch"]},
- "anca": {"es": ["anca", "pauciinmune", "poliangeitis", "poliangeítis"], "en": ["anca", "pauci-immune", "granulomatosis with polyangiitis", "microscopic polyangiitis"]},
- "semiluna": {"es": ["semiluna", "rapidamente progresiva", "rápidamente progresiva"], "en": ["crescent", "cellular crescent", "fibrocellular crescent"]},
- "anti_mbg": {"es": ["anti-mbg", "goodpasture", "membrana basal glomerular"], "en": ["anti-gbm", "linear igg", "goodpasture"]},
- "gefs": {"es": ["gefs", "glomeruloesclerosis focal", "segmentaria"], "en": ["focal segmental glomerulosclerosis", "fsgs", "segmental sclerosis"]},
- "colapsante": {"es": ["colapsante", "apol1", "vih"], "en": ["collapsing"]},
- "cambios_minimos": {"es": ["cambios minimos", "cambios mínimos"], "en": ["minimal change", "foot process effacement"]},
- "c3": {"es": ["glomerulopatia c3", "glomerulopatía c3", "c3g", "depositos densos", "depósitos densos"], "en": ["c3 glomerulopathy", "dense deposit", "c3 glomerulonephritis"]},
- "mpgn": {"es": ["membranoproliferativa"], "en": ["membranoproliferative", "double contour", "tram track"]},
- "posinfecciosa": {"es": ["posinfecciosa", "postinfecciosa", "postestreptoc"], "en": ["postinfectious", "post-infectious", "hump"]},
- "diabetica": {"es": ["nefropatia diabetica", "nefropatía diabética", "enfermedad renal diabetica", "enfermedad renal diabética", "kimmelstiel"], "en": ["diabetic", "kimmelstiel", "nodular glomerulosclerosis"]},
- "amiloide": {"es": ["amiloid"], "en": ["amyloid", "congo red", "apple-green"]},
- "mieloma_cilindros": {"es": ["cilindros de mieloma", "nefropatia por cilindros", "nefropatía por cilindros", "mieloma"], "en": ["cast nephropathy", "myeloma cast", "light chain cast"]},
- "depositos_cadenas": {"es": ["cadenas ligeras", "mgrs", "gammapatia", "gammapatía", "randall"], "en": ["light chain deposition", "monoclonal immunoglobulin deposition", "mgrs"]},
- "crioglobulinemia": {"es": ["crioglobulin"], "en": ["cryoglobulin"]},
- "fibrilar": {"es": ["fibrilar", "inmunotactoide"], "en": ["fibrillary", "immunotactoid", "dnajb9"]},
- "mat": {"es": ["microangiopatia", "microangiopatía", "shua", "shu atipico", "shu atípico", "ptt", "mat "], "en": ["thrombotic microangiopathy", "fibrin thrombi", "mucoid intimal"]},
- "hta_maligna": {"es": ["hipertension maligna", "hipertensión maligna", "nefroesclerosis"], "en": ["malignant hypertension", "onion skin", "arteriolosclerosis", "hyaline arteriolosclerosis"]},
- "nta": {"es": ["necrosis tubular", "lesion tubular aguda", "lesión tubular aguda"], "en": ["acute tubular injury", "acute tubular necrosis"]},
- "nti": {"es": ["nefritis intersticial", "nefritis tubulointersticial"], "en": ["interstitial nephritis", "tubulointerstitial nephritis"]},
- "pielonefritis": {"es": ["pielonefritis"], "en": ["pyelonephritis", "neutrophil cast", "leukocyte cast"]},
- "oxalato": {"es": ["oxalato", "hiperoxaluria"], "en": ["oxalate"]},
- "fosfato": {"es": ["nefropatia por fosfato", "nefropatía por fosfato", "nefrocalcinosis"], "en": ["phosphate nephropathy", "nephrocalcinosis"]},
- "urato": {"es": ["urato", "acido urico", "ácido úrico", "lisis tumoral"], "en": ["urate", "uric acid"]},
- "rabdo": {"es": ["rabdomiolisis", "rabdomiólisis", "mioglobin"], "en": ["myoglobin", "rhabdomyolysis", "pigment"]},
- "bk": {"es": ["poliomavirus", "virus bk", "nefropatia por bk", "nefropatía por bk"], "en": ["polyomavirus", "bk virus", "sv40"]},
- "cmv": {"es": ["citomegalovirus", "cmv"], "en": ["cytomegalovirus", "owl eye"]},
- "rechazo_celular": {"es": ["rechazo celular", "rechazo mediado por celulas", "rechazo mediado por células", "tubulitis"], "en": ["t cell-mediated rejection", "tubulitis", "tcmr", "acute cellular rejection"]},
- "rechazo_humoral": {"es": ["rechazo mediado por anticuerpos", "rechazo humoral", "c4d", "glomerulitis", "capilaritis"], "en": ["antibody-mediated rejection", "c4d", "peritubular capillaritis", "transplant glomerulopathy"]},
- "icn_toxicidad": {"es": ["toxicidad por inhibidor", "nefrotoxicidad por", "inhibidores de calcineurina", "tacrolimus"], "en": ["calcineurin inhibitor toxicity", "isometric vacuolization", "arteriolar hyalinosis"]},
- "alport": {"es": ["alport", "membrana basal delgada", "col4a"], "en": ["alport", "thin basement membrane", "basket-weave", "basket weave"]},
- "fabry": {"es": ["fabry"], "en": ["fabry", "zebra bod", "myelin"]},
- "poliquistosis": {"es": ["poliquist", "erpad", "adpkd"], "en": ["polycystic"]},
- "hidronefrosis": {"es": ["hidronefrosis", "obstruccion", "obstrucción", "uropatia obstructiva"], "en": ["hydronephrosis", "obstruct"]},
- "nefronoptisis": {"es": ["nefronoptisis", "adtkd", "uromodulina"], "en": ["nephronophthisis", "medullary cystic", "uromodulin"]},
- "sedimento_eritrocitos": {"es": ["dismorfi", "cilindros eritrocitarios", "acantocito"], "en": ["dysmorphic", "red cell cast", "red blood cell cast", "acanthocyte"]}
+ "_nota": "Conceptos con imagen. 'es': palabras en el subtema/enunciado/respuesta de la pregunta (español). 'en': palabras en el pie de figura del libro (inglés o español). tools/elegir_imagenes.py elige en la PC de Alfredo la mejor figura por concepto y escribe imagenes_elegidas.json {concepto: {f, pie, src}}; build.py asigna esa figura a todas las preguntas del concepto. Las figuras no van al repositorio. 'cap': palabras del capítulo en el nombre del archivo (señal fuerte). 'no': palabras que descartan la figura.",
+ "membranosa": {
+  "es": [
+   "membranosa"
+  ],
+  "en": [
+   "membranous",
+   "pla2r",
+   "spikes",
+   "subepithelial deposit"
+  ],
+  "cap": [
+   "membranous"
+  ]
+ },
+ "lupus_iv": {
+  "es": [
+   "nefritis lupica",
+   "nefritis lúpica",
+   "lupus"
+  ],
+  "en": [
+   "lupus nephritis",
+   "wire loop",
+   "class iv",
+   "full house"
+  ],
+  "cap": [
+   "lupus"
+  ]
+ },
+ "iga": {
+  "es": [
+   "nefropatia por iga",
+   "nefropatía por iga",
+   "iga"
+  ],
+  "en": [
+   "iga nephropathy",
+   "mesangial iga",
+   "iga deposits"
+  ],
+  "cap": [
+   "iga_nephropathy"
+  ]
+ },
+ "vasculitis_iga": {
+  "es": [
+   "vasculitis por iga",
+   "schonlein",
+   "schönlein"
+  ],
+  "en": [
+   "iga vasculitis",
+   "henoch"
+  ],
+  "cap": [
+   "henoch",
+   "iga_vasculitis",
+   "schonlein"
+  ]
+ },
+ "anca": {
+  "es": [
+   "anca",
+   "pauciinmune",
+   "poliangeitis",
+   "poliangeítis"
+  ],
+  "en": [
+   "anca",
+   "pauci-immune",
+   "granulomatosis with polyangiitis",
+   "microscopic polyangiitis"
+  ],
+  "cap": [
+   "anca"
+  ]
+ },
+ "semiluna": {
+  "es": [
+   "semiluna",
+   "rapidamente progresiva",
+   "rápidamente progresiva"
+  ],
+  "en": [
+   "crescent",
+   "cellular crescent",
+   "fibrocellular crescent"
+  ],
+  "cap": [
+   "crescent",
+   "anca",
+   "anti_gbm"
+  ]
+ },
+ "anti_mbg": {
+  "es": [
+   "anti-mbg",
+   "goodpasture",
+   "membrana basal glomerular"
+  ],
+  "en": [
+   "anti-gbm",
+   "linear igg",
+   "goodpasture"
+  ],
+  "cap": [
+   "anti_gbm"
+  ]
+ },
+ "gefs": {
+  "es": [
+   "gefs",
+   "glomeruloesclerosis focal",
+   "segmentaria"
+  ],
+  "en": [
+   "focal segmental glomerulosclerosis",
+   "fsgs",
+   "segmental sclerosis"
+  ],
+  "cap": [
+   "focal_segmental"
+  ]
+ },
+ "colapsante": {
+  "es": [
+   "colapsante",
+   "apol1",
+   "vih"
+  ],
+  "en": [
+   "collapsing"
+  ],
+  "cap": [
+   "collapsing"
+  ]
+ },
+ "cambios_minimos": {
+  "es": [
+   "cambios minimos",
+   "cambios mínimos"
+  ],
+  "en": [
+   "minimal change",
+   "foot process effacement"
+  ],
+  "cap": [
+   "minimal_change"
+  ]
+ },
+ "c3": {
+  "es": [
+   "glomerulopatia c3",
+   "glomerulopatía c3",
+   "c3g",
+   "depositos densos",
+   "depósitos densos"
+  ],
+  "en": [
+   "c3 glomerulopathy",
+   "dense deposit",
+   "c3 glomerulonephritis"
+  ],
+  "cap": [
+   "c3_glomerulo",
+   "dense_deposit"
+  ]
+ },
+ "mpgn": {
+  "es": [
+   "membranoproliferativa"
+  ],
+  "en": [
+   "membranoproliferative",
+   "double contour",
+   "tram track"
+  ],
+  "cap": [
+   "membranoproliferative",
+   "mpgn"
+  ]
+ },
+ "posinfecciosa": {
+  "es": [
+   "posinfecciosa",
+   "postinfecciosa",
+   "postestreptoc"
+  ],
+  "en": [
+   "postinfectious",
+   "post-infectious",
+   "hump"
+  ],
+  "cap": [
+   "postinfectious",
+   "poststreptococcal"
+  ]
+ },
+ "diabetica": {
+  "es": [
+   "nefropatia diabetica",
+   "nefropatía diabética",
+   "enfermedad renal diabetica",
+   "enfermedad renal diabética",
+   "kimmelstiel"
+  ],
+  "en": [
+   "diabetic",
+   "kimmelstiel",
+   "nodular glomerulosclerosis"
+  ],
+  "cap": [
+   "diabetic"
+  ]
+ },
+ "amiloide": {
+  "es": [
+   "amiloid"
+  ],
+  "en": [
+   "amyloid",
+   "congo red",
+   "apple-green"
+  ],
+  "cap": [
+   "amyloid"
+  ]
+ },
+ "mieloma_cilindros": {
+  "es": [
+   "cilindros de mieloma",
+   "nefropatia por cilindros",
+   "nefropatía por cilindros",
+   "mieloma"
+  ],
+  "en": [
+   "cast nephropathy",
+   "myeloma cast",
+   "light chain cast"
+  ],
+  "cap": [
+   "cast_nephropathy",
+   "myeloma"
+  ]
+ },
+ "depositos_cadenas": {
+  "es": [
+   "cadenas ligeras",
+   "mgrs",
+   "gammapatia",
+   "gammapatía",
+   "randall"
+  ],
+  "en": [
+   "light chain deposition",
+   "monoclonal immunoglobulin deposition",
+   "mgrs"
+  ],
+  "cap": [
+   "light_chain_deposition",
+   "monoclonal_immunoglobulin_deposition",
+   "heavy_chain_deposition"
+  ]
+ },
+ "crioglobulinemia": {
+  "es": [
+   "crioglobulin"
+  ],
+  "en": [
+   "cryoglobulin"
+  ],
+  "cap": [
+   "cryoglobulinemic"
+  ]
+ },
+ "fibrilar": {
+  "es": [
+   "fibrilar",
+   "inmunotactoide"
+  ],
+  "en": [
+   "fibrillary",
+   "immunotactoid",
+   "dnajb9"
+  ],
+  "cap": [
+   "fibrillary",
+   "immunotactoid"
+  ]
+ },
+ "mat": {
+  "es": [
+   "microangiopatia",
+   "microangiopatía",
+   "shua",
+   "shu atipico",
+   "shu atípico",
+   "ptt",
+   "mat "
+  ],
+  "en": [
+   "thrombotic microangiopathy",
+   "fibrin thrombi",
+   "mucoid intimal"
+  ],
+  "cap": [
+   "thrombotic_microangiopathy",
+   "hemolytic_uremic"
+  ]
+ },
+ "hta_maligna": {
+  "es": [
+   "hipertension maligna",
+   "hipertensión maligna",
+   "nefroesclerosis"
+  ],
+  "en": [
+   "malignant hypertension",
+   "onion skin",
+   "arteriolosclerosis",
+   "hyaline arteriolosclerosis"
+  ],
+  "cap": [
+   "hypertensi"
+  ]
+ },
+ "nta": {
+  "es": [
+   "necrosis tubular",
+   "lesion tubular aguda",
+   "lesión tubular aguda"
+  ],
+  "en": [
+   "acute tubular injury",
+   "acute tubular necrosis"
+  ],
+  "cap": [
+   "acute_tubular"
+  ]
+ },
+ "nti": {
+  "es": [
+   "nefritis intersticial",
+   "nefritis tubulointersticial"
+  ],
+  "en": [
+   "interstitial nephritis",
+   "tubulointerstitial nephritis"
+  ],
+  "cap": [
+   "interstitial_nephritis"
+  ]
+ },
+ "pielonefritis": {
+  "es": [
+   "pielonefritis"
+  ],
+  "en": [
+   "pyelonephritis",
+   "neutrophil cast",
+   "leukocyte cast"
+  ],
+  "cap": [
+   "pyelonephritis"
+  ]
+ },
+ "oxalato": {
+  "es": [
+   "oxalato",
+   "hiperoxaluria"
+  ],
+  "en": [
+   "oxalate"
+  ],
+  "cap": [
+   "oxalate",
+   "oxalosis"
+  ],
+  "no": [
+   "dihydroxyadenin",
+   "2,8"
+  ]
+ },
+ "fosfato": {
+  "es": [
+   "nefropatia por fosfato",
+   "nefropatía por fosfato",
+   "nefrocalcinosis"
+  ],
+  "en": [
+   "phosphate nephropathy",
+   "nephrocalcinosis"
+  ],
+  "cap": [
+   "phosphate",
+   "nephrocalcinosis"
+  ]
+ },
+ "urato": {
+  "es": [
+   "urato",
+   "acido urico",
+   "ácido úrico",
+   "lisis tumoral"
+  ],
+  "en": [
+   "urate",
+   "uric acid"
+  ],
+  "cap": [
+   "uric",
+   "urate",
+   "gout"
+  ]
+ },
+ "rabdo": {
+  "es": [
+   "rabdomiolisis",
+   "rabdomiólisis",
+   "mioglobin"
+  ],
+  "en": [
+   "myoglobin",
+   "rhabdomyolysis",
+   "pigment"
+  ],
+  "cap": [
+   "myoglobin",
+   "rhabdo",
+   "pigment"
+  ]
+ },
+ "bk": {
+  "es": [
+   "poliomavirus",
+   "virus bk",
+   "nefropatia por bk",
+   "nefropatía por bk"
+  ],
+  "en": [
+   "polyomavirus",
+   "bk virus",
+   "sv40"
+  ],
+  "cap": [
+   "polyomavirus"
+  ],
+  "no": [
+   "jc "
+  ]
+ },
+ "cmv": {
+  "es": [
+   "citomegalovirus",
+   "cmv"
+  ],
+  "en": [
+   "cytomegalovirus",
+   "owl eye"
+  ],
+  "cap": [
+   "cytomegalovirus"
+  ]
+ },
+ "rechazo_celular": {
+  "es": [
+   "rechazo celular",
+   "rechazo mediado por celulas",
+   "rechazo mediado por células",
+   "tubulitis"
+  ],
+  "en": [
+   "t cell-mediated rejection",
+   "tubulitis",
+   "tcmr",
+   "acute cellular rejection"
+  ],
+  "cap": [
+   "t_cell_mediated"
+  ]
+ },
+ "rechazo_humoral": {
+  "es": [
+   "rechazo mediado por anticuerpos",
+   "rechazo humoral",
+   "c4d",
+   "glomerulitis",
+   "capilaritis"
+  ],
+  "en": [
+   "antibody-mediated rejection",
+   "c4d",
+   "peritubular capillaritis",
+   "transplant glomerulopathy"
+  ],
+  "cap": [
+   "antibody_mediated"
+  ]
+ },
+ "icn_toxicidad": {
+  "es": [
+   "toxicidad por inhibidor",
+   "nefrotoxicidad por",
+   "inhibidores de calcineurina",
+   "tacrolimus"
+  ],
+  "en": [
+   "calcineurin inhibitor toxicity",
+   "isometric vacuolization",
+   "arteriolar hyalinosis"
+  ],
+  "cap": [
+   "calcineurin"
+  ]
+ },
+ "alport": {
+  "es": [
+   "alport",
+   "membrana basal delgada",
+   "col4a"
+  ],
+  "en": [
+   "alport",
+   "thin basement membrane",
+   "basket-weave",
+   "basket weave"
+  ],
+  "cap": [
+   "alport"
+  ],
+  "no": [
+   "thin basement membrane nephropathy",
+   "tbmn"
+  ]
+ },
+ "fabry": {
+  "es": [
+   "fabry"
+  ],
+  "en": [
+   "fabry",
+   "zebra bod",
+   "myelin"
+  ],
+  "cap": [
+   "fabry"
+  ]
+ },
+ "poliquistosis": {
+  "es": [
+   "poliquist",
+   "erpad",
+   "adpkd"
+  ],
+  "en": [
+   "polycystic"
+  ],
+  "cap": [
+   "polycystic"
+  ],
+  "no": [
+   "neoplasm",
+   "carcinoma"
+  ]
+ },
+ "hidronefrosis": {
+  "es": [
+   "hidronefrosis",
+   "obstruccion",
+   "obstrucción",
+   "uropatia obstructiva"
+  ],
+  "en": [
+   "hydronephrosis",
+   "obstruct"
+  ],
+  "cap": [
+   "obstructive",
+   "hydronephrosis"
+  ]
+ },
+ "nefronoptisis": {
+  "es": [
+   "nefronoptisis",
+   "adtkd",
+   "uromodulina"
+  ],
+  "en": [
+   "nephronophthisis",
+   "medullary cystic",
+   "uromodulin"
+  ],
+  "cap": [
+   "nephronophthisis",
+   "medullary_cystic",
+   "uromodulin",
+   "autosomal_dominant_tubulo"
+  ]
+ },
+ "sedimento_eritrocitos": {
+  "es": [
+   "dismorfi",
+   "cilindros eritrocitarios",
+   "acantocito"
+  ],
+  "en": [
+   "dysmorphic",
+   "red cell cast",
+   "red blood cell cast",
+   "acanthocyte"
+  ],
+  "cap": [
+   "urinalysis",
+   "urine_sediment",
+   "hematuria"
+  ]
+ }
 }

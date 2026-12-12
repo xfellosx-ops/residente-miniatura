@@ -21,14 +21,22 @@ def nrm(t):
 TECNICA = ['pas', 'silver', 'jones', 'trichrome', 'h&e', 'hematoxylin', 'immunofluorescence', 'electron',
            'congo', 'c4d', 'sv40', 'igg', 'iga', 'c3', 'kappa', 'lambda', 'em ', ' if ']
 
-def puntaje(pie, claves):
-    p = nrm(pie)
-    s = sum(3 for k in claves if nrm(k) in p)
-    if s == 0:
+CONTRASTE = ['in contrast', 'contrast to', 'mimic', 'mistaken', 'differentiated from', 'distinguish', 'misinterpret',
+             'concurrent', 'superimposed', 'differential diagnosis']
+ANIMAL = ['animal', 'model', 'mouse', 'mice', 'rat ', 'rats', 'opossum', 'rabbit', 'dog']
+
+def puntaje(pie, claves, archivo='', cap=(), no=()):
+    p, a = nrm(pie), nrm(archivo)
+    capitulo = a.split('_p')[0] if '_p' in a else a       # p. ej. cap020_iga_nephropathy
+    sc = sum(5 for k in cap if nrm(k) in capitulo)         # el capítulo es la señal más fuerte
+    sp = sum(3 for k in claves if nrm(k) in p)
+    if sc == 0 and sp == 0:
         return 0
-    s += sum(1 for k in TECNICA if k in p)
-    if 'diagram' in p or 'schematic' in p or 'algorithm' in p:
-        s -= 1
+    s = sc + sp + sum(1 for k in TECNICA if k in p)
+    if any(k in p for k in CONTRASTE): s -= 4
+    if any(k in p or k in a for k in ANIMAL): s -= 8
+    if any(nrm(k) in p or nrm(k) in a for k in no): s -= 8
+    if 'diagram' in p or 'schematic' in p or 'algorithm' in p: s -= 1
     return s
 
 def leer_manifiestos(rutas):
@@ -72,7 +80,7 @@ def main():
     out.mkdir(exist_ok=True)
     elegidas, faltan = {}, []
     for c, d in C.items():
-        cand = sorted(((puntaje(f['pie'], d['en'] + d.get('es', [])), f) for f in filas), key=lambda x: -x[0])
+        cand = sorted(((puntaje(f['pie'], d['en'] + d.get('es', []), f['archivo'], d.get('cap', []), d.get('no', [])), f) for f in filas), key=lambda x: -x[0])
         cand = [f for s, f in cand if s > 0][:a.por]
         if not cand:
             faltan.append(c); continue
