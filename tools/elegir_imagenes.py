@@ -61,6 +61,7 @@ def main():
     ap.add_argument('--conceptos', default='imagenes_conceptos.json')
     ap.add_argument('--por', type=int, default=1, help='figuras por concepto (1 = ahorra peso)')
     ap.add_argument('--salida', default='paquete_juego')
+    ap.add_argument('--json', default='imagenes_elegidas.json')
     a = ap.parse_args()
     C = {k: v for k, v in json.load(open(a.conceptos, encoding='utf-8')).items() if not k.startswith('_')}
     filas = leer_manifiestos(a.manifest)
@@ -106,12 +107,12 @@ def main():
             elegidas[c] = lista[0] if a.por == 1 else lista
         else:
             faltan.append(c)
-    json.dump(elegidas, open('imagenes_elegidas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(elegidas, open(a.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     peso = sum(p.stat().st_size for p in out.glob('*')) / 1e6
     print(f'Listo: {len(elegidas)} conceptos con figura ({peso:.1f} MB en {out}/).')
     if faltan:
         print('Sin figura (no apareció en los pies):', ', '.join(faltan))
-    print('Sube imagenes_elegidas.json a Drive y carga la carpeta', out, 'en el juego (PARTIDA → 📷 CARGAR IMÁGENES).')
+    print('Sube', a.json, 'a Drive y carga la carpeta', out, 'en el juego (PARTIDA → 📷 CARGAR IMÁGENES).')
 
 if __name__ == '__main__':
     os.chdir(Path(__file__).resolve().parent)  # con doble clic, trabaja en la carpeta del script
