@@ -5,13 +5,13 @@ Lee el índice de figuras (manifest_general.csv o varios manifest.csv), elige la
 de data/imagenes_conceptos.json (por las palabras del pie de figura), copia solo esas a una carpeta pequeña
 para el juego y escribe imagenes_elegidas.json (lo único que hay que subir a Drive).
 
-Uso (en la carpeta donde están las figuras):
-  python elegir_imagenes.py --manifest manifest_general.csv --figuras . --conceptos imagenes_conceptos.json
+Uso: pon este archivo junto a manifest_general.csv, imagenes_conceptos.json y las figuras
+(sueltas o dentro de un .zip) y dale DOBLE CLIC. O en una terminal:  py elegir_imagenes.py
 Salida:
   paquete_juego/      ← estas imágenes se cargan en el juego: PARTIDA → 📷 CARGAR IMÁGENES (elige todas)
   imagenes_elegidas.json  ← súbelo a Drive (carpeta imagenes nefro); es texto, pesa poco
 """
-import argparse, csv, json, re, shutil, unicodedata
+import argparse, csv, json, re, shutil, unicodedata, zipfile, sys, os
 from pathlib import Path
 
 def nrm(t):
@@ -42,7 +42,7 @@ def leer_manifiestos(rutas):
                 if not arch or (row.get('estado', 'ok').lower() == 'revisar' and not pie):
                     continue
                 filas.append({'archivo': arch, 'pie': ' '.join(pie.split()),
-                              'libro': row.get('libro') or row.get('fuente') or Path(r).parent.name,
+                              'libro': row.get('libro') or row.get('fuente') or (Path(arch).parts[0].replace('figuras_', '') if len(Path(arch).parts) > 1 else Path(r).parent.name),
                               'base': Path(r).parent})
     return filas
 
@@ -57,6 +57,18 @@ def main():
     C = {k: v for k, v in json.load(open(a.conceptos, encoding='utf-8')).items() if not k.startswith('_')}
     filas = leer_manifiestos(a.manifest)
     raiz, out = Path(a.figuras), Path(a.salida)
+    # las figuras pueden seguir dentro de uno o varios .zip: se leen de ahí sin descomprimir todo
+    ZIPS = {}
+    for z in raiz.glob('*.zip'):
+        try:
+            zf = zipfile.ZipFile(z)
+            for n in zf.namelist():
+                if n.lower().endswith(('.webp', '.png', '.jpg', '.jpeg')):
+                    ZIPS.setdefault(Path(n).name, (zf, n))
+        except Exception as e:
+            print('No pude abrir', z, e)
+    if ZIPS:
+        print(f'Figuras dentro de zip: {len(ZIPS)}')
     out.mkdir(exist_ok=True)
     elegidas, faltan = {}, []
     for c, d in C.items():
@@ -66,11 +78,19 @@ def main():
             faltan.append(c); continue
         lista = []
         for f in cand:
-            src = next((p for p in [raiz / f['archivo'], f['base'] / f['archivo']] + list(raiz.rglob(Path(f['archivo']).name)) if p.exists()), None)
-            if not src:
-                continue
-            destino = re.sub(r'[^A-Za-z0-9_.-]', '_', Path(f['archivo']).name)
-            shutil.copy2(src, out / destino)
+            nombre = Path(f['archivo']).name
+            destino = re.sub(r'[^A-Za-z0-9_.-]', '_', nombre)
+            src = next((p for p in [raiz / f['archivo'], f['base'] / f['archivo']] if p.exists()), None)
+            if src:
+                shutil.copy2(src, out / destino)
+            elif nombre in ZIPS:
+                zf, n = ZIPS[nombre]
+                (out / destino).write_bytes(zf.read(n))
+            else:
+                hall = next(iter(raiz.rglob(nombre)), None)
+                if not hall:
+                    continue
+                shutil.copy2(hall, out / destino)
             lista.append({'f': destino, 'pie': f['pie'][:220], 'src': str(f['libro'])[:60]})
         if lista:
             elegidas[c] = lista[0] if a.por == 1 else lista
@@ -84,4 +104,10 @@ def main():
     print('Sube imagenes_elegidas.json a Drive y carga la carpeta', out, 'en el juego (PARTIDA → 📷 CARGAR IMÁGENES).')
 
 if __name__ == '__main__':
-    main()
+    os.chdir(Path(__file__).resolve().parent)  # con doble clic, trabaja en la carpeta del script
+    try:
+        main()
+    except Exception as e:
+        print('ERROR:', e)
+    if len(sys.argv) == 1:
+        input('\nPresiona Enter para cerrar...')
