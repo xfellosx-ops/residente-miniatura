@@ -211,3 +211,12 @@ Revisión contra Comprehensive Clinical Nephrology 7.ª ed., KDIGO vigente (incl
 - **AZ20-6** (cambia opción E): «Agregar un recambio con 1.5 %» también aumentaba algo la UF; ahora E = «Cambiar a solución de aminoácidos al 1.1 %».
 - **UTC-3** (cambia opción C): la C no era un antibiótico; ahora es ciprofloxacino ajustado si la resistencia local es baja.
 - **AZ5-7**: la explicación aclara que el umbral de fracción de filtración varía según la fuente (20–25 % IMIN; hasta 30 % CCN).
+
+## 11. Trasplante renal: 43 preguntas nuevas (12 dic 2026)
+16 casos seriados en `data/bank_juego.json` (ids `TXJ-…`), dirigidos a los objetivos con menos preguntas: inducción (21.o3), mantenimiento (21.o5), farmacología (21.o6), Banff 2022/2024 (21.o8), inmunobiología/HLA (21.a) y ética (21.h). Entran al nivel 21, la guardia, la Torre y tus dos apps.
+Datos que el redactor no pudo confirmar en una fuente primaria (revísalos tú):
+1. Ley General de Salud, arts. 327 y 333 (TXJ-ETI): verificar texto vigente en el DOF (reformas 2024–2026).
+2. Ajuste de timoglobulina por citopenias (TXJ-IND-2), conversión de tacrolimus (Envarsus 80 %, Advagraf 1:1; TXJ-MNT-3) y voriconazol → tacrolimus a 1/3 (TXJ-INT-2): de ficha técnica.
+3. Consenso internacional de DMPT 2024 sobre iSGLT2 y duración del periodo temprano (TXJ-LP-1, LP-2).
+4. Umbral de "AMR probable" de Banff 2022 (TXJ-AMR-1) y grados de TCMR (TXJ-TCMR).
+5. Títulos objetivo en ABO incompatible (≈1:8–1:16; varían por centro).
