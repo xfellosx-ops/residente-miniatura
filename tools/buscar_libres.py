@@ -1,7 +1,7 @@
 """Busca en Wikimedia Commons imágenes con licencia libre para cada concepto de data/imagenes_libres_conceptos.json.
 Guarda hasta N candidatas por concepto (miniatura + metadatos de licencia) en una carpeta de revisión.
 Uso: python3 tools/buscar_libres.py <carpeta_salida> [concepto ...]"""
-import json, re, sys, time, urllib.parse, urllib.request
+import json, re, sys, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 from html import unescape
 root = Path(__file__).resolve().parent.parent
@@ -12,13 +12,15 @@ N = 5
 
 def get(params):
     params.update(format="json")
-    time.sleep(1.5)
+    time.sleep(4)
     for i in range(5):
         try:
             r = urllib.request.urlopen(urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers=UA), timeout=30)
             return json.load(r)
+        except urllib.error.HTTPError as e:
+            ra = e.headers.get("Retry-After"); time.sleep(int(ra) + 1 if ra and ra.isdigit() else 60 * (i + 1)); err = e
         except Exception as e:
-            time.sleep(30 * (i + 1) if '429' in str(e) else 3 * (i + 1)); err = e
+            time.sleep(5 * (i + 1)); err = e
     raise err
 
 def limpio(h):
@@ -26,14 +28,14 @@ def limpio(h):
 
 def candidatas(q):
     d = get({"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 12,
-             "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 480})
+             "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription", "iiextmetadatalanguage": "en"})
     out = []
     for p in sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
         lic = (md.get("LicenseShortName") or {}).get("value", "")
         if not LIBRE.search(lic.strip()) or ii.get("mime") not in ("image/jpeg", "image/png", "image/gif"):
             continue
-        out.append({"titulo": p["title"], "thumb": ii.get("thumburl"), "pagina": ii.get("descriptionurl"), "licencia": lic,
+        out.append({"titulo": p["title"], "thumb": ii.get("url"), "w": ii.get("width"), "pagina": ii.get("descriptionurl"), "licencia": lic,
                     "autor": limpio((md.get("Artist") or {}).get("value"))[:80],
                     "desc": limpio((md.get("ImageDescription") or {}).get("value"))[:300]})
     return out

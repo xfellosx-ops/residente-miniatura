@@ -14,10 +14,14 @@ L = json.load(open(jp, encoding="utf-8")) if jp.exists() else {"_doc": "Imágene
 for c, e in sel.items():
     x = C[c][e["i"]]
     f = D / f"{c}_{e['i']}.jpg"
+    url = x["thumb"]
+    if "/thumb/" not in url and (x.get("w") or 9999) > 480:
+        a, b = url.split("/commons/", 1); n = b.rsplit("/", 1)[1]
+        url = f"{a}/commons/thumb/{b}/480px-{n}" + (".png" if n.lower().endswith((".tif", ".tiff")) else "")
     if not f.exists():
         for k in range(6):
             try:
-                f.write_bytes(urllib.request.urlopen(urllib.request.Request(x["thumb"], headers={"User-Agent": "ResidenteMiniatura/1.0 (juego educativo; uso no comercial)"}), timeout=30).read()); break
+                f.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ResidenteMiniatura/1.0 (juego educativo; uso no comercial)"}), timeout=30).read()); break
             except Exception as err:
                 time.sleep(30 * (k + 1) if "429" in str(err) else 3)
         time.sleep(2)
