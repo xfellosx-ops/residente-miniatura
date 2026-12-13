@@ -35,4 +35,13 @@ await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout
  const r={corto,mitad,largo,lejos:Math.round(lejos),fin,vence,distintas};
  if(corto.m!=='normal'||corto.q||largo.m!=='discreta'||largo.base!=='normal'||!(largo.h>1.9&&largo.h<=2)||!largo.on||largo.g!==0||fin||vence!=='normal'||distintas<3||!(parseInt(mitad)>20&&parseInt(mitad)<90)||lejos<150){console.log('ALARMA 🔇: '+JSON.stringify(r));bad++}
  await p.evaluate(()=>{localStorage.removeItem('rm_almq');localStorage.setItem('rm_almodo','normal')})}
+/* al volver a la pestaña sin tocar nada, el temporizador de inactividad se rearma y la alarma suena */
+{const r=await p.evaluate(async()=>{localStorage.setItem('rm_almodo','normal');localStorage.removeItem('rm_almq');alarmaOff();unlockAudio();userT=Date.now();const il=idleLimit;idleLimit=()=>400;
+ Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,700));const oculta=alertOn;
+ Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,900));const suena=alertOn;alarmaOff();idleLimit=il;poke();return{oculta,suena}});
+ if(r.oculta||!r.suena){console.log('ALARMA: no se rearma al volver visible '+JSON.stringify(r));bad++}}
+/* DISCRETA en un dispositivo sin vibración: campana baja, no silencio */
+{const r=await p.evaluate(()=>{const nv=navigator.vibrate;Object.defineProperty(navigator,'vibrate',{configurable:true,value:undefined});localStorage.setItem('rm_almodo','discreta');userT=Date.now();shieldUntil=0;fireAlert();const g=ALM.g&&ALM.g.gain.value,soft=ALM.soft;alarmaOff();
+ Object.defineProperty(navigator,'vibrate',{configurable:true,value:nv});localStorage.setItem('rm_almodo','normal');return{g,soft}});
+ if(!(r.g>0&&r.g<=.2&&r.soft)){console.log('ALARMA: discreta sin vibración quedó muda o fuerte '+JSON.stringify(r));bad++}}
 console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();
