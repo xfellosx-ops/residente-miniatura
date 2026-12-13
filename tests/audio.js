@@ -57,7 +57,13 @@ const path=require('path');const {chromium}=require('playwright');
   /* alarma 0–20 s con su programador real */
   {const d=await rend(20,()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
    out.alarma={pico:+db(peak(d)).toFixed(1),f1:+db(rms(d,f(0),f(5))).toFixed(1),f2:+db(rms(d,f(5),f(15))).toFixed(1),f3:+db(rms(d,f(15),f(19.5))).toFixed(1),hi:+hi(d).toFixed(2),clics:clicks(d).n}}
-  AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;return out});
+  /* la alarma manda: mezcla caminata (sin apagar) + alarma; pico total y ventaja de la alarma por fase */
+  {const playTr=(name,R)=>{const tr=TR[name],sp=60/tr.bpm/4;MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})};
+   const al=()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)};
+   const mx=await rend(20,()=>{playTr('walk',20);al()}),wo=await rend(20,()=>playTr('walk',20)),ao=await rend(20,al);const f=s=>Math.floor(s*SR);
+   const ph=[[0,5],[5,15],[15,19.5]];out.mezcla={pico:+db(peak(mx)).toFixed(1),ventaja:ph.map(([a,b])=>+(db(rms(ao,f(a),f(b)))-db(rms(wo,f(a),f(b)))).toFixed(1))}}
+  AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;
+  {const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=0}return out});
  const T=(c,m)=>{if(!c)fail(m)};
  for(const k of ['title','walk','walk2','walk3','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
  const gm=['title','walk','walk2','walk3','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
@@ -65,6 +71,8 @@ const path=require('path');const {chromium}=require('playwright');
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
  for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
  T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3]);T(!M.alarma.clics,'clics en la alarma');
+ T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
+ T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
  if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(M,null,1));
  if(errs.length)fail(errs.join(' | '));console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();

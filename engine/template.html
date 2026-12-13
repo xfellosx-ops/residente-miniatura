@@ -305,21 +305,28 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.2,fx:1.4,alarm:1,master:1,respMin:20,respSeg:25};
+const AUD={mus:1.2,fx:1.4,alarm:1,al1:.55,al2:.32,al3:.5,master:1,respMin:20,respSeg:25};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
- const mst=ctx.createGain(),lim=ctx.createDynamicsCompressor();mst.gain.value=AUD.master;lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.1;cmp.connect(mst);mst.connect(lim);lim.connect(ctx.destination);
- MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(ctx.destination);MG.connect(cmp);FG.connect(cmp);
+ const LIM=(th,rel,comp)=>{const l=ctx.createDynamicsCompressor();l.threshold.value=th;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=rel;if(!comp)return l;
+  /* Chrome suma ganancia de compensación (~0.57·|umbral| dB): se quita después para que el techo sea el umbral real */
+  const c=ctx.createGain();c.gain.value=Math.pow(10,-.57*Math.abs(th)/20);l.connect(c);return{connect:n=>c.connect(n),inp:l}};
+ /* limitadores: juego (−2), alarma propio (−3) y uno final común para que la suma nunca pase de −0.5 dBFS */
+ const mst=ctx.createGain(),lim=LIM(-2,.1),alim=LIM(-3,.1,1),fin=LIM(-2.5,.05,1);mst.gain.value=AUD.master;cmp.connect(mst);mst.connect(lim);lim.connect(fin.inp);fin.connect(ctx.destination);
+ MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(alim.inp);alim.connect(fin.inp);MG.connect(cmp);FG.connect(cmp);
  const dl=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter(),wet=ctx.createGain();dl.delayTime.value=.19;fb.gain.value=.25;lp.type="lowpass";lp.frequency.value=2500;wet.gain.value=.16;MG.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(cmp);
  NZ=ctx.createBuffer(1,ctx.sampleRate*.5|0,ctx.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- MG.gain.value=musLevel();FG.gain.value=SND>=1?AUD.fx:0;MUS.g=null;return ctx}
+ MG.gain.value=musLevel();FG.gain.value=fxLevel();MUS.g=null;return ctx}
 function unlockAudio(){try{if(!AC){audioGraph(new (window.AudioContext||window.webkitAudioContext)());sndApply();setInterval(musTick,40)}
   if(AC.state==="suspended"&&!document.hidden)AC.resume()}catch(e){}
  try{if(navigator.wakeLock&&!window._wl)navigator.wakeLock.request("screen").then(l=>{window._wl=l;l.addEventListener("release",()=>{window._wl=null})}).catch(()=>{})}catch(e){}}
 /* nivel de la música = un solo estado: botón de sonido, pregunta en pantalla (DUCK), voz hablando, respiro y pestaña oculta */
-function musLevel(){return SND<2||RESP||HIDE?0:AUD.mus*(DUCK?.3:1)*(SAYING?.4:1)}
-function sndApply(tc){if(MG&&AC){const t=AC.currentTime;MG.gain.setTargetAtTime(musLevel(),t,tc||.12);FG.gain.setTargetAtTime(SND>=1?AUD.fx:0,t,.02)}const b=$("#bSnd");if(b){b.textContent=["🔇","🔉","🔊"][SND];b.title=["Sonido apagado","Solo efectos (sin música)","Música y efectos"][SND]}}
+/* la alarma manda: mientras suena, música en 0 y efectos a 1/4 */
+const almOn=()=>{try{return !!ALM.on}catch(e){return false}};
+function musLevel(){return SND<2||RESP||HIDE||almOn()?0:AUD.mus*(DUCK?.3:1)*(SAYING?.4:1)}
+function fxLevel(){return SND>=1?AUD.fx*(almOn()?.25:1):0}
+function sndApply(tc){if(MG&&AC){const t=AC.currentTime;MG.gain.setTargetAtTime(musLevel(),t,tc||.12);FG.gain.setTargetAtTime(fxLevel(),t,.02)}const b=$("#bSnd");if(b){b.textContent=["🔇","🔉","🔊"][SND];b.title=["Sonido apagado","Solo efectos (sin música)","Música y efectos"][SND]}}
 $("#bSnd").onclick=()=>{unlockAudio();SND=(SND+2)%3;try{localStorage.setItem("rm_snd",SND)}catch(e){}sndApply();const t=document.createElement("div");t.className="toast";t.textContent=["🔇 Sonido apagado","🔉 Solo efectos","🔊 Música y efectos"][SND];document.body.appendChild(t);setTimeout(()=>t.remove(),1400);if(SND)sfx.tick()};sndApply();
 /* pestaña oculta: con el modo narcolepsia el audio NO se suspende (la alarma debe oírse con la pantalla apagada); solo se calla la música */
 document.addEventListener("visibilitychange",()=>{try{if(!AC)return;HIDE=document.hidden?1:0;if(!document.hidden){AC.resume();sndApply();if(ALM.on)alarmPump()}else if(NARCO()&&ALMODO()==="fondo"){sndApply(.05);if(ALM.on)alarmPump()}else{if(ALM.on||alertOn)alarmaOff();clearTimeout(idleT);AC.suspend()}}catch(e){}});
@@ -455,7 +462,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let VOZ=null,SAYU=null;function vozPick(){try{const vs=speechSynthesis.getVoices()||[],by=re=>vs.find(v=>re.test(String(v.lang||"").replace("_","-")));VOZ=by(/^es-MX/i)||by(/^es-US/i)||by(/^es(-|$)/i)||null}catch(e){}}
 try{vozPick();speechSynthesis.addEventListener?speechSynthesis.addEventListener("voiceschanged",vozPick):(speechSynthesis.onvoiceschanged=vozPick)}catch(e){}
 function vozCfg(){let r=1.05,o=true;try{r=+localStorage.getItem("rm_vrate")||1.05;o=localStorage.getItem("rm_vopc")!=="0"}catch(e){}return{r:Math.max(.9,Math.min(1.4,r)),o}}
-function say(t,who){if(!S.voice||!t)return;try{speechSynthesis.cancel();if(!VOZ)vozPick();const u=new SpeechSynthesisUtterance(String(t));SAYU=u;u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=vozCfg().r;
+let SAYT=null;function say(t,who){if(!S.voice||!t)return;SAYT=[t,who];if(almOn()){ALM.voz=SAYT;return}try{speechSynthesis.cancel();if(!VOZ)vozPick();const u=new SpeechSynthesisUtterance(String(t));SAYU=u;u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=vozCfg().r;
  let h=0;if(who&&who!=="Tú")for(const ch of String(who))h=(h*31+ch.charCodeAt(0))|0;u.pitch=h?.85+(Math.abs(h)%7)*.05:1;
  u.onstart=()=>{if(SAYU===u){SAYING=1;sndApply(.1)}};u.onend=u.onerror=()=>{if(SAYU===u){SAYING=0;sndApply(.4)}};speechSynthesis.speak(u)}catch(e){}}
 function sayQ(q,opts){if(!S.voice||!q)return;let t=q.enunciado||"";if(opts&&vozCfg().o)t+=". "+Object.entries(opts).map(([k,v])=>"Opción "+k+": "+v).join(". ");say(t)}
@@ -464,10 +471,13 @@ $("#bVoz").onclick=()=>{S.voice=!S.voice;save();$("#bVoz").textContent=S.voice?"
    >15 s ráfagas de 3 notas de 2.5–3.2 kHz cada ~400 ms + vibración fuerte. Intervalos con ±80 ms al azar (el cerebro no se habitúa).
    Se programa por adelantado en el reloj de audio: con la pestaña oculta los temporizadores se frenan, así que se agenda ~70 s. */
 const ALM={on:0,t0:0,next:0,g:null,iv:0,vt:0};
+/* tono de alarma: ataque 5 ms, meseta (o caída lenta de campana, dc) y final lineal de 30 ms; sin clics y con más energía que toneAt */
+function almT(w,f,d,t,v,g,dc){try{const o=osc(t),a=AC.createGain();o.frequency.setValueAtTime(f,w);a.gain.value=0;a.gain.setValueAtTime(0,w);a.gain.linearRampToValueAtTime(v,w+.005);
+ if(dc)a.gain.setTargetAtTime(v*.3,w+.005,dc);a.gain.setValueAtTime(dc?v*.3:v,w+d-.03);a.gain.linearRampToValueAtTime(0,w+d);o.connect(a);a.connect(outBus(g));o.start(w);o.stop(w+d+.02)}catch(e){}}
 function alarmEv(w,e,g){const j=(Math.random()*2-1)*.08;
- if(e<5){const v=.08+.03*e;[[1319,1],[2637,.3],[3956,.1]].forEach(([f,m])=>toneAt(w,f,1,"sine",v*m,0,g));return 1.2+j}
- if(e<15){const v=.35+.37*(e-5)/10;toneAt(w,1200,.15,"p25",v,0,g);toneAt(w+.18,900,.15,"p25",v,0,g);return .7+j}
- [2500,2850,3200].forEach((f,i)=>toneAt(w+i*.11,f,.09,"p25",.75,0,g));return .4+j}
+ if(e<5){const v=AUD.al1*(1+.06*e);[[1319,1],[2637,.35],[3956,.12]].forEach(([f,m])=>almT(w,f,1,"sine",v*m,g,.35));return 1.2+j}
+ if(e<15){const v=AUD.al2*(1+.3*(e-5)/10);almT(w,1200,.26,"square",v,g);almT(w+.31,900,.26,"square",v,g);return .7+j}
+ [2500,2850,3200].forEach((f,i)=>almT(w+i*.11,f,.1,"square",AUD.al3,g));return .4+j}
 function alarmPump(){if(!ALM.on||!AC)return;const now=AC.currentTime,ahead=document.hidden?70:1.5;if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.next-ALM.t0,ALM.g);
  const e=now-ALM.t0,n=Date.now();if(n-ALM.vt>=(e<15?700:400)-20){ALM.vt=n;vib(e<15?[200,100,200]:[300,60,300,60,300])}}
 /* modo de alarma (rm_almodo): normal = suena solo con el juego en pantalla (si te vas a otra cosa, se apaga y no cuenta);
@@ -475,8 +485,8 @@ function alarmPump(){if(!ALM.on||!AC)return;const now=AC.currentTime,ahead=docum
 const ALMODOS={normal:"🔊 NORMAL",discreta:"📳 DISCRETA",fondo:"🌙 TAMBIÉN EN SEGUNDO PLANO"};
 const ALMODO=()=>{try{const v=localStorage.getItem("rm_almodo");return ALMODOS[v]?v:"normal"}catch(e){return"normal"}};
 function alarmaOff(){alertOn=false;alertIv.forEach(clearInterval);alarmStop();const a=$("#alert");if(a)a.classList.remove("on");clearTimeout(idleT)}
-function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();if(ALMODO()==="discreta")ALM.g.gain.value=0;ALM.g.connect(outBus("A"));alarmPump();ALM.iv=setInterval(alarmPump,200)}
-function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.voz=SAYING&&SAYT?SAYT:null;try{SAYU=null;speechSynthesis.cancel()}catch(e){}SAYING=0;sndApply(.05);ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();if(ALMODO()==="discreta")ALM.g.gain.value=0;ALM.g.connect(outBus("A"));alarmPump();ALM.iv=setInterval(alarmPump,200)}
+function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);sndApply(.6);if(ALM.voz){const v=ALM.voz;ALM.voz=null;setTimeout(()=>{if(!ALM.on)say(v[0],v[1])},900)}const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 let idleT=null,alertOn=false,tgtHits=0,alertIv=[];
 function idleLimit(){return (S.idle+Math.min(40,words(pn.innerText).length*.25))*1000}
 function poke(){unlockAudio();if(alertOn)return;clearTimeout(idleT);idleT=setTimeout(fireAlert,idleLimit())}
