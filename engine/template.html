@@ -478,8 +478,9 @@ function VARIA(t){if(t.once||t.len!==256)return;const ch=t.ch,mel=ch.filter((c,i
  /* contramelodía en A″: notas del acorde (arpegio) en la octava 5, blancas, pulso 12.5 % suave */
  if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,s:"",p:{at,len:256}})}
  /* batería de 16 compases: remate corto al final de A′, redoble en el último compás de B, remate final */
- const d=ch.find(c=>c.d);if(d){const L=d.p.len,at={};for(let st=0;st<256;st++){const e=d.p.at[st%L];if(e)at[st]=e}
-  for(let st=124;st<128;st++)at[st]=[["s",1]];for(let st=184;st<192;st++)at[st]=[[st%2?"s":"k",1]];for(let st=248;st<256;st+=2)at[st]=[["s",2]];d.p={at,len:256}}}
+ const d=ch.find(c=>c.d);if(d)d.p=bat16(d.p)}
+function bat16(p){const L=p.len,at={};for(let st=0;st<256;st++){const e=p.at[st%L];if(e)at[st]=e}
+ for(let st=124;st<128;st++)at[st]=[["s",1]];for(let st=184;st<192;st++)at[st]=[[st%2?"s":"k",1]];for(let st=248;st<256;st+=2)at[st]=[["s",2]];return{at,len:256}}
 Object.values(TR).forEach(VARIA);
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0,pass:0,rj:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
@@ -523,7 +524,10 @@ const LEADS={p12:1,p25:1,triangle:1,sawtooth:1,square:1},BAJOS={bass:1,triangle:
 const RITMOS={marcha:"k/4 s/4 k/2 k/2 s/4",vals:"k/6 h/2 s/4 h/4",shuffle:"k/3 h/1 s/3 h/1 k/3 h/1 s/4",suave:"k/8 h/8",galope:"k/2 h/1 h/1 s/2 h/1 h/1 k/2 h/1 h/1 s/2 h/2",bossa:"k/3 h/3 s/2 k/2 h/2 s/2 h/2"};
 function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo)return null;const c=Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
  if(LEADS[m.lead])c.ch[0].w=m.lead;const b=c.ch.find(x=>x.w==="bass")||c.ch[1];if(b&&BAJOS[m.bajo])b.w=m.bajo;
- const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=parseCh(s)}}return c}
+ const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=t.len===256&&!t.once?bat16(parseCh(s)):parseCh(s)}}return c}
+/* la región también colorea los combates comunes (wild, trainer): mismo tono y mismo timbre/ritmo, tempo propio del combate */
+function regMus(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;return{m,tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k]}}
+function combatMusic(name){const {m,tp}=regMus(),v=walkVar(name,m);music(name,{tp,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
 function walkMusic(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;const p=TR[m.pista]&&/^walk/.test(m.pista)?m.pista:"walk";const v=walkVar(p,m);
  music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
 /* ================= voz, vibración, alerta ================= */
@@ -2688,7 +2692,7 @@ function startTrainer(o){const z=STORY.zones[MAP.zi],t=z.trainers[o.ti];const id
  const cast=STORY.cast[t.cast]||{name:t.specialty};MODE="dialog";music("trainer");
  dialog(t.intro,()=>battle({kind:"trainer",tid:t.id,who:cast.name,spec:t.specialty,color:cast.color,foes,qsrc:()=>{const q=qs[qi%qs.length];qi++;return q},xp:20,label:"⚔ "+cast.name,cast:t.cast,
   win:()=>{S.flags[t.id]=1;save();const cs=z.cutscenes.find(c=>c.trigger==="after_trainer:"+t.id);dialog(t.defeat,()=>dialog(cs?cs.lines:[],toWorld))}}))}
-function battle(cfg){clearAll();MODE="battle";LASTBAT=null;BAT=Object.assign({fi:0,msg:"",shake:0,ashake:0,blink:0},cfg);if(cfg.kind==="boss"){const ph=bossPhase();music(ph>=3?"boss3":ph===2?"boss2":"boss")}else music(cfg.kind==="wild"?"wild":cfg.kind==="rboss"?"boss":"trainer");if(!active())return lose();
+function battle(cfg){clearAll();MODE="battle";LASTBAT=null;BAT=Object.assign({fi:0,msg:"",shake:0,ashake:0,blink:0},cfg);if(cfg.kind==="boss"){const ph=bossPhase();music(ph>=3?"boss3":ph===2?"boss2":"boss")}else if(cfg.kind==="rboss")music("boss");else combatMusic(cfg.kind==="wild"?"wild":"trainer");if(!active())return lose();
  menuBattle(cfg.kind==="wild"?"¡Apareció "+cfg.foes[0].name+"!":cfg.kind==="boss"?"":(cfg.who+" te reta."))}
 function foe(){return BAT.foes[BAT.fi]}
 function menuBattle(msg){const a=active();if(!a)return lose();KEYA=null;if(BAT.kind==="boss"&&!BAT.nextQ)BAT.nextQ=BAT.qsrc();

@@ -13,6 +13,9 @@ const path=require('path');const {chromium}=require('playwright');
  await p.click('#t1');for(let i=0;i<12&&(await p.evaluate(()=>MODE))!=='world';i++){await p.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await p.waitForTimeout(80)}
  if(await mus()!=='walk')fail('sin música de caminata: '+await mus());
  await p.evaluate(()=>startWild());await p.waitForTimeout(100);if(await mus()!=='wild')fail('sin música de combate');
+ /* identidad de región en combate: el tono y la variante de la región llegan a wild */
+ {const r=await p.evaluate(()=>{const ro=regionOf;regionOf=()=>({id:9,musica:{pista:'walk',tp:3,lead:'p12',ritmo:'marcha'}});combatMusic('wild');const o={tp:MUS.tp,lead:MUS.tr.ch[0].w,bat:MUS.tr.ch.find(c=>c.d).s,bl:MUS.tr.ch.find(c=>c.d).p.len,orig:TR.wild.ch[0].w};regionOf=ro;music('wild');return o});
+  if(r.tp!==3||r.lead!=='p12'||r.bat!==await p.evaluate(()=>RITMOS.marcha)||r.orig==='p12'||r.bl!==256)fail('el combate no toma la identidad de la región: '+JSON.stringify(r))}
  await p.evaluate(()=>sfx.power('player','Alquilante'));
  await p.click('#bMenu');if(!(await p.$('#hY')))fail('sin opción de inicio en combate');await p.click('#hY');await p.waitForTimeout(100);
  if((await p.evaluate(()=>MODE))!=='title'||(await mus())!=='title')fail('no volvió al título desde combate');
