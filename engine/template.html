@@ -121,8 +121,10 @@ textarea,input,select{font-family:var(--ft);border:2px solid #3d3b52;border-radi
 .opt b,.who,.btn,.tag,.chip,.top,.hud,summary.btn{font-family:var(--fp)}
 .panel b,.panel strong{font-weight:700}
 /* SIN PANTALLA TÁCTIL (ratón y teclado): la cruceta y A/B se cambian por una leyenda de teclas */
-body.sintactil .ctrl>*{display:none!important}
-body.sintactil .ctrl{justify-content:center;padding:8px 4px 2px}
+body.sintactil .ctrl .dpad{display:none!important}
+body.sintactil .ctrl{justify-content:center;align-items:center;gap:10px!important;padding:8px 4px 2px}
+body.sintactil .ab{display:flex;gap:6px;order:2}body.sintactil .ab button{width:auto;height:auto;margin:0!important;padding:4px 10px;font-size:14px;clip-path:none;box-shadow:0 0 0 2px #545169,inset 0 -2px 0 #5e1a38!important}
+body.sintactil #bA::after{content:" (Z)"}body.sintactil #bB::after{content:" (X)"}
 body.sintactil .ctrl::before{content:"⌨ Flechas o WASD: caminar · Z / Enter: A · X / Esc: B · 1–5: responder";font:15px/1.3 var(--fp);color:#c8c2ac;letter-spacing:.5px;text-align:center;color:#3d3b52;background:#e8e2cc;padding:6px 12px;box-shadow:0 0 0 2px #545169}
 /* ESCRITORIO (≥1000 px): lienzo y panel lado a lado; con pregunta fuera de combate, una columna centrada de 760 px */
 @media (min-width:1000px){
