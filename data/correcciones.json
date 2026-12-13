@@ -149,9 +149,14 @@
   "caso": "Mujer de 61 años con cáncer de ovario, TFGe 38 mL/min/1.73 m² y albúmina 2.8 g/dL, va a recibir un antineoplásico con alta unión a proteínas y eliminación renal."
  },
  "DIT-2": {
-  "motivo": "Trata de diarrea por micofenolato en el trasplantado: se re-etiqueta a Trasplante renal (tema 21) para que DOMINIO no la cuente como LRA. Sigue en su serie del nivel 6.",
+  "motivo": "Trata de diarrea por micofenolato en el trasplantado: se re-etiqueta a Trasplante renal (tema 21) para que DOMINIO no la cuente como LRA. Sigue en su serie del nivel 6. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "tema_id": 21,
-  "tema": "Trasplante renal"
+  "tema": "Trasplante renal",
+  "opciones": {
+   "A": "Cambiar ya el tacrolimus por sirolimus, porque este elimina la diarrea y no afecta la función renal ni la cicatrización de heridas",
+   "E": "Suspender la inmunosupresión hasta que cese la diarrea, porque el riesgo de rechazo en los primeros meses es despreciable en este paciente",
+   "B": "Dar loperamida a dosis altas y reiniciar el tacrolimus a la dosis previa, porque el valle ya es normal y el cuadro se resolverá por sí mismo"
+  }
  },
  "TUB-1": {
   "motivo": "Jefe Arquitecto F1: el caso de privación de agua no se conectaba con la pregunta del gradiente medular. Se ata el enunciado al caso. La perla repetía la explicación.",
@@ -3976,8 +3981,18 @@
   "perla": "Recurrente: vuelve la enfermedad original (PLA2R+, IgG4). De novo: es aloinmune, se asocia con DSA y rechazo, PLA2R− con IgG1."
  },
  "RIG-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: el injerto de donante vivo emparentado podría recurrir más en IgAN, pero no se contraindica."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: el injerto de donante vivo emparentado podría recurrir más en IgAN, pero no se contraindica.",
+  "opciones": {
+   "B": "Recurre de forma universal, con pérdida del injerto en el primer año, por lo que contraindica el trasplante renal en esta paciente",
+   "C": "El trasplante es seguro con un donador fallecido, y un donador emparentado se contraindica de forma tajante",
+   "D": "La nefropatía por IgA no recurre en el injerto, de modo que no hace falta vigilar la proteinuria ni la hematuria de la paciente trasplantada",
+   "E": "La recurrencia ocurre si se usan inhibidores de calcineurina, por lo que deben evitarse en estas pacientes trasplantadas"
+  },
+  "explicaciones": {
+   "C": "No hay contraindicación tajante para un donador emparentado; se evalúa con cuidado.",
+   "D": "La recurrencia es frecuente, aunque no siempre clínica, y por ello se vigila."
+  }
  },
  "RCM-1": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -4006,8 +4021,12 @@
   }
  },
  "DIT-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Mecanismo: la diarrea aumenta la absorción de tacrolimus (menos P-gp intestinal); el valle sube."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Mecanismo: la diarrea aumenta la absorción de tacrolimus (menos P-gp intestinal); el valle sube.",
+  "opciones": {
+   "B": "Rechazo celular agudo, porque el aumento de creatinina en un trasplantado indica rechazo hasta demostrar lo contrario; se dan pulsos de esteroides",
+   "C": "Nefropatía por poliomavirus BK, por la inmunosupresión intensa; se suspende el micofenolato y se indica leflunomida desde hoy"
+  }
  },
  "TMO-1": {
   "motivo": "La perla repetía la explicación. Anglicismos: «bland» → «inactivo», «furosemide» → «furosemida». Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -4403,11 +4422,15 @@
   ]
  },
  "NCA-3": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Causa clásica: complicaciones obstétricas (desprendimiento, hemorragia, CID) dan ~50–70 % de las necrosis corticales.",
   "referencias": [
    "Comprehensive Clinical Nephrology (LRA en el embarazo)"
-  ]
+  ],
+  "opciones": {
+   "A": "Recuperación completa a las 12 semanas, como en la lesión renal aguda posparto habitual, por lo que puede suspenderse el seguimiento nefrológico",
+   "B": "Sin posibilidad de recuperación, porque la necrosis cortical es difusa y obliga a iniciar diálisis crónica y lista de trasplante ya"
+  }
  },
  "AKS-2": {
   "motivo": "La perla repetía la explicación.",
@@ -4681,20 +4704,38 @@
   "perla": "Cifra: con voriconazol, reduce el tacrolimus a cerca de un tercio de la dosis y mide niveles."
  },
  "PKR-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la vancomicina se carga con 20–35 mg/kg aunque el paciente esté en diálisis."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la vancomicina se carga con 20–35 mg/kg aunque el paciente esté en diálisis.",
+  "opciones": {
+   "A": "No deben ajustarse las dosis, porque la función renal no modifica la farmacocinética de los antibióticos hidrosolubles en la práctica",
+   "D": "La dosis de mantenimiento no se ajusta, sino la de carga, porque el volumen de distribución depende de la TFG"
+  }
  },
  "PKR-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Regla: para fármacos tiempo-dependientes, reduce la dosis; para concentración-dependientes, alarga el intervalo."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Regla: para fármacos tiempo-dependientes, reduce la dosis; para concentración-dependientes, alarga el intervalo.",
+  "opciones": {
+   "A": "100%, sin cambios, porque la dosis se ajusta hasta que la TFG cae por debajo de 10 mL/min en pacientes clínicamente estables",
+   "D": "Cerca de 10%, porque queda la fracción no renal del fármaco, que se elimina por vía hepática y biliar de forma completa"
+  },
+  "explicaciones": {
+   "D": "Una fracción de 10% sería correcta si la TFG fuera cero."
+  }
  },
  "PKR-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: los β-lactámicos dependen del tiempo sobre la CIM; la infusión extendida aprovecha eso."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: los β-lactámicos dependen del tiempo sobre la CIM; la infusión extendida aprovecha eso.",
+  "opciones": {
+   "B": "Ambos fármacos se ajustan igual, porque la función renal afecta de la misma manera a los antibióticos",
+   "D": "Los dos se dejan sin ajuste con TFGe de 20 mL/min, porque se eliminan de preferencia por vía hepática y biliar"
+  }
  },
  "FDG-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la digoxina no se dializa por su gran volumen de distribución; la Fab antidigoxina es el antídoto."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la digoxina no se dializa por su gran volumen de distribución; la Fab antidigoxina es el antídoto.",
+  "opciones": {
+   "B": "Observación, porque el nivel de 3.4 ng/mL es normal en un paciente de edad avanzada en hemodiálisis"
+  }
  },
  "FDG-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -4707,8 +4748,11 @@
   }
  },
  "PKU-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: en ERC la meta de digoxina es 0.5–0.9 ng/mL, medida ≥6–8 h después de la dosis."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: en ERC la meta de digoxina es 0.5–0.9 ng/mL, medida ≥6–8 h después de la dosis.",
+  "opciones": {
+   "C": "La digoxina se elimina de preferencia por vía hepática, de modo que la ERC no modifica su dosis ni su nivel sérico"
+  }
  },
  "EGF-1": {
   "motivo": "La perla repetía la explicación.",
@@ -4992,7 +5036,7 @@
   }
  },
  "GRA-1": {
-  "motivo": "La perla repetía la explicación. Se retira la atribución a la guía Endocrine Society 2016, ya sustituida por la de 2025; el contenido no cambia.",
+  "motivo": "La perla repetía la explicación. Se retira la atribución a la guía Endocrine Society 2016, ya sustituida por la de 2025; el contenido no cambia. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Dato: el hiperaldosteronismo familiar tipo I se suprime con dexametasona en dosis bajas.",
   "referencias": [
    "Adler GK et al. J Clin Endocrinol Metab 2025;110:2453",
@@ -5000,6 +5044,10 @@
   ],
   "explicaciones": {
    "A": "El hiperaldosteronismo familiar tipo I (FH-I o GRA) es una causa autosómica dominante de aldosteronismo primario por un gen quimérico entre CYP11B1 (regulado por ACTH, de la zona fascicular) y CYP11B2 (aldosterona sintasa), de modo que la aldosterona se produce de forma ectópica bajo el control de la ACTH: renina suprimida, aldosterona alta, potasio normal o discretamente bajo, y exceso de esteroides híbridos (18-hidroxicortisol y 18-oxocortisol). Se sospecha por hipertensión desde la juventud con antecedentes familiares de ictus precoz (hemorragia cerebral por aneurismas). Se recomienda el estudio genético en aldosteronismo primario con inicio antes de los 20 años o con antecedente familiar de aldosteronismo primario o de ictus antes de los 40 años. El PCR de largo alcance detecta el gen quimérico."
+  },
+  "opciones": {
+   "B": "Síndrome de Gordon, con hiperpotasemia y acidosis metabólica; se confirma con variantes de WNK1 o WNK4",
+   "E": "Feocromocitoma, con catecolaminas elevadas; se confirma con metanefrinas plasmáticas y estudio de imagen"
   }
  },
  "GRA-4": {
@@ -5104,12 +5152,27 @@
   }
  },
  "DMG-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: Steno-2 mantuvo beneficio a 21 años de seguimiento: la intervención temprana deja «memoria»."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: Steno-2 mantuvo beneficio a 21 años de seguimiento: la intervención temprana deja «memoria».",
+  "opciones": {
+   "A": "Estatinas como intervención única, sin efecto sobre la albuminuria ni sobre los eventos cardiovasculares en la diabetes",
+   "B": "Control intensivo de glucosa con insulina, sin beneficio cardiovascular ni renal adicional demostrado en el seguimiento a largo plazo",
+   "C": "Aspirina a dosis bajas, sin impacto renal ni cardiovascular a largo plazo, aunque se use junto con las estatinas de forma habitual",
+   "E": "Cambios de dieta y ejercicio, con pérdida de peso, pero sin impacto renal demostrable en el seguimiento"
+  },
+  "explicaciones": {
+   "A": "Las estatinas formaron parte del conjunto, pero no fueron la medida única.",
+   "E": "La dieta es parte de la intervención, no la intervención completa."
+  }
  },
  "DMG-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: el trasplante de riñón y páncreas mejora la sobrevida frente al riñón solo en DM1 seleccionados."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: el trasplante de riñón y páncreas mejora la sobrevida frente al riñón solo en DM1 seleccionados.",
+  "opciones": {
+   "C": "No existe opción de trasplante de páncreas, ni simultáneo con el riñón ni posterior a él, en la diabetes mellitus",
+   "D": "El páncreas se trasplanta antes que el riñón, en una cirugía distinta realizada meses antes, por protocolo",
+   "E": "Las lesiones histológicas de la nefropatía diabética no revierten, aunque se logre normoglucemia sostenida durante años"
+  }
  },
  "MIF-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5142,12 +5205,15 @@
   }
  },
  "NEF-3": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Regla: si sube la creatinina con ICI y TKI, distingue toxicidad por VEGF (HTA, proteinuria) de nefritis inmune (biopsia).",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (onconefrología: nefrotoxicidad de antineoplásicos)",
    "Comprehensive Clinical Nephrology (onconefrología)"
-  ]
+  ],
+  "opciones": {
+   "B": "Síndrome de lisis tumoral aislado, por la rápida respuesta del tumor a la combinación a las 6 semanas de tratamiento"
+  }
  },
  "AEM-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5171,16 +5237,27 @@
   }
  },
  "CNT-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: la creatinina por contraste suele subir a las 24–48 h y pica a los 3–5 días."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: la creatinina por contraste suele subir a las 24–48 h y pica a los 3–5 días.",
+  "opciones": {
+   "B": "Se define por proteinuria, y el principal factor de riesgo es la hipertensión arterial sistémica",
+   "C": "No tiene factores de riesgo conocidos, porque aparece en los pacientes con la misma probabilidad",
+   "E": "Ocurre en personas con TFG normal, porque la lesión depende de la hiperfiltración glomerular"
+  }
  },
  "CNT-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: ni N-acetilcisteína ni bicarbonato superaron a la salina en PRESERVE."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: ni N-acetilcisteína ni bicarbonato superaron a la salina en PRESERVE.",
+  "opciones": {
+   "B": "No se requieren medidas preventivas, porque la lesión por contraste es leve y se autolimita en el paciente"
+  }
  },
  "CNT-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Pista de ateroembolia: placas de Hollenhorst en el fondo de ojo y dedos azules con pulsos presentes."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Pista de ateroembolia: placas de Hollenhorst en el fondo de ojo y dedos azules con pulsos presentes.",
+  "opciones": {
+   "B": "Vasculitis ANCA; ciclofosfamida de entrada, porque la eosinofilia y el livedo reticularis indican vasculitis sistémica de vasos pequeños"
+  }
  },
  "HMM-1": {
   "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Absoluta: no todo linfoma causa hipercalcemia por calcitriol; en la leucemia/linfoma T del adulto (HTLV-1) el mecanismo es PTHrP, y en otros linfomas puede habe Fuente: Comprehensive Clinical Nephrology 7.ª ed., trastornos del calcio Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5201,8 +5278,11 @@
   }
  },
  "LST-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Imagen de la xantogranulomatosa: signo de la «pata de oso» en la TC."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Imagen de la xantogranulomatosa: signo de la «pata de oso» en la TC.",
+  "opciones": {
+   "D": "Tuberculosis renal; cuatro fármacos antituberculosos sin cirugía, porque el riñón sin función se recupera con ellos"
+  }
  },
  "LUR-1": {
   "motivo": "La perla repetía la explicación.",
@@ -5334,12 +5414,19 @@
   }
  },
  "ABR-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: el absceso por S. aureus llega por vía hematógena; piensa en bacteriemia o uso de drogas IV."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: el absceso por S. aureus llega por vía hematógena; piensa en bacteriemia o uso de drogas IV.",
+  "opciones": {
+   "C": "Carcinoma renal; sin germen, porque la fiebre y el dolor en el flanco indican una neoplasia"
+  }
  },
  "ABR-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: abscesos renales <3 cm suelen curar solo con antibiótico."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: abscesos renales <3 cm suelen curar solo con antibiótico.",
+  "opciones": {
+   "B": "Cambiar a antibiótico oral como medida única, porque el germen es sensible y la paciente tolera la vía oral",
+   "D": "Nefrectomía radical urgente, porque el absceso mayor de 5 cm requiere resección del riñón y de la grasa perirrenal"
+  }
  },
  "EMF-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5369,11 +5456,17 @@
   "perla": "Regla: para TB urinaria, cultiva 3 orinas matutinas consecutivas."
  },
  "TBR-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: el riñón «en masilla» (autonefrectomía calcificada) es la etapa final de la TB renal."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: el riñón «en masilla» (autonefrectomía calcificada) es la etapa final de la TB renal.",
+  "opciones": {
+   "A": "Fístula arteriovenosa; se maneja con embolización superselectiva y tratamiento antituberculoso concomitante",
+   "C": "Carcinoma de células renales; se maneja con nefrectomía radical y vigilancia de la recurrencia local",
+   "D": "Rechazo del injerto; se maneja con pulsos de esteroides y aumento de la inmunosupresión de mantenimiento por el cuadro clínico",
+   "E": "Síndrome nefrótico; se maneja con esteroides, antiproteinúricos y control estricto de la presión"
+  }
  },
  "TBR-3": {
-  "motivo": "La perla repetía la explicación. ATS/CDC 2025 acepta moxifloxacina en el esquema de 4 meses para TB sensible; la explicación decía que era solo para resistente.",
+  "motivo": "La perla repetía la explicación. ATS/CDC 2025 acepta moxifloxacina en el esquema de 4 meses para TB sensible; la explicación decía que era solo para resistente. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Dato: la rifampicina induce CYP3A4 y baja el tacrolimus en el trasplantado con TB.",
   "referencias": [
    "Saukkonen JJ et al. Am J Respir Crit Care Med 2025;211:15-33 (ATS/CDC/ERS/IDSA)",
@@ -5381,6 +5474,9 @@
   ],
   "explicaciones": {
    "D": "La monoterapia genera resistencia; la moxifloxacina solo se usa combinada (esquema de 4 meses con rifapentina, ATS/CDC 2025) o en TB resistente."
+  },
+  "opciones": {
+   "B": "Isoniazida en monoterapia por 9 meses sin ajuste, porque la TFGe baja no modifica la eliminación renal del fármaco"
   }
  },
  "PEW-2": {
@@ -5481,20 +5577,35 @@
   }
  },
  "AOV-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Pista de infarto renal: dolor en flanco, LDH muy alta y hematuria en un paciente con FA."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Pista de infarto renal: dolor en flanco, LDH muy alta y hematuria en un paciente con FA.",
+  "opciones": {
+   "C": "Ácido acetilsalicílico como tratamiento único, porque basta para prevenir la embolia en la fibrilación auricular"
+  }
  },
  "TVR-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la angio-TC o la RM confirman la trombosis de vena renal; el Doppler puede fallar."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la angio-TC o la RM confirman la trombosis de vena renal; el Doppler puede fallar.",
+  "opciones": {
+   "A": "Pielonefritis; urocultivo sin otros estudios, porque el dolor lumbar con hematuria y aumento de creatinina indica infección de las vías urinarias"
+  }
  },
  "TVR-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Regla: en membranosa con albúmina <2.0–2.5 y bajo riesgo de sangrado, considera anticoagulación profiláctica."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Regla: en membranosa con albúmina <2.0–2.5 y bajo riesgo de sangrado, considera anticoagulación profiláctica.",
+  "opciones": {
+   "A": "Anticoagulación por 1 semana y suspender, porque la trombosis venosa renal es de resolución espontánea y no recurre en el síndrome nefrótico",
+   "C": "Filtro de vena cava de rutina, porque la anticoagulación está contraindicada en el síndrome nefrótico",
+   "D": "Trombólisis sistémica de rutina, porque restaura la perfusión renal y evita la pérdida del riñón",
+   "E": "Antiagregante plaquetario como tratamiento único, porque basta para tratar y prevenir la trombosis venosa renal"
+  }
  },
  "TVR-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: los anticoagulantes orales directos no dependen de la antitrombina, pero su evidencia en nefrótico es limitada."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: los anticoagulantes orales directos no dependen de la antitrombina, pero su evidencia en nefrótico es limitada.",
+  "opciones": {
+   "B": "Hipersensibilidad a la heparina; suspender la anticoagulación, porque el TTPa no responde a la dosis"
+  }
  },
  "SRC-1": {
   "motivo": "La perla repetía la explicación.",
@@ -5505,12 +5616,19 @@
   ]
  },
  "SRC-3": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Trampa: los IECA no previenen la crisis renal si se dan de forma profiláctica; se usan al aparecer.",
   "referencias": [
    "Steen VD, Medsger TA. Ann Intern Med 2000;133:600",
    "Comprehensive Clinical Nephrology, 7.ª ed. (esclerodermia y riñón)"
-  ]
+  ],
+  "opciones": {
+   "A": "El trasplante renal urgente es necesario, porque la recuperación de la función renal es imposible en la crisis",
+   "E": "La recuperación ocurre en las primeras 48 horas, por lo que luego se debe continuar la diálisis definitiva"
+  },
+  "explicaciones": {
+   "E": "La recuperación puede tardar meses o años, no horas."
+  }
  },
  "OBS-3": {
   "motivo": "La perla repetía la explicación.",
@@ -5611,16 +5729,34 @@
   }
  },
  "IAR-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: aumentar la creatinina hasta 30 % en 4 semanas con ARA es aceptable y predice nefroprotección."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: aumentar la creatinina hasta 30 % en 4 semanas con ARA es aceptable y predice nefroprotección.",
+  "opciones": {
+   "D": "Duplicar la dosis hoy, porque el aumento de creatinina indica que el fármaco ya es efectivo"
+  }
  },
  "IAR-3": {
-  "motivo": "La perla repetía la explicación. Mnemotecnia revisada: Muestra qué letra va con cada fármaco y para qué.",
-  "perla": "Días de enfermedad, SADMANS: Sulfonilureas, IECA (ACE), Diuréticos, Metformina, ARA, AINE (NSAID) e iSGLT2: pausarlos si hay vómito, diarrea o fiebre."
+  "motivo": "La perla repetía la explicación. Mnemotecnia revisada: Muestra qué letra va con cada fármaco y para qué. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Días de enfermedad, SADMANS: Sulfonilureas, IECA (ACE), Diuréticos, Metformina, ARA, AINE (NSAID) e iSGLT2: pausarlos si hay vómito, diarrea o fiebre.",
+  "opciones": {
+   "A": "Suspender el ibuprofeno sin tocar los demás, porque es el fármaco nefrotóxico de la lista y el resto es seguro",
+   "C": "Hemodiálisis urgente sin otras medidas, porque la hiperpotasemia con lesión renal aguda lo exige",
+   "E": "Continuar los fármacos y administrar líquidos, porque la lesión renal aguda se corrige con volumen y sin suspender los medicamentos habituales"
+  },
+  "explicaciones": {
+   "A": "Suspender el ibuprofeno deja la nefrotoxicidad y la hiperpotasemia por los otros fármacos."
+  }
  },
  "IAR-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Regla: en mujeres en edad fértil con IECA o ARA, ofrece anticoncepción y cambia antes de embarazarse."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Regla: en mujeres en edad fértil con IECA o ARA, ofrece anticoncepción y cambia antes de embarazarse.",
+  "opciones": {
+   "A": "Son seguros a lo largo del embarazo, porque no cruzan la barrera placentaria ni afectan al feto",
+   "E": "Son peligrosos en el primer trimestre, y se pueden usar con seguridad después de la semana 13"
+  },
+  "explicaciones": {
+   "A": "No son seguros durante el embarazo."
+  }
  },
  "ICN-1": {
   "motivo": "La perla repetía la explicación.",
@@ -5631,8 +5767,11 @@
   "perla": "Pista de plomo: anemia con punteado basófilo, «línea de Burton» en encías y gota."
  },
  "MET-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la quelación con EDTA cálcico puede mejorar la función renal en la nefropatía por plomo con carga alta."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la quelación con EDTA cálcico puede mejorar la función renal en la nefropatía por plomo con carga alta.",
+  "opciones": {
+   "D": "Medir la creatinina; no existe un tratamiento específico para la nefropatía por plomo, y se espera la progresión inevitable del daño"
+  }
  },
  "MET-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5645,8 +5784,11 @@
   }
  },
  "OAU-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: el captopril en dosis altas fue causa clásica de membranosa por fármacos."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: el captopril en dosis altas fue causa clásica de membranosa por fármacos.",
+  "opciones": {
+   "D": "Nefropatía membranosa primaria anti-PLA2R; rituximab de entrada, porque el cuadro es idéntico al de la forma idiopática y requiere inmunosupresión"
+  }
  },
  "OAU-2": {
   "motivo": "La perla repetía la explicación.",
@@ -5681,15 +5823,21 @@
   "perla": "Dato: la alcalemia también baja el fósforo sérico al activar la glucólisis."
  },
  "ALR-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Pista: hiperventilación con hipoxemia y gradiente A-a alto = TEP hasta demostrar lo contrario."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Pista: hiperventilación con hipoxemia y gradiente A-a alto = TEP hasta demostrar lo contrario.",
+  "opciones": {
+   "A": "Hiperventilación psicógena, por la edad de la paciente y el estrés de la hospitalización"
+  }
  },
  "FIE-1": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Dato: el ácido úrico también baja en el embarazo normal; si sube, piensa en preeclampsia.",
   "referencias": [
    "Comprehensive Clinical Nephrology (riñón y embarazo)"
-  ]
+  ],
+  "opciones": {
+   "C": "Normal a condición de que haya proteinuria de 3 g/día, porque la hiperfiltración aumenta con la proteinuria"
+  }
  },
  "FIE-3": {
   "motivo": "La perla repetía la explicación.",
@@ -5700,12 +5848,15 @@
   "perla": "Dato: la hidronefrosis fisiológica del embarazo predomina a la derecha."
  },
  "CLC-1": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Trampa: la causa más frecuente de «resistencia» es la mala adherencia; búscala primero.",
   "referencias": [
    "Jones DW et al. Circulation 2025;152:e114 (AHA/ACC 2025)",
    "KDIGO 2021 Blood Pressure in CKD. Kidney Int 2021;99(3S):S1"
-  ]
+  ],
+  "opciones": {
+   "B": "Agregar desde hoy un cuarto fármaco sin más estudios, porque ya se cumplen los criterios de resistencia"
+  }
  },
  "BAL-1": {
   "motivo": "La perla repetía la explicación.",
@@ -5734,8 +5885,12 @@
   }
  },
  "TUR-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la brecha osmolal alta con BA normal sugiere manitol, glicina o sorbitol."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la brecha osmolal alta con BA normal sugiere manitol, glicina o sorbitol.",
+  "opciones": {
+   "A": "La brecha osmolal se eleva en el síndrome nefrótico, por la hiperlipidemia y la hipoalbuminemia concomitantes",
+   "B": "La brecha osmolal es de cero, porque la osmolalidad calculada coincide con la medida en condiciones normales"
+  }
  },
  "AVP-1": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5788,12 +5943,18 @@
   }
  },
  "HTE-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: una combinación frecuente es IECA o ARA más calcioantagonista o tiazida."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: una combinación frecuente es IECA o ARA más calcioantagonista o tiazida.",
+  "opciones": {
+   "E": "Cambios del estilo de vida durante 6 meses completos, sin fármacos, porque el estadio 2 se trata primero así y luego se reevalúa"
+  }
  },
  "HTP-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: perder 1 kg baja la PAS ~1 mmHg."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: perder 1 kg baja la PAS ~1 mmHg.",
+  "opciones": {
+   "E": "Las medidas de estilo de vida no modifican la presión de forma medible en hipertensos tratados, por lo que se ajustan los fármacos"
+  }
  },
  "HTP-3": {
   "motivo": "La perla repetía la explicación.",
@@ -5812,20 +5973,41 @@
   }
  },
  "HDN-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: la denervación no sustituye a los fármacos ni corrige la mala adherencia."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: la denervación no sustituye a los fármacos ni corrige la mala adherencia.",
+  "opciones": {
+   "B": "Está recomendada como tratamiento de primera línea en los pacientes con hipertensión (recomendación 1) por su seguridad a largo plazo",
+   "C": "Reduce la presión sistólica ambulatoria más de 30 mmHg en la mayoría de los pacientes tratados con el procedimiento",
+   "E": "Está contraindicada en el paciente con TFGe menor de 90 mL/min, porque agrava la función renal residual"
+  },
+  "explicaciones": {
+   "E": "La TFGe de 62 no es una contraindicación; la evidencia es limitada con TFGe menor de 40 a 45."
+  }
  },
  "HDN-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: la respuesta a la denervación es variable y no hay un predictor confiable."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: la respuesta a la denervación es variable y no hay un predictor confiable.",
+  "opciones": {
+   "A": "Suspender el ARA-II, porque la denervación sustituye al bloqueo del SRAA en el control de la presión arterial",
+   "D": "Suspender el seguimiento ambulatorio, porque la presión se mide en consultorio tras el procedimiento",
+   "E": "Suspender los fármacos, porque el procedimiento es curativo y ya redujo la presión de forma suficiente y duradera"
+  }
  },
  "ELD-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: en el anciano frágil mide la TA de pie; la hipotensión ortostática causa caídas."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: en el anciano frágil mide la TA de pie; la hipotensión ortostática causa caídas.",
+  "opciones": {
+   "C": "Iniciar tres fármacos a dosis máxima desde el primer día, para alcanzar la meta en la primera semana de tratamiento",
+   "E": "Tratar si la presión sistólica supera 200 mmHg, porque las cifras menores no se asocian con riesgo"
+  }
  },
  "PSK-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Regla: si sospechas seudohiperpotasemia, mide potasio en plasma (tubo con heparina)."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Regla: si sospechas seudohiperpotasemia, mide potasio en plasma (tubo con heparina).",
+  "opciones": {
+   "C": "Hipoaldosteronismo hiporreninémico; se trata con fludrocortisona, por la retención de potasio y la acidosis metabólica del paciente",
+   "D": "Redistribución del potasio por acidosis metabólica; se corrige con bicarbonato y además eleva el potasio plasmático real del paciente"
+  }
  },
  "PSK-3": {
   "motivo": "La perla repetía la explicación.",
@@ -5840,8 +6022,12 @@
   ]
  },
  "MGH-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Pista de hipermagnesemia: arreflexia, hipotensión y bradicardia con magnesio >7 mg/dL."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Pista de hipermagnesemia: arreflexia, hipotensión y bradicardia con magnesio >7 mg/dL.",
+  "opciones": {
+   "A": "Solución salina y furosemida, porque la diuresis forzada basta, incluso con diuresis de 200 mL/día",
+   "B": "Esperar sin tratamiento, porque el magnesio se elimina por sí mismo con rapidez y no hay riesgo de parálisis respiratoria ni de paro cardiaco"
+  }
  },
  "NIA-1": {
   "motivo": "La perla repetía la explicación.",
@@ -5852,24 +6038,46 @@
   ]
  },
  "NIA-2": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Dato: la galio-gammagrafía o la PET pueden apoyar la NTI, pero ninguna reemplaza la biopsia.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (nefritis tubulointersticial aguda)",
    "Moledina DG, Perazella MA. Clin J Am Soc Nephrol 2017;12:2046"
-  ]
+  ],
+  "opciones": {
+   "C": "El diagnóstico se hace por la tríada clásica de fiebre, exantema y eosinofilia, que suele estar presente desde el inicio del cuadro"
+  }
  },
  "NIA-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: el esteroide se inicia de preferencia en los primeros 7–14 días tras suspender el fármaco."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: el esteroide se inicia de preferencia en los primeros 7–14 días tras suspender el fármaco.",
+  "opciones": {
+   "A": "Observación sin esteroides, porque no ayudan en la nefritis intersticial aguda inducida por fármacos"
+  }
  },
  "NIX-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la IgG4 sérica alta apoya, pero no basta; la biopsia confirma."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la IgG4 sérica alta apoya, pero no basta; la biopsia confirma.",
+  "opciones": {
+   "A": "Nefritis lúpica; hidroxicloroquina sin otro fármaco, porque el compromiso renal con C3 y C4 bajos es leve y no requiere más tratamiento",
+   "E": "Linfoma renal primario; quimioterapia de entrada, porque la masa retroperitoneal con adenopatías y gammaglobulinas indica neoplasia"
+  },
+  "explicaciones": {
+   "A": "No hay datos de lupus, y la hidroxicloroquina no es un tratamiento suficiente."
+  }
  },
  "NIX-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la sarcoidosis renal responde bien a esteroides; la hipercalcemia mejora rápido."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la sarcoidosis renal responde bien a esteroides; la hipercalcemia mejora rápido.",
+  "opciones": {
+   "A": "Tuberculosis renal; se trata con esteroides sin antifímicos, porque las adenopatías hiliares y la leucocituria estéril la sugieren de forma clara",
+   "B": "Hiperparatiroidismo primario; se trata con paratiroidectomía, porque la hipercalcemia con calciuria elevada y persistente la sugiere",
+   "C": "Intoxicación por vitamina D exógena crónica; se trata con diuréticos de asa, porque cursa con hipercalcemia e hipercalciuria",
+   "E": "Nefritis intersticial por AINE; basta con suspender el fármaco, porque la hipercalcemia es un hallazgo secundario y tardío"
+  },
+  "explicaciones": {
+   "A": "Los esteroides sin antifímicos son contraproducentes si la causa es una tuberculosis, que se excluye con cultivos y tinciones."
+  }
  },
  "DNA-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5879,27 +6087,46 @@
   }
  },
  "DNA-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: EMPA-KIDNEY incluyó muchos pacientes sin diabetes; el beneficio fue similar con y sin ella."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: EMPA-KIDNEY incluyó muchos pacientes sin diabetes; el beneficio fue similar con y sin ella.",
+  "opciones": {
+   "B": "Indicar si la HbA1c es mayor de 9%, porque el beneficio renal depende del control glucémico y no de otros factores",
+   "C": "No indicar, porque funcionan con albuminuria mayor de 300 mg/g, y la paciente tiene albuminuria normal de 12 mg/g",
+   "E": "Indicar si hay insuficiencia cardiaca, porque el beneficio del fármaco se limita a ese diagnóstico y no alcanza a la progresión de la ERC"
+  }
  },
  "CFD-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: la cetoacidosis por iSGLT2 puede darse con glucosa <250 mg/dL."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: la cetoacidosis por iSGLT2 puede darse con glucosa <250 mg/dL.",
+  "opciones": {
+   "A": "Iniciar diálisis de urgencia sin otras medidas, porque la creatinina de 2.3 mg/dL y el K⁺ de 5.6 mEq/L ya la exigen en este momento",
+   "B": "Continuar los fármacos para no perder el beneficio renal, porque suspenderlos aumenta el riesgo cardiovascular",
+   "D": "Intoxicación por metformina pura, que no se asocia con cetonas elevadas y se maneja con hemodiálisis urgente, sin aporte de líquidos IV",
+   "E": "Cetoacidosis diabética clásica, que requiere restringir líquidos y administrar insulina sin aporte de dextrosa"
+  }
  },
  "FLU-1": {
   "motivo": "La perla repetía la explicación.",
   "perla": "Dato: el tejido adiposo tiene poca agua; por eso el obeso tiene menos agua corporal por kilo."
  },
  "FLU-2": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Fórmula de Adrogué-Madias: cambio de Na por litro = (Na infundido − Na sérico) / (ACT + 1).",
   "referencias": [
    "Comprehensive Clinical Nephrology (trastornos del sodio)"
-  ]
+  ],
+  "opciones": {
+   "C": "Sin cambio, porque la dextrosa al 5% es una solución isotónica y no altera el sodio sérico al metabolizarse la glucosa"
+  }
  },
  "FLU-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la presión arterial baja con edema es la firma del volumen arterial efectivo disminuido."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la presión arterial baja con edema es la firma del volumen arterial efectivo disminuido.",
+  "opciones": {
+   "A": "Síndrome nefrótico, por el edema con hipoalbuminemia; se trata con diuréticos de asa y restricción de sodio",
+   "C": "Sobrecarga de volumen eficaz, y la furosemida es la primera línea para restablecer pronto la función renal",
+   "D": "Hiperaldosteronismo primario, por la retención de sodio con presión normal y potasio sérico bajo; se trata con espironolactona"
+  }
  },
  "ETA-1": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5921,8 +6148,11 @@
   }
  },
  "MXD-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: un bicarbonato normal no descarta acidosis; la brecha aniónica alta la delata."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: un bicarbonato normal no descarta acidosis; la brecha aniónica alta la delata.",
+  "opciones": {
+   "C": "La brecha aniónica es de 12 mEq/L, normal, y el pH bajo se explica por la hipercapnia de la EPOC conocida"
+  }
  },
  "MXD-2": {
   "motivo": "La perla repetía la explicación.",
@@ -5948,8 +6178,16 @@
   }
  },
  "ECP-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: con creatinina preconcepcional >1.4 mg/dL el riesgo de perder función tras el embarazo aumenta mucho."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Cifra: con creatinina preconcepcional >1.4 mg/dL el riesgo de perder función tras el embarazo aumenta mucho.",
+  "opciones": {
+   "A": "El embarazo está contraindicado en la ERC, incluso en estadios 1 y 2, por riesgo vital materno y fetal",
+   "B": "El embarazo es seguro en la ERC sea cual sea su etapa, sin necesidad de planeación ni seguimiento especializado",
+   "C": "Debe continuarse lisinopril a lo largo del embarazo para proteger el riñón, ya que el IECA es seguro en la gestación y evita la proteinuria materna"
+  },
+  "explicaciones": {
+   "A": "No es una contraindicación en las etapas tempranas; se individualiza según la TFGe, la proteinuria y la hipertensión."
+  }
  },
  "ECP-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5960,23 +6198,42 @@
   }
  },
  "BAE-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: tratar la bacteriuria asintomática en el embarazo reduce la pielonefritis."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: tratar la bacteriuria asintomática en el embarazo reduce la pielonefritis.",
+  "opciones": {
+   "A": "No tratar, porque es asintomática, como en el resto de la población, y el tratamiento favorece resistencias",
+   "B": "Indicar profilaxis antibiótica indefinida sin tratamiento previo, porque el cultivo positivo se resolverá con el paso del tiempo",
+   "C": "Tratar cuando aparezcan síntomas urinarios, porque la bacteriuria asintomática no causa complicaciones en la gestación",
+   "D": "Realizar una pielografía intravenosa urgente, para descartar anomalías anatómicas antes de decidir el tratamiento antibiótico adecuado"
+  }
  },
  "BAE-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: la nitrofurantoína se evita a término por riesgo de hemólisis neonatal."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: la nitrofurantoína se evita a término por riesgo de hemólisis neonatal.",
+  "opciones": {
+   "E": "Trimetoprima-sulfametoxazol, porque el folato no se afecta y el fármaco se considera seguro a lo largo del primer trimestre del embarazo"
+  }
  },
  "BAE-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la pielonefritis en el embarazo puede causar SDRA; vigila oxigenación y líquidos."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la pielonefritis en el embarazo puede causar SDRA; vigila oxigenación y líquidos.",
+  "opciones": {
+   "D": "Nefrostomía percutánea de rutina en las pielonefritis del embarazo, para prevenir el parto pretérmino y la sepsis materna grave",
+   "E": "Antibiótico por 3 días, sin seguimiento ni profilaxis posterior, porque la pielonefritis se cura con ciclos cortos"
+  }
  },
  "NSH-1": {
-  "motivo": "La perla repetía la explicación. Anglicismos: «bland» → «inactivo», «furosemide» → «furosemida».",
+  "motivo": "La perla repetía la explicación. Anglicismos: «bland» → «inactivo», «furosemide» → «furosemida». Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Dato: la nefroesclerosis hipertensiva es diagnóstico de exclusión; la biopsia rara vez se necesita.",
   "caso": "Hombre de 52 años con hipertensión de 15 años de evolución, mal controlada (promedio 165/100 mmHg), sin diabetes ni antecedentes familiares de enfermedad renal. Consulta por creatinina de 2.0 mg/dL (TFG estimada cercana a 38 mL/min/1.73 m²). El sedimento es inactivo, sin hematuria; la relación proteína/creatinina en orina es de 0.6 g/g. Tiene hipertrofia ventricular izquierda en el ecocardiograma y retinopatía hipertensiva grado II. El ultrasonido muestra riñones simétricos de 9.0 cm con adelgazamiento cortical y contornos lisos.",
   "opciones": {
-   "A": "Diagnóstico clínico de nefroesclerosis sin biopsia: HTA prolongada, proteinuria baja, sedimento inactivo y riñones pequeños"
+   "A": "Diagnóstico clínico de nefroesclerosis sin biopsia: HTA prolongada, proteinuria baja, sedimento inactivo y riñones pequeños",
+   "B": "Biopsia renal de rutina, porque la nefroesclerosis se diagnostica por histología en cada caso y en cada estadio de la enfermedad",
+   "D": "Enfermedad renal poliquística por el tamaño renal, sin necesidad de más estudios y con consejo genético a los familiares de primer grado",
+   "E": "Estenosis de arteria renal por el deterioro renal, e indicar angioplastia urgente sin más estudios previos"
+  },
+  "explicaciones": {
+   "B": "La biopsia no es necesaria en el cuadro típico, y se reserva para los datos de alarma."
   }
  },
  "NSH-2": {
@@ -5988,12 +6245,19 @@
   "perla": "Dato: en la hipertensión maligna, el control de la TA puede recuperar función renal en meses."
  },
  "SHT-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: los antimotílicos aumentan el riesgo de SHU en la diarrea por E. coli O157:H7."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Trampa: los antimotílicos aumentan el riesgo de SHU en la diarrea por E. coli O157:H7.",
+  "opciones": {
+   "A": "Iniciar ciprofloxacino pronto para erradicar la bacteria, porque reduce la liberación de toxina Shiga y la progresión a SHU en el niño",
+   "B": "Iniciar plasmaféresis urgente, porque mejora el desenlace renal en el SHU típico pediátrico"
+  }
  },
  "TTP-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: el caplacizumab bloquea la unión del von Willebrand a las plaquetas y reduce las exacerbaciones."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: el caplacizumab bloquea la unión del von Willebrand a las plaquetas y reduce las exacerbaciones.",
+  "opciones": {
+   "A": "Recaída clínica que obliga a reiniciar recambio plasmático diario y esteroides hoy mismo, aunque las plaquetas sean normales"
+  }
  },
  "NDP-1": {
   "motivo": "La perla repetía la explicación.",
@@ -6011,8 +6275,12 @@
   }
  },
  "KHD-1": {
-  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Es imprecisa: el intervalo largo dura ~68 h (2 días sin diálisis), no 3 días. Foley (NEJM 2011) lo describe como intervalo de 2 días. Fuente: Foley RN et al. NEJM 2011;365:1099",
-  "perla": "La muerte súbita y la hospitalización en HD se concentran tras el intervalo largo de fin de semana (~68 h)."
+  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Es imprecisa: el intervalo largo dura ~68 h (2 días sin diálisis), no 3 días. Foley (NEJM 2011) lo describe como intervalo de 2 días. Fuente: Foley RN et al. NEJM 2011;365:1099 Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "La muerte súbita y la hospitalización en HD se concentran tras el intervalo largo de fin de semana (~68 h).",
+  "opciones": {
+   "C": "Bajar el dializado de potasio a 0 mEq/L en cada sesión, para eliminar más potasio y evitar por completo la hiperpotasemia interdialítica",
+   "E": "Indicar resina de poliestireno sulfonato de sodio de forma crónica sin otras medidas dietéticas ni de diálisis"
+  }
  },
  "HPI-1": {
   "motivo": "La perla repetía la explicación.",
@@ -7380,7 +7648,11 @@
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (riñón en esponja medular)",
    "Pearle MS et al. J Urol 2026;216:613-631 (AUA 2026, manejo médico de litiasis, partes I y II)"
-  ]
+  ],
+  "opciones": {
+   "B": "Nefrectomía bilateral, porque el riñón en esponja medular progresa a ERC terminal con litiasis recurrente"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "CDI-1": {
   "referencias": [
@@ -7424,7 +7696,13 @@
   "referencias": [
    "Pearle MS et al. J Urol 2026;215:124 (AUA 2026)",
    "Comprehensive Clinical Nephrology (infecciones urinarias)"
-  ]
+  ],
+  "opciones": {
+   "A": "La diabetes contraindica el drenaje, por lo que el absceso perirrenal se trata con antibióticos",
+   "B": "Realizar litotricia extracorpórea urgente, porque el cálculo de 8 mm se fragmenta y se resuelve la infección",
+   "E": "La litiasis es un hallazgo incidental que no requiere intervención, y el absceso se resuelve con el drenaje previo ya realizado y los antibióticos"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "AKN-3": {
   "referencias": [
@@ -7506,7 +7784,11 @@
   "referencias": [
    "Comprehensive Clinical Nephrology (hiperpotasemia)",
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del potasio)"
-  ]
+  ],
+  "opciones": {
+   "C": "Hiperpotasemia verdadera por insuficiencia renal; se inicia insulina con glucosa ya, aunque el ECG sea normal"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "TPP-1": {
   "referencias": [
@@ -7517,7 +7799,11 @@
  "TPP-2": {
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del potasio)"
-  ]
+  ],
+  "opciones": {
+   "D": "No reponer potasio y observar, porque el ataque de debilidad cede de forma espontánea y no hay riesgo de arritmias"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "PSG-1": {
   "referencias": [
@@ -7544,24 +7830,40 @@
    "D": "En la hipertensión maligna con daño de órgano, el tratamiento se hace en cuidados intensivos con fármacos intravenosos titulables y se reduce la presión de forma controlada: no más de 25% en la primera hora, luego a menos de 160/100 mmHg durante 2 a 6 horas y después, con cautela, a cifras normales en 24 a 48 horas, porque un descenso brusco puede causar isquemia cerebral, coronaria y renal (por el desplazamiento de la curva de autorregulación). Nicardipino, labetalol y clevidipino son de elección, y el nitroprusiato se reserva y se evita su uso prolongado, sobre todo con disfunción renal, por el riesgo de toxicidad por tiocianato y cianuro. El IECA, una vez estabilizada la presión, es útil por la hiperreninemia. La hemólisis y la trombocitopenia suelen revertir con el control de la presión; si hay lesión renal grave, se apoya con diálisis, y la recuperación puede ser parcial pero a veces significativa durante meses, por lo que se retrasa decidir sobre el trasplante."
   },
   "perla": "HTA maligna: UCI e IV titulable; ≤25% en 1 h, <160/100 en 2–6 h, normal en 24–48 h; IECA al estabilizar.",
-  "motivo": "Esquema de descenso escalonado precisado; perla acortada."
+  "motivo": "Esquema de descenso escalonado precisado; perla acortada. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "E": "Evitar el descenso de la presión para no comprometer la perfusión renal, que depende de las cifras altas"
+  }
  },
  "SHT-4": {
   "referencias": [
    "Comprehensive Clinical Nephrology (síndrome hemolítico urémico)"
-  ]
+  ],
+  "opciones": {
+   "A": "Seguimiento durante 2 semanas, hasta normalizar la creatinina, porque después no hay riesgo renal"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "GRA-2": {
   "referencias": [
    "Adler GK et al. J Clin Endocrinol Metab 2025;110:2453",
    "Comprehensive Clinical Nephrology (hipertensión monogénica)"
-  ]
+  ],
+  "opciones": {
+   "C": "No hay tratamiento eficaz, y se limita a vigilar la presión y el potasio de forma periódica en la clínica"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "GRA-3": {
   "referencias": [
    "Adler GK et al. J Clin Endocrinol Metab 2025;110:2453",
    "Comprehensive Clinical Nephrology (hipertensión monogénica)"
-  ]
+  ],
+  "opciones": {
+   "B": "Tamizar con potasio sérico, porque la hipopotasemia es constante en los portadores de la variante",
+   "E": "Hacer un cateterismo de venas suprarrenales a los familiares, para localizar el origen de la aldosterona y planear la cirugía"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "PTR-4": {
   "referencias": [
@@ -7588,7 +7890,12 @@
   "referencias": [
    "Naesens M et al. Am J Transplant 2024;24:338-349 (Banff 2022)",
    "Bloom RD et al. J Am Soc Nephrol 2017;28:2221 (dd-cfDNA)"
-  ]
+  ],
+  "opciones": {
+   "A": "Repetir la PCR de BK y esperar el resultado antes de biopsiar, ya que una PCR negativa impide biopsiar el injerto renal",
+   "D": "Observar con creatinina semanal, porque los DSA de novo sin proteinuria nefrótica carecen de significado clínico durante el primer año"
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "NEW-1-2": {
   "referencias": [
@@ -7839,26 +8146,28 @@
  "DMG-3": {
   "opciones": {
    "A": "Son preferibles al iSGLT2 como primer fármaco renoprotector en la DM2 con albuminuria, según KDIGO 2022",
-   "B": "FLOW: semaglutida oral 14 mg redujo el compuesto renal en DM2 con ERC, aunque sin efecto cardiovascular"
+   "B": "FLOW: semaglutida oral 14 mg redujo el compuesto renal en DM2 con ERC, aunque sin efecto cardiovascular",
+   "C": "Reducen el peso, sin efecto renal ni cardiovascular demostrado en ensayos de desenlaces clínicos mayores"
   },
   "explicaciones": {
    "A": "KDIGO 2022 pone al iSGLT2 (con metformina) en primera línea; el GLP-1 RA se añade si no se alcanza la meta.",
    "B": "FLOW usó semaglutida subcutánea 1 mg semanal y además redujo eventos cardiovasculares y la mortalidad."
   },
-  "motivo": "Distractores A y B eran absurdos o autodescalificadores; se reescriben con errores verificables (KDIGO 2022, FLOW)."
+  "motivo": "Distractores A y B eran absurdos o autodescalificadores; se reescriben con errores verificables (KDIGO 2022, FLOW). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "CFD-1": {
   "opciones": {
    "A": "Su desenlace primario fue un compuesto renal duro a 2 años, que se redujo cerca de 30% con el inicio combinado",
-   "B": "La albuminuria bajó ≈52% con la combinación, efecto debido casi todo a la empagliflozina, con aporte marginal de finerenona",
-   "D": "El efecto aditivo fue solo transitorio: a los 180 días la albuminuria era igual que con cada fármaco por separado"
+   "B": "La albuminuria bajó ≈52% con la combinación, efecto debido casi por completo a la empagliflozina, con aporte marginal de finerenona",
+   "D": "El efecto aditivo fue transitorio: a los 180 días la albuminuria era igual que con cada fármaco por separado",
+   "E": "La combinación funciona si la albuminuria es menor de 30 mg/g, porque en albuminuria mayor el efecto aditivo desaparece"
   },
   "explicaciones": {
    "A": "El desenlace primario fue el cambio de la albuminuria a 180 días (sustituto), no eventos renales duros.",
    "B": "Cada fármaco aportó de forma similar: la combinación superó 29% a la finerenona y 32% a la empagliflozina.",
    "D": "La ventaja aditiva se mantuvo al día 180, que era el momento del desenlace primario."
   },
-  "motivo": "Distractores A, B y D eran absurdos («elimina el riesgo», «mortalidad a la mitad»); se reescriben plausibles e incorrectos."
+  "motivo": "Distractores A, B y D eran absurdos («elimina el riesgo», «mortalidad a la mitad»); se reescriben plausibles e incorrectos. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "FRD-1": {
   "opciones": {
@@ -10959,6 +11268,250 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
    "A": "Observación y control con imagen, porque los cálculos de cistina de 2.5 cm no suelen requerir un procedimiento invasivo"
+  }
+ },
+ "CIR-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "D": "Albúmina intravenosa sin antibiótico hasta tener el resultado del cultivo del líquido ascítico, para evitar resistencias",
+   "E": "Antibiótico sin albúmina, porque la albúmina no ofrece beneficio renal ni de supervivencia en la peritonitis bacteriana"
+  }
+ },
+ "FDG-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "E": "Suspender el levetiracetam y no usar anticonvulsivos, porque las crisis son causadas por el propio fármaco en la ERC"
+  }
+ },
+ "PKU-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Se continúa el litio y se agrega furosemida, para aumentar su eliminación renal y bajar pronto el nivel sérico",
+   "C": "La interacción carece de mecanismo conocido, y se maneja con carbón activado y observación clínica en el domicilio"
+  }
+ },
+ "BAL-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Máximo de 1.9 litros al día; se retiene 1 litro de agua, por lo que el sodio sérico se mantiene estable",
+   "C": "5 litros al día; el balance de agua es neutro, porque la orina diluida elimina el volumen que ingiere",
+   "D": "0.33 litros al día; el paciente está oligúrico y retiene casi el total del agua ingerida, por lo que baja el sodio sérico"
+  }
+ },
+ "FLU-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Obstrucción venosa aislada, porque el edema bilateral y sacro es de origen venoso, sin otros mecanismos",
+   "C": "Pérdida urinaria de albúmina por síndrome nefrótico, porque la hipoalbuminemia de la paciente se produce por proteinuria masiva persistente"
+  }
+ },
+ "DNA-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Nefropatía membranosa; se confirma con anti-PLA2R y se trata con inmunosupresión desde el inicio",
+   "E": "Nefropatía diabética clásica, que cursa con albuminuria en rango nefrótico desde las etapas iniciales de la enfermedad renal diabética"
+  }
+ },
+ "KHD-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Aumentar el captor a la dosis máxima, para mantener el potasio bajo y evitar el riesgo de hiperpotasemia entre las sesiones de diálisis",
+   "B": "No intervenir, porque el potasio bajo en diálisis es benéfico y protege contra las arritmias"
+  }
+ },
+ "ICN-4": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "E": "Cristales de oxalato en la luz tubular, sin lesión arteriolar, que indican nefropatía por oxalato secundaria a la ciclosporina crónica"
+  }
+ },
+ "AOV-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Analgesia sin anticoagulación, porque el infarto segmentario se resuelve de manera espontánea y sin secuelas",
+   "B": "Nefrectomía urgente, porque la embolia renal produce necrosis que obliga a extirpar el riñón afectado sin esperar a más estudios de imagen"
+  }
+ },
+ "IAR-4": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Suspender y reiniciar hasta que la TFGe sea mayor de 60, porque el bloqueo del SRAA no es seguro con G4",
+   "B": "Suspender si no hay proteinuria, porque sin proteinuria el bloqueo del SRAA carece de beneficio renal",
+   "C": "Suspender ya, porque los IECA/ARA II están contraindicados con TFGe menor de 30 mL/min/1.73 m² y potasio de 5.1 mEq/L"
+  },
+  "explicaciones": {
+   "B": "El bloqueo del SRAA se continúa en la ERC avanzada; la proteinuria es una razón más para mantenerlo."
+  }
+ },
+ "SHT-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Continuar con diuréticos a dosis mayores y diferir la diálisis, porque la anuria se corrige con furosemida en bolo intravenoso"
+  }
+ },
+ "TTP-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Esperar el resultado de ADAMTS13 antes de tratar, porque el recambio plasmático tiene riesgos propios y es un procedimiento costoso",
+   "C": "Transfundir plaquetas para llevar el recuento a más de 50 000/µL antes de otras medidas terapéuticas",
+   "E": "Administrar infusión de plasma fresco congelado sin recambio plasmático, a la dosis habitual de 10 a 15 mL/kg y sin glucocorticoides"
+  }
+ },
+ "TTP-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Se suspende el mismo día en que se normalizan las plaquetas, porque el riesgo de recaída desaparece con ellas",
+   "C": "No tiene efectos adversos hemorrágicos, porque actúa sobre la adhesión plaquetaria y no sobre la coagulación",
+   "E": "Se usa en la PTT congénita, y es ineficaz en la inmune, porque no modifica el anticuerpo inhibidor"
+  }
+ },
+ "TTP-4": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "SHU atípico; se trata con eculizumab, porque la gestación desencadena la activación del complemento"
+  }
+ },
+ "DIE-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "C": "Contraindicada en la ERC avanzada, porque produce desnutrición proteico-energética grave aun con cetoanálogos y vigilancia estrecha"
+  }
+ },
+ "CNT-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "La creatinina sube a los 14 días y no regresa, porque la lesión por contraste es irreversible",
+   "C": "La FeNa es mayor de 3%, porque la lesión por contraste es una necrosis tubular establecida"
+  }
+ },
+ "NIA-4": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "No requiere seguimiento, porque la nefritis intersticial se recupera por completo tras suspender el fármaco",
+   "B": "Suspender los medicamentos antirreflujo de forma permanente, incluidos los antagonistas H2 y los antiácidos de uso común del paciente",
+   "D": "Cambiar a pantoprazol, porque no hay reactividad cruzada entre los distintos inhibidores de la bomba de protones"
+  },
+  "explicaciones": {
+   "B": "No es necesario suspender el tratamiento antirreflujo; hay alternativas seguras."
+  }
+ },
+ "AEM-4": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Cólico por litiasis; analgésicos sin antibiótico, porque la dilatación del sistema colector indica un cálculo ureteral obstructivo"
+  }
+ },
+ "MXD-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Acidosis respiratoria crónica compensada, porque el bicarbonato es normal y el pH es ácido en la paciente con EPOC avanzada y grave",
+   "B": "Alcalosis metabólica pura con compensación respiratoria, porque el pCO₂ está elevado y el bicarbonato es normal",
+   "C": "Acidosis metabólica pura de brecha elevada con compensación respiratoria adecuada, con pCO₂ disminuido y pH ácido por la brecha alta"
+  }
+ },
+ "PAR-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Mieloma múltiple con nefropatía diabética, porque el mieloma no daña el riñón de manera directa"
+  }
+ },
+ "HTE-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "C": "El patrón sin descenso indica hipertensión renovascular, y debe hacerse una arteriografía renal pronto",
+   "D": "Se debe pasar el tratamiento completo a la noche, porque se ha demostrado de forma concluyente que reduce los eventos cardiovasculares mayores"
+  }
+ },
+ "HDN-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Está contraindicada porque el paciente toma losartán, ya que el bloqueo del SRAA interactúa con el catéter de ablación renal",
+   "C": "Realizar la denervación cuanto antes, porque es el tratamiento de elección en ERC avanzada con sobrecarga de volumen refractaria"
+  }
+ },
+ "ELD-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "D": "Aumentar la dosis de los fármacos para alcanzar una meta aún más estricta, aunque haya síntomas",
+   "E": "Suspender el tratamiento antihipertensivo de forma definitiva, porque la paciente de edad avanzada no lo tolera y tiene riesgo de caídas"
+  },
+  "explicaciones": {
+   "E": "No hace falta suspenderlo: el ajuste de uno o dos fármacos suele resolver el problema."
+  }
+ },
+ "ELD-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Suspender los antihipertensivos sin evaluar ni la presión ni los síntomas, por la fragilidad del paciente",
+   "C": "Medir la presión sentada e ignorar la de pie, porque la ortostática carece de relevancia en el anciano"
+  },
+  "explicaciones": {
+   "A": "Suspender sin evaluación es una conducta arbitraria; se ajusta de forma individualizada con seguimiento."
+  }
+ },
+ "NIX-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "D": "Síndrome de Sjögren con acidosis tubular, con anticuerpos anti-Ro y anti-La positivos como requisito diagnóstico de la enfermedad"
+  }
+ },
+ "CFD-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "D": "Suspender de forma definitiva la finerenona con un potasio mayor de 5.0 mEq/L, sin intentar reiniciarla aunque el potasio baje después"
+  }
+ },
+ "GLP-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Continuar los fármacos y aumentar la dosis del agonista de GLP-1 para el control de las náuseas, el vómito y la hiporexia persistentes",
+   "C": "Administrar antieméticos y continuar el losartán y la empagliflozina, porque la lesión renal aguda es leve y se revierte sin más medidas",
+   "E": "Suspender de forma definitiva los fármacos y no reiniciarlos, porque la lesión renal es permanente en estos casos"
+  }
+ },
+ "GLP-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "C": "Los agonistas de GLP-1 están contraindicados como grupo con TFG menor de 60 mL/min, por su eliminación renal y su acumulación en el organismo"
+  }
+ },
+ "HTE-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "E": "Hipertensión estadio 2 confirmada: iniciar hoy dos fármacos en una sola tableta, sin otras mediciones"
+  }
+ },
+ "DMG-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "El control de la TA es lo que importa en diabetes tipo 1, porque el control glucémico no modifica el riesgo renal en estos pacientes",
+   "C": "El control glucémico no influye en la nefropatía, que depende de la presión arterial y de la genética"
+  }
+ },
+ "GLP-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Pioglitazona, porque mejora la albuminuria sin riesgo en esta paciente con obesidad y riesgo de insuficiencia cardiaca"
+  }
+ },
+ "ECP-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "C": "Suspender la atorvastatina y continuar lisinopril y dapagliflozina, porque ambos tienen un perfil de seguridad aceptable en el embarazo"
+  }
+ },
+ "ECP-5": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Suspender la terapia nefroprotectora de forma definitiva por la lactancia, porque los fármacos pasan a la leche materna en cantidad relevante",
+   "B": "Reiniciar enalapril y dapagliflozina sin consideraciones por la lactancia, porque ambos son seguros",
+   "D": "Contraindicar la lactancia en la paciente con ERC, porque la leche concentra los productos de retención urémica"
+  }
+ },
+ "SHT-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "Púrpura trombocitopénica trombótica; se confirma con ADAMTS13 y suele tener actividad normal de la enzima en este contexto clínico"
   }
  }
 }
