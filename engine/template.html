@@ -2610,7 +2610,7 @@ function guardiaList(n=20,temas){const out=[],have=new Set();const add=q=>{if(q&
  if(!temas){const D=diaHoy();const nq=Math.max(6,Math.min(n,(D.per||0)-(D.nw||0)));interleave(due().slice(0,30)).slice(0,n-nq).forEach(add);const cap=out.length+Math.ceil(nq/2);
   Object.values(TB).filter(q=>isRecall(q)&&fresh(q)).map(q=>[q,(q.peso||0)+Math.random()*30]).sort((a,b)=>b[1]-a[1]).forEach(([q])=>{if(out.length<cap&&fresh(q))addS(q)})}
  const T=temaStats();const ks=temas||Object.values(T).sort((a,b)=>b.pri-a.pri).slice(0,6).map(t=>t.id);let guard=0;
- while(out.length<n&&guard++<200){const k=ks[guard%ks.length];const c=Object.values(TB).filter(q=>q.tema_id==k&&fresh(q)).map(q=>[q,(isRecall(q)?40:0)+(q.peso||0)*.3+Math.random()*30]).sort((a,b)=>b[1]-a[1]);
+ while(out.length<n&&guard++<200){const k=ks[guard%ks.length];const c=Object.values(TB).filter(q=>q.tema_id==k&&fresh(q)).map(q=>[q,(isRecall(q)?40:0)+(q.refuerzo?25:0)+(q.peso||0)*.3+Math.random()*30]).sort((a,b)=>b[1]-a[1]);
   if(c.length)addS(c[0][0]);else{const any=shuf(Object.values(TB).filter(q=>q.tema_id==k&&!have.has(q.id)&&(!q.serie_id||q.orden===1)));if(any.length)addS(any[0])}}
  return out}
 const MENTOR=[["Dr. J.","Cada paciente estable es una nefrona que no perdimos."],["Sabio Brenn","Lo que dudaste vuelve pronto. Así se fija."],["Enfermera del Ganglio","Buena guardia. Agua, de pie un minuto y seguimos."],["Valeria","Entendiste el porqué. Yo antes solo memorizaba."],["Dr. J.","Mañana vuelven los que fallaste. Esa es la idea."]];
