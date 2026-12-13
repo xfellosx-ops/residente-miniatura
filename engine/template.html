@@ -774,6 +774,8 @@ const CSH={
  cilHial:{c:"#e8f0f8",n:"#9ab0c8",fix:1},cilRojo:{c:"#f0b0a0",n:"#c83a30",fix:1},cilLeuco:{c:"#ece4f0",n:"#5a2a9a",fix:1},cilFrac:{c:"#dcd8ec",n:"#7a6aa8",fix:1},cilGran:{c:"#b8905a",n:"#5a3a1a",fix:1},
  trombo:{c:"#e86a8a",n:"#a8203a",fix:1},net:{c:"#7a5ac8",n:"#f2c94c",fix:1},epitelio:{c:"#f0a8c0",n:"#4a2a7a",fix:1},podocito:{c:"#c8b0f0",n:"#4a2a7a",fix:1},semiluna:{c:"#f0a8c0",n:"#4a2a7a",fix:1},
  fibrosis:{c:"#5a7ac8",n:"#1a2a6a",fix:1},vaso:{c:"#d87a8a",n:"#8a2a3a",fix:1},
+ presion:{c:"#b8c0d8",n:"#5a6080"},edema:{c:"#8ccbe8",n:"#2a6a9a",fix:1},recaida:{c:"#d8d0f0",n:"#c23a3a"},organo:{c:"#d88a7a",n:"#5a1a20",fix:1},tira:{c:"#f4f4f0",n:"#5a5f70",fix:1},
+ peptido:{c:"#f2d27a",n:"#c23a3a"},anillos:{c:"#f4e8c0",n:"#a87a1a"},enzima:{c:"#9ad0a0",n:"#2a6a3a"},citocina:{c:"#f08a6a",n:"#c23a3a"},
  granuloma:{c:"#f0c4cc",n:"#3a2a7a",fix:1},macrolido:{c:"#f4e3b0",n:"#b0802a",fix:1},pergamino:{c:"#f2e2b8",n:"#8a6a3a",fix:1},gotaRoja:{c:"#d8303a",n:"#7a1018",fix:1},engrane:{c:"#a8b0c0",n:"#4a5060",fix:1}};
 /* familia de enemigo por palabras clave del nombre (con \b para no confundir «Bl-anca» o «Cig-arro») y, si nada coincide, por tipo */
 const FOE_RULES=[
@@ -787,13 +789,16 @@ const FOE_RULES=[
  [/\bc5a\b/i,"senal"],[/\bc\d+[a-z]?(-\d+)?\b|convertasa|\bmac\b|lectina mbl/i,"compl"],
  [/\banti-(?!vegf)|\banca\b|\bigg\d?\b|\biga\d?\b|gd-iga1|anticuerpo|\bdsa\b|\bpra\b|anticoagulante l[uú]pico/i,"anticuerpo"],
  [/estreptococo/i,"estrepto"],[/estafilococo|\bcocos?\b/i,"coco"],[/\be\. ?coli\b|klebsiella|pseudomonas|proteus|bacteri|biopel[ií]cula|ureasa|nitrito|gas parenquim|t[uú]nel infectado/i,"bacilo"],
- [/folleto|\bmito\b|\btira\b|coeficiente|bata blanca|manguito|culpa|\bdieta\b|artefacto/i,"sintoma"],
+ [/\btira\b/i,"tira"],[/coeficiente|\bdieta\b/i,"pergamino"],[/bata blanca|manguito/i,"presion"],[/folleto|\bmito\b|culpa|artefacto/i,"sintoma"],
  [/pneumocystis|\bhongos?\b|c[aá]ndida|aspergil/i,"hongo"],[/\bvirus\b|\bbk\b/i,"virus"],
  [/macr[oó]fago|hemosider[oó]fago|\bpdc\b/i,"macro"],[/eosin[oó]filo/i,"eosino"],[/neutr[oó]filo|granulocito|leucocito|piuria/i,"neutro"],
  [/linfocito t\b|\btfh\b|\btreg\b|\bcd[48]\b|alorreactivo/i,"linfT"],[/linfocito b|plasm[aá]?blasto|plasmocito|estructura linfoide/i,"linfB"],
  [/podocito|pie borrado/i,"podocito"],[/semiluna/i,"semiluna"],[/necrosis fibrinoide|plaqueta|trombo|[eé]mbolo|fibrina|microtrombo|coagulad|fibrin[oó]geno/i,"trombo"],
  [/fibros|esclerosis|atrofia|cicatriz|fibroblasto|membrana laminada/i,"fibrosis"],
  [/arteritis|capilaritis|glomerulitis|\bplaca\b|estenosis|aneurisma|doble contorno|endoteliosis/i,"vaso"],
+ [/presi[oó]n|hiperfiltraci|gradiente/i,"presion"],[/edema|congesti|hidronefrosis|poliuria|oliguria/i,"edema"],[/reca[ií]da|recurrencia|rebote(?! de sodio)|recirculaci|postrasplante/i,"recaida"],
+ [/necrosis|hematoma|lisis tumoral|hellp|h[ií]gado graso|embolia/i,"organo"],
+ [/\badh\b|vasopresina|angiotensina|\bpth|bnp/i,"peptido"],[/renina/i,"enzima"],[/aldosterona|calcitriol|catecolamina/i,"anillos"],[/citocina|\bifn|\bbaff\b|\bhif\b/i,"citocina"],
  [/\badh\b|vasopresina|renina|angiotensina|aldosterona|\bpth|calcitriol|catecolamina|\bhif\b|bnp|\bbaff\b|citocina|\bifn|\bepo\b|insulina/i,"senal"],
  [/c[eé]lula|mesangi|osteocito|queratinocito|paratiroides|hipertrofia distal|oat secretor|osmorreceptor|simp[aá]tico renal|mesonefros|granuloma/i,"epitelio"],
  [/\bsodio\b|\bsal\b|natremia/i,"ionNa"],[/potasio|potasemia|onda t/i,"ionK"],[/\bcalcio\b|calcemia/i,"ionCa"],[/magnesio|magnesemia/i,"ionMg"],[/f[oó]sfor|fosfat/i,"ionP"],[/cloro|hipercl/i,"ionCl"],
@@ -819,7 +824,7 @@ function foeShape(f){return foeLook(f).sh}
 /* REPOSO EN 4 CUADROS por familia, con cambio de silueta: el engrane gira, el pergamino ondea, la gota tiembla, el bacilo mueve los flagelos,
    la célula pulsa y la molécula vibra. Devuelve el sprite del cuadro (girado u ondulado) y un ajuste [dx,dy,ex,ey] */
 const IDLEC=new WeakMap();const IDF={engrane:"gira",net:"gira",virus:"gira",coco:"gira",pergamino:"ondea",cilHial:"ondea",cilRojo:"ondea",cilLeuco:"ondea",cilGran:"ondea",cilFrac:"ondea",bacilo:"flagelo",estrepto:"flagelo",hongo:"flagelo",
- gotaRoja:"tiembla",gota:"tiembla",frasco:"tiembla",quiste:"tiembla",neutro:"pulsa",eosino:"pulsa",linfB:"pulsa",linfT:"pulsa",macro:"pulsa",treg:"pulsa",epitelio:"pulsa",podocito:"pulsa",granuloma:"pulsa",semiluna:"pulsa",eritro:"pulsa",acanto:"pulsa",esquisto:"pulsa"};
+ gotaRoja:"tiembla",gota:"tiembla",edema:"tiembla",recaida:"ondea",peptido:"ondea",tira:"ondea",anillos:"gira",citocina:"gira",enzima:"pulsa",organo:"pulsa",frasco:"tiembla",quiste:"tiembla",neutro:"pulsa",eosino:"pulsa",linfB:"pulsa",linfT:"pulsa",macro:"pulsa",treg:"pulsa",epitelio:"pulsa",podocito:"pulsa",granuloma:"pulsa",semiluna:"pulsa",eritro:"pulsa",acanto:"pulsa",esquisto:"pulsa"};
 function idleFam(s,sh){const f4=(frame>>3)&3,fam=IDF[sh]||(/^ion|molec|senal|proteina|pastilla|capsula|macrolido|anticuerpo|inmuno|compl/.test(sh)?"vibra":"respira");
  if(fam==="vibra")return{s,d:[[0,1,0,-1][f4],[0,0,-1,0][f4],1,1]};if(fam==="tiembla")return{s,d:[[-1,1,-1,1][f4],0,[1,.97,1,.97][f4],[1,1.03,1,1.03][f4]]};
  if(fam==="pulsa")return{s,d:[0,0,[1,1.03,1.06,1.03][f4],[1,1.03,1.06,1.03][f4]]};if(fam==="respira")return{s,d:[0,0,1,[1,1.02,1.04,1.02][f4]]};
@@ -908,6 +913,27 @@ function drawCreature(x,y,shape,t,opt){opt=opt||{};/* sin tcol/ally/color = lám
    /* quiste: líquido claro con epitelio de revestimiento */
    case"quiste":{C(0,1,12,nuc);C(0,1,10,base);for(let i=0;i<12;i++){const a=i*Math.PI/6;P(Math.cos(a)*11,1+Math.sin(a)*11,1,1,"#4a2a7a")}C(-4,-4,3,"#ffffff");eyes(0)}break;
    case"ionNa":case"ionK":case"ionCa":case"ionMg":case"ionP":case"ionCl":case"ionH":case"ionHCO3":{ball(10);const el=S0.el,w=el.length*4-1;txt3(el,R(X-(w>>1)),R(Y+k),tint(nuc,-.3));const q=S0.q;C(10,-9,4,"#201c2c");C(10,-9,3,"#ffffff");P(8,-9,5,1,"#201c2c");if(q>0)P(10,-11,1,5,"#201c2c");if(q>1)txt3("2",X+4,Y-15,"#201c2c");eyes(-6)}break;
+   /* presión (hidrostática, oncótica, hiperfiltración, toma de TA): manómetro de carátula con aguja que oscila y pera de insuflar */
+   case"presion":{L(6,8,10,12,dk,2);C(11,12,4,dk);C(10,11,3,base);C(0,-1,12,dk);C(-1,-2,11,base);C(0,-1,8,"#f4f0e6");for(let i=0;i<7;i++){const a=Math.PI*(.85+i*.22);P(Math.cos(a)*7,-1+Math.sin(a)*7,1,1,"#5a5f70")}const na=Math.PI*(1.3+fr*.35);L(0,-1,Math.cos(na)*6,-1+Math.sin(na)*6,"#d0303a");C(0,-1,1,"#22202c");P(-6,-8,3,1,lt);eyes(2,0,{on:"#f4f0e6",m:0})}break;
+   /* edema: masa de agua que conserva la fóvea (la marca del dedo) y gotea */
+   case"edema":{E(0,3,13,10,dk);E(-1,2,12,9,base);for(let i=0;i<3;i++)P(-8+i*2,-2+i*4,10-i*2,1,lt);E(7,6,3,2,tint(base,-.3));E(7,5,2,1,tint(base,-.45));C(-6,-3,2,"#ffffff");P(-10,13+fr,2,2,"#7ac8f0");P(9,14-fr,2,2,"#7ac8f0");eyes(-3,-2)}break;
+   /* recaída / recurrencia / rebote: fantasma que vuelve, rodeado de una flecha circular */
+   case"recaida":{for(let a=-.6;a<4.6;a+=.12)P(Math.cos(a)*13,Math.sin(a)*13,2,2,nuc);P(Math.cos(-.6)*13-1,Math.sin(-.6)*13-3,4,2,nuc);P(Math.cos(-.6)*13+1,Math.sin(-.6)*13-1,2,3,nuc);
+    C(0,-3,8,dk);C(-1,-4,7,base);P(-8,-3,16,10,dk);P(-7,-4,14,10,base);for(let i=0;i<4;i++)C(-6+i*4,6+((i+fr)%2),2,base);C(-3,-7,2,lt);eyes(-3,0)}break;
+   /* lesión de órgano (necrosis, hematoma, lisis): trozo de tejido con focos necróticos oscuros y un apósito cruzado */
+   case"organo":{E(0,2,13,10,dk);E(-1,1,12,9,base);E(-4,-4,6,2,lt);for(const [a,b,r] of[[5,4,3],[-6,5,2],[2,-2,1]]){C(a,b,r,tint(nuc,-.2));C(a-1,b-1,Math.max(1,r-1),nuc)}L(-12,-7,-3,-12,"#f4f0e6",3);L(-11,-12,-4,-7,"#f4f0e6",3);eyes(-1,1)}break;
+   /* tira reactiva: tira blanca con cojinetes de colores (sangre, proteína, glucosa, leucocitos) */
+   case"tira":{P(-6,-14,12,29,dk);P(-5,-13,10,27,"#f4f4f0");P(-5,-13,10,1,"#ffffff");const cols=["#f2c531","#7ac04a","#e08a3a","#8a5ac0"];for(let i=0;i<4;i++){P(-4,-3+i*4,8,3,cols[(i+fr)%4]);P(-4,-3+i*4,8,1,tint(cols[(i+fr)%4],.35))}eyes(-10,0,{on:"#f4f4f0",m:0})}break;
+   /* péptido (ADH, angiotensina II, PTH, BNP): cadena de aminoácidos en cuentas, enroscada, con la cabeza en el extremo amino */
+   case"peptido":{let pa=null;for(let i=8;i>=0;i--){const a=i*.72+.4,r=4+i*1.05,x=Math.cos(a)*r,y=Math.sin(a)*r;if(pa)L(pa[0],pa[1],x,y,dk,2);pa=[x,y]}for(let i=8;i>=1;i--){const a=i*.72+.4,r=4+i*1.05,x=Math.cos(a)*r,y=Math.sin(a)*r;C(x,y,3,dk);C(x,y,2,i%3?base:nuc)}C(2,2,7,dk);C(1,1,6,base);C(-1,-1,2,lt);eyes(0,1)}break;
+   /* anillos (aldosterona, calcitriol, catecolamina): núcleo de esteroide, tres hexágonos y un pentágono */
+   case"anillos":{const ring=(x0,y0,n,r)=>{const pts=[];for(let i=0;i<n;i++){const a=i*2*Math.PI/n+(n===6?Math.PI/6:-Math.PI/2);pts.push([x0+Math.cos(a)*r,y0+Math.sin(a)*r])}C(x0,y0,r-1,base);for(let i=0;i<n;i++){const [a,b]=pts[i],[c,d]=pts[(i+1)%n];L(a,b,c,d,dk,2)}};
+    ring(-9,5,6,6);ring(1,5,6,6);ring(6,-4,6,6);ring(14,-6,5,5);C(-11,4,2,lt);P(-15,-4,2,4,nuc);C(-15,-5,2,nuc);eyes(1,1,{d:3})}break;
+   /* enzima (renina): tijera-boca que corta la cadena de angiotensinógeno */
+   case"enzima":{C(0,0,12,dk);C(-1,-1,11,base);const g=cx.globalCompositeOperation;cx.globalCompositeOperation="destination-out";const o=fr?3:5;for(let x=0;x<14;x++){const h=Math.round(x*o/10);P(x,-h,1,h*2+1,"#000")}cx.globalCompositeOperation=g;
+    for(let i=0;i<4;i++){C(7+i*4,0,2,i?nuc:lt)}C(-5,-6,2,lt);eyes(-5,-3)}break;
+   /* citocina (IL, IFN, BAFF, HIF): haz de cuatro hélices con estallido alrededor */
+   case"citocina":{for(let i=0;i<8;i++){const a=i*Math.PI/4+fr*.2;L(Math.cos(a)*11,Math.sin(a)*11,Math.cos(a)*15,Math.sin(a)*15,nuc,2)}for(let i=0;i<4;i++){const x=-7+i*5;E(x,0,3,10,dk);E(x,-1,2,9,i%2?base:tint(base,.15));for(let y=-8;y<9;y+=3)P(x-2,y,4,1,tint(base,-.25))}C(-6,-7,1,"#ffffff");eyes(-2,0)}break;
    /* señal (hormona, citocina, anafilatoxina): sobre con sello */
    case"senal":{P(-12,-7,24,17,tint(base,-.3));P(-11,-6,22,15,base);L(-11,-6,0,3,tint(base,-.35));L(11,-6,0,3,tint(base,-.35));C(0,4,3,nuc);C(0,4,2,tint(nuc,.25));P(-14+fr,-3,2,1,lt);P(12-fr,0,2,1,lt);eyes(-2)}break;
    /* toxina: gota */
@@ -1483,6 +1509,16 @@ function battleBG(tl,p,boss,A0){const A=A0||BOSSARENA(),BS=A0&&BAT&&BAT.rb?BAT.r
      for(let i=0;i<13;i++){const x=i*13+(i%3)*3,h=16+(i*11)%26;for(let y=0;y<h;y++){const w=Math.max(1,Math.round((h-y)/h*5));px(x-w,60-y,w,1,mid);px(x,60-y,w,1,mix(mid,hi,.4))}}for(let i=0;i<8;i++){const x=(i*47)%160,y=6+(i*19)%30;px(x,y,1,3,hi);px(x-1,y+1,3,1,hi)}break;
     case"dial":/* sala de máquinas: haz de fibras huecas en corte y monitores apagados */
      for(let y=6;y<56;y+=9)for(let x=(y%18?0:5);x<160;x+=10){ring2(x,y,4,1,mid);px(x,y,1,1,lo)}for(const x of [10,138]){px(x,14,16,22,mid);px(x+2,16,12,10,lo);for(let i=0;i<10;i++)px(x+3+i,20-Math.round(Math.abs(Math.sin(i))*3),1,1,hi)}break;
+    case"intersticio":/* intersticio: túbulos atróficos separados por bandas de colágeno y capilares peritubulares con eritrocitos */
+     for(let k=0;k<5;k++)for(let x=0;x<160;x++){const y=8+k*11+Math.sin(x*.05+k*1.3)*3;px(x,y,1,2,k%2?mid:mix(sky,band,.35))}for(let i=0;i<7;i++){const x=12+i*23,y=14+(i*17)%34;oval(x,y,8,6,mix(sky,band,.45));oval(x,y,4,3,lo);ring2(x,y,8,1,hi)}
+     for(let i=0;i<9;i++){const x=(i*41+5)%160,y=10+(i*13)%44;circ(x,y,3,mix(sky,"#d84a40",.4));px(x-1,y-1,1,1,hi)}break;
+    case"medula":/* médula ósea: adipocitos vacíos (redondos, claros) entre nidos de células hematopoyéticas */
+     for(let i=0;i<10;i++){const x=(i*37+9)%160,y=12+(i*19)%40,r=6+(i%3)*2;circ(x,y,r+1,lo);circ(x,y,r,mix(sky,band,.2));ring2(x,y,r,1,mid)}for(let i=0;i<40;i++){const h=hsh(i,13),x=h%160,y=4+(h>>>8)%54;circ(x,y,1,(h>>>16)%3?mid:mix(sky,"#d84a40",.45))}break;
+    case"bowman":/* espacio de Bowman: pared de la cápsula con células parietales planas en arco y el ovillo al fondo */
+     ring2(110,44,70,4,mid);ring2(110,44,66,1,hi);for(let a=3.3;a<6.2;a+=.18)oval(110+Math.cos(a)*68,44+Math.sin(a)*68,3,1,lo);for(let i=0;i<7;i++){const a=i*.9,x=112+Math.cos(a)*20,y=46+Math.sin(a)*16;circ(x,y,9,mix(sky,band,.35));circ(x,y,6,mix(sky,band,.15))}
+     for(let i=0;i<12;i++){const x=(i*29)%160,y=(i*17)%30;px(x,y,1,1,hi)}break;
+    case"peri":/* peritoneo: capa de células mesoteliales planas sobre tejido laxo con vasos, y el líquido de diálisis brillando */
+     for(let r=0;r<3;r++){const y0=18+r*14;for(let x=0;x<160;x++){const y=y0+Math.sin(x*.06+r)*3;px(x,y,1,3,r%2?mid:mix(sky,band,.4));px(x,y,1,1,hi)}for(let x=6;x<160;x+=16)oval(x,y0+1+Math.sin(x*.06+r)*3,3,1,lo)}for(let i=0;i<10;i++){const x=(i*31)%160,y=6+(i*23)%50;circ(x,y,2,mix(sky,"#9ad0f0",.35))}break;
     case"uro":/* urotelio: células en paraguas en capas y bacilos */
      for(let r=0;r<3;r++)for(let x=-6+r*8;x<170;x+=18){oval(x,50-r*12,10,6,mix(sky,band,.35+r*.1));oval(x-2,48-r*12,3,2,lo)}for(let i=0;i<10;i++){const x=(i*31)%160,y=8+(i*17)%22;oval(x,y,3,1,mix(sky,"#ec8aa8",.4))}break}
    ditherV(60,96,[tint(A.gr,-.35),tint(A.gr,-.15),A.gr,tint(A.gr,.08)]);for(let i=-8;i<=8;i++)line(118+i*3,60,118+i*26,96,tint(A.gr,-.22));px(0,60,160,1,tint(A.gr,.3));
@@ -1509,16 +1545,6 @@ function battleBG(tl,p,boss,A0){const A=A0||BOSSARENA(),BS=A0&&BAT&&BAT.rb?BAT.r
   const g=p[1];ditherV(50,64,[tint(g,-.3),tint(g,-.14),g]);px(0,64,160,32,g);px(0,50,160,1,tint(g,-.4));
   for(let i=0;i<26;i++){const h=hsh(i,77),x=h%160,y=64+(h>>>8)%30;px(x,y,(h>>>16)%2?3:2,1,tint(g,-.16));px(x,y-1,1,1,tint(g,.18))}})}
 /* PRIMER PLANO de la arena del jefe: un elemento histológico GRANDE, en tonos medios con filo de luz, que entra en cuadro por la izquierda
-    case"intersticio":/* intersticio: túbulos atróficos separados por bandas de colágeno y capilares peritubulares con eritrocitos */
-     for(let k=0;k<5;k++)for(let x=0;x<160;x++){const y=8+k*11+Math.sin(x*.05+k*1.3)*3;px(x,y,1,2,k%2?mid:mix(sky,band,.35))}for(let i=0;i<7;i++){const x=12+i*23,y=14+(i*17)%34;oval(x,y,8,6,mix(sky,band,.45));oval(x,y,4,3,lo);ring2(x,y,8,1,hi)}
-     for(let i=0;i<9;i++){const x=(i*41+5)%160,y=10+(i*13)%44;circ(x,y,3,mix(sky,"#d84a40",.4));px(x-1,y-1,1,1,hi)}break;
-    case"medula":/* médula ósea: adipocitos vacíos (redondos, claros) entre nidos de células hematopoyéticas */
-     for(let i=0;i<10;i++){const x=(i*37+9)%160,y=12+(i*19)%40,r=6+(i%3)*2;circ(x,y,r+1,lo);circ(x,y,r,mix(sky,band,.2));ring2(x,y,r,1,mid)}for(let i=0;i<40;i++){const h=hsh(i,13),x=h%160,y=4+(h>>>8)%54;circ(x,y,1,(h>>>16)%3?mid:mix(sky,"#d84a40",.45))}break;
-    case"bowman":/* espacio de Bowman: pared de la cápsula con células parietales planas en arco y el ovillo al fondo */
-     ring2(110,44,70,4,mid);ring2(110,44,66,1,hi);for(let a=3.3;a<6.2;a+=.18)oval(110+Math.cos(a)*68,44+Math.sin(a)*68,3,1,lo);for(let i=0;i<7;i++){const a=i*.9,x=112+Math.cos(a)*20,y=46+Math.sin(a)*16;circ(x,y,9,mix(sky,band,.35));circ(x,y,6,mix(sky,band,.15))}
-     for(let i=0;i<12;i++){const x=(i*29)%160,y=(i*17)%30;px(x,y,1,1,hi)}break;
-    case"peri":/* peritoneo: capa de células mesoteliales planas sobre tejido laxo con vasos, y el líquido de diálisis brillando */
-     for(let r=0;r<3;r++){const y0=18+r*14;for(let x=0;x<160;x++){const y=y0+Math.sin(x*.06+r)*3;px(x,y,1,3,r%2?mid:mix(sky,band,.4));px(x,y,1,1,hi)}for(let x=6;x<160;x+=16)oval(x,y0+1+Math.sin(x*.06+r)*3,3,1,lo)}for(let i=0;i<10;i++){const x=(i*31)%160,y=6+(i*23)%50;circ(x,y,2,mix(sky,"#9ad0f0",.35))}break;
    (detrás del aliado) y por la esquina superior derecha; no tapa las cajas ni al jefe (va en el fondo, debajo de los sprites).
    Por omisión sale de la forma del jefe (FORMFG); un nivel puede elegir otro en story.boss.arena.primer (lista ARENA_FG). */
 const ARENA_FG=["asas_alambre","asas_espigas","mesangio","podocitos","nodulos","alveolos","pared_vaso","epitelio","quistes","adn","fibrosis","cristales","fibras","urotelio","tubulos_dilatados","granulos","pedicelos","cilindros","trombos","vellosidades","neuronas"];
@@ -1575,6 +1601,20 @@ function arenaFG(m,A){const up=(c,d)=>{let k=0;while(lum(c)-lum(A.sky)<(d||72)&&
   case"granulos":/* células secretoras enormes cargadas de gránulos (renina, hormonas) */
    for(let k=0;k<3;k++){const y=22+k*25,w=24-(k%2)*5;cell(-3,y,w,23,T,6,y+12);for(let i=0;i<9;i++){const h=hsh(k,i);circ(8+h%(w-12),y+3+(h>>>8)%17,1,dep)}}
    cell(136,-4,26,20,T,150,5);for(let i=0;i<6;i++)circ(140+i*3,10-(i%2)*3,1,dep);break;
+  case"pedicelos":/* MBG gigante en diagonal con pedicelos interdigitados (a la izquierda) que se borran en una lámina continua (arriba) */
+   {const G=mix(T,"#e8d8f0",.4);for(let y=20;y<100;y++){const x=y*.28-2;px(x,y,7,1,G);px(x+7,y,1,1,Td);px(x,y,1,1,Tl)}for(let y=22;y<98;y+=5){const x=y*.28-2;px(x-6,y,6,3,T);px(x-6,y,6,1,Tl);px(x-1,y+3,1,2,Td)}
+    for(let x=128;x<160;x++){const y=10-(x-128)*.25;px(x,y,1,4,G);px(x,y+4,1,4,T);px(x,y+8,1,1,Td)}}break;
+  case"cilindros":/* nefropatía por cilindros: túbulos con cilindros fracturados (cadenas ligeras) y células gigantes alrededor */
+   {const K=mix(T,"#b8c8f0",.45);for(const [x,y,r] of[[2,46,17],[20,82,13],[154,2,16]]){circ(x,y,r+1,Td);circ(x,y,r,T);circ(x,y,r-3,lumen);ring2(x,y,r,1,Tl);oval(x,y,r*.55,r*.4,K);line(x-r*.4,y-r*.3,x+r*.2,y+r*.35,Td,2);px(x-r*.3,y-r*.2,3,1,tint(K,.4));for(let a=0;a<6.2;a+=.9)circ(x+Math.cos(a)*(r+1),y+Math.sin(a)*(r+1),2,nuc)}}break;
+  case"trombos":/* arteriola enorme ocluida por un trombo de fibrina con plaquetas y esquistocitos */
+   {const x=-6,y=62,F=mix(T,"#f0d0a0",.35);circ(x,y,32,Td);circ(x,y,31,mix(T,"#d06a6a",.3));circ(x,y,20,F);for(let k=-4;k<=4;k++){line(x-14+k*5,y-16,x-4+k*5,y+16,tint(F,-.18));line(x-4+k*5,y-16,x-14+k*5,y+16,tint(F,-.18))}ring2(x,y,31,1,Tl);
+    for(const [a,b] of[[4,52],[10,62],[2,70],[12,74]])circ(a,b,2,"#7a4ab0");for(const [a,b] of[[8,56],[0,64]]){circ(a,b,3,rbc);circ(a+2,b+1,2,F)}circ(156,0,18,mix(T,"#d06a6a",.3));circ(156,0,10,F);ring2(156,0,18,1,Tl)}break;
+  case"vellosidades":/* vellosidades coriales: árbol de vellosidades con sincitiotrofoblasto (borde morado) y nudos sincitiales */
+   {const V=mix(T,"#e0b0d8",.35),S=mix(Td,"#6a3a9a",.5);const vil=(x,y,r)=>{circ(x,y,r+1,S);circ(x,y,r,V);circ(x+1,y,Math.max(1,r-4),lumen);ring2(x,y,r,1,Tl)};line(-4,30,14,96,V,6);for(const [x,y,r] of[[6,36,9],[18,54,8],[4,64,10],[20,80,9],[6,92,7]])vil(x,y,r);for(const [a,b] of[[14,44],[24,70]])circ(a,b,2,S);
+    vil(150,6,14);vil(136,2,8)}break;
+  case"neuronas":/* corteza cerebral con edema: neuronas piramidales y astrocitos hinchados con halos claros */
+   {const N=mix(T,"#c8b8f0",.4),H=mix(A.sky,"#e8f0ff",.25);for(const [x,y] of[[6,36],[16,60],[2,82],[20,92]]){circ(x,y,9,H);px(x-1,y-8,2,5,N);for(let i=0;i<5;i++){const yy=y-3+i;px(x-3+(i>>1),yy,7-i,1,N)}circ(x,y+1,2,nuc);line(x,y+3,x-4,y+9,N);line(x,y+3,x+5,y+8,N)}
+    for(let x=128;x<160;x+=10){circ(x,6,6,H);circ(x,6,3,N)}}break;
   case"urotelio":/* células en paraguas del urotelio, enormes, con bacilos pegados */
    for(let k=0;k<3;k++){const y=34+k*24;oval(2,y,18,11,Td);oval(2,y,17,10,T);oval(2,y-9,16,2,Tl);circ(6,y+1,4,nuc);for(let i=0;i<3;i++)oval(14+i*3,y-12+i,3,1,"#8ad060")}oval(160,2,22,12,T);oval(160,12,22,1,Tl);oval(140,10,3,1,"#8ad060");break}}
 /* plataforma: óvalo de 3 tonos con labio claro y borde oscuro */
@@ -1601,20 +1641,6 @@ function wrapName(t,w1,w2,max){max=max||2;const out=[];let cur="";const lim=()=>
 function nbLines(w,name,lvTxt){return wrapName(name,w-10-(fw(lvTxt)+3),w-10,2)}
 /* ICONO DE TIPO de 8×8: placa redonda del color del tipo con un símbolo (Y humoral, red innata, núcleo celular, poro del complemento, rejilla de inmunocomplejo, hexágono molecular; los tipos de aliado llevan su inicial) */
 const TYPEICO={Humoral:"Y",Innato:"red",Celular:"cel",Complemento:"poro",Inmunocomplejo:"ic",Molecular:"hex",Fagocito:"cel",Depurador:"cel",Regulador:"esc",Supresor:"esc","Diurético":"gota",Nefroprotector:"hex",Antimetabolito:"x",Alquilante:"x",Glucocorticoide:"hex","Anti-citocina":"Y",Depletor:"Y","Anti-complemento":"Y","Anti-C5aR":"cap",Recambio:"gota",Endosomal:"poro",Podoprotector:"esc",Sonda:"x"};
-  case"pedicelos":/* MBG gigante en diagonal con pedicelos interdigitados (a la izquierda) que se borran en una lámina continua (arriba) */
-   {const G=mix(T,"#e8d8f0",.4);for(let y=20;y<100;y++){const x=y*.28-2;px(x,y,7,1,G);px(x+7,y,1,1,Td);px(x,y,1,1,Tl)}for(let y=22;y<98;y+=5){const x=y*.28-2;px(x-6,y,6,3,T);px(x-6,y,6,1,Tl);px(x-1,y+3,1,2,Td)}
-    for(let x=128;x<160;x++){const y=10-(x-128)*.25;px(x,y,1,4,G);px(x,y+4,1,4,T);px(x,y+8,1,1,Td)}}break;
-  case"cilindros":/* nefropatía por cilindros: túbulos con cilindros fracturados (cadenas ligeras) y células gigantes alrededor */
-   {const K=mix(T,"#b8c8f0",.45);for(const [x,y,r] of[[2,46,17],[20,82,13],[154,2,16]]){circ(x,y,r+1,Td);circ(x,y,r,T);circ(x,y,r-3,lumen);ring2(x,y,r,1,Tl);oval(x,y,r*.55,r*.4,K);line(x-r*.4,y-r*.3,x+r*.2,y+r*.35,Td,2);px(x-r*.3,y-r*.2,3,1,tint(K,.4));for(let a=0;a<6.2;a+=.9)circ(x+Math.cos(a)*(r+1),y+Math.sin(a)*(r+1),2,nuc)}}break;
-  case"trombos":/* arteriola enorme ocluida por un trombo de fibrina con plaquetas y esquistocitos */
-   {const x=-6,y=62,F=mix(T,"#f0d0a0",.35);circ(x,y,32,Td);circ(x,y,31,mix(T,"#d06a6a",.3));circ(x,y,20,F);for(let k=-4;k<=4;k++){line(x-14+k*5,y-16,x-4+k*5,y+16,tint(F,-.18));line(x-4+k*5,y-16,x-14+k*5,y+16,tint(F,-.18))}ring2(x,y,31,1,Tl);
-    for(const [a,b] of[[4,52],[10,62],[2,70],[12,74]])circ(a,b,2,"#7a4ab0");for(const [a,b] of[[8,56],[0,64]]){circ(a,b,3,rbc);circ(a+2,b+1,2,F)}circ(156,0,18,mix(T,"#d06a6a",.3));circ(156,0,10,F);ring2(156,0,18,1,Tl)}break;
-  case"vellosidades":/* vellosidades coriales: árbol de vellosidades con sincitiotrofoblasto (borde morado) y nudos sincitiales */
-   {const V=mix(T,"#e0b0d8",.35),S=mix(Td,"#6a3a9a",.5);const vil=(x,y,r)=>{circ(x,y,r+1,S);circ(x,y,r,V);circ(x+1,y,Math.max(1,r-4),lumen);ring2(x,y,r,1,Tl)};line(-4,30,14,96,V,6);for(const [x,y,r] of[[6,36,9],[18,54,8],[4,64,10],[20,80,9],[6,92,7]])vil(x,y,r);for(const [a,b] of[[14,44],[24,70]])circ(a,b,2,S);
-    vil(150,6,14);vil(136,2,8)}break;
-  case"neuronas":/* corteza cerebral con edema: neuronas piramidales y astrocitos hinchados con halos claros */
-   {const N=mix(T,"#c8b8f0",.4),H=mix(A.sky,"#e8f0ff",.25);for(const [x,y] of[[6,36],[16,60],[2,82],[20,92]]){circ(x,y,9,H);px(x-1,y-8,2,5,N);for(let i=0;i<5;i++){const yy=y-3+i;px(x-3+(i>>1),yy,7-i,1,N)}circ(x,y+1,2,nuc);line(x,y+3,x-4,y+9,N);line(x,y+3,x+5,y+8,N)}
-    for(let x=128;x<160;x+=10){circ(x,6,6,H);circ(x,6,3,N)}}break;
 function typeIcon(t,x,y){const c=typeColor(t)!=="#cccccc"?typeColor(t):(FXCOL[t]||"#cccccc"),ink=lum(c)>150?"#22202c":"#ffffff";stamp(sprite("ti|"+t+"|"+c,8,8,()=>{px(1,0,6,8,"#22202c");px(0,1,8,6,"#22202c");px(1,1,6,6,c);px(1,1,6,1,tint(c,.4));
  const P=(a,b,w,h)=>px(a,b,w,h,ink);switch(TYPEICO[t]){case"Y":P(2,2,1,1);P(5,2,1,1);P(3,3,2,1);P(3,4,2,2);break;case"red":P(2,2,1,1);P(5,2,1,1);P(3,3,2,2);P(2,5,1,1);P(5,5,1,1);break;case"cel":P(2,2,4,4);px(3,3,2,2,c);break;
   case"poro":P(2,2,4,1);P(2,5,4,1);P(2,3,1,2);P(5,3,1,2);break;case"ic":P(2,2,1,1);P(5,2,1,1);P(2,5,1,1);P(5,5,1,1);P(3,3,2,2);break;case"hex":P(3,2,2,1);P(2,3,1,2);P(5,3,1,2);P(3,5,2,1);break;
@@ -1658,6 +1684,14 @@ function fitSprA(c,ref,x,y,w,h,ID,clip){const b=sprBox(ref||c),bw=b[2]-b[0]+1,bh
  cx.save();if(clip){cx.beginPath();cx.rect(clip[0],clip[1],clip[2],clip[3]);cx.clip()}try{cx.drawImage(c,0,0,c.width,c.height,L,T,W,H)}catch(e){}cx.restore()}
 function rbPhase(f){return f.hp>66?1:f.hp>33?2:3}
 function rbArena(rb){return{sky:mix(rb.color,"#000000",.78),band:mix(rb.color,"#000000",.55),gr:mix(rb.color,"#22202c",.62)}}
+/* ALIADO DE ESPALDAS, estilo GBA: más grande que el enemigo (×ASC), apoyado abajo y recortado por el borde del lienzo; la cara que vemos es la dorsal:
+   en sombra de abajo hacia arriba (la luz viene del lado del rival) y con filo de luz solo en el contorno superior derecho */
+const ASC=1.3,ABOT=99,ABK=new WeakMap();
+function allyBack(s){let o=ABK.get(s);if(o)return o;o=document.createElement("canvas");o.width=s.width;o.height=s.height;const g=o.getContext("2d");g.drawImage(s,0,0);
+ try{const W=o.width,H=o.height,im=g.getImageData(0,0,W,H),d=im.data,A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>40;let y0=H,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A(x,y)){y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const out=new Uint8ClampedArray(d);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!A(x,y))continue;const i=(y*W+x)*4,t=(y-y0)/Math.max(1,y1-y0),k=1-Math.max(0,t-.35)*.55-(x<W*.3?.08:0);
+   let r=d[i]*k,gg=d[i+1]*k,b=d[i+2]*k;if(!A(x,y-1)&&x>W*.4||(!A(x+1,y)&&y<y0+(y1-y0)*.5)){r=r+(255-r)*.45;gg=gg+(255-gg)*.45;b=b+(255-b)*.4}out[i]=r;out[i+1]=gg;out[i+2]=b}
+  d.set(out);g.putImageData(im,0,0)}catch(e){}ABK.set(s,o);return o}
 /* centro del aliado (de espaldas): 4 px a la izquierda de su caja de PS para que nunca quede tapado, ni al estirarse */
 const AX0=40;
 function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zones.length-1)].palette||["#e8f0d0","#9bbc0f","#306230","#0f380f"];const rb=b.kind==="rboss"?b.rb:null,boss=b.kind==="boss"||!!rb,A=rb?rbArena(rb):BOSSARENA(),gr=boss?A.gr:p[1];
@@ -1689,7 +1723,7 @@ function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zone
  /* aliado (de espaldas) */
  if(b.af&&b.af.t<22){const o=b.af;o.t++;drawSq(allySpr(o.o.id,CREA[o.o.id],o.o.evo,0),AX0,90+Math.round(o.t*1.4),1,1,1-o.t/22,86)}
  else if(a){const cr=CREA[a.id],ash=b.ashake>0?(b.ashake--%2?2:-2):0,rc=fxRecoil(b,"ally"),sq=fxSquash(b,"ally"),ain=b.af?E((b.ain=(b.ain||0)+1)/14):1,breathe=Math.round(Math.sin(frame/14)*.6);
-  drawSq(allySpr(a.id,cr,a.evo,fr),AX0+ash+rc[0]+aOff+Math.round((1-ain)*-80),90+rc[1],sq[0],sq[1]*(1+breathe*.02),b.ablink>0?.7:1);if(b.ablink>0)b.ablink--;
+  drawSq(allyBack(allySpr(a.id,cr,a.evo,fr)),AX0+ash+rc[0]+aOff+Math.round((1-ain)*-80),ABOT+rc[1],sq[0]*ASC,sq[1]*ASC*(1+breathe*.02),b.ablink>0?.7:1);if(b.ablink>0)b.ablink--;
   if(b.lvup&&frame-b.lvup<50){const t=frame-b.lvup;for(let i=0;i<6;i++){const yy=82-((t*1.2+i*9)%40);px(22+i*7,yy,1,3,"#fff3a0");px(21+i*7,yy+1,3,1,"#fff3a0")}if(t<40)ftxt("¡NV↑!",40,46-Math.min(8,t/3),"#f2c531",{ol:"#22202c",al:"c"})}}
  cx.restore();
  /* cajas (entran tras las plataformas) */
