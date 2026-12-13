@@ -28,7 +28,7 @@ LEVELS = [
    "minis": [("memorama", "Contexto y mecanismo", [("Hepatorrenal", "Vasoconstricción renal; albúmina + terlipresina"), ("Lisis tumoral", "Ácido úrico y fosfato de calcio; rasburicasa"), ("Rabdomiólisis", "Mioglobina; hidratación intensiva"), ("Cardiorrenal", "Congestión venosa; diurético"), ("Abdominal compartimental", "Presión >20 mmHg; descompresión")])],
    "exit": [(J, "Potasio 6.8 y pH 7.08 pese al tratamiento médico."), ("Don Rigo", "Doctor… ¿me van a conectar a una máquina? ¿Para siempre?")],
    "card": "LRA séptica: inflamación y disfunción microvascular, no solo hipoperfusión. Prueba de estrés con furosemida: <200 mL en 2 h predice progresión."},
-  {"name": "Máquina de Reemplazo", "tiles": "dializador", "vignette": "hemodialisis",
+  {"name": "Máquina de Reemplazo", "tiles": "dializador", "look": "hosp:trrc", "vignette": "hemodialisis",
    "intro": [(B, "Iniciar antes no salva más vidas. STARRT-AKI y AKIKI lo demostraron."), (B, "Se inicia por indicación: potasio, acidosis, sobrecarga o uremia que no ceden.")],
    "npcs": [("Citrato", ["Anticoagulo solo el circuito: quelo el calcio. Soy la primera opción en TRRC.", "Vigila el calcio ionizado y la relación calcio total/ionizado."], "pocion", "citrato"),
             ("Dosis de Efluente", ["20 a 25 mL/kg/h entregados. Más dosis no mejora la supervivencia.", "ATN y RENAL lo probaron. Prescribe 25–30 para compensar pausas."], "xp", "dosis de TRRC")],

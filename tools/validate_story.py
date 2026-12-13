@@ -5,6 +5,8 @@ _ENG = (_pl.Path(__file__).parent.parent / "engine/template.html").read_text(enc
 # viñetas, escenarios y formas de jefe: se leen del motor para no duplicar listas
 TILES = set(_re.findall(r"^ (\w+):\{o:", _ENG, _re.M)) | {"arena"}
 BOSS_FORMS = set(_re.search(r"const BOSS_FORMS=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
+ARENA_FG = set(_re.search(r"const ARENA_FG=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
+ARENA_BG = set(_re.search(r"const ARENA_BG=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
 MG = set("stones river memorama algoritmo indices clasif calc".split())
 WT = set("Innato Humoral Celular Complemento Inmunocomplejo Molecular".split()) | set(d.get("enemyTypes") or {})
 VIG = set(_re.findall(r"^VIG\.(\w+)=", _ENG, _re.M)) | set(_re.findall(r"VIG\.(\w+)=t=>", _ENG))
@@ -99,6 +101,11 @@ for z in d["zones"]:
         if c["trigger"].startswith("after_trainer:") and c["trigger"].split(":")[1] not in [t["id"] for t in z["trainers"]]:
             err.append((c["trigger"], "trigger"))
 if d["boss"].get("form") and d["boss"]["form"] not in BOSS_FORMS: err.append(("boss", "forma desconocida", d["boss"]["form"]))
+_ar = d["boss"].get("arena") or {}
+if _ar.get("primer") and _ar["primer"] not in ARENA_FG: err.append(("boss.arena", "primer plano desconocido", _ar["primer"]))
+if _ar.get("fondo") and _ar["fondo"] not in ARENA_BG: err.append(("boss.arena", "fondo desconocido", _ar["fondo"]))
+for _k in ("cielo", "banda", "suelo"):
+    if _ar.get(_k) and not _re.fullmatch(r"#[0-9a-fA-F]{6}", _ar[_k]): err.append(("boss.arena", "color inválido", _k))
 chk(d["boss"]["intro"], "boss"); chk(d["boss"]["outro"], "boss")
 # la fase 1 muestra su primera línea junto al nombre de la fase (1 cuadro) y, la primera vez, hasta 3 más
 if nf(d["boss"]["intro"]) + min(4, len(d["boss"]["phases"][0]["lines"])) > 4: warn.append(("boss", "intro + fase 1 > 4 cuadros"))

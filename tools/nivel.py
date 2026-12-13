@@ -161,7 +161,7 @@ def build(S):
                       "signs": [list(s) for s in Z.get("signs", [])], "trainers": trainers,
                       "wild": [{"name": w[0], "type": w[1], "topic": w[0]} for w in Z["wild"]],
                       "gates": [{"after": trainers[-1]["id"] if trainers else None, "topic": Z["gate"][0], "text": L(Z["gate"][1])}] if Z.get("gate") else [],
-                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {}), **({"decision": dec(Z["decision"])} if Z.get("decision") else {})})
+                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {}), **({"look": Z["look"]} if Z.get("look") else {}), **({"decision": dec(Z["decision"])} if Z.get("decision") else {})})
     # series sobrantes: entrenadores automáticos repartidos (máx. 3 por zona); lo demás alimenta las puertas
     k = 0
     while rest and any(len(z["trainers"]) < S.get("max_tr", 3) for z in zones):
@@ -195,7 +195,7 @@ def build(S):
     types = ["Molecular", "Celular", "Humoral", "Complemento"]
     story = {"meta": {"id": S["id"], "title": S["title"], "key": "rm_v3_" + S["id"].replace("-", ""), "arena": B.get("arena", "ARENA DEL JEFE"), "bossShort": B["short"], "bossChange": B.get("change", "cambia de forma")},
              "cast": cast, "zones": zones,
-             "boss": {"name": B["name"], "color": B.get("color", "#c23a7a"), "dark": B.get("dark", "#6a1f5e"), "heads": B.get("heads", 1), "form": B.get("form", "defensor"), "crescent": bool(B.get("crescent")),
+             "boss": {"name": B["name"], "color": B.get("color", "#c23a7a"), "dark": B.get("dark", "#6a1f5e"), "heads": B.get("heads", 1), "form": B.get("form", "defensor"), "crescent": bool(B.get("crescent")), **({"arena": B["escenario"]} if B.get("escenario") else {}),
                       "intro": L(B["intro"]), "outro": L(B["outro"]),
                       "phases": [{"name": P[0], "type": types[i % 4], "lines": L([P[1]]), "topics": [P[0]], "questions": per[i], **({"escena": B["escenas"][i]} if i < len(B.get("escenas") or []) and B["escenas"][i] else {})} for i, P in enumerate(B["phases"])]},
              "creatures": [], "typeChart": {}, "shields": [{"trial": s[0], "mnemonic": s[1], "result": s[2]} for s in S.get("shields", [])],
