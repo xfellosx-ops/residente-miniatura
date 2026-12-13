@@ -129,8 +129,11 @@ body.sintactil .ab{display:flex;gap:6px;order:2}body.sintactil .ab button{width:
 body.sintactil #bA::after{content:" (Z)"}body.sintactil #bB::after{content:" (X)"}
 body.sintactil .ctrl::before{content:"⌨ Flechas o WASD: caminar · Z / Enter: A · X / Esc: B · 1–5: responder";font:15px/1.3 var(--fp);color:#c8c2ac;letter-spacing:.5px;text-align:center;color:#3d3b52;background:#e8e2cc;padding:6px 12px;box-shadow:0 0 0 2px #545169}
 /* ESCRITORIO (≥1000 px): lienzo y panel lado a lado; con pregunta fuera de combate, una columna centrada de 760 px */
+/* combate en teléfono: ELEGIR ATAQUE, EQUIPO, MOCHILA y HUIR en una sola fila para que quepan bajo ATACAR */
+@media (max-width:999px){.panel:has(.g4){max-height:none;overflow:visible}.grid2.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.g4 .btn{font-size:13px;padding:6px 2px;margin:4px 1px 0;letter-spacing:0;line-height:1.1;white-space:normal;min-width:0}}
 @media (min-width:1000px){
- .gb{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 460px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"top top" "cv pn" "hud pn" "ctrl pn";column-gap:22px;padding:10px 18px 14px;align-content:start}
+ /* el lienzo toma la mayor escala entera que quepa por alto y por ancho (fitCv fija --cvc); el panel se queda con el resto */
+ .gb{max-width:calc(var(--cvc,780px) + 520px);grid-template-columns:var(--cvc,minmax(0,1fr)) minmax(380px,1fr);display:grid;grid-template-rows:auto auto auto 1fr;grid-template-areas:"top top" "cv pn" "hud pn" "ctrl pn";column-gap:22px;padding:10px 18px 14px;align-content:start}
  .top{grid-area:top}.screen{display:contents}
  #cvw{grid-area:cv;margin:4px 4px 0;box-shadow:0 0 0 2px #545169,0 -4px 0 0 #545169,-4px 0 0 0 #545169,4px 0 0 0 #545169,inset 0 0 0 2px #22202c,inset 0 3px 0 #5e5a78}
  .hud{grid-area:hud;margin:0 4px;box-shadow:0 4px 0 0 #545169,-4px 0 0 0 #545169,4px 0 0 0 #545169,0 8px 0 0 #3d3b52}
@@ -1826,15 +1829,16 @@ function drawMapa(){const t=frame;px(0,0,160,96,"#f0e2c8");for(let i=0;i<10;i++)
  if(!_MAPST||t%120===0)_MAPST=REGIONS.map((r,i)=>({id:+r.id,name:r.name,done:r.levels.every(l=>G.done[l[0]]),p:along(MAPA_PATH,.04+i*.9/(REGIONS.length-1)*.999)}));
  stamp(sprite("mapaBase",160,96,()=>{for(let i=1;i<MAPA_PATH.length;i++){const s=(i-1)/(MAPA_PATH.length-1),R=REGPAL[Math.min(9,1+Math.floor(s*9))]||REGPAL[1];line(MAPA_PATH[i-1][0],MAPA_PATH[i-1][1],MAPA_PATH[i][0],MAPA_PATH[i][1],R[2],5)}
    for(let i=1;i<MAPA_PATH.length;i++)line(MAPA_PATH[i-1][0],MAPA_PATH[i-1][1],MAPA_PATH[i][0],MAPA_PATH[i][1],"#fff4c0",1);
-   glom(14,30,11,{n:5});arteriole(0,14,8,22,2);arteriole(8,40,0,48,1)}),0,0);
+   glom(16,32,11,{n:5});arteriole(0,15,9,24,2);arteriole(10,41,0,50,1)}),0,0);
  {const won=REGIONS.filter(r=>(G.rboss||{})[r.id]).map(r=>r.id).join(",");if(won)stamp(sprite("mapaRB|"+won,160,96,()=>{REGIONS.forEach((r,i)=>{if(!(G.rboss||{})[r.id])return;const c0=.04+i*.9/(REGIONS.length-1)*.999,R=REGPAL[+r.id]||REGPAL[1],h=.9/(REGIONS.length-1)/2;
    for(let k=Math.max(0,c0-h);k<=Math.min(1,c0+h);k+=.002){const [x,y]=along(MAPA_PATH,k);px(x-2,y-2,5,5,tint(R[4],-.1));px(x-1,y-1,3,3,R[4])}})}),0,0)}
  for(let i=0;i<8;i++){const [x,y]=along(MAPA_PATH,(t*.0015+i/8)%1);px(x-1,y-1,2,2,"#e8c84a")}
  _MAPST.forEach(s=>{const R=REGPAL[s.id]||REGPAL[1],[x,y]=s.p,here=s.id===cur;oc(x,y,5,here?R[4]:R[1]);if(s.done)ring2(x,y,7,1,"#d4a017");if((G.rboss||{})[s.id]){px(x-3,y-11,7,3,"#f2c531");px(x-3,y-13,1,2,"#f2c531");px(x,y-13,1,2,"#f2c531");px(x+3,y-13,1,2,"#f2c531");px(x-3,y-9,7,1,"#a87a10")}lbl(String(s.id),x-1,y-2,here?"#201c2c":"#ffffff","none")});
  /* el residente se para sobre su estación, o debajo si arriba toparía con el título; el título va en su franja y siempre encima */
  const me=_MAPST.find(s=>s.id===cur);if(me){const [x,y]=me.p;/* el residente se coloca donde más lejos quede de los demás nodos y del glomérulo de inicio, sin tapar el título */
-  const C=[[x+5,y-17],[x-21,y-17],[x-8,y-22],[x-8,y+5],[x+6,y-6],[x-22,y-6]].filter(([a,b])=>a>=0&&a<=144&&b>=11&&b<=68),others=_MAPST.filter(t=>t!==me).map(t=>t.p).concat([[14,30]]);
-  let best=C[0]||[x-8,y+5],bs=-1;for(const [a,b] of C){const d=Math.min(...others.map(([u,v])=>Math.hypot(a+8-u,b+12-v)),...others.map(([u,v])=>Math.hypot(a+8-u,b+4-v)));if(d>bs){bs=d;best=[a,b]}}
+  /* rejilla de posiciones: se descarta la que tape cualquier nodo (incluido el propio) o el glomérulo, y gana la más cercana a su estación */
+  const obs=_MAPST.map(t=>[t.p[0],t.p[1],8]).concat([[16,32,13]]),hit=(a,b)=>obs.some(([u,v,r])=>{const qx=Math.max(a+1,Math.min(u,a+15)),qy=Math.max(b-5,Math.min(v,b+17));return Math.hypot(qx-u,qy-v)<r});
+  let best=[x-8,y+5],bs=1e9;for(let dy=-28;dy<=26;dy+=2)for(let dx=-30;dx<=14;dx+=2){const a=x+dx,b=y+dy;if(a<0||a>143||b<16||b>68||hit(a,b))continue;const d=Math.hypot(a+8-x,b+6-y);if(d<bs){bs=d;best=[a,b]}}
   person(best[0],best[1],"#ffffff",best[0]+8<x?"right":"left",0,"#f2c79b","player")}
  cx.globalAlpha=.85;px(0,0,160,10,"#f0e2c8");cx.globalAlpha=1;px(0,10,160,1,"#d8c4a0");ftxt("Mapa de la nefrona",4,1,"#5a3a2a");
  px(0,86,160,10,"#3a2a1a");const R=REGIONS.find(r=>+r.id===cur);ftxt(fclip(R?"Región "+R.id+" · "+R.name+" · "+META.id:"",156),80,87,"#f0e2c8",{al:"c"})}
@@ -2839,7 +2843,7 @@ function battle(cfg){clearAll();MODE="battle";LASTBAT=null;BAT=Object.assign({fi
  menuBattle(cfg.kind==="wild"?"¡Apareció "+cfg.foes[0].name+"!":cfg.kind==="boss"?"":(cfg.who+" te reta."))}
 function foe(){return BAT.foes[BAT.fi]}
 function menuBattle(msg){const a=active();if(!a)return lose();KEYA=null;if(BAT.kind==="boss"&&!BAT.nextQ)BAT.nextQ=BAT.qsrc();
- pn.innerHTML=(msg?'<div class="box">'+esc(msg)+'</div>':'')+(BAT.nextQ?'<div class="box small bad2">⚠ '+esc(META.bossShort)+' prepara su siguiente ataque'+((BAT.nextQ.subtema||BAT.nextQ.tema)?': <b>'+esc(BAT.nextQ.subtema||BAT.nextQ.tema)+'</b>':'')+'. Piensa qué sabes antes de entrar.</div>':'')+(BAT.streak>=1?'<div class="small">🔥 Racha '+BAT.streak+': el próximo acierto pega ×1.5</div>':'')+(()=>{const m=bestMove(),mm=mult(m.type,foe().type);return '<button class="btn big" id="bq">⚡ ATACAR · '+esc(m.name)+(mm>1?' · ×'+mm+' SÚPER EFICAZ':'')+'</button>'})()+(BAT.streak>=3?'<button class="btn big alt" id="brisk">💥 GOLPE ARRIESGADO · ×2 si aciertas · −30 % PS si fallas</button>':'')+'<div class="grid2"><button class="btn alt" id="bf">ELEGIR ATAQUE</button><button class="btn alt" id="bt">EQUIPO</button><button class="btn alt" id="bm">MOCHILA ('+S.potions+')</button><button class="btn alt" id="br">'+(BAT.kind==="wild"?"HUIR":BAT.kind==="rboss"?"SALIR":"—")+'</button></div>';
+ pn.innerHTML=(msg?'<div class="box">'+esc(msg)+'</div>':'')+(BAT.nextQ?'<div class="box small bad2">⚠ '+esc(META.bossShort)+' prepara su siguiente ataque'+((BAT.nextQ.subtema||BAT.nextQ.tema)?': <b>'+esc(BAT.nextQ.subtema||BAT.nextQ.tema)+'</b>':'')+'. Piensa qué sabes antes de entrar.</div>':'')+(BAT.streak>=1?'<div class="small">🔥 Racha '+BAT.streak+': el próximo acierto pega ×1.5</div>':'')+(()=>{const m=bestMove(),mm=mult(m.type,foe().type);return '<button class="btn big" id="bq">⚡ ATACAR · '+esc(m.name)+(mm>1?' · ×'+mm+' SÚPER EFICAZ':'')+'</button>'})()+(BAT.streak>=3?'<button class="btn big alt" id="brisk">💥 GOLPE ARRIESGADO · ×2 si aciertas · −30 % PS si fallas</button>':'')+'<div class="grid2 g4"><button class="btn alt" id="bf">ELEGIR ATAQUE</button><button class="btn alt" id="bt">EQUIPO</button><button class="btn alt" id="bm">MOCHILA ('+S.potions+')</button><button class="btn alt" id="br">'+(BAT.kind==="wild"?"HUIR":BAT.kind==="rboss"?"SALIR":"—")+'</button></div>';
  $("#bf").onclick=moves;$("#bq").onclick=()=>useMove(bestMove());if($("#brisk"))$("#brisk").onclick=()=>{BAT.risk=true;useMove(bestMove())};KEYA=()=>useMove(bestMove());$("#bt").onclick=()=>teamMenu(menuBattle);$("#bm").onclick=()=>{if(S.potions<1||a.hp>=a.max)return menuBattle(S.potions<1?"No tienes pociones.":"Ya tiene PS completos.");S.potions--;a.hp=Math.min(a.max,a.hp+Math.round(a.max*.5));save();hud();sfx.heal();foeTurnNoQ("Usaste una poción.")};
  $("#br").onclick=()=>{if(BAT.flee)return BAT.flee();if(BAT.kind!=="wild")return;if(Math.random()<.85){BAT=null;modal("Escapaste sin problema.",toWorld)}else foeTurnNoQ("¡No pudiste huir!")}}
 function bestMove(){const cr=CREA[active().id],f=foe();return cr.moves.slice().sort((a,b)=>mult(b.type,f.type)*b.power-mult(a.type,f.type)*a.power)[0]}
@@ -3871,7 +3875,10 @@ function memoria(back){const C=escCat(),all=Object.values(C),seen=all.filter(e=>
 window.__G={decide,torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 /* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
    Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
-function fitCv(){try{const W=$("#cvw").clientWidth;if(!W)return;const B=document.body.classList,strip=B.contains("qbat"),small=B.contains("quiz")&&!strip&&!WIDE();
+function fitCv(){try{const B=document.body.classList,R=document.documentElement.style;
+ /* escritorio: escala entera por alto (barra superior, franja y controles ≈190 px) y por ancho (panel ≥380 px); la columna del lienzo se ajusta a ella */
+ if(WIDE()&&!(B.contains("quiz")&&B.contains("nocv"))){const kk=Math.max(2,Math.min(Math.floor((innerHeight-190)/96),Math.floor((Math.min(innerWidth,1800)-36-22-380-16)/160)));R.setProperty("--cvc",(160*kk+16)+"px")}else R.removeProperty("--cvc");
+ const W=$("#cvw").clientWidth;if(!W)return;const strip=B.contains("qbat"),small=B.contains("quiz")&&!strip&&!WIDE();
  let k=Math.floor((small?W*.42:W)/160);if(small)k=Math.max(1,k);const w=k>=1?160*k:W,h=(strip?32:96)*(k>=1?k:W/160);cv.style.width=w+"px";cv.style.height=Math.round(h)+"px";cv.style.aspectRatio="auto"}catch(e){}}
 addEventListener("resize",fitCv);
 /* la franja de estado (zona, aliado, aciertos) solo tiene sentido en el mapa y en combate: fuera de ahí (portada, Torre, mecanismo, mapa de regiones) se oculta */
