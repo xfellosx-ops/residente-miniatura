@@ -572,6 +572,8 @@ function arrow(x1,y1,x2,y2,c,w){line(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x
 /* capa fija de una viñeta: se pinta una vez sobre transparente, recibe contorno automático y se guarda en caché */
 function vlayer(key,draw){stamp(sprite("vl|"+key,160,96,draw),0,0)}
 /* eritrocito: disco bicóncavo con PALIDEZ central (sin núcleo) */
+/* neutrófilo que fluye (zones[i].flujo:"neutro"): célula pálida con núcleo trilobulado violeta, rueda despacio */
+function neutroFlow(x,y,h){const a=((frame>>3)+h)%4;circ(x,y,3,"#8a7aa8");circ(x,y,2,"#f2eef8");px(x-2,y-1,1,1,"#f2eef8");const L=[[-1,-1],[1,-1],[0,1],[-1,0]];for(let i=0;i<3;i++){const [dx,dy]=L[(i+a)%4];px(x+dx,y+dy,1,1,"#6a3a9a")}px(x+1,y+1,1,1,"#c8b8e0")}
 function rbc(x,y,r){circ(x,y,r,"#b8302e");circ(x,y,Math.max(1,r-1),"#d84a40");if(r>=3)circ(x,y,Math.max(1,(r*.45)|0),"#f0a08c")}
 /* acantocito: eritrocito con vesículas en el borde (hematuria glomerular) */
 function acanto(x,y,r){const b=Math.max(1,r*.45|0);for(const a of[-2.2,-.95]){circ(x+Math.cos(a)*r,y+Math.sin(a)*r,b,"#b8302e");if(b>1)circ(x+Math.cos(a)*r,y+Math.sin(a)*r,b-1,"#d84a40")}rbc(x,y,r)}
@@ -1067,7 +1069,9 @@ function liqTile(sx,sy,x,y,th,kind){const up=y>0&&kind[y-1][x]!==3;if(up){px(sx,
 function floorDetail(sx,sy,x,y,th,tl){const h=hsh(x*7+3,y*13+5);if(h%3)return;const LKd=MAP.look||"";
  if(LKd==="tub:inflam"&&h%2){const X=sx+2+(h>>>4)%4,Y=sy+5+(h>>>8)%6;px(X,Y,11,4,"#f0e8f4");px(X+1,Y-1,9,6,"#f0e8f4");for(let i=0;i<4;i++)px(X+1+i*3,Y+1+(i%2),2,1,"#5a3a8a");return}
  if(LKd==="tub:crist"){const X=sx+3+(h>>>4)%8,Y=sy+3+(h>>>8)%8;if(h%2){px(X,Y,6,6,"#e8f0f6");line(X,Y,X+5,Y+5,"#8aa0b8");line(X+5,Y,X,Y+5,"#8aa0b8")}else{px(X+1,Y,3,1,"#f0b840");px(X,Y+1,5,2,"#e8a830");px(X+1,Y+3,3,1,"#c88a20")}return}
- if(LKd==="urotelio"){const X=sx+3+(h>>>4)%9,Y=sy+4+(h>>>8)%8;for(let i=0;i<3;i++)px(X+i*3,Y+(i%2)*2,2,1,"#b0305a");return}if((MAP.look||"").startsWith("hosp")){const X=sx+3+(h>>>4)%8,Y=sy+4+(h>>>8)%8;if(h%2){px(X,Y,5,1,"rgba(60,70,90,.25)");px(X+1,Y+1,4,1,"rgba(60,70,90,.15)")}else{px(X,Y,4,4,"rgba(60,70,90,.3)");px(X+1,Y+1,1,2,"rgba(255,255,255,.4)");px(X+2,Y+1,1,2,"rgba(255,255,255,.4)")}return}if(MAP.look==="fistula"&&h%2){const X=sx+3+(h>>>4)%9,Y=sy+4+(h>>>8)%8;px(X,Y,2,2,"#7a2a4a");px(X+4,Y+1,2,2,"#7a2a4a");px(X+1,Y+3,4,1,"#c8a0b8");return}const f=MAP._f0||th.f,dk=tint(f,-.24),lt=tint(f,.14),ox=2+(h>>>3)%9,oy=3+(h>>>7)%8,k=(h>>>11)%3;
+ if(LKd==="urotelio"){const X=sx+3+(h>>>4)%9,Y=sy+4+(h>>>8)%8;for(let i=0;i<3;i++)px(X+i*3,Y+(i%2)*2,2,1,"#b0305a");return}if(LKd==="hosp:urg"&&h%2){if(h%4===1){px(sx,sy+7,16,2,"#e8c030");for(let i=(x&1)*2;i<16;i+=4)px(sx+i,sy+7,2,2,"#3a2a2a")}else{const X=sx+4+(h>>>4)%6,Y=sy+4+(h>>>8)%6;px(X+2,Y,2,6,"#d04848");px(X,Y+2,6,2,"#d04848")}return}
+ if(LKd==="hosp:choque"&&h%2){const X=sx+4+(h>>>4)%6,Y=sy+4+(h>>>8)%6;px(X,Y,5,5,"#9ab0c4");px(X+1,Y+1,3,3,"#2a8a4a");px(X+2,Y+2,1,1,"#e8f8ec");return}
+ if((MAP.look||"").startsWith("hosp")){const X=sx+3+(h>>>4)%8,Y=sy+4+(h>>>8)%8;if(h%2){px(X,Y,5,1,"rgba(60,70,90,.25)");px(X+1,Y+1,4,1,"rgba(60,70,90,.15)")}else{px(X,Y,4,4,"rgba(60,70,90,.3)");px(X+1,Y+1,1,2,"rgba(255,255,255,.4)");px(X+2,Y+1,1,2,"rgba(255,255,255,.4)")}return}if(MAP.look==="fistula"&&h%2){const X=sx+3+(h>>>4)%9,Y=sy+4+(h>>>8)%8;px(X,Y,2,2,"#7a2a4a");px(X+4,Y+1,2,2,"#7a2a4a");px(X+1,Y+3,4,1,"#c8a0b8");return}const f=MAP._f0||th.f,dk=tint(f,-.24),lt=tint(f,.14),ox=2+(h>>>3)%9,oy=3+(h>>>7)%8,k=(h>>>11)%3;
  if(k===0){ring2(sx+ox+2,sy+oy+2,2,1,dk);px(sx+ox+2,sy+oy+2,1,1,tint(f,-.22))}else if(k===1){let xx=sx+ox,yy=sy+oy;for(let i=0;i<5;i++){px(xx,yy,1,1,dk);xx+=1;yy+=(i%2?1:-1)*((h>>>(13+i))&1)}}else{px(sx+ox,sy+oy,3,1,mix(f,"#7ab8e0",.3));px(sx+ox+1,sy+oy-1,2,1,lt)}}
 /* puente sobre el torrente: tablones con barandal */
 function bridgeTile(sx,sy,th){const c=tint(th.w,.25),d=tint(th.w,-.2);px(sx+2,sy,12,16,c);for(let y=1;y<16;y+=4)px(sx+2,sy+y,12,1,d);px(sx+1,sy,1,16,d);px(sx+14,sy,1,16,d);px(sx,sy,1,16,tint(th.w,-.4));px(sx+15,sy,1,16,tint(th.w,-.4))}
@@ -1604,7 +1608,7 @@ const ARCH={tubulo:["tub","tub","cueva"],proximal:["tub","tub","glom"],henle:["t
 const SCENE=[[/urotelio|vejiga|cistitis/,"urotelio"],[/llamas|pielonefrit|inflam/,"tub:inflam"],[/cristal|litiasis|calculo/,"tub:crist"],[/oportunist|viral|\bbk\b|citomegal|poliomavirus/,"tub:viral"],[/bowman/,"glom:bowman"],[/colageno|semiluna|necrosante|espigas/,"glom:col4"],[/podocit|acantilado|diafragma|hendidura/,"glom:podo"],[/ovillo|glomerul|bowman|mesangi|endocapilar|espigas|diafragma|podocit|semiluna|yuxtaglomerular|hiperfiltr/,"glom"],[/capilar|starling|peritubular/,"capilar"],
  [/fistula|acceso vascular|extracorp/,"fistula"],[/cavidad|periton|tres poros/,"peri"],[/\bpiel\b|dermic|cutane|mucosa/,"piel"],[/ganglio|linfati|del clon|\bbazo\b/,"ganglio"],
  [/arteria|\bvenas?\b|sanguine|torrente|placenta|vascular|endotelio/,"vaso"],[/tubul|\btubo|henle|colector|proximal|urotelio|vejiga|cilio|cristales|bicarbonato|diuretic|presa/,"tub"],
- [/hemodialisis|planta de agua|maquina de reemplazo/,"hosp:dial"],[/laboratorio|imagen|biopsia|microscop|ecuaciones/,"hosp:lab"],[/terapia intensiva|urgencias|\buci\b/,"hosp:uci"],[/quirofano|donante/,"hosp:qx"]];
+ [/hemodialisis|planta de agua|maquina de reemplazo/,"hosp:dial"],[/laboratorio|imagen|biopsia|microscop|ecuaciones/,"hosp:lab"],[/urgencias|triage/,"hosp:urg"],[/sala de choque|reanimacion/,"hosp:choque"],[/terapia intensiva|\buci\b/,"hosp:uci"],[/quirofano|donante/,"hosp:qx"]];
 const SCENE2=[[/ruinas|hematoxilina/,"cueva:hema"],[/oceano|\bmar\b/,"cueva:agua"],[/pantano|sedimento|lodo|edema/,"cueva:lodo"],[/valle|mantenimiento/,"cueva:valle"]];
 const LAYOUT={urotelio:"cueva",glom:"glom",ganglio:"glom",capilar:"tub",fistula:"vaso",vaso:"vaso",peri:"cueva",piel:"cueva",cueva:"cueva",tub:"tub",hosp:"hosp"};
 const HITOL={urotelio:"uroG",fistula:"agujasG",glom:"glomG",ganglio:"folG",piel:"pielG",capilar:"bifur",peri:"periG",vaso:"bifur",tub:"tubG",cueva:"geoda",hosp:"dialG"};
@@ -1613,9 +1617,9 @@ function sceneOf(z,R){if(z.look)return z.look;const n=nrm(z.name||"");for(const 
 const SCENET={rio:"vaso",delta:"glom",capsula:"glom",acantilado:"glom",injerto:"tub",intersticio:"tub",tubulo:"tub",proximal:"tub",henle:"tub",colector:"tub",peritoneo:"peri",dializador:"hosp:dial",hospital:"hosp:sala"};
 /* suelo propio de cada escenario: color y patrón */
 const FLOORL={urotelio:["#efe0a4","plasma"],"tub:inflam":["#f6d8a0","lumen"],"tub:crist":["#f8ecb8","lumen"],"cueva:hema":["#e6dcee","epi"],"cueva:agua":["#d6ecf8","lumen"],"cueva:lodo":["#cbbf96","plasma"],"cueva:valle":["#efe6c2","earth"],"tub:viral":["#f8eab0","lumen"],"glom:bowman":["#f6f2fb","lumen"],"glom:col4":["#ecdcee","lumen"],"glom:podo":["#efe0f2","lumen"],tub:["#f8eab0","lumen"],glom:["#efe0f2","lumen"],vaso:["#f2d2c6","endoH"],fistula:["#ead8e6","endoH"],capilar:["#fbe6e2","plasma"],piel:["#f2c8bc","fibril"],ganglio:["#e0dcf2","mesh"],peri:["#f6ead2","fibril"],
- "hosp:dial":["#d4e8ea","tiles"],"hosp:lab":["#eef1f6","tiles"],"hosp:uci":["#d6eadc","tiles"],"hosp:qx":["#c6e0d6","tiles"]};
-const LOOKTH={"cueva:hema":{w:"#4a2a6e",g:"#8a6ab8"},"cueva:agua":{w:"#2a628e",g:"#5ab4e8"},"cueva:lodo":{w:"#54462a",g:"#7a8a4a"},"cueva:valle":{w:"#6a7a36",g:"#c8a040"}};
-const HOSPW={"hosp:dial":"#4f7f8f","hosp:lab":"#7a8098","hosp:uci":"#5a8a72","hosp:qx":"#3f7a70","hosp:sala":null};
+ "hosp:dial":["#d4e8ea","tiles"],"hosp:lab":["#eef1f6","tiles"],"hosp:uci":["#d6eadc","tiles"],"hosp:urg":["#f3e6e0","tiles"],"hosp:choque":["#dde7f0","tiles"],"hosp:qx":["#c6e0d6","tiles"]};
+const LOOKTH={"hosp:urg":{w:"#7a3440",g:"#d27a5c"},"hosp:choque":{w:"#34506e",g:"#6c9cc8"},"cueva:hema":{w:"#4a2a6e",g:"#8a6ab8"},"cueva:agua":{w:"#2a628e",g:"#5ab4e8"},"cueva:lodo":{w:"#54462a",g:"#7a8a4a"},"cueva:valle":{w:"#6a7a36",g:"#c8a040"}};
+const HOSPW={"hosp:dial":"#4f7f8f","hosp:lab":"#7a8098","hosp:uci":"#5a8a72","hosp:urg":"#7a3440","hosp:choque":"#34506e","hosp:qx":"#3f7a70","hosp:sala":null};
 const HITOK={tub:"tubG",vaso:"bifur",glom:"glomG",hosp:"dialG",cueva:"geoda"};let ARCH_PREV=null;
 /* objetos de estudio por arquetipo (los únicos objetos del mapa con aspecto de objeto: todos se usan con A) */
 const OBJK={tub:["microscopio","frasco"],glom:["microscopio","biopsia"],vaso:["frasco","monitor"],hosp:["archivero","monitor","botiquin"],cueva:["microscopio","botiquin"]};
@@ -2256,7 +2260,7 @@ function drawWorld(){const th=MAP.theme,z=STORY.zones[MAP.zi],tl=MAP.tiles;let r
  if(LK==="capilar"&&MAP.path){const Pp=MAP.path,n=Pp.length,t=frame*.05;for(let i=0;i<n;i+=3){const u=(i+t)%n,i0=Math.floor(u),i1=Math.min(n-1,i0+1),f=u-i0,[ax,ay]=Pp[i0].split(",").map(Number),[bx,by]=Pp[i1].split(",").map(Number);const X=(ax+(bx-ax)*f)*TILE-cX+8,Y=(ay+(by-ay)*f)*TILE-cY+8;if(X<-8||X>168||Y<-8||Y>104)continue;oval(X,Y,3,2,"#8a1a20");oval(X,Y,3,2,"#c83a36");px(X-1,Y,2,1,"#f0908a")}}
  /* peritoneo: burbujas de glucosa que suben en el líquido de diálisis */
  if(LK==="peri"&&MAP.wt)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y);for(let k=0;k<2;k++){const o=(frame*.4+(h%16)+k*8)%16;ring2(x*TILE-cX+3+((h>>>4)%10)+k*3,y*TILE-cY+15-o,1+k,1,"#ffffff")}}
- if(MAP.arch==="vaso"&&MAP.wt&&LK!=="fistula"){const hz=MAP.vo==="h";for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(!MAP.wt.has(x+","+y))continue;for(let k=0;k<2;k++){const h=hsh(x*3+k,y),o=((frame*.6+(h%16)+k*8)%16),sx=x*TILE-cX+(hz?o:4+(h>>>5)%8),sy=y*TILE-cY+(hz?4+(h>>>5)%8:o);rbc(sx,sy,2)}}}
+ if(MAP.arch==="vaso"&&MAP.wt&&LK!=="fistula"){const hz=MAP.vo==="h",FLU=(STORY.zones[MAP.zi]||{}).flujo;for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(!MAP.wt.has(x+","+y))continue;for(let k=0;k<2;k++){const h=hsh(x*3+k,y),o=((frame*.6+(h%16)+k*8)%16),sx=x*TILE-cX+(hz?o:4+(h>>>5)%8),sy=y*TILE-cY+(hz?4+(h>>>5)%8:o);if(FLU==="neutro"&&(k===0||h%3===0))neutroFlow(sx,sy,h);else rbc(sx,sy,2)}}}
  const FL={urotelio:["#c84a6a",.15],capilar:["#d84a40",.45,1],ganglio:["#5a3a9a",.2],piel:["#f8e0c0",.15],peri:["#fffbe8",.18],glom:["#f2d060",.28]}[LK]||(MAP.arch==="tub"?FLOWT.tubulo:MAP.arch==="vaso"?FLOWT.rio:FLOWT[tl]);if(FL){for(let i=0;i<16;i++){const h=hsh(i,MAP.zi+7),wx=Math.floor(camX/192)*192+(((h%192)+frame*FL[1]*(1+(i%3)*.3))%192)+(i&1?192:0)-96,wy=camY+((h>>>10)%96)+Math.sin((frame+i*40)/30)*2,gx=wx>>4,gy=wy>>4;
   if(MAP.g[gy]&&MAP.g[gy][gx]&&MAP.g[gy][gx]!=="#"){const sx=wx-camX,sy=wy-camY;if(sx>=0&&sx<160&&sy>=0&&sy<96){if(FL[2])rbc(sx,sy,1);else px(sx,sy,1+(i%2),1,FL[0])}}}}
  MAP.objs.forEach(o=>{const p=o.k==="trainer"?trainerPos(o):o;const sx=p.x*TILE-camX,sy=p.y*TILE-camY;if(sx<-16||sx>160||sy<-16||sy>96)return;
@@ -2401,6 +2405,8 @@ function hospWindow(sx,sy,look,x,y){const F=6;px(sx+1,sy+F,14,9,"#2a2f3a");px(sx
  switch(look){case"hosp:dial":px(sx+3,sy+F+4,4,3,"#7a5a4a");px(sx+3,sy+F+3,1,2,"#7a5a4a");px(sx+9,sy+F+2,4,6,sil);px(sx+10,sy+F+3,2,1,"#5cff8a");break;
   case"hosp:lab":px(sx+2,sy+F+6,12,1,sil);px(sx+4,sy+F+3,2,3,"#d8f0f8");px(sx+4,sy+F+5,2,1,"#f2c531");px(sx+9,sy+F+2,3,4,sil);break;
   case"hosp:uci":px(sx+3,sy+F+5,8,2,"#e8f0f4");px(sx+3,sy+F+4,2,1,"#e8f0f4");px(sx+11,sy+F+2,3,3,sil);px(sx+12,sy+F+3,1,1,"#5cff8a");break;
+  case"hosp:urg":px(sx+3,sy+F+3,8,4,"#f4f4f0");px(sx+11,sy+F+4,2,3,"#f4f4f0");px(sx+6,sy+F+4,1,3,"#d03030");px(sx+5,sy+F+5,3,1,"#d03030");px(sx+4,sy+F+2,2,1,(frame>>4)%2?"#ff4040":"#4060ff");px(sx+4,sy+F+7,2,1,"#2a2f3a");px(sx+10,sy+F+7,2,1,"#2a2f3a");break;
+  case"hosp:choque":px(sx+3,sy+F+2,10,5,"#1a2a3a");for(let i=0;i<9;i++)px(sx+3+i,sy+F+4-((i+(frame>>3))%4===0?2:0),1,1,"#5cff8a");px(sx+5,sy+F+7,6,1,sil);break;
   case"hosp:qx":circ(sx+8,sy+F+3,2,"#fff8d0");px(sx+5,sy+F+6,6,1,sil);px(sx+7,sy+F+7,2,1,sil);break;
   default:px(sx+4,sy+F+5,8,2,sil)}px(sx+7,sy+F+1,1,7,"#2a2f3a")}
 /* GLOMÉRULO: el ovillo se dibuja como lóbulos de asas capilares grandes con mesangio en el centro (se lee de un vistazo) */
