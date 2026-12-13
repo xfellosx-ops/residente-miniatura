@@ -406,6 +406,16 @@ const TR={
   {w:"p12",v:0.028,s:AABA(arp(["D4 F4 A4","D4 G4 B4","D4 F4 A4","C4 E4 G4"],16,1),arp(["Bb3 D4 F4","C4 E4 G4","A3 C4 E4","A3 C#4 E4"],16,1))},{d:1,v:.35,s:rep("k/3 k/1 h/2 h/2 s/4 h/2 h/2",4)}]},
  walk3:{bpm:104,ch:[{w:"p25",v:0.068,vib:1,s:AABA("A5/6 C6/2 B5/4 A5/4 | G5/6 B5/2 D6/8 | C6/4 A5/4 F5/4 A5/4 | G5/12 ./4","F5/4 A5/4 D6/8 | D6/4 C6/4 Bb5/4 F5/4 | G5/6 Bb5/2 D6/4 C6/4 | E5/4 G5/4 C6/8")},
   {w:"bass",v:0.093,s:AABA(bas(["F2","G2","F2","C3"],"R/8 R^/4 R/4"),bas(["D3","Bb2","G2","C3"],"R/8 R^/4 R/4"))},{w:"triangle",v:0.054,s:AABA(arp(["F4 A4 C5","G4 B4 D5","F4 A4 C5","E4 G4 C5"],16,2),arp(["D4 F4 A4","Bb3 D4 F4","G3 Bb3 D4","E4 G4 C5"],16,2))},{d:1,v:.3,s:rep("k/8 h/4 h/4",4)}]},
+ /* tres caminatas más (folk mixolidio, vals menor, lidio brillante) para que ninguna región repita la misma en más de 2 */
+ walk4:{bpm:122,ch:[{w:"p25",v:0.068,vib:1,s:AABA("D5/2 F#5/2 A5/4 B5/2 A5/2 F#5/4 | G5/2 E5/2 C5/4 E5/2 G5/2 C6/4 | B5/3 A5/1 G5/2 B5/2 D6/4 B5/4 | A5/2 F#5/2 E5/2 F#5/2 D5/8","F#5/4 B5/4 D6/4 C#6/2 B5/2 | D6/6 B5/2 G5/4 B5/4 | C#6/2 E6/2 A6/4 G6/2 E6/2 C#6/4 | E6/4 C#6/4 A5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["D3","C3","G2","D3"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"),bas(["B2","G2","A2","A2"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"))},
+  {w:"p12",v:0.028,s:AABA(arp(["D4 F#4 A4","C4 E4 G4","G4 B4 D5","D4 F#4 A4"],16,2),arp(["B3 D4 F#4","G3 B3 D4","A3 C#4 E4","A3 C#4 E4"],16,2))},{d:1,v:.35,s:rep("k/4 h/2 h/2 s/4 h/2 h/2",4)}]},
+ walk5:{bpm:100,ch:[{w:"p25",v:0.068,vib:1,s:AABA("E5/4 G5/4 B5/6 A5/2 | G5/4 E5/4 C5/8 | A5/4 C6/4 E6/4 D6/2 C6/2 | B5/6 A5/2 F#5/4 D#5/4","D6/4 B5/4 G5/4 B5/4 | A5/4 F#5/4 D6/8 | E6/4 D6/2 C6/2 B5/4 A5/4 | F#5/4 A5/4 B5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["E2","C3","A2","B2"],"R/6 R^/2 R/4 R^/4"),bas(["G2","D3","C3","B2"],"R/6 R^/2 R/4 R^/4"))},
+  {w:"triangle",v:0.054,s:AABA(arp(["E4 G4 B4","C4 E4 G4","A3 C4 E4","B3 D#4 F#4"],16,2),arp(["G3 B3 D4","D4 F#4 A4","C4 E4 G4","B3 D#4 F#4"],16,2))},{d:1,v:.3,s:rep("k/6 h/2 s/4 h/4",4)}]},
+ walk6:{bpm:126,ch:[{w:"p25",v:0.068,vib:1,s:AABA("A5/2 C6/2 B5/2 C6/2 A5/4 F5/4 | B5/2 D6/2 C#6/2 D6/2 B5/4 G5/4 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | A5/4 E5/4 A5/2 B5/2 C6/4","F5/2 A5/2 D6/4 C6/2 A5/2 F5/4 | G5/2 B5/2 D6/4 F6/4 D6/4 | E6/4 G6/4 E6/2 D6/2 C6/4 | G5/4 E5/4 C5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["F2","G2","E2","A2"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"),bas(["D3","G2","C3","C3"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"))},
+  {w:"p12",v:0.028,s:AABA(arp(["F4 A4 C5 E5","G4 B4 D5","E4 G4 B4","A4 C5 E5"],16,1),arp(["D4 F4 A4","G4 B4 D5 F5","C4 E4 G4","C4 E4 G4"],16,1))},{d:1,v:.35,s:rep("k/2 h/2 s/2 h/1 k/1 k/2 h/2 s/2 h/2",4)}]},
  wild:{bpm:150,ch:[{w:"p25",v:0.075,s:AABA("A5/2 E5/2 A5/2 C6/2 B5/2 A5/2 G#5/4 | G5/2 B5/2 D6/4 C6/2 B5/2 G5/4 | C6/2 B5/2 A5/2 G5/2 F5/4 A5/4 | E5/2 G#5/2 B5/2 E6/2 D6/4 B5/4","F5/2 A5/2 D6/2 F6/2 E6/2 D6/2 A5/4 | G#5/2 B5/2 E6/2 G#6/2 F6/4 E6/4 | E6/2 C6/2 A5/2 C6/2 E6/2 A6/2 G6/4 | F6/2 E6/2 D6/2 B5/2 G#5/4 E5/4")},
   {w:"bass",v:0.102,s:AABA(bas(["A2","G2","F2","E2"],rep("R/1 R^/1",8)),bas(["D2","E2","A2","E2"],rep("R/1 R^/1",8)))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5","G4 B4 D5","F4 A4 C5","E4 G#4 B4"],16,1),arp(["D4 F4 A4","E4 G#4 B4","A4 C5 E5","E4 G#4 B4"],16,1))},{d:1,v:.5,s:rep("k/2 h/2 s/2 h/2",8)}]},
  trainer:{bpm:156,ch:[{w:"p25",v:0.075,s:AABA("E5/2 G5/2 B5/2 E6/2 D6/2 B5/2 G5/2 B5/2 | C#6/4 E6/4 D6/2 C#6/2 A5/4 | D6/2 F#6/2 G6/4 F#6/2 D6/2 B5/4 | A5/2 C#6/2 E6/4 F#6/8","G6/2 E6/2 C6/2 E6/2 G6/4 E6/4 | F#6/2 D6/2 A5/2 D6/2 F#6/4 A6/4 | D#6/4 F#6/4 A6/4 F#6/4 | D#6/4 B5/4 F#5/8")},
@@ -439,7 +449,7 @@ Object.values(TR).forEach(t=>{t.ch.forEach(c=>c.p=parseCh(c.s));t.len=Math.max(.
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
 /* cambio de pista: la anterior se apaga en 150 ms y la nueva entra en 250 ms; al entrar a combate, un remate de "encuentro" de 0.6 s */
-function music(name,o={}){const key=name+"|"+(o.bpm||"")+"|"+(o.tp||0);if(MUS.key===key)return;const prev=MUS.name;MUS.key=key;MUS.name=name;MUS.tr=TR[name]||null;MUS.bpm=o.bpm||(MUS.tr?MUS.tr.bpm:120);MUS.tp=Math.max(-3,Math.min(3,o.tp||0));MUS.step=0;
+function music(name,o={}){const key=name+"|"+(o.bpm||"")+"|"+(o.tp||0)+"|"+(o.var||"");if(MUS.key===key)return;const prev=MUS.name;MUS.key=key;MUS.name=name;MUS.tr=o.tr||TR[name]||null;MUS.bpm=o.bpm||(MUS.tr?MUS.tr.bpm:120);MUS.tp=Math.max(-3,Math.min(3,o.tp||0));MUS.step=0;
  if(!AC||!MG){MUS.next=0;MUS.g=null;return}
  const t=AC.currentTime;if(MUS.g){const g=MUS.g;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.15)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},600)}
  let st=t+.1;if(COMBAT[name]&&!COMBAT[prev]&&SND>=2&&!HIDE){sting(st);st+=.6}
@@ -463,7 +473,14 @@ function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);
 function WIDE(){try{return matchMedia("(min-width:1000px)").matches}catch(e){return false}}
 function duck(on){document.body.classList.toggle("quiz",!!on);QSTRIP=!!on&&MODE==="battle"&&!!BAT&&!WIDE();document.body.classList.toggle("qbat",QSTRIP);DUCK=on?1:0;try{sndApply(.25)}catch(e){}}
 /* cada región elige su caminata, transposición (±3 semitonos) y tempo en data/regiones.json → "musica"; el motor no conoce regiones */
-function walkMusic(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;const p=TR[m.pista]&&/^walk/.test(m.pista)?m.pista:"walk";music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm})}
+/* identidad de región sin tocar la pista: "lead" = timbre de la melodía, "bajo" = timbre del bajo, "ritmo" = patrón de batería (nombre o notación k/s/h) */
+const LEADS={p12:1,p25:1,triangle:1,sawtooth:1,square:1},BAJOS={bass:1,triangle:1,p25:1,p12:1};
+const RITMOS={marcha:"k/4 s/4 k/2 k/2 s/4",vals:"k/6 h/2 s/4 h/4",shuffle:"k/3 h/1 s/3 h/1 k/3 h/1 s/4",suave:"k/8 h/8",galope:"k/2 h/1 h/1 s/2 h/1 h/1 k/2 h/1 h/1 s/2 h/2",bossa:"k/3 h/3 s/2 k/2 h/2 s/2 h/2"};
+function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo)return null;const c=Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
+ if(LEADS[m.lead])c.ch[0].w=m.lead;const b=c.ch.find(x=>x.w==="bass")||c.ch[1];if(b&&BAJOS[m.bajo])b.w=m.bajo;
+ const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=parseCh(s)}}return c}
+function walkMusic(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;const p=TR[m.pista]&&/^walk/.test(m.pista)?m.pista:"walk";const v=walkVar(p,m);
+ music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
 /* ================= voz, vibración, alerta ================= */
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 /* voz: es-MX → es-US → cualquier es-*; velocidad y lectura de opciones en 💾 PARTIDA; la música baja mientras habla; tono según el personaje */
