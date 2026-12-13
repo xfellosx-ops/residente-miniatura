@@ -172,7 +172,7 @@ LEVELS = [
    "minis": [("stones", "Tren de tratamiento del agua", ["Filtro de sedimentos", "Suavizador (calcio y magnesio)", "Carbón activado (cloro y cloraminas)", "Ósmosis inversa", "Distribución en circuito cerrado", "Vigilancia microbiológica periódica"])],
    "exit": (B, "Agua segura. Ahora la primera sesión, a tu manera."),
    "card": "Difusión (pequeñas), convección (medianas), UF (agua). Agua: carbón quita cloraminas; ósmosis inversa; bacterias <100 UFC/mL, endotoxinas <0.25 UE/mL."},
-  {"name": "Sala de Hemodiálisis", "escena": "dializador", "tiles": "hospital", "vignette": "hemodialisis", "nurse": True,
+  {"name": "Sala de Hemodiálisis", "escena": "dializador", "tiles": "hospital", "look": "hosp:sillones", "vignette": "hemodialisis", "nurse": True,
    "intro": [("Don Héctor", "Silla 9, tres veces por semana. ¿Se acuerda de mí, doctor? El pintor."), ("Papá de Valeria", "Mi hija trabaja aquí. Dice que no firme nada, que aquí no mandan a trasplante."), ("Don Melchor", "A mí me dijeron «firme aquí» y me conectaron. Nadie me explicó la máquina."), (B, "Primera sesión: 2 horas, flujo bajo, reducir la urea solo 30–40 %.")],
    "npcs": [("Don Héctor", ["El pulmón ya no sangra. El riñón no regresó. Ya no pinto: me tiemblan las manos.", "Aquí nadie me ha hablado de trasplante. ¿Usted sí me lo diría?"], "xp", "anti-MBG"),
             ("Papá de Valeria", ["Yo ya había firmado todo cuando me lo dijo.", "Valeria se sabe mis análisis de memoria. Dice que ahora quiere entenderlos."], "pocion", "trasplante"),

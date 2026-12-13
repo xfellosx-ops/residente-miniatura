@@ -161,7 +161,7 @@ def build(S):
                       "signs": [list(s) for s in Z.get("signs", [])], "trainers": trainers,
                       "wild": [{"name": w[0], "type": w[1], "topic": w[0]} for w in Z["wild"]],
                       "gates": [{"after": trainers[-1]["id"] if trainers else None, "topic": Z["gate"][0], "text": L(Z["gate"][1])}] if Z.get("gate") else [],
-                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {}), **({"decision": dec(Z["decision"])} if Z.get("decision") else {})})
+                      "minigames": mg, "cutscenes": cuts, "card": Z["card"], **({"escena": Z["escena"]} if Z.get("escena") else {}), **({"look": Z["look"]} if Z.get("look") else {}), **({"decision": dec(Z["decision"])} if Z.get("decision") else {})})
     # series sobrantes: entrenadores automáticos repartidos (máx. 3 por zona); lo demás alimenta las puertas
     k = 0
     while rest and any(len(z["trainers"]) < S.get("max_tr", 3) for z in zones):
