@@ -95,4 +95,18 @@ const path=require('path');const {chromium}=require('playwright');
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
  if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(M,null,1));
+ /* voz: lee la retroalimentación (≤40 palabras tras el encabezado), 🔁 repite, la alarma la calla y se retoma */
+ {const q=await b.newPage({viewport:{width:400,height:800}});q.on('pageerror',e=>errs.push(e.message));await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  await q.addInitScript(()=>{window.__said=[];const ss={speak:u=>{window.__said.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>{u.onend&&u.onend()},300)},10)},cancel:()=>{window.__said.push('<cancel>')},getVoices:()=>[],addEventListener:()=>{}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:ss})});
+  await q.goto('file://'+path.join(__dirname,'..','dist','index.html'));await q.waitForTimeout(300);
+  await q.click('#t1');for(let i=0;i<15&&(await q.evaluate(()=>MODE))!=='world';i++){await q.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await q.waitForTimeout(60)}
+  const rep0=await q.evaluate(()=>$("#bRep").hidden);await q.click('#bVoz');const rep1=await q.evaluate(()=>$("#bRep").hidden);
+  await q.evaluate(()=>startWild());await q.waitForTimeout(100);await q.click('#bq');await q.waitForTimeout(150);
+  await q.evaluate(()=>{window.__said=[];const o=[...document.querySelectorAll('.opt')];o[o.length-1].click()});for(let i=0;i<40&&!(await q.$('#cont,#whyb'));i++){await q.waitForTimeout(100);if(i===5)await q.evaluate(()=>{const o=[...document.querySelectorAll('.opt:not([disabled])')];if(o.length)o[o.length-1].click()})}await q.waitForTimeout(100);
+  const fb=await q.evaluate(()=>window.__said.filter(t=>t!=='<cancel>').pop()||'');
+  const n0=await q.evaluate(()=>window.__said.length);await q.click('#bRep');await q.waitForTimeout(50);const rp=await q.evaluate(n=>window.__said.slice(n).filter(t=>t!=='<cancel>'),n0);
+  const al=await q.evaluate(async()=>{say("Prueba de alarma.");await new Promise(r=>setTimeout(r,50));window.__said=[];unlockAudio();alarmStart();const c=window.__said.includes('<cancel>');say("no debe sonar");const callado=!window.__said.includes('no debe sonar');alarmStop();await new Promise(r=>setTimeout(r,1100));return{c,callado,vuelve:window.__said.filter(t=>t!=='<cancel>').pop()}});
+  const hd=/^(Correcto\.|Incorrecta\. La correcta es [^.]+\.|Se acabó el tiempo\. La correcta es [^.]+\.)/.exec(fb),nw=hd?fb.slice(hd[0].length).trim().split(/\s+/).filter(Boolean).length:99;
+  if(!rep0||rep1)fail('🔁 no aparece solo con la voz activa');if(!hd||nw>40||nw<3)fail('la voz no lee la retroalimentación: «'+fb+'» ('+nw+' palabras)');
+  if(rp[0]!==fb)fail('🔁 no repite la última lectura: '+JSON.stringify(rp));if(!al.c||!al.callado||al.vuelve!=='no debe sonar')fail('la alarma no calla o no retoma la voz: '+JSON.stringify(al));await q.close()}
  if(errs.length)fail(errs.join(' | '));console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();
