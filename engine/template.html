@@ -2551,9 +2551,8 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
      Si la perla repite la explicación, no se muestra. */
   const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";
   const mine=!ok&&l&&ex[l];const nMain=mine?22:(perla?18:40);const useT=!!(q.tesis&&!vf&&clipS(main,nMain)!==main),vis=useT?q.tesis:clipS(main,nMain),rest=40-words(vis).length,nMine=Math.max(8,Math.min(15,rest)),nPer=Math.min(22,rest),showP=perla&&nPer>=8;
-  let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(vis)+'</div>'+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],nMine))+'</div>':showP?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clipS(perla,nPer))+'</div>':'');
+  let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(vis)+'</div>'+(imgDe(q)?'<div id="qimg"></div>':'')+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],nMine))+'</div>':showP?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clipS(perla,nPer))+'</div>':'');
   const more=[];if(vis!==main)more.push(esc(main));if(mine&&clipS(ex[l],nMine)!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||clipS(perla,nPer)!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
-  if(imgDe(q))e+='<div id="qimg"></div>';
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
   const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
@@ -2763,16 +2762,23 @@ const IDBI={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((
 function imgDe(q){return q&&IMGMAP[q.id]||null}
 /* muestra la figura (si este dispositivo tiene el paquete) dentro del contenedor dado */
 function pintaImg(q,el){const m=imgDe(q);if(!m||!el)return;
- const caja=(u,x,libre)=>'<div class="box small imgest"><div><b>📷 '+esc(x.m||"Imagen de referencia")+'</b>'+(x.pie?' · '+esc(x.pie):'')+'</div><img src="'+u+'" alt="'+esc(x.pie||"")+'" loading="lazy" title="Toca para ampliar" style="max-width:100%;max-height:30vh;image-rendering:auto;display:block;margin:4px auto;cursor:zoom-in"><div class="small">🔍 toca la imagen para ampliarla · '+(libre?esc(x.autor||"")+' · '+esc(x.lic||"")+' · <a href="'+esc(x.link||"#")+'" target="_blank" rel="noopener">fuente</a>':(x.src?'Fuente: '+esc(x.src)+' (uso personal)':''))+'</div></div>';
- const pon=(u,x,libre)=>{el.innerHTML=caja(u,x,libre);const im=el.querySelector("img");im.onclick=()=>ampliaImg(u,x)};
- const L=m.libre||(m.u?m:null),libre=()=>{if(L&&el.isConnected)pon(L.u,L,1)};
- if(!m.f)return libre();
- IDBI.get(m.f).then(b=>{if(!el.isConnected)return;if(b)pon(URL.createObjectURL(b),m,0);else libre()}).catch(libre)}
+ const pie=(x,libre)=>'<div class="small">🔍 toca la imagen para ampliarla · '+(libre?esc(x.autor||"")+' · '+esc(x.lic||"")+' · <a href="'+esc(x.link||"#")+'" target="_blank" rel="noopener">fuente</a>':(x.src||m.src?'Fuente: '+esc(x.src||m.src)+' (uso personal)':''))+'</div>';
+ const caja=(u,x,libre,tabs)=>'<div class="box small imgest"><div><b>📷 '+esc(x.m||"Imagen de referencia")+'</b>'+(x.pie?' · '+esc(x.pie):'')+'</div><img src="'+u+'" alt="'+esc(x.pie||"")+'" loading="lazy" title="Toca para ampliar" style="max-width:100%;max-height:30vh;image-rendering:auto;display:block;margin:4px auto;cursor:zoom-in">'+(tabs||'')+pie(x,libre)+'</div>';
+ const L=m.libre||(m.u?m:null);
+ /* galería: figuras del atlas personal (óptica / IF / electrónica) que este dispositivo tenga, más la imagen libre */
+ const per=m.f?[m].concat(m.mas||[]):[];
+ Promise.all(per.map(x=>IDBI.get(x.f).catch(()=>null))).then(bs=>{if(!el.isConnected)return;
+  const G=[];per.forEach((x,i)=>{if(bs[i])G.push({u:URL.createObjectURL(bs[i]),x,libre:0})});
+  if(L)G.push({u:L.u,x:L,libre:1});if(!G.length)return;
+  const pon=i=>{const g=G[i];const tabs=G.length>1?'<div class="row" style="flex-wrap:wrap;gap:4px;justify-content:center">'+G.map((h,k)=>'<button class="btn" data-gi="'+k+'"'+(k===i?' style="outline:2px solid var(--acc,#ffd34d)"':'')+'>'+esc(h.libre?"🌐 "+(h.x.m||"libre"):(h.x.m||"figura"))+'</button>').join("")+'</div>':'';
+   el.innerHTML=caja(g.u,g.x,g.libre,tabs);el.querySelector("img").onclick=()=>ampliaImg(g.u,g.x);
+   el.querySelectorAll("[data-gi]").forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.tick&&sfx.tick();pon(+b.dataset.gi)})};
+  pon(0)})}
 /* imagen de estudio a pantalla completa: toca para ×2 (desplaza para recorrerla), botón o Esc para cerrar */
-function ampliaImg(u,x){const d=document.createElement("div");d.id="imgfull";d.style.cssText="position:fixed;inset:0;z-index:9999;background:#000d;display:flex;flex-direction:column;color:#fff;font:14px sans-serif";
- d.innerHTML='<div style="flex:1;overflow:auto;display:flex;align-items:center;justify-content:center" id="imgsc"><img src="'+u+'" alt="'+esc(x.pie||"")+'" style="max-width:100%;max-height:100%;cursor:zoom-in;touch-action:pinch-zoom"></div><div style="padding:8px">'+esc(x.pie||"")+'</div><button class="btn big" style="margin:8px auto;max-width:calc(100% - 16px)">✕ CERRAR</button>';
+function ampliaImg(u,x){const d=document.createElement("div");d.id="imgfull";d.style.cssText="position:fixed;inset:0;z-index:9999;background:#0b0a10;display:flex;flex-direction:column;color:#f3ead2;font:16px/1.3 var(--ft)";
+ const src=x.hd||u;d.innerHTML='<div style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom" id="imgsc"><img src="'+src+'" alt="'+esc(x.pie||"")+'" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in"></div><div style="padding:8px 10px">'+esc(x.pie||"")+'<div class="small" style="opacity:.85;margin-top:4px">🔍 toca para ampliar ×2.5 y desplaza para recorrerla</div></div><button class="btn big" style="margin:8px auto;max-width:calc(100% - 16px)">✕ CERRAR</button>';
  document.body.appendChild(d);const im=d.querySelector("img"),sc=d.querySelector("#imgsc");let z=0;
- im.onclick=()=>{z=!z;if(z){im.style.maxWidth="none";im.style.maxHeight="none";im.style.width=(Math.max(sc.clientWidth,im.naturalWidth)*2)+"px";sc.style.display="block";im.style.cursor="zoom-out"}else{im.style.width="";im.style.maxWidth="100%";im.style.maxHeight="100%";sc.style.display="flex";im.style.cursor="zoom-in"}};
+ im.onclick=ev=>{z=!z;if(z){const r=im.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height;im.style.width=(sc.clientWidth*2.5)+"px";im.style.height=(sc.clientHeight*2.5)+"px";im.style.cursor="zoom-out";sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2}else{im.style.width="100%";im.style.height="100%";im.style.cursor="zoom-in"}};
  const cerrar=()=>{d.remove();removeEventListener("keydown",k,true)},k=e=>{if(e.key==="Escape"||e.key==="Backspace"){e.stopPropagation();e.preventDefault();cerrar()}};
  d.querySelector("button").onclick=cerrar;addEventListener("keydown",k,true)}
 async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name,f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}

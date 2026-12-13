@@ -32,7 +32,7 @@ for c, e in sel.items():
     im = Image.open(f).convert("RGB")
     if im.width > 480: im = im.resize((480, round(im.height * 480 / im.width)))
     im.save(out / f"{c}.webp", "WEBP", quality=72, method=6)
-    autor = re.sub(r"\s*\(talk\)|\s*\(Talk\)", "", x["autor"] or "Autor en Commons").strip()[:60]
+    autor = re.sub(r"\s*\(talk\)|\s*\(Talk\)", "", x["autor"] or "Autor en Commons").strip()[:200]
     json.dump(L, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     L[c] = {"u": f"img/{c}.webp", "m": CON[c]["m"], "pie": e["pie"], "autor": autor, "lic": x["licencia"], "link": x["pagina"]}
 json.dump(L, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
