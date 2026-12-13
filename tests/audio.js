@@ -26,7 +26,7 @@ const path=require('path');const {chromium}=require('playwright');
  await p.evaluate(()=>{['door','locked','travel','roar','heal','faint','chal','item'].forEach(k=>sfx[k]())});await p.waitForTimeout(300);
  /* menú: mover el cursor hace tick y la voz se configura */
  await p.evaluate(()=>partida(title));if(!(await p.$('#pvr'))||!(await p.$('#pvo')))fail('sin ajustes de voz en PARTIDA');
- {const n=await p.evaluate(()=>{if(!document.querySelector('#palp'))return -1;$("#palp").click();return almPrueba()});const tx=await p.evaluate(()=>pn.innerText);if(!(n>10))fail('PROBAR ALARMA no programa las fases: '+n);if(!/iPhone/.test(tx))fail('falta la advertencia de iPhone en SEGUNDO PLANO')}
+ {const n=await p.evaluate(()=>{if(!document.querySelector('#palp'))return -1;$("#palp").click();return almPrueba()});const tx=await p.evaluate(()=>pn.innerText);if(!(n>10))fail('PROBAR ALARMA no programa las fases: '+n);if(!/iPhone/.test(tx))fail('falta la advertencia de iPhone en SEGUNDO PLANO');if(await p.evaluate(()=>!VOZ)&&!/no tiene voz en español/.test(tx))fail('PARTIDA no avisa que falta la voz en español')}
  await p.click('#pvr');if(!(await p.evaluate(()=>Math.abs(vozCfg().r-1.1)<.01)))fail('la velocidad de voz no se guarda: '+await p.evaluate(()=>vozCfg().r));
  /* duck y botón de sonido no chocan: con pregunta en pantalla la música queda baja aunque se toque 🔊 */
  const dk=await p.evaluate(()=>{SND=2;duck(1);sndApply();const a=musLevel();duck(0);return [a,musLevel()]});if(!(dk[0]<dk[1]*.5))fail('sndApply ignora el duck '+dk);
@@ -112,9 +112,12 @@ const path=require('path');const {chromium}=require('playwright');
   await q.click('#t1');for(let i=0;i<15&&(await q.evaluate(()=>MODE))!=='world';i++){await q.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await q.waitForTimeout(60)}
   const rep0=await q.evaluate(()=>$("#bRep").hidden);await q.click('#bVoz');const rep1=await q.evaluate(()=>$("#bRep").hidden);
   await q.evaluate(()=>startWild());await q.waitForTimeout(100);await q.click('#bq');await q.waitForTimeout(150);
-  await q.evaluate(()=>{window.__said=[];const o=[...document.querySelectorAll('.opt')];o[o.length-1].click()});for(let i=0;i<40&&!(await q.$('#cont,#whyb'));i++){await q.waitForTimeout(100);if(i===5)await q.evaluate(()=>{const o=[...document.querySelectorAll('.opt:not([disabled])')];if(o.length)o[o.length-1].click()})}await q.waitForTimeout(100);
-  const fb=await q.evaluate(()=>window.__said.filter(t=>t!=='<cancel>').pop()||'');
-  const n0=await q.evaluate(()=>window.__said.length);await q.click('#bRep');await q.waitForTimeout(50);const rp=await q.evaluate(n=>window.__said.slice(n).filter(t=>t!=='<cancel>'),n0);
+  await q.evaluate(()=>{window.__said=[];const o=[...document.querySelectorAll('.opt')];o[o.length-1].click()});for(let i=0;i<40&&!(await q.$('#cont,#whyb'));i++){await q.waitForTimeout(100);if(i===5)await q.evaluate(()=>{const o=[...document.querySelectorAll('.opt:not([disabled])')];if(o.length)o[o.length-1].click()})}await q.waitForTimeout(150);
+  const temprano=await q.evaluate(()=>window.__said.filter(t=>t!=='<cancel>').length);await q.waitForTimeout(500);
+  const fb=await q.evaluate(()=>{const a=window.__said,i=a.lastIndexOf('<cancel>');return a.slice(i+1).join(' ')});
+  const n0=await q.evaluate(()=>window.__said.length);await q.click('#bRep');await q.waitForTimeout(50);const rp=await q.evaluate(n=>[window.__said.slice(n).filter(t=>t!=='<cancel>').join(' ')],n0);
+  const fr=await q.evaluate(()=>{const t=Array.from({length:12},(_,i)=>'La frase número '+i+' explica algo largo sobre el glomérulo y la membrana basal, con detalle suficiente.').join(' ');const f=frases(t);return{n:f.length,max:Math.max(...f.map(x=>x.length)),igual:f.join(' ')===t.replace(/\s+/g,' ').trim()}});
+  if(fr.n<4||fr.max>160||!fr.igual)fail('say() no parte por frases: '+JSON.stringify(fr));if(temprano)fail('la retroalimentación se lee antes de que termine el efecto');
   const al=await q.evaluate(async()=>{say("Prueba de alarma.");await new Promise(r=>setTimeout(r,50));window.__said=[];unlockAudio();alarmStart();const c=window.__said.includes('<cancel>');say("no debe sonar");const callado=!window.__said.includes('no debe sonar');alarmStop();await new Promise(r=>setTimeout(r,1100));const vuelve=window.__said.filter(t=>t!=='<cancel>').pop();
    const despierta=narco=>{localStorage.setItem('rm_narco',narco);localStorage.setItem('rm_almodo','normal');window.__said=[];alarmStart();ALM.t0=AC.currentTime-16;alarmPump();const r=window.__said.includes('¡Despierta, Alfredo!');alarmStop();localStorage.removeItem('rm_narco');return r};
    return{c,callado,vuelve,dSi:despierta('1'),dNo:despierta('0')}});
