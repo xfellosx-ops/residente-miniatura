@@ -3132,7 +3132,9 @@ function torre(back){duck(0);MODE="dialog";clearAll();held=null;music("torre");c
 /* voz de la Torre, toda en data/arco.json["_final"]: prólogo (≤4 cuadros) la primera vez que se sube al piso 6 o al examen; si no, una línea
    por piso (pisos[k-1]; el examen y el parcial usan la última). {tema} = el tema con más prioridad de estudio del jugador (temaStats). */
 function torreDebil(){const T=Object.values(temaStats()).filter(t=>t.tot).sort((a,b)=>b.pri-a.pri);return T[0]?shortT(T[0].name):"lo que más dudas"}
-function torreVoz(run,cb){const T0=tLoad(),tema=torreDebil(),fx=l=>[l[0],String(l[1]).replace(/\{tema\}/g,tema)].concat(l.length>2?[l[2]]:[]);let L=[];
+/* sin datos suficientes (n≥3 vistas en algún tema) aún no sabemos qué le cuesta: decir «lo que más pesa» */
+const torreConDatos=()=>Object.values(temaStats()).some(t=>t.seen>=3);
+function torreVoz(run,cb){const T0=tLoad(),tema=torreDebil(),fx=l=>[l[0],(torreConDatos()?String(l[1]):String(l[1]).replace(/lo que más te cuesta/g,"lo que más pesa")).replace(/\{tema\}/g,tema)].concat(l.length>2?[l[2]]:[]);let L=[];
  /* prologo_req: id de nivel que debe estar superado para el prólogo verdadero; antes se oye prologo_antes (una vez) */
  const fin=run.kind==="exam"||run.floor===6,listo=!FINAL.prologo_req||G.done[FINAL.prologo_req];
  let DT=null;if(fin&&listo&&!T0.prol&&(FINAL.prologo||[]).length){L=FINAL.prologo.slice(0,4);T0.prol=1;tSave(T0);
