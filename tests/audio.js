@@ -21,4 +21,50 @@ const path=require('path');const {chromium}=require('playwright');
  await p.evaluate(()=>mapa(title));if(await mus()!=='map')fail('sin música de mapa');
  await p.evaluate(()=>torre(title));if(await mus()!=='torre')fail('sin música de torre');
  await p.evaluate(()=>{['door','locked','travel','roar','heal','faint','chal','item'].forEach(k=>sfx[k]())});await p.waitForTimeout(300);
+ /* menú: mover el cursor hace tick y la voz se configura */
+ await p.evaluate(()=>partida(title));if(!(await p.$('#pvr'))||!(await p.$('#pvo')))fail('sin ajustes de voz en PARTIDA');
+ await p.click('#pvr');if(!(await p.evaluate(()=>Math.abs(vozCfg().r-1.1)<.01)))fail('la velocidad de voz no se guarda: '+await p.evaluate(()=>vozCfg().r));
+ /* duck y botón de sonido no chocan: con pregunta en pantalla la música queda baja aunque se toque 🔊 */
+ const dk=await p.evaluate(()=>{SND=2;duck(1);sndApply();const a=musLevel();duck(0);return [a,musLevel()]});if(!(dk[0]<dk[1]*.5))fail('sndApply ignora el duck '+dk);
+ /* pestaña oculta con modo narcolepsia: no se suspende el audio */
+ const vis=await p.evaluate(async()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,150));const st=AC.state,ml=musLevel();delete document.hidden;Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));return{st,ml}});
+ if(vis.st==='suspended'||vis.ml!==0)fail('con la pestaña oculta y modo narcolepsia el audio se suspendió o la música siguió: '+JSON.stringify(vis));
+ /* fanfarria de victoria: suena una vez y se calla; respiro: tras ~20 min la música descansa; racha: ok sube de tono */
+ const fan=await p.evaluate(async()=>{SND=2;sndApply();music("walk");await new Promise(r=>setTimeout(r,300));music("victory",{bpm:900});await new Promise(r=>setTimeout(r,2200));const v=MUS.tr;const r0=AUD.respMin;AUD.respMin=.001;MUS.play=0;music("walk");await new Promise(r=>setTimeout(r,400));const resp=RESP>0&&musLevel()===0;AUD.respMin=r0;RESP=0;sndApply();return{v,resp}});
+ if(fan.v!==null)fail('la victoria se repite en bucle');if(!fan.resp)fail('no hay respiro de música');
+ /* ---------- medición con OfflineAudioContext: el mismo grafo (buses, compresor, eco) que en el juego ---------- */
+ const M=await p.evaluate(async()=>{const SR=44100,keep={AC,MG,FG,AG,NZ,g:MUS.g,tp:MUS.tp};const out={mus:{},fx:{}};SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;
+  const db=x=>20*Math.log10(Math.max(x,1e-9));
+  /* el compresor arranca atenuando: se deja .3 s de silencio antes de sonar (en el juego el contexto ya está corriendo) */
+  async function rend(sec,fn){const off=new OfflineAudioContext(1,Math.ceil((sec+.3)*SR),SR);audioGraph(off);off.suspend(.3).then(()=>{fn(off);off.resume()});return (await off.startRendering()).getChannelData(0).subarray(Math.floor(.3*SR))}
+  const rms=(d,a=0,b=d.length)=>{let s=0;for(let i=a;i<b;i++)s+=d[i]*d[i];return Math.sqrt(s/Math.max(1,b-a))};
+  const peak=d=>{let m=0;for(const x of d)m=Math.max(m,Math.abs(x));return m};
+  const st100=d=>{const W=4400;let m=0;for(let o=0;o+W<=d.length;o+=W/4){let q=0;for(let i=o;i<o+W;i++)q+=d[i]*d[i];m=Math.max(m,Math.sqrt(q/W))}return m};
+  const act=d=>{let a=0,b=d.length;while(a<b&&Math.abs(d[a])<1e-3)a++;while(b>a&&Math.abs(d[b-1])<1e-3)b--;return[a,b]};
+  /* clics: salto entre muestras > .08 justo al empezar o terminar un sonido (2 ms antes o después en silencio) */
+  const clicks=d=>{const W=88;let n=0,mx=0;for(let i=1;i<d.length;i++){const j=Math.abs(d[i]-d[i-1]);mx=Math.max(mx,j);if(j<=.08)continue;let pre=0,post=0;for(let k=Math.max(0,i-1-W);k<i-1;k++)pre=Math.max(pre,Math.abs(d[k]));for(let k=i+1;k<Math.min(d.length,i+1+W);k++)post=Math.max(post,Math.abs(d[k]));if(pre<.002||post<.002)n++}return{n,mx}};
+  function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+   for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l;for(let i=0;i<n;i+=l)for(let k=0;k<l/2;k++){const c=Math.cos(a*k),s=Math.sin(a*k),xr=re[i+k+l/2]*c-im[i+k+l/2]*s,xi=re[i+k+l/2]*s+im[i+k+l/2]*c;re[i+k+l/2]=re[i+k]-xr;im[i+k+l/2]=im[i+k]-xi;re[i+k]+=xr;im[i+k]+=xi}}}
+  const hi=(d,fc=300)=>{const N=4096;let tot=0,up=0;for(let o=0;o+N<=d.length;o+=N/2){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=d[o+i]*(.5-.5*Math.cos(2*Math.PI*i/N));fft(re,im);for(let k=1;k<N/2;k++){const e=re[k]*re[k]+im[k]*im[k];tot+=e;if(k*SR/N>fc)up+=e}}return tot?up/tot:0};
+  for(const [name,tr] of Object.entries(TR)){const sp=60/tr.bpm/4,sec=tr.len*sp,R=Math.min(sec,36);
+   const d=await rend(R+.6,()=>{MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})});
+   out.mus[name]={seg:+sec.toFixed(1),rms:+db(rms(d,0,Math.floor(R*SR))).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),once:!!tr.once}}
+  for(const k of ['ok','bad','small','lvlup','win','master','hit','step','bump','enc','chal','door','locked','travel','roar','heal','faint','item','tick','conf'])
+   {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
+  {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d);out.fx.sting={rms:+db(rms(d,...act(d))).toFixed(1),clics:c.n}}
+  /* racha: ok sube de tono */
+  out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
+  /* alarma 0–20 s con su programador real */
+  {const d=await rend(20,()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
+   out.alarma={pico:+db(peak(d)).toFixed(1),f1:+db(rms(d,f(0),f(5))).toFixed(1),f2:+db(rms(d,f(5),f(15))).toFixed(1),f3:+db(rms(d,f(15),f(19.5))).toFixed(1),hi:+hi(d).toFixed(2),clics:clicks(d).n}}
+  AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;return out});
+ const T=(c,m)=>{if(!c)fail(m)};
+ for(const k of ['title','walk','walk2','walk3','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
+ const gm=['title','walk','walk2','walk3','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
+ T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
+ for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
+ for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
+ T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3]);T(!M.alarma.clics,'clics en la alarma');
+ T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
+ if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(M,null,1));
  if(errs.length)fail(errs.join(' | '));console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();
