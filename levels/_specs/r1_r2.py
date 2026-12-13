@@ -177,7 +177,7 @@ LEVELS = [
    "minis": [("stones", "Escalar ante resistencia a diuréticos", ["Confirmar restricción de sodio y adherencia", "Subir la dosis de asa hasta el techo", "Aumentar la frecuencia o pasar a IV", "Agregar tiazida (bloqueo secuencial)", "Agregar antagonista mineralocorticoide o acetazolamida", "Ultrafiltración si falla todo"])],
    "exit": [(J, "Litemia de 3.4 y ya no responde a su nombre. Conciencia alterada."), (J, "Eso ya es indicación. Te vas al circuito de diálisis.")],
    "card": "Asa: umbral y techo; llegan por OAT. Resistencia → dosis, frecuencia, bloqueo secuencial. Tiazida: ↓calciuria, ↑úrico, hiponatremia."},
-  {"name": "Circuito Extracorpóreo", "tiles": "dializador", "vignette": "hemodialisis",
+  {"name": "Circuito Extracorpóreo", "tiles": "dializador", "vignette": "dializable",
    "intro": [(B, "EXTRIP recomienda hemodiálisis en litio >4 con TFG baja, o con conciencia alterada."), (B, "Y avisa del rebote: el litio sale de las células después de la sesión.")],
    "npcs": [("Membrana de Alto Flujo", ["Dejo pasar lo pequeño y libre. Lo pegado a proteínas se queda.", "Para lo unido a proteínas existe la hemoperfusión, pero casi no se usa."], "xp"),
             ("Tacrolimus", ["Me metaboliza CYP3A4. Azoles, macrólidos y diltiazem me suben.", "Rifampicina y fenitoína me bajan. Mídeme en valle."], "pocion", "tacrolimus")],

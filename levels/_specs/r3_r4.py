@@ -2,7 +2,7 @@ J, B = "Dr. J.", "Sabio Brenn"
 LEVELS = [
 {"id": "6", "dir": "6-lra", "title": "Lesión renal aguda", "temas": [6], "boss_n": 10,
  "zones": [
-  {"name": "Terapia Intensiva", "tiles": "hospital", "vignette": "urgencias", "join": ["mac", "neutra"],
+  {"name": "Terapia Intensiva", "tiles": "hospital", "vignette": "uci_lra", "join": ["mac", "neutra"],
    "intro": [("Enfermera Lupita", "¡Cama 4! Presión de 70/40 y la bolsa de orina vacía desde la noche."), (J, "Don Rigo, 58, trailero. Neumonía y choque. Creatinina de 0.9 a 2.9 en 48 h."), ("Don Rigo", "Mi hija se casa en tres semanas. Prométame que la llevo al altar.")],
    "npcs": [("Enfermera Lupita", ["Balance de hoy: más 4 litros. Ya tiene edema hasta los muslos.", "El doctor quiere otro litro. ¿De verdad lo necesita?"], "pocion", "sobrecarga de líquidos"),
             ("Diuresis Horaria", ["Menos de 0.5 mL/kg/h por 6 horas ya es estadio 1.", "Menos de 0.3 por 24 horas, o anuria por 12, es estadio 3.", "Creatinina o diuresis: manda el criterio que dé el estadio más alto."], "xp", "estadio KDIGO")],
@@ -28,7 +28,7 @@ LEVELS = [
    "minis": [("memorama", "Contexto y mecanismo", [("Hepatorrenal", "Vasoconstricción renal; albúmina + terlipresina"), ("Lisis tumoral", "Ácido úrico y fosfato de calcio; rasburicasa"), ("Rabdomiólisis", "Mioglobina; hidratación intensiva"), ("Cardiorrenal", "Congestión venosa; diurético"), ("Abdominal compartimental", "Presión >20 mmHg; descompresión")])],
    "exit": [(J, "Potasio 6.8 y pH 7.08 pese al tratamiento médico."), ("Don Rigo", "Doctor… ¿me van a conectar a una máquina? ¿Para siempre?")],
    "card": "LRA séptica: inflamación y disfunción microvascular, no solo hipoperfusión. Prueba de estrés con furosemida: <200 mL en 2 h predice progresión."},
-  {"name": "Máquina de Reemplazo", "tiles": "dializador", "look": "hosp:trrc", "vignette": "hemodialisis",
+  {"name": "Máquina de Reemplazo", "tiles": "dializador", "look": "hosp:trrc", "vignette": "trrc",
    "intro": [(B, "Iniciar antes no salva más vidas. STARRT-AKI y AKIKI lo demostraron."), (B, "Se inicia por indicación: potasio, acidosis, sobrecarga o uremia que no ceden.")],
    "npcs": [("Citrato", ["Anticoagulo solo el circuito: quelo el calcio. Soy la primera opción en TRRC.", "Vigila el calcio ionizado y la relación calcio total/ionizado."], "pocion", "citrato"),
             ("Dosis de Efluente", ["20 a 25 mL/kg/h entregados. Más dosis no mejora la supervivencia.", "ATN y RENAL lo probaron. Prescribe 25–30 para compensar pausas."], "xp", "dosis de TRRC")],
