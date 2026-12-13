@@ -33,7 +33,7 @@ const path=require('path');const {chromium}=require('playwright');
  const fan=await p.evaluate(async()=>{SND=2;sndApply();music("walk");await new Promise(r=>setTimeout(r,300));music("victory",{bpm:900});await new Promise(r=>setTimeout(r,2200));const v=MUS.tr;const r0=AUD.respMin;AUD.respMin=.001;MUS.play=0;music("walk");await new Promise(r=>setTimeout(r,400));const resp=RESP>0&&musLevel()===0;AUD.respMin=r0;RESP=0;sndApply();return{v,resp}});
  if(fan.v!==null)fail('la victoria se repite en bucle');if(!fan.resp)fail('no hay respiro de música');
  /* ---------- medición con OfflineAudioContext: el mismo grafo (buses, compresor, eco) que en el juego ---------- */
- const M=await p.evaluate(async()=>{const SR=44100,keep={AC,MG,FG,AG,NZ,g:MUS.g,tp:MUS.tp};const out={mus:{},fx:{}};SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;
+ const M=await p.evaluate(async()=>{alarmaOff();const SR=44100,keep={AC,MG,FG,AG,NZ,g:MUS.g,tp:MUS.tp};const out={mus:{},fx:{}};SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;
   const db=x=>20*Math.log10(Math.max(x,1e-9));
   /* el compresor arranca atenuando: se deja .3 s de silencio antes de sonar (en el juego el contexto ya está corriendo) */
   async function rend(sec,fn){const off=new OfflineAudioContext(1,Math.ceil((sec+.3)*SR),SR);audioGraph(off);off.suspend(.3).then(()=>{fn(off);off.resume()});return (await off.startRendering()).getChannelData(0).subarray(Math.floor(.3*SR))}
@@ -51,20 +51,62 @@ const path=require('path');const {chromium}=require('playwright');
    out.mus[name]={seg:+sec.toFixed(1),rms:+db(rms(d,0,Math.floor(R*SR))).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),once:!!tr.once}}
   for(const k of ['ok','bad','small','lvlup','win','master','hit','step','bump','enc','chal','door','locked','travel','roar','heal','faint','item','tick','conf'])
    {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
-  {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d);out.fx.sting={rms:+db(rms(d,...act(d))).toFixed(1),clics:c.n}}
+  {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d),[a,b]=act(d);const W=441,pk=peak(d);let e=a;for(let o=a;o+W<=b;o+=W){if(rms(d,o,o+W)>pk*Math.pow(10,-24/20))e=o+W}
+   /* rms durante el remate seco (STINGD); fin = último tramo de 10 ms a menos de 24 dB del pico (sin contar la cola del eco) */
+   out.fx.sting={rms:+db(rms(d,a,a+Math.floor(STINGD*SR))).toFixed(1),pico:+db(pk).toFixed(1),clics:c.n,fin:+((e-a)/SR).toFixed(2)};out.stingd=STINGD}
+  /* nivel de los efectos frente a la música real (para el informe) */
+  {const d=await rend(1.2,()=>{SND=2});out.silencio=+db(peak(d)).toFixed(1)}
   /* racha: ok sube de tono */
+  out.boss2dif=!!TR.boss2&&TR.boss2.ch[0].s!==TR.boss.ch[0].s&&TR.boss2.ch[1].s!==TR.boss.ch[1].s;
+  out.canales=Object.fromEntries(Object.entries(TR).map(([k,t])=>[k,t.ch.filter(c=>!c.d).map(c=>c.p.len)]));
+  {const w0=JSON.stringify(TR.walk2.ch.map(c=>[c.w,c.s])),v=walkVar('walk2',{lead:'p12',bajo:'triangle',ritmo:'bossa'}),x=walkVar('walk2',{lead:'<script>',ritmo:'k/4 rm -rf'});
+   out.variante={lead:v.ch[0].w,bajo:v.ch[1].w,ritmo:v.ch.find(c=>c.d).s===RITMOS.bossa,intacta:JSON.stringify(TR.walk2.ch.map(c=>[c.w,c.s]))===w0,basura:x.ch[0].w==='p25'&&x.ch.find(c=>c.d).s===TR.walk2.ch.find(c=>c.d).s,nada:walkVar('walk',{})===null}}
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
   {const d=await rend(20,()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
    out.alarma={pico:+db(peak(d)).toFixed(1),f1:+db(rms(d,f(0),f(5))).toFixed(1),f2:+db(rms(d,f(5),f(15))).toFixed(1),f3:+db(rms(d,f(15),f(19.5))).toFixed(1),hi:+hi(d).toFixed(2),clics:clicks(d).n}}
-  AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;return out});
+  /* la alarma manda: mezcla caminata (sin apagar) + alarma; pico total y ventaja de la alarma por fase */
+  {const playTr=(name,R)=>{const tr=TR[name],sp=60/tr.bpm/4;MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})};
+   const al=()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)};
+   const mx=await rend(20,()=>{playTr('walk',20);al()}),wo=await rend(20,()=>playTr('walk',20)),ao=await rend(20,al);const f=s=>Math.floor(s*SR);
+   const ph=[[0,5],[5,15],[15,19.5]];out.mezcla={pico:+db(peak(mx)).toFixed(1),ventaja:ph.map(([a,b])=>+(db(rms(ao,f(a),f(b)))-db(rms(wo,f(a),f(b)))).toFixed(1))}}
+  AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;
+  {const a0=ALM.on;ALM.on=0;const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=a0}return out});
  const T=(c,m)=>{if(!c)fail(m)};
- for(const k of ['title','walk','walk2','walk3','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
- const gm=['title','walk','walk2','walk3','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
+ for(const k of ['title','walk','walk2','walk3','walk4','walk5','walk6','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
+ for(const k of ['wild','trainer','boss','boss2','boss3'])T(M.mus[k]&&M.mus[k].seg>=22,'combate corto: '+k+' '+(M.mus[k]&&M.mus[k].seg)+' s');
+ T(M.boss2dif,'la fase 2 del jefe no tiene material propio');
+ const gm=['title','walk','walk2','walk3','walk4','walk5','walk6','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
  T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
  for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
  T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3]);T(!M.alarma.clics,'clics en la alarma');
+ /* peso en teléfono: combates con >35 % de energía sobre 300 Hz; jefe 2–3 dB por encima de la caminata tras un pasaaltos de 300 Hz */
+ const hb=k=>M.mus[k].rms+10*Math.log10(Math.max(M.mus[k].hi,1e-6));
+ for(const k of ['wild','trainer','boss','boss3'])T(M.mus[k].hi>.35,'combate sin presencia en teléfono: '+k+' hi '+M.mus[k].hi);
+ {const d=hb('boss')-hb('walk');T(d>=2&&d<=3,'jefe vs caminata (>300 Hz) fuera de +2–3 dB: '+d.toFixed(1))}
+ /* identidad por región: lead/bajo/ritmo sobre una copia; ninguna caminata en más de 2 regiones */
+ T(M.variante.lead==='p12'&&M.variante.bajo==='triangle'&&M.variante.ritmo&&M.variante.intacta&&M.variante.basura&&M.variante.nada,'variante de región mal aplicada: '+JSON.stringify(M.variante));
+ {const R=require('../data/regiones.json'),n={};R.forEach(r=>{const k=(r.musica||{}).pista||'walk';n[k]=(n[k]||0)+1});for(const [k,c] of Object.entries(n))T(c<=2&&M.mus[k],'la caminata '+k+' se repite en '+c+' regiones o no existe')}
+ /* interfaz audible: tick ~1500 Hz y conf cerca de −24 dB; remate ≥ −15 dB y la pista entra cuando el remate termina */
+ for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
+ T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
+ T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
+ T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
  if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(M,null,1));
+ /* voz: lee la retroalimentación (≤40 palabras tras el encabezado), 🔁 repite, la alarma la calla y se retoma */
+ {const q=await b.newPage({viewport:{width:400,height:800}});q.on('pageerror',e=>errs.push(e.message));await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  await q.addInitScript(()=>{window.__said=[];const ss={speak:u=>{window.__said.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>{u.onend&&u.onend()},300)},10)},cancel:()=>{window.__said.push('<cancel>')},getVoices:()=>[],addEventListener:()=>{}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:ss})});
+  await q.goto('file://'+path.join(__dirname,'..','dist','index.html'));await q.waitForTimeout(300);
+  await q.click('#t1');for(let i=0;i<15&&(await q.evaluate(()=>MODE))!=='world';i++){await q.evaluate(()=>{const d=document.querySelector("[data-dec]");d?d.click():pressA()});await q.waitForTimeout(60)}
+  const rep0=await q.evaluate(()=>$("#bRep").hidden);await q.click('#bVoz');const rep1=await q.evaluate(()=>$("#bRep").hidden);
+  await q.evaluate(()=>startWild());await q.waitForTimeout(100);await q.click('#bq');await q.waitForTimeout(150);
+  await q.evaluate(()=>{window.__said=[];const o=[...document.querySelectorAll('.opt')];o[o.length-1].click()});for(let i=0;i<40&&!(await q.$('#cont,#whyb'));i++){await q.waitForTimeout(100);if(i===5)await q.evaluate(()=>{const o=[...document.querySelectorAll('.opt:not([disabled])')];if(o.length)o[o.length-1].click()})}await q.waitForTimeout(100);
+  const fb=await q.evaluate(()=>window.__said.filter(t=>t!=='<cancel>').pop()||'');
+  const n0=await q.evaluate(()=>window.__said.length);await q.click('#bRep');await q.waitForTimeout(50);const rp=await q.evaluate(n=>window.__said.slice(n).filter(t=>t!=='<cancel>'),n0);
+  const al=await q.evaluate(async()=>{say("Prueba de alarma.");await new Promise(r=>setTimeout(r,50));window.__said=[];unlockAudio();alarmStart();const c=window.__said.includes('<cancel>');say("no debe sonar");const callado=!window.__said.includes('no debe sonar');alarmStop();await new Promise(r=>setTimeout(r,1100));return{c,callado,vuelve:window.__said.filter(t=>t!=='<cancel>').pop()}});
+  const hd=/^(Correcto\.|Incorrecta\. La correcta es [^.]+\.|Se acabó el tiempo\. La correcta es [^.]+\.)/.exec(fb),nw=hd?fb.slice(hd[0].length).trim().split(/\s+/).filter(Boolean).length:99;
+  if(!rep0||rep1)fail('🔁 no aparece solo con la voz activa');if(!hd||nw>40||nw<3)fail('la voz no lee la retroalimentación: «'+fb+'» ('+nw+' palabras)');
+  if(rp[0]!==fb)fail('🔁 no repite la última lectura: '+JSON.stringify(rp));if(!al.c||!al.callado||al.vuelve!=='no debe sonar')fail('la alarma no calla o no retoma la voz: '+JSON.stringify(al));await q.close()}
  if(errs.length)fail(errs.join(' | '));console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();

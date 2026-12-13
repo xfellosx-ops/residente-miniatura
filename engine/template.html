@@ -62,6 +62,7 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 .ab button:nth-child(1){margin-top:22px}
 #alert{position:fixed;inset:0;background:rgba(163,32,27,.94);display:none;z-index:60;font-family:var(--fp);color:#fff;text-align:center}
 #alert.on{display:block;animation:fl .5s infinite alternate}
+#almq{position:fixed;font:inherit;font-size:12px;padding:8px 10px;color:#222;border:2px solid #fff;background:linear-gradient(90deg,#f2c94c var(--p,0%),#eee var(--p,0%));touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes fl{to{background:rgba(42,14,10,.96)}}
 #alert h2{margin:22vh 0 10px;font-size:18px}#alert p{font-size:10px;padding:0 20px;line-height:1.6}
 #tgt{position:absolute;width:88px;height:88px;border-radius:50%;border:4px solid #fff;background:#f2c94c;font-family:inherit;font-size:12px}
@@ -139,7 +140,7 @@ textarea,input,select{font-family:var(--ft);border:2px solid #3d3b52;border-radi
 </head>
 <body>
 <div class="gb">
- <div class="top"><span class="t" id="ttl">EL RESIDENTE MINIATURA</span><span id="cloud" title="Sincronización" style="font-size:9px"></span><button id="bSnd" title="Sonido">🔊</button><button id="bSue">😴</button><button id="bVoz">VOZ</button><button id="bMenu">MENÚ</button></div>
+ <div class="top"><span class="t" id="ttl">EL RESIDENTE MINIATURA</span><span id="cloud" title="Sincronización" style="font-size:9px"></span><button id="bSnd" title="Sonido">🔊</button><button id="bSue">😴</button><button id="bVoz">VOZ</button><button id="bRep" title="Repetir la última lectura" hidden>🔁</button><button id="bMenu">MENÚ</button></div>
  <div class="screen">
   <div id="cvw"><canvas id="cv" width="160" height="96"></canvas></div>
   <div class="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span></div>
@@ -150,7 +151,7 @@ textarea,input,select{font-family:var(--ft);border:2px solid #3d3b52;border-radi
   <div class="ab"><button id="bB">B</button><button id="bA">A</button></div>
  </div>
 </div>
-<div id="alert"><h2>¡ALERTA!</h2><p>Toca el objetivo 3 veces.<br>Si se repite: ponte de pie, camina o toma agua 2 minutos.</p><button id="tgt">AQUÍ</button><button id="almq" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font:inherit;font-size:12px;padding:6px 10px">🔇 SILENCIO: PASAR A DISCRETA</button></div>
+<div id="alert"><h2>¡ALERTA!</h2><p>Toca el objetivo 3 veces.<br>Si se repite: ponte de pie, camina o toma agua 2 minutos.</p><button id="tgt">AQUÍ</button><button id="almq">🔇 MANTÉN 1 s: DISCRETA 2 h</button></div>
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
@@ -305,24 +306,31 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.2,fx:1.4,alarm:1,master:1,respMin:20,respSeg:25};
+const AUD={mus:1.2,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:20,respSeg:25};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
- const mst=ctx.createGain(),lim=ctx.createDynamicsCompressor();mst.gain.value=AUD.master;lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.1;cmp.connect(mst);mst.connect(lim);lim.connect(ctx.destination);
- MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(ctx.destination);MG.connect(cmp);FG.connect(cmp);
+ const LIM=(th,rel,comp)=>{const l=ctx.createDynamicsCompressor();l.threshold.value=th;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=rel;if(!comp)return l;
+  /* Chrome suma ganancia de compensación (~0.57·|umbral| dB): se quita después para que el techo sea el umbral real */
+  const c=ctx.createGain();c.gain.value=Math.pow(10,-.57*Math.abs(th)/20);l.connect(c);return{connect:n=>c.connect(n),inp:l}};
+ /* limitadores: juego (−2), alarma propio (−3) y uno final común para que la suma nunca pase de −0.5 dBFS */
+ const mst=ctx.createGain(),lim=LIM(-2,.1),alim=LIM(-3,.1,1),fin=LIM(-2.5,.05,1);mst.gain.value=AUD.master;cmp.connect(mst);mst.connect(lim);lim.connect(fin.inp);fin.connect(ctx.destination);
+ MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(alim.inp);alim.connect(fin.inp);const shf=ctx.createBiquadFilter();shf.type="lowshelf";shf.frequency.value=150;shf.gain.value=-5;MG.connect(shf);shf.connect(cmp);FG.connect(cmp);
  const dl=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter(),wet=ctx.createGain();dl.delayTime.value=.19;fb.gain.value=.25;lp.type="lowpass";lp.frequency.value=2500;wet.gain.value=.16;MG.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(cmp);
  NZ=ctx.createBuffer(1,ctx.sampleRate*.5|0,ctx.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- MG.gain.value=musLevel();FG.gain.value=SND>=1?AUD.fx:0;MUS.g=null;return ctx}
+ MG.gain.value=musLevel();FG.gain.value=fxLevel();MUS.g=null;return ctx}
 function unlockAudio(){try{if(!AC){audioGraph(new (window.AudioContext||window.webkitAudioContext)());sndApply();setInterval(musTick,40)}
   if(AC.state==="suspended"&&!document.hidden)AC.resume()}catch(e){}
  try{if(navigator.wakeLock&&!window._wl)navigator.wakeLock.request("screen").then(l=>{window._wl=l;l.addEventListener("release",()=>{window._wl=null})}).catch(()=>{})}catch(e){}}
 /* nivel de la música = un solo estado: botón de sonido, pregunta en pantalla (DUCK), voz hablando, respiro y pestaña oculta */
-function musLevel(){return SND<2||RESP||HIDE?0:AUD.mus*(DUCK?.3:1)*(SAYING?.4:1)}
-function sndApply(tc){if(MG&&AC){const t=AC.currentTime;MG.gain.setTargetAtTime(musLevel(),t,tc||.12);FG.gain.setTargetAtTime(SND>=1?AUD.fx:0,t,.02)}const b=$("#bSnd");if(b){b.textContent=["🔇","🔉","🔊"][SND];b.title=["Sonido apagado","Solo efectos (sin música)","Música y efectos"][SND]}}
+/* la alarma manda: mientras suena, música en 0 y efectos a 1/4 */
+const almOn=()=>{try{return !!ALM.on}catch(e){return false}};
+function musLevel(){return SND<2||RESP||HIDE||almOn()?0:AUD.mus*(DUCK?.3:1)*(SAYING?.4:1)}
+function fxLevel(){return SND>=1?AUD.fx*(almOn()?.25:1):0}
+function sndApply(tc){if(MG&&AC){const t=AC.currentTime;MG.gain.setTargetAtTime(musLevel(),t,tc||.12);FG.gain.setTargetAtTime(fxLevel(),t,.02)}const b=$("#bSnd");if(b){b.textContent=["🔇","🔉","🔊"][SND];b.title=["Sonido apagado","Solo efectos (sin música)","Música y efectos"][SND]}}
 $("#bSnd").onclick=()=>{unlockAudio();SND=(SND+2)%3;try{localStorage.setItem("rm_snd",SND)}catch(e){}sndApply();const t=document.createElement("div");t.className="toast";t.textContent=["🔇 Sonido apagado","🔉 Solo efectos","🔊 Música y efectos"][SND];document.body.appendChild(t);setTimeout(()=>t.remove(),1400);if(SND)sfx.tick()};sndApply();
 /* pestaña oculta: con el modo narcolepsia el audio NO se suspende (la alarma debe oírse con la pantalla apagada); solo se calla la música */
-document.addEventListener("visibilitychange",()=>{try{if(!AC)return;HIDE=document.hidden?1:0;if(!document.hidden){AC.resume();sndApply();if(ALM.on)alarmPump()}else if(NARCO()&&ALMODO()==="fondo"){sndApply(.05);if(ALM.on)alarmPump()}else{if(ALM.on||alertOn)alarmaOff();clearTimeout(idleT);AC.suspend()}}catch(e){}});
+document.addEventListener("visibilitychange",()=>{try{if(!AC)return;HIDE=document.hidden?1:0;if(!document.hidden){AC.resume();sndApply();if(ALM.on)alarmPump();else if(userT&&!alertOn)poke()}else if(NARCO()&&ALMODO()==="fondo"){sndApply(.05);if(ALM.on)alarmPump()}else{if(ALM.on||alertOn)alarmaOff();clearTimeout(idleT);AC.suspend()}}catch(e){}});
 /* tono con envolvente (ataque de 4 ms: sin clics); f2 = barrido; bus "A" = alarma, o un nodo de ganancia */
 function osc(t){const o=AC.createOscillator();if(t[0]==="p"){if(PW.ctx!==AC)PW={ctx:AC,p12:pulseWave(AC,.125),p25:pulseWave(AC,.25)};o.setPeriodicWave(PW[t]||PW.p25)}else o.type=t;return o}
 function outBus(b){return b==="A"?(AG&&AG.context===AC?AG:AC.destination):b&&b.connect?b:FG}
@@ -369,8 +377,8 @@ const sfx={ok(){const n=Date.now();if(n-OKT>90000)OKR=0;OKT=n;const m=st2(Math.m
  heal(){arpT([523,659,784,1047,1319],.07,"sine",.09,.2)},
  faint(){tone(700,.5,"square",.07,0,90)},
  item(){arpT([988,1319],.08,"square",.06,.12)},
- tick(){tone(1800,.02,"triangle",.025)},
- conf(){tone(1175,.03,"p25",.025);tone(1568,.05,"p25",.025,.035)},
+ tick(){tone(1500,.025,"triangle",AUD.tick)},
+ conf(){tone(1175,.035,"p25",AUD.conf);tone(1568,.06,"p25",AUD.conf,.04)},
  /* cuenta regresiva del DESPERTADOR: sube de tono y acelera (1, 2 y 4 golpes por segundo) */
  count(left){const n=left>3?1:left>1?2:4,f=660*st2((6-Math.max(0,left))*2);for(let i=0;i<n;i++)tone(f*st2(i),.05,"p25",.07,i*.9/n)},
  power(kind,type){(POW[type]||POW.Molecular)();if(kind==="foe")tone(90,.25,"p25",.05,.15,60)}};
@@ -398,18 +406,32 @@ const TR={
   {w:"p12",v:0.028,s:AABA(arp(["D4 F4 A4","D4 G4 B4","D4 F4 A4","C4 E4 G4"],16,1),arp(["Bb3 D4 F4","C4 E4 G4","A3 C4 E4","A3 C#4 E4"],16,1))},{d:1,v:.35,s:rep("k/3 k/1 h/2 h/2 s/4 h/2 h/2",4)}]},
  walk3:{bpm:104,ch:[{w:"p25",v:0.068,vib:1,s:AABA("A5/6 C6/2 B5/4 A5/4 | G5/6 B5/2 D6/8 | C6/4 A5/4 F5/4 A5/4 | G5/12 ./4","F5/4 A5/4 D6/8 | D6/4 C6/4 Bb5/4 F5/4 | G5/6 Bb5/2 D6/4 C6/4 | E5/4 G5/4 C6/8")},
   {w:"bass",v:0.093,s:AABA(bas(["F2","G2","F2","C3"],"R/8 R^/4 R/4"),bas(["D3","Bb2","G2","C3"],"R/8 R^/4 R/4"))},{w:"triangle",v:0.054,s:AABA(arp(["F4 A4 C5","G4 B4 D5","F4 A4 C5","E4 G4 C5"],16,2),arp(["D4 F4 A4","Bb3 D4 F4","G3 Bb3 D4","E4 G4 C5"],16,2))},{d:1,v:.3,s:rep("k/8 h/4 h/4",4)}]},
- wild:{bpm:150,ch:[{w:"p25",v:0.075,s:AB("A5/2 E5/2 A5/2 C6/2 B5/2 A5/2 G#5/4 | G5/2 B5/2 D6/4 C6/2 B5/2 G5/4 | C6/2 B5/2 A5/2 G5/2 F5/4 A5/4 | E5/2 G#5/2 B5/2 E6/2 D6/4 B5/4","F5/2 A5/2 D6/2 F6/2 E6/2 D6/2 A5/4 | G#5/2 B5/2 E6/2 G#6/2 F6/4 E6/4 | E6/2 C6/2 A5/2 C6/2 E6/2 A6/2 G6/4 | F6/2 E6/2 D6/2 B5/2 G#5/4 E5/4")},
-  {w:"bass",v:0.102,s:AB(bas(["A2","G2","F2","E2"],rep("R/1 R^/1",8)),bas(["D2","E2","A2","E2"],rep("R/1 R^/1",8)))},{w:"p12",v:0.028,s:AB(arp(["A4 C5 E5","G4 B4 D5","F4 A4 C5","E4 G#4 B4"],16,1),arp(["D4 F4 A4","E4 G#4 B4","A4 C5 E5","E4 G#4 B4"],16,1))},{d:1,v:.5,s:rep("k/2 h/2 s/2 h/2",8)}]},
- trainer:{bpm:162,ch:[{w:"p25",v:0.075,s:AB("E5/2 G5/2 B5/2 E6/2 D6/2 B5/2 G5/2 B5/2 | C#6/4 E6/4 D6/2 C#6/2 A5/4 | D6/2 F#6/2 G6/4 F#6/2 D6/2 B5/4 | A5/2 C#6/2 E6/4 F#6/8","G6/2 E6/2 C6/2 E6/2 G6/4 E6/4 | F#6/2 D6/2 A5/2 D6/2 F#6/4 A6/4 | D#6/4 F#6/4 A6/4 F#6/4 | D#6/4 B5/4 F#5/8")},
-  {w:"bass",v:0.102,s:AB(bas(["E2","A2","E2","A2"],"R/2 R/1 R^/1 ./1 R/1 R^/2 R/2 R^/1 R/1 ./2 R^/2"),bas(["C2","D2","B1","B1"],"R/2 R/1 R^/1 ./1 R/1 R^/2 R/2 R^/1 R/1 ./2 R^/2"))},
-  {w:"p12",v:0.028,s:AB(arp(["E4 G4 B4","A4 C#5 E5","E4 G4 B4","A4 C#5 E5"],16,1),arp(["C4 E4 G4","D4 F#4 A4","B3 D#4 F#4 A4","B3 D#4 F#4 A4"],16,1))},{d:1,v:.55,s:rep("k/2 h/1 h/1 s/2 h/2",8)}]},
+ /* tres caminatas más (folk mixolidio, vals menor, lidio brillante) para que ninguna región repita la misma en más de 2 */
+ walk4:{bpm:122,ch:[{w:"p25",v:0.068,vib:1,s:AABA("D5/2 F#5/2 A5/4 B5/2 A5/2 F#5/4 | G5/2 E5/2 C5/4 E5/2 G5/2 C6/4 | B5/3 A5/1 G5/2 B5/2 D6/4 B5/4 | A5/2 F#5/2 E5/2 F#5/2 D5/8","F#5/4 B5/4 D6/4 C#6/2 B5/2 | D6/6 B5/2 G5/4 B5/4 | C#6/2 E6/2 A6/4 G6/2 E6/2 C#6/4 | E6/4 C#6/4 A5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["D3","C3","G2","D3"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"),bas(["B2","G2","A2","A2"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"))},
+  {w:"p12",v:0.028,s:AABA(arp(["D4 F#4 A4","C4 E4 G4","G4 B4 D5","D4 F#4 A4"],16,2),arp(["B3 D4 F#4","G3 B3 D4","A3 C#4 E4","A3 C#4 E4"],16,2))},{d:1,v:.35,s:rep("k/4 h/2 h/2 s/4 h/2 h/2",4)}]},
+ walk5:{bpm:100,ch:[{w:"p25",v:0.068,vib:1,s:AABA("E5/4 G5/4 B5/6 A5/2 | G5/4 E5/4 C5/8 | A5/4 C6/4 E6/4 D6/2 C6/2 | B5/6 A5/2 F#5/4 D#5/4","D6/4 B5/4 G5/4 B5/4 | A5/4 F#5/4 D6/8 | E6/4 D6/2 C6/2 B5/4 A5/4 | F#5/4 A5/4 B5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["E2","C3","A2","B2"],"R/6 R^/2 R/4 R^/4"),bas(["G2","D3","C3","B2"],"R/6 R^/2 R/4 R^/4"))},
+  {w:"triangle",v:0.054,s:AABA(arp(["E4 G4 B4","C4 E4 G4","A3 C4 E4","B3 D#4 F#4"],16,2),arp(["G3 B3 D4","D4 F#4 A4","C4 E4 G4","B3 D#4 F#4"],16,2))},{d:1,v:.3,s:rep("k/6 h/2 s/4 h/4",4)}]},
+ walk6:{bpm:126,ch:[{w:"p25",v:0.068,vib:1,s:AABA("A5/2 C6/2 B5/2 C6/2 A5/4 F5/4 | B5/2 D6/2 C#6/2 D6/2 B5/4 G5/4 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | A5/4 E5/4 A5/2 B5/2 C6/4","F5/2 A5/2 D6/4 C6/2 A5/2 F5/4 | G5/2 B5/2 D6/4 F6/4 D6/4 | E6/4 G6/4 E6/2 D6/2 C6/4 | G5/4 E5/4 C5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["F2","G2","E2","A2"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"),bas(["D3","G2","C3","C3"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"))},
+  {w:"p12",v:0.028,s:AABA(arp(["F4 A4 C5 E5","G4 B4 D5","E4 G4 B4","A4 C5 E5"],16,1),arp(["D4 F4 A4","G4 B4 D5 F5","C4 E4 G4","C4 E4 G4"],16,1))},{d:1,v:.35,s:rep("k/2 h/2 s/2 h/1 k/1 k/2 h/2 s/2 h/2",4)}]},
+ wild:{bpm:150,ch:[{w:"p25",v:0.075,s:AABA("A5/2 E5/2 A5/2 C6/2 B5/2 A5/2 G#5/4 | G5/2 B5/2 D6/4 C6/2 B5/2 G5/4 | C6/2 B5/2 A5/2 G5/2 F5/4 A5/4 | E5/2 G#5/2 B5/2 E6/2 D6/4 B5/4","F5/2 A5/2 D6/2 F6/2 E6/2 D6/2 A5/4 | G#5/2 B5/2 E6/2 G#6/2 F6/4 E6/4 | E6/2 C6/2 A5/2 C6/2 E6/2 A6/2 G6/4 | F6/2 E6/2 D6/2 B5/2 G#5/4 E5/4")},
+  {w:"bass",v:0.102,s:AABA(bas(["A2","G2","F2","E2"],rep("R/1 R^/1",8)),bas(["D2","E2","A2","E2"],rep("R/1 R^/1",8)))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5","G4 B4 D5","F4 A4 C5","E4 G#4 B4"],16,1),arp(["D4 F4 A4","E4 G#4 B4","A4 C5 E5","E4 G#4 B4"],16,1))},{d:1,v:.5,s:rep("k/2 h/2 s/2 h/2",8)}]},
+ trainer:{bpm:156,ch:[{w:"p25",v:0.075,s:AABA("E5/2 G5/2 B5/2 E6/2 D6/2 B5/2 G5/2 B5/2 | C#6/4 E6/4 D6/2 C#6/2 A5/4 | D6/2 F#6/2 G6/4 F#6/2 D6/2 B5/4 | A5/2 C#6/2 E6/4 F#6/8","G6/2 E6/2 C6/2 E6/2 G6/4 E6/4 | F#6/2 D6/2 A5/2 D6/2 F#6/4 A6/4 | D#6/4 F#6/4 A6/4 F#6/4 | D#6/4 B5/4 F#5/8")},
+  {w:"bass",v:0.102,s:AABA(bas(["E2","A2","E2","A2"],"R/2 R/1 R^/1 ./1 R/1 R^/2 R/2 R^/1 R/1 ./2 R^/2"),bas(["C2","D2","B1","B1"],"R/2 R/1 R^/1 ./1 R/1 R^/2 R/2 R^/1 R/1 ./2 R^/2"))},
+  {w:"p12",v:0.028,s:AABA(arp(["E4 G4 B4","A4 C#5 E5","E4 G4 B4","A4 C#5 E5"],16,1),arp(["C4 E4 G4","D4 F#4 A4","B3 D#4 F#4 A4","B3 D#4 F#4 A4"],16,1))},{d:1,v:.55,s:rep("k/2 h/1 h/1 s/2 h/2",8)}]},
  /* jefe: frigio (re–mi bemol) con ostinato; la fase 3 usa otro material (bajo cromático y disminuidos) */
- boss:{bpm:138,ch:[{w:"p25",v:0.075,vib:1,s:AB("D5/4 F5/2 A5/2 D6/6 C6/2 | Eb6/4 D6/2 Bb5/2 G5/4 Eb5/4 | F5/2 A5/2 D6/4 Eb6/2 D6/2 A5/4 | G5/2 Bb5/2 Eb6/4 D6/8","C6/4 Eb6/4 G6/4 F6/2 Eb6/2 | D6/4 F6/4 Bb5/8 | G5/2 Bb5/2 Eb6/2 G6/2 F6/4 Eb6/4 | C#6/4 E6/4 A6/8")},
-  {w:"bass",v:0.111,s:AB(rep(rep("D2/1 D3/1 D2/1 D3/1 Eb2/1 Eb3/1 D2/1 D3/1",2)+" "+rep("Eb2/1 Eb3/1 Eb2/1 Eb3/1 D2/1 D3/1 Eb2/1 Eb3/1",2),2),bas(["C2","Bb1","Eb2","A1"],rep("R/1 R^/1",8)))},
-  {w:"p12",v:0.031,s:AB(arp(["D4 F4 A4 D5","Eb4 G4 Bb4 Eb5","D4 F4 A4 D5","Eb4 G4 Bb4 Eb5"],16,1),arp(["C4 Eb4 G4 C5","Bb3 D4 F4 Bb4","Eb4 G4 Bb4 Eb5","A3 C#4 E4 A4"],16,1))},{d:1,v:.7,s:rep("k/2 h/1 h/1 s/2 h/1 k/1 k/2 h/2 s/2 h/2",4)}]},
- boss3:{bpm:168,ch:[{w:"p25",v:0.075,s:AB("D6/1 A5/1 F5/1 A5/1 D6/1 A5/1 F5/1 A5/1 D6/2 E6/2 F6/4 | Eb6/1 Bb5/1 G5/1 Bb5/1 Eb6/1 Bb5/1 G5/1 Bb5/1 Eb6/2 F6/2 G6/4 | E6/1 Bb5/1 G5/1 Bb5/1 E6/1 Bb5/1 G5/1 Bb5/1 E6/2 G6/2 Bb6/4 | A6/4 G6/2 F6/2 E6/4 C6/4","F6/2 D6/2 Bb5/2 D6/2 F6/4 D6/4 | G6/2 E6/2 C#6/2 E6/2 G6/4 Bb6/4 | A6/4 F6/4 D6/4 F6/4 | E6/2 C#6/2 A5/2 C#6/2 E6/4 A5/4")},
-  {w:"bass",v:0.111,s:AB(bas(["D2","Eb2","E2","F2"],rep("R/1 R/1 R^/1 R/1",4)),bas(["Bb1","C#2","D2","A1"],rep("R/1 R/1 R^/1 R/1",4)))},
-  {w:"p12",v:0.031,s:AB(arp(["D4 F4 A4","Eb4 G4 Bb4","E4 G4 Bb4","F4 A4 C5"],16,1),arp(["Bb3 D4 F4","C#4 E4 G4 Bb4","D4 F4 A4","A3 C#4 E4 G4"],16,1))},{d:1,v:.7,s:rep("k/1 h/1 s/1 h/1 k/1 k/1 s/1 h/1",8)}]},
+ boss:{bpm:138,ch:[{w:"p25",v:0.075,vib:1,s:AABA("D5/4 F5/2 A5/2 D6/6 C6/2 | Eb6/4 D6/2 Bb5/2 G5/4 Eb5/4 | F5/2 A5/2 D6/4 Eb6/2 D6/2 A5/4 | G5/2 Bb5/2 Eb6/4 D6/8","C6/4 Eb6/4 G6/4 F6/2 Eb6/2 | D6/4 F6/4 Bb5/8 | G5/2 Bb5/2 Eb6/2 G6/2 F6/4 Eb6/4 | C#6/4 E6/4 A6/8")},
+  {w:"bass",v:0.111,s:AABA(rep(rep("D2/1 D3/1 D2/1 D3/1 Eb2/1 Eb3/1 D2/1 D3/1",2)+" "+rep("Eb2/1 Eb3/1 Eb2/1 Eb3/1 D2/1 D3/1 Eb2/1 Eb3/1",2),2),bas(["C2","Bb1","Eb2","A1"],rep("R/1 R^/1",8)))},
+  {w:"p12",v:0.031,s:AABA(arp(["D4 F4 A4 D5","Eb4 G4 Bb4 Eb5","D4 F4 A4 D5","Eb4 G4 Bb4 Eb5"],16,1),arp(["C4 Eb4 G4 C5","Bb3 D4 F4 Bb4","Eb4 G4 Bb4 Eb5","A3 C#4 E4 A4"],16,1))},{d:1,v:.7,s:rep("k/2 h/1 h/1 s/2 h/1 k/1 k/2 h/2 s/2 h/2",4)}]},
+ /* fase 2: otro material (sol menor armónico, síncopas y bajo de 3+3+2) */
+ boss2:{bpm:144,ch:[{w:"p25",v:0.075,vib:1,s:AABA("G5/3 Bb5/3 D6/2 C6/2 Bb5/2 A5/4 | G5/2 Eb6/4 D6/2 C6/2 Bb5/2 G5/4 | C6/3 Eb6/3 G6/2 F6/2 Eb6/2 D6/2 C6/2 | D6/2 C6/2 Bb5/2 A5/2 F#5/4 D5/4","F6/4 D6/2 Bb5/2 F5/4 Bb5/4 | A5/2 C6/2 F6/4 E6/2 C6/2 A5/4 | G5/2 Bb5/2 Eb6/2 G6/2 F6/2 Eb6/2 D6/4 | F#6/4 A6/4 D6/8")},
+  {w:"bass",v:0.111,s:AABA(bas(["G2","Eb2","C2","D2"],"R/3 R^/3 R/2 R/3 R^/3 R/2"),bas(["Bb1","F2","Eb2","D2"],"R/3 R^/3 R/2 R/3 R^/3 R/2"))},
+  {w:"p12",v:0.031,s:AABA(arp(["G4 Bb4 D5","Eb4 G4 Bb4","C4 Eb4 G4","D4 F#4 A4"],16,1),arp(["Bb3 D4 F4","F4 A4 C5","Eb4 G4 Bb4","D4 F#4 A4"],16,1))},{d:1,v:.7,s:rep("k/3 k/3 s/2 k/2 h/2 s/4",4)}]},
+ boss3:{bpm:168,ch:[{w:"p25",v:0.075,s:AABA("D6/1 A5/1 F5/1 A5/1 D6/1 A5/1 F5/1 A5/1 D6/2 E6/2 F6/4 | Eb6/1 Bb5/1 G5/1 Bb5/1 Eb6/1 Bb5/1 G5/1 Bb5/1 Eb6/2 F6/2 G6/4 | E6/1 Bb5/1 G5/1 Bb5/1 E6/1 Bb5/1 G5/1 Bb5/1 E6/2 G6/2 Bb6/4 | A6/4 G6/2 F6/2 E6/4 C6/4","F6/2 D6/2 Bb5/2 D6/2 F6/4 D6/4 | G6/2 E6/2 C#6/2 E6/2 G6/4 Bb6/4 | A6/4 F6/4 D6/4 F6/4 | E6/2 C#6/2 A5/2 C#6/2 E6/4 A5/4")},
+  {w:"bass",v:0.111,s:AABA(bas(["D2","Eb2","E2","F2"],rep("R/1 R/1 R^/1 R/1",4)),bas(["Bb1","C#2","D2","A1"],rep("R/1 R/1 R^/1 R/1",4)))},
+  {w:"p12",v:0.031,s:AABA(arp(["D4 F4 A4","Eb4 G4 Bb4","E4 G4 Bb4","F4 A4 C5"],16,1),arp(["Bb3 D4 F4","C#4 E4 G4 Bb4","D4 F4 A4","A3 C#4 E4 G4"],16,1))},{d:1,v:.7,s:rep("k/1 h/1 s/1 h/1 k/1 k/1 s/1 h/1",8)}]},
  /* fanfarrias: suenan una vez y se callan */
  victory:{bpm:132,once:1,ch:[{w:"p25",v:0.083,vib:1,s:"G5/1 C6/1 E6/1 G6/1 ./2 E6/2 G6/8 | F6/2 E6/2 D6/2 C6/2 D6/4 G5/4 | C6/2 E6/2 G6/2 C7/2 B6/2 G6/2 D6/4 | C7/12 ./4"},{w:"p12",v:0.042,s:"E5/8 C5/8 | A5/8 B5/8 | E5/8 F5/8 | E6/12 ./4"},
   {w:"bass",v:0.102,s:bas(["C3","F2","G2"],"R/2 R^/2 R/2 R^/2 R/2 R^/2 R/2 R^/2")+" C3/12 ./4"},{d:1,v:.4,s:rep("k/4 s/4 k/4 s/4",3)+" k/4 s/4 ./8"}]},
@@ -420,16 +442,21 @@ const TR={
   {w:"bass",v:0.093,s:AABA(bas(["A2","E2","F2","E2"],"R/8 R^/8"),bas(["D2","G2","C3","E2"],"R/8 R^/8"))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5 C5","E4 G4 B4 G4","F4 A4 C5 A4","E4 G#4 B4 G#4"],16,1),arp(["D4 F4 A4 F4","D4 G4 B4 G4","C4 E4 G4 E4","E4 G#4 B4 G#4"],16,1))},{d:1,v:.25,s:rep("k/8 h/8",4)}]},
  puzzle:{bpm:128,ch:[{w:"p25",v:0.068,s:AABA("E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 C6/4 | A5/2 C6/2 E6/2 C6/2 A5/4 ./4 | F5/2 A5/2 D6/2 A5/2 F5/2 A5/2 D6/4 | B5/2 D6/2 G6/4 F6/2 D6/2 B5/4","A5/4 C6/2 A5/2 F5/4 A5/4 | Ab5/4 C6/2 Ab5/2 F5/8 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | D6/2 B5/2 G5/2 B5/2 D6/2 F6/2 G6/4")},
   {w:"bass",v:0.093,s:AABA(bas(["C3","A2","D3","G2"],rep("R/2 R^/2",4)),bas(["F2","F2","E2","G2"],rep("R/2 R^/2",4)))},{w:"p12",v:0.022,s:AABA(arp(["C5 E5 G5","A4 C5 E5","D5 F5 A5","G4 B4 D5"],16,1),arp(["F4 A4 C5","F4 Ab4 C5","E4 G4 B4","G4 B4 D5"],16,1))},{d:1,v:.4,s:rep("k/2 h/2 s/2 h/2",8)}]}};
+/* peso de combate en el teléfono (bocina sin graves): bajo más suave, arpegio más alto, melodía doblada una octava abajo en pulso, tarola aguda */
+const PESO=(t,o)=>{const [m,b,a,d]=t.ch;b.v*=o.b;a.v*=o.a;d.sn=1;t.ch.push({w:"p25",v:m.v*o.d,o:-12,s:m.s});return t};
+["wild","trainer"].forEach(k=>PESO(TR[k],AUD.peso));["boss","boss2","boss3"].forEach(k=>PESO(TR[k],AUD.pesoJ));
 Object.values(TR).forEach(t=>{t.ch.forEach(c=>c.p=parseCh(c.s));t.len=Math.max(...t.ch.map(c=>c.p.len))});
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0};
-const COMBAT={wild:1,trainer:1,boss:1,boss3:1};
+const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
 /* cambio de pista: la anterior se apaga en 150 ms y la nueva entra en 250 ms; al entrar a combate, un remate de "encuentro" de 0.6 s */
-function music(name,o={}){const key=name+"|"+(o.bpm||"")+"|"+(o.tp||0);if(MUS.key===key)return;const prev=MUS.name;MUS.key=key;MUS.name=name;MUS.tr=TR[name]||null;MUS.bpm=o.bpm||(MUS.tr?MUS.tr.bpm:120);MUS.tp=Math.max(-3,Math.min(3,o.tp||0));MUS.step=0;
+function music(name,o={}){const key=name+"|"+(o.bpm||"")+"|"+(o.tp||0)+"|"+(o.var||"");if(MUS.key===key)return;const prev=MUS.name;MUS.key=key;MUS.name=name;MUS.tr=o.tr||TR[name]||null;MUS.bpm=o.bpm||(MUS.tr?MUS.tr.bpm:120);MUS.tp=Math.max(-3,Math.min(3,o.tp||0));MUS.step=0;
  if(!AC||!MG){MUS.next=0;MUS.g=null;return}
  const t=AC.currentTime;if(MUS.g){const g=MUS.g;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.15)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},600)}
- let st=t+.1;if(COMBAT[name]&&!COMBAT[prev]&&SND>=2&&!HIDE){sting(st);st+=.6}
+ let st=t+.1;if(COMBAT[name]&&!COMBAT[prev]&&SND>=2&&!HIDE){sting(st);st+=STINGD}
  const g=MUS.g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(1,st+.25);g.connect(MG);MUS.next=st}
-function sting(w,out){const g=out||MG;["E4","G4","A#4","C#5","E5","G5","A#5","C#6"].forEach((n,i)=>toneAt(w+i*.05,hz(n),.07,"p25",.1,0,g));toneAt(w+.42,hz("A5"),.18,"p25",.11,0,g);toneAt(w+.42,hz("E6"),.18,"p12",.08,0,g);toneAt(w+.42,hz("A2"),.18,"triangle",.14,0,g);noise(.4,.08,0,400,"bandpass",4000,{t:w,g})}
+/* remate de encuentro: escalera disminuida + golpe final; la pista entra cuando el golpe termina (STINGD) */
+const STINGD=.76;
+function sting(w,out){const g=out||MG,k=AUD.sting;["E4","G4","A#4","C#5","E5","G5","A#5","C#6"].forEach((n,i)=>toneAt(w+i*.05,hz(n),.1,"p25",.1*k,0,g));toneAt(w+.42,hz("A5"),.28,"p25",.11*k,0,g);toneAt(w+.42,hz("E6"),.28,"p12",.08*k,0,g);toneAt(w+.42,hz("A2"),.28,"triangle",.14*k,0,g);noise(.4,.08*k,0,400,"bandpass",4000,{t:w,g})}
 function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>RESP){RESP=0;sndApply(1.5)}
  if(!MUS.tr||SND<2||HIDE)return;if(!MUS.g){MUS.g=AC.createGain();MUS.g.connect(MG)}
  /* respiro contra la fatiga: cada ~20 min de música, 25 s de silencio (no en combate ni con pregunta en pantalla) */
@@ -438,8 +465,8 @@ function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>R
  while(MUS.next<AC.currentTime+.15){const st=MUS.step;if(MUS.tr.once&&st>=MUS.tr.len){MUS.tr=null;return}MUS.tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,MUS.next))});MUS.step++;MUS.next+=sp}}
 function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);const bus={t:w,g:out};
  if(c.d){if(n==="k"){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(180,w);o.frequency.exponentialRampToValueAtTime(45,w+.11);g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.3*c.v,w+.003);g.gain.exponentialRampToValueAtTime(.0001,w+.16);o.connect(g);g.connect(out);o.start(w);o.stop(w+.18);noise(.02,.2*c.v,0,3200,"bandpass",0,bus)}
-  else if(n==="s"){noise(.11,.2*c.v,0,1800,"bandpass",0,bus);toneAt(w,220,.06,"triangle",.12*c.v,150,out)}else noise(.035,.08*c.v,0,7000,"highpass",0,bus);return}
- const f=440*Math.pow(2,(midi(n)+MUS.tp-69)/12),g=AC.createGain(),end=w+Math.max(dur,.03),os=[];
+  else if(n==="s"){if(c.sn){noise(.1,.24*c.v,0,3800,"bandpass",0,bus);toneAt(w,330,.05,"triangle",.1*c.v,240,out)}else{noise(.11,.2*c.v,0,1800,"bandpass",0,bus);toneAt(w,220,.06,"triangle",.12*c.v,150,out)}}else noise(.035,.08*c.v,0,7000,"highpass",0,bus);return}
+ const f=440*Math.pow(2,(midi(n)+MUS.tp+(c.o||0)-69)/12),g=AC.createGain(),end=w+Math.max(dur,.03),os=[];
  if(c.w==="bass"){const a=osc("triangle"),b=osc("p25"),bg=AC.createGain();bg.gain.value=.32;a.connect(g);b.connect(bg);bg.connect(g);os.push(a,b)}else{const a=osc(c.w);a.connect(g);os.push(a)}
  os.forEach(o=>o.frequency.setValueAtTime(f,w));
  if(c.vib&&dur>.25){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,w+.15);lg.gain.linearRampToValueAtTime(f*.012,w+.3);l.connect(lg);os.forEach(o=>lg.connect(o.frequency));l.start(w);l.stop(end)}
@@ -448,46 +475,75 @@ function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);
 function WIDE(){try{return matchMedia("(min-width:1000px)").matches}catch(e){return false}}
 function duck(on){document.body.classList.toggle("quiz",!!on);QSTRIP=!!on&&MODE==="battle"&&!!BAT&&!WIDE();document.body.classList.toggle("qbat",QSTRIP);DUCK=on?1:0;try{sndApply(.25)}catch(e){}}
 /* cada región elige su caminata, transposición (±3 semitonos) y tempo en data/regiones.json → "musica"; el motor no conoce regiones */
-function walkMusic(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;const p=TR[m.pista]&&/^walk/.test(m.pista)?m.pista:"walk";music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm})}
+/* identidad de región sin tocar la pista: "lead" = timbre de la melodía, "bajo" = timbre del bajo, "ritmo" = patrón de batería (nombre o notación k/s/h) */
+const LEADS={p12:1,p25:1,triangle:1,sawtooth:1,square:1},BAJOS={bass:1,triangle:1,p25:1,p12:1};
+const RITMOS={marcha:"k/4 s/4 k/2 k/2 s/4",vals:"k/6 h/2 s/4 h/4",shuffle:"k/3 h/1 s/3 h/1 k/3 h/1 s/4",suave:"k/8 h/8",galope:"k/2 h/1 h/1 s/2 h/1 h/1 k/2 h/1 h/1 s/2 h/2",bossa:"k/3 h/3 s/2 k/2 h/2 s/2 h/2"};
+function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo)return null;const c=Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
+ if(LEADS[m.lead])c.ch[0].w=m.lead;const b=c.ch.find(x=>x.w==="bass")||c.ch[1];if(b&&BAJOS[m.bajo])b.w=m.bajo;
+ const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=parseCh(s)}}return c}
+function walkMusic(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;const p=TR[m.pista]&&/^walk/.test(m.pista)?m.pista:"walk";const v=walkVar(p,m);
+ music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
 /* ================= voz, vibración, alerta ================= */
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 /* voz: es-MX → es-US → cualquier es-*; velocidad y lectura de opciones en 💾 PARTIDA; la música baja mientras habla; tono según el personaje */
 let VOZ=null,SAYU=null;function vozPick(){try{const vs=speechSynthesis.getVoices()||[],by=re=>vs.find(v=>re.test(String(v.lang||"").replace("_","-")));VOZ=by(/^es-MX/i)||by(/^es-US/i)||by(/^es(-|$)/i)||null}catch(e){}}
 try{vozPick();speechSynthesis.addEventListener?speechSynthesis.addEventListener("voiceschanged",vozPick):(speechSynthesis.onvoiceschanged=vozPick)}catch(e){}
 function vozCfg(){let r=1.05,o=true;try{r=+localStorage.getItem("rm_vrate")||1.05;o=localStorage.getItem("rm_vopc")!=="0"}catch(e){}return{r:Math.max(.9,Math.min(1.4,r)),o}}
-function say(t,who){if(!S.voice||!t)return;try{speechSynthesis.cancel();if(!VOZ)vozPick();const u=new SpeechSynthesisUtterance(String(t));SAYU=u;u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=vozCfg().r;
+let SAYT=null;function say(t,who){if(!S.voice||!t)return;SAYT=[t,who];if(almOn()){ALM.voz=SAYT;return}try{speechSynthesis.cancel();if(!VOZ)vozPick();const u=new SpeechSynthesisUtterance(String(t));SAYU=u;u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=vozCfg().r;
  let h=0;if(who&&who!=="Tú")for(const ch of String(who))h=(h*31+ch.charCodeAt(0))|0;u.pitch=h?.85+(Math.abs(h)%7)*.05:1;
  u.onstart=()=>{if(SAYU===u){SAYING=1;sndApply(.1)}};u.onend=u.onerror=()=>{if(SAYU===u){SAYING=0;sndApply(.4)}};speechSynthesis.speak(u)}catch(e){}}
+/* retroalimentación en voz: encabezado + lo visible, máximo 40 palabras de contenido (regla 4) */
+function sayFb(head,vis){if(!S.voice)return;const w=String(vis||"").replace(/\s+/g," ").trim().split(" ").filter(Boolean);say(head+(w.length?" "+w.slice(0,40).join(" "):""))}
 function sayQ(q,opts){if(!S.voice||!q)return;let t=q.enunciado||"";if(opts&&vozCfg().o)t+=". "+Object.entries(opts).map(([k,v])=>"Opción "+k+": "+v).join(". ");say(t)}
-$("#bVoz").onclick=()=>{S.voice=!S.voice;save();$("#bVoz").textContent=S.voice?"VOZ ✓":"VOZ";if(!S.voice)try{speechSynthesis.cancel();SAYING=0;sndApply()}catch(e){}};$("#bVoz").textContent=S.voice?"VOZ ✓":"VOZ";
+const repV=()=>{const b=$("#bRep");if(b)b.hidden=!S.voice};$("#bRep").onclick=()=>{unlockAudio();if(SAYT)say(SAYT[0],SAYT[1])};
+$("#bVoz").onclick=()=>{S.voice=!S.voice;save();$("#bVoz").textContent=S.voice?"VOZ ✓":"VOZ";repV();if(!S.voice)try{speechSynthesis.cancel();SAYING=0;sndApply()}catch(e){}};$("#bVoz").textContent=S.voice?"VOZ ✓":"VOZ";repV();
 /* alarma de inactividad: bus propio y 3 fases que escalan. 0–5 s campana suave; 5–15 s 1200/900 Hz en pulso 25 % con volumen creciente;
    >15 s ráfagas de 3 notas de 2.5–3.2 kHz cada ~400 ms + vibración fuerte. Intervalos con ±80 ms al azar (el cerebro no se habitúa).
    Se programa por adelantado en el reloj de audio: con la pestaña oculta los temporizadores se frenan, así que se agenda ~70 s. */
 const ALM={on:0,t0:0,next:0,g:null,iv:0,vt:0};
+/* tono de alarma: ataque 5 ms, meseta (o caída lenta de campana, dc) y final lineal de 30 ms; sin clics y con más energía que toneAt */
+function almT(w,f,d,t,v,g,dc){try{const o=osc(t),a=AC.createGain();o.frequency.setValueAtTime(f,w);a.gain.value=0;a.gain.setValueAtTime(0,w);a.gain.linearRampToValueAtTime(v,w+.005);
+ if(dc)a.gain.setTargetAtTime(v*.3,w+.005,dc);a.gain.setValueAtTime(dc?v*.3:v,w+d-.03);a.gain.linearRampToValueAtTime(0,w+d);o.connect(a);a.connect(outBus(g));o.start(w);o.stop(w+d+.02)}catch(e){}}
 function alarmEv(w,e,g){const j=(Math.random()*2-1)*.08;
- if(e<5){const v=.08+.03*e;[[1319,1],[2637,.3],[3956,.1]].forEach(([f,m])=>toneAt(w,f,1,"sine",v*m,0,g));return 1.2+j}
- if(e<15){const v=.35+.37*(e-5)/10;toneAt(w,1200,.15,"p25",v,0,g);toneAt(w+.18,900,.15,"p25",v,0,g);return .7+j}
- [2500,2850,3200].forEach((f,i)=>toneAt(w+i*.11,f,.09,"p25",.75,0,g));return .4+j}
-function alarmPump(){if(!ALM.on||!AC)return;const now=AC.currentTime,ahead=document.hidden?70:1.5;if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.next-ALM.t0,ALM.g);
+ if(e<5){const v=AUD.al1*(1+.06*e);[[1319,1],[2637,.35],[3956,.12]].forEach(([f,m])=>almT(w,f,1,"sine",v*m,g,.35));return 1.2+j}
+ if(e<15){const v=AUD.al2*(1+.3*(e-5)/10);almT(w,1200,.26,"square",v,g);almT(w+.31,900,.26,"square",v,g);return .7+j}
+ [2500,2850,3200].forEach((f,i)=>almT(w+i*.11,f,.1,"square",AUD.al3,g));return .4+j}
+function alarmPump(){if(!ALM.on||!AC)return;const now=AC.currentTime,ahead=document.hidden?70:1.5;if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.soft?0:ALM.next-ALM.t0,ALM.g);
  const e=now-ALM.t0,n=Date.now();if(n-ALM.vt>=(e<15?700:400)-20){ALM.vt=n;vib(e<15?[200,100,200]:[300,60,300,60,300])}}
 /* modo de alarma (rm_almodo): normal = suena solo con el juego en pantalla (si te vas a otra cosa, se apaga y no cuenta);
    discreta = sin sonido, solo vibración y destello (reuniones, casa, lugares en silencio); fondo = también suena con la pantalla oculta o apagada */
 const ALMODOS={normal:"🔊 NORMAL",discreta:"📳 DISCRETA",fondo:"🌙 TAMBIÉN EN SEGUNDO PLANO"};
-const ALMODO=()=>{try{const v=localStorage.getItem("rm_almodo");return ALMODOS[v]?v:"normal"}catch(e){return"normal"}};
+/* ALMODO = modo efectivo: el de PARTIDA (ALMODO0), salvo que 🔇 lo haya pasado a DISCRETA temporalmente (rm_almq = expiración, 2 h) */
+const ALMODO0=()=>{try{const v=localStorage.getItem("rm_almodo");return ALMODOS[v]?v:"normal"}catch(e){return"normal"}};
+const ALMQH=()=>{try{const h=+localStorage.getItem("rm_almq")||0;if(h&&h<=Date.now())localStorage.removeItem("rm_almq");return h>Date.now()?h:0}catch(e){return 0}};
+const ALMODO=()=>ALMQH()?"discreta":ALMODO0();
+/* DISCRETA sin vibración (iPhone, computadora): en vez de silencio total, campana suave a volumen bajo */
+const almDiscG=()=>{try{return navigator.vibrate?0:AUD.alDisc}catch(e){return AUD.alDisc}};
 function alarmaOff(){alertOn=false;alertIv.forEach(clearInterval);alarmStop();const a=$("#alert");if(a)a.classList.remove("on");clearTimeout(idleT)}
-function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();if(ALMODO()==="discreta")ALM.g.gain.value=0;ALM.g.connect(outBus("A"));alarmPump();ALM.iv=setInterval(alarmPump,200)}
-function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.voz=SAYING&&SAYT?SAYT:null;try{SAYU=null;speechSynthesis.cancel()}catch(e){}SAYING=0;sndApply(.05);ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();ALM.soft=0;if(ALMODO()==="discreta"){ALM.g.gain.value=almDiscG();ALM.soft=1}ALM.g.connect(outBus("A"));alarmPump();ALM.iv=setInterval(alarmPump,200)}
+function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);if(ALMQ.iv)almqFin(0);sndApply(.6);if(ALM.voz){const v=ALM.voz;ALM.voz=null;setTimeout(()=>{if(!ALM.on)say(v[0],v[1])},900)}const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 let idleT=null,alertOn=false,tgtHits=0,alertIv=[];
 function idleLimit(){return (S.idle+Math.min(40,words(pn.innerText).length*.25))*1000}
 function poke(){unlockAudio();if(alertOn)return;clearTimeout(idleT);idleT=setTimeout(fireAlert,idleLimit())}
 /* la alarma solo se arma tras un toque real: abrir el juego y alejarse no cuenta como sueño */
 let userT=0;["pointerdown","keydown"].forEach(e=>addEventListener(e,ev=>{if(ev.isTrusted!==false)userT=Date.now();poke()},{passive:true}));
 function fireAlert(){if(!NARCO())return;if(document.hidden&&ALMODO()!=="fondo")return;if(!AC)return poke();if(!userT)return;const cuenta=MODE!=="title";if(G.siesta&&!G.siesta.ok&&Date.now()<G.siesta.hasta)return poke();alertOn=true;lastAlert=Date.now();S.alerts++;if(cuenta)G.alh=(G.alh||[]).concat(Date.now()).slice(-60);save();if(cuenta&&sleepy())setLow(20,"dos alertas en 10 min");tgtHits=0;$("#alert").classList.add("on");const t=$("#tgt");
- const mv=()=>{t.style.left=(10+Math.random()*(innerWidth-110))+"px";t.style.top=(38+Math.random()*45)+"vh"};mv();
+ almqPos();const q=$("#almq").getBoundingClientRect(),qx=q.x+q.width/2,qy=q.y+q.height/2;
+ /* el objetivo nunca cae cerca de 🔇 (≥160 px entre centros) */
+ const mv=()=>{let x,y,k=0;do{x=10+Math.random()*(innerWidth-110);y=(38+Math.random()*45)*innerHeight/100}while(k++<20&&Math.hypot(x+44-qx,y+44-qy)<160);t.style.left=x+"px";t.style.top=y+"px"};mv();
  alertIv=[setInterval(mv,900)];alarmStart()}
 /* escudo: con la alarma en pantalla y 1.2 s después de apagarla, ningún toque ni tecla llega al juego (evita responder por accidente) */
 let shieldUntil=0;["pointerdown","pointerup","click","keydown"].forEach(ev=>addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest("#tgt,#almq"))return;if(alertOn||Date.now()<shieldUntil){e.stopPropagation();e.preventDefault()}},{capture:true}));
-$("#almq").onpointerdown=e=>{e.stopPropagation();try{localStorage.setItem("rm_almodo","discreta")}catch(x){}try{ALM.g&&ALM.g.gain.setValueAtTime(0,AC.currentTime)}catch(x){}toast&&toast("📳 Alarma discreta: solo vibración y destello. Cámbialo en PARTIDA.")};$("#tgt").onpointerdown=e=>{e.stopPropagation();unlockAudio();tgtHits++;if(ALMODO()!=="discreta")beep(1500,.05,"square",.08,"A");$("#tgt").textContent=(3-tgtHits)||"OK";
+/* 🔇: hay que mantenerlo ~1 s (un toque reflejo no basta); cambia de lugar en cada alerta; pasa a DISCRETA solo 2 h. El cambio fijo, en PARTIDA */
+const ALMQ={ms:1000,horas:2,iv:0};
+function almqPos(){const b=$("#almq");if(!b)return;const top=Math.random()<.5,w=Math.min(230,innerWidth-20);b.style.transform="";b.style.right=b.style.bottom="auto";
+ b.style.left=Math.round(10+Math.random()*Math.max(0,innerWidth-20-w))+"px";b.style.top=top?Math.round((2+Math.random()*9)*innerHeight/100)+"px":Math.round(innerHeight-56-Math.random()*innerHeight*.05)+"px";b.style.setProperty("--p","0%")}
+function almqFin(ok){const b=$("#almq");clearInterval(ALMQ.iv);ALMQ.iv=0;if(b)b.style.setProperty("--p","0%");if(!ok)return;
+ const h=Date.now()+ALMQ.horas*3600e3;try{localStorage.setItem("rm_almq",h)}catch(x){}try{if(ALM.g){ALM.g.gain.setValueAtTime(almDiscG(),AC.currentTime);ALM.soft=1}}catch(x){}vib(80);
+ toast("📳 Discreta hasta las "+hhmm(h)+". Toca el objetivo 3 veces. El modo fijo, en PARTIDA.")}
+$("#almq").onpointerdown=e=>{e.stopPropagation();e.preventDefault();if(ALMQ.iv)return;const b=$("#almq"),t0=Date.now();try{b.setPointerCapture(e.pointerId)}catch(x){}
+ ALMQ.iv=setInterval(()=>{const f=(Date.now()-t0)/ALMQ.ms;b.style.setProperty("--p",Math.min(100,f*100).toFixed(0)+"%");if(f>=1)almqFin(1)},40)};
+["pointerup","pointercancel","lostpointercapture"].forEach(ev=>$("#almq").addEventListener(ev,()=>{if(ALMQ.iv)almqFin(0)}));$("#tgt").onpointerdown=e=>{e.stopPropagation();unlockAudio();tgtHits++;if(ALMODO()!=="discreta")beep(1500,.05,"square",.08,"A");$("#tgt").textContent=(3-tgtHits)||"OK";
  if(tgtHits>=3){alertOn=false;shieldUntil=Date.now()+1200;alertIv.forEach(clearInterval);alarmStop();$("#alert").classList.remove("on");$("#tgt").textContent="AQUÍ";poke();if(MODE!=="battle"&&MODE!=="river"&&MODE!=="wake"){const d=document.createElement("div");d.className="modal";d.innerHTML='<div class="box"><div class="who">¿TIENES SUEÑO?</div>'+(S.alerts%3===0?"Llevas "+S.alerts+" alertas. Considera una pausa activa de pie. ":"")+(sleepy()?'<b>Dos alertas en 10 minutos: tu cuerpo pide siesta.</b> ':'')+'Un minijuego rápido de 1 minuto puede despertarte.<div class="row">'+(sleepy()?'<button class="btn" id="zz">💤 SIESTA</button>':'')+'<button class="btn'+(sleepy()?' alt':'')+'" id="wk">😴 DESPERTADOR</button><button class="btn alt" id="nw">SEGUIR</button></div></div>';document.body.appendChild(d);if(d.querySelector("#zz"))d.querySelector("#zz").onclick=()=>{d.remove();siesta()};d.querySelector("#wk").onclick=()=>{d.remove();wake()};d.querySelector("#nw").onclick=()=>d.remove()}}};
 poke();
 /* ================= HUD / modales ================= */
@@ -2506,7 +2562,8 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
-  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false};
+  const fbH=l===null?"Se acabó el tiempo. La correcta es "+(vf?opts[q.clave]:q.clave)+".":ok?"Correcto.":"Incorrecta. La correcta es "+(vf?opts[q.clave]:q.clave)+".",fbV=vis+(mine?" Tu opción: "+clipS(ex[l],nMine):showP?" Perla: "+clipS(perla,nPer):"");
+  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
   pintaImg(q,$("#qimg"));const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
@@ -2529,7 +2586,7 @@ function startTrainer(o){const z=STORY.zones[MAP.zi],t=z.trainers[o.ti];const id
  const cast=STORY.cast[t.cast]||{name:t.specialty};MODE="dialog";music("trainer");
  dialog(t.intro,()=>battle({kind:"trainer",tid:t.id,who:cast.name,spec:t.specialty,color:cast.color,foes,qsrc:()=>{const q=qs[qi%qs.length];qi++;return q},xp:20,label:"⚔ "+cast.name,cast:t.cast,
   win:()=>{S.flags[t.id]=1;save();const cs=z.cutscenes.find(c=>c.trigger==="after_trainer:"+t.id);dialog(t.defeat,()=>dialog(cs?cs.lines:[],toWorld))}}))}
-function battle(cfg){clearAll();MODE="battle";LASTBAT=null;BAT=Object.assign({fi:0,msg:"",shake:0,ashake:0,blink:0},cfg);if(cfg.kind==="boss"){const ph=bossPhase();ph>=3?music("boss3"):music("boss",{bpm:[138,138,146][ph-1]})}else music(cfg.kind==="wild"?"wild":cfg.kind==="rboss"?"boss":"trainer");if(!active())return lose();
+function battle(cfg){clearAll();MODE="battle";LASTBAT=null;BAT=Object.assign({fi:0,msg:"",shake:0,ashake:0,blink:0},cfg);if(cfg.kind==="boss"){const ph=bossPhase();music(ph>=3?"boss3":ph===2?"boss2":"boss")}else music(cfg.kind==="wild"?"wild":cfg.kind==="rboss"?"boss":"trainer");if(!active())return lose();
  menuBattle(cfg.kind==="wild"?"¡Apareció "+cfg.foes[0].name+"!":cfg.kind==="boss"?"":(cfg.who+" te reta."))}
 function foe(){return BAT.foes[BAT.fi]}
 function menuBattle(msg){const a=active();if(!a)return lose();KEYA=null;if(BAT.kind==="boss"&&!BAT.nextQ)BAT.nextQ=BAT.qsrc();
@@ -2941,7 +2998,7 @@ function rboss(r,back){const qs=rbossQs(r),name=r.boss||"Jefe de región";if(qs.
  dialog([[name,r.intro||("Superaste la región "+r.id+".")],["Dr. J.",qs.length+" recordadas del examen. Si ganas: nefronas, 🎫 ficha y tu equipo sube."]],()=>
   /* 3 fases por umbral de vida (66 / 33); BAT.rph y BAT.rb quedan para el sprite (r.form, r.color) */
   battle({kind:"rboss",rb:RB,rph:1,who:name,foes:[{name,type:r.type||"Molecular",hp:100,max:100}],glob:true,xp:25,label:"👑 "+name,qsrc:()=>qi<qs.length?qs[qi++]:null,
-   onHit:msg=>{const f=BAT.foes[0],ph=f.hp>66?1:f.hp>33?2:3;if(ph===BAT.rph)return false;BAT.rph=ph;f.name=name+" · F"+ph;BAT.label="👑 "+name+" F"+ph;sfx.roar();if(ph===3)music("boss3");BAT.streak=0;modal(esc(msg)+'<br><b>¡'+esc(name)+' cambia: FASE '+ph+'!</b>'+(ph===3?' Última fase.':''),()=>menuBattle(""));return true},
+   onHit:msg=>{const f=BAT.foes[0],ph=f.hp>66?1:f.hp>33?2:3;if(ph===BAT.rph)return false;BAT.rph=ph;f.name=name+" · F"+ph;BAT.label="👑 "+name+" F"+ph;sfx.roar();music(ph===3?"boss3":"boss2");BAT.streak=0;modal(esc(msg)+'<br><b>¡'+esc(name)+' cambia: FASE '+ph+'!</b>'+(ph===3?' Última fase.':''),()=>menuBattle(""));return true},
    out:()=>end(name+" resiste: se acabaron las "+qs.length+" preguntas. Repasa y vuelve."),flee:()=>end("Saliste. "+name+" te espera."),onLose:()=>end("Tu equipo cayó ante "+name+". Se recupera; vuelve cuando quieras."),
    win:()=>{const b=BAT0,ratio=(b.hits||0)/Math.max(1,b.asked||1),first=!(G.rboss||{})[r.id];G.rboss=G.rboss||{};G.rboss[r.id]={t:Date.now(),ok:b.hits||0,n:b.asked||0};const nef=Math.round(3000*ratio);G.nef=(G.nef||0)+nef;G.fichas=(G.fichas||0)+1;
     if(first)S.team.forEach(c=>addXP(c,Math.max(1,need(c.lvl)-c.xp)));S.team.forEach(c=>c.hp=c.max);
@@ -3032,8 +3089,9 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
   pn.innerHTML=h;pn.scrollTop=0;const btns=[...pn.querySelectorAll(".opt")];let sel=-1;KEYA=()=>{if(sel>=0)btns[sel].click()};KEYNAV=d=>{sel=(sel+(d==="down"||d==="right"?1:-1)+btns.length)%btns.length;btns.forEach((b,i)=>b.classList.toggle("sel",i===sel))};
   $("#tq").onclick=()=>{KEYNAV=null;sv();clearAll();duck(0);torre(back)};
   let tpre=-1,ttm=0;const tans=(b,cf)=>{const dz=$("#tdz");dz&&dz.remove();const l=b.dataset.l;R.ans[q.id]=l;R.i++;KEYNAV=null;sv();const ok=l===q.clave;if(!R.fb){grade(q,ok,{glob:1});return show()}ok?sfx.ok():sfx.bad();$("#tq").remove();
-   btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";
-   pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(q.tesis&&clipS(main,ok?40:22)!==main?q.tesis:clipS(main,ok?40:22))+'</div>'+(!ok&&ex[l]?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],15))+'</div>':'')+(perla||words(main).length>(ok?40:22)?'<details class="box small"><summary>▸ Ver más</summary>'+(words(main).length>(ok?40:22)?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
+   btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";const tvis=q.tesis&&clipS(main,ok?40:22)!==main?q.tesis:clipS(main,ok?40:22);
+   sayFb(ok?"Correcto.":"Incorrecta. La correcta es "+q.clave+".",tvis+(!ok&&ex[l]?" Tu opción: "+clipS(ex[l],15):""));
+   pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(tvis)+'</div>'+(!ok&&ex[l]?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],15))+'</div>':'')+(perla||words(main).length>(ok?40:22)?'<details class="box small"><summary>▸ Ver más</summary>'+(words(main).length>(ok?40:22)?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
    const f=c=>{grade(q,ok,{glob:1,conf:c});if(!ok&&c===1)toast("⚠ ERROR CONFIADO: vuelve mañana");show()};const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>f(cf);$("#sue").onclick=()=>{sueno();f(2)};c.scrollIntoView&&c.scrollIntoView({block:"nearest"})};
   /* examen: un toque (sin retroalimentación). Con retroalimentación: «✔ LO SÉ» o «? ADIVINO» se marcan ANTES de tocar la opción; sin marcar no cuenta para la calibración. Se reinicia en cada pregunta. */
   let tg=false,ts=false;if(R.fb&&btns[0]){btns[0].insertAdjacentHTML("beforebegin",'<div class="row" id="tdz"><button class="btn alt chip" id="tsabe">✔ LO SÉ</button><button class="btn alt chip" id="tdudo">? ADIVINO</button><span class="small">opcional, ANTES de responder</span></div>');const ch=$("#tdudo"),cs=$("#tsabe");const pt=()=>{ch.classList.toggle("on",tg);ch.textContent=tg?"? ADIVINO ✓":"? ADIVINO";cs.classList.toggle("on",ts)};ch.onclick=()=>{tg=!tg;if(tg)ts=false;pt()};cs.onclick=()=>{ts=!ts;if(ts)tg=false;pt()}}
@@ -3118,8 +3176,8 @@ function partida(back){MODE="title";clearAll();const nlv=Object.keys(G.done).len
   (SYNC.col?'<div class="row"><button class="btn" id="p0">☁ SINCRONIZAR AHORA</button></div>':'')+
   '<div class="who">PASAR A OTRO DISPOSITIVO</div><div class="small"><b>Lo más fácil:</b> aquí toca 📋 COPIAR MI AVANCE y mándatelo por WhatsApp o Notas; en el otro, cópialo y toca 📋 PEGAR AVANCE. Solo viaja lo que cambió desde la última vez, comprimido. Se junta lo mejor de los dos.</div><div class="row"><button class="btn big" id="p8">📋 COPIAR MI AVANCE</button><button class="btn big alt" id="p9">📋 PEGAR AVANCE</button></div><div class="row small"><label><input type="checkbox" id="ptodo"> mandar TODO (si el otro dispositivo no recibió el código anterior)</label></div><div class="small">O con archivo:</div><div class="row"><button class="btn big" id="p6">📤 ENVIAR MI PARTIDA</button></div><div class="row"><button class="btn big alt" id="p7">📥 ABRIR PARTIDA RECIBIDA</button><input type="file" id="pfile" accept=".json,application/json,text/plain" hidden></div>'+
   '<details class="small"><summary>▸ Otras formas (código o archivo)</summary><div class="row"><button class="btn alt" id="p1">COPIAR CÓDIGO</button><button class="btn alt" id="p2">GUARDAR ARCHIVO</button></div><textarea id="pio" spellcheck="false" placeholder="Pega aquí el código de tu otra partida" style="width:100%;height:70px;font:12px var(--ft);margin-top:6px"></textarea><div class="row"><button class="btn alt" id="p3">IMPORTAR LO MÁS NUEVO</button></div></details>'+
-  '<div class="who" style="margin-top:6px">📷 IMÁGENES DE ESTUDIO</div><div class="small">Tu paquete personal de figuras (las que extrajiste de tus libros). Se guardan solo en este dispositivo. Elige todos los archivos .webp de la carpeta.</div><div class="row"><button class="btn alt" id="pimg">📷 CARGAR IMÁGENES</button><input type="file" id="pimgf" accept="image/*" multiple hidden></div><div class="who" style="margin-top:6px">👤 ¿QUIÉN JUEGA?</div><div class="small">El modo narcolepsia (alarma de inactividad, DESPERTADOR, siesta, chequeo de alerta y sensor de microsueño) está hecho para Alfredo. Si juega otra persona, apágalo en este dispositivo.</div><div class="row"><button class="btn alt" id="pnar">'+(NARCO()?'😴 MODO NARCOLEPSIA: SÍ':'🙂 MODO NARCOLEPSIA: NO')+'</button></div><div class="who" style="margin-top:6px">⏰ ALARMA DE INACTIVIDAD</div><div class="small">NORMAL: suena solo con el juego en pantalla; si cambias de app o bloqueas para atender otra cosa, se apaga sola. DISCRETA: sin sonido, solo vibración y destello (reuniones, casa). SEGUNDO PLANO: también suena con la pantalla apagada (para estudiar a solas).</div><div class="row">'+Object.entries(ALMODOS).map(([k,v])=>'<button class="btn'+(ALMODO()===k?'':' alt')+'" data-alm="'+k+'">'+(ALMODO()===k?'✔ ':'')+v+'</button>').join("")+'</div><div class="who" style="margin-top:6px">🗣 VOZ</div><div class="small">Con el botón VOZ el juego lee en voz alta. Aquí eliges la velocidad y si lee también las opciones A–D.</div><div class="row"><button class="btn alt" id="pvr">VELOCIDAD '+vozCfg().r.toFixed(1)+'×</button><button class="btn alt" id="pvo">'+(vozCfg().o?'LEE OPCIONES: SÍ':'LEE OPCIONES: NO')+'</button></div><div class="who" style="margin-top:6px">JUGAR SIN CONEXIÓN</div><div class="small">Descarga el juego en un archivo y ábrelo con tu navegador. Ahí no hay nube: usa el código para traer y llevar tu avance.</div><div class="row"><button class="btn alt" id="p4">⬇ DESCARGAR JUEGO</button><button class="btn" id="bk">ATRÁS</button></div><div class="small" id="pmsg"></div>';
- const msg=m=>{$("#pmsg").textContent=m},io=$("#pio");$("#pvr").onclick=()=>{const R=[.9,1,1.1,1.2,1.3,1.4],c=vozCfg().r,i=R.findIndex(x=>x>c+.01);try{localStorage.setItem("rm_vrate",R[i<0?0:i])}catch(e){}$("#pvr").textContent="VELOCIDAD "+vozCfg().r.toFixed(1)+"×";if(S.voice)say("Así sonará la voz.")};$("#pvo").onclick=()=>{try{localStorage.setItem("rm_vopc",vozCfg().o?"0":"1")}catch(e){}$("#pvo").textContent=vozCfg().o?"LEE OPCIONES: SÍ":"LEE OPCIONES: NO"};pn.querySelectorAll("[data-alm]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("rm_almodo",b.dataset.alm)}catch(e){}if(alertOn)alarmaOff();partida(back)});$("#pnar").onclick=()=>{try{localStorage.setItem("rm_narco",NARCO()?"0":"1")}catch(e){}narcoCss();if(!NARCO()){alertOn=false;alertIv.forEach(clearInterval);alarmStop();$("#alert").classList.remove("on");clearTimeout(idleT);G.lowUntil=0;gsave()}partida(back)};
+  '<div class="who" style="margin-top:6px">📷 IMÁGENES DE ESTUDIO</div><div class="small">Tu paquete personal de figuras (las que extrajiste de tus libros). Se guardan solo en este dispositivo. Elige todos los archivos .webp de la carpeta.</div><div class="row"><button class="btn alt" id="pimg">📷 CARGAR IMÁGENES</button><input type="file" id="pimgf" accept="image/*" multiple hidden></div><div class="who" style="margin-top:6px">👤 ¿QUIÉN JUEGA?</div><div class="small">El modo narcolepsia (alarma de inactividad, DESPERTADOR, siesta, chequeo de alerta y sensor de microsueño) está hecho para Alfredo. Si juega otra persona, apágalo en este dispositivo.</div><div class="row"><button class="btn alt" id="pnar">'+(NARCO()?'😴 MODO NARCOLEPSIA: SÍ':'🙂 MODO NARCOLEPSIA: NO')+'</button></div><div class="who" style="margin-top:6px">⏰ ALARMA DE INACTIVIDAD</div><div class="small">NORMAL: suena solo con el juego en pantalla; si cambias de app o bloqueas para atender otra cosa, se apaga sola. DISCRETA: sin sonido, solo vibración y destello (reuniones, casa).'+(navigator.vibrate?'':' <b>Este dispositivo no vibra: en DISCRETA habrá destello y una campana suave a volumen bajo.</b>')+' SEGUNDO PLANO: también suena con la pantalla apagada (para estudiar a solas).</div><div class="row">'+Object.entries(ALMODOS).map(([k,v])=>'<button class="btn'+(ALMODO0()===k?'':' alt')+'" data-alm="'+k+'">'+(ALMODO0()===k?'✔ ':'')+v+(k==="discreta"&&!navigator.vibrate?' (DESTELLO + CAMPANA BAJA)':'')+'</button>').join("")+'</div>'+(ALMQH()?'<div class="small" id="palq">🔇 Ahora en DISCRETA temporal hasta las '+hhmm(ALMQH())+'; elegir un modo la termina.</div>':'')+'<div class="who" style="margin-top:6px">🗣 VOZ</div><div class="small">Con el botón VOZ el juego lee en voz alta. Aquí eliges la velocidad y si lee también las opciones A–D.</div><div class="row"><button class="btn alt" id="pvr">VELOCIDAD '+vozCfg().r.toFixed(1)+'×</button><button class="btn alt" id="pvo">'+(vozCfg().o?'LEE OPCIONES: SÍ':'LEE OPCIONES: NO')+'</button></div><div class="who" style="margin-top:6px">JUGAR SIN CONEXIÓN</div><div class="small">Descarga el juego en un archivo y ábrelo con tu navegador. Ahí no hay nube: usa el código para traer y llevar tu avance.</div><div class="row"><button class="btn alt" id="p4">⬇ DESCARGAR JUEGO</button><button class="btn" id="bk">ATRÁS</button></div><div class="small" id="pmsg"></div>';
+ const msg=m=>{$("#pmsg").textContent=m},io=$("#pio");$("#pvr").onclick=()=>{const R=[.9,1,1.1,1.2,1.3,1.4],c=vozCfg().r,i=R.findIndex(x=>x>c+.01);try{localStorage.setItem("rm_vrate",R[i<0?0:i])}catch(e){}$("#pvr").textContent="VELOCIDAD "+vozCfg().r.toFixed(1)+"×";if(S.voice)say("Así sonará la voz.")};$("#pvo").onclick=()=>{try{localStorage.setItem("rm_vopc",vozCfg().o?"0":"1")}catch(e){}$("#pvo").textContent=vozCfg().o?"LEE OPCIONES: SÍ":"LEE OPCIONES: NO"};pn.querySelectorAll("[data-alm]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("rm_almodo",b.dataset.alm);localStorage.removeItem("rm_almq")}catch(e){}if(alertOn)alarmaOff();partida(back)});$("#pnar").onclick=()=>{try{localStorage.setItem("rm_narco",NARCO()?"0":"1")}catch(e){}narcoCss();if(!NARCO()){alertOn=false;alertIv.forEach(clearInterval);alarmStop();$("#alert").classList.remove("on");clearTimeout(idleT);G.lowUntil=0;gsave()}partida(back)};
  if($("#p0"))$("#p0").onclick=async()=>{try{await syncPull()}catch(e){}await syncPush()};
  $("#p1").onclick=()=>{G.bk=Date.now();gsave();io.value=exportar();try{navigator.clipboard.writeText(io.value).then(()=>msg("Código copiado. Pégalo en PARTIDA del otro dispositivo."),()=>{io.select();msg("Selecciona y copia el texto.")})}catch(e){io.select();msg("Selecciona y copia el texto.")}};
  $("#p2").onclick=async()=>{G.bk=Date.now();gsave();msg(await bajar("residente-partida.json",exportar(),"application/json")?"Archivo de partida listo.":"No se guardó.")};
