@@ -19,4 +19,20 @@ await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout
  Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));
  localStorage.setItem('rm_almodo','normal');return o});
  if(r.normalOculta||!r.discretaSuena||!r.discretaMuda||!r.seApagaAlSalir){console.log('ALARMA modos: '+JSON.stringify(r));bad++}}
+/* 🔇: un toque corto no hace nada; mantenido 1 s pasa a DISCRETA solo 2 h (sin tocar el modo de PARTIDA); la alerta sigue pidiendo 3 toques; cambia de lugar */
+{await p.evaluate(()=>{localStorage.setItem('rm_almodo','normal');localStorage.removeItem('rm_almq');userT=Date.now();shieldUntil=0;fireAlert()});await p.waitForTimeout(100);
+ const c=async()=>p.$eval('#almq',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});const pos=[];
+ let q=await c();pos.push(q);await p.mouse.move(q.x,q.y);await p.mouse.down();await p.waitForTimeout(350);await p.mouse.up();
+ const corto=await p.evaluate(()=>({m:ALMODO(),q:localStorage.getItem('rm_almq')}));
+ await p.mouse.move(q.x,q.y);await p.mouse.down();await p.waitForTimeout(500);const mitad=await p.$eval('#almq',e=>e.style.getPropertyValue('--p'));await p.waitForTimeout(700);await p.mouse.up();
+ const largo=await p.evaluate(()=>({m:ALMODO(),base:ALMODO0(),h:(+localStorage.getItem('rm_almq')-Date.now())/3600e3,on:alertOn,g:ALM.g&&ALM.g.gain.value}));
+ const tg=await p.$eval('#tgt',e=>{const r=e.getBoundingClientRect();return{x:r.x+44,y:r.y+44}});const lejos=Math.hypot(tg.x-q.x,tg.y-q.y);
+ for(let i=0;i<3;i++){const t=await p.$eval('#tgt',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});await p.mouse.click(t.x,t.y)}
+ const fin=await p.evaluate(()=>alertOn);
+ for(let i=0;i<6;i++){await p.evaluate(()=>{alarmaOff();shieldUntil=0;userT=Date.now();fireAlert()});pos.push(await c())}await p.evaluate(()=>alarmaOff());
+ const vence=await p.evaluate(()=>{localStorage.setItem('rm_almq',Date.now()-1);return ALMODO()});
+ const distintas=new Set(pos.map(o=>Math.round(o.x)+','+Math.round(o.y))).size;
+ const r={corto,mitad,largo,lejos:Math.round(lejos),fin,vence,distintas};
+ if(corto.m!=='normal'||corto.q||largo.m!=='discreta'||largo.base!=='normal'||!(largo.h>1.9&&largo.h<=2)||!largo.on||largo.g!==0||fin||vence!=='normal'||distintas<3||!(parseInt(mitad)>20&&parseInt(mitad)<90)||lejos<150){console.log('ALARMA 🔇: '+JSON.stringify(r));bad++}
+ await p.evaluate(()=>{localStorage.removeItem('rm_almq');localStorage.setItem('rm_almodo','normal')})}
 console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();
