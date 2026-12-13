@@ -63,6 +63,8 @@ const path=require('path');const {chromium}=require('playwright');
    out.variante={lead:v.ch[0].w,bajo:v.ch[1].w,ritmo:v.ch.find(c=>c.d).s===RITMOS.bossa,intacta:JSON.stringify(TR.walk2.ch.map(c=>[c.w,c.s]))===w0,basura:x.ch[0].w==='p25'&&x.ch.find(c=>c.d).s===TR.walk2.ch.find(c=>c.d).s,nada:walkVar('walk',{})===null}}
   /* repetición: compases distintos de la melodía y largo de la batería */
   out.rep={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const c=t.ch[0],bars=[];for(let s=0;s<c.p.len;s+=16)bars.push(JSON.stringify(Array.from({length:16},(_,i)=>c.p.at[s+i]||0)));const d=t.ch.find(c=>c.d);out.rep[k]={mel:new Set(bars).size,de:bars.length,bat:d?d.p.len:0,cm:t.ch.some(c=>c.cm)}}
+  /* material distinto en 4 vueltas (con la variación por vuelta): compases únicos × duración del compás */
+  out.distinto={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const cb=!!COMBAT[k],u=new Set();for(let b=0;b<64;b++)u.add(JSON.stringify(t.ch.map(c=>Array.from({length:16},(_,i)=>musEv(t,c,b*16+i,cb)||0))));out.distinto[k]=+(u.size*16*60/t.bpm/4).toFixed(1)}
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
   {const d=await rend(20,()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
@@ -74,7 +76,7 @@ const path=require('path');const {chromium}=require('playwright');
    const ph=[[0,5],[5,15],[15,19.5]];out.mezcla={pico:+db(peak(mx)).toFixed(1),ventaja:ph.map(([a,b])=>+(db(rms(ao,f(a),f(b)))-db(rms(wo,f(a),f(b)))).toFixed(1))}}
   AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;
   {const a0=ALM.on;ALM.on=0;const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=a0}return out});
- const T=(c,m)=>{if(!c)fail(m)};
+ const T=(c,m)=>{if(!c)fail(m)};const COMB=['wild','trainer','boss','boss2','boss3'];
  for(const k of ['title','walk','walk2','walk3','walk4','walk5','walk6','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
  for(const k of ['wild','trainer','boss','boss2','boss3'])T(M.mus[k]&&M.mus[k].seg>=22,'combate corto: '+k+' '+(M.mus[k]&&M.mus[k].seg)+' s');
  T(M.boss2dif,'la fase 2 del jefe no tiene material propio');
@@ -94,6 +96,7 @@ const path=require('path');const {chromium}=require('playwright');
  for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
  T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
  for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat===256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
+ for(const [k,v] of Object.entries(M.distinto))T(v>=(COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
