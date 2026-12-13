@@ -7,5 +7,6 @@ const path=require('path');const {chromium}=require('playwright');
  const r=await p.evaluate(async()=>{const ids=Object.keys(IMGMAP);if(!ids.length)return{n:0};const id=ids[0],q=window.__G.TB[id]||window.__G.ALL[id];if(!q)return{n:ids.length,sinq:id};
   const png=await (await fetch('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')).blob();await IDBI.put(IMGMAP[id].f,png);
   renderQ(q,"T",0,()=>{},{glob:1});await new Promise(r=>setTimeout(r,500));document.querySelector('.opt[data-l="'+q.clave+'"]').click();await new Promise(r=>setTimeout(r,600));return{n:ids.length,img:!!document.querySelector('#qimg img')}});
+ if(r.n&&r.img){await p.click('#qimg img');await p.waitForTimeout(300);if(!(await p.$('#imgfull')))fail('tocar la imagen no la amplía');await p.keyboard.press('Escape');if(await p.$('#imgfull'))fail('Esc no cierra la imagen ampliada')}
  if(r.n&&!r.img)fail('la figura no apareció tras responder '+JSON.stringify(r));
  if(errs.length)fail(errs.join(' | '));console.log(bad?'IMAGENES FALLA':'IMAGENES PASA',r.n,'preguntas con imagen');await b.close();process.exit(bad?1:0)})();
