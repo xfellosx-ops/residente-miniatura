@@ -4861,16 +4861,16 @@
    "A": "Basiliximab 20 mg en los días 0 y 4, con tacrolimus, micofenolato y esteroide",
    "B": "Timoglobulina (rATG), dosis acumulada de 4.5–6 mg/kg, con triple esquema",
    "C": "Sin inducción, con tacrolimus en nivel valle alto desde el primer día",
-   "D": "Rituximab 375 mg/m² como única inducción, con esteroide a dosis bajas",
-   "E": "IgIV en dosis alta como única inducción, sin agente depletor de linfocitos"
+   "D": "Rituximab 375 mg/m² como inducción, con esteroide a dosis bajas",
+   "E": "IgIV en dosis alta como inducción, sin agente depletor de linfocitos"
   },
   "clave": "B",
   "explicaciones": {
    "A": "Basiliximab es la inducción de primera línea solo en riesgo inmunológico bajo o estándar; en esta receptora deja un riesgo mayor de rechazo agudo.",
    "B": "Retrasplante, cPRA alto, sensibilización por embarazos e isquemia fría prolongada definen alto riesgo; KDIGO 2009 sugiere un agente depletor de linfocitos. En alto riesgo, rATG redujo rechazo agudo frente a basiliximab (Brennan 2006).",
    "C": "Omitir inducción solo se considera en gemelos idénticos; además, niveles altos de ICN tempranos aumentan nefrotoxicidad y no sustituyen la depleción.",
-   "D": "Rituximab depleta linfocitos B, no T; no es inducción estándar y como agente único no previene el rechazo celular.",
-   "E": "La IgIV se usa en desensibilización o en rechazo humoral; sola no es inducción eficaz contra el rechazo celular temprano."
+   "D": "Rituximab depleta linfocitos B, no T; no es inducción estándar y no previene el rechazo celular.",
+   "E": "La IgIV se usa en desensibilización o en rechazo humoral; no es inducción eficaz contra el rechazo celular temprano."
   },
   "perla": "Retrasplante, cPRA alto, DSA, embarazos o isquemia larga: inducción con rATG; riesgo bajo: basiliximab.",
   "referencias": [
@@ -4885,7 +4885,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o3",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-IND-2",
@@ -4902,7 +4903,7 @@
    "B": "Aplicar la dosis completa y transfundir plaquetas antes de la infusión",
    "C": "Cambiar a basiliximab para completar la inducción de este retrasplante",
    "D": "Suspender tacrolimus y micofenolato y dar la dosis completa de rATG",
-   "E": "Agregar filgrastim y dar la misma dosis de rATG sin ninguna pausa"
+   "E": "Agregar filgrastim y dar la misma dosis de rATG sin pausa ni ajuste"
   },
   "clave": "A",
   "explicaciones": {
@@ -4924,7 +4925,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o3",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-BAS-1",
@@ -4937,10 +4939,10 @@
   "continuacion": "",
   "enunciado": "¿Qué inducción es la más apropiada?",
   "opciones": {
-   "A": "Alemtuzumab 30 mg en dosis única, por menor rechazo en todo receptor",
+   "A": "Alemtuzumab 30 mg en una dosis, por su menor rechazo en receptores mayores",
    "B": "Timoglobulina 6 mg/kg acumulados, igual que en el receptor sensibilizado",
-   "C": "Sin inducción y con ciclosporina en nivel alto, por su edad avanzada",
-   "D": "Rituximab 200 mg en dosis única para evitar los anticuerpos de novo",
+   "C": "Sin inducción y con ciclosporina en nivel valle alto, por su edad avanzada",
+   "D": "Rituximab 200 mg en una dosis para evitar los anticuerpos de novo",
    "E": "Basiliximab 20 mg en los días 0 y 4, junto con el triple esquema usual"
   },
   "clave": "E",
@@ -4964,7 +4966,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o3",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-BAS-2",
@@ -4978,9 +4981,9 @@
   "enunciado": "¿Cuál es la conducta más adecuada respecto al esteroide?",
   "opciones": {
    "A": "Mantener prednisona 20 mg/d por un año, pues retirarla duplica pérdidas",
-   "B": "No retirarla nunca, porque basiliximab solo es eficaz con prednisona",
-   "C": "Retirar a la vez prednisona y micofenolato y dejar tacrolimus solo",
-   "D": "Cambiar prednisona por budesonida entérica sin ningún efecto sistémico",
+   "B": "Mantenerla de por vida, porque basiliximab pierde eficacia sin prednisona",
+   "C": "Retirar a la vez prednisona y micofenolato y dejar tacrolimus en monoterapia",
+   "D": "Cambiar prednisona por budesonida entérica para evitar el efecto sistémico",
    "E": "Retiro rápido de esteroide en la primera semana, con eficacia similar"
   },
   "clave": "E",
@@ -5004,7 +5007,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-GEM-1",
@@ -5043,7 +5047,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o3",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-GEM-2",
@@ -5056,7 +5061,7 @@
   "continuacion": "El estudio de STR confirma que son monocigóticas. La causa de su ERC no recurre en el injerto.",
   "enunciado": "¿Qué esquema de inmunosupresión es el más adecuado?",
   "opciones": {
-   "A": "Basiliximab y triple esquema estándar, como en cualquier donante vivo",
+   "A": "Basiliximab y triple esquema estándar, igual que con un donante vivo distinto",
    "B": "Timoglobulina, por ser una receptora joven con larga vida por delante",
    "C": "Sin inducción y con inmunosupresión mínima o nula, según el centro",
    "D": "Belatacept de novo, para evitar la nefrotoxicidad de por vida del ICN",
@@ -5082,7 +5087,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o3",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MNT-1",
@@ -5095,7 +5101,7 @@
   "continuacion": "",
   "enunciado": "¿Cuál es la interpretación más importante de estos niveles?",
   "opciones": {
-   "A": "Nivel promedio aceptable; no se requiere ninguna intervención adicional",
+   "A": "Nivel promedio aceptable; basta con mantener la misma dosis y vigilancia",
    "B": "Alta variabilidad intrapaciente, marcador de riesgo de DSA y rechazo",
    "C": "Metabolizador lento por CYP3A5, que debe recibir la mitad de la dosis",
    "D": "Nefrotoxicidad crónica por ICN, que obliga a convertir ya a un iTOR",
@@ -5121,7 +5127,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MNT-2",
@@ -5161,7 +5168,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MNT-3",
@@ -5201,7 +5209,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-BEL-1",
@@ -5241,7 +5250,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-BEL-2",
@@ -5258,7 +5268,7 @@
    "B": "Peor TFGe por la retirada del ICN y más DSA de novo que con ICN",
    "C": "Mejor TFGe y menos DSA de novo, con algo más de rechazo agudo",
    "D": "Mayor supervivencia del paciente a 24 meses, con PTLD más frecuente",
-   "E": "Resultados idénticos en todo, por lo que la conversión no tiene sentido"
+   "E": "Resultados equivalentes en TFGe y DSA, por lo que la conversión no aporta"
   },
   "clave": "C",
   "explicaciones": {
@@ -5280,7 +5290,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-BEL-3",
@@ -5319,7 +5330,8 @@
   "sub": "21.a",
   "tema_id": 21,
   "obj": "21.o2",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MTOR-1",
@@ -5359,7 +5371,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MTOR-2",
@@ -5399,24 +5412,25 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o5",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MTOR-3",
   "serie_id": "TXJ-MTOR",
   "orden": 3,
   "tema": "Trasplante renal",
-  "subtema": "iTOR: cicatrización y cirugía",
+  "subtema": "iTOR: cicatrización y cirugía abdominal mayor",
   "dificultad": "moderada",
   "caso": "",
-  "continuacion": "La proteinuria baja a 0.4 g/g con losartán. Meses después requiere hernioplastia inguinal programada.",
+  "continuacion": "La proteinuria baja a 0.4 g/g con losartán. Meses después se programa la reparación abierta de una hernia ventral grande con malla.",
   "enunciado": "¿Cuál es la conducta más adecuada con el sirolimus?",
   "opciones": {
    "A": "Mantenerlo sin cambios, ya que no afecta la cicatrización de heridas",
    "B": "Duplicar la dosis de sirolimus para cubrir el estrés quirúrgico",
-   "C": "Suspender toda la inmunosupresión 4 semanas antes y 4 después",
+   "C": "Suspender la inmunosupresión 4 semanas antes y 4 semanas después",
    "D": "Cambiarlo por everolimus, porque este no tiene efecto antiproliferativo",
-   "E": "Cambiarlo de forma temporal a un ICN en el perioperatorio"
+   "E": "Cambiarlo de forma temporal a un ICN durante el perioperatorio"
   },
   "clave": "E",
   "explicaciones": {
@@ -5424,12 +5438,13 @@
    "B": "Más iTOR empeora la cicatrización y no protege contra el rechazo por cirugía.",
    "C": "Dejar sin inmunosupresión durante 8 semanas expone a rechazo agudo grave.",
    "D": "Everolimus también es un iTOR y comparte el retraso en la cicatrización.",
-   "E": "Los iTOR retrasan la cicatrización (dehiscencia, linfocele, hernia incisional). Para cirugía mayor programada es práctica habitual pasar temporalmente a un ICN y reanudar el iTOR al cicatrizar."
+   "E": "Los iTOR retrasan la cicatrización: en un ensayo aleatorizado, sirolimus de novo tuvo más complicaciones de herida que tacrolimus (47 % vs 8 %). Antes de cirugía abdominal mayor programada, muchos centros pasan temporalmente a un ICN; es práctica habitual, sin ensayos."
   },
-  "perla": "iTOR y cirugía: retrasan la cicatrización; en cirugía programada se pasa temporalmente a ICN.",
+  "perla": "iTOR y cirugía abdominal mayor: retrasan la cicatrización; muchos centros pasan temporalmente a ICN (práctica, no guía).",
   "referencias": [
-   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally, Floege, Tonelli, Johnson; Elsevier 2023), sección de trasplante renal.",
-   "Pascual J, et al. Everolimus with reduced calcineurin inhibitor exposure in renal transplantation (TRANSFORM). J Am Soc Nephrol 2018;29:1979-1991 (ensayo parteaguas)."
+   "Dean PG, et al. Wound-healing complications after kidney transplantation: a prospective, randomized comparison of sirolimus and tacrolimus. Transplantation 2004;77:1555-1561 (ensayo base).",
+   "Vivek K, Paß M, Köckerling F, Papalois V. Incisional hernia repair after abdominal organ transplantation: current evidence, controversies and research gaps. J Abdom Wall Surg 2026;5:17970 (la conversión perioperatoria no se ha probado en ensayos).",
+   "Comprehensive Clinical Nephrology, 7.ª ed. (Feehally, Floege, Tonelli, Johnson; Elsevier 2023), sección de trasplante renal."
   ],
   "origen": [
    "El Residente Miniatura (dic 2026)"
@@ -5438,7 +5453,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-INT-1",
@@ -5453,7 +5469,7 @@
   "opciones": {
    "A": "Usar rifampicina y reducir el tacrolimus a la mitad por inhibición",
    "B": "Usar rifampicina sin cambios, pues la interacción es poco relevante",
-   "C": "Suspender tacrolimus mientras dure todo el tratamiento antituberculoso",
+   "C": "Suspender tacrolimus durante los seis meses del tratamiento antituberculoso",
    "D": "Sustituir rifampicina por rifabutina y medir el tacrolimus cada semana",
    "E": "Dar isoniazida sola por 6 meses para evitar las interacciones con ICN"
   },
@@ -5477,7 +5493,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-INT-2",
@@ -5517,7 +5534,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-INT-3",
@@ -5556,7 +5574,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-CYP-1",
@@ -5595,7 +5614,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-CYP-2",
@@ -5609,10 +5629,10 @@
   "enunciado": "¿Qué tratamiento actúa mejor sobre el mecanismo de esta hiperpotasemia?",
   "opciones": {
    "A": "Espironolactona, que corrige el hipoaldosteronismo y el potasio a la vez",
-   "B": "Suplemento de magnesio solo, porque la hipomagnesemia lo explica todo",
+   "B": "Suplemento de magnesio aislado, porque la hipomagnesemia explica el cuadro",
    "C": "Diurético tiazídico, porque el tacrolimus activa el cotransportador NCC",
    "D": "Cambiar tacrolimus por ciclosporina, que no modifica el potasio sérico",
-   "E": "Fludrocortisona sola, ya que el defecto es la falta total de aldosterona"
+   "E": "Fludrocortisona aislada, porque el defecto es una deficiencia de aldosterona"
   },
   "clave": "C",
   "explicaciones": {
@@ -5634,7 +5654,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-CYP-3",
@@ -5647,7 +5668,7 @@
   "continuacion": "A los 4 meses: cefalea, crisis convulsiva tónico-clónica y ceguera cortical; TA 178/104, tacrolimus 10 ng/mL. La RM muestra hiperintensidad T2/FLAIR parietooccipital subcortical bilateral.",
   "enunciado": "¿Cuál es el diagnóstico y la conducta más adecuados?",
   "opciones": {
-   "A": "Leucoencefalopatía multifocal progresiva por virus JC; suspender todo",
+   "A": "Leucoencefalopatía multifocal progresiva por virus JC; suspender la inmunosupresión",
    "B": "Linfoma primario del SNC; iniciar rituximab y metotrexato de inmediato",
    "C": "Encefalitis por CMV; iniciar ganciclovir sin modificar el tacrolimus",
    "D": "PRES: controlar la TA y reducir o cambiar el ICN, aunque esté en meta",
@@ -5673,7 +5694,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MMF-1",
@@ -5690,7 +5712,7 @@
    "B": "Cambiar micofenolato por azatioprina y esperar ≥6 semanas para concebir",
    "C": "Mantener el mismo esquema, porque el micofenolato es seguro en el embarazo",
    "D": "Cambiar tacrolimus por sirolimus, que se prefiere durante el embarazo",
-   "E": "Diferir el embarazo hasta cumplir 5 años del trasplante en cualquier caso"
+   "E": "Diferir el embarazo hasta cumplir 5 años del trasplante, sin otro cambio"
   },
   "clave": "B",
   "explicaciones": {
@@ -5713,7 +5735,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-MMF-2",
@@ -5752,7 +5775,8 @@
   "sub": "21.b",
   "tema_id": 21,
   "obj": "21.o6",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-TCMR-1",
@@ -5792,7 +5816,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-TCMR-2",
@@ -5805,7 +5830,7 @@
   "continuacion": "Recibe pulsos de metilprednisolona. A las 3 semanas la creatinina es 1.9 mg/dL. Nueva biopsia: i1, t1, y una arteria con linfocitos subendoteliales que reducen <25 % de la luz; g0, ptc0; C4d y DSA negativos.",
   "enunciado": "¿Cuál es el diagnóstico de Banff de esta segunda biopsia?",
   "opciones": {
-   "A": "Cambios limítrofes (borderline) por i1 con t1",
+   "A": "Cambios limítrofes (borderline) por i1 con tubulitis t1",
    "B": "Rechazo mediado por células T agudo grado IIB",
    "C": "Rechazo mediado por células T agudo grado III",
    "D": "Rechazo mediado por anticuerpos activo C4d negativo",
@@ -5831,7 +5856,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-TCMR-3",
@@ -5848,7 +5874,7 @@
    "B": "Rechazo mediado por células T crónico activo grado II",
    "C": "Rechazo mediado por células T crónico activo grado IA",
    "D": "Fibrosis intersticial y atrofia tubular sin rechazo activo",
-   "E": "Rechazo mediado por anticuerpos crónico activo"
+   "E": "Rechazo mediado por anticuerpos crónico activo del injerto"
   },
   "clave": "C",
   "explicaciones": {
@@ -5870,7 +5896,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-AMR-1",
@@ -5884,7 +5911,7 @@
   "enunciado": "Según Banff 2022, ¿cómo se clasifica esta biopsia?",
   "opciones": {
    "A": "Rechazo mediado por anticuerpos activo C4d negativo",
-   "B": "Rechazo mediado por anticuerpos probable (probable AMR)",
+   "B": "Rechazo mediado por anticuerpos en categoría probable",
    "C": "Inflamación microvascular DSA-negativa y C4d-negativa",
    "D": "Cambios limítrofes (borderline) sospechosos de TCMR",
    "E": "Biopsia sin alteraciones; el DSA aislado no tiene relevancia"
@@ -5909,7 +5936,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-AMR-2",
@@ -5949,7 +5977,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-AMR-3",
@@ -5987,7 +6016,8 @@
   "sub": "21.a",
   "tema_id": 21,
   "obj": "21.o2",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-DIF-1",
@@ -6002,9 +6032,9 @@
   "opciones": {
    "A": "Inmunofluorescencia para C4d en capilares peritubulares",
    "B": "Inmunohistoquímica para citomegalovirus en células tubulares",
-   "C": "Inmunohistoquímica para SV40 (antígeno T grande de poliomavirus)",
+   "C": "Inmunohistoquímica para SV40 del poliomavirus en el tejido renal",
    "D": "Microscopia electrónica para depósitos densos subepiteliales",
-   "E": "Citología urinaria con células 'decoy' como única prueba"
+   "E": "Citología urinaria en busca de células 'decoy' sin biopsia"
   },
   "clave": "C",
   "explicaciones": {
@@ -6027,7 +6057,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-DIF-2",
@@ -6066,7 +6097,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-DIF-3",
@@ -6080,8 +6112,8 @@
   "enunciado": "Según Banff 2022, ¿cuál es el diagnóstico?",
   "opciones": {
    "A": "Rechazo mediado por anticuerpos activo con C4d negativo",
-   "B": "Rechazo mediado por anticuerpos probable",
-   "C": "Cambios limítrofes (borderline) sospechosos de TCMR",
+   "B": "Rechazo mediado por anticuerpos en categoría probable",
+   "C": "Cambios limítrofes sospechosos de rechazo mediado por células T",
    "D": "Rechazo mediado por células T agudo grado IA",
    "E": "Inflamación microvascular DSA-negativa y C4d-negativa"
   },
@@ -6105,7 +6137,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-HLA-1",
@@ -6119,10 +6152,10 @@
   "enunciado": "¿Qué interpretación de estos resultados es correcta?",
   "opciones": {
    "A": "La CDC negativa descarta riesgo y permite un trasplante sin precauciones",
-   "B": "La citometría positiva es contraindicación absoluta, igual que CDC T+",
-   "C": "La citometría B positiva aislada indica autoanticuerpos sin importancia",
+   "B": "La citometría positiva contraindica el trasplante, igual que una CDC T+",
+   "C": "La citometría B positiva aislada refleja autoanticuerpos sin importancia",
    "D": "DSA de intensidad moderada: la CDC no lo detecta por menor sensibilidad",
-   "E": "La MFI de 3 500 equivale a un título y siempre causa CDC positiva"
+   "E": "La MFI de 3 500 equivale a un título y predice una CDC positiva"
   },
   "clave": "D",
   "explicaciones": {
@@ -6144,7 +6177,8 @@
   "sub": "21.a",
   "tema_id": 21,
   "obj": "21.o2",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-HLA-2",
@@ -6160,7 +6194,7 @@
    "A": "Autoanticuerpos IgM que causan una CDC falsamente positiva",
    "B": "Anticuerpos contra antígenos no HLA del endotelio renal del donante",
    "C": "Error de tipificación HLA del donante, que no expresa realmente A2",
-   "D": "Efecto prozona: el complemento bloquea la detección y baja la MFI",
+   "D": "Efecto prozona: el complemento fijado bloquea la detección y baja la MFI",
    "E": "DSA de baja intensidad, irrelevante por tener MFI menor de 1 000"
   },
   "clave": "D",
@@ -6183,7 +6217,8 @@
   "sub": "21.a",
   "tema_id": 21,
   "obj": "21.o2",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-HLA-3",
@@ -6198,8 +6233,8 @@
   "opciones": {
    "A": "Escinde la IgG en horas, pero los DSA rebotan y se dan otros IgG después",
    "B": "Depleta las células plasmáticas productoras de DSA de forma duradera",
-   "C": "Bloquea el componente C5 y por eso evita la lisis mediada por complemento",
-   "D": "Requiere varias sesiones de aféresis y semanas para negativizar la prueba",
+   "C": "Bloquea el componente C5 y así evita la lisis mediada por complemento",
+   "D": "Requiere varias aféresis y semanas para negativizar la prueba cruzada",
    "E": "Su efecto es selectivo sobre IgG anti-HLA, sin afectar otros anticuerpos"
   },
   "clave": "A",
@@ -6222,7 +6257,8 @@
   "sub": "21.a",
   "tema_id": 21,
   "obj": "21.o2",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-ABO-1",
@@ -6235,11 +6271,11 @@
   "continuacion": "",
   "enunciado": "Si se decide un trasplante ABO incompatible, ¿qué preparación es la adecuada?",
   "opciones": {
-   "A": "Rituximab y aféresis hasta títulos anti-A bajos (≈≤1:8) al trasplante",
-   "B": "Esplenectomía obligatoria antes de la cirugía y sin aféresis previa",
-   "C": "Ninguna preparación, porque los anticuerpos anti-A son de tipo IgM",
-   "D": "Solo IgIV a dosis altas, sin necesidad de medir los títulos anti-A",
-   "E": "Aceptar el trasplante solo si el título anti-A basal es mayor de 1:512"
+   "A": "Rituximab y aféresis hasta lograr títulos anti-A bajos el día del trasplante",
+   "B": "Esplenectomía antes de la cirugía como preparación, sin aféresis ni rituximab",
+   "C": "Omitir la preparación, ya que los anticuerpos anti-A de tipo IgM no dañan el injerto",
+   "D": "IgIV a dosis altas como preparación, sin necesidad de medir los títulos anti-A",
+   "E": "Aceptar el trasplante si el título anti-A basal es mayor de 1:512"
   },
   "clave": "A",
   "explicaciones": {
@@ -6261,7 +6297,8 @@
   "sub": "21.a",
   "tema_id": 21,
   "obj": "21.o2",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-ABO-2",
@@ -6274,7 +6311,7 @@
   "continuacion": "Tres meses después, creatinina 1.1 mg/dL estable; biopsia de protocolo: C4d difuso en capilares peritubulares, sin MVI (g0, ptc0), sin tubulitis; títulos anti-A 1:4 y sin DSA anti-HLA.",
   "enunciado": "¿Cuál es la interpretación correcta?",
   "opciones": {
-   "A": "Rechazo mediado por anticuerpos activo que requiere plasmaféresis",
+   "A": "Rechazo mediado por anticuerpos activo, que requiere plasmaféresis urgente",
    "B": "Rechazo mediado por anticuerpos crónico activo con glomerulopatía",
    "C": "Rechazo mediado por células T limítrofe sin inflamación intersticial",
    "D": "Microangiopatía trombótica por ICN que exige cambiar a belatacept",
@@ -6300,7 +6337,8 @@
   "sub": "21.c",
   "tema_id": 21,
   "obj": "21.o8",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-ETI-1",
@@ -6313,8 +6351,8 @@
   "continuacion": "",
   "enunciado": "Según la Declaración de Estambul (2018), ¿cómo se clasifica lo que plantea?",
   "opciones": {
-   "A": "Compensación legítima, porque la casa cubre los gastos del donante",
-   "B": "Comercialismo y, si viaja a comprar un riñón, turismo de trasplante",
+   "A": "Compensación legítima, porque la empresa cubre los gastos del donante",
+   "B": "Comercialismo y, si viaja para comprar un riñón, turismo de trasplante",
    "C": "Aceptable si el donante firma un consentimiento informado completo",
    "D": "Altruismo recíproco entre patrón y empleado, válido éticamente",
    "E": "Viaje de trasplante legítimo, pues se hará en un país donde es legal"
@@ -6339,7 +6377,8 @@
   "sub": "21.h",
   "tema_id": 21,
   "obj": "21.o10",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-ETI-2",
@@ -6353,10 +6392,10 @@
   "enunciado": "Según la Ley General de Salud de México, ¿qué afirmación es correcta?",
   "opciones": {
    "A": "Puede donar un no pariente, sin pago y con consentimiento ante notario",
-   "B": "La donación en vida entre no parientes está prohibida en todos los casos",
+   "B": "La donación en vida entre no parientes está prohibida por la ley mexicana",
    "C": "Basta un contrato privado de compensación firmado por ambas partes",
-   "D": "Se permite un pago si la cantidad la fija el CENATRA de forma oficial",
-   "E": "Solo pueden donar el cónyuge y los parientes de primer grado"
+   "D": "Se permite un pago si la cantidad la fija el CENATRA de manera oficial",
+   "E": "La donación se limita al cónyuge y a los parientes de primer grado"
   },
   "clave": "A",
   "explicaciones": {
@@ -6378,7 +6417,8 @@
   "sub": "21.h",
   "tema_id": 21,
   "obj": "21.o10",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-ETI-3",
@@ -6392,7 +6432,7 @@
   "enunciado": "¿Cuál es la conducta más adecuada del equipo?",
   "opciones": {
    "A": "Informar a la familia la verdad para que deje de presionarla",
-   "B": "Respetar su retiro y decir a la familia solo que no es candidata",
+   "B": "Respetar su retiro y decir a la familia que no es candidata",
    "C": "Continuar el protocolo, porque ya firmó el consentimiento inicial",
    "D": "Convencerla de donar explicándole el bajo riesgo de la nefrectomía",
    "E": "Pasarla a psicología y seguir el protocolo hasta que cambie de idea"
@@ -6417,7 +6457,8 @@
   "sub": "21.h",
   "tema_id": 21,
   "obj": "21.o10",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-LP-1",
@@ -6431,10 +6472,10 @@
   "enunciado": "¿Cuál es el diagnóstico más adecuado?",
   "opciones": {
    "A": "Hiperglucemia transitoria del postrasplante temprano",
-   "B": "Prediabetes; requiere curva de tolerancia antes de cualquier diagnóstico",
+   "B": "Prediabetes; requiere curva de tolerancia antes del diagnóstico",
    "C": "Diabetes tipo 1 de inicio tardío, que exige anticuerpos anti-GAD",
    "D": "Diabetes mellitus postrasplante (DMPT) establecida",
-   "E": "Ningún diagnóstico: la HbA1c no es válida en ningún trasplantado"
+   "E": "Sin diagnóstico: la HbA1c no es válida en el paciente trasplantado"
   },
   "clave": "D",
   "explicaciones": {
@@ -6456,7 +6497,8 @@
   "sub": "21.f",
   "tema_id": 21,
   "obj": "21.o7",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-LP-2",
@@ -6469,9 +6511,9 @@
   "continuacion": "Se refuerzan dieta y ejercicio. Tres meses después, HbA1c 7.4 %; TFGe estable en 50 mL/min/1.73 m², sin IVU recientes.",
   "enunciado": "¿Cuál es la conducta farmacológica más adecuada?",
   "opciones": {
-   "A": "Convertir tacrolimus a ciclosporina como primer paso obligatorio",
+   "A": "Convertir tacrolimus a ciclosporina como el primer paso del manejo",
    "B": "Suspender prednisona y micofenolato y dejar tacrolimus en monoterapia",
-   "C": "Insulina basal como única opción, pues los orales están contraindicados",
+   "C": "Insulina basal, pues los antidiabéticos orales están contraindicados",
    "D": "Glibenclamida a dosis alta, el fármaco preferido en el trasplante renal",
    "E": "Añadir un iSGLT2, con TFGe estable, vigilando IVU, volemia y creatinina"
   },
@@ -6495,7 +6537,8 @@
   "sub": "21.f",
   "tema_id": 21,
   "obj": "21.o7",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "TXJ-LP-3",
@@ -6534,7 +6577,8 @@
   "sub": "21.f",
   "tema_id": 21,
   "obj": "21.o4",
-  "peso": 75
+  "peso": 75,
+  "refuerzo": true
  },
  {
   "id": "BC-VAT-1",
@@ -6586,7 +6630,7 @@
   "enunciado": "¿Cuál es el estudio inicial y qué hallazgo apoya la sospecha principal?",
   "opciones": {
    "A": "Gammagrama con MAG3: retención cortical del radiotrazador con excreción tardía conservada",
-   "B": "Doppler con velocidad sistólica mayor de 250 cm/s en la anastomosis arterial",
+   "B": "Doppler con velocidad sistólica mayor de 250 cm/s en la anastomosis de la arteria renal",
    "C": "Biopsia del injerto con tubulitis e infiltrado intersticial mayor de 25%",
    "D": "Doppler del injerto: sin flujo venoso y con flujo diastólico arterial invertido",
    "E": "Tomografía simple con colección hipodensa perirrenal tipo linfocele"
@@ -6663,8 +6707,8 @@
   "opciones": {
    "A": "Toxicidad tubular por tacrolimus con síndrome de Fanconi completo",
    "B": "Malabsorción intestinal de fosfato inducida por el micofenolato",
-   "C": "Deficiencia de 25-OH vitamina D como causa única de la fosfaturia",
-   "D": "Exceso de calcitriol producido por el injerto que estimula la fosfaturia",
+   "C": "Deficiencia de 25-OH vitamina D como causa principal de la fosfaturia",
+   "D": "Exceso de calcitriol del injerto que estimula la fosfaturia",
    "E": "FGF23 y PTH persistentes que inhiben la reabsorción proximal de fosfato"
   },
   "clave": "E",
