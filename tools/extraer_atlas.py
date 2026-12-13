@@ -1,7 +1,8 @@
 """Doble clic: copia a paquete_juego/ las figuras del atlas que usa El Residente Miniatura.
 Busca en esta carpeta cualquier .zip (p. ej. «Imágenes completas fisiopatología.zip» o figuras_completo.zip)
 y también figuras sueltas. No modifica nada más. Luego, en el juego: PARTIDA → 📷 CARGAR IMÁGENES → elige todo paquete_juego."""
-import os, sys, zipfile, shutil
+import os, re, sys, zipfile, shutil
+limpio = lambda n: re.sub(r"_https_t_me_\w*?(\.\w+)$", r"\1", n)
 AQUI = os.path.dirname(os.path.abspath(sys.argv[0]))
 OUT = os.path.join(AQUI, "paquete_juego")
 FIGS = [
@@ -9,7 +10,7 @@ FIGS = [
  "cap001_introduction_renal_pathology_p41_pseudothrombi.webp",
  "cap004_minimal_change_disease_p71_foot_process_effacement.webp",
  "cap004_minimal_change_disease_p75_normal_gbm.webp",
- "cap008_focal_segmental_glomerulosclerosis_primary_p87_segmental_glomerulosclerosis_https_t_me_ebookers_https_t.webp",
+ "cap008_focal_segmental_glomerulosclerosis_primary_p87_segmental_glomerulosclerosis.webp",
  "cap008_focal_segmental_glomerulosclerosis_primary_p92_foot_process_effacement.webp",
  "cap010_collapsing_glomerulopathy_p101_reactive_hypercellular_visceral_epithelium.webp",
  "cap010_collapsing_glomerulopathy_p109_tubuloreticular_inclusion_hiv.webp",
@@ -89,7 +90,7 @@ def main():
             try:
                 with zipfile.ZipFile(ruta) as z:
                     for info in z.infolist():
-                        base = os.path.basename(info.filename)
+                        base = limpio(os.path.basename(info.filename))
                         if base in faltan:
                             with z.open(info) as src, open(os.path.join(OUT, base), "wb") as dst: shutil.copyfileobj(src, dst)
                             faltan.discard(base)
@@ -97,8 +98,8 @@ def main():
     for raiz, _, arch in os.walk(AQUI):
         if raiz.startswith(OUT): continue
         for a in arch:
-            if a in faltan:
-                shutil.copy(os.path.join(raiz, a), os.path.join(OUT, a)); faltan.discard(a)
+            if limpio(a) in faltan:
+                shutil.copy(os.path.join(raiz, a), os.path.join(OUT, limpio(a))); faltan.discard(limpio(a))
     print("Listo:", len(FIGS) - len(faltan), "de", len(FIGS), "figuras en paquete_juego")
     if faltan: print("No encontré:", *sorted(faltan), sep="\n  ")
 try: main()

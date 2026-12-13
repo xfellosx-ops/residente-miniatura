@@ -183,6 +183,8 @@ function touch(k){try{const t=tsGet();t[k]=Date.now();localStorage.setItem("rm_t
 function gsave(){try{localStorage.setItem(GKEY,JSON.stringify(G));touch(GKEY)}catch(e){}}
 /* ================= utilidades ================= */
 const $=s=>document.querySelector(s), pn=$("#pn");
+/* pantalla nueva en el panel → arriba (en teléfono la cifra principal quedaba fuera de la vista) */
+try{new MutationObserver(()=>{pn.scrollTop=0}).observe(pn,{childList:true})}catch(e){}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cleanEx=t=>String(t||"").replace(/^\s*(Correct[oa]|Incorrect[oa]|Falso|Verdadero)\s*[.:,;—-]\s*/i,"");
@@ -2862,7 +2864,7 @@ function ampliaImg(u,x){const d=document.createElement("div");d.id="imgfull";d.s
  im.onclick=ev=>{z=!z;if(z){const r=im.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height;im.style.width=(sc.clientWidth*2.5)+"px";im.style.height=(sc.clientHeight*2.5)+"px";im.style.cursor="zoom-out";sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2}else{im.style.width="100%";im.style.height="100%";im.style.cursor="zoom-in"}};
  const cerrar=()=>{d.remove();removeEventListener("keydown",k,true)},k=e=>{if(e.key==="Escape"||e.key==="Backspace"){e.stopPropagation();e.preventDefault();cerrar()}};
  d.querySelector("button").onclick=cerrar;addEventListener("keydown",k,true)}
-async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name,f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}
+async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name.replace(/_https_t_me_\w*?(\.\w+)$/,"$1"),f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}
 function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
  pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión __BUILD__</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
