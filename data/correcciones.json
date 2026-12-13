@@ -35,9 +35,9 @@
   }
  },
  "AZ22-6": {
-  "motivo": "Había dos INCORRECTAS: la aspirina «antes de la semana 12» también es falsa (se inicia de la 12 a la 16, no antes). Se corrige C y se redacta B como absoluto claramente falso. Caso partido integrado en viñeta completa.",
+  "motivo": "Había dos INCORRECTAS: la aspirina «antes de la semana 12» también es falsa (se inicia de la 12 a la 16, no antes). Se corrige C y se redacta B como absoluto claramente falso. Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
-   "B": "Toda paciente con albúmina <2.5 g/dL recibe anticoagulación fija",
+   "B": "Con albúmina <2.5 g/dL se indica anticoagulación a dosis fija",
    "C": "La aspirina se inicia entre la semana 12 y la 16 y sigue hasta la 36",
    "E": "Vigilar la presión arterial y el peso en cada visita"
   },
@@ -99,7 +99,7 @@
   "caso": "A las 2:00 h se notifica un donante fallecido. La red cuenta con su tipificación HLA y con el single antigen reciente de los receptores en lista de varios centros."
  },
  "AZ8-1": {
-  "motivo": "Tipo «todas las anteriores»: A, B y D también eran verdaderas. Se reescribe como EXCEPTO con un solo distractor falso. Viñeta clínica con cifras; enunciado de conducta o interpretación.",
+  "motivo": "Tipo «todas las anteriores»: A, B y D también eran verdaderas. Se reescribe como EXCEPTO con un solo distractor falso. Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "enunciado": "¿Cuál de los siguientes NO es un objetivo del manejo de su nefritis lúpica?",
   "clave": "E",
   "opciones": {
@@ -107,7 +107,7 @@
    "B": "Reducir la toxicidad por fármacos",
    "C": "Preservar la TFGe a largo plazo",
    "D": "Evitar recaídas renales del lupus",
-   "E": "Normalizar anti-dsDNA y C3 en todos"
+   "E": "Normalizar anti-dsDNA y C3 séricos"
   },
   "explicaciones": {
    "A": "Es objetivo: la proteinuria residual es el mejor marcador de respuesta y pronóstico.",
@@ -691,10 +691,13 @@
   "enunciado": "¿Qué tipo de acidosis metabólica es el que predomina en su situación?"
  },
  "AZ19-3": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Pista con BA >15 en ERC: busca lactato, cetonas, metanol, etilenglicol o 5-oxoprolina por paracetamol.",
   "caso": "Hombre de 58 años con ERC G4 (TFGe 24 mL/min/1.73 m²), HCO₃ 15 mEq/L, Na 138, Cl 102 mEq/L y albúmina 4.0 g/dL; anion gap de 21 mEq/L.",
-  "enunciado": "¿Qué implica en este paciente un anion gap >15 mEq/L?"
+  "enunciado": "¿Qué implica en este paciente un anion gap >15 mEq/L?",
+  "opciones": {
+   "A": "Sugiere otra causa además de la propia ERC"
+  }
  },
  "AZ19-4": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de interpretación.",
@@ -3208,7 +3211,8 @@
   ],
   "opciones": {
    "B": "Antibióticos como tratamiento único, porque la nefritis se debe a una infección persistente",
-   "D": "Observación sin tratamiento, porque este cuadro se resuelve de forma espontánea y sin dejar secuelas renales"
+   "D": "Observación sin tratamiento, porque este cuadro se resuelve de forma espontánea y sin dejar secuelas renales",
+   "C": "Bloqueo del SRAA y glucocorticoides como en la IgAN; ciclofosfamida si hay semilunas extensas"
   }
  },
  "NSC-3": {
@@ -3964,7 +3968,8 @@
   "perla": "Dato: los DSA de novo anti-DQ son los más frecuentes y los de peor pronóstico.",
   "opciones": {
    "A": "Se deben a incompatibilidad ABO, y no tienen relación con el HLA ni con la inmunosupresión actual ni con la adherencia del paciente",
-   "C": "Aparecen en el primer mes, y no se desarrollan después de la inducción ni con adherencia irregular"
+   "C": "Aparecen en el primer mes, y no se desarrollan después de la inducción ni con adherencia irregular",
+   "B": "DSA de novo, en especial HLA clase II, por subinmunosupresión; se predicen mejor por eplets (HLAMatchmaker) y causan ABMR crónico"
   }
  },
  "RMN-1": {
@@ -4174,7 +4179,8 @@
   ],
   "opciones": {
    "B": "Es posible con donador fallecido, porque la donación entre familiares no se acepta antes de iniciar la diálisis",
-   "E": "El trasplante se indica tras 3 años de diálisis, para confirmar que no hay recuperación de la función renal"
+   "E": "El trasplante se indica tras 3 años de diálisis, para confirmar que no hay recuperación de la función renal",
+   "A": "Trasplante anticipado de donador vivo antes de dializarse, con mejor supervivencia; evaluar pronto al par"
   }
  },
  "TSR-4": {
@@ -4429,7 +4435,8 @@
   ],
   "opciones": {
    "A": "Recuperación completa a las 12 semanas, como en la lesión renal aguda posparto habitual, por lo que puede suspenderse el seguimiento nefrológico",
-   "B": "Sin posibilidad de recuperación, porque la necrosis cortical es difusa y obliga a iniciar diálisis crónica y lista de trasplante ya"
+   "B": "Sin posibilidad de recuperación, porque la necrosis cortical es difusa y obliga a iniciar diálisis crónica y lista de trasplante ya",
+   "C": "Recuperación parcial con ERC residual; seguimiento de TFG y TA, y embarazo futuro con función estable y asesoría de alto riesgo"
   }
  },
  "AKS-2": {
@@ -4506,7 +4513,8 @@
   ],
   "opciones": {
    "C": "Toxicidad por inhibidor de calcineurina aislada, por los niveles altos de tacrolimus en el posoperatorio",
-   "B": "Glomerulonefritis posinfecciosa, por una infección bacteriana reciente en el período posoperatorio temprano"
+   "B": "Glomerulonefritis posinfecciosa, por una infección bacteriana reciente en el período posoperatorio temprano",
+   "E": "Anticuerpos anti-nefrina de novo contra el injerto (no expuesto antes); se trata con plasmaféresis, rituximab y/o ciclofosfamida"
   }
  },
  "CIS-1": {
@@ -4772,7 +4780,8 @@
   "opciones": {
    "A": "No es necesario cuantificar porque 3+ es diagnóstico de síndrome nefrótico y define el tratamiento",
    "D": "La tira detecta las proteínas por igual, incluidas las cadenas ligeras, por lo que no requiere confirmación ni cuantificación",
-   "E": "Debe pedirse electroforesis de proteínas en suero como primer paso, antes de cuantificar la proteinuria"
+   "E": "Debe pedirse electroforesis de proteínas en suero como primer paso, antes de cuantificar la proteinuria",
+   "C": "La tira detecta de preferencia albúmina (3+ ≈ 300 mg/dL), no cadenas ligeras; se cuantifica con cociente proteína/creatinina"
   }
  },
  "IMG-1": {
@@ -4936,7 +4945,8 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Dato: el dolor lumbar con hematuria se maneja con analgesia multimodal; los opioides crónicos se evitan.",
   "opciones": {
-   "E": "Nefrolitiasis microscópica no detectada por imagen; se trata con litotricia y citrato de potasio por el dolor y la hematuria"
+   "E": "Nefrolitiasis microscópica no detectada por imagen; se trata con litotricia y citrato de potasio por el dolor y la hematuria",
+   "A": "Síndrome de dolor lumbar con hematuria (de exclusión); analgesia cuidando opioides; intervenir si es refractario"
   }
  },
  "BXC-1": {
@@ -4961,7 +4971,8 @@
   "opciones": {
    "A": "Aneurisma micótico por infección del trayecto de la biopsia, que requiere nefrectomía urgente por riesgo de ruptura inminente",
    "B": "Nefritis intersticial aguda inducida por contraste; se trata con suspensión del medio y esteroides",
-   "E": "Trombosis de la vena renal, que requiere anticoagulación y no explica el soplo del flanco ni la masa pulsátil del paciente"
+   "E": "Trombosis de la vena renal, que requiere anticoagulación y no explica el soplo del flanco ni la masa pulsátil del paciente",
+   "C": "Fístula arteriovenosa posbiopsia (≈10–15%, en su mayoría autolimitada); si es sintomática, embolización superselectiva"
   }
  },
  "TGE-2": {
@@ -5425,7 +5436,8 @@
   "perla": "Cifra: abscesos renales <3 cm suelen curar solo con antibiótico.",
   "opciones": {
    "B": "Cambiar a antibiótico oral como medida única, porque el germen es sensible y la paciente tolera la vía oral",
-   "D": "Nefrectomía radical urgente, porque el absceso mayor de 5 cm requiere resección del riñón y de la grasa perirrenal"
+   "D": "Nefrectomía radical urgente, porque el absceso mayor de 5 cm requiere resección del riñón y de la grasa perirrenal",
+   "C": "Antibiótico parenteral más drenaje percutáneo guiado por imagen (<3 cm basta antibiótico; 3–5 cm se individualiza)"
   }
  },
  "EMF-2": {
@@ -5659,7 +5671,8 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Regla: en diálisis no hay tamizaje universal de cáncer renal; vigila a los de alto riesgo y expectativa larga.",
   "opciones": {
-   "E": "El tabaquismo explica el riesgo en diálisis, sin relación con la duración de la terapia ni con los quistes adquiridos"
+   "E": "El tabaquismo explica el riesgo en diálisis, sin relación con la duración de la terapia ni con los quistes adquiridos",
+   "D": "La ERC con diálisis eleva el riesgo de cáncer renal 3–6 veces, en especial con enfermedad quística adquirida y varones"
   },
   "explicaciones": {
    "E": "El tabaquismo contribuye, pero el tiempo en diálisis y la ERQ adquirida pesan más."
@@ -5791,8 +5804,11 @@
   }
  },
  "OAU-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Regla: si no hay remisión tras 6 meses sin el agente, piensa en membranosa primaria y mide anti-PLA2R."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Regla: si no hay remisión tras 6 meses sin el agente, piensa en membranosa primaria y mide anti-PLA2R.",
+  "opciones": {
+   "A": "Evolución esperada tras retirar el fármaco: soporte, e inmunosupresión si hay nefrótico grave o deterioro"
+  }
  },
  "OAU-3": {
   "motivo": "La perla repetía la explicación.",
@@ -5844,8 +5860,11 @@
   "perla": "Trampa: una pCO2 de 40 en una embarazada indica retención relativa de CO2."
  },
  "FIE-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la hidronefrosis fisiológica del embarazo predomina a la derecha."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "perla": "Dato: la hidronefrosis fisiológica del embarazo predomina a la derecha.",
+  "opciones": {
+   "C": "Normales: glucosuria por mayor TFG con menor reabsorción de glucosa; proteinuria anormal si excede 300 mg/24 h"
+  }
  },
  "CLC-1": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -6083,7 +6102,8 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Regla: en DM1 sin retinopatía, la albuminuria obliga a buscar otra causa.",
   "opciones": {
-   "D": "Indica que el paciente debe iniciar insulina cuanto antes, porque la ausencia de retinopatía refleja un control glucémico claramente deficiente"
+   "D": "Indica que el paciente debe iniciar insulina cuanto antes, porque la ausencia de retinopatía refleja un control glucémico claramente deficiente",
+   "E": "En DM1 la albuminuria diabética suele cursar con retinopatía; sin ella y con hematuria dismórfica, buscar otra causa (biopsia)"
   }
  },
  "DNA-3": {
@@ -6116,7 +6136,8 @@
    "Comprehensive Clinical Nephrology (trastornos del sodio)"
   ],
   "opciones": {
-   "C": "Sin cambio, porque la dextrosa al 5% es una solución isotónica y no altera el sodio sérico al metabolizarse la glucosa"
+   "C": "Sin cambio, porque la dextrosa al 5% es una solución isotónica y no altera el sodio sérico al metabolizarse la glucosa",
+   "B": "Caída de ≈10 mEq/L (≈5 por litro), porque el agua libre se reparte en el agua corporal total y la ADH no osmótica limita su excreción"
   }
  },
  "FLU-4": {
@@ -6211,7 +6232,8 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "perla": "Trampa: la nitrofurantoína se evita a término por riesgo de hemólisis neonatal.",
   "opciones": {
-   "E": "Trimetoprima-sulfametoxazol, porque el folato no se afecta y el fármaco se considera seguro a lo largo del primer trimestre del embarazo"
+   "E": "Trimetoprima-sulfametoxazol, porque el folato no se afecta y el fármaco se considera seguro a lo largo del primer trimestre del embarazo",
+   "B": "Cefalexina (primera generación, riesgo cruzado bajo en alergia leve tardía); se evitan nitrofurantoína, TMP-SMX y quinolonas"
   }
  },
  "BAE-3": {
@@ -8098,7 +8120,7 @@
  "MTJ-2": {
   "opciones": {
    "C": "La plasmaféresis perioperatoria está contraindicada",
-   "E": "Puede donar solo si no porta la variante de CFH"
+   "E": "Donaría si se descarta en él la variante de CFH"
   },
   "explicaciones": {
    "E": "Correcto. KDIGO 2017: el donador vivo relacionado solo se acepta si se identificó la variante patógena del receptor y se descarta en el donador; si no, se evita por riesgo de SHUa en el donador tras la nefrectomía. El receptor necesita profilaxis anti-C5 por alto riesgo de recurrencia."
@@ -8107,7 +8129,7 @@
    "Goodship THJ et al. Kidney Int 2017;91:539-551 (KDIGO Controversies aHUS/C3G)",
    "Noris M, Ruggenenti PL, Remuzzi G. Thrombotic Microangiopathies, Including Hemolytic Uremic Syndrome. En: Comprehensive Clinical Nephrology, 7.ª ed., 2023, cap. 30, pp. 350-362"
   ],
-  "motivo": "La donación de vivo relacionado no es contraindicación absoluta: se acepta si se descarta en el donador la variante del receptor (KDIGO 2017)."
+  "motivo": "La donación de vivo relacionado no es contraindicación absoluta: se acepta si se descarta en el donador la variante del receptor (KDIGO 2017). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
  },
  "FSJ-2": {
   "caso": "Paciente con diabetes tipo 1 e hiperfiltración que inicia un iSGLT2 y su TFGe baja 4 mL/min a las 2 semanas.",
@@ -8160,7 +8182,8 @@
    "A": "Su desenlace primario fue un compuesto renal duro a 2 años, que se redujo cerca de 30% con el inicio combinado",
    "B": "La albuminuria bajó ≈52% con la combinación, efecto debido casi por completo a la empagliflozina, con aporte marginal de finerenona",
    "D": "El efecto aditivo fue transitorio: a los 180 días la albuminuria era igual que con cada fármaco por separado",
-   "E": "La combinación funciona si la albuminuria es menor de 30 mg/g, porque en albuminuria mayor el efecto aditivo desaparece"
+   "E": "La combinación funciona si la albuminuria es menor de 30 mg/g, porque en albuminuria mayor el efecto aditivo desaparece",
+   "C": "Finerenona más empagliflozina redujeron la albuminuria ≈52% a 180 días: 29–32% más que por separado (efecto aditivo)"
   },
   "explicaciones": {
    "A": "El desenlace primario fue el cambio de la albuminuria a 180 días (sustituto), no eventos renales duros.",
@@ -8476,8 +8499,11 @@
  },
  "ANJ-12": {
   "enunciado": "¿Qué resultado de los ensayos es correcto?",
-  "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica. Resultados de ensayos fase 3 y estatus regulatorio de inhibidores de PHD: memoria.",
-  "nivel": "dato"
+  "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica. Resultados de ensayos fase 3 y estatus regulatorio de inhibidores de PHD: memoria. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "nivel": "dato",
+  "opciones": {
+   "C": "Vadadustat: inferior sin diálisis en MACE"
+  }
  },
  "ANJ-13": {
   "enunciado": "¿Cuál es la conducta más sensata?",
@@ -8663,7 +8689,8 @@
   "opciones": {
    "A": "Menos frecuente que la LRA y hospitalaria",
    "B": "Igual de frecuente, precedida por LRA",
-   "D": "Detectable con biomarcadores urinarios"
+   "D": "Detectable con biomarcadores urinarios",
+   "E": "2.7 veces más prevalente, mayormente ambulatoria"
   },
   "explicaciones": {
    "D": "Se define por creatinina y TFG, no por biomarcadores."
@@ -9260,7 +9287,10 @@
  },
  "FSJ-3": {
   "nivel": "dato",
-  "motivo": "Fisiología pura del transporte proximal; sin decisión clínica."
+  "motivo": "Fisiología pura del transporte proximal; sin decisión clínica. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "B": "SGLT2 reabsorbe ~90% de la glucosa"
+  }
  },
  "FSJ-4": {
   "caso": "Lactante varón de 6 meses con poliuria desde el nacimiento, irritabilidad y Na sérico de 154 mEq/L. Osmolalidad urinaria de 90 mOsm/kg que no cambia tras desmopresina; la vasopresina plasmática está alta.",
@@ -10443,7 +10473,8 @@
  "FRJ-1": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
-   "D": "No, porque no se ajusta con metabolitos"
+   "D": "No, porque no se ajusta con metabolitos",
+   "C": "Probablemente no: la fe activa es de 10%"
   }
  },
  "FRJ-6": {
@@ -10686,7 +10717,8 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
    "B": "No se ajusta la dosis, porque la obesidad no modifica la eliminación renal del antibiótico",
-   "D": "La TFGe indexada de 60 mL/min/1.73 m², porque es la más exacta para la dosificación de fármacos"
+   "D": "La TFGe indexada de 60 mL/min/1.73 m², porque es la más exacta para la dosificación de fármacos",
+   "A": "La TFGe no indexada (≈87 mL/min, × 2.5/1.73), porque la dosis depende de la depuración real"
   }
  },
  "TFM-3": {
@@ -10701,7 +10733,8 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
    "B": "Tomar el fármaco durante la sesión de hemodiálisis, para potenciar la depuración del potasio",
-   "C": "Tomar 10 g diarios, incluidos los días de diálisis, para mantener el potasio bajo de forma constante en el intervalo"
+   "C": "Tomar 10 g diarios, incluidos los días de diálisis, para mantener el potasio bajo de forma constante en el intervalo",
+   "D": "Iniciar 5 g/día en los días sin diálisis, titular hasta 15 g según el potasio predialítico (DIALIZE) y vigilar edema y peso"
   }
  },
  "FGF-4": {
@@ -11012,7 +11045,8 @@
  "PGL-3": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
-   "E": "Administrar bicarbonato de sodio en dosis altas por vía intravenosa y mantener el paracetamol, hasta que el pH supere 7.30"
+   "E": "Administrar bicarbonato de sodio en dosis altas por vía intravenosa y mantener el paracetamol, hasta que el pH supere 7.30",
+   "B": "Suspender el paracetamol, dar N-acetilcisteína, asegurar nutrición y tratar la sepsis; bicarbonato y HD si es grave"
   },
   "explicaciones": {
    "E": "El bicarbonato trata el síntoma y no corrige la causa, y el paracetamol perpetúa el cuadro."
@@ -11104,7 +11138,8 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
    "A": "Observación con vigilancia de la carga de EBV, porque la fiebre y las adenopatías suelen resolverse solas",
-   "E": "Trasplantectomía urgente e interrupción de la inmunosupresión, porque este trastorno no responde a rituximab"
+   "E": "Trasplantectomía urgente e interrupción de la inmunosupresión, porque este trastorno no responde a rituximab",
+   "C": "Estadificar con PET-TC y reducir la inmunosupresión, añadir rituximab; R-CHOP si no responde o es extensa"
   }
  },
  "TUB-3": {
@@ -11164,7 +11199,8 @@
   "opciones": {
    "A": "Antibióticos orales, porque el gas limitado al parénquima renal (clase 2) no requiere drenaje ni vigilancia estrecha",
    "C": "Nefrectomía urgente de rutina, porque la mortalidad con tratamiento conservador supera 50% en la clase 2",
-   "D": "Litotricia extracorpórea urgente, porque el gas indica obstrucción litiásica que debe fragmentarse pronto y sin drenaje"
+   "D": "Litotricia extracorpórea urgente, porque el gas indica obstrucción litiásica que debe fragmentarse pronto y sin drenaje",
+   "E": "Antibióticos IV de amplio espectro con drenaje percutáneo y alivio de la obstrucción; nefrectomía si fracasa"
   },
   "explicaciones": {
    "C": "La nefrectomía urgente de rutina es innecesaria cuando no hay factores de riesgo."
@@ -11329,7 +11365,8 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
    "A": "Analgesia sin anticoagulación, porque el infarto segmentario se resuelve de manera espontánea y sin secuelas",
-   "B": "Nefrectomía urgente, porque la embolia renal produce necrosis que obliga a extirpar el riñón afectado sin esperar a más estudios de imagen"
+   "B": "Nefrectomía urgente, porque la embolia renal produce necrosis que obliga a extirpar el riñón afectado sin esperar a más estudios de imagen",
+   "D": "Heparina y luego anticoagulación prolongada, control de la TA y búsqueda de la fuente embólica; trombólisis en casos graves"
   }
  },
  "IAR-4": {
@@ -11389,7 +11426,8 @@
   "opciones": {
    "A": "No requiere seguimiento, porque la nefritis intersticial se recupera por completo tras suspender el fármaco",
    "B": "Suspender los medicamentos antirreflujo de forma permanente, incluidos los antagonistas H2 y los antiácidos de uso común del paciente",
-   "D": "Cambiar a pantoprazol, porque no hay reactividad cruzada entre los distintos inhibidores de la bomba de protones"
+   "D": "Cambiar a pantoprazol, porque no hay reactividad cruzada entre los distintos inhibidores de la bomba de protones",
+   "E": "Evitar los IBP como clase (reactividad cruzada), usar antagonistas H2 ajustados a TFG, medidas antirreflujo y vigilar función renal"
   },
   "explicaciones": {
    "B": "No es necesario suspender el tratamiento antirreflujo; hay alternativas seguras."
@@ -11458,7 +11496,8 @@
  "CFD-2": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
-   "D": "Suspender de forma definitiva la finerenona con un potasio mayor de 5.0 mEq/L, sin intentar reiniciarla aunque el potasio baje después"
+   "D": "Suspender de forma definitiva la finerenona con un potasio mayor de 5.0 mEq/L, sin intentar reiniciarla aunque el potasio baje después",
+   "A": "Continuar sin subir la dosis, quitar el sustituto de sal con K⁺ y repetir el potasio en 1–2 semanas; suspender si K⁺ >5.5 mEq/L"
   }
  },
  "GLP-2": {
@@ -11472,7 +11511,8 @@
  "GLP-3": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
-   "C": "Los agonistas de GLP-1 están contraindicados como grupo con TFG menor de 60 mL/min, por su eliminación renal y su acumulación en el organismo"
+   "C": "Los agonistas de GLP-1 están contraindicados como grupo con TFG menor de 60 mL/min, por su eliminación renal y su acumulación en el organismo",
+   "E": "Semaglutida, liraglutida y dulaglutida no se ajustan por TFG; la exenatida (renal) no se usa con TFG <30; se evitan con CMT o NEM2"
   }
  },
  "HTE-1": {
@@ -11512,6 +11552,30 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
   "opciones": {
    "B": "Púrpura trombocitopénica trombótica; se confirma con ADAMTS13 y suele tener actividad normal de la enzima en este contexto clínico"
+  }
+ },
+ "VMAX-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Con 200 mOsm excreta cerca de 4 L como máximo; retiene el agua restante"
+  }
+ },
+ "HMM-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "D": "Salina isotónica abundante, calcitonina para efecto rápido y bisfosfonato o denosumab sostenido; asa tras lograr euvolemia"
+  }
+ },
+ "ALC-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "A": "Suspender calcio, álcali, vitamina D y tiazídico; salina isotónica y asa tras lograr euvolemia; calcitonina o diálisis si es grave"
+  }
+ },
+ "RCAP-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "opciones": {
+   "E": "Drenar primero con sonda; los fármacos no bastan"
   }
  }
 }
