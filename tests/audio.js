@@ -51,7 +51,11 @@ const path=require('path');const {chromium}=require('playwright');
    out.mus[name]={seg:+sec.toFixed(1),rms:+db(rms(d,0,Math.floor(R*SR))).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),once:!!tr.once}}
   for(const k of ['ok','bad','small','lvlup','win','master','hit','step','bump','enc','chal','door','locked','travel','roar','heal','faint','item','tick','conf'])
    {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
-  {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d);out.fx.sting={rms:+db(rms(d,...act(d))).toFixed(1),clics:c.n}}
+  {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d),[a,b]=act(d);const W=441,pk=peak(d);let e=a;for(let o=a;o+W<=b;o+=W){if(rms(d,o,o+W)>pk*Math.pow(10,-24/20))e=o+W}
+   /* rms durante el remate seco (STINGD); fin = último tramo de 10 ms a menos de 24 dB del pico (sin contar la cola del eco) */
+   out.fx.sting={rms:+db(rms(d,a,a+Math.floor(STINGD*SR))).toFixed(1),pico:+db(pk).toFixed(1),clics:c.n,fin:+((e-a)/SR).toFixed(2)};out.stingd=STINGD}
+  /* nivel de los efectos frente a la música real (para el informe) */
+  {const d=await rend(1.2,()=>{SND=2});out.silencio=+db(peak(d)).toFixed(1)}
   /* racha: ok sube de tono */
   out.boss2dif=!!TR.boss2&&TR.boss2.ch[0].s!==TR.boss.ch[0].s&&TR.boss2.ch[1].s!==TR.boss.ch[1].s;
   out.canales=Object.fromEntries(Object.entries(TR).map(([k,t])=>[k,t.ch.filter(c=>!c.d).map(c=>c.p.len)]));
@@ -84,6 +88,9 @@ const path=require('path');const {chromium}=require('playwright');
  /* identidad por región: lead/bajo/ritmo sobre una copia; ninguna caminata en más de 2 regiones */
  T(M.variante.lead==='p12'&&M.variante.bajo==='triangle'&&M.variante.ritmo&&M.variante.intacta&&M.variante.basura&&M.variante.nada,'variante de región mal aplicada: '+JSON.stringify(M.variante));
  {const R=require('../data/regiones.json'),n={};R.forEach(r=>{const k=(r.musica||{}).pista||'walk';n[k]=(n[k]||0)+1});for(const [k,c] of Object.entries(n))T(c<=2&&M.mus[k],'la caminata '+k+' se repite en '+c+' regiones o no existe')}
+ /* interfaz audible: tick ~1500 Hz y conf cerca de −24 dB; remate ≥ −15 dB y la pista entra cuando el remate termina */
+ for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
+ T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
