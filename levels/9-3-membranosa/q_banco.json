@@ -486,7 +486,7 @@
    "A": "Iniciar rituximab sin biopsia por nefrótico típico",
    "B": "Repetir el anti-PLA2R en 6 meses sin más estudios",
    "C": "Ciclofosfamida y esteroide por ser de riesgo alto",
-   "D": "Solo iSRAA y diurético, sin estudiar la causa",
+   "D": "Dar iSRAA y diurético, sin estudiar la causa",
    "E": "Biopsia renal con tinción de antígenos y de IgG"
   },
   "clave": "E",
@@ -523,7 +523,7 @@
   "opciones": {
    "A": "Tratarla como primaria de riesgo alto con rituximab",
    "B": "Buscar cáncer acorde a la edad y revisar fármacos",
-   "C": "Pedir anti-MBG y ANCA por probable vasculitis",
+   "C": "Pedir anti-MBG y ANCA por una probable vasculitis",
    "D": "Diagnosticar lupus clase V y dar micofenolato",
    "E": "Repetir la biopsia porque NELL1 es un artefacto"
   },
@@ -560,8 +560,8 @@
   "continuacion": "El tamizaje de cáncer sale negativo. Toma ácido alfa-lipoico desde hace 8 meses para una neuropatía.",
   "enunciado": "¿Cuál es la conducta más adecuada?",
   "opciones": {
-   "A": "Mantenerlo y repetir el tamizaje de cáncer al mes",
-   "B": "Rituximab y suspender el iSRAA por la proteinuria",
+   "A": "Mantenerlo y repetir el tamizaje de cáncer en un mes",
+   "B": "Rituximab y suspender el iSRAA por la proteinuria alta",
    "C": "Indicar trasplante anticipado por riesgo de ERC",
    "D": "Suspender el ácido lipoico y vigilar la proteinuria",
    "E": "Mantenerlo e iniciar ciclosporina de inmediato"
@@ -600,10 +600,10 @@
   "enunciado": "¿Cómo se clasifica su riesgo y qué se indica?",
   "opciones": {
    "A": "Riesgo alto: rituximab o ciclofosfamida y esteroide",
-   "B": "Riesgo moderado: esteroide solo, en dosis altas",
+   "B": "Riesgo moderado: esteroide en monoterapia a dosis altas",
    "C": "Muy alto: recambio plasmático y una biopsia de urgencia",
    "D": "Sin riesgo: el anti-PLA2R alto no tiene valor",
-   "E": "Riesgo bajo: solo soporte por otros 6 meses"
+   "E": "Riesgo bajo: mantener soporte otros 6 meses"
   },
   "clave": "A",
   "explicaciones": {
@@ -638,9 +638,9 @@
   "enunciado": "¿Cuál es la interpretación y la conducta?",
   "opciones": {
    "A": "Respuesta en curso; esperar 12 meses más sin cambios",
-   "B": "Recaída tardía; suspender todo y dejar solo iSRAA",
+   "B": "Recaída tardía; retirar inmunosupresores, dar iSRAA",
    "C": "Sin remisión inmunológica: redosificar o cambiar ya",
-   "D": "Resistencia: cambiar a esteroide solo en dosis altas",
+   "D": "Resistencia: pasar a esteroide aislado en dosis alta",
    "E": "Error de laboratorio; repetir el anti-PLA2R en 1 año"
   },
   "clave": "C",
@@ -676,10 +676,10 @@
   "continuacion": "Con ciclofosfamida logra remisión completa. Dos años después reaparece proteinuria de 5 g con anti-PLA2R positivo.",
   "enunciado": "¿Qué indica y cómo se trata?",
   "opciones": {
-   "A": "Lesión crónica; solo soporte porque no responde",
+   "A": "Lesión crónica; dar soporte porque ya no responderá",
    "B": "Nueva enfermedad; buscar otra glomerulopatía",
    "C": "Ciclofosfamida de nuevo, sin vigilar la dosis total",
-   "D": "Efecto tardío de la ciclofosfamida; solo observar",
+   "D": "Efecto tardío de la ciclofosfamida; observar sin tratar",
    "E": "Recaída inmune; tratar de nuevo, p. ej., rituximab"
   },
   "clave": "E",
@@ -714,10 +714,10 @@
   "continuacion": "",
   "enunciado": "¿Qué debe saber sobre la recurrencia en el injerto?",
   "opciones": {
-   "A": "Nunca recurre, porque el podocito del injerto es nuevo",
+   "A": "No recurre, porque el podocito del injerto es nuevo",
    "B": "Recurre en ~30–40 %, más con anti-PLA2R positivo",
-   "C": "Recurre siempre y por eso contraindica el donante vivo",
-   "D": "Recurre solo si el donante es familiar directo",
+   "C": "Recurre en >90 % y contraindica el donante vivo",
+   "D": "Recurre si el donante es un familiar de primer grado",
    "E": "Recurre en 5 %, sin relación con el anticuerpo"
   },
   "clave": "B",
@@ -753,8 +753,8 @@
   "continuacion": "Se trasplanta. A los 8 meses: proteinuria 2.5 g/día, anti-PLA2R 120 UR/mL y biopsia con membranosa recurrente.",
   "enunciado": "¿Cuál es el tratamiento más adecuado?",
   "opciones": {
-   "A": "Observar: la recurrencia nunca daña al injerto",
-   "B": "Subir el tacrolimus a valles de 15 ng/mL o más",
+   "A": "Observar: la recurrencia no acorta la vida del injerto",
+   "B": "Subir el tacrolimus hasta valles de 15 ng/mL o más",
    "C": "Pulsos de esteroide como en el rechazo celular",
    "D": "Rituximab, además del iSRAA y la inmunosupresión",
    "E": "Retirar el micofenolato para reducir infecciones"
@@ -793,7 +793,7 @@
   "enunciado": "¿Qué sugiere esta combinación?",
   "opciones": {
    "A": "Membranosa de novo, asociada a daño por anticuerpos",
-   "B": "Recurrencia típica de una membranosa anti-PLA2R",
+   "B": "Recurrencia típica de una membranosa anti-PLA2R previa",
    "C": "Nefropatía diabética recurrente en el injerto",
    "D": "Toxicidad aguda por tacrolimus en el glomérulo renal",
    "E": "Infección por BK con depósitos subepiteliales"
