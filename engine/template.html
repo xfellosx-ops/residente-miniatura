@@ -84,7 +84,7 @@ body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh -
 .icos{flex-wrap:nowrap}.icos .btn{flex:1 1 0;min-width:0;font-size:15px;line-height:1;padding:5px 3px;white-space:normal;letter-spacing:0}
 details.mas{margin:6px 0}details.mas>summary.btn{display:block;width:100%;text-align:center;margin:0}details.mas[open]>summary.btn{background:#ffe9a0}details.mas .row{margin-top:4px}
 .hud span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#h1{flex:1 1 auto;min-width:0}#h2,#h3{flex:none}.hud.off{display:none}
-body.sinnarco #zz,body.sinnarco #wk,body.sinnarco #sue,body.sinnarco #ba2,body.sinnarco #m5,body.sinnarco #m8,body.sinnarco #m12,body.sinnarco #pz,body.sinnarco #pw,body.sinnarco #t7,body.sinnarco #t2{display:none!important}
+body.sinnarco #bSue,body.sinnarco #tz,body.sinnarco #zz,body.sinnarco #wk,body.sinnarco #sue,body.sinnarco #ba2,body.sinnarco #m5,body.sinnarco #m8,body.sinnarco #m12,body.sinnarco #pz,body.sinnarco #pw,body.sinnarco #t7,body.sinnarco #t2{display:none!important}
 </style>
 </head>
 <body>
@@ -2511,7 +2511,7 @@ function menu(){duck(0);if(MODE==="title")return;const prev=MODE;held=null;if(MO
 function goHome(){held=null;KEYNAV=null;KEYA=null;BAT=null;RIV=null;document.querySelectorAll(".modal").forEach(m=>m.remove());save();sfx.tick();title()}
 function askHome(msg){const d=document.createElement("div");d.className="modal";d.innerHTML='<div class="box"><div class="who">¿SALIR AL INICIO?</div>'+msg+'<div class="row"><button class="btn" id="hY">🏠 IR AL INICIO</button><button class="btn alt" id="hN">SEGUIR AQUÍ</button></div></div>';document.body.appendChild(d);
  const prevA=KEYA;d.querySelector("#hY").onclick=()=>{d.remove();goHome()};d.querySelector("#hN").onclick=()=>{d.remove();KEYA=prevA};KEYA=()=>d.querySelector("#hN").click()}
-$("#bMenu").onclick=menu;$("#bSue").onclick=()=>{unlockAudio();if(MODE==="title")return wake(title);wake()};$("#bB").onclick=()=>{if(MODE==="world"||MODE==="dialog")menu()};
+$("#bMenu").onclick=menu;$("#bSue").onclick=()=>{if(!NARCO())return;unlockAudio();if(MODE==="title")return wake(title);wake()};$("#bB").onclick=()=>{if(MODE==="world"||MODE==="dialog")menu()};
 function pvt(after){let n=0,rts=[],t0=0,ready=false;const N=20;MODE="dialog";clearAll();
  const draw=(msg,go)=>{pn.innerHTML='<div class="who">CHEQUEO DE ALERTA '+(n+1)+'/'+N+'</div><div class="box" id="pv" style="height:130px;display:flex;align-items:center;justify-content:center;background:'+(go?"#f2c94c":"#c5d98a")+'">'+msg+'</div><div class="small">Toca el recuadro en cuanto se ponga amarillo.</div>';$("#pv").onpointerdown=tap};
  const arm=()=>{ready=false;draw("ESPERA…",false);later(()=>{ready=true;t0=performance.now();draw("¡TOCA!",true)},1500+Math.random()*2500)};
@@ -2672,7 +2672,7 @@ const BOT=navigator.webdriver||/jsdom/i.test(navigator.userAgent);let lastPoke=D
 addEventListener("pointerdown",()=>lastPoke=Date.now(),{passive:true});addEventListener("keydown",()=>lastPoke=Date.now(),{passive:true});
 if(!BOT)setInterval(()=>{if(document.hidden||alertOn||Date.now()-lastPoke>90000)return;actMin++;if(actMin<20||document.querySelector(".modal"))return;
  const n=sessN-qAt0,rate=(n/20).toFixed(1);actMin=0;blocks++;qAt0=sessN;const d=document.createElement("div");d.className="modal";
- d.innerHTML='<div class="box"><div class="who">⏸ PAUSA DE PIE · 3 MIN</div>Llevas 20 min: '+n+' preguntas ('+rate+'/min).'+(rate<1.5?' Rinde más la ⚔ GUARDIA que caminar.':'')+(blocks>=3?' Ya van '+blocks+' bloques: toca siesta.':'')+'<div class="row"><button class="btn" id="pa">LISTO, SIGO</button>'+(blocks>=3?'<button class="btn alt" id="pz">💤 SIESTA</button>':'')+'</div></div>';
+ d.innerHTML='<div class="box"><div class="who">⏸ PAUSA DE PIE · 3 MIN</div>Llevas 20 min: '+n+' preguntas ('+rate+'/min).'+(rate<1.5?' Rinde más la ⚔ GUARDIA que caminar.':'')+(blocks>=3&&NARCO()?' Ya van '+blocks+' bloques: toca siesta.':'')+'<div class="row"><button class="btn" id="pa">LISTO, SIGO</button>'+(blocks>=3&&NARCO()?'<button class="btn alt" id="pz">💤 SIESTA</button>':'')+'</div></div>';
  document.body.appendChild(d);const prevA=KEYA;d.querySelector("#pa").onclick=()=>{d.remove();KEYA=prevA};const z=d.querySelector("#pz");if(z)z.onclick=()=>{d.remove();blocks=0;siesta()};KEYA=()=>d.querySelector("#pa").click()},60000);
 /* ================= plan, simulacros fechados, semana y diario de J. ================= */
 /* plan ligado al pronóstico: los 3 temas donde más aciertos se ganan para llegar a 70 % (peso × lo que falta del tema) */

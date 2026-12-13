@@ -1,7 +1,10 @@
 // IMÁGENES DE ESTUDIO: con un mapa de prueba, la figura guardada en IndexedDB aparece tras responder la pregunta del concepto.
 // Se corre con un build que incluya data/imagenes_elegidas.json; si no hay mapa, la prueba solo comprueba que el cargador existe.
 const path=require('path');const {chromium}=require('playwright');
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:860}});const errs=[];p.on('pageerror',e=>errs.push(e.message));let bad=0;const fail=m=>{console.log('IMAGENES: '+m);bad++};
+// pares de oro: la imagen libre asignada a cada pregunta debe ser la esperada (o ninguna)
+const fs=require('fs');let badOro=0;{const html=fs.readFileSync(path.join(__dirname,'..','dist','index.html'),'utf8');const m=html.match(/IMGMAP=(\{.*?\});/);const M=m?JSON.parse(m[1]):{};const O=JSON.parse(fs.readFileSync(path.join(__dirname,'imagenes_oro.json'),'utf8'));
+ for(const [id,exp] of Object.entries(O)){if(id==='_')continue;const v=M[id],got=v&&v.libre?v.libre.u.split('/').pop().replace(/\.webp$/,''):null;if(got!==exp){console.log('IMAGENES: '+id+' esperaba '+exp+' y tiene '+got);badOro++}}}
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:860}});const errs=[];p.on('pageerror',e=>errs.push(e.message));let bad=badOro;const fail=m=>{console.log('IMAGENES: '+m);bad++};
  await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await p.goto('file://'+path.join(__dirname,'..','dist','index.html'));await p.waitForTimeout(300);
  await p.evaluate(()=>partida(title));if(!(await p.$('#pimg')))fail('sin botón 📷 CARGAR IMÁGENES en PARTIDA');
  const r=await p.evaluate(async()=>{const ids=Object.keys(IMGMAP);if(!ids.length)return{n:0};const id=ids[0],q=window.__G.TB[id]||window.__G.ALL[id];if(!q)return{n:ids.length,sinq:id};

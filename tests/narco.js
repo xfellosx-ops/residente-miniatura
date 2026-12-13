@@ -12,6 +12,8 @@ ok.push(['lowA apagado',await p.evaluate(()=>{setLow(20,'x');return !lowA()})]);
 ok.push(['alarma no suena',await p.evaluate(()=>{fireAlert();return !alertOn})]);
 await p.evaluate(()=>title());await p.waitForTimeout(300);
 ok.push(['sin SIESTA en portada',!(await vis('#t7'))]);
+ok.push(['sin 😴 en la barra',!(await vis('#bSue'))]);
+ok.push(['sin botones de sueño visibles',await p.evaluate(()=>![...document.querySelectorAll('button')].some(b=>b.offsetParent&&/😴|💤|DESPERTADOR|SIESTA|DESPERT[ÉE]/.test(b.textContent)))]);
 await p.evaluate(()=>partida(title));await p.click('#pnar');await p.waitForTimeout(200);
 ok.push(['vuelve a SÍ',(await p.textContent('#pnar')).includes('SÍ')&&!(await p.evaluate(()=>document.body.classList.contains('sinnarco')))]);
 const bad=ok.filter(x=>!x[1]);bad.forEach(x=>console.log('falla:',x[0]));if(errs.length)console.log(errs);
