@@ -66,7 +66,8 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 @keyframes fl{to{background:rgba(42,14,10,.96)}}
 #alert h2{margin:22vh 0 10px;font-size:18px}#alert p{font-size:10px;padding:0 20px;line-height:1.6}
 #tgt{position:absolute;width:88px;height:88px;border-radius:50%;border:4px solid #fff;background:#f2c94c;font-family:inherit;font-size:12px}
-.modal.esc .box{max-width:520px;width:96%;font-size:17px;padding:5px 6px}.modal.esc canvas.escv{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:fill!important;margin:4px auto!important}.esct{font-size:17px;line-height:1.2;min-height:2.5em}.modal.esc .btn{padding:9px 8px}#esa.on{background:#ffe9a0}.modal.esc .small{font-size:12px;line-height:1.2}
+.modal.esc .box{max-width:520px;width:96%;font-size:17px;padding:5px 6px}.modal.esc canvas.escv{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:fill!important;margin:4px auto!important}.esct{font-size:17px;line-height:1.2;min-height:2.5em}
+/* referencia bajo el reproductor: legible en teléfono (14 px, contraste alto, sin cortar palabras a media línea) */.escref{font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;color:#2a2848;background:#efeadc;border-left:3px solid #3b4a8a;padding:4px 7px;margin-top:6px;overflow-wrap:anywhere;hyphens:auto}.modal.esc .btn{padding:9px 8px}#esa.on{background:#ffe9a0}.modal.esc .small{font-size:12px;line-height:1.2}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50}
 .modal .box{max-width:470px;width:92%;font-size:21px;background:var(--x);max-height:80vh;overflow:auto}
 body.quiz canvas{width:42%;margin:0 auto}body.quiz.qbat canvas{width:100%;aspect-ratio:160/32;object-fit:cover;object-position:50% 0}
@@ -3466,7 +3467,7 @@ if(document.querySelector('link[rel=manifest]')&&"serviceWorker" in navigator){n
    Sin destellos: todo aparece y se va con fundido; los acentos respiran, no parpadean. */
 const ACT={};
 function A(n,w,h,d,o){ACT[n]=Object.assign({w,h,d},o||{})}
-function aparse(st){const o={s:"",c:null,f:{}};String(st||"").split("|").forEach(p=>{if(!p)return;if(p[0]==="#")o.c=p;else{if(!o.s)o.s=p;o.f[p]=1}});return o}
+function aparse(st){const o={s:"",c:null,f:{}};String(st||"").split("|").forEach(p=>{if(!p)return;if(p[0]==="="){o.tag=p.slice(1);return}if(p[0]==="#")o.c=p;else{if(!o.s)o.s=p;o.f[p]=1}});return o}
 function actSpr(n,st,k){const D=ACT[n];if(!D)return null;k=D.fr?((k|0)%D.fr):0;const o=aparse(st);o.k=k;const rot=o.f.der||o.f.izq;const W=(rot?D.h:D.w)+2,H=(rot?D.w:D.h)+2;
  return sprite("A|"+n+"|"+(st||"")+"|"+k,W,H,()=>{cx.save();if(o.f.der){cx.translate(W-1,1);cx.rotate(Math.PI/2)}else if(o.f.izq){cx.translate(1,H-1);cx.rotate(-Math.PI/2)}else cx.translate(1,1);
   if(o.f.abajo){cx.translate(0,D.h);cx.scale(1,-1)}if(o.f.espejo){cx.translate(D.w,0);cx.scale(-1,1)}try{D.d(o)}finally{cx.restore()}},D.no)}
@@ -3629,7 +3630,8 @@ const ACTAG={alb:"ALB",igg:"IgG",ritux:"RITUXIMAB",ecu:"ECULIZUMAB",iga:o=>o.s==
  diplo:"NEISSERIA",tumor:"TUMOR",hipofisis:"HIPÓFISIS",osteo:"OSTEOCITO",fibro:"FIBROBLASTO",hepato:"HEPATOCITO",mesangio:"MESANGIO",podocito:"PODOCITO",endotelio:"ENDOTELIO",mbg:"MBG",
  cilindro:"CILINDRO",fibrina:"FIBRINA",semiluna:"SEMILUNA",arteriola:""};
 const IONN={na:"Na⁺",k:"K⁺",cl:"Cl⁻",ca:"Ca",mg:"Mg",h:"H⁺",hco3:"HCO₃⁻",p:"P",urea:"UREA",fe:"Fe",cr:"Cr",li:"Li⁺",glu:"GLUCOSA",agua:"AGUA",adeno:"ADENOSINA",ampc:"AMPc"};
-function actTag(n,st){const t=ACTAG[n];if(!t)return"";return typeof t==="function"?t(aparse(st)):t}
+/* «=NOMBRE» en el estado renombra al actor en esta escena (p. ej. la IgG que es un ANCA) */
+function actTag(n,st){const o=aparse(st);if(o.tag)return o.tag;const t=ACTAG[n];if(!t)return"";return typeof t==="function"?t(aparse(st)):t}
 /* ---------- FONDOS de escena (capa fija en caché, sin contorno) y actores que traen consigo ---------- */
 const FONDO={};
 /* rótulos del fondo: no se pintan en la capa fija sino en la CAPA DE RÓTULOS (encima de todo, dentro del lienzo), para que ningún actor los tape */
@@ -3658,6 +3660,28 @@ FONDO.vaso={d:()=>{/* luz con profundidad (más clara al centro), pared arriba y
  /* eritrocitos de fondo, tenues: de frente (disco con centro pálido) y de canto, repartidos en una rejilla con jitter */for(let i=0;i<18;i++){const h=hsh(i*13+5,i*7+3),x=6+(i%6)*26+h%14,y=20+Math.floor(i/6)*17+(h>>>5)%9;if(i%4===3){oval(x,y,4,1,"#e09c9a");P_(x-2,y,4,1,"#eab0ac")}else{circ(x,y,3,"#e3a19e");circ(x,y,2,"#ebb0ab");P_(x-1,y,2,1,"#f2c2bc")}}
  /* endotelio: células aplanadas con sus bordes y un núcleo ovalado que abulta hacia la luz */
  const endo=(y0,up)=>{P_(0,y0,160,3,"#e898ac");P_(0,up?y0-1:y0+3,160,1,"#f4bccb");for(let x=(up?9:0);x<160;x+=18){P_(x,y0,1,3,"#c27088");const nx=x+9,ny=up?y0-1:y0+4;oval(nx,ny,7,3,"#e898ac");oval(nx,ny+(up?-1:1),6,1,"#f4bccb");oval(nx,ny,5,2,"#b880b4");oval(nx,ny,4,1,"#6a3a8a");P_(nx-3,ny,1,1,"#8a5aaa");P_(nx+1,ny,2,1,"#8a5aaa");P_(nx-1,ny-1,1,1,"#c8a0d0")}};endo(8,false);endo(76,true)}};
+/* LUPUS: ovillo glomerular en corte (asas capilares con eritrocitos alrededor de un tallo mesangial con matriz y células), espacio urinario y podocitos por fuera */
+FONDO.mesangio={d:()=>{P_(0,0,160,87,"#fbeee8");for(let i=0;i<16;i++)P_((i*37)%156,(i*23)%84,3,1,"#f4dcd4");
+ const asa=(x,y,r)=>{circ(x,y,r+2,"#e8b0bc");circ(x,y,r+1,"#c88aa8");circ(x,y,r,"#f6d2d0");ring2(x,y,r+1,1,"#d8a040");for(let i=0;i<2;i++)rbc(x+(i?3:-3),y+(i?2:-1),2);oval(x-r+2,y,1,2,"#7a4a9a")};
+ for(const [x,y,r] of[[12,12,10],[148,14,11],[10,74,11],[150,72,10],[36,80,7],[124,82,7],[30,6,6],[126,4,6],[2,44,8],[158,44,8]])asa(x,y,r);
+ oval(80,82,30,5,"#e6c4dc");for(let i=0;i<6;i++){const x=56+i*9;oval(x,82,3,2,"#b48ac8");P_(x-1,82,2,1,"#6a3a8a")}
+ for(const [x,y] of[[46,4],[112,6],[24,60],[140,58]]){oval(x,y,4,2,"#d8c8f0");P_(x-1,y,2,1,"#6a4aa0")}
+ flb("MESANGIO",58,77,"#ffffff");flb("ASA CAPILAR",120,30,"#ffffff");flb("BOWMAN",3,3,"#ffffff")},
+ a:[]};
+/* RECHAZO HUMORAL: capilar peritubular entre dos túbulos (epitelio con ribete arriba y abajo), luz estrecha con eritrocitos y endotelio con sus núcleos (donde está el HLA) */
+FONDO.peritubular={d:()=>{for(let y=0;y<87;y++)P_(0,y,160,1,mix("#f8dcd8","#f0c4c0",Math.abs(y-44)/44));
+ const tub=(y0,h,up)=>{P_(0,y0,160,h,"#f2c8d8");for(let x=0;x<160;x+=16){P_(x,y0,1,h,"#d89ab4");oval(x+8,y0+(up?h-4:4),3,2,"#7a5aaa")}for(let x=0;x<160;x+=2)P_(x,up?y0+h-1:y0,1,1,"#fbe0ea");P_(0,up?y0+h:y0-1,160,1,"#c8a050")};tub(0,9,false);tub(82,5,true);
+ for(let i=0;i<10;i++){const h=hsh(i,61),x=8+(i*16)%150,y=24+(h>>>4)%34;circ(x,y,3,"#e8a8a4");circ(x,y,2,"#efbab4")}
+ P_(0,76,160,4,"#e898ac");P_(0,75,160,1,"#f4bccb");for(let x=6;x<160;x+=22){oval(x+6,76,6,2,"#b880b4");oval(x+6,76,4,1,"#6a3a8a")}P_(0,10,160,2,"#e898ac");P_(0,12,160,1,"#f4bccb");
+ for(const x of[24,104])for(let k=0;k<3;k++)oval(x+k*9,46+(k%2)*4,3,2,"#d8c0e0");
+ flb("TÚBULO",3,0,"#ffffff");flb("TÚBULO",124,80,"#ffffff")},a:[]};
+/* ANCA: capilar glomerular con flujo (neutrófilos que ruedan al fondo), endotelio con selectinas, MBG y pedicelos por fuera */
+FONDO.glomcap={d:()=>{for(let y=0;y<87;y++)P_(0,y,160,1,mix("#f4d2dc","#e0aac0",Math.pow(Math.abs(y-40)/44,1.4)));
+ P_(0,0,160,6,"#f6e8f0");for(let x=0;x<160;x+=5){P_(x,4,3,2,"#c8a8e0")}P_(0,6,160,1,"#d8a040");P_(0,7,160,2,"#e898ac");
+ P_(0,78,160,2,"#e898ac");for(let x=4;x<160;x+=10){P_(x,76,1,2,"#c060a0");P_(x-1,75,3,1,"#c060a0")}P_(0,80,160,2,"#d8a040");P_(0,82,160,5,"#f6e8f0");for(let x=1;x<160;x+=5)P_(x,82,3,3,"#c8a8e0");
+ for(let i=0;i<5;i++){const x=14+i*32,y=22+(i%2)*28;circ(x,y,5,"#ead8ea");ring2(x,y,5,1,"#d8b8d8");P_(x-2,y-1,2,2,"#b898c8");P_(x+1,y+1,2,1,"#b898c8")}
+ for(let i=0;i<10;i++){const h=hsh(i,77),x=(i*29+7)%160,y=16+(h>>>6)%52;circ(x,y,2,"#e8a4a8")}for(let y=20;y<70;y+=12)P_((y*13)%120,y,40,1,"#ecc0cc");
+ flb("CAPILAR GLOMERULAR",3,9,"#ffffff");flb("MBG",140,70,"#ffffff")},a:[]};
 FONDO.glomerulo={d:()=>{P_(0,0,160,87,"#fbe4dc");for(let i=0;i<14;i++)P_((i*37)%156,(i*23)%84,3,2,"#f4ccc4");glom(80,44,40,{n:8});flb("GLOMÉRULO",3,3,"#ffffff");flb("BOWMAN",122,78,"#ffffff")}};
 FONDO.henle={d:()=>{for(let y=0;y<87;y++)P_(0,y,160,1,mix("#fdf3e6","#e89a60",y/86));
  const tube=(x,y0,y1,w,wall,t)=>{P_(x-t,y0,w+2*t,y1-y0,wall);P_(x,y0,w,y1-y0,"#fff6d8")};
@@ -3765,7 +3789,7 @@ function escDraw(E){const old=cx;if(!E.off){try{E.off=document.createElement("ca
     y el actor ampliado no repite su rótulo: si la escena ya lo nombra, la lupa no lleva nombre */
  if(E.off){cx.globalAlpha=1;cx=E.g;cx.imageSmoothingEnabled=false;cx.drawImage(E.off,0,0,160,87,0,0,160,87);
   const z=escZoom(E),fa=z>1.01?escFocusAct(E):null;let LZ=null;
-  if(fa){const sp=actSpr(fa.a,fa.st,T>>3);if(sp){const big=sp.width<=40&&sp.height<=36,s2=big?sprX2(sp):sp,[ax,ay]=escPos(E,fa),tg=actTag(fa.a,fa.st),bw=s2.width+10,bh=s2.height+(tg?16:10);
+  if(fa){const sp=actSpr(fa.a,fa.st,T>>3);if(sp){const big=sp.width<=40&&sp.height<=36,s2=big?sprX2(sp):sp,[ax,ay]=escPos(E,fa),tg=actTag(fa.a,fa.st),bw=Math.max(s2.width+10,tg?w3(tg)+6:0),bh=s2.height+(tg?16:10);
     const R0=[...Object.values(E.tx).filter(t=>t.t0>=0).map(t=>[t.x-2,t.y-2,w3(t.s)+4,10,3]),...fondoLb(E.bg).map(l=>[l.x-2,l.y-2,w3(l.t)+4,10,2]),...drawn.filter(d=>d.a!==fa&&d.w<120).map(d=>[d.x-d.w/2,d.y-d.h/2,d.w,d.h,1]),[ax-sp.width/2-2,ay-sp.height/2-2,sp.width+4,sp.height+4,6]];
     const sc=(X,Y)=>R0.reduce((n,r)=>n+(X<r[0]+r[2]&&X+bw>r[0]&&Y<r[1]+r[3]&&Y+bh>r[1]?r[4]:0),0)+Math.hypot(X+bw/2-ax,Y+bh/2-ay)/200;
     let X=1,Y=1,bs=1e9;for(const [c1,c2] of [[ax+14,ay-bh/2],[ax-14-bw,ay-bh/2],[ax-bw/2,ay-sp.height/2-bh-6],[ax-bw/2,ay+sp.height/2+6],[1,1],[159-bw,1],[1,86-bh],[159-bw,86-bh],[80-bw/2,1],[80-bw/2,86-bh]]){const X1=Math.max(1,Math.min(159-bw,Math.round(c1))),Y1=Math.max(1,Math.min(86-bh,Math.round(c2))),q=sc(X1,Y1);if(q<bs){bs=q;X=X1;Y=Y1}}
@@ -3789,7 +3813,7 @@ function escLabels(E,drawn,tf,LZ){E._lab=[];E._drawn=drawn;tf=tf||{z:1,sx:0,sy:0
  const cut=(t,x,y,qf)=>{const q=qf!==undefined?qf:pan(x,y);if(!q)return t;const lim=(q[1]-q[0])*Z+3;let u=t;while(w3(u)+2>lim&&u.length>3)u=u.replace(/\.$/,"").slice(0,-1)+".";return u};
  if(LZ)RB.push(LZ.b);
  /* actores dibujados: un rótulo del fondo o de la escena no tapa a ninguno (se mueve; el del fondo, si no cabe, se omite) */
- const boxes=drawn.filter(d=>d.w<120&&d.al>.5).map(d=>({n:d.a.a,id:d.a.id,b:[Math.round(d.x-d.w/2),Math.round(d.y-d.h/2),d.w,d.h]})),ovA=(p,q)=>Math.max(0,Math.min(p[0]+p[2],q[0]+q[2])-Math.max(p[0],q[0]))*Math.max(0,Math.min(p[1]+p[3],q[1]+q[3])-Math.max(p[1],q[1])),hitA=b=>boxes.some(o=>ovA(b,o.b)>=12);
+ const boxes=drawn.filter(d=>d.w<120&&d.al>.5).map(d=>{const e=E.hl[d.a.id]?3:1;return{n:d.a.a,id:d.a.id,b:[Math.round(d.x-d.w/2)-e,Math.round(d.y-d.h/2)-e,d.w+2*e,d.h+2*e]}}),ovA=(p,q)=>Math.max(0,Math.min(p[0]+p[2],q[0]+q[2])-Math.max(p[0],q[0]))*Math.max(0,Math.min(p[1]+p[3],q[1]+q[3])-Math.max(p[1],q[1])),hitA=b=>boxes.some(o=>ovA(b,o.b)>=12);
  /* fuera de la lupa: se prueba arriba/abajo y a los lados */const away=(b0,mk,A)=>{const bad=b=>hit(...b)||(A&&hitA(b));if(!bad(b0))return b0;for(const [dx,dy] of [[0,8],[0,-8],[0,16],[0,-16],[0,24],[0,-24]].concat(A?[[12,0],[-12,0],[24,0],[-24,0],[12,8],[-12,8],[12,-8],[-12,-8],[0,32],[0,-32]]:[])){const b2=mk(dx,dy);if(!bad(b2))return b2}if(LZ){for(const b2 of [mk(LZ.b[0]-b0[0]-b0[2]-2,0),mk(LZ.b[0]+LZ.b[2]+2-b0[0],0)])if(!hit(...b2))return b2}return null};
  const put=(t,b,c,p,al,plate)=>{RB.push(b);E._lab.push({t,b});cx.globalAlpha=al;if(plate)lbl(t,b[0]+1,b[1]+1,c,p);else lblo(t,b[0]+1,b[1]+1,c)};const named=[];
  /* los «tx» de la escena mandan: un rótulo del fondo que choque con uno de ellos se omite (la escena lo está renombrando) */
@@ -3822,7 +3846,7 @@ let ESC=null;
 /* reproductor: capa modal con su propio lienzo de 160×96; ▶ avanza (o AUTO), ◀ regresa, ↺ repite el paso */
 function escena(id,done,o){o=o||{};const D=escDef(id);if(!D||!(D.pasos||[]).length){done&&done();return}if(ESC){ESC.close(true)}
  const pk=KEYA,pnv=KEYNAV;const d=document.createElement("div");d.className="modal esc";
- d.innerHTML='<div class="box"><div class="who" id="esh"></div><canvas class="escv" width="160" height="96"></canvas><div class="esct" id="est"></div><div class="row"><button class="btn" id="esn">▶</button><button class="btn alt" id="esb">◀</button><button class="btn alt" id="esr">↺</button><button class="btn alt" id="esa">AUTO</button><button class="btn alt" id="esx">✕</button></div>'+(D.ref?'<div class="small">Ref.: '+esc(D.ref)+'</div>':'')+'</div>';
+ d.innerHTML='<div class="box"><div class="who" id="esh"></div><canvas class="escv" width="160" height="96"></canvas><div class="esct" id="est"></div><div class="row"><button class="btn" id="esn">▶</button><button class="btn alt" id="esb">◀</button><button class="btn alt" id="esr">↺</button><button class="btn alt" id="esa">AUTO</button><button class="btn alt" id="esx">✕</button></div>'+(D.ref?'<div class="escref">Ref.: '+esc(D.ref)+'</div>':'')+'</div>';
  document.body.appendChild(d);const cvs=d.querySelector("canvas");cvs.height=escLeg(D).length?104:96;
  /* escala entera del lienzo de la escena (2×, 3×…), centrada */
  const fitE=()=>{if(!d.isConnected)return removeEventListener("resize",fitE);const W=cvs.parentElement.clientWidth-12,k=Math.floor(W/160);cvs.style.setProperty("width",(k>=1?160*k:Math.max(80,W))+"px","important")};fitE();addEventListener("resize",fitE);let g=null;try{g=cvs.getContext("2d")}catch(e){}if(g)g.imageSmoothingEnabled=false;
