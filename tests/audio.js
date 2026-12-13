@@ -70,13 +70,13 @@ const path=require('path');const {chromium}=require('playwright');
   out.distinto={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const cb=!!COMBAT[k],u=new Set();for(let b=0;b<64;b++)u.add(JSON.stringify(t.ch.map(c=>Array.from({length:16},(_,i)=>musEv(t,c,b*16+i,cb)||0))));out.distinto[k]=+(u.size*16*60/t.bpm/4).toFixed(1)}
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
-  {const d=await rend(20,()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
-   out.alarma={pico:+db(peak(d)).toFixed(1),f1:+db(rms(d,f(0),f(5))).toFixed(1),f2:+db(rms(d,f(5),f(15))).toFixed(1),f3:+db(rms(d,f(15),f(19.5))).toFixed(1),hi:+hi(d).toFixed(2),clics:clicks(d).n}}
+  {const d=await rend(40,()=>{let t=.02;while(t<39.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
+   out.alarma={pico:+db(peak(d)).toFixed(1),f1:+db(rms(d,f(0),f(5))).toFixed(1),f2:+db(rms(d,f(5),f(15))).toFixed(1),f3:+db(rms(d,f(15),f(30))).toFixed(1),f4:+db(rms(d,f(30),f(39.5))).toFixed(1),hi:+hi(d).toFixed(2),clics:clicks(d).n}}
   /* la alarma manda: mezcla caminata (sin apagar) + alarma; pico total y ventaja de la alarma por fase */
   {const playTr=(name,R)=>{const tr=TR[name],sp=60/tr.bpm/4;MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})};
-   const al=()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)};
-   const mx=await rend(20,()=>{playTr('walk',20);al()}),wo=await rend(20,()=>playTr('walk',20)),ao=await rend(20,al);const f=s=>Math.floor(s*SR);
-   const ph=[[0,5],[5,15],[15,19.5]];out.mezcla={pico:+db(peak(mx)).toFixed(1),ventaja:ph.map(([a,b])=>+(db(rms(ao,f(a),f(b)))-db(rms(wo,f(a),f(b)))).toFixed(1))}}
+   const al=()=>{let t=.02;while(t<39.6)t+=alarmEv(.3+t,t,AG)};
+   const mx=await rend(40,()=>{playTr('walk',40);al()}),wo=await rend(40,()=>playTr('walk',40)),ao=await rend(40,al);const f=s=>Math.floor(s*SR);
+   const ph=[[0,5],[5,15],[15,30],[30,39.5]];out.mezcla={pico:+db(peak(mx)).toFixed(1),ventaja:ph.map(([a,b])=>+(db(rms(ao,f(a),f(b)))-db(rms(wo,f(a),f(b)))).toFixed(1))}}
   AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;
   {const a0=ALM.on;ALM.on=0;const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=a0}return out});
  const T=(c,m)=>{if(!c)fail(m)};const COMB=['wild','trainer','boss','boss2','boss3'];
@@ -87,7 +87,7 @@ const path=require('path');const {chromium}=require('playwright');
  T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
  for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
- T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3]);T(!M.alarma.clics,'clics en la alarma');
+ T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3&&M.alarma.f3<M.alarma.f4,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3,M.alarma.f4]);T(!M.alarma.clics,'clics en la alarma');
  /* peso en teléfono: combates con >35 % de energía sobre 300 Hz; jefe 2–3 dB por encima de la caminata tras un pasaaltos de 300 Hz */
  const hb=k=>M.mus[k].rms+10*Math.log10(Math.max(M.mus[k].hi,1e-6));
  for(const k of ['wild','trainer','boss','boss3'])T(M.mus[k].hi>.35,'combate sin presencia en teléfono: '+k+' hi '+M.mus[k].hi);
@@ -114,8 +114,10 @@ const path=require('path');const {chromium}=require('playwright');
   await q.evaluate(()=>{window.__said=[];const o=[...document.querySelectorAll('.opt')];o[o.length-1].click()});for(let i=0;i<40&&!(await q.$('#cont,#whyb'));i++){await q.waitForTimeout(100);if(i===5)await q.evaluate(()=>{const o=[...document.querySelectorAll('.opt:not([disabled])')];if(o.length)o[o.length-1].click()})}await q.waitForTimeout(100);
   const fb=await q.evaluate(()=>window.__said.filter(t=>t!=='<cancel>').pop()||'');
   const n0=await q.evaluate(()=>window.__said.length);await q.click('#bRep');await q.waitForTimeout(50);const rp=await q.evaluate(n=>window.__said.slice(n).filter(t=>t!=='<cancel>'),n0);
-  const al=await q.evaluate(async()=>{say("Prueba de alarma.");await new Promise(r=>setTimeout(r,50));window.__said=[];unlockAudio();alarmStart();const c=window.__said.includes('<cancel>');say("no debe sonar");const callado=!window.__said.includes('no debe sonar');alarmStop();await new Promise(r=>setTimeout(r,1100));return{c,callado,vuelve:window.__said.filter(t=>t!=='<cancel>').pop()}});
+  const al=await q.evaluate(async()=>{say("Prueba de alarma.");await new Promise(r=>setTimeout(r,50));window.__said=[];unlockAudio();alarmStart();const c=window.__said.includes('<cancel>');say("no debe sonar");const callado=!window.__said.includes('no debe sonar');alarmStop();await new Promise(r=>setTimeout(r,1100));const vuelve=window.__said.filter(t=>t!=='<cancel>').pop();
+   const despierta=narco=>{localStorage.setItem('rm_narco',narco);localStorage.setItem('rm_almodo','normal');window.__said=[];alarmStart();ALM.t0=AC.currentTime-16;alarmPump();const r=window.__said.includes('¡Despierta, Alfredo!');alarmStop();localStorage.removeItem('rm_narco');return r};
+   return{c,callado,vuelve,dSi:despierta('1'),dNo:despierta('0')}});
   const hd=/^(Correcto\.|Incorrecta\. La correcta es [^.]+\.|Se acabó el tiempo\. La correcta es [^.]+\.)/.exec(fb),nw=hd?fb.slice(hd[0].length).trim().split(/\s+/).filter(Boolean).length:99;
   if(!rep0||rep1)fail('🔁 no aparece solo con la voz activa');if(!hd||nw>40||nw<3)fail('la voz no lee la retroalimentación: «'+fb+'» ('+nw+' palabras)');
-  if(rp[0]!==fb)fail('🔁 no repite la última lectura: '+JSON.stringify(rp));if(!al.c||!al.callado||al.vuelve!=='no debe sonar')fail('la alarma no calla o no retoma la voz: '+JSON.stringify(al));await q.close()}
+  if(rp[0]!==fb)fail('🔁 no repite la última lectura: '+JSON.stringify(rp));if(!al.dSi||al.dNo)fail('«¡Despierta, Alfredo!» no suena con narcolepsia o suena sin ella: '+JSON.stringify(al));if(!al.c||!al.callado||al.vuelve!=='no debe sonar')fail('la alarma no calla o no retoma la voz: '+JSON.stringify(al));await q.close()}
  if(errs.length)fail(errs.join(' | '));console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();
