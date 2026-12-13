@@ -108,7 +108,10 @@ def asignar_imagenes(levels):
             m = dict(IMGMAP.get(q["id"]) or {})
             if not m and ELEG:
                 c = _mejor(q, CONC, ELEG)
-                if c: m = dict(ELEG[c] if isinstance(ELEG[c], dict) else ELEG[c][0])
+                if c:
+                    g = ELEG[c] if isinstance(ELEG[c], list) else [ELEG[c]]
+                    m = dict(g[0])
+                    if len(g) > 1: m["mas"] = [{k: x[k] for k in ("f", "m", "pie") if k in x} for x in g[1:]]
             if LIBRES:
                 c = _mejor(q, CONCL, LIBRES)
                 if c: m["libre"] = LIBRES[c]
