@@ -26,6 +26,7 @@ const path=require('path');const {chromium}=require('playwright');
  await p.evaluate(()=>{['door','locked','travel','roar','heal','faint','chal','item'].forEach(k=>sfx[k]())});await p.waitForTimeout(300);
  /* menú: mover el cursor hace tick y la voz se configura */
  await p.evaluate(()=>partida(title));if(!(await p.$('#pvr'))||!(await p.$('#pvo')))fail('sin ajustes de voz en PARTIDA');
+ {const n=await p.evaluate(()=>{if(!document.querySelector('#palp'))return -1;$("#palp").click();return almPrueba()});const tx=await p.evaluate(()=>pn.innerText);if(!(n>10))fail('PROBAR ALARMA no programa las fases: '+n);if(!/iPhone/.test(tx))fail('falta la advertencia de iPhone en SEGUNDO PLANO')}
  await p.click('#pvr');if(!(await p.evaluate(()=>Math.abs(vozCfg().r-1.1)<.01)))fail('la velocidad de voz no se guarda: '+await p.evaluate(()=>vozCfg().r));
  /* duck y botón de sonido no chocan: con pregunta en pantalla la música queda baja aunque se toque 🔊 */
  const dk=await p.evaluate(()=>{SND=2;duck(1);sndApply();const a=musLevel();duck(0);return [a,musLevel()]});if(!(dk[0]<dk[1]*.5))fail('sndApply ignora el duck '+dk);
