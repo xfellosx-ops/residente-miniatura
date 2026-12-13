@@ -11,4 +11,12 @@ if(await p.evaluate(()=>ALM.on)){console.log('ALARMA: sigue sonando tras apagarl
 const after=await p.evaluate(()=>({n:S.stats.n,dis:!!document.querySelector('.opt[disabled]')}));
 if(!(after.n===before&&!after.dis)){console.log('ALARMA FALLA '+JSON.stringify(after));bad++}
 await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout(100);if(!(await p.evaluate(()=>!!document.querySelector('.opt[disabled]')))){console.log('ALARMA: el juego no responde tras el escudo');bad++}const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.goto(p.url());await q.waitForTimeout(300);const nadie=await q.evaluate(()=>{unlockAudio();const a0=(G.alh||[]).length;fireAlert();return{on:alertOn,alh:(G.alh||[]).length-a0}});if(nadie.on||nadie.alh){console.log('ALARMA: sonó o contó sueño sin que nadie tocara '+JSON.stringify(nadie));bad++}
+{const r=await p.evaluate(async()=>{const o={};unlockAudio();userT=Date.now();
+ localStorage.setItem('rm_almodo','normal');Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});fireAlert();o.normalOculta=alertOn;
+ Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});
+ localStorage.setItem('rm_almodo','discreta');fireAlert();o.discretaSuena=alertOn;o.discretaMuda=!!(ALM.g&&ALM.g.gain.value===0);
+ Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));o.seApagaAlSalir=!alertOn&&!ALM.on;
+ Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));
+ localStorage.setItem('rm_almodo','normal');return o});
+ if(r.normalOculta||!r.discretaSuena||!r.discretaMuda||!r.seApagaAlSalir){console.log('ALARMA modos: '+JSON.stringify(r));bad++}}
 console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();
