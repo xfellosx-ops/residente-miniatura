@@ -53,6 +53,8 @@ const path=require('path');const {chromium}=require('playwright');
    {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
   {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d);out.fx.sting={rms:+db(rms(d,...act(d))).toFixed(1),clics:c.n}}
   /* racha: ok sube de tono */
+  out.boss2dif=!!TR.boss2&&TR.boss2.ch[0].s!==TR.boss.ch[0].s&&TR.boss2.ch[1].s!==TR.boss.ch[1].s;
+  out.canales=Object.fromEntries(Object.entries(TR).map(([k,t])=>[k,t.ch.filter(c=>!c.d).map(c=>c.p.len)]));
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
   {const d=await rend(20,()=>{let t=.02;while(t<19.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
@@ -66,6 +68,8 @@ const path=require('path');const {chromium}=require('playwright');
   {const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=0}return out});
  const T=(c,m)=>{if(!c)fail(m)};
  for(const k of ['title','walk','walk2','walk3','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
+ for(const k of ['wild','trainer','boss','boss2','boss3'])T(M.mus[k]&&M.mus[k].seg>=22,'combate corto: '+k+' '+(M.mus[k]&&M.mus[k].seg)+' s');
+ T(M.boss2dif,'la fase 2 del jefe no tiene material propio');
  const gm=['title','walk','walk2','walk3','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
  T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
