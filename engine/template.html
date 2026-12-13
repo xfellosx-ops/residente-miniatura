@@ -306,7 +306,7 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.2,fx:1.4,alarm:1,al1:.55,al2:.32,al3:.5,master:1,respMin:20,respSeg:25};
+const AUD={mus:1.2,fx:1.4,alarm:1,al1:.55,al2:.32,al3:.5,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:20,respSeg:25};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
@@ -315,7 +315,7 @@ function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.thr
   const c=ctx.createGain();c.gain.value=Math.pow(10,-.57*Math.abs(th)/20);l.connect(c);return{connect:n=>c.connect(n),inp:l}};
  /* limitadores: juego (−2), alarma propio (−3) y uno final común para que la suma nunca pase de −0.5 dBFS */
  const mst=ctx.createGain(),lim=LIM(-2,.1),alim=LIM(-3,.1,1),fin=LIM(-2.5,.05,1);mst.gain.value=AUD.master;cmp.connect(mst);mst.connect(lim);lim.connect(fin.inp);fin.connect(ctx.destination);
- MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(alim.inp);alim.connect(fin.inp);MG.connect(cmp);FG.connect(cmp);
+ MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(alim.inp);alim.connect(fin.inp);const shf=ctx.createBiquadFilter();shf.type="lowshelf";shf.frequency.value=150;shf.gain.value=-5;MG.connect(shf);shf.connect(cmp);FG.connect(cmp);
  const dl=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter(),wet=ctx.createGain();dl.delayTime.value=.19;fb.gain.value=.25;lp.type="lowpass";lp.frequency.value=2500;wet.gain.value=.16;MG.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(cmp);
  NZ=ctx.createBuffer(1,ctx.sampleRate*.5|0,ctx.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  MG.gain.value=musLevel();FG.gain.value=fxLevel();MUS.g=null;return ctx}
@@ -428,6 +428,9 @@ const TR={
   {w:"bass",v:0.093,s:AABA(bas(["A2","E2","F2","E2"],"R/8 R^/8"),bas(["D2","G2","C3","E2"],"R/8 R^/8"))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5 C5","E4 G4 B4 G4","F4 A4 C5 A4","E4 G#4 B4 G#4"],16,1),arp(["D4 F4 A4 F4","D4 G4 B4 G4","C4 E4 G4 E4","E4 G#4 B4 G#4"],16,1))},{d:1,v:.25,s:rep("k/8 h/8",4)}]},
  puzzle:{bpm:128,ch:[{w:"p25",v:0.068,s:AABA("E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 C6/4 | A5/2 C6/2 E6/2 C6/2 A5/4 ./4 | F5/2 A5/2 D6/2 A5/2 F5/2 A5/2 D6/4 | B5/2 D6/2 G6/4 F6/2 D6/2 B5/4","A5/4 C6/2 A5/2 F5/4 A5/4 | Ab5/4 C6/2 Ab5/2 F5/8 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | D6/2 B5/2 G5/2 B5/2 D6/2 F6/2 G6/4")},
   {w:"bass",v:0.093,s:AABA(bas(["C3","A2","D3","G2"],rep("R/2 R^/2",4)),bas(["F2","F2","E2","G2"],rep("R/2 R^/2",4)))},{w:"p12",v:0.022,s:AABA(arp(["C5 E5 G5","A4 C5 E5","D5 F5 A5","G4 B4 D5"],16,1),arp(["F4 A4 C5","F4 Ab4 C5","E4 G4 B4","G4 B4 D5"],16,1))},{d:1,v:.4,s:rep("k/2 h/2 s/2 h/2",8)}]}};
+/* peso de combate en el teléfono (bocina sin graves): bajo más suave, arpegio más alto, melodía doblada una octava abajo en pulso, tarola aguda */
+const PESO=(t,o)=>{const [m,b,a,d]=t.ch;b.v*=o.b;a.v*=o.a;d.sn=1;t.ch.push({w:"p25",v:m.v*o.d,o:-12,s:m.s});return t};
+["wild","trainer"].forEach(k=>PESO(TR[k],AUD.peso));["boss","boss3"].forEach(k=>PESO(TR[k],AUD.pesoJ));
 Object.values(TR).forEach(t=>{t.ch.forEach(c=>c.p=parseCh(c.s));t.len=Math.max(...t.ch.map(c=>c.p.len))});
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss3:1};
@@ -446,8 +449,8 @@ function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>R
  while(MUS.next<AC.currentTime+.15){const st=MUS.step;if(MUS.tr.once&&st>=MUS.tr.len){MUS.tr=null;return}MUS.tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,MUS.next))});MUS.step++;MUS.next+=sp}}
 function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);const bus={t:w,g:out};
  if(c.d){if(n==="k"){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(180,w);o.frequency.exponentialRampToValueAtTime(45,w+.11);g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.3*c.v,w+.003);g.gain.exponentialRampToValueAtTime(.0001,w+.16);o.connect(g);g.connect(out);o.start(w);o.stop(w+.18);noise(.02,.2*c.v,0,3200,"bandpass",0,bus)}
-  else if(n==="s"){noise(.11,.2*c.v,0,1800,"bandpass",0,bus);toneAt(w,220,.06,"triangle",.12*c.v,150,out)}else noise(.035,.08*c.v,0,7000,"highpass",0,bus);return}
- const f=440*Math.pow(2,(midi(n)+MUS.tp-69)/12),g=AC.createGain(),end=w+Math.max(dur,.03),os=[];
+  else if(n==="s"){if(c.sn){noise(.1,.24*c.v,0,3800,"bandpass",0,bus);toneAt(w,330,.05,"triangle",.1*c.v,240,out)}else{noise(.11,.2*c.v,0,1800,"bandpass",0,bus);toneAt(w,220,.06,"triangle",.12*c.v,150,out)}}else noise(.035,.08*c.v,0,7000,"highpass",0,bus);return}
+ const f=440*Math.pow(2,(midi(n)+MUS.tp+(c.o||0)-69)/12),g=AC.createGain(),end=w+Math.max(dur,.03),os=[];
  if(c.w==="bass"){const a=osc("triangle"),b=osc("p25"),bg=AC.createGain();bg.gain.value=.32;a.connect(g);b.connect(bg);bg.connect(g);os.push(a,b)}else{const a=osc(c.w);a.connect(g);os.push(a)}
  os.forEach(o=>o.frequency.setValueAtTime(f,w));
  if(c.vib&&dur>.25){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,w+.15);lg.gain.linearRampToValueAtTime(f*.012,w+.3);l.connect(lg);os.forEach(o=>lg.connect(o.frequency));l.start(w);l.stop(end)}

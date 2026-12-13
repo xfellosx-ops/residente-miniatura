@@ -71,6 +71,10 @@ const path=require('path');const {chromium}=require('playwright');
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
  for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
  T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3]);T(!M.alarma.clics,'clics en la alarma');
+ /* peso en teléfono: combates con >35 % de energía sobre 300 Hz; jefe 2–3 dB por encima de la caminata tras un pasaaltos de 300 Hz */
+ const hb=k=>M.mus[k].rms+10*Math.log10(Math.max(M.mus[k].hi,1e-6));
+ for(const k of ['wild','trainer','boss','boss3'])T(M.mus[k].hi>.35,'combate sin presencia en teléfono: '+k+' hi '+M.mus[k].hi);
+ {const d=hb('boss')-hb('walk');T(d>=2&&d<=3,'jefe vs caminata (>300 Hz) fuera de +2–3 dB: '+d.toFixed(1))}
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
