@@ -1343,13 +1343,27 @@ function battleBG(tl,p,boss,A0){const A=A0||BOSSARENA(),bform=A0&&BAT&&BAT.rb?BA
     case"uro":/* urotelio: células en paraguas en capas y bacilos */
      for(let r=0;r<3;r++)for(let x=-6+r*8;x<170;x+=18){oval(x,50-r*12,10,6,mix(sky,band,.35+r*.1));oval(x-2,48-r*12,3,2,lo)}for(let i=0;i<10;i++){const x=(i*31)%160,y=8+(i*17)%22;oval(x,y,3,1,mix(sky,"#ec8aa8",.4))}break}
    ditherV(60,96,[tint(A.gr,-.35),tint(A.gr,-.15),A.gr,tint(A.gr,.08)]);for(let i=-8;i<=8;i++)line(118+i*3,60,118+i*26,96,tint(A.gr,-.22));px(0,60,160,1,tint(A.gr,.3));
-   /* PRIMER PLANO propio de cada arena (borde inferior izquierdo y franja de abajo; el aliado y las cajas van encima) */const fg=tint(A.gr,-.45),fl=tint(A.gr,-.2);
-   switch(BOSSBG[bform]||"glom"){case"glom":for(let i=0;i<6;i++){const x=6+i*26,y=90-(i%2)*4;circ(x,y,9,fg);circ(x,y,7,fl);circ(x,y,5,tint(A.sky,.2));for(let k=0;k<3;k++)px(x-4+k*3,y-6+(k%2),2,2,"#f2c531")}break;/* asas con depósitos */
-    case"vaso":for(let x=0;x<160;x++){const y=86+Math.round(Math.sin(x*.12)*2);px(x,y,1,96-y,fg);px(x,y,1,1,fl)}for(let x=8;x<160;x+=22){oval(x,90,3,1,"#6a3a8a")}for(let i=0;i<5;i++){circ(14+i*34,82,3,mix(fl,"#d84a40",.5))}break;/* capilar peritubular */
-    case"tub":for(let x=0;x<160;x+=10){px(x,84,9,12,fg);px(x+1,85,7,2,fl);circ(x+4,91,1,"#4a2a7a")}break;
-    case"cristal":for(let i=0;i<9;i++){const x=i*19+4,h=8+(i*5)%9;for(let y=0;y<h;y++)px(x-Math.round((h-y)/3),96-y,Math.max(1,Math.round((h-y)/1.5)),1,y%3?fg:fl)}break;
-    case"dial":for(let i=0;i<4;i++){line(0,70+i*5,160,92+i*2,fg,2)}for(let x=6;x<160;x+=30){px(x,74,2,22,fl);px(x-4,74,10,2,fl)}break;/* andamio y líneas */
-    case"uro":for(let x=-4;x<170;x+=14){oval(x,92,7,5,fg);oval(x,91,5,3,fl)}break}return}
+   /* PRIMER PLANO propio de cada arena: siluetas GRANDES y oscuras que entran en cuadro por el borde izquierdo (detrás del aliado)
+      y por la esquina superior derecha, con un filo de luz del color de la banda; no tapan las cajas ni al jefe (van debajo) */
+   const fg=mix(A.sky,"#000000",.6),fl=mix(mix(A.band,A.gr,.5),"#ffffff",.38),fm=mix(fg,A.band,.45),fy="#e0b838";
+   const blob=(x,y,r,rim)=>{circ(x,y,r,fg);if(rim)ring2(x,y,r,1,fl);circ(x-Math.round(r*.25),y-Math.round(r*.25),Math.round(r*.35),fm)};
+   const poly=(P,c)=>{let y0=1e9,y1=-1e9;P.forEach(q=>{y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});for(let y=Math.ceil(y0);y<=y1;y++){const xs=[];for(let k=0;k<P.length;k++){const [ax,ay]=P[k],[bx,by]=P[(k+1)%P.length];if((ay<=y&&by>y)||(by<=y&&ay>y))xs.push(ax+(y-ay)*(bx-ax)/(by-ay))}xs.sort((a,b)=>a-b);for(let k=0;k+1<xs.length;k+=2)px(Math.round(xs[k]),y,Math.round(xs[k+1]-xs[k])+1,1,c)}};
+   switch(BOSSBG[bform]||"glom"){
+    case"glom":/* asa capilar enorme que se curva desde la izquierda, con depósitos, y la pared de Bowman en la esquina */
+     ring2(-16,70,46,10,fg);ring2(-16,70,46,1,fl);ring2(-16,70,36,1,fm);for(let k=0;k<5;k++){const a=-1.25+k*.42,x=-16+Math.cos(a)*41,y=70+Math.sin(a)*41;circ(x,y,2,fy);px(x-1,y-1,1,1,"#f2e080")}
+     ring2(178,-18,36,8,fg);ring2(178,-18,36,1,fl);break;
+    case"vaso":/* eritrocitos gigantes fuera de foco que pasan pegados a la lente */
+     blob(-4,46,17,1);circ(-4,46,7,tint(fg,.08));blob(14,98,15,1);ring2(170,6,22,7,fg);ring2(170,6,22,1,fl);break;
+    case"tub":/* células epiteliales del túbulo, enormes, con sus núcleos, asomando por la izquierda */
+     for(let k=0;k<4;k++){const y=18+k*21,w=20-(k%2)*5;px(-2,y,w,20,fg);px(w-2,y,1,20,fl);px(-2,y,w,1,fl);circ(6,y+10,4,fm);px(5,y+8,2,2,fl)}
+     for(let k=0;k<3;k++){px(142+k*7,0,6,12-k*3,fg);px(142+k*7,12-k*3,6,1,fl)}break;
+    case"cristal":/* esquirlas de cristal que cruzan el cuadro */
+     poly([[0,30],[22,96],[0,96]],fg);poly([[0,58],[34,96],[18,96]],fm);for(let y=30;y<96;y+=2)px(Math.round((y-30)/3),y,1,1,fl);poly([[128,0],[160,0],[160,22]],fg);for(let x=128;x<160;x+=2)px(x,Math.round((x-128)*22/32),1,1,fl);break;
+    case"dial":/* fibras huecas del dializador en corte, gigantes */
+     ring2(-4,38,18,6,fg);ring2(-4,38,18,1,fl);ring2(8,86,16,5,fg);ring2(8,86,16,1,fl);ring2(160,0,16,5,fg);ring2(160,0,16,1,fl);break;
+    case"uro":/* células en paraguas del urotelio, enormes, desde la izquierda */
+     for(let k=0;k<3;k++){const y=34+k*24;oval(2,y,16,11,fg);oval(2,y-9,16,2,fl);oval(4,y+2,4,3,fm)}oval(160,2,20,10,fg);oval(160,11,20,1,fl);break}
+   /* filo del suelo: una línea de luz, sin manchitas */px(0,95,160,1,fm);return}
   const sk=[tint(p[0],.6),tint(p[0],.42),tint(p[0],.25),mix(tint(p[0],.12),p[1],.15)],far=mix(sk[3],p[1],.32),near=mix(p[1],p[2],.25),rimF=tint(far,.3),rimN=tint(near,.28),fam=LOOKBG[(MAP&&MAP.look||"").split(":")[0]]||BGFAM[tl]||ARCHBG[ar]||"glom";
   ditherV(0,50,sk);
   const hill=(f,col,rim)=>{for(let x=0;x<160;x++){const top=Math.round(f(x));px(x,top,1,60-top,col);px(x,top,1,1,rim)}};
