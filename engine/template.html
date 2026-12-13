@@ -457,9 +457,30 @@ const TR={
  puzzle:{bpm:128,ch:[{w:"p25",v:0.068,s:AABA("E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 C6/4 | A5/2 C6/2 E6/2 C6/2 A5/4 ./4 | F5/2 A5/2 D6/2 A5/2 F5/2 A5/2 D6/4 | B5/2 D6/2 G6/4 F6/2 D6/2 B5/4","A5/4 C6/2 A5/2 F5/4 A5/4 | Ab5/4 C6/2 Ab5/2 F5/8 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | D6/2 B5/2 G5/2 B5/2 D6/2 F6/2 G6/4")},
   {w:"bass",v:0.093,s:AABA(bas(["C3","A2","D3","G2"],rep("R/2 R^/2",4)),bas(["F2","F2","E2","G2"],rep("R/2 R^/2",4)))},{w:"p12",v:0.022,s:AABA(arp(["C5 E5 G5","A4 C5 E5","D5 F5 A5","G4 B4 D5"],16,1),arp(["F4 A4 C5","F4 Ab4 C5","E4 G4 B4","G4 B4 D5"],16,1))},{d:1,v:.4,s:rep("k/2 h/2 s/2 h/2",8)}]}};
 /* peso de combate en el teléfono (bocina sin graves): bajo más suave, arpegio más alto, melodía doblada una octava abajo en pulso, tarola aguda */
-const PESO=(t,o)=>{const [m,b,a,d]=t.ch;b.v*=o.b;a.v*=o.a;d.sn=1;t.ch.push({w:"p25",v:m.v*o.d,o:-12,s:m.s});return t};
+const PESO=(t,o)=>{const [m,b,a,d]=t.ch;b.v*=o.b;a.v*=o.a;d.sn=1;t.ch.push({w:"p25",v:m.v*o.d,o:-12,s:m.s,mel:1});return t};
 ["wild","trainer"].forEach(k=>PESO(TR[k],AUD.peso));["boss","boss2","boss3"].forEach(k=>PESO(TR[k],AUD.pesoJ));
 Object.values(TR).forEach(t=>{t.ch.forEach(c=>c.p=parseCh(c.s));t.len=Math.max(...t.ch.map(c=>c.p.len))});
+/* ---------- variación AABA: A · A′ (cadencia nueva sobre el acorde) · B (con redoble al final) · A″ (lead una octava abajo + contramelodía) ----------
+   Se aplica sobre lo ya analizado a toda pista de 16 compases; la batería deja de ser un compás ×4: 16 compases con remates en 8, 12 y 16. */
+const octN=(n,k)=>{const m=/^([A-G][#b]?)(\d)(\^?)$/.exec(n);return m?m[1]+(+m[2]+k)+m[3]:n};
+function VARIA(t){if(t.once||t.len!==256)return;const ch=t.ch,mel=ch.filter((c,i)=>i===0||c.mel),arp=ch.find((c,i)=>i>0&&!c.d&&!c.mel&&c.w!=="bass"),near=(n,ref)=>{let x=n,best=n;for(let k=-3;k<=3;k++){const y=octN(n,k);if(Math.abs(midi(y)-midi(ref))<Math.abs(midi(best)-midi(ref)))best=y}return best};
+ ch[0].mel=1;if(arp)arp.arp=1;
+ mel.forEach(c=>{const at={};for(const [k,ev] of Object.entries(c.p.at)){const st=+k;let e=ev;
+   /* A″: el lead baja una octava; su doble (ya una octava abajo) sube: las voces se cruzan */
+   if(st>=192)e=ev.map(([n,d])=>[octN(n,c===ch[0]?-1:1),d]);
+   /* A′: la segunda mitad del compás 8 se vuelve cadencia: nota del acorde (del arpegio) cerca de la última nota, sostenida */
+   if(st>=120&&st<128)e=null;at[st]=e}
+  const last=(c.p.at[112]||c.p.at[113]||[["C5",1]])[0][0],o120=c.p.at[120]&&c.p.at[120][0][0],pc=n=>((midi(n)%12)+12)%12;
+  /* nota del acorde distinta de la que ya estaba en 120 */
+  if(arp){let n=null;for(let st=120;st<128&&!n;st++){const e=arp.p.at[st%arp.p.len];if(e&&(!o120||pc(e[0][0])!==pc(o120)))n=e[0][0]}if(n)at[120]=[[near(n,last),8]]}
+  /* lo que sonaba en 112–119 y cruzaba 120 se respeta (las notas largas se recortan solas por la envolvente) */
+  for(const k of Object.keys(at))if(at[k]===null)delete at[k];c.p={at,len:c.p.len}});
+ /* contramelodía en A″: notas del acorde (arpegio) en la octava 5, blancas, pulso 12.5 % suave */
+ if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,s:"",p:{at,len:256}})}
+ /* batería de 16 compases: remate corto al final de A′, redoble en el último compás de B, remate final */
+ const d=ch.find(c=>c.d);if(d){const L=d.p.len,at={};for(let st=0;st<256;st++){const e=d.p.at[st%L];if(e)at[st]=e}
+  for(let st=124;st<128;st++)at[st]=[["s",1]];for(let st=184;st<192;st++)at[st]=[[st%2?"s":"k",1]];for(let st=248;st<256;st+=2)at[st]=[["s",2]];d.p={at,len:256}}}
+Object.values(TR).forEach(VARIA);
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
 /* cambio de pista: la anterior se apaga en 150 ms y la nueva entra en 250 ms; al entrar a combate, un remate de "encuentro" de 0.6 s */
