@@ -66,4 +66,23 @@ const root=path.join(__dirname,'..');
   const gen={subtema:'Trastornos del potasio',tema:'Electrolitos',enunciado:'Rabdomiólisis con potasio de 6.8 en poco tiempo',opciones:{A:'Gluconato de calcio'},clave:'A'};
   const x=escDe(lup),y=escDe(gen);let c=0;Object.values(window.__G.TB).forEach(q=>{const e=escDe(q);if(e&&e.id==='anca'&&/lup/i.test((q.subtema||'')+(q.tema||'')))c++});return{lup:x&&x.id,gen:y&&y.id,cruces:c}});
   if(m.lup!=='lupus')fail('pregunta de lupus con escena '+m.lup);if(m.gen==='tmp_k')fail('hiperpotasemia genérica con la escena del trimetoprim');if(m.cruces)fail(m.cruces+' preguntas de lupus con escena de ANCA')}
+ // escenas de la ronda 2: cada una recibe preguntas, y solo de su tema (sin falsos positivos por palabras sueltas)
+ {const TEMA={podocito:/cambios m|gefs|glomeruloesclerosis|podocit|pedicel|nefrina|podocina|apol1|nphs|barrera|selectiv|finland|colapsante/i,
+   nd_diabetica:/diab|nodular|kimmelstiel|tervaert|glp|finerenona|semaglutida|irbesart/i,
+   mat:/microangiop|\bmat\b|shu|ptt|adamts|shiga|esquistoc|factor h|cfh|radiaci|gemcitabina|vegf|maligna/i,
+   adpkd:/poliqu|pkd|adpkd|quist|volum|mayo/i,cilindros:/mieloma|cilindro|cadenas ligeras|gammapat|monoclonal/i,
+   hiperk:/potas|hiperk|ciclosilicato|patir|lisis tumoral/i,preeclampsia:/preeclamp|eclamp|hellp|sflt|plgf|embaraz|gestant/i,
+   rechazo_celular:/rechazo|tcmr|banff|tubulitis|arteritis/i,atr:/acidosis|atr\b|fanconi|tubul|brecha|anion|amoni|hipoaldo|sj[oö]gren|esponja|ifosfamida|cadmio|anfotericina|tenofovir|cistinosis/i,
+   alport:/alport|col4|membrana basal|hematuria/i};
+  const r=await p.evaluate(T=>{const out={},seen=new Set();for(const q of Object.values(window.__G.TB)){if(!q||q.vf||!q.opciones||seen.has(q.id))continue;seen.add(q.id);const e=escDe(q);if(!e||!(e.id in T))continue;
+    (out[e.id]=out[e.id]||{n:0,mal:[]}).n++;const txt=(q.subtema||'')+' '+(q.tema||'')+' '+(q.enunciado||'')+' '+((q.opciones||{})[q.clave]||'');if(!new RegExp(T[e.id],'i').test(txt))out[e.id].mal.push(q.id)}
+   /* falsos positivos conocidos: palabras de otra enfermedad que comparten una clave */
+   const F=[[{subtema:'Hipocalcemia sintomática',tema:'Electrolitos',enunciado:'Tetania y QT largo',opciones:{A:'Gluconato de calcio IV'},clave:'A'},'hiperk'],
+    [{subtema:'Amiloidosis AL: estadificación',tema:'Paraproteínas',enunciado:'Estadio de la Clínica Mayo',opciones:{A:'NT-proBNP y troponina'},clave:'A'},'adpkd'],
+    [{subtema:'ADTKD por uromodulina',tema:'Hereditarias',enunciado:'Gota temprana y ERC familiar',opciones:{A:'Variante en UMOD'},clave:'A'},'cilindros'],
+    [{subtema:'Trastornos del sodio',tema:'Electrolitos',enunciado:'Al mismo tiempo, hiponatremia en el embarazo',opciones:{A:'Restricción hídrica'},clave:'A'},'preeclampsia'],
+    [{subtema:'Rechazo humoral',tema:'Trasplante',enunciado:'C4d positivo y anticuerpos donante específicos',opciones:{A:'Recambio plasmático e IgIV'},clave:'A'},'rechazo_celular']];
+   out._fp=F.filter(([q,id])=>{const e=escDe(q);return e&&e.id===id}).map(([q,id])=>id+' en «'+q.subtema+'»');return out},Object.fromEntries(Object.entries(TEMA).map(([k,v])=>[k,v.source])));
+  for(const id of Object.keys(TEMA)){const x=r[id];if(!x||x.n<3)fail(id+': recibe '+(x?x.n:0)+' preguntas (se esperan ≥3)');else if(x.mal.length)fail(id+': asignada fuera de su tema: '+x.mal.slice(0,5).join(', '))}
+  r._fp.forEach(m=>fail('falso positivo: '+m))}
  console.log(bad?'ESCENAS FALLA':'ESCENAS PASA',ids.size,'escenas');await b.close();process.exit(bad?1:0)})();
