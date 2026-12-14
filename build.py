@@ -97,6 +97,9 @@ def _mejor(q, conc, disp):
     best, bs = None, 0
     for c, d in conc.items():
         if c not in disp or any(_hay(k, st) for k in d.get("no_es", [])): continue
+        tx = st + " " + _n(q.get("caso")) + " " + _n(q.get("continuacion")) + " " + enu
+        if d.get("req") and not any(_hay(k, tx) for k in d["req"]): continue   # contexto obligatorio (p. ej. ECG)
+        if any(k in tx for k in d.get("niega", [])): continue                # el caso niega el hallazgo de la imagen
         hs = sum(3 for k in d["es"] if _hay(k, st))
         if not hs: continue
         sc = hs + sum(1 for k in d["es"] if _hay(k, enu))
