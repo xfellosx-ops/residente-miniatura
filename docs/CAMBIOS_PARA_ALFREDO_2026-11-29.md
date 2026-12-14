@@ -228,3 +228,6 @@ Pendientes para revisar: HTN-ALD-1 (actualizar a Endocrine Society 2025: tamizar
 
 ## 13. Sin palabras absolutas en las opciones (13 dic 2026)
 Se quitaron «siempre / nunca / solo / exclusivamente» de 1013 preguntas del banco (0 de 1789 las conservan), sin cambiar ninguna clave. Revisar que los distractores sigan siendo falsos: AZ25-2, AZ25-4, AZ28-1 E, AZ31-2 C y E, AZ30-4 E, AZ34-3 C, GFJ-2 D, RVJ-7 E, GHJ-6 C, CVJ-13 D, FPA-3 E, CQJ-13 B, TX-CMV-1 A, ADM-1 E, AHD-1 C, PRU-4 C, MN-1 D, IMG-2 A, SLP-6 B, AZ8-5 B, AZ10-1, HLA-2 B, DGF-4 D, SEG-3 B. Correctas con matiz nuevo: ANJ-12 C, SEG-4 C, VMAX-1 A.
+
+## 14. Longitud de opciones equilibrada (13 dic 2026)
+323 preguntas con opciones de longitud más pareja, sin cambiar claves. Revisar: AZ18-8 B (robo de FAV: «ejercicio de la mano»), AZ8-10 C, AZ25-8 (edades y c-LDL añadidos, sin indicación de estatina por KDIGO lípidos), AZ28-10 C (IBP con metotrexato). Correctas acortadas que perdieron un matiz: CRIO-2, GBM-2, BMK-1, LRA-2, HNA-4, HIP-2, ADQ-2, NEE-3 B.
