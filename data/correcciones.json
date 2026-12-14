@@ -3882,12 +3882,15 @@
   "perla": "Dato: APOL1 de alto riesgo protege contra el tripanosoma africano; por eso se seleccionó en África occidental."
  },
  "IGB-4": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Mecanismo: en la hematuria macroscópica de la IgAN, los eritrocitos y cilindros obstruyen túbulos y dan NTA reversible.",
   "opciones": {
    "A": "Iniciar ciclofosfamida con pulsos de esteroides, por la caída rápida de la función renal en apenas 3 días",
-   "C": "Hemodiálisis urgente sin más estudios, por el aumento agudo de creatinina con hematuria macroscópica del paciente",
+   "C": "Iniciar pulsos de metilprednisolona sin esperar la biopsia, porque la hematuria macroscópica indica semilunas activas",
    "D": "Iniciar rituximab para depletar los linfocitos B y reducir la producción de IgA anormal responsable de la hematuria"
+  },
+  "explicaciones": {
+   "C": "Con hematuria macroscópica tras amigdalitis el deterioro suele deberse a lesión tubular por eritrocitos; se biopsia si no mejora en días."
   }
  },
  "IGV-1": {
@@ -3903,15 +3906,18 @@
   }
  },
  "IGV-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Trampa: el esteroide temprano no previene la nefritis de la vasculitis por IgA; vigila la orina 6–12 meses.",
   "referencias": [
    "Floege J et al. Kidney Int 2025;108:548-554 (KDIGO 2025 IgAN/IgAV, resumen ejecutivo)"
   ],
   "opciones": {
    "B": "Antibióticos como tratamiento único, porque la nefritis se debe a una infección persistente",
-   "D": "Observación sin tratamiento, porque este cuadro se resuelve de forma espontánea y sin dejar secuelas renales",
+   "D": "Glucocorticoides en monoterapia sin bloqueo del SRAA, porque la vasculitis IgA del niño responde a esteroides",
    "C": "Bloqueo del SRAA y glucocorticoides como en la IgAN; ciclofosfamida si hay semilunas extensas"
+  },
+  "explicaciones": {
+   "D": "Con proteinuria nefrótica se usan esteroides junto con bloqueo del SRAA, como en la IgAN; omitir el SRAA no es adecuado."
   }
  },
  "NSC-3": {
@@ -4272,11 +4278,21 @@
   }
  },
  "DLT-4": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: la recuperación tras la sesión mejora con UF más lenta y sesiones más largas o frecuentes.",
   "referencias": [
    "Comprehensive Clinical Nephrology (hemodiálisis)"
-  ]
+  ],
+  "opciones": {
+   "A": "Prescribir un hipnótico nocturno para el insomnio y mantener la diálisis y la UF sin cambios",
+   "D": "Aumentar la eritropoyetina para llevar la hemoglobina a 13 g/dL, como causa principal de la fatiga",
+   "E": "Dar modafinilo los días de diálisis como tratamiento principal de la fatiga posdiálisis"
+  },
+  "explicaciones": {
+   "A": "Un hipnótico no aborda las causas de la recuperación prolongada (depresión, anemia, UF rápida y tiempo de diálisis).",
+   "D": "Llevar la hemoglobina a 13 g/dL con AEE aumenta eventos cardiovasculares; la meta en ERC es más baja.",
+   "E": "El modafinilo no es un tratamiento de la fatiga posdiálisis; deben corregirse sus causas modificables."
+  }
  },
  "FRD-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -4308,10 +4324,14 @@
   }
  },
  "AB2-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: el trasplante detiene la progresión y alivia los síntomas, aunque los depósitos no desaparecen.",
   "opciones": {
-   "B": "Membranas de alto flujo biocompatibles con agua ultrapura, hemodiafiltración, liberación del túnel del carpo y trasplante renal"
+   "B": "Membranas de alto flujo biocompatibles con agua ultrapura, hemodiafiltración, liberación del túnel del carpo y trasplante renal",
+   "E": "Desferroxamina IV semanal para quelar el amiloide de las articulaciones, como en la osteodistrofia por aluminio"
+  },
+  "explicaciones": {
+   "E": "La desferroxamina quela aluminio, no amiloide β2-microglobulina; lo que frena la progresión es la mejor depuración y el trasplante."
   }
  },
  "AGD-1": {
@@ -4428,20 +4448,26 @@
   }
  },
  "PDS-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: en DP la hipopotasemia es más frecuente que la hiperpotasemia; a veces requiere suplemento oral.",
   "opciones": {
-   "D": "Es un hallazgo benigno de la diálisis peritoneal, que no requiere tratamiento ni vigilancia periódica",
+   "D": "Se explica por el IECA, que aumenta la kaliuresis; suspenderlo corrige la hipopotasemia",
    "E": "Se debe corregir con un dializado con potasio de 4 mEq/L de rutina, para reponer la pérdida",
    "B": "Indica sobrecarga de volumen; se corrige restringiendo potasio y líquidos en la dieta de la paciente"
+  },
+  "explicaciones": {
+   "D": "El IECA tiende a elevar el potasio, no a bajarlo; la hipopotasemia en DP se debe a pérdidas por el dializado y baja ingesta."
   }
  },
  "HPT-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Regla: el hemoperitoneo benigno se aclara con recambios rápidos a temperatura ambiente y heparina en la bolsa.",
   "opciones": {
-   "A": "Rechazo del catéter, que requiere su retiro urgente por la reacción inflamatoria de la cavidad peritoneal",
+   "A": "Endometriosis peritoneal, que requiere laparoscopia diagnóstica y suspender la DP temporalmente",
    "E": "Peritonitis bacteriana; antibióticos intraperitoneales, aunque la paciente esté afebril y sin dolor"
+  },
+  "explicaciones": {
+   "A": "El hemoperitoneo cíclico con la ovulación o la menstruación suele ser benigno; la endometriosis es rara y no exige suspender la DP."
   }
  },
  "HPT-2": {
@@ -4708,12 +4734,18 @@
   }
  },
  "ALO-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: los DSA de novo anti-DQ son los más frecuentes y los de peor pronóstico.",
   "opciones": {
    "A": "Se deben a incompatibilidad ABO, y no tienen relación con el HLA ni con la inmunosupresión actual ni con la adherencia del paciente",
    "C": "Aparecen en el primer mes, y no se desarrollan después de la inducción ni con adherencia irregular",
-   "B": "DSA de novo, en especial HLA clase II, por subinmunosupresión; se predicen mejor por eplets (HLAMatchmaker) y causan ABMR crónico activo"
+   "B": "DSA de novo, en especial HLA clase II, por subinmunosupresión; se predicen mejor por eplets (HLAMatchmaker) y causan ABMR crónico activo",
+   "D": "Se deben a la inducción con basiliximab, que favorece la sensibilización contra HLA de clase II",
+   "E": "Se previenen con compatibilidad HLA-A, -B y -DR de 6 de 6, pues el locus DQ no influye en la aloinmunidad"
+  },
+  "explicaciones": {
+   "D": "La inducción no favorece los dnDSA; su principal causa es la subinmunosupresión por falta de adherencia.",
+   "E": "El locus DQ es el blanco más frecuente de dnDSA; la compatibilidad A-B-DR no lo previene."
   }
  },
  "RMN-1": {
@@ -5002,8 +5034,14 @@
   }
  },
  "UNE-3": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: en diálisis la cefalea con confusión puede ser hematoma subdural; pide TC aunque no haya trauma."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "perla": "Trampa: en diálisis la cefalea con confusión puede ser hematoma subdural; pide TC aunque no haya trauma.",
+  "opciones": {
+   "E": "Punción lumbar urgente por posible meningitis, antes de la tomografía, aunque el paciente no tenga fiebre ni rigidez"
+  },
+  "explicaciones": {
+   "E": "Con somnolencia y anticoagulación, la TC precede a la punción lumbar; sin fiebre la meningitis es poco probable."
+  }
  },
  "UEN-1": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5170,10 +5208,14 @@
   "perla": "Dato: tras la fasciotomía, la mioglobina liberada puede empeorar la LRA; hidrata y vigila el potasio."
  },
  "CIR-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: la disfunción circulatoria posparacentesis se define por renina que sube >50 % al sexto día.",
   "opciones": {
-   "D": "Hiperaldosteronismo primario; se corrige con cirugía o con espironolactona a dosis altas de forma permanente"
+   "D": "Hiperaldosteronismo primario; se corrige con cirugía o con espironolactona a dosis altas de forma permanente",
+   "B": "Síndrome hepatorrenal tipo LRA, que se previene con terlipresina profiláctica antes de la paracentesis"
+  },
+  "explicaciones": {
+   "B": "La prevención de la disfunción circulatoria posparacentesis es la albúmina; la terlipresina profiláctica no es el estándar."
   }
  },
  "OBM-2": {
@@ -5351,14 +5393,17 @@
   ]
  },
  "NPS-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Trampa: el uña-rótula da glaucoma de ángulo abierto; revisión oftalmológica periódica.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (enfermedades hereditarias de la membrana basal)"
   ],
   "opciones": {
    "B": "Nefrectomía bilateral preventiva, porque la nefropatía del síndrome uña-rótula evoluciona a ERC terminal",
-   "E": "Observación sin estudios oculares ni seguimiento anual de la función renal, porque el síndrome uña-rótula es benigno en general"
+   "E": "Vigilancia renal anual sin IECA mientras la TFGe sea normal, y referir a oftalmología cuando aparezcan síntomas visuales o dolor ocular"
+  },
+  "explicaciones": {
+   "E": "Con proteinuria se indica IECA/ARA-II aunque la TFGe sea normal; el glaucoma del síndrome uña-rótula es asintomático y requiere tamizaje periódico."
   }
  },
  "ATB-2": {
@@ -5478,8 +5523,14 @@
   }
  },
  "UAC-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: la colchicina en ERC se reduce a ≤0.3–0.5 mg/día y se evita en diálisis."
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "perla": "Cifra: la colchicina en ERC se reduce a ≤0.3–0.5 mg/día y se evita en diálisis.",
+  "opciones": {
+   "D": "Naproxeno a dosis plena por 7 días, por considerarse más seguro que el ibuprofeno en la ERC G3b sin antecedente de úlcera péptica"
+  },
+  "explicaciones": {
+   "D": "Ningún AINE es seguro en ERC G3b; se prefieren glucocorticoides o colchicina ajustada."
+  }
  },
  "UAC-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5558,13 +5609,17 @@
   "perla": "Dato: los acantocitos son eritrocitos con vesículas en anillo; ≥5 % indican origen glomerular."
  },
  "SED-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Cifra: 1+ de proteína en tira ≈ 30 mg/dL; con orina muy diluida, la tira subestima.",
   "opciones": {
    "A": "No es necesario cuantificar porque 3+ es diagnóstico de síndrome nefrótico y define el tratamiento",
    "D": "La tira detecta las proteínas por igual, incluidas las cadenas ligeras, por lo que no requiere confirmación ni cuantificación",
    "E": "Debe pedirse electroforesis de proteínas en suero como primer paso, antes de cuantificar la proteinuria",
-   "C": "La tira detecta de preferencia albúmina (3+ ≈ 300 mg/dL), no cadenas ligeras; se cuantifica con cociente proteína/creatinina"
+   "C": "La tira detecta de preferencia albúmina (3+ ≈ 300 mg/dL), no cadenas ligeras; se cuantifica con cociente proteína/creatinina",
+   "B": "El resultado 3+ equivale a unos 30 mg/dL; se cuantifica con orina de 24 h como primer paso"
+  },
+  "explicaciones": {
+   "B": "30 mg/dL corresponde a 1+; 3+ equivale a ~300 mg/dL. Se cuantifica con el cociente proteína/creatinina en muestra aislada."
   }
  },
  "IMG-1": {
@@ -5920,17 +5975,18 @@
   }
  },
  "IMG-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: la clasificación de Bosniak 2019 incluye criterios por RM además de TC.",
   "opciones": {
    "A": "Entre 10 y 20%; control anual sin otra medida, porque el riesgo de progresión a carcinoma es bajo en este tipo de lesión quística",
-   "B": "Menos de 1%; no requiere seguimiento, porque las lesiones con septos engrosados y realce son benignas",
+   "B": "Alrededor de 5%, como en la IIF; vigilancia con tomografía a los 6 y 12 meses y después anual",
    "D": "0%; es benigna, y se interviene hasta que crezca de forma documentada en estudios de imagen subsecuentes",
    "E": "Casi 100%; nefrectomía radical sin otros estudios, porque los septos engrosados con realce son diagnósticos de cáncer"
   },
   "explicaciones": {
    "A": "Una cifra de 10 a 20% no corresponde a la categoría, y no se recomienda el control anual aislado.",
-   "D": "Una lesión Bosniak III no tiene 0% de riesgo."
+   "D": "Una lesión Bosniak III no tiene 0% de riesgo.",
+   "B": "Un riesgo de ~5% corresponde a Bosniak IIF; la categoría III tiene ~50% y requiere valoración urológica."
   }
  },
  "IMG-4": {
@@ -5946,11 +6002,15 @@
   }
  },
  "IM2-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Pista: estenosis ostial en un fumador mayor = aterosclerosis; estenosis media-distal en mujer joven = displasia.",
   "opciones": {
    "A": "Poliarteritis nodosa; el tratamiento de elección es la ciclofosfamida en monoterapia, por la afectación segmentaria",
-   "D": "Aterosclerosis de la arteria renal; stent de rutina, por la hipertensión resistente y la estenosis múltiple de la arteria renal"
+   "D": "Aterosclerosis de la arteria renal; stent de rutina, por la hipertensión resistente y la estenosis múltiple de la arteria renal",
+   "B": "Arteritis de Takayasu; esteroides y metotrexato, por la estenosis segmentaria de la arteria renal"
+  },
+  "explicaciones": {
+   "B": "El patrón en collar de cuentas en segmento medio y distal es típico de displasia fibromuscular, no de Takayasu, que afecta el ostium."
   }
  },
  "DMG-2": {
@@ -5996,7 +6056,7 @@
   }
  },
  "NEF-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Cifra: un tumor renal <4 cm (T1a) se trata de preferencia con nefrectomía parcial.",
   "referencias": [
    "Campbell SC et al. J Urol 2021;206:199 (AUA 2021)",
@@ -6004,8 +6064,11 @@
   ],
   "opciones": {
    "D": "Nefrectomía radical, porque ofrece mejor supervivencia oncológica que la cirugía conservadora de nefronas",
-   "E": "Observación sin tratamiento por ser benigna, porque las masas sólidas con realce de 3.8 cm no progresan",
+   "E": "Nefrectomía radical laparoscópica, porque la vía de mínima invasión compensa la pérdida de nefronas sanas",
    "C": "Cirugía conservadora de nefronas (nefrectomía parcial) o ablación térmica para preservar la función"
+  },
+  "explicaciones": {
+   "E": "La vía de abordaje no compensa la pérdida de nefronas; en T1a con ERC se prefiere cirugía conservadora de nefronas o ablación."
   }
  },
  "NEF-3": {
@@ -6266,13 +6329,16 @@
   "perla": "Regla: para TB urinaria, cultiva 3 orinas matutinas consecutivas."
  },
  "TBR-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: el riñón «en masilla» (autonefrectomía calcificada) es la etapa final de la TB renal.",
   "opciones": {
    "A": "Fístula arteriovenosa; se maneja con embolización superselectiva y tratamiento antituberculoso concomitante",
    "C": "Carcinoma de células renales; se maneja con nefrectomía radical y vigilancia de la recurrencia local",
-   "D": "Rechazo del injerto; se maneja con pulsos de esteroides y aumento de la inmunosupresión de mantenimiento por el cuadro clínico",
+   "D": "Calcificación difusa con autonefrectomía; nefrectomía temprana de rutina, antes de completar el esquema antituberculoso estándar",
    "E": "Síndrome nefrótico; se maneja con esteroides, antiproteinúricos y control estricto de la presión"
+  },
+  "explicaciones": {
+   "D": "La complicación más frecuente es la estenosis ureteral; la nefrectomía no es de rutina y el tratamiento antituberculoso va primero."
   }
  },
  "TBR-3": {
@@ -6309,12 +6375,18 @@
   "perla": "Cifra: en HD estable, fósforo dietético de 800–1000 mg/día y sodio <2.3 g/día."
  },
  "AKN-4": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Regla: en riesgo de realimentación, da tiamina antes de la glucosa y sube las calorías en días.",
   "referencias": [
    "Singer P et al. Clin Nutr 2023;42:1671-1689 (ESPEN UCI)",
    "Comprehensive Clinical Nephrology (lesión renal aguda)"
-  ]
+  ],
+  "opciones": {
+   "D": "Hipofosfatemia por la TRRC aislada; aumentar la dosis del efluente y continuar las metas calóricas plenas"
+  },
+  "explicaciones": {
+   "D": "La hipofosfatemia con K y Mg bajos tras iniciar nutrición plena sugiere realimentación; aumentar el efluente agrava las pérdidas."
+  }
  },
  "DIE-4": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -6379,14 +6451,16 @@
   }
  },
  "RAS-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: el edema pulmonar «flash» de Pickering es la indicación más sólida de revascularizar.",
   "opciones": {
    "A": "Continuar el tratamiento médico sin otras medidas, porque CORAL demostró que el stent no es útil en la estenosis renal aterosclerótica",
-   "B": "Diálisis crónica urgente, porque el edema pulmonar recurrente indica falla renal terminal inevitable"
+   "B": "Diálisis crónica urgente, porque el edema pulmonar recurrente indica falla renal terminal inevitable",
+   "D": "Resincronización cardiaca y diurético en dosis altas, porque el edema súbito es una insuficiencia cardiaca diastólica"
   },
   "explicaciones": {
-   "A": "El tratamiento médico no ha controlado los episodios, y existe una indicación de revascularización."
+   "A": "El tratamiento médico no ha controlado los episodios, y existe una indicación de revascularización.",
+   "D": "El edema pulmonar súbito recurrente con estenosis bilateral (síndrome de Pickering) es indicación de revascularización, no de resincronización."
   }
  },
  "AOV-3": {
@@ -6430,19 +6504,20 @@
   ]
  },
  "SRC-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Trampa: los IECA no previenen la crisis renal si se dan de forma profiláctica; se usan al aparecer.",
   "referencias": [
    "Steen VD, Medsger TA. Ann Intern Med 2000;133:600",
    "Comprehensive Clinical Nephrology, 7.ª ed. (esclerodermia y riñón)"
   ],
   "opciones": {
-   "A": "El trasplante renal urgente es necesario, porque la recuperación de la función renal es imposible en la crisis",
+   "A": "Cambiar el IECA por un ARA II, que preserva igual la recuperación renal con menos tos y menor riesgo de angioedema",
    "E": "La recuperación ocurre en las primeras 48 horas, por lo que luego se debe continuar la diálisis definitiva",
    "C": "Seguir el IECA en diálisis: la recuperación llega hasta 18–24 meses; si no, esperar ≥2 años pretrasplante"
   },
   "explicaciones": {
-   "E": "La recuperación puede tardar meses o años, no horas."
+   "E": "La recuperación puede tardar meses o años, no horas.",
+   "A": "En la crisis renal esclerodérmica el fármaco de elección es el IECA; los ARA II no lo sustituyen."
   }
  },
  "OBS-3": {
@@ -6703,13 +6778,17 @@
   ]
  },
  "BAL-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Regla: en alto riesgo de desmielinización, la meta es 4–6 mEq/L al día y nunca >8.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del metabolismo del agua)"
   ],
   "opciones": {
-   "C": "Suspender agua libre, tiamina antes de dextrosa, potasio con vigilancia, sodio cada 2–4 h; meta +4–6 mEq/L en 24 h (máximo 8)"
+   "C": "Suspender agua libre, tiamina antes de dextrosa, potasio con vigilancia, sodio cada 2–4 h; meta +4–6 mEq/L en 24 h (máximo 8)",
+   "B": "Salina al 3% en bolos repetidos de 150 mL hasta lograr un ascenso de 10–12 mEq/L en las primeras 24 h"
+  },
+  "explicaciones": {
+   "B": "Sin convulsiones no se indican bolos repetidos; un ascenso de 10–12 mEq/L supera el límite de 8 con alto riesgo de desmielinización."
   }
  },
  "BAL-4": {
@@ -6808,11 +6887,15 @@
   "perla": "Herramienta: el cuestionario STOP-BANG tamiza la apnea obstructiva del sueño."
  },
  "HTS-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: la CPAP baja más la presión nocturna y en hipertensión resistente.",
   "opciones": {
    "A": "Sin efecto, porque la apnea obstructiva del sueño no guarda relación con la hipertensión resistente ni con el tono simpático",
-   "B": "Normalización completa de la presión en la mayoría de los pacientes, por lo que conviene suspender los antihipertensivos"
+   "B": "Normalización completa de la presión en la mayoría de los pacientes, por lo que conviene suspender los antihipertensivos",
+   "E": "Reducción de 10 a 15 mmHg en la mayoría de los pacientes, comparable a la de añadir un nuevo fármaco antihipertensivo"
+  },
+  "explicaciones": {
+   "E": "La CPAP reduce la presión solo ~2–3 mmHg en promedio, algo más en HTA resistente con buen apego."
   }
  },
  "HDN-1": {
@@ -6866,11 +6949,14 @@
   ]
  },
  "MGH-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Pista de hipermagnesemia: arreflexia, hipotensión y bradicardia con magnesio >7 mg/dL.",
   "opciones": {
    "A": "Solución salina y furosemida, porque la diuresis forzada basta, incluso con diuresis de 200 mL/día",
-   "B": "Esperar sin tratamiento, porque el magnesio se elimina por sí mismo con rapidez y no hay riesgo de parálisis respiratoria ni de paro cardiaco"
+   "B": "Calcio IV con soporte ventilatorio y esperar la eliminación renal del magnesio, sin diálisis, porque el calcio revierte el bloqueo"
+  },
+  "explicaciones": {
+   "B": "El calcio antagoniza el efecto, pero no elimina el magnesio; con TFGe de 17 y oliguria se requiere hemodiálisis."
   }
  },
  "NIA-1": {
@@ -7105,10 +7191,14 @@
   }
  },
  "TTP-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: el caplacizumab bloquea la unión del von Willebrand a las plaquetas y reduce las exacerbaciones.",
   "opciones": {
-   "A": "Recaída clínica que obliga a reiniciar recambio plasmático diario y esteroides hoy mismo, aunque las plaquetas sean normales"
+   "A": "Recaída clínica que obliga a reiniciar recambio plasmático diario y esteroides hoy mismo, aunque las plaquetas sean normales",
+   "D": "Vigilancia clínica mensual de plaquetas y LDH, y reiniciar el recambio plasmático cuando las plaquetas vuelvan a bajar de 150 000/µL"
+  },
+  "explicaciones": {
+   "D": "Esperar la caída de plaquetas es una conducta anterior; con ADAMTS13 <10% en remisión se da rituximab preventivo."
   }
  },
  "NDP-1": {
@@ -7246,18 +7336,20 @@
  },
  "AKI-4": {
   "perla": "Post-LRA: reevalúa a los 3 meses TFGe, albuminuria y TA; la LRA eleva unas tres veces el riesgo de ERC terminal.",
-  "motivo": "Perla revisada (nov 2026): 'LRA con TRR ↑ riesgo de ERC terminal ~8×' confunde cifras: en el metaanálisis de Coca, el HR de 8.8 corresponde a ERC y el de ERC terminal es ~3.1. No hay una  Fuente: Coca SG et al. Kidney Int 2012;81:442 (HR ERC 8.8; ERC terminal 3.1); borrador KDIGO 2026 AKI/AKD Corrige cifra: tras LRA el riesgo de ERC sube ~9 veces y el de ERC terminal ~3 veces (antes decía ERC terminal ~8). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Perla revisada (nov 2026): 'LRA con TRR ↑ riesgo de ERC terminal ~8×' confunde cifras: en el metaanálisis de Coca, el HR de 8.8 corresponde a ERC y el de ERC terminal es ~3.1. No hay una  Fuente: Coca SG et al. Kidney Int 2012;81:442 (HR ERC 8.8; ERC terminal 3.1); borrador KDIGO 2026 AKI/AKD Corrige cifra: tras LRA el riesgo de ERC sube ~9 veces y el de ERC terminal ~3 veces (antes decía ERC terminal ~8). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "referencias": [
    "KDIGO 2012 AKI Guideline. Kidney Int Suppl 2012;2:1",
    "KDIGO 2026 AKI/AKD (borrador de revisión pública)"
   ],
   "explicaciones": {
-   "A": "La LRA que requiere TRR conlleva alto riesgo de ERC incidente o progresión (el riesgo de ERC aumenta ~9 veces y el de ERC terminal ~3 veces, y también el de ECV y mortalidad). KDIGO recomienda evaluar a los 3 meses la recuperación o el desarrollo de ERC, y los consensos ADQI describen la fase de enfermedad renal aguda (AKD) de 7–90 días. El seguimiento incluye TFGe, albuminuria, TA, evitar nefrotóxicos (AINE, contraste, aminoglucósidos), ajuste de dosis, control de factores de riesgo y revaloración del tratamiento nefroprotector (IECA/ARA-II, iSGLT2) cuando la función esté estable. El seguimiento nefrológico es más frecuente cuanto mayor sea la gravedad de la LRA y menor la recuperación."
+   "A": "La LRA que requiere TRR conlleva alto riesgo de ERC incidente o progresión (el riesgo de ERC aumenta ~9 veces y el de ERC terminal ~3 veces, y también el de ECV y mortalidad). KDIGO recomienda evaluar a los 3 meses la recuperación o el desarrollo de ERC, y los consensos ADQI describen la fase de enfermedad renal aguda (AKD) de 7–90 días. El seguimiento incluye TFGe, albuminuria, TA, evitar nefrotóxicos (AINE, contraste, aminoglucósidos), ajuste de dosis, control de factores de riesgo y revaloración del tratamiento nefroprotector (IECA/ARA-II, iSGLT2) cuando la función esté estable. El seguimiento nefrológico es más frecuente cuanto mayor sea la gravedad de la LRA y menor la recuperación.",
+   "E": "La enfermedad renal aguda abarca de 7 a 90 días; se reevalúa a los 3 meses para detectar ERC, no hasta el año."
   },
   "opciones": {
    "A": "Enfermedad renal aguda (7-90 días): reevaluar TFGe, albuminuria y TA a 3 meses y evitar nefrotóxicos",
    "B": "Seguimiento cuando la creatinina suba de nuevo, porque la recuperación parcial no tiene implicaciones a largo plazo para el paciente",
-   "D": "Evitar en adelante los IECA/ARA-II, por el riesgo de nueva lesión renal aguda y de hiperpotasemia"
+   "D": "Evitar en adelante los IECA/ARA-II, por el riesgo de nueva lesión renal aguda y de hiperpotasemia",
+   "E": "Tomar 1.8 mg/dL como su nueva basal y revalorar al año, porque la enfermedad renal aguda se define después de 90 días"
   }
  },
  "ANCA-3": {
@@ -7664,9 +7756,13 @@
   ],
   "opciones": {
    "A": "Diagnosticar diabetes mellitus tipo 2 y planear la insulina permanente, porque la hiperglucemia persistirá",
-   "D": "Metformina 1,000 mg cada 12 horas desde hoy, porque es de primera línea y segura con la creatinina de 1.5 mg/dL"
+   "D": "Metformina 1,000 mg cada 12 horas desde hoy, porque es de primera línea y segura con la creatinina de 1.5 mg/dL",
+   "B": "Hipoglucemiante oral con sulfonilurea de acción larga, porque la creatinina en descenso permite usarla con seguridad"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "B": "Las sulfonilureas de acción larga causan hipoglucemia prolongada con TFG reducida y no son de elección temprana; la hiperglucemia inicial con esteroides se trata con insulina."
+  }
  },
  "SEG-2": {
   "referencias": [
@@ -7989,9 +8085,13 @@
    "A": "Medir creatinina cuando haya síntomas, para optimizar el uso de los recursos del centro de salud",
    "B": "Usar tira reactiva en mayores de 80 años, porque en los jóvenes la prevalencia de ERC es muy baja",
    "C": "Solicitar ultrasonido renal a la población general cada año, para detectar la ERC en etapas tempranas y evitar la diálisis",
-   "E": "Medir al menos una vez al año TFGe y ACR en cada paciente con DM o HTA, tratar con IECA/ARA-II e iSGLT2 y referir según riesgo (KFRE)"
+   "E": "Medir al menos una vez al año TFGe y ACR en cada paciente con DM o HTA, tratar con IECA/ARA-II e iSGLT2 y referir según riesgo (KFRE)",
+   "D": "Tamizar con creatinina sérica anual sin albuminuria, porque la TFGe basta para estadificar el riesgo"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "D": "La albuminuria agrega información pronóstica independiente; KDIGO recomienda TFGe y ACR en DM e HTA."
+  }
  },
  "FSA-1": {
   "referencias": [
@@ -8779,9 +8879,13 @@
   "opciones": {
    "C": "Iniciar pulsos de metilprednisolona y ciclofosfamida ya, con la infección sin tratar, por las semilunas y el deterioro renal",
    "E": "Indicar plasmaféresis, sin antibióticos, porque el depósito de IgA se elimina con el recambio plasmático",
-   "B": "Erradicar la infección (antibióticos contra MRSA y control del foco) y descartar endocarditis; sin inmunosupresión como rutina"
+   "B": "Erradicar la infección (antibióticos contra MRSA y control del foco) y descartar endocarditis; sin inmunosupresión como rutina",
+   "D": "Rituximab con antibióticos, porque el depósito de IgA dominante se trata como una nefropatía por IgA"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "D": "La GN asociada a infección por estafilococo se trata erradicando la infección; el rituximab no tiene papel y agrava la inmunosupresión."
+  }
  },
  "NSH-4": {
   "referencias": [
@@ -11218,9 +11322,12 @@
   }
  },
  "MCD-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "C": "Suspender el tratamiento y observar, porque las recaídas frecuentes se resuelven solas"
+   "C": "Prednisona en días alternos a dosis baja de forma prolongada, aunque ya tenga efectos adversos"
+  },
+  "explicaciones": {
+   "C": "Mantener esteroides en un paciente con recaídas frecuentes y toxicidad acumulada es el error que se busca evitar: está indicado un ahorrador de esteroides."
   }
  },
  "PTU-3": {
@@ -11313,9 +11420,13 @@
   }
  },
  "NSC-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "B": "Dar espironolactona a dosis bajas, porque el edema del síndrome nefrótico se debe a hiperaldosteronismo"
+   "B": "Dar espironolactona a dosis bajas, porque el edema del síndrome nefrótico se debe a hiperaldosteronismo",
+   "E": "Cambiar a torasemida oral con la misma restricción de sodio, por su mejor biodisponibilidad"
+  },
+  "explicaciones": {
+   "E": "El problema es la absorción intestinal y la ingesta de sodio; cambiar de diurético oral sin restringir sodio ni pasar a IV no basta."
   }
  },
  "CAT-3": {
@@ -11348,39 +11459,59 @@
   }
  },
  "REC-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Contraindicar de manera permanente el retrasplante, porque la recurrencia del SHUa es inevitable en la paciente",
-   "C": "Usar donante emparentado a condición de que la paciente suspenda eculizumab, para evitar interferencias con la evaluación"
+   "C": "Usar donante emparentado a condición de que la paciente suspenda eculizumab, para evitar interferencias con la evaluación",
+   "E": "Aceptar a la hermana si sus niveles séricos de C3, C4 y factor H son normales, sin necesidad de genotipar el complemento"
+  },
+  "explicaciones": {
+   "E": "C3, C4 y factor H normales no excluyen portar la variante de CFH con penetrancia incompleta; la hermana debe genotiparse antes de donar."
   }
  },
  "QSI-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "A": "Bosniak I: alta sin seguimiento, porque el quiste de pared fina es benigno y no requiere vigilancia posterior",
+   "A": "Bosniak III: vigilancia activa cada 6 meses, por la calcificación nodular gruesa de la pared",
    "B": "Bosniak III: nefrectomía parcial pronta, porque la calcificación nodular implica un riesgo de malignidad de alrededor de 50%",
    "C": "Bosniak II: sin seguimiento, porque los septos finos y la calcificación se consideran benignos en este caso clínico",
    "E": "Bosniak IV: nefrectomía radical urgente, porque los septos y la calcificación indican un componente sólido con realce franco",
    "D": "Bosniak IIF (mínimamente complicado, riesgo de cáncer cercano a 5%): vigilancia periódica por imagen con tomografía o resonancia"
+  },
+  "explicaciones": {
+   "A": "Septos finos con calcificación gruesa sin realce corresponden a Bosniak IIF, no a III; se vigila por imagen."
   }
  },
  "ADQ-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "C": "Suspender la diálisis y derivar al paciente a evaluación quirúrgica urgente del acceso vascular braquiocefálico"
+   "C": "Suspender la diálisis y derivar al paciente a evaluación quirúrgica urgente del acceso vascular braquiocefálico",
+   "D": "Invertir las líneas arterial y venosa para reducir la presión venosa, y prolongar la sesión a 5 horas para compensar",
+   "B": "Recirculación cardiopulmonar propia de la FAV de alto flujo; se compensa aumentando el flujo del dializado a 800 mL/min"
+  },
+  "explicaciones": {
+   "D": "Invertir las líneas aumenta la recirculación; el paso correcto es descartar estenosis venosa o mala posición de agujas.",
+   "B": "La recirculación cardiopulmonar es mínima; 18% indica recirculación del acceso, que no se corrige subiendo el flujo del dializado."
   }
  },
  "DVV-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Rechazar de forma automática al donante con TFG menor de 90 mL/min/1.73 m², sin considerar edad, factores de riesgo ni proyección",
-   "B": "Aceptar si la TFG es mayor de 120 mL/min/1.73 m², porque un valor inferior contraindica la donación de vivo"
+   "B": "Aceptar si la TFG es mayor de 120 mL/min/1.73 m², porque un valor inferior contraindica la donación de vivo",
+   "C": "Aceptar porque una TFG mayor de 60 garantiza un riesgo bajo, sin necesidad de estimar el riesgo de ERT a lo largo de la vida"
+  },
+  "explicaciones": {
+   "C": "Ninguna TFG garantiza riesgo bajo: KDIGO 2017 pide estimar el riesgo proyectado de ERT de por vida para decidir."
   }
  },
  "EGF-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "B": "Error de laboratorio: se debe ignorar la cistatina C y repetir la creatinina hasta obtener un valor concordante con la estimación"
+   "B": "La cistatina C subestima la TFG en este caso, por lo que debe preferirse la ecuación CKD-EPI basada en la creatinina sérica"
+  },
+  "explicaciones": {
+   "B": "La cistatina C no depende de la masa muscular; aquí corrige la sobreestimación de daño de la creatinina en un paciente musculoso."
   }
  },
  "HNH-4": {
@@ -11405,11 +11536,15 @@
   }
  },
  "UEM-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "C": "Indicar anticoncepción de emergencia de forma periódica, sin un método regular de larga duración ni consejería previa alguna",
    "D": "No indicar método anticonceptivo, porque el embarazo no ocurre en diálisis y la anovulación es permanente en la ERC terminal",
-   "B": "No confiar en la amenorrea como anticoncepción; evitar estrógeno y preferir DIU de levonorgestrel o un implante de progestina"
+   "B": "No confiar en la amenorrea como anticoncepción; evitar estrógeno y preferir DIU de levonorgestrel o un implante de progestina",
+   "E": "Indicar el parche anticonceptivo combinado, porque al evitar el paso hepático no eleva la presión arterial"
+  },
+  "explicaciones": {
+   "E": "El parche combinado contiene estrógeno, que eleva la presión y el riesgo trombótico; se prefiere DIU o implante de progestina."
   }
  },
  "UEM-3": {
@@ -11545,11 +11680,17 @@
   }
  },
  "CAR-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "B": "Se corrigen con suspender definitivamente la inmunoterapia, porque son toxicidad directa de las células CAR-T",
    "D": "Se tratan con restricción hídrica estricta sin evaluar su causa, porque la hiponatremia domina el cuadro",
-   "E": "Los trastornos electrolíticos son comunes tras CAR-T; se corrigen de forma dirigida y se vigila de cerca la función renal"
+   "E": "Los trastornos electrolíticos son comunes tras CAR-T; se corrigen de forma dirigida y se vigila de cerca la función renal",
+   "A": "Corresponden a lisis tumoral tardía; rasburicasa e hiperhidratación intensiva con vigilancia diaria",
+   "C": "Indican síndrome de Fanconi por tocilizumab; suspender el fármaco y reponer bicarbonato y fosfato"
+  },
+  "explicaciones": {
+   "A": "El fósforo bajo y el ácido úrico no elevado no apoyan lisis tumoral, que cursa con hiperfosfatemia.",
+   "C": "El tocilizumab no causa síndrome de Fanconi; los trastornos se corrigen de forma dirigida."
   }
  },
  "OBM-1": {
@@ -11885,13 +12026,16 @@
   }
  },
  "CQJ-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "B": "Reposo e hidratación sin estudios",
+   "B": "Atribuirla a rotura de un quiste",
    "D": "Embolización arterial urgente",
    "A": "Descartar una neoplasia",
    "C": "Ácido tranexámico y esperar",
    "E": "Nefrectomía bilateral urgente"
+  },
+  "explicaciones": {
+   "B": "La hematuria por quiste suele ceder en 2–7 días; si persiste más de una semana en mayores de 50 años debe descartarse neoplasia."
   }
  },
  "TIJ-1": {
@@ -11965,10 +12109,13 @@
   }
  },
  "STL-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Retirar el catéter sin maniobras previas, porque el flujo bajo indica infección del túnel subcutáneo",
-   "C": "Suspender la diálisis hasta que se resuelva por sí mismo el mal funcionamiento del catéter"
+   "C": "Recambio del catéter sobre guía como primera medida, sin probar antes el trombolítico"
+  },
+  "explicaciones": {
+   "C": "Sin infección, la disfunción por trombo se trata primero con trombolítico; el recambio se reserva si no responde."
   }
  },
  "AGD-2": {
@@ -12100,13 +12247,13 @@
   }
  },
  "ACK-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): la correcta ya no repite literalmente el hallazgo del enunciado (eco).",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): la correcta ya no repite literalmente el hallazgo del enunciado (eco). Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "B": "Observar sin estudios, porque los tumores menores de 3 cm no metastatizan",
+   "B": "Vigilancia con ultrasonido anual, porque es un quiste complejo de la ACKD",
    "A": "Caracterizar la masa con TC o RM y valorar nefrectomía antes de trasplantar"
   },
   "explicaciones": {
-   "B": "Los menores de 3 cm metastatizan rara vez, pero sí lo hacen, y aquí el paciente es candidato a trasplante."
+   "B": "Una masa sólida no es un quiste complejo; en un candidato a trasplante debe caracterizarse y tratarse."
   }
  },
  "TGE-1": {
@@ -12217,12 +12364,16 @@
   }
  },
  "CRG-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "A": "Trasplante renal, porque la lesión renal rápidamente progresiva y las úlceras exigen sustituir la función renal lo antes posible",
+   "A": "Ciclofosfamida oral y esteroides sin rituximab, como en la vasculitis ANCA, por la afectación renal grave y las úlceras necróticas",
    "D": "Antivirales de acción directa en monoterapia, por la crioglobulinemia mixta con lesión renal y úlceras cutáneas necróticas en la paciente",
-   "E": "Observación y control de síntomas, porque la crioglobulinemia mixta es benigna y la lesión renal suele resolverse sola",
+   "E": "Interferón alfa con ribavirina, porque la crioglobulinemia mixta tipo II suele tener un origen viral",
    "B": "Rituximab con pulsos de metilprednisolona; recambio plasmático si es grave; sin papel de los antivirales al no haber VHC"
+  },
+  "explicaciones": {
+   "A": "En la crioglobulinemia no viral el tratamiento de elección es rituximab; la ciclofosfamida es alternativa, no primera línea.",
+   "E": "Sin VHC no hay indicación de tratamiento antiviral; el interferón no tiene papel."
   }
  },
  "NTX-4": {
@@ -12379,11 +12530,15 @@
   }
  },
  "EHT-5": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "C": "Compresión extrínseca de la arteria renal; cirugía abierta de rutina para liberar la arteria",
    "D": "Estenosis aterosclerótica de la arteria renal; stent sistemático en cada paciente, aun sin síntomas ni hipertensión arterial",
-   "B": "Displasia fibromuscular (fibroplasia de la media); angioplastia con balón sin stent y estudio de otros lechos vasculares afectados"
+   "B": "Displasia fibromuscular (fibroplasia de la media); angioplastia con balón sin stent y estudio de otros lechos vasculares afectados",
+   "E": "Arteritis de Takayasu; esteroides y angioplastia con stent, por las estenosis múltiples de la arteria renal"
+  },
+  "explicaciones": {
+   "E": "El Takayasu afecta la aorta y los ostia con engrosamiento mural; el collar de cuentas es propio de la displasia fibromuscular."
   }
  },
  "ICN-3": {
@@ -12393,12 +12548,16 @@
   }
  },
  "NEF-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Esclerosis tuberosa; requiere observación porque los tumores renales bilaterales son angiomiolipomas benignos",
    "B": "Enfermedad renal poliquística autosómica dominante; se trata con tolvaptán por los tumores renales y la afectación cerebelosa",
    "E": "Síndrome de Fanconi hereditario; bicarbonato y fosfato por los tumores renales y cerebelosos del paciente",
-   "C": "Von Hippel-Lindau (gen VHL); el belzutifán, inhibidor de HIF-2α, está indicado en tumores asociados"
+   "C": "Von Hippel-Lindau (gen VHL); el belzutifán, inhibidor de HIF-2α, está indicado en tumores asociados",
+   "D": "Síndrome de Birt-Hogg-Dubé; inhibidores de mTOR por los tumores renales bilaterales y multifocales de la paciente"
+  },
+  "explicaciones": {
+   "D": "Birt-Hogg-Dubé cursa con tumores renales, fibrofoliculomas y neumotórax, no con hemangioblastomas ni feocromocitoma."
   }
  },
  "IDPN-1": {
@@ -12455,13 +12614,15 @@
   }
  },
  "HMS-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Es una neoplasia hasta demostrar lo contrario y exige cistoscopia y urotomografía, aunque la hematuria aparezca tras el ejercicio",
-   "E": "Se debe indicar biopsia renal pronto, porque la hematuria tras el esfuerzo sugiere glomerulopatía de base"
+   "E": "Se debe indicar biopsia renal pronto, porque la hematuria tras el esfuerzo sugiere glomerulopatía de base",
+   "C": "Mioglobinuria por rabdomiólisis; hidratación IV intensiva y alcalinización de la orina, por la CK de 600 U/L"
   },
   "explicaciones": {
-   "A": "No es una neoplasia probable; el cuadro es compatible con una causa benigna de esfuerzo."
+   "A": "No es una neoplasia probable; el cuadro es compatible con una causa benigna de esfuerzo.",
+   "C": "Una CK de 600 U/L tras un maratón es esperable y no indica rabdomiólisis; hay eritrocitos en el sedimento."
   }
  },
  "SNP-3": {
@@ -12647,10 +12808,15 @@
   }
  },
  "KHD-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Aumentar el captor a la dosis máxima, para mantener el potasio bajo y evitar el riesgo de hiperpotasemia entre las sesiones de diálisis",
-   "B": "No intervenir, porque el potasio bajo en diálisis es benéfico y protege contra las arritmias"
+   "B": "Suspender la digoxina, que explica las arritmias, y mantener sin cambios el captor y el dializado",
+   "E": "Añadir cloruro de potasio oral diario sin modificar el captor de potasio ni el dializado de 2 mEq/L"
+  },
+  "explicaciones": {
+   "E": "El problema es el exceso de captor y el dializado bajo; añadir potasio oral sin ajustarlos expone a hiperpotasemia en un anúrico.",
+   "B": "La digoxina se revisa, pero la hipopotasemia por el captor y el dializado de 2 mEq/L debe corregirse."
   }
  },
  "ICN-4": {
@@ -12713,24 +12879,28 @@
   }
  },
  "CNT-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "La creatinina sube a los 14 días y no regresa, porque la lesión por contraste es irreversible",
    "C": "La FeNa es mayor de 3%, porque la lesión por contraste es una necrosis tubular establecida",
-   "E": "Iniciar corticoides, porque la lesión por contraste es inflamatoria y responde a la inmunosupresión",
+   "E": "Reiniciar metformina a las 24 h si la diuresis se conserva, aunque la creatinina siga en ascenso",
    "D": "Pico a los 3–5 días y basal en 7–10; suspender metformina por riesgo de acidosis láctica"
+  },
+  "explicaciones": {
+   "E": "La metformina se reinicia cuando la función renal se estabiliza, no mientras la creatinina sigue en ascenso."
   }
  },
  "NIA-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "A": "No requiere seguimiento, porque la nefritis intersticial se recupera por completo tras suspender el fármaco",
+   "A": "Iniciar prednisona por la falta de recuperación y reanudar el omeprazol al terminarla",
    "B": "Suspender los medicamentos antirreflujo de forma permanente, incluidos los antagonistas H2 y los antiácidos de uso común del paciente",
    "D": "Cambiar a pantoprazol, porque no hay reactividad cruzada entre los distintos inhibidores de la bomba de protones",
    "E": "Evitar los IBP como clase (reactividad cruzada), usar antagonistas H2 ajustados a TFG, medidas antirreflujo y vigilar función renal"
   },
   "explicaciones": {
-   "B": "No es necesario suspender el tratamiento antirreflujo; hay alternativas seguras."
+   "B": "No es necesario suspender el tratamiento antirreflujo; hay alternativas seguras.",
+   "A": "No se recomiendan esteroides tardíos sin biopsia en este contexto, y el omeprazol no debe reanudarse por reactividad cruzada de clase."
   }
  },
  "AEM-4": {
@@ -12779,13 +12949,14 @@
   }
  },
  "ELD-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "A": "Suspender los antihipertensivos sin evaluar ni la presión ni los síntomas, por la fragilidad del paciente",
-   "C": "Medir la presión sentada e ignorar la de pie, porque la ortostática carece de relevancia en el anciano"
+   "A": "Mantener los cuatro fármacos y ajustar la meta a la presión sentada de 140/90, sin considerar la de pie",
+   "C": "Agregar doxazosina nocturna para alcanzar 130/80, con mediciones domiciliarias de la presión cada semana"
   },
   "explicaciones": {
-   "A": "Suspender sin evaluación es una conducta arbitraria; se ajusta de forma individualizada con seguimiento."
+   "A": "En fragilidad y con ortostatismo la conducta es deprescribir; mantener cuatro fármacos sin valorar la presión de pie aumenta caídas.",
+   "C": "Agregar un alfa bloqueador en un anciano frágil con ortostatismo aumenta el riesgo de caídas."
   }
  },
  "NIX-1": {
@@ -13414,6 +13585,33 @@
   },
   "explicaciones": {
    "D": "El Na urinario no mide la gravedad del SIADH; con (Na+K) urinario/Na sérico >1 y Uosm >500 la restricción fracasa."
+  }
+ },
+ "CVJ-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "opciones": {
+   "D": "Tromboembolia pulmonar; solicitar angiotomografía"
+  },
+  "explicaciones": {
+   "D": "Sin síntomas y con troponina estable no hay sospecha de embolia; la elevación crónica es frecuente en HD y tiene valor pronóstico."
+  }
+ },
+ "MGH-3": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "opciones": {
+   "E": "Mantenimiento estándar de 2 g/h, ajustado por los reflejos osteotendinosos y sin medir niveles séricos"
+  },
+  "explicaciones": {
+   "E": "Con creatinina de 2.0 y oliguria el magnesio se acumula: se reduce el mantenimiento y se miden niveles además de los reflejos."
+  }
+ },
+ "CQJ-15": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "opciones": {
+   "B": "Vigilancia con TC cada 6 meses"
+  },
+  "explicaciones": {
+   "B": "La vigilancia es opción en tumores pequeños de pacientes no candidatos; en un candidato a trasplante se reseca."
   }
  }
 }
