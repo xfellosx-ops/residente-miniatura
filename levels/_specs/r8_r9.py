@@ -144,7 +144,7 @@ LEVELS = [
    "minis": [("stones", "Soporte nutricional escalonado", ["Consejería y liberalizar restricciones innecesarias", "Corregir acidosis, dosis de diálisis e inflamación", "Suplemento oral, mejor durante la sesión", "Nutrición enteral por sonda", "Nutrición parenteral intradiálisis", "Parenteral total si el intestino no funciona"])],
    "exit": (J, "Subió 2 kilos y su fuerza mejoró. Falta el Desgaste."),
    "card": "Proteína: 0.55–0.6 g/kg (ERC 3–5), 0.6–0.8 (con diabetes), 1.0–1.2 (HD/DP). Energía 25–35 kcal/kg. Evitar aditivos de fósforo. Suplemento oral primero."}],
- "boss": {"name": "El Desgaste", "form": "masa", "escenario": {"fondo": "tub", "primer": "granulos"}, "accesorio": "baculo", "short": "Desgaste", "color": "#a0522d", "dark": "#3a1a08",
+ "boss": {"name": "El Desgaste", "form": "caquexia", "escenario": {"fondo": "tub", "primer": "granulos"}, "accesorio": "baculo", "short": "Desgaste", "color": "#a0522d", "dark": "#3a1a08",
   "intro": [("El Desgaste", "Como músculo. La diálisis me lo sirve tres veces por semana."), (J, "Le prohibí la fruta yo. Hace un año. No me acordaba.")],
   "phases": [("Valoración", ("El Desgaste", "¿Cómo sabes que estoy aquí?")), ("Requerimientos", ("El Desgaste", "¿Cuánta proteína?")), ("LRA y terapia continua", ("El Desgaste", "En la UCI pierdo más.")), ("Intervención", ("El Desgaste", "¿Suplemento o sonda?"))],
   "outro": [("El Desgaste", "Recupera su fuerza… ¿Mediste la prensión o solo la albúmina?"), ("Doña Remedios", "¿Más proteína en diálisis? ¡Mañana hago caldo de pollo!")]},
@@ -161,7 +161,7 @@ LEVELS = [
 
 {"id": "19", "dir": "19-hemodialisis", "title": "Hemodiálisis", "temas": [19], "boss_n": 9,
  "zones": [
-  {"name": "Planta de Agua", "tiles": "dializador", "vignette": "osmosis",
+  {"name": "Planta de Agua", "look": "hosp:agua", "tiles": "dializador", "vignette": "osmosis",
    "intro": [(H, "¡Bienvenido a Hemo-Eterna! Primera sesión: cuatro horas, flujo máximo. Eficiencia."), ("Narrador", "El director tose. Cae un polvo gris en su corbata. En el brazo, cicatriz de fístula."), (J, "Don Melchor, 50, albañil. Urea 380, potasio 7.1, somnoliento. No le hagas caso."), (B, "Antes de conectar a nadie, revisa el agua.")],
    "npcs": [("Ósmosis Inversa", ["Quito iones, bacterias y endotoxinas. El carbón activado quita cloraminas antes de mí.", "Cloraminas en el agua: hemólisis en toda la sala."], "pocion", "tratamiento de agua"),
             ("Dializador", ["Difusión: gradiente, moléculas pequeñas. Convección: arrastre con agua, medianas.", "La hemodiafiltración suma las dos."], "xp", "difusión y convección")],
@@ -256,7 +256,7 @@ LEVELS = [
                 "options": [{"label": "Hemodiálisis, aquí y no enfrente: cuidar su peritoneo.", "lines": [("Fernanda", "¿Y mis clases? …Si es en la tarde, las muevo. Pero aquí, con usted."), (J, "Membrana fuera de peligro. Ahora, el jefe.")]},
                             {"label": "Seguir en DP: icodextrina y permanencias cortas.", "lines": [("Fernanda", "Sigo dando clase. Si el sodio no baja, me cambio. Trato."), (J, "Trato. Pero si vuelve a turbio, no negociamos. Ahora, el jefe.")]}]},
    "card": "Falla de UF: <400 mL a 4 h con 3.86 %. Transporte alto (D/P ≥0.81): permanencias cortas e icodextrina. Sin cribado de sodio: falla de acuaporinas; pensar en esclerosis."}],
- "boss": {"name": "La Esclerosante", "form": "hialino", "escenario": {"fondo": "peri", "primer": "fibrosis"}, "short": "Esclerosante", "color": "#b56a3a", "dark": "#3a1a08", "arena": "CAVIDAD ENCAPSULADA",
+ "boss": {"name": "La Esclerosante", "form": "capullo", "escenario": {"fondo": "peri", "primer": "asas"}, "short": "Esclerosante", "color": "#b56a3a", "dark": "#3a1a08", "arena": "CAVIDAD ENCAPSULADA",
   "intro": [("La Esclerosante", "Años de glucosa y peritonitis. Envuelvo el intestino en un capullo."), (J, "Fernanda tiene treinta alumnos a las siete. Que llegue a dar su clase.")],
   "phases": [("Prescripción y transporte", ("La Esclerosante", "¿Qué tipo de membrana soy?")), ("Peritonitis", ("La Esclerosante", "Otra vez turbio.")), ("Falla de ultrafiltración", ("La Esclerosante", "Ya no saco agua.")), ("Complicaciones mecánicas", ("La Esclerosante", "Hernias, fugas, y yo."))],
   "outro": [("La Esclerosante", "Me adelgazo. Nadie me había mirado tan temprano."), (B, "Peritonitis encapsulante: rara, tardía y grave. Sospéchala con oclusión intestinal."), (H, "¿Hemodiálisis en su hospital y no en mi sala? Me debe una paciente, doctor.", "20-modalidad=0"), (H, "Un efluente turbio más y esa paciente viene a mi sala. Ya verá.", "20-modalidad=1"), (J, "Ya perdí a una paciente por mirar tarde, director. A Fernanda la miro hoy.")]},

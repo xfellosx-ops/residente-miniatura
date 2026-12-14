@@ -71,7 +71,7 @@ LEVELS = [
    "enter": ("Glifo", "Soy Glifo. Bajo la presión glomerular. En ERPAD aún no hay evidencia para mí."),
    "exit": (B, "Ya sabes qué lo alimenta. Ahora, cómo frenarlo."),
    "card": "ERPAD: PKD1 (más grave) y PKD2. Cilio → ↓Ca → ↑AMPc → quiste. Diagnóstico por imagen según edad. Aneurismas: tamizar si hay antecedente familiar."},
-  {"name": "Valle de Mayo", "tiles": "valle", "vignette": "erpad_rinon", "nurse": True,
+  {"name": "Valle de Mayo", "tiles": "valle", "look": "tub:quiste", "vignette": "erpad_rinon", "nurse": True,
    "intro": [(B, "El volumen renal total ajustado a talla y edad predice la caída de la TFG."), (B, "Clases de Mayo 1C, 1D y 1E: progresión rápida. A ellos, tolvaptán.")],
    "npcs": [("Tolvaptán", ["Bloqueo el receptor V2. Menos AMPc, quistes más lentos.", "Doy mucha sed y poliuria. Vigila el hígado cada mes al inicio."], "pocion", "tolvaptán"),
             ("Quiste Infectado", ["Fiebre y dolor con urocultivo negativo. Necesito antibiótico lipofílico.", "Quinolona o trimetoprim-sulfametoxazol: penetran mi pared."], "xp", "infección de quiste")],
