@@ -169,7 +169,7 @@ body.sintactil .ctrl::before{content:"⌨ Flechas o WASD: caminar · Z / Enter: 
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -2698,10 +2698,12 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   const more=[];if(vis!==main)more.push(esc(main));if(mine&&clipS(ex[l],nMine)!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||clipS(perla,nPer)!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
   const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
+  /* 🔬 prueba diagnóstica de la pregunta (acierte o no): un toque abre la tarjeta; no añade texto visible a la retroalimentación */
+  const prQ=prbDe(q);if(prQ)e+='<div class="row"><button class="btn alt" id="prbv">🔬 Prueba diagnóstica</button><span class="small">'+esc(prQ.nombre)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
   const fbH=l===null?"Se acabó el tiempo. La correcta es "+(vf?opts[q.clave]:q.clave)+".":ok?"Correcto.":"Incorrecta. La correcta es "+(vf?opts[q.clave]:q.clave)+".",fbV=vis+(mine?" Tu opción: "+clipS(ex[l],nMine):showP?" Perla: "+clipS(perla,nPer):"");
-  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
+  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#prbv"))$("#prbv").onclick=()=>prueba(prQ.id);if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
   pintaImg(q,$("#qimg"));const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
@@ -2863,7 +2865,7 @@ function salida(){const id=META.id;G.salT=G.salT||{};const wait=(G.salT[id]||0)+
  const step=()=>{if(i>=qs.length){duck(0);if(ok/qs.length>=.8)return fin(ok);G.salT[id]=Date.now();gsave();sfx.locked();return modal('<div class="who">🩺 EXAMEN DE SALIDA · '+ok+'/'+qs.length+'</div>Aún no. Lo fallado quedó en tu repaso de mañana; reintenta en 1 h.',ending)}
   const q=qs[i];renderQ(q,"🩺 SALIDA "+id+" · "+(i+1)+"/"+qs.length,0,r=>{if(r)ok++;i++;step()},{glob:1})};step()}
 /* ================= menú ================= */
-function nefrodex(back){const un=STORY.nefrodex.filter(n=>S.nefro.includes(n.title));const TS=Object.values(temaStats());const sv=TS.reduce((a,t)=>a+t.seen,0),tt=TS.reduce((a,t)=>a+t.tot,0);pn.innerHTML='<div class="who">NEFRODEX ('+un.length+'/'+STORY.nefrodex.length+')</div><div class="box small">📚 Banco visto: <b>'+sv+'/'+tt+'</b> ('+Math.round(100*sv/Math.max(1,tt))+' %)<div class="bar"><i style="width:'+Math.round(100*sv/Math.max(1,tt))+'%"></i></div>'+TS.sort((a,b)=>b.meta-a.meta).slice(0,6).map(t=>esc(shortT(t.name))+' '+t.seen+'/'+t.tot).join(' · ')+'</div>'+(un.length?un.map(n=>'<details class="box small"><summary><b>'+esc(n.title)+'</b></summary>'+esc(n.text)+'</details>').join(""):'<div class="small">Se desbloquea al salir de cada zona.</div>')+'<div class="box small"><b>Escudos de ensayo</b><br>'+STORY.shields.map(s=>'<b>'+esc(s.trial)+':</b> '+esc(s.mnemonic)+' — '+esc(s.result)).join("<br>")+'</div><div class="row"><button class="btn alt" id="bmem">🎬 MEMORIA ('+Object.keys(G.mem||{}).filter(k=>escCat()[k]).length+')</button><button class="btn" id="bk">ATRÁS</button></div>';$("#bk").onclick=back;$("#bmem").onclick=()=>memoria(()=>nefrodex(back))}
+function nefrodex(back){const un=STORY.nefrodex.filter(n=>S.nefro.includes(n.title));const TS=Object.values(temaStats());const sv=TS.reduce((a,t)=>a+t.seen,0),tt=TS.reduce((a,t)=>a+t.tot,0);pn.innerHTML='<div class="who">NEFRODEX ('+un.length+'/'+STORY.nefrodex.length+')</div><div class="box small">📚 Banco visto: <b>'+sv+'/'+tt+'</b> ('+Math.round(100*sv/Math.max(1,tt))+' %)<div class="bar"><i style="width:'+Math.round(100*sv/Math.max(1,tt))+'%"></i></div>'+TS.sort((a,b)=>b.meta-a.meta).slice(0,6).map(t=>esc(shortT(t.name))+' '+t.seen+'/'+t.tot).join(' · ')+'</div>'+(un.length?un.map(n=>'<details class="box small"><summary><b>'+esc(n.title)+'</b></summary>'+esc(n.text)+'</details>').join(""):'<div class="small">Se desbloquea al salir de cada zona.</div>')+'<div class="box small"><b>Escudos de ensayo</b><br>'+STORY.shields.map(s=>'<b>'+esc(s.trial)+':</b> '+esc(s.mnemonic)+' — '+esc(s.result)).join("<br>")+'</div><div class="row"><button class="btn alt" id="bmem">🎬 MEMORIA ('+Object.keys(G.mem||{}).filter(k=>escCat()[k]).length+')</button><button class="btn alt" id="bprb">🔬 PRUEBAS ('+PRUEBAS.length+')</button><button class="btn" id="bk">ATRÁS</button></div>';$("#bk").onclick=back;$("#bmem").onclick=()=>memoria(()=>nefrodex(back));$("#bprb").onclick=()=>pruebasLista(()=>nefrodex(back))}
 function todayFails(){const h0=new Date();h0.setHours(0,0,0,0);return gsIds().filter(id=>GS[id].last===0&&(GS[id].t||0)>=h0.getTime()&&QG(id)).sort((a,b)=>GS[b].t-GS[a].t)}
 function review(back){let ids=dueList();let lab="📚 REPASO";if(!ids.length){ids=todayFails();lab="🔁 ERRORES DE HOY"}if(!ids.length)return modal("No hay vencidas ni errores de hoy. ¡Bien! Haz una ⚔ GUARDIA para ver preguntas nuevas.",back);
  const due=interleave(ids.slice(0,40).map(QG)).slice(0,20);const N=due.length;MODE="dialog";clearAll();music("puzzle");$("#ttl").textContent=lab;OVER=drawTitle;
@@ -3273,7 +3275,7 @@ function unirGlobal(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);const best=av
  const U=k=>{if(A[k]||B[k])o[k]=Object.assign({},B[k]||{},A[k]||{})},M=k=>{if(A[k]!=null||B[k]!=null)o[k]=Math.max(A[k]||0,B[k]||0)},
   W=(k,f)=>{const x=A[k]||{},y=B[k]||{},r=Object.assign({},y,x);Object.keys(y).forEach(i=>{if(x[i]!=null)r[i]=f(x[i],y[i])});if(A[k]||B[k])o[k]=r},
   wt=v=>JSON.stringify(v).match(/\d+(\.\d+)?/g)?.reduce((s,n)=>s+ +n,0)||0;
- ["done","mem","skip","rboss","dj","logros","leg","legw"].forEach(U);["nef","fichas","relevo","cddMax","seqMax"].forEach(M);
+ ["done","mem","prb","skip","rboss","dj","logros","leg","legw"].forEach(U);["nef","fichas","relevo","cddMax","seqMax"].forEach(M);
  W("entT",(x,y)=>Math.max(x,y));W("mec",(x,y)=>(y.t||0)>(x.t||0)?y:x);W("cal",(x,y)=>wt(y)>wt(x)?y:x);W("calw",(x,y)=>(y.n||0)>(x.n||0)?y:x);
  if(A.semBest||B.semBest){const x=A.semBest||{},y=B.semBest||{};o.semBest={};Object.keys(Object.assign({},x,y)).forEach(k=>o.semBest[k]=Math.max(x[k]||0,y[k]||0))}
  if(A.sem&&B.sem&&A.sem.w===B.sem.w){o.sem=Object.assign({},A.sem);["n","sOk","sN","cdd"].forEach(k=>o.sem[k]=Math.max(A.sem[k]||0,B.sem[k]||0))}else if(A.sem||B.sem)o.sem=(B.sem&&(!A.sem||B.sem.w>A.sem.w))?B.sem:A.sem;
@@ -3457,7 +3459,7 @@ A("tmp",11,7,o=>{hexo(0,1,"#b0b0c8");P_(5,3,1,1,"#b0b0c8");hexo(6,1,"#9090b0");P
 A("tacro",11,11,o=>{ring2(5,5,5,2,"#c0a030");P_(3,3,5,5,"#f8f0c0");P_(9,1,2,2,"#e0c060");P_(0,8,2,2,"#e0c060")});
 A("hifphi",9,7,o=>{hexo(0,1,"#80c060");P_(5,3,4,1,"#80c060");P_(8,2,1,3,"#80c060")});
 /* ---------- células (vista de corte, H&E aproximada) ---------- */
-A("eri",9,9,o=>rbc(4,4,4));
+A("eri",9,9,o=>{if(o.s==="frag"){/* esquistocito: casco con borde recto */circ(4,5,4,"#b8302e");circ(4,5,3,"#d84a40");cx.clearRect(0,0,9,4);P_(1,4,7,1,"#b8302e");P_(3,6,2,1,"#f0a08c");return}rbc(4,4,4)});
 A("reti",9,9,o=>{rbc(4,4,4);P_(3,3,1,1,"#5a6ad0");P_(5,5,1,1,"#5a6ad0")});
 A("eblasto",9,9,o=>{circ(4,4,4,"#d06a6a");circ(4,4,2,"#3a1a4a");P_(3,3,1,1,"#7a5a9a")});
 A("neutro",17,17,o=>{const net=o.s==="net",act=o.s==="act"||o.f.act;
@@ -3498,19 +3500,33 @@ A("endotelio",160,5,o=>{const c=o.s==="lesion"?"#d86a7a":"#e890a8",th=o.s==="act
 A("mbg",160,11,o=>{P_(0,0,160,7,"#c0307a");P_(0,2,160,3,"#901a5a");P_(0,0,160,1,"#d860a0");
  if(o.s==="espigas")for(let x=3;x<160;x+=9){P_(x,7,2,3,"#c0307a")}
  if(o.s==="lineal"||o.f.lineal){P_(0,0,160,1,"#40f0c0");P_(0,6,160,1,"#40f0c0");for(let x=1;x<160;x+=3)P_(x,1,1,1,"#2aa0a0")}
- if(o.s==="rota")cx.clearRect(74,0,10,11)});
+ if(o.s==="rota")cx.clearRect(74,0,10,11);
+ /* gruesa: lámina densa ancha (diabetes); lamin: en cesta, partida y con zonas finas (Alport) */
+ if(o.s==="gruesa"){P_(0,0,160,11,"#c0307a");P_(0,2,160,7,"#901a5a");P_(0,0,160,1,"#d860a0")}
+ if(o.s==="lamin"){cx.clearRect(0,7,160,4);for(let x=0;x<160;x+=16){P_(x+2,2,6,1,"#f0a0c8");P_(x+9,4,5,1,"#f0a0c8");P_(x+5,3,1,1,"#ffffff");if((x>>4)%3===1){cx.clearRect(x+11,0,4,2);cx.clearRect(x+11,5,4,2)}}}});
 A("tubcel",23,19,o=>{const s=o.s;const c=s==="muerta"?"#d06a88":s==="isq"?"#f8c4d4":"#f0a8c0";
  if(s==="muerta"){oval(11,11,8,6,c);circ(11,11,2,"#2a0a3a");return}
  P_(1,4,21,15,c);P_(1,4,1,15,tint(c,-.15));P_(21,4,1,15,tint(c,-.15));
  if(s==="isq"){circ(6,3,2,c);circ(16,2,3,c);oval(11,10,10,7,c);for(const [x,y] of [[5,12],[17,9]])circ(x,y,1,"#ffffff")}else for(let x=2;x<21;x+=2)P_(x,0,1,4,"#f8d0e0");
  nucleus(11,12,3);P_(1,18,21,1,"#c890a8")});
-A("cilindro",41,9,o=>{const g=o.s==="granular";const c=g?"#a07848":"#f4ecd0";P_(2,0,37,9,c);P_(0,2,41,5,c);P_(2,1,37,1,tint(c,.3));
+A("cilindro",41,9,o=>{if(o.s==="fract"){/* cilindro de cadenas ligeras: céreo, fracturado, con célula gigante */const c="#c8b0e8";P_(2,0,16,9,c);P_(0,2,18,5,c);P_(21,0,18,9,c);P_(21,2,20,5,c);line(18,0,21,8,"#7a5aa8");P_(3,1,14,1,tint(c,.4));P_(22,1,16,1,tint(c,.4));circ(36,7,2,"#4a2a7a");circ(33,7,2,"#4a2a7a");return}
+ const g=o.s==="granular";const c=g?"#a07848":"#f4ecd0";P_(2,0,37,9,c);P_(0,2,41,5,c);P_(2,1,37,1,tint(c,.3));
  if(g)for(let i=0;i<26;i++){const h=hsh(i,77);P_(2+h%36,1+(h>>>6)%7,1+(h>>>9)%2,1,(h>>>11)%3?"#5a3a1a":"#d8b080")}else for(let i=0;i<5;i++)P_(5+i*7,4,3,1,"#e0d4b0")});
 A("fibrina",13,9,o=>{line(0,2,12,6,"#f2d060");line(0,7,12,1,"#e8c040");line(3,0,9,8,"#f2d060")},{no:1});
 A("semiluna",41,41,o=>{for(let a=2.0;a<4.4;a+=.12){const x=20+Math.cos(a)*17,y=20+Math.sin(a)*17;circ(x,y,3,"#e8a0c0");if(Math.round(a*10)%3===0)nucleus(x,y,1)}});
 A("lesion",13,5,o=>{P_(0,1,13,3,"#a02030");P_(2,0,9,5,"#c03040");P_(4,2,5,1,"#f2d060")});
 /* arteriola aferente (forma de codo hacia el polo vascular); estados dil · normal · con */
 A("arteriola",66,26,o=>{const w=o.s==="dil"?10:o.s==="con"?1:5;const pts=[[0,5],[34,5],[64,22]];poly(pts,o.s==="con"?"#902a40":"#b04050",w+4);poly(pts,"#d84a40",w);if(w>3)poly(pts,"#e87060",1)});
+/* ---------- actores de mecanismo (ronda escenas 2): fármaco genérico, cadena ligera, uromodulina, sFlt-1, VEGF, factor H, quiste, nódulo ---------- */
+A("mol",7,7,o=>{const c=o.c||"#60c0e0";circ(3,3,3,tint(c,-.35));circ(3,3,2,c);P_(2,2,1,1,tint(c,.6))});
+A("clig",5,7,o=>{const c=o.c||"#e0a030";P_(0,0,2,4,tint(c,-.25));P_(1,3,2,2,c);P_(3,4,2,3,c);P_(1,0,1,3,tint(c,.4))});
+A("thp",11,7,o=>{const c="#7ab8a0";line(0,1,10,5,c);line(0,5,10,1,c);line(0,3,10,3,tint(c,-.25));for(const [x,y] of [[2,2],[5,3],[8,4],[8,2],[2,4]])P_(x,y,1,1,"#c8f0e0")},{no:1});
+A("sflt",9,9,o=>{const c="#d0607a";P_(0,0,2,9,c);P_(7,0,2,9,c);P_(0,7,9,2,c);P_(0,0,1,7,tint(c,.4));if(o.s==="lleno"){P_(3,3,3,3,"#40c060");P_(3,3,1,1,"#a0f0b0")}});
+A("vegf",5,5,o=>{circ(1,2,1,"#40c060");circ(3,2,1,"#40c060");P_(1,1,3,3,"#60d880");P_(2,1,1,1,"#c0ffd0")});
+A("cfh",11,5,o=>{const c=o.c||"#3a9ad0";for(let i=0;i<4;i++){circ(1+i*3,2,1,c);P_(1+i*3,1,1,1,tint(c,.5))}P_(0,2,11,1,tint(c,-.2))});
+A("quiste",41,31,o=>{const k=o.s==="chico"?.55:o.s==="medio"?.8:1,rx=Math.round(20*k),ry=Math.round(15*k);oval(20,15,rx,ry,"#e8a8c0");oval(20,15,rx-2,ry-2,"#fbf4d8");oval(20-(rx>>2),15-(ry>>2),Math.max(1,rx>>2),Math.max(1,ry>>3),"#ffffff");
+ for(let a=0;a<6.28;a+=.7)P_(20+Math.cos(a)*(rx-1),15+Math.sin(a)*(ry-1),1,1,"#5a3a8a")});
+A("nodulo",13,13,o=>{circ(6,6,6,"#d880b0");circ(6,6,5,"#f0b8d4");ring2(6,6,4,1,"#e098c0");ring2(6,6,2,1,"#e098c0");P_(5,5,2,2,"#f8d8e8")});
 /* ---------- identidad de los actores: rótulo corto (se pinta en la capa de rótulos junto al actor si la escena no lo nombra ya) y nombre de cada ion para la leyenda ---------- */
 const ACTAG={alb:"ALB",igg:"IgG",ritux:"RITUXIMAB",ecu:"ECULIZUMAB",iga:o=>o.s==="gd"?"Gd-IgA1":"IgA1",igm:"IgM",ic:"Ag-Ac",c1q:"C1q",c3:"C3",c3b:"C3b",c3a:"C3a",c4d:"C4d",c5:"C5",c5a:"C5a",c5b9:"C5b-9",
  pla2r:"PLA2R",hla:"HLA",mpo:o=>o.s==="pr3"?"PR3":"MPO",col4:"α3(IV)",nucleo:"NUCLEOSOMA",tnf:"TNF",il2:"IL-2",tcr:"TCR",cd20:"CD20",nkcc2:"NKCC2",ncc:"NCC",sglt2:"SGLT2",nhe3:"NHE3",napi:"NaPi",ncx:"NCX",
@@ -3519,7 +3535,8 @@ const ACTAG={alb:"ALB",igg:"IgG",ritux:"RITUXIMAB",ecu:"ECULIZUMAB",iga:o=>o.s==
  pth:"PTH",fgf23:"FGF23",epo:"EPO",hepc:"HEPCIDINA",furo:"FUROSEMIDA",tiaz:"TIAZIDA",amil:"AMILORIDA",isglt2:"iSGLT2",ieca:"IECA",ara2:"ARA II",tolv:"TOLVAPTÁN",tmp:"TMP",tacro:"TACROLIMUS",hifphi:"HIF-PHI",
  reti:"RETICULOCITO",eblasto:"ERITROBLASTO",neutro:"NEUTRÓFILO",net:"NET",linfB:"LINFOCITO B",linfT:"LINFOCITO T",nk:"NK",plasma:"PLASMÁTICA",macro:"MACRÓFAGO",apopt:"APOPTÓTICA",plaq:"PLAQUETA",
  diplo:"NEISSERIA",tumor:"TUMOR",hipofisis:"HIPÓFISIS",osteo:"OSTEOCITO",fibro:"FIBROBLASTO",hepato:"HEPATOCITO",mesangio:"MESANGIO",podocito:"PODOCITO",endotelio:"ENDOTELIO",mbg:"MBG",
- cilindro:"CILINDRO",fibrina:"FIBRINA",semiluna:"SEMILUNA",arteriola:""};
+ cilindro:"CILINDRO",fibrina:"FIBRINA",semiluna:"SEMILUNA",arteriola:"",
+ mol:"",clig:"CADENA LIGERA",thp:"UROMODULINA",sflt:"sFlt-1",vegf:"VEGF",cfh:"FACTOR H",quiste:"QUISTE",nodulo:"NÓDULO"};
 const IONN={na:"Na⁺",k:"K⁺",cl:"Cl⁻",ca:"Ca",mg:"Mg",h:"H⁺",hco3:"HCO₃⁻",p:"P",urea:"UREA",fe:"Fe",cr:"Cr",li:"Li⁺",glu:"GLUCOSA",agua:"AGUA",adeno:"ADENOSINA",ampc:"AMPc"};
 function actTag(n,st){const t=ACTAG[n];if(!t)return"";return typeof t==="function"?t(aparse(st)):t}
 /* ---------- FONDOS de escena (capa fija en caché, sin contorno) y actores que traen consigo ---------- */
@@ -3579,6 +3596,9 @@ FONDO.tcel={d:()=>{P_(0,0,160,87,"#dff2e8");P_(0,0,160,10,"#f4ecd8");hmemb(0,160
  flb("FUERA",3,1,"#ffffff");flb("CITOPLASMA",3,78,"#ffffff");flb("NÚCLEO",104,42,"#ffffff")},a:[["gen","gen",118,66]]};
 FONDO.tubo={d:()=>{P_(0,0,160,87,"#f8e4d8");P_(0,25,160,38,"#fff0c0");for(let y=30;y<60;y+=7)P_((y*11)%120,y,30,1,"#f6e0a0");P_(0,4,160,1,"#c0a0b0");P_(0,84,160,1,"#c0a0b0")},
  a:[0,1,2,3,4,5,6].flatMap(i=>[["c"+i,"tubcel",11+i*23,15,"sano|abajo"],["d"+i,"tubcel",11+i*23,73,"sano"]])};
+FONDO.celula={d:()=>{/* membrana celular vertical: líquido extracelular (izquierda, sangre) y citoplasma (derecha) */for(let y=0;y<87;y++)P_(0,y,60,1,mix("#f6c6c0","#eaa8a4",Math.abs(y-43)/43));
+ for(const [x,y] of [[12,20],[30,64],[46,30]])rbc(x,y,3);P_(64,0,96,87,"#f2d8e6");for(let i=0;i<10;i++)P_(70+(i*29)%84,6+(i*17)%74,6,1,"#e8c4d8");oval(128,62,14,9,"#7a5aaa");oval(128,62,13,8,"#9a7ac0");P_(124,60,2,1,"#c8b0e0");
+ memb(60,0,87);flb("SANGRE (LEC)",3,3,"#ffffff");flb("CÉLULA (LIC)",92,3,"#ffffff");flb("K 4",3,78,"#ffffff");flb("K 140",92,78,"#ffffff")}};
 function fondoSpr(n,vid){const F=FONDO[n]||FONDO.vaso;vid=F.vari?vid||"":"";return sprite("EF|"+n+"|"+vid,160,96,()=>{_FLB=[];try{F.d(vid)}finally{F.lb=_FLB;_FLB=null}fondoDepth(n+vid)},true)}
 /* PROFUNDIDAD: segunda capa desenfocada (manchas grandes y suaves, como células fuera de foco) y degradado tramado hacia los bordes de la escena */
 function fondoDepth(key){const h0=[...key].reduce((a,c)=>a*31+c.charCodeAt(0)|0,5);try{const d=cx.getImageData(0,0,160,87).data;const smp=(x,y)=>{const i=(y*160+x)*4;return"rgb("+d[i]+","+d[i+1]+","+d[i+2]+")"};
@@ -3709,6 +3729,25 @@ const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
 function escDe(q){if(!q)return null;/* asignación revisada a mano (data/escena_map.json): id de escena o "" = ninguna */if(typeof q.escena==="string")return q.escena?(escCat()[q.escena]||null):null;const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),enu=nrm(q.enunciado||""),cor=nrm((q.opciones||{})[q.clave]||"");
  const has=(k,t)=>new RegExp("(^|[^a-z0-9])"+nrm(k).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+"($|[^a-z0-9])").test(t);let best=null,bs=2;
  for(const e of Object.values(escCat())){const C=e.claves||[];if((e.no||[]).some(k=>has(k,sub)||has(k,enu)))continue;const ss=(e.subtemas||[]).filter(k=>has(k,sub)).length*4+C.filter(k=>has(k,sub)).length*3,sc=C.filter(k=>has(k,cor)).length*3;if(!ss&&!sc)continue;const s=ss+sc+C.filter(k=>has(k,enu)).length;if(s>bs){bs=s;best=e}}return best}
+/* ================= 🔬 PRUEBAS DIAGNÓSTICAS (data/pruebas.json) =================
+   Tarjeta breve: qué mide y por qué es diagnóstica (visible, ≤40 palabras) y, en «Ver más», umbrales, rendimiento, trampa y referencia.
+   Asignación como las escenas, por palabras completas: subtema/tema o respuesta correcta (3); el enunciado (2) solo cuenta en pruebas con "enunciado": true (las que casi nunca se mencionan de paso). */
+let PRBC=null;function prbCat(){if(!PRBC){PRBC={};(typeof PRUEBAS!=="undefined"?PRUEBAS:[]).forEach(p=>PRBC[p.id]=p)}return PRBC}
+function prbDe(q){if(!q||q.vf)return null;if(typeof q.prueba==="string")return q.prueba?(prbCat()[q.prueba]||null):null;
+ const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),enu=nrm((q.caso||"")+" "+(q.enunciado||"")),cor=nrm((q.opciones||{})[q.clave]||"");
+ const has=(k,t)=>new RegExp("(^|[^a-z0-9])"+nrm(k).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+"($|[^a-z0-9])").test(t);let best=null,bs=1;
+ for(const p of Object.values(prbCat())){const C=p.claves||[];if((p.no||[]).some(k=>has(k,sub)||has(k,enu)||has(k,cor)))continue;
+  const s=(p.subtemas||[]).filter(k=>has(k,sub)).length*4+C.filter(k=>has(k,sub)).length*3+C.filter(k=>has(k,cor)).length*3+(p.enunciado&&C.some(k=>has(k,enu))?2:0);if(s>bs){bs=s;best=p}}return best}
+function prueba(id,done){const P=prbCat()[id];if(!P){done&&done();return}const pk=KEYA,pnv=KEYNAV;const d=document.createElement("div");d.className="modal prb";
+ d.innerHTML='<div class="box"><div class="who">🔬 PRUEBA DIAGNÓSTICA</div><b>'+esc(P.nombre)+'</b><div class="small"><b>Qué mide:</b> '+esc(P.mide)+'</div><div class="small"><b>Por qué es diagnóstica:</b> '+esc(P.porque)+'</div>'+
+  '<details class="small"><summary>▸ Ver más (umbrales, rendimiento, trampas)</summary><ul>'+(P.umbrales||[]).map(u=>'<li>'+esc(u)+'</li>').join("")+'</ul>'+(P.rendimiento?'<b>Rendimiento:</b> '+esc(P.rendimiento)+'<br>':'')+(P.trampa?'<b>Trampa:</b> '+esc(P.trampa)+'<br>':'')+'<span class="small">Ref.: '+esc(P.ref||"")+'</span></details>'+
+  '<div class="row"><button class="btn" id="prbx">A · ENTENDIDO</button></div></div>';
+ document.body.appendChild(d);G.prb=G.prb||{};if(!G.prb[id]){G.prb[id]=Date.now();gsave()}
+ const close=()=>{if(!d.isConnected)return;d.remove();KEYA=pk;KEYNAV=pnv;done&&done()};d.querySelector("#prbx").onclick=close;KEYA=close;KEYNAV=null}
+function pruebasLista(back){const all=Object.values(prbCat()),vis=G.prb||{};
+ pn.innerHTML='<div class="who">🔬 PRUEBAS DIAGNÓSTICAS ('+all.filter(p=>vis[p.id]).length+'/'+all.length+' vistas)</div><div class="small">Qué mide cada prueba, por qué es diagnóstica y sus umbrales.</div>'+
+  all.map(p=>'<button class="opt" data-prb="'+esc(p.id)+'"><b>'+(vis[p.id]?'🔬':'·')+'</b> '+esc(p.nombre)+'</button>').join("")+'<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-prb]").forEach(b=>b.onclick=()=>prueba(b.dataset.prb,()=>pruebasLista(back)));$("#bk").onclick=back;KEYA=back}
 function memVista(id){G.mem=G.mem||{};if(!G.mem[id]){G.mem[id]=Date.now();gsave()}}
 let ESC=null;
 /* reproductor: capa modal con su propio lienzo de 160×96; ▶ avanza (o AUTO), ◀ regresa, ↺ repite el paso */
@@ -3736,7 +3775,7 @@ function memoria(back){const C=escCat(),all=Object.values(C),seen=all.filter(e=>
   (seen.length?seen.map(e=>'<button class="opt" data-esc="'+esc(e.id)+'"><b>🎬</b>'+esc(e.titulo)+'</button>').join(""):'<div class="box small">Aún no has visto escenas. Aparecen al entrar a ciertas zonas, en las fases del jefe y con «🎬 Ver cómo pasa» tras fallar.</div>')+
   '<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
  pn.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>escena(b.dataset.esc,()=>{}));$("#bk").onclick=back}
-window.__G={decide,torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
+window.__G={decide,torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 /* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
    Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
 function fitCv(){try{const W=$("#cvw").clientWidth;if(!W)return;const B=document.body.classList,strip=B.contains("qbat"),small=B.contains("quiz")&&!strip&&!WIDE();
