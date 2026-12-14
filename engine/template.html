@@ -1302,6 +1302,7 @@ function liqTile(sx,sy,x,y,th,kind){const up=y>0&&kind[y-1][x]!==3;if(up){px(sx,
 /* detalle del suelo cada 3–5 casillas: célula tenue, grieta o charquito (1–2 px, sin tapar el camino) */
 function floorDetail(sx,sy,x,y,th,tl){const h=hsh(x*7+3,y*13+5);if(h%3)return;const LKd=MAP.look||"";
  if(LKd==="tub:inflam"&&h%2){const X=sx+2+(h>>>4)%4,Y=sy+5+(h>>>8)%6;px(X,Y,11,4,"#f0e8f4");px(X+1,Y-1,9,6,"#f0e8f4");for(let i=0;i<4;i++)px(X+1+i*3,Y+1+(i%2),2,1,"#5a3a8a");return}
+ if(LKd==="tub:quiste"&&h%2){const X=sx+5+(h>>>4)%6,Y=sy+5+(h>>>8)%6;circ(X,Y,3,"#c87a8a");circ(X,Y,2,"#fbf4d0");line(X,Y+2,X+1,Y,"#2a8a98");return}
  if(LKd==="tub:crist"){const X=sx+3+(h>>>4)%8,Y=sy+3+(h>>>8)%8;if(h%2){px(X,Y,6,6,"#e8f0f6");line(X,Y,X+5,Y+5,"#8aa0b8");line(X+5,Y,X,Y+5,"#8aa0b8")}else{px(X+1,Y,3,1,"#f0b840");px(X,Y+1,5,2,"#e8a830");px(X+1,Y+3,3,1,"#c88a20")}return}
  if(LKd==="urotelio"){const X=sx+3+(h>>>4)%9,Y=sy+4+(h>>>8)%8;for(let i=0;i<3;i++)px(X+i*3,Y+(i%2)*2,2,1,"#b0305a");return}if(LKd==="hosp:urg"&&h%2){if(h%4===1){px(sx,sy+7,16,2,"#e8c030");for(let i=(x&1)*2;i<16;i+=4)px(sx+i,sy+7,2,2,"#3a2a2a")}else{const X=sx+4+(h>>>4)%6,Y=sy+4+(h>>>8)%6;px(X+2,Y,2,6,"#d04848");px(X,Y+2,6,2,"#d04848")}return}
  if(LKd==="hosp:choque"&&h%2){const X=sx+4+(h>>>4)%6,Y=sy+4+(h>>>8)%6;px(X,Y,5,5,"#9ab0c4");px(X+1,Y+1,3,3,"#2a8a4a");px(X+2,Y+2,1,1,"#e8f8ec");return}
@@ -1342,6 +1343,27 @@ const HITO={
  pielG:k=>{const X=24*k;px(0,6*k,48*k,6*k,"#f6dcc0");px(0,12*k,48*k,4*k,"#e8a8a0");px(0,16*k,48*k,2*k,"#7a4a8a");px(X-4*k,0,8*k,44*k,"#7a4a3a");px(X-2*k,0,4*k,44*k,"#3a2a2a");oval(X,44*k,7*k,4*k,"#c8907a");oval(X+12*k,30*k,7*k,5*k,"#f2e2b0");for(let i=0;i<5;i++)circ(X+9*k+(i%3)*3*k,28*k+(i>>1)*3*k,Math.max(1,k),"#d8c088")},
  /* asa intestinal y peritoneo: catéter de diálisis peritoneal en la cavidad */
  periG:k=>{oval(24*k,30*k,20*k,12*k,"#e8b0a0");oval(24*k,30*k,17*k,9*k,"#f4c8b8");for(let i=0;i<5;i++)ring2((10+i*7)*k,30*k,Math.max(2,3*k),1,"#d89080");line(40*k,4*k,30*k,26*k,"#f2f2f2",3);line(40*k,4*k,30*k,26*k,"#c8ccd8",1);for(let i=0;i<4;i++)px((33-i*2)*k,(18+i*2)*k,2,1,"#5a5f70")},
+ /* URGENCIAS: camilla con paciente, suero en su pie y caja de luz con la cruz roja */
+ urgG:k=>{const P=(a,b,w,h,c)=>px(a*k,b*k,Math.max(1,w*k),Math.max(1,h*k),c);P(2,2,16,13,"#8a2a30");P(3,3,14,11,"#f4f4f0");P(8,4,4,9,"#d83030");P(4,7,12,3,"#d83030");
+  line(44*k,4*k,44*k,44*k,"#8a90a0",1);P(40,4,7,1,"#8a90a0");P(40,5,5,8,"#eaf4fa");P(40,9,5,4,"#bfe4f4");line(42*k,13*k,22*k,24*k,"#bfe4f4",1);
+  P(4,26,36,6,"#8a90a0");P(5,25,34,5,"#f4f6fa");P(5,25,34,1,"#ffffff");P(4,20,4,6,"#e8eef4");circ(11*k,22*k,Math.max(2,3*k),"#f2c79b");P(9,19,5,2,"#3a2418");px(9*k,23*k,Math.max(1,k),Math.max(1,k),"#e05a6a");px(13*k,23*k,Math.max(1,k),Math.max(1,k),"#e05a6a");
+  P(15,22,23,4,"#e8b84a");P(15,22,23,1,"#f4d070");P(8,32,2,10,"#5a5f70");P(34,32,2,10,"#5a5f70");circ(9*k,43*k,Math.max(1,2*k),"#2a2f3a");circ(35*k,43*k,Math.max(1,2*k),"#2a2f3a")},
+ /* SALA DE CHOQUE: carrito rojo de paro con desfibrilador encima y tanque de oxígeno */
+ choqueG:k=>{const P=(a,b,w,h,c)=>px(a*k,b*k,Math.max(1,w*k),Math.max(1,h*k),c);P(6,16,28,26,"#2a2f3a");P(7,17,26,24,"#c83a3a");for(let i=0;i<4;i++){P(7,21+i*5,26,1,"#8a2424");P(18,18+i*5,4,1,"#f0c0c0")}P(6,15,28,2,"#8a8fa0");
+  P(9,5,22,10,"#2a2f3a");P(10,6,20,8,"#f2c531");P(11,7,10,6,"#0b1a14");for(let i=0;i<9;i++)P(12+i,10-((i===3||i===4)?2:0)+(i===5?1:0),1,1,"#5cff8a");P(23,7,3,5,"#3a3a4a");P(27,7,3,5,"#3a3a4a");line(24*k,12*k,20*k,18*k,"#3a3a4a",1);
+  P(8,42,3,3,"#2a2f3a");P(29,42,3,3,"#2a2f3a");P(37,10,7,33,"#1f6a3a");P(38,10,2,33,"#3a9a5a");P(38,5,5,5,"#c8ccd8");P(39,3,3,2,"#8a8fa0")},
+ /* TERAPIA INTENSIVA: ventilador con su curva, circuito al paciente intubado y monitor de pared */
+ uciG:k=>{const P=(a,b,w,h,c)=>px(a*k,b*k,Math.max(1,w*k),Math.max(1,h*k),c);P(2,8,13,34,"#8a90a0");P(3,9,11,32,"#d8dce4");P(4,11,9,8,"#0b1a14");for(let i=0;i<8;i++)P(4+i,17-Math.round(Math.max(0,Math.sin(i*.8))*4),1,1,"#f2c531");P(5,22,3,3,"#5ab4e8");P(9,22,3,3,"#5a5f70");P(4,42,3,3,"#2a2f3a");P(10,42,3,3,"#2a2f3a");
+  line(14*k,26*k,20*k,24*k,"#bfe4f4",2);P(30,3,15,11,"#2a2f3a");P(31,4,13,9,"#0b1a14");for(let i=0;i<12;i++)P(31+i,8-((i%5)===2?3:0),1,1,"#5cff8a");P(32,11,4,1,"#e05050");
+  P(16,30,30,5,"#8a90a0");P(17,29,28,4,"#f4f6fa");circ(21*k,26*k,Math.max(2,3*k),"#f2c79b");P(19,23,5,2,"#4a3020");P(25,27,19,4,"#8ab8d8");P(25,27,19,1,"#b0d4ec");P(18,35,2,8,"#5a5f70");P(42,35,2,8,"#5a5f70")},
+ /* PLANTA DE AGUA: filtro de carbón, suavizador y bastidor de ósmosis inversa con su manómetro */
+ aguaG:k=>{const P=(a,b,w,h,c)=>px(a*k,b*k,Math.max(1,w*k),Math.max(1,h*k),c);for(const [x,c,cl] of [[3,"#2a2f3a","#4a5060"],[15,"#5a88a8","#8ab0c8"]]){oval((x+5)*k,8*k,5*k,2*k,cl);P(x,8,10,34,c);P(x+1,9,2,32,cl);P(x,40,10,3,"#1a1f2a")}
+  for(let i=0;i<10;i++){const h=hsh(i,8);P(4+h%8,12+(h>>>5)%26,1,1,"#6a7080")}P(27,6,19,32,"#8a90a0");for(const y of [8,15,22,29]){P(28,y,17,5,"#e8eef4");P(28,y,17,1,"#ffffff");P(28,y+4,17,1,"#b8c0cc")}
+  P(13,30,2,2,"#3a7ae0");P(25,30,3,2,"#3a7ae0");line(13*k,31*k,28*k,31*k,"#3a7ae0",2);circ(36*k,40*k,Math.max(2,3*k),"#f4f4f0");ring2(36*k,40*k,Math.max(2,3*k),1,"#2a2f3a");line(36*k,40*k,38*k,38*k,"#d83030",1);P(27,38,5,6,"#5a5f70");P(41,38,5,6,"#5a5f70")},
+ /* QUISTE renal: epitelio cúbico que tapiza la cavidad y cilios primarios que se asoman al líquido */
+ quisteG:k=>{const X=24*k,Y=23*k;circ(X,Y,22*k,"#a85a6a");circ(X,Y,21*k,"#e8a8b8");circ(X,Y,16*k,"#f6eeb8");for(let i=0;i<20;i++){const a=i*Math.PI/10,cx2=X+Math.cos(a)*18.5*k,cy2=Y+Math.sin(a)*18.5*k;circ(cx2,cy2,Math.max(1,1.4*k),"#4a2a7a");
+   if(i%2===0){const x1=X+Math.cos(a)*16*k,y1=Y+Math.sin(a)*16*k,x2=X+Math.cos(a+.12)*11*k,y2=Y+Math.sin(a+.12)*11*k;line(x1,y1,x2,y2,"#2a8a98",1);px(x2,y2,Math.max(1,k),Math.max(1,k),"#5ad0e0")}}
+  for(let i=0;i<6;i++){const h=hsh(i,21);px(X-8*k+(h%16)*k,Y-6*k+((h>>>5)%12)*k,Math.max(1,k),Math.max(1,k),"#e0d08a")}ring2(X,Y,22*k,1,"#6a2a3a")},
  geoda:(k,th)=>{const c=th.g,d=tint(th.w,-.2);oval(24*k,40*k,22*k,7*k,d);for(const [x,h,w] of [[10,26,6],[18,36,7],[27,30,6],[35,22,5],[41,14,4],[6,14,4]]){const X=x*k,B=40*k,T=B-h*k,ww=w*k;for(let y=T;y<B;y++){const f=(y-T)/(h*k);const half=Math.max(1,Math.round(ww*Math.min(1,f*2.2)));px(X-half,y,half,1,tint(c,.25));px(X,y,half,1,tint(c,-.15))}px(X-1,T+2,1,Math.max(2,h*k*.4),"#ffffff")}}};
 /* construye el fondo estático de la zona */
 function worldBG(){if(MAP._bg)return MAP._bg;const th=MAP.theme,tl=MAP.tiles,W=MAP.W*16,H=MAP.H*16;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
@@ -2041,16 +2063,16 @@ const SCENE=[[/urotelio|vejiga|cistitis/,"urotelio"],[/llamas|pielonefrit|inflam
 const SCENE2=[[/ruinas|hematoxilina/,"cueva:hema"],[/oceano|\bmar\b/,"cueva:agua"],[/pantano|sedimento|lodo|edema/,"cueva:lodo"],[/valle|mantenimiento/,"cueva:valle"]];
 const LAYOUT={urotelio:"cueva",glom:"glom",ganglio:"glom",capilar:"tub",fistula:"vaso",vaso:"vaso",peri:"cueva",piel:"cueva",cueva:"cueva",tub:"tub",hosp:"hosp"};
 /* hito propio de un escenario concreto (tiene prioridad sobre el de su familia) */
-const HITOLK={"hosp:trrc":"trrcG","hosp:sillones":"sillonG","vaso:tub":"tubvasG"};
+const HITOLK={"hosp:urg":"urgG","hosp:choque":"choqueG","hosp:uci":"uciG","hosp:agua":"aguaG","tub:quiste":"quisteG","hosp:trrc":"trrcG","hosp:sillones":"sillonG","vaso:tub":"tubvasG"};
 const HITOL={urotelio:"uroG",fistula:"agujasG",glom:"glomG",ganglio:"folG",piel:"pielG",capilar:"bifur",peri:"periG",vaso:"bifur",tub:"tubG",cueva:"geoda",hosp:"dialG"};
 function sceneOf(z,R){if(z.look)return z.look;const n=nrm(z.name||"");for(const [re,k] of SCENE)if(re.test(n))return k;const t0=SCENET[z.tiles]||"cueva";if(t0==="cueva"||t0==="tub")for(const [re,k] of SCENE2)if(re.test(n))return k;
  return SCENET[z.tiles]||"cueva"}
 const SCENET={rio:"vaso",delta:"glom",capsula:"glom",acantilado:"glom",injerto:"tub",intersticio:"tub",tubulo:"tub",proximal:"tub",henle:"tub",colector:"tub",peritoneo:"peri",dializador:"hosp:dial",hospital:"hosp:sala"};
 /* suelo propio de cada escenario: color y patrón */
 const FLOORL={urotelio:["#efe0a4","plasma"],"tub:inflam":["#f6d8a0","lumen"],"tub:crist":["#f8ecb8","lumen"],"cueva:hema":["#e6dcee","epi"],"cueva:agua":["#d6ecf8","lumen"],"cueva:lodo":["#cbbf96","plasma"],"cueva:valle":["#efe6c2","earth"],"tub:viral":["#f8eab0","lumen"],"glom:bowman":["#f6f2fb","lumen"],"glom:col4":["#ecdcee","lumen"],"glom:podo":["#efe0f2","lumen"],tub:["#f8eab0","lumen"],glom:["#efe0f2","lumen"],vaso:["#f2d2c6","endoH"],fistula:["#ead8e6","endoH"],capilar:["#fbe6e2","plasma"],piel:["#f2c8bc","fibril"],ganglio:["#e0dcf2","mesh"],peri:["#f6ead2","fibril"],
- "hosp:dial":["#d4e8ea","tiles"],"hosp:trrc":["#d0e6e0","tiles"],"hosp:sillones":["#ece2d0","tiles"],"hosp:lab":["#eef1f6","tiles"],"hosp:uci":["#d6eadc","tiles"],"hosp:urg":["#f3e6e0","tiles"],"hosp:choque":["#dde7f0","tiles"],"hosp:qx":["#c6e0d6","tiles"]};
+ "hosp:dial":["#d4e8ea","tiles"],"hosp:agua":["#dcecf4","tiles"],"tub:quiste":["#f6efc8","lumen"],"hosp:trrc":["#d0e6e0","tiles"],"hosp:sillones":["#ece2d0","tiles"],"hosp:lab":["#eef1f6","tiles"],"hosp:uci":["#d6eadc","tiles"],"hosp:urg":["#f3e6e0","tiles"],"hosp:choque":["#dde7f0","tiles"],"hosp:qx":["#c6e0d6","tiles"]};
 const LOOKTH={"hosp:urg":{w:"#7a3440",g:"#d27a5c"},"hosp:choque":{w:"#34506e",g:"#6c9cc8"},"cueva:hema":{w:"#4a2a6e",g:"#8a6ab8"},"cueva:agua":{w:"#2a628e",g:"#5ab4e8"},"cueva:lodo":{w:"#54462a",g:"#7a8a4a"},"cueva:valle":{w:"#6a7a36",g:"#c8a040"}};
-const HOSPW={"hosp:dial":"#4f7f8f","hosp:trrc":"#3e6478","hosp:sillones":"#7a5a48","hosp:lab":"#7a8098","hosp:uci":"#5a8a72","hosp:urg":"#7a3440","hosp:choque":"#34506e","hosp:qx":"#3f7a70","hosp:sala":null};
+const HOSPW={"hosp:dial":"#4f7f8f","hosp:agua":"#3a6a8a","hosp:trrc":"#3e6478","hosp:sillones":"#7a5a48","hosp:lab":"#7a8098","hosp:uci":"#5a8a72","hosp:urg":"#7a3440","hosp:choque":"#34506e","hosp:qx":"#3f7a70","hosp:sala":null};
 const HITOK={tub:"tubG",vaso:"bifur",glom:"glomG",hosp:"dialG",cueva:"geoda"};let ARCH_PREV=null;
 /* objetos de estudio por arquetipo (los únicos objetos del mapa con aspecto de objeto: todos se usan con A) */
 const OBJK={tub:["microscopio","frasco"],glom:["microscopio","biopsia"],vaso:["frasco","monitor"],hosp:["archivero","monitor","botiquin"],cueva:["microscopio","botiquin"]};
@@ -2221,11 +2243,34 @@ function drawSpec(v,t){px(0,0,160,96,v.bg||"#000");(v.layers||[]).forEach((L,li)
  case"person":person(L.x,L.y,L.c||"#fff",L.dir||"right",L.walk?t>>3:0);break}})}
 /* biblioteca de viñetas dibujadas a mano (las de 9-5; cualquier nivel puede reutilizarlas por nombre) */
 const VIG={};
-VIG.urgencias=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);P(0,0,160,96,"#dfe8c8");for(let x=0;x<160;x+=16)P(x,70,8,26,"#c9cdb4");P(80,44,64,18,"#fff");P(80,44,64,3,"#7aa0d6");P(96,36,16,10,"#f2c79b");P(98,40,12,2,"#c33");P(20,14,40,26,"#222");P(22,16,36,22,"#062");{const k=t%36;for(let i=0;i<36;i++){const yy=27+((i===k||i===k+1)?-8:(i===k+2?6:0));P(22+i,yy,1,1,"#9f9")}}{const s=Math.max(0,1-((t%240)/240));person(54,54,"#fff","right",t>>3,null,"player");if(t%240>180){const r=(t%240-180)*1.2;for(let a=0;a<12;a++)P(62+Math.cos(a)*r,62+Math.sin(a)*r,2,2,"#6ad1e3")}}};
+/* urgencias: joven con eritema malar en la camilla, hipertensa en el monitor y orina espumosa en la bolsa */
+VIG.urgencias=t=>{px(0,0,160,96,"#e6eef0");vlayer("urg2",()=>{px(0,0,160,64,"#e6eef0");px(0,64,160,32,"#cdd8d6");for(let x=0;x<160;x+=16)px(x,64,1,32,"#b8c6c4");for(let y=72;y<96;y+=8)px(0,y,160,1,"#b8c6c4");px(0,62,160,2,"#9aa8a8");
+  px(0,0,160,9,"#c83a3a");px(0,9,160,1,"#8a2424");lbl("URGENCIAS",58,2,"#fff","none");for(const x of [44,108]){px(x,2,6,6,"#fff");px(x+2,2,2,6,"#d83030");px(x,4,6,2,"#d83030")}
+  for(let x=0;x<20;x++)px(x,11,1,52,x%4<2?"#a8d0c8":"#88b8b0");px(0,10,22,1,"#8a8fa0");
+  orc(116,14,38,24,"#0b1a14");lbl("FC 112",118,30,"#5cff8a","none");lbl("PA 168/104",118,23,"#f2c531","none");
+  line(104,12,104,62,"#8a90a0",1);px(100,12,9,1,"#8a90a0");orc(101,14,6,10,"#eaf4fa");px(102,19,4,4,"#bfe4f4");line(104,24,70,44,"#bfe4f4",1);
+  orc(40,52,68,6,"#f4f6fa");px(40,58,68,3,"#8a90a0");px(44,61,2,9,"#5a5f70");px(102,61,2,9,"#5a5f70");circ(45,71,2,"#2a2f3a");circ(103,71,2,"#2a2f3a");
+  for(let i=0;i<10;i++)px(42+i,42+i,2,10-i,"#e8eef4");orc(48,43,20,12,"#9ac8e8");px(48,43,20,2,"#c0e0f4");orc(66,46,40,7,"#e8b84a");px(66,46,40,2,"#f4d070");
+  circ(58,34,10,OLC);circ(58,34,9,"#f2c79b");px(49,24,18,5,"#3a2418");px(48,27,3,14,"#3a2418");px(65,27,3,14,"#3a2418");px(53,33,2,2,"#2a1a14");px(61,33,2,2,"#2a1a14");px(56,40,4,1,"#a0505a");
+  for(const [x,y] of [[52,36],[53,37],[54,36],[55,37],[61,36],[62,37],[63,36],[64,37],[57,35],[59,35],[56,36],[60,36],[58,36],[53,36],[62,36],[52,37],[63,37]])px(x,y,1,1,"#d8344a");px(52,37,1,1,"#e88090");px(64,36,1,1,"#e88090");
+  orc(88,62,10,11,"#f2e08a");for(let i=0;i<5;i++)circ(89+i*2,63,1,"#ffffff");line(93,58,93,62,"#c8ccd8",1);
+  lbl("ERITEMA MALAR",4,14,"#fff","#c0305a");line(30,21,52,35,"#c0305a",1);lbl("ORINA ESPUMOSA",60,88,"#5a4a00","#f2e08a");line(93,74,93,86,"#8a6a10",1)});
+ const k=t%40;for(let i=0;i<30;i++){const yy=36-((i===k%30)?6:(i===(k+1)%30)?-3:0);px(120+i,yy,1,1,"#5cff8a")}
+ const d=(t>>1)%10;px(103,25+d,2,2,"#bfe4f4");person(136,66,"#fff","left",0,null,"player")};
 VIG.uv_piel=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);{P(0,0,160,30,"#ffe7b3");P(0,30,160,10,"#f8cf98");circ(140,12,9,"#fff3a0");for(let i=0;i<6;i++){const yy=(t*1.5+i*16)%60;P(30+i*20,yy,1,6,"#ffd000")}P(0,40,160,56,"#f2b07a");for(let i=0;i<9;i++){const dead=((t>>5)+i)%4===0||i===3;cellv(10+i*18,62+(i%2)*10,6,dead?"#7a6a62":"#ffd9b3",dead?"#2a1a14":"#a0522d");if(dead&&(t>>3)%2){P(10+i*18-8,54,2,2,"#7a6a62");P(10+i*18+7,70,2,2,"#7a6a62")}}};lbl("RAYOS UV",4,4,"#fff","#c8a020");lbl("APOPTOSIS",4,88,"#fff");lbl("ANTÍGENOS NUCLEARES",80,88,"#fff")};
 VIG.pantano_restos=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);{P(0,0,160,96,"#6f7a5f");for(let i=0;i<8;i++){const x=12+i*19,y=40+(i%3)*14;circ(x,y,5,"#b9a0a0");circ(x+6,y+3,3,"#b9a0a0");circ(x-4,y+4,2,"#9a7a7a")}const mx=((t/3)%200)-30;cellv(mx,70,9,"#8d6bb0","#3a1a55");P(mx+8,64,8,3,"#8d6bb0");};lbl("RESTOS APOPTÓTICOS",4,4,"#fff");lbl("ACLARAMIENTO LENTO",4,88,"#fff");lbl("MACRÓFAGO",116,88,"#fff")};
-VIG.ganglio=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);{P(0,0,160,96,"#e7d8f5");for(let i=0;i<24;i++)cellv((i*37)%160,(i*53)%96,3,"#b28ad6","#2b1440");const sx=60,sy=48;for(let a=0;a<8;a++){const r=a*Math.PI/4+t/40;for(let k=0;k<14;k++)P(sx+Math.cos(r)*k,sy+Math.sin(r)*k,2,2,"#2b1440")}circ(sx,sy,6,"#f2c94c");for(let i=0;i<10;i++){const d=(t*1.2+i*14)%60;P(sx+Math.cos(i)*d,sy+Math.sin(i)*d,2,2,"#ff5a36")}
-  cellv(120,40,8,"#7fa8ff","#223");for(let i=0;i<4;i++){const d=(t+i*20)%70;const yx=128+d,yy=40+Math.sin(i)*10;P(yx,yy,1,4,"#223");P(yx-2,yy-2,2,2,"#223");P(yx+1,yy-2,2,2,"#223")}};lbl("CÉLULA DENDRÍTICA",4,88,"#fff");lbl("LINFOCITO B",100,56,"#fff");lbl("ANTI-DNA",116,4,"#fff","#7a4fd0")};
+/* ganglio linfático: la célula dendrítica presenta el antígeno nuclear al linfocito T, este ayuda al B del centro germinal y la célula plasmática libera anti-DNA hacia el linfático eferente */
+VIG.ganglio=t=>{px(0,0,160,96,"#f2ecf6");vlayer("gang2",()=>{oov(80,50,74,40,"#dccbee","#6a4a9a");oov(80,50,70,36,"#e6d8f2","#b8a0d8");
+  for(let i=0;i<70;i++){const h=hsh(i,41),a=(h%628)/100,r=(h>>>10)%30;const x=80+Math.cos(a)*r*2,y=56+Math.sin(a)*r*.8;if(y>40)px(x,y,2,2,"#8ab0e0")}
+  for(const [x,y] of [[40,30],[78,22],[116,28]]){circ(x,y,14,"#6a4a9a");for(let i=0;i<40;i++){const a=i*.157*2,r=10+(i%3)*1.3;px(x+Math.cos(a)*r,y+Math.sin(a)*r,1,1,"#c8b0e8")}circ(x,y,9,"#f4e8c8");for(let i=0;i<6;i++){const h=hsh(i,x);circ(x-5+(h%10),y-4+((h>>>4)%8),1,"#9a80c0")}}
+  for(let y=60;y<80;y+=3)px(126+(y%6),y,24,2,"#d0b8e0");line(2,50,8,50,"#b8a0d8",3);line(150,72,158,80,"#b8a0d8",4);
+  lbl("CENTRO GERMINAL",48,2,"#fff","#6a4a9a");lbl("CÉLULA DENDRÍTICA",2,88,"#fff");lbl("LINFOCITO T",58,80,"#fff","#3a6ab0");lbl("PLASMÁTICA",104,88,"#fff","#7a4fd0");lbl("ANTI-DNA",120,46,"#fff","#7a4fd0")});
+ for(let i=0;i<4;i++){const s2=(t*.01+i/4)%1;px(2+s2*28,49+Math.sin(i)*2,2,2,"#f2c94c")}
+ const dx=42,dy=64;for(let a=0;a<7;a++){const r=a*.9+Math.sin(t/30)*.15;line(dx,dy,dx+Math.cos(r)*10,dy+Math.sin(r)*7,"#2b1440",1)}circ(dx,dy,5,"#f2c94c");circ(dx+1,dy,2,"#8a6a20");px(dx+5,dy-1,2,2,"#ff5a36");
+ const tx=66,ty=66;circ(tx,ty,5,"#3a6ab0");circ(tx,ty,4,"#7fa8ff");circ(tx,ty,2,"#223a80");if((t>>4)%2){line(tx+5,ty-3,74,32,"#f2c94c",1)}
+ const ph=(t>>5)%3;circ(78,22,3,"#7fa8ff");circ(78,22,1,"#223");if(ph>0){circ(83,25,3,"#7fa8ff");circ(83,25,1,"#223")}if(ph>1){circ(73,26,3,"#7fa8ff");circ(73,26,1,"#223")}
+ oval(128,64,7,5,"#b090e0");oval(128,64,6,4,"#d8c4f4");circ(125,64,3,"#4a2a7a");for(let i=0;i<4;i++)px(124+(i%2)*2,62+(i>>1)*3,1,1,"#c8b0e8");
+ for(let i=0;i<5;i++){const s2=((t*.012)+i/5)%1,x=134+s2*22,y=62+s2*16+(i%2)*3;px(x,y,1,3,"#7a4fd0");px(x-2,y-2,2,2,"#7a4fd0");px(x+1,y-2,2,2,"#7a4fd0")}};
 VIG.rio_sangre=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);{P(0,0,160,96,"#a3201b");for(let y=0;y<96;y+=12)P(0,y,160,5,"#c03030");for(let i=0;i<16;i++){const x=((i*29+t*1.5)%190)-15,y=(i*41)%86;rbc(x,y+5,5)}for(let i=0;i<5;i++){const x=((i*47+t*1.1)%200)-20,y=20+i*14;P(x,y,2,6,"#f2c94c");P(x-2,y-2,2,2,"#f2c94c");P(x+2,y-2,2,2,"#f2c94c");circ(x+5,y+3,2,"#b28ad6")}};lbl("IC CIRCULANTES",4,4,"#fff");lbl("C3 ↓  C4 ↓",112,88,"#fff","#7a4fd0")};
 VIG.delta_endocapilar=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);{P(0,0,160,96,"#ffe0ec");ring2(80,50,38,6,"#b8406a");ring2(80,50,26,3,"#f09ab8");const n=Math.min(16,(t>>4)%20);for(let i=0;i<n;i++){const a=i*0.4;circ(80+Math.cos(a)*30,50+Math.sin(a)*30,2,"#f2c94c")}for(let i=0;i<3;i++){const a=t/30+i*2.1;cellv(80+Math.cos(a)*16,50+Math.sin(a)*16,5,"#fff","#7a2a4a");if((t>>3)%3===i)for(let k=0;k<8;k++)P(80+Math.cos(a)*16+k*2-8,50+Math.sin(a)*16+(k%2)*3,1,5,"#4a0f25")}if((t>>5)%2){P(112,40,6,2,"#4a0f25");P(116,42,4,2,"#4a0f25")}};lbl("DEPÓSITOS SUBENDOTELIALES",4,2,"#fff");lbl("PROLIFERACIÓN ENDOCAPILAR",4,89,"#fff")};
 VIG.ruinas_asas=t=>{const P=(x,y,w,h,c)=>px(x,y,w,h,c);{P(0,0,160,96,"#f2c0d4");for(let i=0;i<40;i++)P((i*31)%160,(i*17)%96,2,2,"#9a6ab0");circ(80,48,34,"#d47aa0");const n=Math.min(30,8+((t>>3)%40));for(let i=0;i<n;i++){P(80+Math.cos(i*2.3)*(i%5*6),48+Math.sin(i*2.3)*(i%5*6),3,3,"#5b2a8a")}const th=2+((t>>5)%4);for(let a=0;a<4;a++)ring2(60+a*14,30+(a%2)*30,6,th,"#c13a7a")};lbl("CUERPOS DE HEMATOXILINA",4,2,"#fff");lbl("ASAS DE ALAMBRE",4,89,"#fff")};
@@ -2351,7 +2396,7 @@ VIG.uci_lra=t=>{px(0,0,160,96,"#dfeae6");vlayer("uci",()=>{for(let x=0;x<160;x+=
  /* bolsa colectora: apenas unas gotas (oliguria) */const d=(t%90)/90;px(58,90-Math.round(d*2),12,1+Math.round(d*2),"#e8c840");if(t%90<20)px(64,82+((t%90)>>2),1,2,"#e8c840");lbl("<0.5 mL/kg/h",80,84,"#fff","#8a5a10")};
 /* TRRC con anticoagulación regional con citrato: catéter → bomba → filtro → regreso; citrato ANTES del filtro y calcio al regreso; el efluente llena su bolsa */
 VIG.trrc=t=>{px(0,0,160,96,"#e8f2f6");vlayer("trrc",()=>{const W="#c8302e",V="#3a5ab0";line(14,48,40,48,W,3);line(40,48,40,20,W,3);line(40,20,96,20,W,3);line(96,20,96,30,W,3);line(96,74,96,84,V,3);line(96,84,14,84,V,3);line(14,84,14,58,V,3);
-  orc(6,46,14,16,"#f2c79b");lbl("CVC",2,38,"#fff","#5a5f70");circ(40,34,9,"#5a5f70");circ(40,34,7,"#c8ccd8");orc(88,30,16,44,"#e8eef4");for(let x=90;x<104;x+=3)px(x,32,1,40,"#c84a50");lbl("FILTRO",108,46,"#fff","#3a7ae0");
+  orc(0,60,13,5,"#f4f6fa");px(0,65,13,2,"#8a90a0");circ(5,55,4,OLC);circ(5,55,3,"#f2c79b");px(2,51,6,2,"#4a3020");px(0,58,12,3,"#8ab8d8");orc(10,47,5,13,"#e8eef4");lbl("CVC",2,38,"#fff","#5a5f70");circ(40,34,9,"#5a5f70");circ(40,34,7,"#c8ccd8");orc(88,30,16,44,"#e8eef4");for(let x=90;x<104;x+=3)px(x,32,1,40,"#c84a50");lbl("FILTRO",108,46,"#fff","#3a7ae0");
   line(104,60,128,60,"#e8c840",2);orc(126,58,24,30,"#f4f8fa");line(60,6,60,20,"#e8c840",2);orc(52,2,16,6,"#f2d050");lbl("CITRATO",70,4,"#5a3a00","#f2d050");line(60,84,60,92,"#e8eef4",2);orc(52,90,16,5,"#ffffff");lbl("CALCIO",70,88,"#fff","#5a5f70");lbl("EFLUENTE",112,88,"#fff","#8a6a10")});
  const r=t*.15;for(let i=0;i<3;i++){const a=r+i*2.09;px(40+Math.cos(a)*5-1,34+Math.sin(a)*5-1,3,3,"#2a2f3a")}
  flow([[14,48],[40,48],[40,20],[96,20],[96,30]],t,"#ffffff",4,.006);flow([[96,74],[96,84],[14,84],[14,58]],t,"#ffffff",4,.006);
@@ -2895,6 +2940,7 @@ function hospWindow(sx,sy,look,x,y){const F=6;px(sx+1,sy+F,14,9,"#2a2f3a");px(sx
     if(v===1){px(sx,sy+F-6,16,16,"#c8b8a0");px(sx,sy+F-6,16,1,"#e8dcc8");px(sx+9,sy+F-5,6,10,"#d8dce4");px(sx+10,sy+F-4,4,3,"#2a2f3a");px(sx+1,sy+F+3,7,5,"#3f6aa8");px(sx+1,sy+F+3,7,1,"#6a90c8");px(sx+1,sy+F+1,2,3,"#3f6aa8");px(sx+7,sy+F+5,2,4,"#2a4a80");px(sx+2,sy+F+8,1,2,"#2a2f3a");px(sx+6,sy+F+8,1,2,"#2a2f3a");px(sx+2,sy+F+3,4,1,"#f4f4f0");return}}
    px(sx,sy+F-6,16,16,"#c8b8a0");px(sx,sy+F-6,16,1,"#e8dcc8");px(sx+1,sy+F-1,6,4,"#2a3a5a");px(sx+9,sy+F-5,6,10,"#d8dce4");px(sx+10,sy+F-4,4,3,"#0b2a1a");px(sx+11,sy+F-3,2,1,"#5cff8a");px(sx+10,sy+F,4,1,"#d84a40");px(sx+10,sy+F+2,4,1,"#5ab4e8");
    px(sx+1,sy+F+3,7,5,"#3f6aa8");px(sx+1,sy+F+3,7,1,"#6a90c8");px(sx+1,sy+F+1,2,3,"#3f6aa8");px(sx+7,sy+F+5,2,4,"#2a4a80");px(sx+2,sy+F+8,1,2,"#2a2f3a");px(sx+6,sy+F+8,1,2,"#2a2f3a");line(sx+9,sy+F+1,sx+6,sy+F+4,"#d84a40");/* paciente: cabeza en el respaldo y cobija */px(sx+2,sy+F-1,4,3,"#f2c79b");px(sx+2,sy+F-2,4,1,"#4a3020");px(sx+2,sy+F+3,6,2,"#e8b84a");line(sx+9,sy+F+2,sx+6,sy+F+5,"#5ab4e8");return;
+  case"hosp:agua":/* ventana a la planta: tanque con su nivel y tubería azul */px(sx+3,sy+F+1,5,7,"#5a88a8");px(sx+3,sy+F+4,5,4,"#3a7ae0");px(sx+8,sy+F+5,6,1,"#3a7ae0");px(sx+11,sy+F+2,3,3,"#e8eef4");break;
   case"hosp:lab":px(sx+2,sy+F+6,12,1,sil);px(sx+4,sy+F+3,2,3,"#d8f0f8");px(sx+4,sy+F+5,2,1,"#f2c531");px(sx+9,sy+F+2,3,4,sil);break;
   case"hosp:uci":px(sx+3,sy+F+5,8,2,"#e8f0f4");px(sx+3,sy+F+4,2,1,"#e8f0f4");px(sx+11,sy+F+2,3,3,sil);px(sx+12,sy+F+3,1,1,"#5cff8a");break;
   case"hosp:urg":px(sx+3,sy+F+3,8,4,"#f4f4f0");px(sx+11,sy+F+4,2,3,"#f4f4f0");px(sx+6,sy+F+4,1,3,"#d03030");px(sx+5,sy+F+5,3,1,"#d03030");px(sx+4,sy+F+2,2,1,(frame>>4)%2?"#ff4040":"#4060ff");px(sx+4,sy+F+7,2,1,"#2a2f3a");px(sx+10,sy+F+7,2,1,"#2a2f3a");break;

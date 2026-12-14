@@ -161,7 +161,7 @@ LEVELS = [
 
 {"id": "19", "dir": "19-hemodialisis", "title": "Hemodiálisis", "temas": [19], "boss_n": 9,
  "zones": [
-  {"name": "Planta de Agua", "tiles": "dializador", "vignette": "osmosis",
+  {"name": "Planta de Agua", "look": "hosp:agua", "tiles": "dializador", "vignette": "osmosis",
    "intro": [(H, "¡Bienvenido a Hemo-Eterna! Primera sesión: cuatro horas, flujo máximo. Eficiencia."), ("Narrador", "El director tose. Cae un polvo gris en su corbata. En el brazo, cicatriz de fístula."), (J, "Don Melchor, 50, albañil. Urea 380, potasio 7.1, somnoliento. No le hagas caso."), (B, "Antes de conectar a nadie, revisa el agua.")],
    "npcs": [("Ósmosis Inversa", ["Quito iones, bacterias y endotoxinas. El carbón activado quita cloraminas antes de mí.", "Cloraminas en el agua: hemólisis en toda la sala."], "pocion", "tratamiento de agua"),
             ("Dializador", ["Difusión: gradiente, moléculas pequeñas. Convección: arrastre con agua, medianas.", "La hemodiafiltración suma las dos."], "xp", "difusión y convección")],
