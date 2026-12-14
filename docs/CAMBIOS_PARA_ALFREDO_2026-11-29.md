@@ -231,3 +231,6 @@ Se quitaron «siempre / nunca / solo / exclusivamente» de 1013 preguntas del ba
 
 ## 14. Longitud de opciones equilibrada (13 dic 2026)
 323 preguntas con opciones de longitud más pareja, sin cambiar claves. Revisar: AZ18-8 B (robo de FAV: «ejercicio de la mano»), AZ8-10 C, AZ25-8 (edades y c-LDL añadidos, sin indicación de estatina por KDIGO lípidos), AZ28-10 C (IBP con metotrexato). Correctas acortadas que perdieron un matiz: CRIO-2, GBM-2, BMK-1, LRA-2, HNA-4, HIP-2, ADQ-2, NEE-3 B.
+
+## 15. Lugar de la correcta equilibrado y ecos (14 dic 2026)
+Por longitud, la correcta queda ~20 % en cada lugar (también en recordadas y de peso alto); opciones fuera de ±25 %: de 217 a 14. Sin cambiar claves. Correctas que repetían el hallazgo del caso, reescritas: AZ16-2, TAC-3, PDS-1, ACK-1, EGO-3, AZ21-5, ADK-3, FSA-3, PDO-2. AZ4-1, AZ4-2 y AZ4-4 (ecocardiograma) pasan al tema 7. Revisar: AZ5-9 E (¿la predilución reduce la coagulación del filtro?), AZ21-1 D, ADK-3 E («hipoaldosteronismo hiporreninémico» en ADTKD-REN), y los matices acortados de FSA-3 A, GHJ-5 C, AZ17-5 D. Revisión de estilo pendiente: UCV-3, HRS-4, TFM-3, NPS-2, MEC-4, FIS-3, HMS-1, SLP-4, ACD-1, TCMR-3, ECO-3, URT-2, SRC-3, BXE-3, HPI-2.
