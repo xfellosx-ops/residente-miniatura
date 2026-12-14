@@ -169,7 +169,7 @@ body.sintactil .ctrl::before{content:"⌨ Flechas o WASD: caminar · Z / Enter: 
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -2637,10 +2637,12 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   const more=[];if(vis!==main)more.push(esc(main));if(mine&&clipS(ex[l],nMine)!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||clipS(perla,nPer)!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
   const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
+  /* 🔬 prueba diagnóstica de la pregunta (acierte o no): un toque abre la tarjeta; no añade texto visible a la retroalimentación */
+  const prQ=prbDe(q);if(prQ)e+='<div class="row"><button class="btn alt" id="prbv">🔬 Prueba diagnóstica</button><span class="small">'+esc(prQ.nombre)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
   const fbH=l===null?"Se acabó el tiempo. La correcta es "+(vf?opts[q.clave]:q.clave)+".":ok?"Correcto.":"Incorrecta. La correcta es "+(vf?opts[q.clave]:q.clave)+".",fbV=vis+(mine?" Tu opción: "+clipS(ex[l],nMine):showP?" Perla: "+clipS(perla,nPer):"");
-  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
+  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#prbv"))$("#prbv").onclick=()=>prueba(prQ.id);if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
   pintaImg(q,$("#qimg"));const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
@@ -2802,7 +2804,7 @@ function salida(){const id=META.id;G.salT=G.salT||{};const wait=(G.salT[id]||0)+
  const step=()=>{if(i>=qs.length){duck(0);if(ok/qs.length>=.8)return fin(ok);G.salT[id]=Date.now();gsave();sfx.locked();return modal('<div class="who">🩺 EXAMEN DE SALIDA · '+ok+'/'+qs.length+'</div>Aún no. Lo fallado quedó en tu repaso de mañana; reintenta en 1 h.',ending)}
   const q=qs[i];renderQ(q,"🩺 SALIDA "+id+" · "+(i+1)+"/"+qs.length,0,r=>{if(r)ok++;i++;step()},{glob:1})};step()}
 /* ================= menú ================= */
-function nefrodex(back){const un=STORY.nefrodex.filter(n=>S.nefro.includes(n.title));const TS=Object.values(temaStats());const sv=TS.reduce((a,t)=>a+t.seen,0),tt=TS.reduce((a,t)=>a+t.tot,0);pn.innerHTML='<div class="who">NEFRODEX ('+un.length+'/'+STORY.nefrodex.length+')</div><div class="box small">📚 Banco visto: <b>'+sv+'/'+tt+'</b> ('+Math.round(100*sv/Math.max(1,tt))+' %)<div class="bar"><i style="width:'+Math.round(100*sv/Math.max(1,tt))+'%"></i></div>'+TS.sort((a,b)=>b.meta-a.meta).slice(0,6).map(t=>esc(shortT(t.name))+' '+t.seen+'/'+t.tot).join(' · ')+'</div>'+(un.length?un.map(n=>'<details class="box small"><summary><b>'+esc(n.title)+'</b></summary>'+esc(n.text)+'</details>').join(""):'<div class="small">Se desbloquea al salir de cada zona.</div>')+'<div class="box small"><b>Escudos de ensayo</b><br>'+STORY.shields.map(s=>'<b>'+esc(s.trial)+':</b> '+esc(s.mnemonic)+' — '+esc(s.result)).join("<br>")+'</div><div class="row"><button class="btn alt" id="bmem">🎬 MEMORIA ('+Object.keys(G.mem||{}).filter(k=>escCat()[k]).length+')</button><button class="btn" id="bk">ATRÁS</button></div>';$("#bk").onclick=back;$("#bmem").onclick=()=>memoria(()=>nefrodex(back))}
+function nefrodex(back){const un=STORY.nefrodex.filter(n=>S.nefro.includes(n.title));const TS=Object.values(temaStats());const sv=TS.reduce((a,t)=>a+t.seen,0),tt=TS.reduce((a,t)=>a+t.tot,0);pn.innerHTML='<div class="who">NEFRODEX ('+un.length+'/'+STORY.nefrodex.length+')</div><div class="box small">📚 Banco visto: <b>'+sv+'/'+tt+'</b> ('+Math.round(100*sv/Math.max(1,tt))+' %)<div class="bar"><i style="width:'+Math.round(100*sv/Math.max(1,tt))+'%"></i></div>'+TS.sort((a,b)=>b.meta-a.meta).slice(0,6).map(t=>esc(shortT(t.name))+' '+t.seen+'/'+t.tot).join(' · ')+'</div>'+(un.length?un.map(n=>'<details class="box small"><summary><b>'+esc(n.title)+'</b></summary>'+esc(n.text)+'</details>').join(""):'<div class="small">Se desbloquea al salir de cada zona.</div>')+'<div class="box small"><b>Escudos de ensayo</b><br>'+STORY.shields.map(s=>'<b>'+esc(s.trial)+':</b> '+esc(s.mnemonic)+' — '+esc(s.result)).join("<br>")+'</div><div class="row"><button class="btn alt" id="bmem">🎬 MEMORIA ('+Object.keys(G.mem||{}).filter(k=>escCat()[k]).length+')</button><button class="btn alt" id="bprb">🔬 PRUEBAS ('+PRUEBAS.length+')</button><button class="btn" id="bk">ATRÁS</button></div>';$("#bk").onclick=back;$("#bmem").onclick=()=>memoria(()=>nefrodex(back));$("#bprb").onclick=()=>pruebasLista(()=>nefrodex(back))}
 function todayFails(){const h0=new Date();h0.setHours(0,0,0,0);return gsIds().filter(id=>GS[id].last===0&&(GS[id].t||0)>=h0.getTime()&&QG(id)).sort((a,b)=>GS[b].t-GS[a].t)}
 function review(back){let ids=dueList();let lab="📚 REPASO";if(!ids.length){ids=todayFails();lab="🔁 ERRORES DE HOY"}if(!ids.length)return modal("No hay vencidas ni errores de hoy. ¡Bien! Haz una ⚔ GUARDIA para ver preguntas nuevas.",back);
  const due=interleave(ids.slice(0,40).map(QG)).slice(0,20);const N=due.length;MODE="dialog";clearAll();music("puzzle");$("#ttl").textContent=lab;OVER=drawTitle;
@@ -3212,7 +3214,7 @@ function unirGlobal(a,b){try{const A=JSON.parse(a),B=JSON.parse(b);const best=av
  const U=k=>{if(A[k]||B[k])o[k]=Object.assign({},B[k]||{},A[k]||{})},M=k=>{if(A[k]!=null||B[k]!=null)o[k]=Math.max(A[k]||0,B[k]||0)},
   W=(k,f)=>{const x=A[k]||{},y=B[k]||{},r=Object.assign({},y,x);Object.keys(y).forEach(i=>{if(x[i]!=null)r[i]=f(x[i],y[i])});if(A[k]||B[k])o[k]=r},
   wt=v=>JSON.stringify(v).match(/\d+(\.\d+)?/g)?.reduce((s,n)=>s+ +n,0)||0;
- ["done","mem","skip","rboss","dj","logros","leg","legw"].forEach(U);["nef","fichas","relevo","cddMax","seqMax"].forEach(M);
+ ["done","mem","prb","skip","rboss","dj","logros","leg","legw"].forEach(U);["nef","fichas","relevo","cddMax","seqMax"].forEach(M);
  W("entT",(x,y)=>Math.max(x,y));W("mec",(x,y)=>(y.t||0)>(x.t||0)?y:x);W("cal",(x,y)=>wt(y)>wt(x)?y:x);W("calw",(x,y)=>(y.n||0)>(x.n||0)?y:x);
  if(A.semBest||B.semBest){const x=A.semBest||{},y=B.semBest||{};o.semBest={};Object.keys(Object.assign({},x,y)).forEach(k=>o.semBest[k]=Math.max(x[k]||0,y[k]||0))}
  if(A.sem&&B.sem&&A.sem.w===B.sem.w){o.sem=Object.assign({},A.sem);["n","sOk","sN","cdd"].forEach(k=>o.sem[k]=Math.max(A.sem[k]||0,B.sem[k]||0))}else if(A.sem||B.sem)o.sem=(B.sem&&(!A.sem||B.sem.w>A.sem.w))?B.sem:A.sem;
@@ -3666,6 +3668,25 @@ const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
 function escDe(q){if(!q)return null;/* asignación revisada a mano (data/escena_map.json): id de escena o "" = ninguna */if(typeof q.escena==="string")return q.escena?(escCat()[q.escena]||null):null;const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),enu=nrm(q.enunciado||""),cor=nrm((q.opciones||{})[q.clave]||"");
  const has=(k,t)=>new RegExp("(^|[^a-z0-9])"+nrm(k).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+"($|[^a-z0-9])").test(t);let best=null,bs=2;
  for(const e of Object.values(escCat())){const C=e.claves||[];if((e.no||[]).some(k=>has(k,sub)||has(k,enu)))continue;const ss=(e.subtemas||[]).filter(k=>has(k,sub)).length*4+C.filter(k=>has(k,sub)).length*3,sc=C.filter(k=>has(k,cor)).length*3;if(!ss&&!sc)continue;const s=ss+sc+C.filter(k=>has(k,enu)).length;if(s>bs){bs=s;best=e}}return best}
+/* ================= 🔬 PRUEBAS DIAGNÓSTICAS (data/pruebas.json) =================
+   Tarjeta breve: qué mide y por qué es diagnóstica (visible, ≤40 palabras) y, en «Ver más», umbrales, rendimiento, trampa y referencia.
+   Asignación como las escenas, por palabras completas: subtema/tema o respuesta correcta (3); el enunciado (2) solo cuenta en pruebas con "enunciado": true (las que casi nunca se mencionan de paso). */
+let PRBC=null;function prbCat(){if(!PRBC){PRBC={};(typeof PRUEBAS!=="undefined"?PRUEBAS:[]).forEach(p=>PRBC[p.id]=p)}return PRBC}
+function prbDe(q){if(!q||q.vf)return null;if(typeof q.prueba==="string")return q.prueba?(prbCat()[q.prueba]||null):null;
+ const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),enu=nrm((q.caso||"")+" "+(q.enunciado||"")),cor=nrm((q.opciones||{})[q.clave]||"");
+ const has=(k,t)=>new RegExp("(^|[^a-z0-9])"+nrm(k).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+"($|[^a-z0-9])").test(t);let best=null,bs=1;
+ for(const p of Object.values(prbCat())){const C=p.claves||[];if((p.no||[]).some(k=>has(k,sub)||has(k,enu)||has(k,cor)))continue;
+  const s=(p.subtemas||[]).filter(k=>has(k,sub)).length*4+C.filter(k=>has(k,sub)).length*3+C.filter(k=>has(k,cor)).length*3+(p.enunciado&&C.some(k=>has(k,enu))?2:0);if(s>bs){bs=s;best=p}}return best}
+function prueba(id,done){const P=prbCat()[id];if(!P){done&&done();return}const pk=KEYA,pnv=KEYNAV;const d=document.createElement("div");d.className="modal prb";
+ d.innerHTML='<div class="box"><div class="who">🔬 PRUEBA DIAGNÓSTICA</div><b>'+esc(P.nombre)+'</b><div class="small"><b>Qué mide:</b> '+esc(P.mide)+'</div><div class="small"><b>Por qué es diagnóstica:</b> '+esc(P.porque)+'</div>'+
+  '<details class="small"><summary>▸ Ver más (umbrales, rendimiento, trampas)</summary><ul>'+(P.umbrales||[]).map(u=>'<li>'+esc(u)+'</li>').join("")+'</ul>'+(P.rendimiento?'<b>Rendimiento:</b> '+esc(P.rendimiento)+'<br>':'')+(P.trampa?'<b>Trampa:</b> '+esc(P.trampa)+'<br>':'')+'<span class="small">Ref.: '+esc(P.ref||"")+'</span></details>'+
+  '<div class="row"><button class="btn" id="prbx">A · ENTENDIDO</button></div></div>';
+ document.body.appendChild(d);G.prb=G.prb||{};if(!G.prb[id]){G.prb[id]=Date.now();gsave()}
+ const close=()=>{if(!d.isConnected)return;d.remove();KEYA=pk;KEYNAV=pnv;done&&done()};d.querySelector("#prbx").onclick=close;KEYA=close;KEYNAV=null}
+function pruebasLista(back){const all=Object.values(prbCat()),vis=G.prb||{};
+ pn.innerHTML='<div class="who">🔬 PRUEBAS DIAGNÓSTICAS ('+all.filter(p=>vis[p.id]).length+'/'+all.length+' vistas)</div><div class="small">Qué mide cada prueba, por qué es diagnóstica y sus umbrales.</div>'+
+  all.map(p=>'<button class="opt" data-prb="'+esc(p.id)+'"><b>'+(vis[p.id]?'🔬':'·')+'</b> '+esc(p.nombre)+'</button>').join("")+'<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-prb]").forEach(b=>b.onclick=()=>prueba(b.dataset.prb,()=>pruebasLista(back)));$("#bk").onclick=back;KEYA=back}
 function memVista(id){G.mem=G.mem||{};if(!G.mem[id]){G.mem[id]=Date.now();gsave()}}
 let ESC=null;
 /* reproductor: capa modal con su propio lienzo de 160×96; ▶ avanza (o AUTO), ◀ regresa, ↺ repite el paso */
@@ -3693,7 +3714,7 @@ function memoria(back){const C=escCat(),all=Object.values(C),seen=all.filter(e=>
   (seen.length?seen.map(e=>'<button class="opt" data-esc="'+esc(e.id)+'"><b>🎬</b>'+esc(e.titulo)+'</button>').join(""):'<div class="box small">Aún no has visto escenas. Aparecen al entrar a ciertas zonas, en las fases del jefe y con «🎬 Ver cómo pasa» tras fallar.</div>')+
   '<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
  pn.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>escena(b.dataset.esc,()=>{}));$("#bk").onclick=back}
-window.__G={decide,torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
+window.__G={decide,torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 /* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
    Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
 function fitCv(){try{const W=$("#cvw").clientWidth;if(!W)return;const B=document.body.classList,strip=B.contains("qbat"),small=B.contains("quiz")&&!strip&&!WIDE();
