@@ -326,7 +326,7 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.2,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
+const AUD={mus:1.2,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,alVoz:.25,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
@@ -586,9 +586,16 @@ function alarmEv(w,e,g){const j=(Math.random()*2-1)*.08;
  alarmEv.k=(alarmEv.k||0)+1;if(alarmEv.k%2){almT(w,800,.36,"square",AUD.al4,g,0,2500);return .44+j}
  [2500,2850,3200].forEach((f,i)=>almT(w+i*.11,f,.1,"square",AUD.al4,g));return .4+j}
 /* voz de alarma: la única que suena con la alarma («¡Despierta, Alfredo!»), solo con el modo narcolepsia y fuera de DISCRETA */
-function sayAl(t){try{const u=new SpeechSynthesisUtterance(t);if(!VOZ)vozPick();u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=1.1;u.volume=1;ALM.su=u;speechSynthesis.speak(u)}catch(e){}}
+/* mientras habla, la alarma baja 12 dB (ALM.dk) para que la frase se entienda; al terminar vuelve */
+function almDuck(on){ALM.duck=on?1:0;try{if(ALM.dk)ALM.dk.gain.setTargetAtTime(on?AUD.alVoz:1,AC.currentTime,on?.02:.08)}catch(e){}}
+function sayAl(t){try{const u=new SpeechSynthesisUtterance(t);if(!VOZ)vozPick();u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=1.1;u.volume=1;ALM.su=u;
+ u.onstart=()=>{if(ALM.su===u&&ALM.on)almDuck(1)};u.onend=u.onerror=()=>{if(ALM.su===u)almDuck(0)};speechSynthesis.speak(u)}catch(e){}}
+/* la frase va en el reloj de audio, no en un temporizador: una fuente muda termina a los 15 s y luego cada 10 s, y su «ended» la dispara
+   (con la pestaña oculta los temporizadores se frenan; los eventos de audio no) */
+function almVozArm(at){try{const c=AC.createConstantSource(),z=AC.createGain();z.gain.value=0;c.connect(z);z.connect(ALM.g);c.onended=almVozTick;c.start(AC.currentTime);c.stop(Math.max(AC.currentTime+.05,at));ALM.vs=c}catch(e){}}
+function almVozTick(){if(!ALM.on)return;if(NARCO()&&ALMODO()!=="discreta")sayAl("¡Despierta, Alfredo!");almVozArm(AC.currentTime+10)}
 function alarmPump(){if(!ALM.on||!AC)return;const now=AC.currentTime,ahead=document.hidden?70:1.5;
- if(now-ALM.t0>=15&&now-ALM.vz>=10&&NARCO()&&ALMODO()!=="discreta"){ALM.vz=now;sayAl("¡Despierta, Alfredo!")}if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.soft?0:ALM.next-ALM.t0,ALM.g);
+ if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.soft?0:ALM.next-ALM.t0,ALM.g);
  const e=now-ALM.t0,n=Date.now();if(n-ALM.vt>=(e<15?700:400)-20){ALM.vt=n;vib(e<15?[200,100,200]:[300,60,300,60,300])}}
 /* modo de alarma (rm_almodo): normal = suena solo con el juego en pantalla (si te vas a otra cosa, se apaga y no cuenta);
    discreta = sin sonido, solo vibración y destello (reuniones, casa, lugares en silencio); fondo = también suena con la pantalla oculta o apagada */
@@ -603,8 +610,8 @@ const almDiscG=()=>{try{return navigator.vibrate?0:AUD.alDisc}catch(e){return AU
 function almPrueba(){if(!AC||!AG)return 0;try{AC.resume()}catch(e){}const g=AC.createGain();g.gain.value=ALMODO()==="discreta"?almDiscG():1;g.connect(AG);const t0=AC.currentTime+.1;let n=0;
  [0,5,15,30].forEach((b,i)=>{let e=b;while(e<b+3){e+=alarmEv(t0+i*3.3+(e-b),e,g);n++}});setTimeout(()=>{try{g.disconnect()}catch(e){}},14500);if(ALMODO()==="discreta")vib([200,100,200]);return n}
 function alarmaOff(){alertOn=false;alertIv.forEach(clearInterval);alarmStop();const a=$("#alert");if(a)a.classList.remove("on");clearTimeout(idleT)}
-function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.vz=-1e9;ALM.su=null;ALM.voz=SAYING&&SAYT?SAYT:null;try{SAYU=null;speechSynthesis.cancel()}catch(e){}SAYING=0;sndApply(.05);ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();ALM.soft=0;if(ALMODO()==="discreta"){ALM.g.gain.value=almDiscG();ALM.soft=1}ALM.g.connect(outBus("A"));alarmPump();ALM.iv=setInterval(alarmPump,200)}
-function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);if(ALM.su){ALM.su=null;try{speechSynthesis.cancel()}catch(e){}}if(ALMQ.iv)almqFin(0);sndApply(.6);if(ALM.voz){const v=ALM.voz;ALM.voz=null;setTimeout(()=>{if(!ALM.on)say(v[0],v[1])},900)}const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.vz=-1e9;ALM.su=null;ALM.voz=SAYING&&SAYT?SAYT:null;try{SAYU=null;speechSynthesis.cancel()}catch(e){}SAYING=0;sndApply(.05);ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();ALM.soft=0;if(ALMODO()==="discreta"){ALM.g.gain.value=almDiscG();ALM.soft=1}ALM.dk=AC.createGain();ALM.g.connect(ALM.dk);ALM.dk.connect(outBus("A"));ALM.duck=0;almVozArm(ALM.t0+15);alarmPump();ALM.iv=setInterval(alarmPump,200)}
+function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);try{ALM.vs&&(ALM.vs.onended=null,ALM.vs.stop())}catch(e){}ALM.duck=0;if(ALM.su){ALM.su=null;try{speechSynthesis.cancel()}catch(e){}}if(ALMQ.iv)almqFin(0);sndApply(.6);if(ALM.voz){const v=ALM.voz;ALM.voz=null;setTimeout(()=>{if(!ALM.on)say(v[0],v[1])},900)}const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 let idleT=null,alertOn=false,tgtHits=0,alertIv=[];
 function idleLimit(){return (S.idle+Math.min(40,words(pn.innerText).length*.25))*1000}
 function poke(){unlockAudio();if(alertOn)return;clearTimeout(idleT);idleT=setTimeout(fireAlert,idleLimit())}
