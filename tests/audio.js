@@ -52,7 +52,7 @@ const path=require('path');const {chromium}=require('playwright');
   const hi=(d,fc=300)=>{const N=4096;let tot=0,up=0;for(let o=0;o+N<=d.length;o+=N/2){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=d[o+i]*(.5-.5*Math.cos(2*Math.PI*i/N));fft(re,im);for(let k=1;k<N/2;k++){const e=re[k]*re[k]+im[k]*im[k];tot+=e;if(k*SR/N>fc)up+=e}}return tot?up/tot:0};
   for(const [name,tr] of Object.entries(TR)){const sp=60/tr.bpm/4,sec=tr.len*sp,R=Math.min(sec,36);
    const d=await rend(R+.6,()=>{MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})});
-   out.mus[name]={seg:+sec.toFixed(1),rms:+db(rms(d,0,Math.floor(R*SR))).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),once:!!tr.once}}
+   out.mus[name]={lo:+(1-hi(d,500)).toFixed(2),seg:+sec.toFixed(1),rms:+db(rms(d,0,Math.floor(R*SR))).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),once:!!tr.once}}
   for(const k of ['ok','bad','small','lvlup','win','master','hit','step','bump','enc','chal','door','locked','travel','roar','heal','faint','item','tick','conf'])
    {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
   {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d),[a,b]=act(d);const W=441,pk=peak(d);let e=a;for(let o=a;o+W<=b;o+=W){if(rms(d,o,o+W)>pk*Math.pow(10,-24/20))e=o+W}
@@ -104,6 +104,8 @@ const path=require('path');const {chromium}=require('playwright');
  for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat===256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
  for(const [k,v] of Object.entries(M.distinto))T(v>=(COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
+ /* bocina: en las pistas que se repiten, menos del 60 % de la energía bajo 500 Hz */
+ for(const [k,v] of Object.entries(M.mus))if(!v.once)T(v.lo<.6,'demasiado grave para la bocina: '+k+' '+v.lo);
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
