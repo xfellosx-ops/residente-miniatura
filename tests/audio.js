@@ -70,6 +70,9 @@ const path=require('path');const {chromium}=require('playwright');
   /* material distinto en 4 vueltas (con la variación por vuelta): compases únicos × duración del compás */
   out.distinto={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const cb=!!COMBAT[k],u=new Set();for(let b=0;b<4*t.len/16;b++)u.add(JSON.stringify(t.ch.map(c=>Array.from({length:16},(_,i)=>musEv(t,c,b*16+i,cb)||0))));out.distinto[k]=+(u.size*16*60/t.bpm/4).toFixed(1)}
   out.timbre={env:new Set(Object.values(TR).map(t=>JSON.stringify(t.ch[0].env||ENV0))).size,leads:new Set(Object.values(TR).map(t=>t.ch[0].w)).size,pan:TR.walk.ch.find(c=>c.arp).pan,iv:/Ab4/.test(TR.title.ch[2].s),vv:/F#5/.test(TR.puzzle.ch[2].s)};
+  /* pad en ciertas vueltas y redobles por región */
+  {const t=TR.walk,pd=t.ch.find(c=>c.pad),son=[0,1,2,3].map(pv=>Object.keys(pd.p.at).some(k=>musEv(t,pd,pv*t.len+ +k,false)));const w1=walkVar('walk',{redoble:'tresillo'}),w2=walkVar('walk',{redoble:'platillo'}),b=v=>JSON.stringify([184,185,186,187,188,189,190,191].map(s=>v.ch.find(c=>c.d).p.at[s]||0));
+   out.pad={son,redobles:b(w1)!==b(w2)&&b(w1)!==b(t),largo:w1.ch.find(c=>c.d).p.len}}
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
   {const d=await rend(40,()=>{let t=.02;while(t<39.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
@@ -107,6 +110,7 @@ const path=require('path');const {chromium}=require('playwright');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
  /* bocina: en las pistas que se repiten, menos del 60 % de la energía bajo 500 Hz */
  for(const [k,v] of Object.entries(M.mus))if(!v.once)T(v.lo<.6,'demasiado grave para la bocina: '+k+' '+v.lo);
+ T(JSON.stringify(M.pad.son)==='[false,true,false,false]'&&M.pad.redobles&&M.pad.largo===256,'pad o redobles por región mal: '+JSON.stringify(M.pad));
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
