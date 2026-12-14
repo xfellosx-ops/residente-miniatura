@@ -4342,13 +4342,16 @@
   }
  },
  "APD-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Dato: la DP aguda no requiere anticoagulación ni acceso vascular; útil con riesgo de sangrado.",
   "opciones": {
    "C": "Contraindicar la diálisis peritoneal en este paciente porque no es útil en la lesión renal aguda",
    "D": "Dar tratamiento médico con diuréticos, restricción de líquidos y resinas de intercambio, sin diálisis",
    "B": "Iniciar diálisis peritoneal aguda con catéter flexible o rígido, eficaz en la LRA",
-   "E": "Esperar a tener hemodiálisis, aunque haya hiperpotasemia grave y sobrecarga con compromiso respiratorio"
+   "E": "DP aguda, pero con catéter tunelizado colocado por cirujano, porque el rígido no es útil en adultos"
+  },
+  "explicaciones": {
+   "E": "El catéter rígido o el flexible colocado a la cabecera permite iniciar de inmediato; esperar al quirófano retrasa la diálisis con K de 6.5 y sobrecarga."
   }
  },
  "EPS-2": {
@@ -4367,10 +4370,13 @@
   }
  },
  "PEN-4": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Regla ISPD: profilaxis antifúngica (nistatina o fluconazol) mientras se dan antibióticos en DP.",
   "opciones": {
-   "D": "Observación con vigilancia del efluente hasta que el hongo se resuelva, sin cambiar el esquema"
+   "D": "Anfotericina B intraperitoneal y continuar la DP, retirando el catéter si no mejora en 5 días"
+  },
+  "explicaciones": {
+   "D": "Mantener el catéter en la peritonitis fúngica aumenta la mortalidad y la pérdida de la membrana; se retira en cuanto se confirma el hongo."
   }
  },
  "CPL-1": {
@@ -11016,10 +11022,14 @@
   }
  },
  "URE-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "B": "Iniciar diálisis cuando la creatinina supere 10 mg/dL, porque es el umbral numérico que define la indicación en la guía",
-   "C": "Iniciar hemodiálisis ya porque la TFGe es <10 mL/min, aunque el paciente no tenga síntomas ni complicaciones"
+   "C": "Iniciar hemodiálisis ya porque la TFGe es <10 mL/min, aunque el paciente no tenga síntomas ni complicaciones",
+   "A": "Iniciar diálisis al llegar a 6 mL/min aun sin síntomas, porque el ensayo IDEAL mostró menor mortalidad con ese umbral en los pacientes diabéticos"
+  },
+  "explicaciones": {
+   "A": "IDEAL no mostró diferencia de mortalidad entre inicio temprano y tardío; se dializa por síntomas o complicaciones, no por un umbral de TFGe."
   }
  },
  "ADM-3": {
@@ -11106,16 +11116,24 @@
   }
  },
  "PRL-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "E": "Evitar el aseo del sitio de salida para no irritarlo, y mantenerlo cubierto con apósito oclusivo sin cambiarlo"
+   "E": "Evitar el aseo del sitio de salida para no irritarlo, y mantenerlo cubierto con apósito oclusivo sin cambiarlo",
+   "D": "Descolonización nasal con mupirocina del paciente y de sus convivientes cada mes, sin profilaxis tópica en el sitio de salida del catéter"
+  },
+  "explicaciones": {
+   "D": "La descolonización nasal no basta: la profilaxis tópica diaria del sitio de salida (mupirocina o gentamicina) es la medida con más evidencia contra S. aureus."
   }
  },
  "PRL-5": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "A": "Se debe suspender de forma definitiva la diálisis peritoneal tras una peritonitis por Pseudomonas, por el daño irreversible que deja en la membrana peritoneal",
-   "B": "Aumento transitorio del transporte tras la peritonitis (más solutos, menos UF): acortar permanencias o usar icodextrina"
+   "B": "Aumento transitorio del transporte tras la peritonitis (más solutos, menos UF): acortar permanencias o usar icodextrina",
+   "D": "Aumentar a dextrosa 4.25% en cada recambio para recuperar la UF, sin modificar el tiempo de permanencia ni usar icodextrina"
+  },
+  "explicaciones": {
+   "D": "Con transporte alto, las permanencias largas reabsorben glucosa: subir la dextrosa sin acortarlas expone más la membrana y no recupera la UF; se acortan o se usa icodextrina."
   }
  },
  "BJT-3": {
@@ -13106,9 +13124,13 @@
   }
  },
  "CAD-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "E": "Acidosis hiperclorémica por pérdida renal de cetoaniones; se autolimita"
+   "E": "Acidosis hiperclorémica por pérdida renal de cetoaniones; se autolimita",
+   "A": "Acidosis por hipoperfusión renal que exige un bolo de bicarbonato de sodio IV"
+  },
+  "explicaciones": {
+   "A": "Con la perfusión restituida y las cetonas en descenso, la acidosis hiperclorémica se autolimita; el bicarbonato no está indicado con pH >7.0."
   }
  },
  "TZD-3": {
@@ -13383,6 +13405,15 @@
   },
   "explicaciones": {
    "E": "Un ultrasonido y una TFG normales no descartan portar la variante en una enfermedad tubulointersticial hereditaria; se requiere consejo genético y segregación."
+  }
+ },
+ "FUR-1": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "opciones": {
+   "D": "Que funcione, porque un Na urinario de 95 mEq/L indica un SIADH leve"
+  },
+  "explicaciones": {
+   "D": "El Na urinario no mide la gravedad del SIADH; con (Na+K) urinario/Na sérico >1 y Uosm >500 la restricción fracasa."
   }
  }
 }
