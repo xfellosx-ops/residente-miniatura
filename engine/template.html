@@ -1422,7 +1422,7 @@ function crescent(x0,y0,r,c,cut){circ(x0,y0,r,c);if(cut)circ(x0+r*.38,y0-r*.12,r
 
 /* Jefe de combate: arquetipo por boss.form (defensor, quimera, cristal, ola, masa, maquina, vaso, hialino, microbio, glandula, anticuerpo, iga, muro, quistes, gen).
    Lienzo 64×60, pies en la fila 57 (se apoyan en el óvalo). Fases: F2 ojos rojos y grietas · F3 aura (semiluna solo si boss.crescent) · F4 placas hialinas de La Esclerosis. */
-const BOSS_FORMS=["defensor","quimera","cristal","ola","masa","maquina","vaso","hialino","microbio","glandula","anticuerpo","iga","muro","quistes","gen","microscopio","podocito","frasco","clon","placenta","tumor","atrofia","trombo","osmo"];
+const BOSS_FORMS=["defensor","quimera","cristal","ola","masa","maquina","vaso","hialino","microbio","glandula","anticuerpo","iga","muro","quistes","gen","microscopio","podocito","frasco","clon","placenta","tumor","atrofia","trombo","osmo","necro","hinchada","infiltrado","caquexia","capullo"];
 /* accesorios de jefe (story.boss.accesorio): en la cabeza (corona, sombrero, birrete) o en la mano (tridente, espada, báculo, borrador). Lienzo 24×52, base en la fila 50, centro en x=12; «roto» quita una gema o despostilla la punta */
 const BOSS_ACC=["corona","sombrero","birrete","tridente","espada","baculo","borrador"],ACC_HEAD=new Set(["corona","sombrero","birrete"]);
 function accSpr(k,brk){return sprite("acc|"+k+"|"+(brk?1:0),24,52,()=>{const x=12,y=50,P=(a,b,w,h,c)=>px(x+a,y+b,w,h,c),L=(a,b,a2,b2,c,w)=>line(x+a,y+b,x+a2,y+b2,c,w),C=(a,b,r,c)=>circ(x+a,y+b,r,c),Q=(a,b,w,h)=>cx.clearRect(x+a,y+b,w,h),gold="#f2c531",gd="#7a5a10";
@@ -1447,6 +1447,23 @@ function bossSprite(ph,col,dark,heads,fr,B0){const B=B0||STORY.boss||{},form=BOS
   /* aura de fase 3: púas del color del jefe detrás de la silueta */
   if(ph>=3)for(let i=0;i<10;i++){const a=Math.PI+i*Math.PI/9,r=26+((i+fr)%2)*3;L(Math.cos(a)*14,36+Math.sin(a)*14,Math.cos(a)*r,36+Math.sin(a)*r,ph>=4?"#6a3a8a":tint(c0,-.35),2)}
   switch(form){
+   /* necro: cilindro «pardo fangoso» de la necrosis tubular aguda, granular, con células tubulares desprendidas atrapadas */
+   case"necro":{const mb=mix("#6a4a2a",c0,.15),ml=tint(mb,.25);for(let y=12;y<56;y++){const w=Math.round(15+Math.sin(y*.25+fr)*1.5);P(-w,y,w*2,1,y<15?ml:mb)}E2(0,13,15,5,ml);E2(0,12,13,3,tint(ml,.25));
+    for(let i=0;i<46;i++){const h=hsh(i,23);P(-13+(h%26),17+((h>>5)%37),1+((h>>11)%2),1,(h>>9)&1?"#3a2a14":"#b8986a")}
+    for(const [a,b] of[[-8,42],[7,47],[-3,51],[9,36],[-10,32]]){E2(a,b,4,3,"#d8b090");C(a+1,b,1,"#4a2a3a")}P(-16,55,32,2,"#3a2a14");for(let i=0;i<3;i++)P(-14+i*12+((fr*2)%4),57,2,1,mb);eyes(0,24)}break;
+   /* hinchada: célula que se hincha por ósmosis; el agua entra por los cuatro costados */
+   case"hinchada":{const sw=fr%2;E2(0,33,22+sw,22,cd);E2(0,32,21+sw,21,c0);E2(-7,23,8,5,lt);C(11,41,5,tint(cd,-.2));C(11,41,3,tint(c0,-.35));
+    for(let i=0;i<8;i++){const a=i*Math.PI/4+.3,r=27,cs=Math.cos(a),sn=Math.sin(a)*.88;C(cs*r,32+sn*r,2,"#8ccbe8");L(cs*(r-3),32+sn*(r-3),cs*(r-6),32+sn*(r-6),"#5aa0d8")}P(-14,55,28,2,cd);eyes(-2,28)}break;
+   /* infiltrado: un cerro de linfocitos (núcleo oscuro) y eosinófilos (gránulos rojos) que se apiñan en el intersticio */
+   case"infiltrado":{E2(0,42,23,15,cd);C(0,34,17,cd);for(const [a,b,r,k] of[[-14,46,5,0],[-5,50,5,1],[5,50,5,0],[14,46,5,1],[-18,38,4,0],[18,38,4,0],[-10,31,5,1],[10,31,5,0],[-3,39,5,0],[7,40,5,1],[0,25,7,0]]){C(a,b,r,c0);C(a,b,r-1,lt);if(k)for(let j=0;j<4;j++)P(a-2+(j%2)*3,b-2+(j>>1)*3,1,1,"#e0503a");else C(a+1,b+1,Math.max(1,r-2),"#3a2a7a")}
+    P(-22,54,44,3,cd);eyes(0,21)}break;
+   /* caquexia: el desgaste (sarcopenia, catabolismo): costillas, miembros delgados y un reloj de arena */
+   case"caquexia":{L(-6,40,-9,55,cd,2);L(6,40,9,55,cd,2);P(-12,55,6,2,cd);P(6,55,6,2,cd);E2(0,36,9,8,cd);E2(0,35,8,7,c0);for(let i=0;i<4;i++)L(-6,30+i*3,6,30+i*3,tint(c0,-.35));P(0,29,1,12,tint(c0,-.35));
+    L(-8,30,-17,44,cd,2);L(8,30,15,42,cd,2);P(13,42,10,1,"#a87a1a");P(13,53,10,1,"#a87a1a");L(14,43,22,52,"#f2d27a");L(22,43,14,52,"#f2d27a");P(17,47+fr,2,1,"#f2c531");P(17,51,2,2,"#f2c531");
+    P(-2,22,4,7,c0);C(0,14,12,cd);C(0,13,11,c0);C(-5,17,3,tint(c0,-.25));C(5,17,3,tint(c0,-.25));eyes(0,9,.9)}break;
+   /* capullo: esclerosis peritoneal encapsulante, una vaina fibrosa blanquecina que envuelve las asas de intestino */
+   case"capullo":{const sh="#efe4d6";E2(0,35,20,21,cd);E2(0,34,19,20,sh);for(let i=0;i<5;i++){const y=20+i*7,o=(i%2)?4:-4;E2(o,y,13,3,"#d87a7a");E2(o,y-1,12,2,"#f0a8a8")}
+    for(let i=0;i<9;i++){const y=15+i*4.5;L(-18,y,18,y+((i+fr)%2?3:-3),tint(sh,-.2))}E2(-8,22,5,3,"#ffffff");P(-16,54,32,3,cd);eyes(0,30)}break;
    /* defensor: guardián con armadura (yelmo con visera, hombreras, peto con emblema glomerular, capa y escudo) */
    case"defensor":{const st=ph>=2?"#2a142f":"#f2c531";L(-14,22,-20,52,cd,5);L(14,22,20,52,cd,5);P(-18,30,36,22,cd);
     P(-10,46,8,9,tint(c0,-.25));P(2,46,8,9,tint(c0,-.25));P(-11,54,9,3,"#2a2430");P(2,54,9,3,"#2a2430");
@@ -1618,7 +1635,7 @@ function rimDark(w,h,q){q=q||.58;try{const im=cx.getImageData(0,0,w,h),d=im.data
 const BGFAM={tubulo:"tub",proximal:"tub",colector:"tub",henle:"tub",injerto:"tub",rio:"vaso",intersticio:"fib",peritoneo:"peri",dializador:"dial",hospital:"hosp",pantano:"cueva",bosque:"cueva",ruinas:"cueva",acantilado:"cueva",playa:"cueva"};
 function ditherV(y0,y1,cols,x0,x1){x0=x0||0;x1=x1||160;const n=cols.length-1;for(let y=y0;y<y1;y++){const t=(y-y0)/Math.max(1,y1-y0-1)*n;for(let x=x0;x<x1;x++){const k=Math.min(n,Math.floor(t+BAY[(x&3)+((y&3)<<2)]/16));px(x,y,1,1,cols[k])}}}
 /* arena de cada jefe según su forma (nunca según el nivel): ovillo glomerular, luz de un vaso, túbulo en corte, gruta de cristales, sala de máquinas o urotelio */
-const BOSSBG={defensor:"glom",anticuerpo:"glom",iga:"glom",muro:"glom",hialino:"glom",quimera:"vaso",vaso:"vaso",ola:"tub",quistes:"tub",gen:"tub",masa:"tub",glandula:"tub",cristal:"cristal",maquina:"dial",microbio:"uro",microscopio:"bowman",podocito:"glom",frasco:"tub",clon:"medula",placenta:"glom",tumor:"medula",atrofia:"intersticio",trombo:"vaso",osmo:"dial"};
+const BOSSBG={defensor:"glom",anticuerpo:"glom",iga:"glom",muro:"glom",hialino:"glom",quimera:"vaso",vaso:"vaso",ola:"tub",quistes:"tub",gen:"tub",masa:"tub",glandula:"tub",cristal:"cristal",maquina:"dial",microbio:"uro",microscopio:"bowman",podocito:"glom",frasco:"tub",clon:"medula",placenta:"glom",tumor:"medula",atrofia:"intersticio",trombo:"vaso",osmo:"dial",necro:"tub",hinchada:"tub",infiltrado:"intersticio",caquexia:"tub",capullo:"peri"};
 const LOOKBG={glom:"glom",ganglio:"glom",vaso:"vaso",fistula:"vaso",capilar:"vaso",tub:"tub",peri:"peri",piel:"fib",cueva:"cueva",hosp:"hosp"};
 const ARCHBG={vaso:"vaso",tub:"tub",cueva:"cueva",hosp:"hosp",glom:"glom"};
 function battleBG(tl,p,boss,A0){const A=A0||BOSSARENA(),BS=A0&&BAT&&BAT.rb?BAT.rb:(STORY.boss||{}),bform=BS.form,AO=BS.arena||{},fondo=AO.fondo||BOSSBG[bform]||"glom",primer=AO.primer||FORMFG[bform]||"podocitos",ar=(MAP&&MAP.arch||"")+(MAP&&MAP.look||""),key="bg|"+(boss?"boss|"+A.sky+A.band+A.gr+(A0?"rb":"")+fondo+"|"+primer:tl+"|"+ar+"|"+p.join(","));
@@ -1676,9 +1693,9 @@ function battleBG(tl,p,boss,A0){const A=A0||BOSSARENA(),BS=A0&&BAT&&BAT.rb?BAT.r
 /* PRIMER PLANO de la arena del jefe: un elemento histológico GRANDE, en tonos medios con filo de luz, que entra en cuadro por la izquierda
    (detrás del aliado) y por la esquina superior derecha; no tapa las cajas ni al jefe (va en el fondo, debajo de los sprites).
    Por omisión sale de la forma del jefe (FORMFG); un nivel puede elegir otro en story.boss.arena.primer (lista ARENA_FG). */
-const ARENA_FG=["asas_alambre","asas_espigas","mesangio","podocitos","nodulos","alveolos","pared_vaso","epitelio","quistes","adn","fibrosis","cristales","fibras","urotelio","tubulos_dilatados","granulos","pedicelos","cilindros","trombos","vellosidades","neuronas"];
+const ARENA_FG=["asas_alambre","asas_espigas","mesangio","podocitos","nodulos","alveolos","pared_vaso","epitelio","quistes","adn","fibrosis","cristales","fibras","urotelio","tubulos_dilatados","granulos","pedicelos","cilindros","trombos","vellosidades","neuronas","gotas","pastillas","sal","infiltrado","asas","neovasos"];
 const ARENA_BG=["glom","vaso","tub","cristal","dial","uro","intersticio","medula","bowman","peri"];
-const FORMFG={defensor:"podocitos",anticuerpo:"asas_espigas",iga:"mesangio",muro:"tubulos_dilatados",hialino:"nodulos",quimera:"alveolos",vaso:"pared_vaso",ola:"epitelio",quistes:"quistes",gen:"adn",masa:"fibrosis",glandula:"granulos",cristal:"cristales",maquina:"fibras",microbio:"urotelio",microscopio:"podocitos",podocito:"pedicelos",frasco:"epitelio",clon:"cilindros",placenta:"vellosidades",tumor:"nodulos",atrofia:"fibrosis",trombo:"trombos",osmo:"neuronas"};
+const FORMFG={defensor:"podocitos",anticuerpo:"asas_espigas",iga:"mesangio",muro:"tubulos_dilatados",hialino:"nodulos",quimera:"alveolos",vaso:"pared_vaso",ola:"epitelio",quistes:"quistes",gen:"adn",masa:"fibrosis",glandula:"granulos",cristal:"cristales",maquina:"fibras",microbio:"urotelio",microscopio:"podocitos",podocito:"pedicelos",frasco:"epitelio",clon:"cilindros",placenta:"vellosidades",tumor:"nodulos",atrofia:"fibrosis",trombo:"trombos",osmo:"neuronas",necro:"cilindros",hinchada:"sal",infiltrado:"infiltrado",caquexia:"granulos",capullo:"asas"};
 function arenaFG(m,A){const up=(c,d)=>{let k=0;while(lum(c)-lum(A.sky)<(d||72)&&k++<10)c=tint(c,.12);return c};
  const T=up(mix(mix(A.band,"#e48aa8",.55),A.sky,.1)),Tl=tint(T,.45),Td=tint(T,-.35),lumen=mix(mix(A.sky,"#000000",.2),"#c83a3a",.22),rbc="#c83a3a",rbcl="#ec7a6a",dep="#f2d25a",depl="#fff0a0",nuc=mix(Td,"#3a2a6a",.5);
  /* corte de asa capilar: pared con filo de luz, luz oscura con eritrocitos y núcleo de endotelio */
@@ -1698,6 +1715,23 @@ function arenaFG(m,A){const up=(c,d)=>{let k=0;while(lum(c)-lum(A.sky)<(d||72)&&
   case"podocitos":/* podocito gigante sobre el asa: cuerpo con núcleo y pedicelos */
    asa(-4,72,26,5,2);oval(12,40,14,11,tint(T,.1));oval(12,40,14,11,tint(T,.1));ring2(12,40,14,1,Tl);circ(14,38,5,nuc);px(12,36,2,2,tint(T,.4));for(let a=-.9;a<.9;a+=.22){const x=-4+Math.cos(a)*27,y=72+Math.sin(a)*27;circ(x,y-1,2,tint(T,.18))}line(14,50,18,58,T,3);
    asa(152,4,18,5,1);break;
+  case"gotas":/* Starling: capilar que trasuda; gotas de plasma escapan al intersticio */
+   {const W=mix(T,"#f0c0c8",.3),F=mix(A.sky,"#9ad0f0",.5);for(let y=14;y<100;y++){const x=6+Math.sin(y*.07)*3;px(x-8,y,16,1,Td);px(x-7,y,14,1,W);px(x-4,y,8,1,lumen)}for(let y=20;y<96;y+=13)oval(6+Math.sin(y*.07)*3,y,2,3,rbc);
+    for(const [x,y] of[[18,30],[22,46],[17,60],[25,72],[19,88],[28,56]]){circ(x,y,2,F);px(x,y-3,1,2,F);px(x-1,y-1,1,1,"#ffffff")}for(const [x,y] of[[134,6],[146,12],[156,4],[140,16]]){circ(x,y,2,F);px(x,y-3,1,2,F)}}break;
+  case"pastillas":/* fármacos sueltos: tabletas ranuradas y cápsulas que caen en el túbulo */
+   {const pl=[["#f4f0e6","#d8d0c0"],["#f2c531","#c89a10"],["#e86a6a","#a83a3a"]];for(const [x,y,k] of[[6,30,0],[16,52,1],[4,70,2],[18,88,0],[132,6,1],[150,10,0]]){const [c1,c2]=pl[k];if(k===1){oval(x,y,6,3,c2);oval(x,y-1,6,3,c1);px(x-5,y-1,11,1,c2)}else{px(x-6,y-3,6,6,c1);px(x,y-3,6,6,c2);px(x-6,y-3,12,1,"#ffffff");px(x-7,y-2,1,4,c1);px(x+6,y-2,1,4,c2)}}}break;
+  case"sal":/* osmoles: cubos de sal y moléculas de agua que los rodean */
+   {const cube=(x,y,r)=>{const q=r>>1;for(let i=0;i<q;i++){px(x-r+q-i,y-r-q+i,r*2,1,i?"#f6f8fc":"#ffffff")}px(x-r,y-r,r*2,r*2,"#dfe4ee");for(let i=0;i<q;i++)px(x+r+i,y-r-i+ (q-1)-(q-1),1,r*2,"#aab0c0");for(let i=0;i<q;i++)px(x+r+i,y-r-q+i+1,1,r*2,"#aab0c0");px(x-r,y+r-1,r*2,1,"#8a8fa0");for(let k=0;k<3;k++)px(x-r+2+k*(r*2-4)/2,y-r+2+((k*5)%(r*2-4)),1,1,"#ffffff")};
+    for(const [x,y,r] of[[8,34,6],[18,60,4],[6,84,5],[140,8,4],[154,14,3]])cube(x,y,r);
+    for(const [x,y] of[[20,40],[24,72],[12,94],[28,30],[130,14]]){circ(x,y,2,"#5ab4e8");px(x-3,y-2,1,1,"#e8f6ff");px(x+3,y-2,1,1,"#e8f6ff")}}break;
+  case"infiltrado":/* nefritis intersticial: linfocitos y eosinófilos que separan los túbulos */
+   {cell(-4,18,16,30,T,4,32);cell(-6,66,18,28,T,4,80);for(let i=0;i<26;i++){const h=hsh(i,41),x=2+(h%24),y=18+((h>>5)%80);circ(x,y,2,(h>>9)&1?"#3a2a7a":"#e86a6a");if(!((h>>9)&1))px(x,y,1,1,"#ffd0c0")}for(let i=0;i<8;i++){const h=hsh(i,43);circ(130+(h%28),2+((h>>5)%14),2,i%3?"#3a2a7a":"#e86a6a")}}break;
+  case"asas":/* asas de intestino envueltas por una membrana fibrosa (esclerosis peritoneal) */
+   {const I="#e88a8a",Il="#f4b0b0",M=mix(A.sky,"#f0e4d6",.7);for(const [x,y] of[[6,30],[14,54],[4,78],[16,96]]){oval(x,y,12,8,tint(I,-.3));oval(x,y,11,7,I);oval(x-2,y-2,6,3,Il)}for(let y=16;y<100;y+=3)px(-2+Math.sin(y*.2)*2,y,30,1,M);
+    for(const [x,y] of[[136,6],[152,10]]){oval(x,y,9,6,I);oval(x-1,y-1,5,3,Il)}for(let x=126;x<160;x+=3)px(x,0,1,18,M)}break;
+  case"neovasos":/* tumor de células claras: nidos de citoplasma claro con red de capilares finos y tortuosos */
+   {const CL=mix(A.sky,"#f4f0e6",.7);for(let k=0;k<4;k++)for(let j=0;j<3;j++){const x=-2+j*10,y=20+k*20;px(x,y,9,18,CL);circ(x+5,y+9,1,nuc)}for(let y=16;y<100;y++){for(const o of[7,17]){const x=o+Math.round(Math.sin(y*.3+o)*2);px(x,y,1,1,rbc)}}for(let x=0;x<30;x++)for(const o of[38,58,78]){px(x,o+Math.round(Math.sin(x*.4)*2),1,1,rbc)}
+    for(let x=126;x<160;x+=10){px(x,0,9,16,CL);circ(x+5,8,1,nuc)}for(let x=126;x<160;x++)px(x,17+Math.round(Math.sin(x*.4)*1.5),1,1,rbc)}break;
   case"nodulos":/* nódulos hialinos acelulares (Kimmelstiel-Wilson) con laminillas */
    for(const [x,y,r] of[[2,46,15],[16,74,13],[-4,90,10]]){circ(x,y,r+1,Td);circ(x,y,r,mix(T,"#f0b8d0",.4));for(let k=3;k<r;k+=4)ring2(x,y,k,1,tint(mix(T,"#f0b8d0",.4),-.12));ring2(x,y,r,1,Tl);circ(x+r-3,y-r+4,1,nuc)}
    circ(150,6,16,mix(T,"#f0b8d0",.4));ring2(150,6,16,1,Tl);ring2(150,6,11,1,tint(T,-.1));break;

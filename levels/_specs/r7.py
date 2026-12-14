@@ -163,7 +163,7 @@ LEVELS = [
    "enter": (J, "«Patrocinio: Hemo-Eterna». Guarda el folleto. Es evidencia. Todo lo de ellos lo es."),
    "exit": (J, "Creatinina en 2.4 a las 10 semanas de inmunoterapia. Ve."),
    "card": "Cisplatino: proximal + ↓Mg. Ifosfamida: Fanconi. MTX: cristales (alcalinizar, leucovorina). Anti-VEGF: HTA/proteinuria/MAT. ICI: NTI."}],
- "boss": {"name": "El Tumor", "form": "tumor", "escenario": {"fondo": "medula", "primer": "nodulos"}, "short": "Tumor", "color": "#B565A7", "dark": "#3a1a38",
+ "boss": {"name": "El Tumor", "form": "tumor", "escenario": {"fondo": "medula", "primer": "neovasos"}, "short": "Tumor", "color": "#B565A7", "dark": "#3a1a38",
   "intro": [("El Tumor", "Crezco en tu riñón, o lejos de él. Y lo que usas contra mí también lo daña."), (J, "Don Efrén dice que nunca se había sentido tan fuerte. Eso es lo que me asusta.")],
   "phases": [("Neoplasias renales", ("El Tumor", "¿Qué soy y cómo me presento?")), ("Daño por tumor extrarrenal", ("El Tumor", "Te daño desde lejos.")), ("Antineoplásicos", ("El Tumor", "Tu arma te hiere.")), ("Inmunoterapia", ("El Tumor", "Solté a tus linfocitos."))],
   "outro": [("El Tumor", "Retrocedo… pero cada ciclo de cisplatino me deja un recuerdo."), (J, "Y Hemo-Eterna abrió una clínica enfrente del hospital. Enfrente. Para que yo la vea."), (B, "J., ¿cuándo hablaste por última vez de un paciente sin decir Hemo-Eterna?")]},
