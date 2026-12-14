@@ -322,7 +322,7 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.2,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
+const AUD={mus:1.2,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
@@ -511,7 +511,7 @@ function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);
  if(c.d){if(n==="k"){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(180,w);o.frequency.exponentialRampToValueAtTime(45,w+.11);g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.3*c.v,w+.003);g.gain.exponentialRampToValueAtTime(.0001,w+.16);o.connect(g);g.connect(out);o.start(w);o.stop(w+.18);noise(.02,.2*c.v,0,3200,"bandpass",0,bus)}
   else if(n==="s"){if(c.sn){noise(.1,.24*c.v,0,3800,"bandpass",0,bus);toneAt(w,330,.05,"triangle",.1*c.v,240,out)}else{noise(.11,.2*c.v,0,1800,"bandpass",0,bus);toneAt(w,220,.06,"triangle",.12*c.v,150,out)}}else noise(.035,.08*c.v,0,7000,"highpass",0,bus);return}
  const f=440*Math.pow(2,(midi(n)+MUS.tp+(c.o||0)-69)/12),g=AC.createGain(),end=w+Math.max(dur,.03),os=[];
- if(c.w==="bass"){const a=osc("triangle"),b=osc("p25"),bg=AC.createGain();bg.gain.value=.32;a.connect(g);b.connect(bg);bg.connect(g);os.push(a,b)}else{const a=osc(c.w);a.connect(g);os.push(a)}
+ if(c.w==="bass"){const a=osc("triangle"),b=osc("p25"),bg=AC.createGain();bg.gain.value=AUD.bassP;a.connect(g);b.connect(bg);bg.connect(g);os.push(a,b)}else{const a=osc(c.w);a.connect(g);os.push(a)}
  os.forEach(o=>o.frequency.setValueAtTime(f,w));
  if(c.vib&&dur>.25){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,w+.15);lg.gain.linearRampToValueAtTime(f*.012,w+.3);l.connect(lg);os.forEach(o=>lg.connect(o.frequency));l.start(w);l.stop(end)}
  g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(c.v,w+.006);g.gain.linearRampToValueAtTime(c.v*.6,w+Math.min(.12,dur*.5));g.gain.linearRampToValueAtTime(0,w+dur*.92);g.connect(out);os.forEach(o=>{o.start(w);o.stop(end)})}catch(e){}}
