@@ -237,3 +237,6 @@ Por longitud, la correcta queda ~20 % en cada lugar (también en recordadas y de
 
 ## 16. Escenas nuevas y tarjeta «🔬 Prueba diagnóstica» (14 dic 2026)
 10 escenas nuevas (podocito, nefropatía diabética, MAT/SHUa, poliquistosis, cilindros de cadenas ligeras, hiperpotasemia, preeclampsia, rechazo celular, ATR, Alport) y 15 pruebas (MAPA, FENa/FEurea, brechas aniónica, urinaria y osmolal, sedimento, ANCA, crossmatch/DSA, anti-PLA2R, P/C y A/C, cistatina C, complemento, IR Doppler, sFlt-1/PlGF, GTTK). Para tu criterio: ¿anti-PLA2R con corte 50 o 150 RU/mL?; ¿MAPA con umbrales ESH 2023 (130/80, 135/85, 120/70) o ACC/AHA?; FEurea >50 % para NTA sin fuente reciente; rechazo celular Banff II–III → timoglobulina (KDIGO 2009 la reserva para falta de respuesta); semaglutida (FLOW) como pilar en la escena diabética. Referencias sin verificar en PubMed: Kamel/Halperin 2011, Clase 2020, Goodship 2017, Naesens AJT 2024, Perazella CJASN 2008/2010.
+
+## 17. Distractores plausibles (14 dic 2026)
+73 preguntas con distractores absurdos o fuera de contexto («ignorar», «se resuelve solo», rechazo del injerto sin trasplante) ahora tienen errores típicos al nivel del Consejo. Sin cambiar claves. AZ16-2 sin eco; BIJ-1 sin pista de forma. Revisar: URE-1 A (IDEAL), CSP-3 A, NEF-1 E, QSI-2 A (Bosniak 2019), PSG-2 D, IGB-4 C, CIR-3 B (terlipresina), AZ16-2 E.
