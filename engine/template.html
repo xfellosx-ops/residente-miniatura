@@ -134,6 +134,8 @@ body.sintactil .ctrl::before{content:"⌨ Flechas o WASD: caminar · Z / Enter: 
 @media (min-width:1000px){
  /* el lienzo toma la mayor escala entera que quepa por alto y por ancho (fitCv fija --cvc); el panel se queda con el resto */
  .gb{max-width:calc(var(--cvc,780px) + 520px);grid-template-columns:var(--cvc,minmax(0,1fr)) minmax(380px,1fr);display:grid;grid-template-rows:auto auto auto 1fr;grid-template-areas:"top top" "cv pn" "hud pn" "ctrl pn";column-gap:22px;padding:10px 18px 14px;align-content:start}
+ /* el bloque (lienzo, franja, leyenda y panel) se centra en vertical: el sobrante de alto queda repartido arriba y abajo, no todo bajo la leyenda de teclas */
+ html,body{background:#c7c3b4}body{min-height:100vh;min-height:100dvh}.gb{min-height:0;margin:auto 0}body.sintactil .ctrl{margin-top:14px;align-self:start}
  .top{grid-area:top}.screen{display:contents}
  #cvw{grid-area:cv;margin:4px 4px 0;box-shadow:0 0 0 2px #545169,0 -4px 0 0 #545169,-4px 0 0 0 #545169,4px 0 0 0 #545169,inset 0 0 0 2px #22202c,inset 0 3px 0 #5e5a78}
  .hud{grid-area:hud;margin:0 4px;box-shadow:0 4px 0 0 #545169,-4px 0 0 0 #545169,4px 0 0 0 #545169,0 8px 0 0 #3d3b52}
