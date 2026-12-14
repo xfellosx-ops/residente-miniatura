@@ -782,10 +782,22 @@ const CSH={
  fibrosis:{c:"#5a7ac8",n:"#1a2a6a",fix:1},vaso:{c:"#d87a8a",n:"#8a2a3a",fix:1},
  presion:{c:"#b8c0d8",n:"#5a6080"},edema:{c:"#8ccbe8",n:"#2a6a9a",fix:1},recaida:{c:"#d8d0f0",n:"#c23a3a"},organo:{c:"#d88a7a",n:"#5a1a20",fix:1},tira:{c:"#f4f4f0",n:"#5a5f70",fix:1},
  peptido:{c:"#f2d27a",n:"#c23a3a"},anillos:{c:"#f4e8c0",n:"#a87a1a"},enzima:{c:"#9ad0a0",n:"#2a6a3a"},citocina:{c:"#f08a6a",n:"#c23a3a"},
- granuloma:{c:"#f0c4cc",n:"#3a2a7a",fix:1},macrolido:{c:"#f4e3b0",n:"#b0802a",fix:1},pergamino:{c:"#f2e2b8",n:"#8a6a3a",fix:1},gotaRoja:{c:"#d8303a",n:"#7a1018",fix:1},engrane:{c:"#a8b0c0",n:"#4a5060",fix:1}};
+ granuloma:{c:"#f0c4cc",n:"#3a2a7a",fix:1},macrolido:{c:"#f4e3b0",n:"#b0802a",fix:1},pergamino:{c:"#f2e2b8",n:"#8a6a3a",fix:1},gotaRoja:{c:"#d8303a",n:"#7a1018",fix:1},engrane:{c:"#a8b0c0",n:"#4a5060",fix:1},
+ manguito:{c:"#4a5a9a",n:"#22283c",fix:1},bata:{c:"#f6f6f2",n:"#5a6a8a",fix:1},dializador:{c:"#e8f6ff",n:"#c83a3a",fix:1},cateter:{c:"#f4f4f0",n:"#c8b88a",fix:1},
+ tableta:{c:"#f4f0e6",n:"#8a8270",fix:1},ampolla:{c:"#f2d27a",n:"#a87a1a",fix:1},vial:{c:"#9ad0e8",n:"#3a5ac8",fix:1},jeringa:{c:"#f0e6a0",n:"#8a7a2a",fix:1},bolsa:{c:"#bfe6c8",n:"#2a6a3a",fix:1},
+ salero:{c:"#eef4f8",n:"#5a5f70",fix:1},lata:{c:"#f08a3c",n:"#8a3a0a",fix:1},cigarro:{c:"#f4f4f0",n:"#e0303a",fix:1},burbuja:{c:"#c8ecf8",n:"#3a8ac8",fix:1},ecg:{c:"#0e2a1e",n:"#7af08a",fix:1},
+ cerebro:{c:"#f0a8b8",n:"#8a3a4e",fix:1},fondo:{c:"#e8743a",n:"#7a2a1a",fix:1},canal:{c:"#7ab8e8",n:"#1f4a8a",fix:1},glucometro:{c:"#a8b8d8",n:"#3a4a7a",fix:1},tubo:{c:"#a87ae0",n:"#4a2a8a",fix:1},rinon:{c:"#c85a5a",n:"#fff2c8",fix:1},hidro:{c:"#c85a5a",n:"#bfe4f4",fix:1},pulmon:{c:"#f0a0b0",n:"#8a3a4e",fix:1},higado:{c:"#b8603a",n:"#f2d27a",fix:1},plomo:{c:"#8a90a0",n:"#3a3f50",fix:1}};
 /* familia de enemigo por palabras clave del nombre (con \b para no confundir «Bl-anca» o «Cig-arro») y, si nada coincide, por tipo */
 const FOE_RULES=[
- [/\bmitos?\b|folleto|creencia|leyenda/i,"pergamino"],[/hemoptisis|sangrado|hemorragia/i,"gotaRoja"],[/artefacto|engrane|m[aá]quina/i,"engrane"],
+ /* objetos concretos: la criatura se parece a lo que nombra (manguito con pera y manómetro, dializador, bolsa, ampolla…) */
+ [/manguito/i,"manguito"],[/bata blanca/i,"bata"],[/filtro coagulado|dializador/i,"dializador"],[/t[uú]nel infectado/i,"cateter"],
+ [/\bibp\b|omeprazol/i,"capsula"],[/gentamicina|\bgenta\b|ampolleta/i,"ampolla"],[/anti-vegf|\bvial\b/i,"vial"],[/cisplatino|glucosa hipert[oó]nica|\bbolsa\b/i,"bolsa"],
+ [/f[aá]rmaco libre/i,"ampolla"],[/ibuprofeno|tiazida|esteroide|metabolito activo|\bdosis\b/i,"tableta"],[/contraste/i,"jeringa"],
+ [/\bsal\b/i,"salero"],[/aditivo/i,"lata"],[/humo|cigarr/i,"cigarro"],[/embolia a[eé]rea|\bgas\b/i,"burbuja"],[/onda t\b/i,"ecg"],
+ [/edema cerebral/i,"cerebro"],[/papiledema/i,"fondo"],[/acuaporina|\benac\b|poro peque/i,"canal"],[/hipoglucemia|diabetes/i,"glucometro"],[/seudohiper/i,"tubo"],[/plomo/i,"plomo"],
+ [/microhematuria/i,"eritro"],[/hidronefrosis/i,"hidro"],[/ri[ñn][oó]n de 2/i,"rinon"],[/disnea|hipercapnia|apnea/i,"pulmon"],[/h[ií]gado|hellp/i,"higado"],
+ /* «Vómito» no es un mito: \b ve la «ó» como separador, por eso se exige que «mito» empiece palabra */
+ [/(?:^|[\s(«"])(mitos?)\b|folleto|creencia|leyenda/i,"pergamino"],[/hemoptisis|sangrado|hemorragia/i,"gotaRoja"],[/artefacto|engrane|m[aá]quina/i,"engrane"],
  [/tacrolimus|ciclosporina|sirolimus|everolimus|calcineurina/i,"macrolido"],[/granuloma/i,"granuloma"],
  [/\bptld\b/i,"linfB"],[/\bnet\b/i,"net"],
  [/cilindro.*(rojo|eritro)/i,"cilRojo"],[/cilindro.*leuco/i,"cilLeuco"],[/cilindro.*fractur/i,"cilFrac"],[/cilindro.*granul/i,"cilGran"],[/cilindro/i,"cilHial"],
@@ -795,7 +807,7 @@ const FOE_RULES=[
  [/\bc5a\b/i,"senal"],[/\bc\d+[a-z]?(-\d+)?\b|convertasa|\bmac\b|lectina mbl/i,"compl"],
  [/\banti-(?!vegf)|\banca\b|\bigg\d?\b|\biga\d?\b|gd-iga1|anticuerpo|\bdsa\b|\bpra\b|anticoagulante l[uú]pico/i,"anticuerpo"],
  [/estreptococo/i,"estrepto"],[/estafilococo|\bcocos?\b/i,"coco"],[/\be\. ?coli\b|klebsiella|pseudomonas|proteus|bacteri|biopel[ií]cula|ureasa|nitrito|gas parenquim|t[uú]nel infectado/i,"bacilo"],
- [/\btira\b/i,"tira"],[/coeficiente|\bdieta\b/i,"pergamino"],[/bata blanca|manguito/i,"presion"],[/folleto|\bmito\b|culpa|artefacto/i,"sintoma"],
+ [/\btira\b/i,"tira"],[/coeficiente|\bdieta\b/i,"pergamino"],[/bata blanca|manguito/i,"presion"],[/folleto|(?:^|\s)mito\b|culpa|artefacto/i,"sintoma"],
  [/pneumocystis|\bhongos?\b|c[aá]ndida|aspergil/i,"hongo"],[/\bvirus\b|\bbk\b/i,"virus"],
  [/macr[oó]fago|hemosider[oó]fago|\bpdc\b/i,"macro"],[/eosin[oó]filo/i,"eosino"],[/neutr[oó]filo|granulocito|leucocito|piuria/i,"neutro"],
  [/linfocito t\b|\btfh\b|\btreg\b|\bcd[48]\b|alorreactivo/i,"linfT"],[/linfocito b|plasm[aá]?blasto|plasmocito|estructura linfoide/i,"linfB"],
@@ -830,7 +842,7 @@ function foeShape(f){return foeLook(f).sh}
 /* REPOSO EN 4 CUADROS por familia, con cambio de silueta: el engrane gira, el pergamino ondea, la gota tiembla, el bacilo mueve los flagelos,
    la célula pulsa y la molécula vibra. Devuelve el sprite del cuadro (girado u ondulado) y un ajuste [dx,dy,ex,ey] */
 const IDLEC=new WeakMap();const IDF={engrane:"gira",net:"gira",virus:"gira",coco:"gira",pergamino:"ondea",cilHial:"ondea",cilRojo:"ondea",cilLeuco:"ondea",cilGran:"ondea",cilFrac:"ondea",bacilo:"flagelo",estrepto:"flagelo",hongo:"flagelo",
- gotaRoja:"tiembla",gota:"tiembla",edema:"tiembla",recaida:"ondea",peptido:"ondea",tira:"ondea",anillos:"gira",citocina:"gira",enzima:"pulsa",organo:"pulsa",frasco:"tiembla",quiste:"tiembla",neutro:"pulsa",eosino:"pulsa",linfB:"pulsa",linfT:"pulsa",macro:"pulsa",treg:"pulsa",epitelio:"pulsa",podocito:"pulsa",granuloma:"pulsa",semiluna:"pulsa",eritro:"pulsa",acanto:"pulsa",esquisto:"pulsa"};
+ salero:"tiembla",burbuja:"tiembla",bolsa:"tiembla",ampolla:"tiembla",vial:"tiembla",tubo:"tiembla",cerebro:"pulsa",fondo:"pulsa",canal:"pulsa",manguito:"pulsa",cigarro:"ondea",bata:"ondea",gotaRoja:"tiembla",gota:"tiembla",edema:"tiembla",recaida:"ondea",peptido:"ondea",tira:"ondea",anillos:"gira",citocina:"gira",enzima:"pulsa",organo:"pulsa",frasco:"tiembla",quiste:"tiembla",neutro:"pulsa",eosino:"pulsa",linfB:"pulsa",linfT:"pulsa",macro:"pulsa",treg:"pulsa",epitelio:"pulsa",podocito:"pulsa",granuloma:"pulsa",semiluna:"pulsa",eritro:"pulsa",acanto:"pulsa",esquisto:"pulsa"};
 function idleFam(s,sh){const f4=(frame>>3)&3,fam=IDF[sh]||(/^ion|molec|senal|proteina|pastilla|capsula|macrolido|anticuerpo|inmuno|compl/.test(sh)?"vibra":"respira");
  if(fam==="vibra")return{s,d:[[0,1,0,-1][f4],[0,0,-1,0][f4],1,1]};if(fam==="tiembla")return{s,d:[[-1,1,-1,1][f4],0,[1,.97,1,.97][f4],[1,1.03,1,1.03][f4]]};
  if(fam==="pulsa")return{s,d:[0,0,[1,1.03,1.06,1.03][f4],[1,1.03,1.06,1.03][f4]]};if(fam==="respira")return{s,d:[0,0,1,[1,1.02,1.04,1.02][f4]]};
@@ -995,6 +1007,51 @@ function drawCreature(x,y,shape,t,opt){opt=opt||{};/* sin tcol/ally/color = lám
    /* vaso en corte: pared gruesa de músculo liso y luz excéntrica (abajo a la derecha); la cara va en la pared */
    case"vaso":{C(0,0,12,dk);C(0,0,11,base);ring2(X,Y,11*k,k,tint(base,.25));for(let i=0;i<9;i++){const a=.2+i*.62;P(Math.cos(a)*9,Math.sin(a)*9,2,1,nuc)}C(4,4,5,"#f2d8e0");C(4,4,3,"#d84a40");eyes(-6,-3,{d:3.2,m:0})}break;
    /* cápsula acostada (horizontal): tapa clara a la izquierda con la cara y cuerpo de color */
+   /* ===== objetos concretos ===== */
+   case"rinon":case"hidro":{/* riñón en frijol: hilio a la derecha; quistes (poliquistosis) o pelvis dilatada (hidronefrosis) según su paleta */E(-1,0,11,14,tint(base,-.35));E(-2,0,10,13,base);E(-5,-6,3,4,tint(base,.3));{const g=cx.globalCompositeOperation;cx.globalCompositeOperation="destination-out";E(10,1,5,6,"#000");cx.globalCompositeOperation=g}
+    if(shape==="hidro"){/* pelvis y cálices dilatados llenos de orina */E(3,1,6,7,tint(nuc,-.3));E(3,1,5,6,nuc);for(const [a,b] of[[-3,-7],[-5,0],[-3,7]]){L(a,b,2,1,tint(nuc,-.3),3);C(a,b,2,nuc)}P(1,-3,2,2,"#ffffff")}
+    else for(const [a,b,r] of[[-6,4,3],[1,-8,2],[-2,8,2],[3,6,2],[-8,-3,2]]){C(a,b,r,tint(nuc,-.25));C(a-.5,b-.5,Math.max(1,r-1),nuc)}E(7,1,3,4,"#f4e0a0");P(8,5,2,10,"#f4e0a0");P(8,5,1,10,"#d8b860");eyes(-3,-1,{on:base})}break;
+   case"pulmon":{for(const g of[-1,1]){E(g*7,3,7,11,tint(base,-.35));E(g*7-(g<0?1:0),2,6,10,base);for(let i=0;i<4;i++)L(g*2,-4+i,g*(5+i),2+i*3,tint(base,-.25))}P(-1,-15,3,10,"#e8e4dc");P(-1,-15,1,10,"#ffffff");L(0,-5,-4,-1,"#e8e4dc",2);L(1,-5,5,-1,"#e8e4dc",2);
+    P(-10,-6,3,1,tint(base,.35));eyes(3,0,{d:7,on:base})}break;
+   case"higado":{for(let y=-9;y<10;y++){const t=(y+9)/19,w=Math.round(15*Math.sin(Math.PI*Math.min(1,t*1.05))*(1-t*.35));P(-15+Math.round(t*5),y,w+Math.round((1-t)*13),1,y<-7||y>8?tint(base,-.35):base)}
+    L(-2,-9,1,6,tint(base,-.35));for(const [a,b] of[[-8,-3],[-3,2],[4,-4],[8,0],[-6,4]])C(a,b,1,nuc);P(-10,-7,6,1,tint(base,.3));P(1,5,4,3,"#7aa84a");eyes(-4,-1,{on:base})}break;
+   case"manguito":{P(-14,-7,20,14,dk);P(-13,-6,18,12,base);P(-13,-6,18,2,lt);P(-13,3,18,1,tint(base,-.35));P(-11,-4,6,8,tint(base,.25));for(let i=0;i<4;i++)P(-10,-3+i*2,4,1,tint(base,.05));
+    L(5,-3,10,-6,"#2a2a34");L(5,3,9,8,"#2a2a34");C(11,-10,6,"#5a5f70");C(11,-10,5,"#f4f0e6");for(let i=0;i<5;i++){const a=Math.PI*(.9+i*.3);P(11+Math.cos(a)*4,-10+Math.sin(a)*4,1,1,"#5a5f70")}
+    {const na=Math.PI*(1.25+fr*.45);L(11,-10,11+Math.cos(na)*3.5,-10+Math.sin(na)*3.5,"#d0303a")}E(11,12,3,4,"#22222c");E(10,11,2,3,"#3a3a48");P(10,7,2,2,"#8a8fa0");eyes(-2,-3,{on:base})}break;
+   case"bata":{for(let y=-12;y<14;y++){const w=7+Math.round((y+12)*.27);P(-w,y,w*2,1,y>11?tint(base,-.15):base)}P(-8,-12,16,1,tint(base,-.2));P(0,-10,1,24,tint(base,-.22));
+    L(0,-12,-5,-3,tint(base,-.3));L(0,-12,5,-3,tint(base,-.3));P(-3,-14,7,2,"#5a6a8a");P(3,3,6,5,tint(base,-.1));P(4,1,1,3,"#2a55b0");P(6,1,1,3,"#d0303a");
+    L(-4,-11,-8,1,"#2a2a34");L(4,-11,-6,1,"#2a2a34");C(-7,3,2,"#8a8fa0");C(-7,3,1,"#c8ccd8");P(-1,0,1,1,"#8a8fa0");P(-1,7,1,1,"#8a8fa0");eyes(-5,0,{d:4,on:base})}break;
+   case"dializador":{P(-7,-12,14,24,tint(base,-.35));P(-6,-11,12,22,base);for(let i=0;i<5;i++)P(-4+i*2,-11,1,22,"#f0d0d0");C(-1,5,3,"#8a1020");C(2,8,2,"#a8203a");C(-3,8,1,"#a8203a");
+    P(-8,-15,16,4,nuc);P(-8,11,16,4,nuc);P(-7,-15,14,1,tint(nuc,.35));P(-2,-17,4,2,nuc);P(-2,15,4,2,nuc);P(7,-9,4,3,"#3a8ac8");P(7,5,4,3,"#3a8ac8");P(-5,-10,2,19,"#ffffff");eyes(-5,0,{on:base,m:0})}break;
+   case"cateter":{/* catéter de diálisis peritoneal: túnel bajo la piel con su cojinete de dacrón y orificio de salida rojo con pus */P(-16,1,32,15,"#e8b494");P(-16,1,32,1,"#c88a6a");P(-16,2,32,1,"#f4ccb0");
+    L(-14,13,1,3,"#c8a080",4);L(-14,13,1,3,"#f4f4f0",2);P(-9,7,5,4,nuc);for(let i=0;i<3;i++)P(-9+i*2,7,1,4,tint(nuc,-.25));E(2,2,7,3,"#e05a5a");E(2,2,4,2,"#f2d27a");P(1,1,2,1,"#fff2b0");
+    L(2,1,7,-9,"#8a8fa0",4);L(2,1,7,-9,base,2);L(7,-9,2,-14,"#8a8fa0",4);L(7,-9,2,-14,base,2);P(0,-16,4,3,"#3a8ac8");eyes(9,-6,{d:3.4,on:"#e8b494"})}break;
+   case"tableta":{E(0,4,13,7,tint(base,-.4));P(-13,0,26,4,tint(base,-.3));E(0,0,13,7,base);E(-1,-1,12,6,tint(base,.08));L(-9,0,9,0,tint(base,-.3));P(-8,-4,5,1,"#ffffff");eyes(-4,0,{d:5,on:base})}break;
+   case"ampolla":{E(0,6,7,8,tint(base,-.4));E(0,6,6,7,"#eaf6fb");P(-6,4,12,7,base);E(0,10,6,4,base);P(-2,-5,4,4,"#eaf6fb");P(-1,-8,2,3,"#d8eef6");P(-3,-8,6,1,"#e0303a");E(0,-12,3,4,"#eaf6fb");P(-4,1,2,9,"#ffffff");eyes(5,0,{on:base,m:0})}break;
+   case"vial":{P(-7,-7,14,21,tint(base,-.4));P(-6,-6,12,19,"#eaf6fb");P(-6,3,12,10,base);P(-6,-3,12,6,"#f4f4f0");P(-4,-2,8,1,nuc);P(-4,0,5,1,nuc);P(-3,-10,6,4,"#d8dce6");P(-6,-15,12,5,nuc);P(-6,-15,12,1,tint(nuc,.35));P(-5,-5,2,17,"#ffffff");eyes(6,0,{on:base,m:0})}break;
+   case"jeringa":{P(-10,-5,19,10,"#8a8fa0");P(-9,-4,17,8,"#eaf6fb");P(-3,-4,11,8,base);for(let i=0;i<5;i++)P(-8+i*4,-4,1,3,"#5a5f70");P(-14,-1,4,2,"#8a8fa0");P(-16,-5,2,10,"#5a5f70");P(9,-2,3,4,"#c8ccd8");L(12,0,16,0,"#8a8fa0");P(-9,-4,17,1,"#ffffff");eyes(-1,2,{on:base,m:0})}break;
+   case"bolsa":{P(-9,-12,18,23,tint(base,-.35));P(-8,-11,16,21,"#eef8ff");P(-8,-1,16,10,base);E(0,9,8,3,base);P(-2,-15,4,3,"#c8ccd8");P(-1,11,2,4,"#c8ccd8");P(0,14,1,2,"#8a8fa0");P(-6,-9,10,5,"#f4f4f0");P(-5,-8,7,1,nuc);P(-5,-6,5,1,nuc);P(-7,-10,2,17,"#ffffff");eyes(2,0,{on:base,m:0})}break;
+   case"salero":{P(-8,-6,16,20,"#8a8fa0");P(-7,-5,14,18,"#eef4f8");P(-7,3,14,10,"#ffffff");for(let i=0;i<10;i++)P(-6+(i*5)%12,4+((i*3)%8),1,1,"#c8ccd8");P(-8,-11,16,5,"#a8b0c0");P(-8,-11,16,1,"#e0e4ec");for(const a of[-4,0,4])P(a,-10,1,1,"#4a4f5a");
+    P(-3,-14+fr,1,1,"#ffffff");P(2,-15+fr,1,1,"#ffffff");P(0,-13-fr,1,1,"#ffffff");P(-6,-4,2,16,"#ffffff");eyes(-2,0,{on:"#eef4f8"})}break;
+   case"lata":{P(-9,-11,18,24,"#5a5f70");P(-8,-10,16,22,"#c8ccd8");P(-8,-5,16,12,base);P(-8,-10,16,2,"#e8ecf2");P(-8,10,16,2,"#8a8fa0");E(0,-11,8,2,"#e8ecf2");E(0,-11,6,1,"#a8b0c0");P(-7,-5,2,12,tint(base,.3));
+    P(3,0,1,5,nuc);P(3,0,3,1,nuc);P(5,0,1,3,nuc);P(3,2,3,1,nuc);eyes(-3,-3,{d:3.2,on:base})}break;
+   case"cigarro":{P(-14,3,23,6,"#8a8fa0");P(-13,4,21,4,"#f4f4f0");P(-13,4,7,4,"#e0a050");P(-13,4,7,1,"#f0c070");P(8,4,2,4,"#e0303a");P(9,5,1,2,"#ffd040");
+    for(let i=0;i<3;i++){const yy=-1-i*4-fr,xx=9+Math.round(Math.sin(i*1.3+fr)*3);C(xx,yy,1+i,"#9aa0ae");C(xx,yy,i,"#d8dce4")}eyes(1,-2,{on:"#f4f4f0",m:0})}break;
+   case"burbuja":{for(const [a,b,r] of[[-2,3,10],[9,-8,5],[-10,-9,4],[11,9,3]]){C(a,b,r,tint(base,-.35));C(a,b,r-1,base);C(a-r*.35,b-r*.4,Math.max(1,r*.3|0),"#ffffff")}eyes(2,-2,{on:base})}break;
+   case"ecg":{P(-15,-11,30,21,"#3a3f50");P(-13,-9,26,17,base);for(let i=-13;i<13;i+=4)P(i,-9,1,17,tint(base,.12));for(let j=-9;j<8;j+=4)P(-13,j,26,1,tint(base,.12));
+    const tr=[[-13,4],[-11,4],[-10,2],[-9,4],[-8,4],[-7,-5],[-6,6],[-5,4],[-3,4],[0,-7],[2,4],[4,4],[5,2],[6,4],[7,4],[8,-5],[9,6],[10,4],[12,4]];for(let i=1;i<tr.length;i++)L(tr[i-1][0],tr[i-1][1],tr[i][0],tr[i][1],nuc);
+    P(0,-8,1,1,"#ffffff");P(-4,10,8,3,"#3a3f50");P(-8,13,16,2,"#5a5f70");P(9,-10,3,1,"#f2c531");P(-12,-10,2,1,"#e0303a")}break;
+   case"cerebro":{E(0,0,13,10,tint(base,-.35));E(-1,-1,12,9,base);for(const [a,b,a2,b2] of[[-10,-3,-5,-6],[-7,2,-1,-1],[1,-7,6,-4],[3,3,9,0],[-3,6,3,7],[-11,3,-8,6]])L(a,b,a2,b2,tint(base,-.3));
+    E(6,8,5,3,tint(base,-.18));P(2,9,2,5,tint(base,-.35));P(-6,-7,4,1,tint(base,.3));C(-14,-10,2,"#8ccbe8");C(13,-11,2,"#8ccbe8");C(-13,8,1,"#8ccbe8");eyes(-2,-2,{on:base})}break;
+   case"fondo":{C(0,0,14,nuc);C(0,0,13,base);C(-3,-3,6,tint(base,.12));for(const [a,b] of[[-9,-9],[-11,4],[-5,11],[10,-8],[11,7]])L(4,0,a,b,"#a8202a",1);C(4,0,5,"#f6d890");C(4,0,4,"#fde8b0");P(1,-3,2,1,"#ffffff");
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;P(4+Math.cos(a)*5,Math.sin(a)*5,1,1,"#c84a2a")}eyes(-6,-4,{d:3.2,on:base,m:0})}break;
+   case"canal":{for(let x=-15;x<15;x+=3){if(x>-8&&x<7)continue;C(x,-6,1,"#e8c080");C(x,6,1,"#e8c080");L(x,-5,x,-1,"#c8a060");L(x,1,x,5,"#c8a060")}P(-7,-12,6,24,tint(base,-.35));P(1,-12,6,24,tint(base,-.35));P(-6,-11,4,22,base);P(2,-11,4,22,base);P(-6,-11,1,22,tint(base,.3));
+    for(let i=0;i<3;i++)C(0,-10+i*8+fr*3,1,nuc);eyes(-8,0,{d:4,on:base})}break;
+   case"glucometro":{P(-9,-13,18,26,"#3a3f50");P(-8,-12,16,24,base);P(-6,-10,12,8,"#c8e0c0");P(-5,-9,10,6,"#a8c8a0");P(-4,-8,2,4,"#1b2a1b");P(-1,-8,2,4,"#1b2a1b");P(2,-8,2,4,"#1b2a1b");
+    C(-3,7,2,"#5a5f70");C(3,7,2,"#5a5f70");P(-2,12,4,4,"#f4f4f0");P(-1,15,2,1,"#d0303a");eyes(1,0,{on:base,m:0})}break;
+   case"tubo":{P(-5,-9,10,24,"#8a8fa0");P(-4,-8,8,22,"#eaf6fb");P(-4,3,8,10,"#a8202a");P(-4,-3,8,6,"#e86a7a");E(0,13,4,2,"#a8202a");P(-6,-15,12,7,base);P(-6,-15,12,2,tint(base,.3));P(-3,-7,1,19,"#ffffff");P(-4,-6,8,1,"#f4f4f0");eyes(-1,0,{d:2.4,on:"#e86a7a",m:0})}break;
+   case"plomo":{P(-15,-5,30,10,"#4a4f5a");P(-14,-4,28,8,base);P(-14,-4,28,2,tint(base,.3));P(-15,-7,5,14,"#4a4f5a");P(10,-7,5,14,"#4a4f5a");P(-14,-6,3,12,tint(base,.1));P(11,-6,3,12,tint(base,.1));
+    for(let i=0;i<5;i++)P(-8+i*4,2,2,1,tint(base,-.25));C(3,9,2,"#8ccbe8");C(-3,12,1,"#8ccbe8");eyes(-2,0,{on:base})}break;
    case"capsula":{const top=opt.color?base:"#f8f8f8",bot=nuc;C(-7,1,7,tint(top,-.2));C(7,1,7,tint(bot,-.25));P(-7,-6,14,15,tint(top,-.2));P(3,-6,4,15,tint(bot,-.25));
     C(-7,0,6,top);P(-7,-6,10,13,top);C(7,0,6,bot);P(3,-6,4,13,bot);P(3,-6,1,14,"#22202c");P(-10,-4,6,2,"#ffffff");P(6,-4,4,1,tint(bot,.35));eyes(-3,-3,{d:3.2});if(opt.evo){P(-6,-11,2,3,"#f2c94c");P(-1,-12,2,4,"#f2c94c");P(4,-11,2,3,"#f2c94c")}}break;
    case"frasco":{P(-3,-13,7,4,"#c8ccd8");P(-4,-14,9,2,"#8a8fa0");C(0,2,10,tint(base,-.3));C(-1,1,9,"#e8f6ff");P(-9,2,18,8,base);C(-1,4,8,base);P(-9,2,18,1,lt);P(-6,-5,2,6,"#fff");eyes(0)}break;
