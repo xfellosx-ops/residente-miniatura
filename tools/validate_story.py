@@ -6,6 +6,7 @@ _ENG = (_pl.Path(__file__).parent.parent / "engine/template.html").read_text(enc
 TILES = set(_re.findall(r"^ (\w+):\{o:", _ENG, _re.M)) | {"arena"}
 BOSS_FORMS = set(_re.search(r"const BOSS_FORMS=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
 ARENA_FG = set(_re.search(r"const ARENA_FG=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
+BOSS_ACC = set(_re.search(r"const BOSS_ACC=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
 ARENA_BG = set(_re.search(r"const ARENA_BG=\[([^\]]*)\]", _ENG).group(1).replace('"', "").split(","))
 MG = set("stones river memorama algoritmo indices clasif calc".split())
 WT = set("Innato Humoral Celular Complemento Inmunocomplejo Molecular".split()) | set(d.get("enemyTypes") or {})
@@ -101,6 +102,7 @@ for z in d["zones"]:
         if c["trigger"].startswith("after_trainer:") and c["trigger"].split(":")[1] not in [t["id"] for t in z["trainers"]]:
             err.append((c["trigger"], "trigger"))
 if d["boss"].get("form") and d["boss"]["form"] not in BOSS_FORMS: err.append(("boss", "forma desconocida", d["boss"]["form"]))
+if d["boss"].get("accesorio") and d["boss"]["accesorio"] not in BOSS_ACC: err.append(("boss", "accesorio desconocido", d["boss"]["accesorio"]))
 _ar = d["boss"].get("arena") or {}
 if _ar.get("primer") and _ar["primer"] not in ARENA_FG: err.append(("boss.arena", "primer plano desconocido", _ar["primer"]))
 if _ar.get("fondo") and _ar["fondo"] not in ARENA_BG: err.append(("boss.arena", "fondo desconocido", _ar["fondo"]))
