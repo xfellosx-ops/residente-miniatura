@@ -3628,7 +3628,7 @@
   }
  },
  "AKN-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Trampa: la TRR no contraindica la nutrición enteral; tampoco se restringe proteína para retrasar la diálisis.",
   "referencias": [
    "KDIGO AKI 2012. Kidney Int Suppl 2012;2:1",
@@ -3637,7 +3637,11 @@
   "opciones": {
    "A": "Nutrición parenteral total desde el primer día de estancia, para cubrir el hipercatabolismo asociado a la TRRC",
    "C": "Dextrosa intravenosa sin otros nutrimentos, porque cubre las necesidades calóricas y evita la intolerancia digestiva",
-   "E": "Nutrición enteral hasta que el paciente salga de diálisis, para no interferir con la terapia continua"
+   "E": "Nutrición enteral hasta que el paciente salga de diálisis, para no interferir con la terapia continua",
+   "B": "Nutrición parenteral complementaria desde el día 3 para alcanzar el 100% de la meta calórica"
+  },
+  "explicaciones": {
+   "B": "La parenteral complementaria temprana para cubrir el 100% de la meta no mejora desenlaces; se prefiere enteral temprana y progresiva."
   }
  },
  "AKN-2": {
@@ -3804,14 +3808,16 @@
   }
  },
  "PK2-4": {
-  "motivo": "La perla repetía la explicación. A (meta 160/100 que «protege contra los quistes») era absurdo; se reescribe plausible. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. A (meta 160/100 que «protege contra los quistes») era absurdo; se reescribe plausible. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "Cifra HALT-PKD: meta estricta 95–110/60–75 mmHg entre 15 y 49 años con TFGe >60.",
   "opciones": {
    "A": "Betabloqueador con meta <140/90 mmHg, porque al bajar la frecuencia cardiaca frena el crecimiento de los quistes",
-   "B": "Diuréticos tiazídicos en monoterapia, con meta menor de 150/90 mmHg, sin bloqueo del sistema renina-angiotensina-aldosterona ni vigilancia del sodio"
+   "B": "Diuréticos tiazídicos en monoterapia, con meta menor de 150/90 mmHg, sin bloqueo del sistema renina-angiotensina-aldosterona ni vigilancia del sodio",
+   "D": "Calcioantagonista dihidropiridínico con meta <130/80, por su mayor potencia y menor riesgo de hiperpotasemia en ERPAD"
   },
   "explicaciones": {
-   "A": "Los betabloqueadores no son de primera línea ni frenan los quistes; HALT-PKD usó bloqueo del SRAA con meta 110/75."
+   "A": "Los betabloqueadores no son de primera línea ni frenan los quistes; HALT-PKD usó bloqueo del SRAA con meta 110/75.",
+   "D": "En ERPAD con TFGe >60 el bloqueo del SRAA con meta estricta (HALT-PKD) es el de elección; el calcioantagonista no es primera línea."
   }
  },
  "BAR-1": {
@@ -7174,10 +7180,14 @@
   }
  },
  "CSP-3": {
-  "motivo": "La perla decía corregir K y Ca solo con Mg normal; se reponen a la vez. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla decía corregir K y Ca solo con Mg normal; se reponen a la vez. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "perla": "HipoMg: FEMg >2% = pérdida renal (cisplatino); <2% = digestiva. Refractaria → Mg IV y, a la vez, K y Ca: sin Mg no se corrigen.",
   "opciones": {
-   "E": "Debe suspenderse el tratamiento oncológico y no corregir el magnesio, porque la hipomagnesemia es irreversible"
+   "E": "Debe suspenderse el tratamiento oncológico y no corregir el magnesio, porque la hipomagnesemia es irreversible",
+   "A": "Pseudohipomagnesemia por hipoalbuminemia; corregir la albúmina sérica y continuar el magnesio oral a dosis más altas"
+  },
+  "explicaciones": {
+   "A": "La hipoalbuminemia afecta poco al magnesio total y no explica 1.0 mg/dL; con QT prolongado, calambres y diarrea por la vía oral, se repone por vía IV."
   }
  },
  "IGA-2": {
@@ -7199,13 +7209,17 @@
  },
  "PRT-3": {
   "perla": "Cilindros de mieloma: bortezomib más dexametasona sin demora; CLL >1500 mg/L hace muy probable el diagnóstico; con <500 mg/L, biopsia.",
-  "motivo": "Perla revisada (nov 2026): Dice que CLL >500 mg/L permite omitir la biopsia. Según el IMWG, solo CLL >1500 mg/L hace muy probable la nefropatía por cilindros; con <500 se biopsia. Contrad Fuente: Dimopoulos MA et al. IMWG, J Clin Oncol 2016 (insuficiencia renal en mieloma); CCN 7.ª ed., capítulo de discrasias de células plasmáticas Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Perla revisada (nov 2026): Dice que CLL >500 mg/L permite omitir la biopsia. Según el IMWG, solo CLL >1500 mg/L hace muy probable la nefropatía por cilindros; con <500 se biopsia. Contrad Fuente: Dimopoulos MA et al. IMWG, J Clin Oncol 2016 (insuficiencia renal en mieloma); CCN 7.ª ed., capítulo de discrasias de células plasmáticas Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "referencias": [
    "Comprehensive Clinical Nephrology (nefropatía por cilindros)"
   ],
   "opciones": {
    "E": "Suspender nefrotóxicos y observar la evolución de la creatinina durante varias semanas, sin quimioterapia",
-   "B": "Nefropatía por cilindros: iniciar bortezomib y dexametasona sin demora, con hidratación y sin nefrotóxicos, sin esperar la biopsia"
+   "B": "Nefropatía por cilindros: iniciar bortezomib y dexametasona sin demora, con hidratación y sin nefrotóxicos, sin esperar la biopsia",
+   "D": "Recambio plasmático diario como tratamiento inicial y diferir la quimioterapia hasta tener la biopsia"
+  },
+  "explicaciones": {
+   "D": "El recambio plasmático no ha demostrado beneficio consistente en la nefropatía por cilindros; lo que define la recuperación es la quimioterapia sin demora."
   }
  },
  "DP-2": {
@@ -7279,7 +7293,17 @@
  },
  "PK2-5": {
   "perla": "Quiste infectado: FQ o TMP-SMX 4–6 semanas ± drenaje. Donante <40 años en riesgo: RM con <5 quistes excluye; si no, genética.",
-  "motivo": "Perla revisada (nov 2026): La 'regla práctica ≤1 quiste por riñón' para el donante emparentado no es un criterio validado. En <40 años la RM con <5 quistes en total excluye ERPAD; si es d Fuente: Pei Y et al., estudio TRISP (criterios de exclusión por RM); KDIGO ADPKD 2025"
+  "motivo": "Perla revisada (nov 2026): La 'regla práctica ≤1 quiste por riñón' para el donante emparentado no es un criterio validado. En <40 años la RM con <5 quistes en total excluye ERPAD; si es d Fuente: Pei Y et al., estudio TRISP (criterios de exclusión por RM); KDIGO ADPKD 2025 Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "opciones": {
+   "A": "Cefalosporina de tercera generación IV por 10 días; el hermano puede donar si el ultrasonido no muestra quistes",
+   "B": "Aminoglucósido IV durante 2 semanas; el hermano puede donar si su creatinina y su examen de orina son normales",
+   "C": "Carbapenémico IV por 7 días y sin drenaje; el hermano se estudiará si llega a desarrollar hipertensión"
+  },
+  "explicaciones": {
+   "A": "Las cefalosporinas penetran mal en el quiste; y antes de los 40 años un ultrasonido sin quistes no excluye ERPAD: se requiere RM o genética.",
+   "B": "Los aminoglucósidos penetran mal en el quiste; una creatinina y un EGO normales no descartan ERPAD en el donante emparentado.",
+   "C": "Un quiste infectado con gas requiere antibiótico lipofílico por semanas y drenaje si no responde; el donante en riesgo se estudia antes de donar."
+  }
  },
  "SNP-4": {
   "perla": "SNCR en niños: sin remisión completa a 4 semanas de prednisona. Biopsia y panel genético; sin variante, ICN más IECA o ARA II.",
@@ -7488,9 +7512,13 @@
    "Comprehensive Clinical Nephrology (cap. Embarazo)"
   ],
   "opciones": {
-   "C": "Debe evitar de manera permanente un nuevo embarazo, porque el riesgo de recurrencia de la preeclampsia es prohibitivo en ella"
+   "C": "Debe evitar de manera permanente un nuevo embarazo, porque el riesgo de recurrencia de la preeclampsia es prohibitivo en ella",
+   "E": "La preeclampsia previa obliga a iniciar un IECA desde ahora y a mantenerlo durante el nuevo embarazo para proteger el riñón"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "E": "Los IECA son teratógenos y deben suspenderse antes de concebir; la prevención en otro embarazo es aspirina en dosis bajas, y el seguimiento cardiovascular y renal es a largo plazo."
+  }
  },
  "ACB-1": {
   "referencias": [
@@ -7577,9 +7605,13 @@
   ],
   "opciones": {
    "B": "Equivale a un cross-match CDC positivo para células T: riesgo de rechazo hiperagudo que contraindica el donante",
-   "A": "Riesgo alto por DSA clase I y II con FCXM positivo, aunque el CDC sea negativo: procede con desensibilización o con donación cruzada"
+   "A": "Riesgo alto por DSA clase I y II con FCXM positivo, aunque el CDC sea negativo: procede con desensibilización o con donación cruzada",
+   "E": "Riesgo inmunológico intermedio: basta la inducción con basiliximab y trasplantar sin desensibilizar"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "E": "Con FCXM positivo y DSA de clase I y II el riesgo es alto, no intermedio: la inducción con basiliximab no basta y se requiere desensibilización o donación cruzada."
+  }
  },
  "TCMR-1": {
   "referencias": [
@@ -7636,12 +7668,13 @@
    "KDIGO 2009 Transplant Recipient Guideline. Am J Transplant 2009;9(S3)"
   ],
   "explicaciones": {
-   "A": "La viremia por BK >10,000 copias/mL define nefropatía por BK presuntiva (>1000 sostenida >2 semanas: probable; consenso 2024) y debe llevar a reducir la inmunosupresión antes de que se establezca el daño tubulointersticial. El tamizaje recomendado en el postrasplante es mensual hasta el mes 9, después cada 3 meses hasta los 2 años, y ante elevación inexplicada de creatinina o tras tratar un rechazo. Se reduce primero el antimetabolito (≈50% del MMF) o el CNI (25–50%) y se repite la PCR cada 2–4 semanas; si hay disfunción o viremia persistente se realiza biopsia (inmunotinción SV40) para confirmar BKVAN y descartar rechazo concomitante."
+   "A": "La viremia por BK >10,000 copias/mL define nefropatía por BK presuntiva (>1000 sostenida >2 semanas: probable; consenso 2024) y debe llevar a reducir la inmunosupresión antes de que se establezca el daño tubulointersticial. El tamizaje recomendado en el postrasplante es mensual hasta el mes 9, después cada 3 meses hasta los 2 años, y ante elevación inexplicada de creatinina o tras tratar un rechazo. Se reduce primero el antimetabolito (≈50% del MMF) o el CNI (25–50%) y se repite la PCR cada 2–4 semanas; si hay disfunción o viremia persistente se realiza biopsia (inmunotinción SV40) para confirmar BKVAN y descartar rechazo concomitante.",
+   "B": "La leflunomida no tiene eficacia probada contra BK; el primer paso es reducir la inmunosupresión, empezando por el antimetabolito o el ICN."
   },
   "perla": "BK: PCR en plasma mensual hasta el mes 9, luego trimestral hasta 2 años; >10,000 cp/mL (presuntiva) → reducir inmunosupresión.",
-  "motivo": "Consenso BK 2024: tamizaje mensual hasta el mes 9 y trimestral hasta 2 años; >10,000 copias/mL es nefropatía presuntiva. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Consenso BK 2024: tamizaje mensual hasta el mes 9 y trimestral hasta 2 años; >10,000 copias/mL es nefropatía presuntiva. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "B": "No hacer nada porque la creatinina es normal, y repetir la carga viral cuando aparezca disfunción del injerto renal",
+   "B": "Cambiar el micofenolato por leflunomida sin reducir el tacrolimus, por su actividad antiviral directa contra el virus BK",
    "D": "Iniciar cidofovir ahora, porque la viremia de 18,000 copias/mL exige tratamiento antiviral específico y urgente"
   }
  },
@@ -8178,9 +8211,15 @@
    "Comprehensive Clinical Nephrology, 7.ª ed. (enfermedad de Fabry)"
   ],
   "opciones": {
-   "B": "Prednisona a dosis baja como tratamiento, para controlar la inflamación y el dolor neuropático de la enfermedad"
+   "B": "Prednisona a dosis baja como tratamiento, para controlar la inflamación y el dolor neuropático de la enfermedad",
+   "A": "Migalastat oral combinado con agalsidasa beta, para sumar el efecto de la chaperona al de la enzima recombinante",
+   "E": "Eliglustat oral como terapia de reducción de sustrato, aprobada en la enfermedad de Fabry con afectación renal"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "A": "Migalastat y agalsidasa no se combinan: se usa uno u otro según la variante y la TFGe.",
+   "E": "Eliglustat es terapia de reducción de sustrato aprobada para Gaucher, no para Fabry."
+  }
  },
  "FAN-1": {
   "referencias": [
@@ -8273,16 +8312,26 @@
  "DAT-3": {
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (inmunosupresión en trasplante renal)"
-  ]
+  ],
+  "opciones": {
+   "A": "Iniciar eculizumab y mantener el tacrolimus en su valle actual, porque el cuadro corresponde a un SHU atípico de base"
+  },
+  "explicaciones": {
+   "A": "El complemento normal y el contexto apuntan a TMA por tacrolimus, no a SHU atípico; mantener el valle alto perpetúa la lesión."
+  },
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo."
  },
  "VHT-3": {
   "referencias": [
    "Comprehensive Clinical Nephrology (trasplante renal)"
   ],
   "opciones": {
-   "A": "Trasplantar sin tratamiento, porque la prueba cutánea de 16 mm no indica infección latente en este caso"
+   "A": "Trasplantar y diferir el tratamiento de la infección latente hasta 6 meses después, al bajar la inmunosupresión"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "explicaciones": {
+   "A": "La reactivación de TB es más frecuente en los primeros meses postrasplante; la infección latente debe tratarse desde el trasplante, no diferirse."
+  }
  },
  "IST-2": {
   "referencias": [
@@ -9070,11 +9119,12 @@
   "opciones": {
    "C": "Infusión continua de calcio IV hasta normalizar el calcio de 6.6 mg/dL, como medida principal del síndrome de lisis",
    "D": "SLT clínico: calcio IV por las T picudas, insulina-glucosa y salbutamol, sin reponer la hipocalcemia, y valorar TRR precoz",
-   "E": "Síndrome de lisis tumoral de laboratorio, sin repercusión clínica; observar sin tratamiento y repetir los estudios a las 24 horas"
+   "E": "SLT de laboratorio, sin criterio clínico: hiperhidratación y rasburicasa, y repetir los electrolitos séricos en 6 horas sin otra medida"
   },
   "explicaciones": {
    "C": "Normalizar el calcio en hipocalcemia asintomática precipita fosfato de calcio; el calcio IV aquí solo se da para proteger el miocardio.",
-   "D": "Cumple SLT de laboratorio (K ≥6, P ≥4.5, Ca ≤7) y creatinina ≥1.5 × LSN: SLT clínico (Cairo-Bishop). Las T picudas son cambio ECG de hiperpotasemia: gluconato de calcio IV para estabilizar la membrana (UKKA), más insulina con glucosa y salbutamol. La hipocalcemia asintomática no se repone hasta normalizar, porque precipita fosfato de calcio; se limita el fósforo (ligadores sin calcio) y se sigue hidratando, con ECG y laboratorios cada 4–6 h. Con oliguria (0.4 mL/kg/h) y K y P altos, se avisa a nefrología y se valora TRR precoz."
+   "D": "Cumple SLT de laboratorio (K ≥6, P ≥4.5, Ca ≤7) y creatinina ≥1.5 × LSN: SLT clínico (Cairo-Bishop). Las T picudas son cambio ECG de hiperpotasemia: gluconato de calcio IV para estabilizar la membrana (UKKA), más insulina con glucosa y salbutamol. La hipocalcemia asintomática no se repone hasta normalizar, porque precipita fosfato de calcio; se limita el fósforo (ligadores sin calcio) y se sigue hidratando, con ECG y laboratorios cada 4–6 h. Con oliguria (0.4 mL/kg/h) y K y P altos, se avisa a nefrología y se valora TRR precoz.",
+   "E": "La creatinina ≥1.5 veces el LSN, la oliguria y las T picudas definen SLT clínico: hay que tratar ya la hiperpotasemia y valorar TRR, no solo hidratar y repetir."
   },
   "perla": "Lisis tumoral: no reponer la hipocalcemia asintomática. Calcio IV si el ECG muestra hiperpotasemia, o si hay tetania o arritmia.",
   "referencias": [
@@ -9082,7 +9132,7 @@
    "Comprehensive Clinical Nephrology (cap. Onconefrología)",
    "UK Kidney Association. Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults, 2023"
   ],
-  "motivo": "T picudas son cambio ECG de hiperpotasemia: calcio IV indicado (UKKA); se añade valorar TRR precoz por oliguria con K y P altos. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "T picudas son cambio ECG de hiperpotasemia: calcio IV indicado (UKKA); se añade valorar TRR precoz por oliguria con K y P altos. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo."
  },
  "DMG-3": {
   "opciones": {
@@ -10856,9 +10906,13 @@
   }
  },
  "ICI-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "A": "Iniciar diálisis crónica, porque la lesión renal por inhibidores de punto de control es irreversible"
+   "A": "Iniciar diálisis crónica, porque la lesión renal por inhibidores de punto de control es irreversible",
+   "D": "Prednisona empírica 1 mg/kg y reiniciar el inhibidor en una semana, sin biopsia renal y sin retirar el IBP oral"
+  },
+  "explicaciones": {
+   "D": "La biopsia confirma el diagnóstico y guía el reinicio; el IBP es un desencadenante frecuente de nefritis y debe retirarse."
   }
  },
  "ICI-3": {
@@ -10885,10 +10939,14 @@
   }
  },
  "OXA-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
    "B": "Tratar con analgésicos y repetir la tomografía en un año para vigilar la formación de nuevos cálculos",
-   "E": "Biopsia renal para valorar el depósito de cristales en el parénquima, antes de los estudios metabólicos"
+   "E": "Biopsia renal para valorar el depósito de cristales en el parénquima, antes de los estudios metabólicos",
+   "A": "Indicar de forma empírica dieta baja en calcio y citrato, y hacer estudios si ocurre otra recurrencia"
+  },
+  "explicaciones": {
+   "A": "Tras bypass la litiasis suele deberse a hiperoxaluria entérica: restringir el calcio la empeora. Con recurrencias, la evaluación metabólica completa va primero."
   }
  },
  "FGF-1": {
@@ -12852,9 +12910,13 @@
   }
  },
  "EMB-PE-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
   "opciones": {
-   "A": "Persistir >12 semanas con sedimento activo sugiere glomerulopatía: estudiarla, incluida biopsia"
+   "A": "Persistir >12 semanas con sedimento activo sugiere glomerulopatía: estudiarla, incluida biopsia",
+   "B": "Es proteinuria ortostática; basta confirmarla con una muestra matutina y vigilar cada 6 meses, sin biopsia"
+  },
+  "explicaciones": {
+   "B": "El sedimento activo con eritrocitos dismórficos y proteinuria de 1.2 g no se explica por proteinuria ortostática; vigilar sin biopsia retrasa el diagnóstico de una glomerulopatía."
   }
  },
  "EKD-1": {
@@ -13312,6 +13374,15 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
   "opciones": {
    "C": "Portadora ligada al X"
+  }
+ },
+ "ETI-2": {
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "opciones": {
+   "E": "Aceptar a las hermanas como donadoras si su ultrasonido renal y su TFG son normales, sin estudio genético"
+  },
+  "explicaciones": {
+   "E": "Un ultrasonido y una TFG normales no descartan portar la variante en una enfermedad tubulointersticial hereditaria; se requiere consejo genético y segregación."
   }
  }
 }
