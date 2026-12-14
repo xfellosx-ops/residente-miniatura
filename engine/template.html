@@ -847,7 +847,7 @@ const CSH={
  manguito:{c:"#4a5a9a",n:"#22283c",fix:1},bata:{c:"#f6f6f2",n:"#5a6a8a",fix:1},dializador:{c:"#e8f6ff",n:"#c83a3a",fix:1},cateter:{c:"#f4f4f0",n:"#c8b88a",fix:1},
  tableta:{c:"#f4f0e6",n:"#8a8270",fix:1},ampolla:{c:"#f2d27a",n:"#a87a1a",fix:1},vial:{c:"#9ad0e8",n:"#3a5ac8",fix:1},jeringa:{c:"#f0e6a0",n:"#8a7a2a",fix:1},bolsa:{c:"#bfe6c8",n:"#2a6a3a",fix:1},
  salero:{c:"#eef4f8",n:"#5a5f70",fix:1},lata:{c:"#f08a3c",n:"#8a3a0a",fix:1},cigarro:{c:"#f4f4f0",n:"#e0303a",fix:1},burbuja:{c:"#c8ecf8",n:"#3a8ac8",fix:1},ecg:{c:"#0e2a1e",n:"#7af08a",fix:1},
- cerebro:{c:"#f0a8b8",n:"#8a3a4e",fix:1},fondo:{c:"#e8743a",n:"#7a2a1a",fix:1},canal:{c:"#7ab8e8",n:"#1f4a8a",fix:1},glucometro:{c:"#a8b8d8",n:"#3a4a7a",fix:1},tubo:{c:"#a87ae0",n:"#4a2a8a",fix:1},rinon:{c:"#c85a5a",n:"#fff2c8",fix:1},hidro:{c:"#c85a5a",n:"#bfe4f4",fix:1},pulmon:{c:"#f0a0b0",n:"#8a3a4e",fix:1},higado:{c:"#b8603a",n:"#f2d27a",fix:1},plomo:{c:"#8a90a0",n:"#3a3f50",fix:1}};
+ cerebro:{c:"#f0a8b8",n:"#8a3a4e",fix:1},fondo:{c:"#e8743a",n:"#7a2a1a",fix:1},canal:{c:"#7ab8e8",n:"#1f4a8a",fix:1},glucometro:{c:"#a8b8d8",n:"#3a4a7a",fix:1},tubo:{c:"#a87ae0",n:"#4a2a8a",fix:1},rinon:{c:"#c85a5a",n:"#fff2c8",fix:1},hidro:{c:"#c85a5a",n:"#bfe4f4",fix:1},pulmon:{c:"#f0a0b0",n:"#8a3a4e",fix:1},higado:{c:"#b8603a",n:"#f2d27a",fix:1},musculo:{c:"#d86a6a",n:"#8a2a3a",fix:1},lps:{c:"#f2d27a",n:"#8a6a1a",fix:1},plomo:{c:"#8a90a0",n:"#3a3f50",fix:1}};
 /* familia de enemigo por palabras clave del nombre (con \b para no confundir «Bl-anca» o «Cig-arro») y, si nada coincide, por tipo */
 const FOE_RULES=[
  /* objetos concretos: la criatura se parece a lo que nombra (manguito con pera y manómetro, dializador, bolsa, ampolla…) */
@@ -856,7 +856,7 @@ const FOE_RULES=[
  [/f[aá]rmaco libre/i,"ampolla"],[/ibuprofeno|tiazida|esteroide|metabolito activo|\bdosis\b/i,"tableta"],[/contraste/i,"jeringa"],
  [/\bsal\b/i,"salero"],[/aditivo/i,"lata"],[/humo|cigarr/i,"cigarro"],[/embolia a[eé]rea|\bgas\b/i,"burbuja"],[/onda t\b/i,"ecg"],
  [/edema cerebral/i,"cerebro"],[/papiledema/i,"fondo"],[/acuaporina|\benac\b|poro peque/i,"canal"],[/hipoglucemia|diabetes/i,"glucometro"],[/seudohiper/i,"tubo"],[/plomo/i,"plomo"],
- [/microhematuria/i,"eritro"],[/hidronefrosis/i,"hidro"],[/ri[ñn][oó]n de 2/i,"rinon"],[/disnea|hipercapnia|apnea/i,"pulmon"],[/h[ií]gado|hellp/i,"higado"],
+ [/microhematuria/i,"eritro"],[/calambre/i,"musculo"],[/endotoxina|\blps\b/i,"lps"],[/hidronefrosis/i,"hidro"],[/ri[ñn][oó]n de 2/i,"rinon"],[/disnea|hipercapnia|apnea/i,"pulmon"],[/h[ií]gado|hellp/i,"higado"],
  /* «Vómito» no es un mito: \b ve la «ó» como separador, por eso se exige que «mito» empiece palabra */
  [/(?:^|[\s(«"])(mitos?)\b|folleto|creencia|leyenda/i,"pergamino"],[/hemoptisis|sangrado|hemorragia/i,"gotaRoja"],[/artefacto|engrane|m[aá]quina/i,"engrane"],
  [/tacrolimus|ciclosporina|sirolimus|everolimus|calcineurina/i,"macrolido"],[/granuloma/i,"granuloma"],
@@ -1012,7 +1012,11 @@ function drawCreature(x,y,shape,t,opt){opt=opt||{};/* sin tcol/ally/color = lám
    case"enzima":{C(0,0,12,dk);C(-1,-1,11,base);const g=cx.globalCompositeOperation;cx.globalCompositeOperation="destination-out";const o=fr?3:5;for(let x=0;x<14;x++){const h=Math.round(x*o/10);P(x,-h,1,h*2+1,"#000")}cx.globalCompositeOperation=g;
     for(let i=0;i<4;i++){C(7+i*4,0,2,i?nuc:lt)}C(-5,-6,2,lt);eyes(-5,-3)}break;
    /* citocina (IL, IFN, BAFF, HIF): haz de cuatro hélices con estallido alrededor */
-   case"citocina":{for(let i=0;i<8;i++){const a=i*Math.PI/4+fr*.2;L(Math.cos(a)*11,Math.sin(a)*11,Math.cos(a)*15,Math.sin(a)*15,nuc,2)}for(let i=0;i<4;i++){const x=-7+i*5;E(x,0,3,10,dk);E(x,-1,2,9,i%2?base:tint(base,.15));for(let y=-8;y<9;y+=3)P(x-2,y,4,1,tint(base,-.25))}C(-6,-7,1,"#ffffff");eyes(-2,0)}break;
+   case"citocina":{/* citocina: haz de cuatro hélices (cintas en espiral) unidas por asas, que se une a su receptor y suelta ondas de señal */
+    for(let k=0;k<2;k++){const r=12+k*3+fr;for(let a=-.7;a<.7;a+=.12){P(Math.cos(a)*r,-2+Math.sin(a)*r,1,1,tint(nuc,.2*k));P(-Math.cos(a)*r,-2+Math.sin(a)*r,1,1,tint(nuc,.2*k))}}
+    const hx=(x,y0,y1,c)=>{E(x,(y0+y1)/2,3,(y1-y0)/2,tint(c,-.35));E(x,(y0+y1)/2-.5,2,(y1-y0)/2-1,c);for(let y=y0+2;y<y1-2;y+=3)L(x-2,y,x+2,y+2,tint(c,-.28));P(x-1,y0+2,1,3,tint(c,.4))};
+    L(-6,-10,-2,-13,dk,2);L(2,-13,6,-10,dk,2);L(-2,10,2,10,dk,2);hx(-9,-11,10,base);hx(-3,-13,11,tint(base,.1));hx(3,-13,11,base);hx(9,-11,10,tint(base,.1));
+    P(-11,12,22,2,"#5a5f70");P(-13,14,26,2,tint("#5a5f70",.25));eyes(-3,0,{d:3,on:base})}break;
    /* señal (hormona, citocina, anafilatoxina): sobre con sello */
    case"senal":{P(-12,-7,24,17,tint(base,-.3));P(-11,-6,22,15,base);L(-11,-6,0,3,tint(base,-.35));L(11,-6,0,3,tint(base,-.35));C(0,4,3,nuc);C(0,4,2,tint(nuc,.25));P(-14+fr,-3,2,1,lt);P(12-fr,0,2,1,lt);eyes(-2)}break;
    /* toxina: gota */
@@ -1069,6 +1073,10 @@ function drawCreature(x,y,shape,t,opt){opt=opt||{};/* sin tcol/ally/color = lám
    case"vaso":{C(0,0,12,dk);C(0,0,11,base);ring2(X,Y,11*k,k,tint(base,.25));for(let i=0;i<9;i++){const a=.2+i*.62;P(Math.cos(a)*9,Math.sin(a)*9,2,1,nuc)}C(4,4,5,"#f2d8e0");C(4,4,3,"#d84a40");eyes(-6,-3,{d:3.2,m:0})}break;
    /* cápsula acostada (horizontal): tapa clara a la izquierda con la cara y cuerpo de color */
    /* ===== objetos concretos ===== */
+   case"musculo":{/* calambre: vientre muscular fusiforme y estriado, contraído (abultado) entre dos tendones */for(let x=-11;x<=11;x++){const h=Math.max(2,Math.round(10*Math.pow(Math.cos(x/12*Math.PI/2),.7)+(fr&&Math.abs(x)<5?1:0)));P(x,-h,1,h*2,dk);if(Math.abs(x)<11)P(x,-h+1,1,h*2-2,(x+20)%2?base:tint(base,-.14))}
+    for(const y of[-4,1,5])L(-9,y,9,y,tint(base,-.3));P(-5,-7,6,1,tint(base,.35));L(-16,0,-11,0,"#f4e8d8",3);L(11,0,16,0,"#f4e8d8",3);for(const [a,b] of[[-6,-14],[0,-15],[6,-14]])L(a,b,a+(a>0?1:a<0?-1:0),b+3,"#f2c531",1);eyes(-3,0,{on:base})}break;
+   case"lps":{/* endotoxina (LPS): lípido A anclado y la cadena de azúcares del antígeno O que se agita */for(let i=0;i<6;i++){const y=-14+i*3,x=Math.round(Math.sin(i*.9+fr)*2);E(x,y,2,1,i%2?tint(base,.15):base);P(x,y+1,1,2,tint(base,-.3))}
+    E(0,4,9,4,tint(base,-.35));E(0,3,8,3,base);for(let i=0;i<6;i++){const x=-7+i*3;L(x,6,x+(i%2?1:-1),15,"#8a6a1a",1)}eyes(-1,0,{d:3,on:base})}break;
    case"rinon":case"hidro":{/* riñón en frijol: hilio a la derecha; quistes (poliquistosis) o pelvis dilatada (hidronefrosis) según su paleta */E(-1,0,11,14,tint(base,-.35));E(-2,0,10,13,base);E(-5,-6,3,4,tint(base,.3));{const g=cx.globalCompositeOperation;cx.globalCompositeOperation="destination-out";E(10,1,5,6,"#000");cx.globalCompositeOperation=g}
     if(shape==="hidro"){/* pelvis y cálices dilatados llenos de orina */E(3,1,6,7,tint(nuc,-.3));E(3,1,5,6,nuc);for(const [a,b] of[[-3,-7],[-5,0],[-3,7]]){L(a,b,2,1,tint(nuc,-.3),3);C(a,b,2,nuc)}P(1,-3,2,2,"#ffffff")}
     else for(const [a,b,r] of[[-6,4,3],[1,-8,2],[-2,8,2],[3,6,2],[-8,-3,2]]){C(a,b,r,tint(nuc,-.25));C(a-.5,b-.5,Math.max(1,r-1),nuc)}E(7,1,3,4,"#f4e0a0");P(8,5,2,10,"#f4e0a0");P(8,5,1,10,"#d8b860");eyes(-3,-1,{on:base})}break;
