@@ -4006,6 +4006,8 @@ function prbDe(q){if(!q||q.vf)return null;if(typeof q.prueba==="string")return q
  const sub=nrm((q.subtema||"")+" | "+(q.tema||"")),enu=nrm((q.caso||"")+" "+(q.enunciado||"")),cor=nrm((q.opciones||{})[q.clave]||"");
  const has=(k,t)=>new RegExp("(^|[^a-z0-9])"+nrm(k).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+"($|[^a-z0-9])").test(t);let best=null,bs=1;
  for(const p of Object.values(prbCat())){const C=p.claves||[];if((p.no||[]).some(k=>has(k,sub)||has(k,enu)||has(k,cor)))continue;
+  /* que la prueba sea el tema de la pregunta: subtema explícito de la prueba, o la clave en la respuesta correcta, o en subtema y caso a la vez */
+  const sS=(p.subtemas||[]).some(k=>has(k,sub)),cC=C.some(k=>has(k,cor)),cS=C.some(k=>has(k,sub)),cE=C.some(k=>has(k,enu));if(!(sS||cC||(cE&&(cS||p.enunciado))))continue;
   const s=(p.subtemas||[]).filter(k=>has(k,sub)).length*4+C.filter(k=>has(k,sub)).length*3+C.filter(k=>has(k,cor)).length*3+(p.enunciado&&C.some(k=>has(k,enu))?2:0);if(s>bs){bs=s;best=p}}return best}
 function prueba(id,done){const P=prbCat()[id];if(!P){done&&done();return}const pk=KEYA,pnv=KEYNAV;const d=document.createElement("div");d.className="modal prb";
  d.innerHTML='<div class="box"><div class="who">🔬 PRUEBA DIAGNÓSTICA</div><b>'+esc(P.nombre)+'</b><div class="small"><b>Qué mide:</b> '+esc(P.mide)+'</div><div class="small"><b>Por qué es diagnóstica:</b> '+esc(P.porque)+'</div>'+
