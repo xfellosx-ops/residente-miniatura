@@ -54,7 +54,7 @@ const path=require('path');const {chromium}=require('playwright');
    const d=await rend(R+.6,()=>{MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})});
    out.mus[name]={lo:+(1-hi(d,500)).toFixed(2),seg:+sec.toFixed(1),rms:+db(rms(d,0,Math.floor(R*SR))).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),once:!!tr.once}}
   for(const k of ['ok','bad','small','lvlup','win','master','hit','step','bump','enc','chal','door','locked','travel','roar','heal','faint','item','tick','conf'])
-   {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
+   {OKR=0;const d=await rend(k==='master'?2.2:1.5,()=>sfx[k]());const [a,b]=act(d);const c=clicks(d);out.fx[k]={h500:+hi(d,500).toFixed(2),rms:+db(st100(d)).toFixed(1),pico:+db(peak(d)).toFixed(1),hi:+hi(d).toFixed(2),clics:c.n,salto:+c.mx.toFixed(3)}}
   {const d=await rend(1.2,()=>sting(.31,MG));const c=clicks(d),[a,b]=act(d);const W=441,pk=peak(d);let e=a;for(let o=a;o+W<=b;o+=W){if(rms(d,o,o+W)>pk*Math.pow(10,-24/20))e=o+W}
    /* rms durante el remate seco (STINGD); fin = último tramo de 10 ms a menos de 24 dB del pico (sin contar la cola del eco) */
    out.fx.sting={rms:+db(rms(d,a,a+Math.floor(STINGD*SR))).toFixed(1),pico:+db(pk).toFixed(1),clics:c.n,fin:+((e-a)/SR).toFixed(2)};out.stingd=STINGD}
@@ -88,6 +88,7 @@ const path=require('path');const {chromium}=require('playwright');
  const gm=['title','walk','walk2','walk3','walk4','walk5','walk6','walk7','walk8','walk9','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
  T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
+ T(M.fx.roar.h500>=.5&&M.fx.hit.h500>=.5,'golpe/rugido sin presencia en la bocina (>500 Hz): '+M.fx.hit.h500+' / '+M.fx.roar.h500);
  T(M.fx.roar.hi>=.4&&M.fx.step.hi>=.2,'roar/step sin agudos para la bocina: '+M.fx.roar.hi+' / '+M.fx.step.hi);
  for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
  T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3&&M.alarma.f3<M.alarma.f4,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3,M.alarma.f4]);T(!M.alarma.clics,'clics en la alarma');
