@@ -15,7 +15,7 @@ const path=require('path');const {chromium}=require('playwright');
  await p.evaluate(()=>startWild());await p.waitForTimeout(100);if(await mus()!=='wild')fail('sin música de combate');
  /* identidad de región en combate: el tono y la variante de la región llegan a wild */
  {const r=await p.evaluate(()=>{const ro=regionOf;regionOf=()=>({id:9,musica:{pista:'walk',tp:3,lead:'p12',ritmo:'marcha'}});combatMusic('wild');const o={tp:MUS.tp,lead:MUS.tr.ch[0].w,bat:MUS.tr.ch.find(c=>c.d).s,bl:MUS.tr.ch.find(c=>c.d).p.len,orig:TR.wild.ch[0].w};regionOf=ro;music('wild');return o});
-  if(r.tp!==3||r.lead!=='p12'||r.bat!==await p.evaluate(()=>RITMOS.marcha)||r.orig==='p12'||r.bl!==256)fail('el combate no toma la identidad de la región: '+JSON.stringify(r))}
+  if(r.tp!==3||r.lead!=='p12'||r.bat!==await p.evaluate(()=>RITMOS.marcha)||r.orig==='p12'||r.bl<256)fail('el combate no toma la identidad de la región: '+JSON.stringify(r))}
  await p.evaluate(()=>sfx.power('player','Alquilante'));
  await p.click('#bMenu');if(!(await p.$('#hY')))fail('sin opción de inicio en combate');await p.click('#hY');await p.waitForTimeout(100);
  if((await p.evaluate(()=>MODE))!=='title'||(await mus())!=='title')fail('no volvió al título desde combate');
@@ -68,7 +68,7 @@ const path=require('path');const {chromium}=require('playwright');
   /* repetición: compases distintos de la melodía y largo de la batería */
   out.rep={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const c=t.ch[0],bars=[];for(let s=0;s<c.p.len;s+=16)bars.push(JSON.stringify(Array.from({length:16},(_,i)=>c.p.at[s+i]||0)));const d=t.ch.find(c=>c.d);out.rep[k]={mel:new Set(bars).size,de:bars.length,bat:d?d.p.len:0,cm:t.ch.some(c=>c.cm)}}
   /* material distinto en 4 vueltas (con la variación por vuelta): compases únicos × duración del compás */
-  out.distinto={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const cb=!!COMBAT[k],u=new Set();for(let b=0;b<64;b++)u.add(JSON.stringify(t.ch.map(c=>Array.from({length:16},(_,i)=>musEv(t,c,b*16+i,cb)||0))));out.distinto[k]=+(u.size*16*60/t.bpm/4).toFixed(1)}
+  out.distinto={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const cb=!!COMBAT[k],u=new Set();for(let b=0;b<4*t.len/16;b++)u.add(JSON.stringify(t.ch.map(c=>Array.from({length:16},(_,i)=>musEv(t,c,b*16+i,cb)||0))));out.distinto[k]=+(u.size*16*60/t.bpm/4).toFixed(1)}
   out.timbre={env:new Set(Object.values(TR).map(t=>JSON.stringify(t.ch[0].env||ENV0))).size,leads:new Set(Object.values(TR).map(t=>t.ch[0].w)).size,pan:TR.walk.ch.find(c=>c.arp).pan,iv:/Ab4/.test(TR.title.ch[2].s),vv:/F#5/.test(TR.puzzle.ch[2].s)};
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
@@ -83,7 +83,7 @@ const path=require('path');const {chromium}=require('playwright');
   {const a0=ALM.on;ALM.on=0;const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=a0}return out});
  const T=(c,m)=>{if(!c)fail(m)};const COMB=['wild','trainer','boss','boss2','boss3'];
  for(const k of ['title','walk','walk2','walk3','walk4','walk5','walk6','walk7','walk8','walk9','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
- for(const k of ['wild','trainer','boss','boss2','boss3'])T(M.mus[k]&&M.mus[k].seg>=22,'combate corto: '+k+' '+(M.mus[k]&&M.mus[k].seg)+' s');
+ for(const k of ['wild','trainer','boss','boss2','boss3'])T(M.mus[k]&&M.mus[k].seg>=(k==='boss3'?30:22),'combate corto: '+k+' '+(M.mus[k]&&M.mus[k].seg)+' s');
  T(M.boss2dif,'la fase 2 del jefe no tiene material propio');
  const gm=['title','walk','walk2','walk3','walk4','walk5','walk6','walk7','walk8','walk9','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
  T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
@@ -101,8 +101,8 @@ const path=require('path');const {chromium}=require('playwright');
  /* interfaz audible: tick ~1500 Hz y conf cerca de −24 dB; remate ≥ −15 dB y la pista entra cuando el remate termina */
  for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
  T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
- for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat===256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
- for(const [k,v] of Object.entries(M.distinto))T(v>=(COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
+ for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat>=256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
+ for(const [k,v] of Object.entries(M.distinto))T(v>=(['wild','trainer'].includes(k)?80:COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
  /* bocina: en las pistas que se repiten, menos del 60 % de la energía bajo 500 Hz */
  for(const [k,v] of Object.entries(M.mus))if(!v.once)T(v.lo<.6,'demasiado grave para la bocina: '+k+' '+v.lo);

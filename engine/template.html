@@ -495,9 +495,18 @@ function VARIA(t){if(t.once||t.len!==256)return;const ch=t.ch,mel=ch.filter((c,i
  if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,pan:-.4,s:"",p:{at,len:256}})}
  /* batería de 16 compases: remate corto al final de A′, redoble en el último compás de B, remate final */
  const d=ch.find(c=>c.d);if(d)d.p=bat16(d.p)}
+function batLen(p,L){if(L!==384)return p;const at=Object.assign({},p.at);for(let st=128;st<192;st++)if(p.at[st])at[st+128]=p.at[st];for(let st=0;st<64;st++)if(p.at[st])at[st+320]=p.at[st];return{at,len:384}}
 function bat16(p){const L=p.len,at={};for(let st=0;st<256;st++){const e=p.at[st%L];if(e)at[st]=e}
  for(let st=124;st<128;st++)at[st]=[["s",1]];for(let st=184;st<192;st++)at[st]=[[st%2?"s":"k",1]];for(let st=248;st<256;st+=2)at[st]=[["s",2]];return{at,len:256}}
 Object.values(TR).forEach(VARIA);
+/* combates largos: tras AABA, B′ (el puente un tono arriba, todas las voces) y A con el arpegio una octava arriba → 24 compases */
+const NOMS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],trN=(n,k)=>{const m=midi(n)+k;return NOMS[m%12]+(Math.floor(m/12)-1)};
+function nearN(n,ref){let best=n;for(let k=-3;k<=3;k++){const y=octN(n,k);if(Math.abs(midi(y)-midi(ref))<Math.abs(midi(best)-midi(ref)))best=y}return best}
+function LARGO(t){if(t.len!==256)return;t.ch.forEach(c=>{if(c.p.len!==256)return;const at=Object.assign({},c.p.at);
+ for(let st=128;st<192;st++){const e=c.p.at[st];if(e)at[st+128]=c.d?e:e.map(([n,d])=>[trN(n,2),d])}
+ for(let st=0;st<64;st++){const e=c.p.at[st];if(e)at[st+320]=c.arp?e.map(([n,d])=>[octN(n,1),d]):e}
+ c.p={at,len:384}});t.len=384}
+["wild","trainer","boss3"].forEach(k=>LARGO(TR[k]));
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0,pass:0,rj:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
 /* cambio de pista: la anterior se apaga en 150 ms y la nueva entra en 250 ms; al entrar a combate, un remate de "encuentro" de 0.6 s */
@@ -512,9 +521,12 @@ function sting(w,out){const g=out||MG,k=AUD.sting;["E4","G4","A#4","C#5","E5","G
 /* variación por vuelta: la misma pista no suena igual dos vueltas seguidas.
    Caminata: 1.ª completa · 2.ª sin batería · 3.ª arpegio una octava arriba · 4.ª melodía callada 8 compases.
    Combate (sin quitar la batería): 2.ª arpegio arriba · 3.ª melodía callada 8 compases (bajo y batería) · 4.ª completa. */
-function musEv(t,c,st,combat){const e=c.p.at[st%t.len%c.p.len];if(!e||t.once)return e;const pv=Math.floor(st/t.len)%4,ls=st%t.len;
+function musEv(t,c,st,combat){const pv=Math.floor(st/t.len)%4,ls=st%t.len;
+ /* en combate, la vuelta «sin melodía» lleva contramelodía (notas del acorde, blancas) en vez de silencio */
+ if(combat&&pv===2&&c.cm&&ls<128){if(ls%8)return null;const a=t.ch.find(x=>x.arp),e=a&&(a.p.at[ls%a.p.len]||a.p.at[(ls+1)%a.p.len]);return e?[[nearN(e[0][0],"E5"),8]]:null}
+ const e=c.p.at[st%t.len%c.p.len];if(!e||t.once)return e;
  const up=combat?pv===1:pv===2,mute=combat?pv===2:pv===3;
- if(!combat&&pv===1&&c.d)return null;if(mute&&c.mel&&ls<128)return null;if(up&&c.arp)return e.map(([n,d])=>[octN(n,1),d]);return e}
+ if(!combat&&pv===1&&c.d)return null;if(combat&&pv===3&&c===t.ch[0])return e.map(([n,d])=>[octN(n,-1),d]);if(mute&&c.mel&&ls<128)return null;if(up&&c.arp)return e.map(([n,d])=>[octN(n,1),d]);return e}
 function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>RESP){RESP=0;sndApply(1.5)}
  if(!MUS.tr||SND<2||HIDE)return;if(!MUS.g){MUS.g=AC.createGain();MUS.g.connect(MG)}
  /* respiro contra la fatiga: cada ~10 min de música (±30 % al azar), 25 s de silencio (no en combate ni con pregunta en pantalla) */
@@ -544,7 +556,7 @@ const LEADS={p12:1,p25:1,triangle:1,sawtooth:1,square:1},BAJOS={bass:1,triangle:
 const RITMOS={marcha:"k/4 s/4 k/2 k/2 s/4",vals:"k/6 h/2 s/4 h/4",shuffle:"k/3 h/1 s/3 h/1 k/3 h/1 s/4",suave:"k/8 h/8",galope:"k/2 h/1 h/1 s/2 h/1 h/1 k/2 h/1 h/1 s/2 h/2",bossa:"k/3 h/3 s/2 k/2 h/2 s/2 h/2"};
 function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo)return null;const c=Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
  if(LEADS[m.lead])c.ch[0].w=m.lead;const b=c.ch.find(x=>x.w==="bass")||c.ch[1];if(b&&BAJOS[m.bajo])b.w=m.bajo;
- const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=t.len===256&&!t.once?bat16(parseCh(s)):parseCh(s)}}return c}
+ const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=t.len>=256&&!t.once?batLen(bat16(parseCh(s)),t.len):parseCh(s)}}return c}
 /* la región también colorea los combates comunes (wild, trainer): mismo tono y mismo timbre/ritmo, tempo propio del combate */
 function regMus(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;return{m,tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k]}}
 function combatMusic(name){const {m,tp}=regMus(),v=walkVar(name,m);music(name,{tp,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
