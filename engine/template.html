@@ -328,7 +328,7 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.2,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
+const AUD={mus:1.45,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,alVoz:.25,shelfF:300,shelfG:-9,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoT:{b:.7,a:1.6,d:.5},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
@@ -337,7 +337,7 @@ function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.thr
   const c=ctx.createGain();c.gain.value=Math.pow(10,-.57*Math.abs(th)/20);l.connect(c);return{connect:n=>c.connect(n),inp:l}};
  /* limitadores: juego (−2), alarma propio (−3) y uno final común para que la suma nunca pase de −0.5 dBFS */
  const mst=ctx.createGain(),lim=LIM(-2,.1),alim=LIM(-3,.1,1),fin=LIM(-2.5,.05,1);mst.gain.value=AUD.master;cmp.connect(mst);mst.connect(lim);lim.connect(fin.inp);fin.connect(ctx.destination);
- MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(alim.inp);alim.connect(fin.inp);const shf=ctx.createBiquadFilter();shf.type="lowshelf";shf.frequency.value=150;shf.gain.value=-5;MG.connect(shf);shf.connect(cmp);FG.connect(cmp);
+ MG=ctx.createGain();FG=ctx.createGain();AG=ctx.createGain();AG.gain.value=AUD.alarm;AG.connect(alim.inp);alim.connect(fin.inp);const shf=ctx.createBiquadFilter();shf.type="lowshelf";shf.frequency.value=AUD.shelfF;shf.gain.value=AUD.shelfG;MG.connect(shf);shf.connect(cmp);FG.connect(cmp);
  const dl=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter(),wet=ctx.createGain();dl.delayTime.value=.19;fb.gain.value=.25;lp.type="lowpass";lp.frequency.value=2500;wet.gain.value=.16;MG.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(cmp);
  NZ=ctx.createBuffer(1,ctx.sampleRate*.5|0,ctx.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  MG.gain.value=musLevel();FG.gain.value=fxLevel();MUS.g=null;return ctx}
@@ -388,14 +388,14 @@ const sfx={ok(){const n=Date.now();if(n-OKT>90000)OKR=0;OKT=n;const m=st2(Math.m
  win(){[[392,0],[523,.08],[659,.16],[784,.24]].forEach(([f,t])=>tone(f,.1,"p25",.07,t));tone(1047,.6,"p25",.07,.34);tone(784,.6,"p12",.04,.34);tone(131,.6,"triangle",.09,.34);tone(262,.6,"p25",.04,.34)},
  master(){arpT([523,659,784,1047,1319,1568],.06,"p25",.06,.1);[1047,1319,1568,2093].forEach((f,i)=>tone(f,1.4,i%2?"p12":"triangle",.05,.4));tone(131,1.4,"triangle",.1,.4);tone(262,1.4,"p25",.035,.4);noise(1.2,.03,.4,6000,"highpass",9000)},
  lvl(){sfx.small()},
- hit(){tone(220,.1,"p25",.16,0,140);noise(.08,.14,0,1600,"bandpass")},
+ hit(){tone(220,.1,"p25",.09,0,140);tone(880,.08,"p25",.15,0,560);noise(.09,.46,0,1800,"bandpass")},
  step(){tone(150,.03,"triangle",.03);noise(.025,.045,0,4000,"highpass");tone(2100,.012,"triangle",.012)},bump(){tone(262,.06,"p25",.09,0,220);noise(.03,.07,0,1800,"bandpass")},
  enc(){[300,500,300,700].forEach((f,i)=>tone(f,.06,"p25",.08,i*.06))},
  chal(){tone(1568,.06,"square",.06);tone(2093,.12,"square",.06,.07);noise(.12,.05,.02,5000)},
  door(){tone(220,.35,"triangle",.07,0,660);noise(.3,.03,0,500,"bandpass",2500);arpT([1047,1319,1568],.07,"sine",.08,.25)},
  locked(){tone(392,.09,"p25",.09);tone(311,.17,"p25",.09,.1);noise(.04,.06,0,2500,"bandpass")},
  travel(){noise(.7,.07,0,300,"bandpass",4000);arpT([392,523,659,784,1047],.08,"triangle",.07,.15)},
- roar(){tone(160,.8,"sawtooth",.12,0,45);tone(480,.7,"sawtooth",.1,0,135);tone(120,.8,"p25",.06,.05,40);noise(.8,.06,0,900,"lowpass",120);noise(.7,.26,0,2600,"bandpass",1000)},
+ roar(){tone(160,.8,"sawtooth",.06,0,45);tone(1100,.7,"p25",.06,0,420);tone(480,.7,"sawtooth",.06,0,135);tone(120,.8,"p25",.04,.05,40);noise(.8,.025,0,900,"lowpass",120);noise(.7,.36,0,2600,"bandpass",1000)},
  heal(){arpT([523,659,784,1047,1319],.07,"sine",.09,.2)},
  faint(){tone(700,.5,"square",.07,0,90)},
  item(){arpT([988,1319],.08,"square",.06,.12)},
@@ -432,9 +432,9 @@ const TR={
  walk4:{bpm:122,ch:[{w:"p25",v:0.068,vib:1,s:AABA("D5/2 F#5/2 A5/4 B5/2 A5/2 F#5/4 | G5/2 E5/2 C5/4 E5/2 G5/2 C6/4 | B5/3 A5/1 G5/2 B5/2 D6/4 B5/4 | A5/2 F#5/2 E5/2 F#5/2 D5/8","F#5/4 B5/4 D6/4 C#6/2 B5/2 | D6/6 B5/2 G5/4 B5/4 | C#6/2 E6/2 A6/4 G6/2 E6/2 C#6/4 | E6/4 C#6/4 A5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["D3","C3","G2","D3"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"),bas(["B2","G2","A2","A2"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"))},
   {w:"p12",v:0.028,s:AABA(arp(["D4 F#4 A4","C4 E4 G4","G4 B4 D5","D4 F#4 A4"],16,2),arp(["B3 D4 F#4","G3 B3 D4","A3 C#4 E4","A3 C#4 E4"],16,2))},{d:1,v:.35,s:rep("k/4 h/2 h/2 s/4 h/2 h/2",4)}]},
- walk5:{bpm:100,ch:[{w:"p12",v:0.072,vib:1,env:{a:.015,s:.7,d:.2},s:AABA("E5/4 G5/4 B5/6 A5/2 | G5/4 E5/4 C5/8 | A5/4 C6/4 E6/4 D6/2 C6/2 | B5/6 A5/2 F#5/4 D#5/4","D6/4 B5/4 G5/4 B5/4 | A5/4 F#5/4 D6/8 | E6/4 D6/2 C6/2 B5/4 A5/4 | F#5/4 A5/4 B5/8")},
+ walk5:{bpm:100,ch:[{w:"p12",v:0.08,vib:1,env:{a:.015,s:.7,d:.2},s:AABA("E5/4 G5/4 B5/6 A5/2 | G5/4 E5/4 C5/8 | A5/4 C6/4 E6/4 D6/2 C6/2 | B5/6 A5/2 F#5/4 D#5/4","D6/4 B5/4 G5/4 B5/4 | A5/4 F#5/4 D6/8 | E6/4 D6/2 C6/2 B5/4 A5/4 | F#5/4 A5/4 B5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["E2","C3","A2","B2"],"R/6 R^/2 R/4 R^/4"),bas(["G2","D3","C3","B2"],"R/6 R^/2 R/4 R^/4"))},
-  {w:"triangle",v:0.054,s:AABA(arp(["E4 G4 B4","C4 E4 G4","A3 C4 E4","B3 D#4 F#4"],16,2),arp(["G3 B3 D4","D4 F#4 A4","C4 E4 G4","B3 D#4 F#4"],16,2))},{d:1,v:.3,s:rep("k/6 h/2 s/4 h/4",4)}]},
+  {w:"triangle",v:0.036,s:AABA(arp(["E4 G4 B4","C4 E4 G4","A3 C4 E4","B3 D#4 F#4"],16,2),arp(["G3 B3 D4","D4 F#4 A4","C4 E4 G4","B3 D#4 F#4"],16,2))},{d:1,v:.3,s:rep("k/6 h/2 s/4 h/4",4)}]},
  walk6:{bpm:126,ch:[{w:"p25",v:0.068,vib:1,env:{a:.004,s:.4,d:.06},s:AABA("A5/2 C6/2 B5/2 C6/2 A5/4 F5/4 | B5/2 D6/2 C#6/2 D6/2 B5/4 G5/4 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | A5/4 E5/4 A5/2 B5/2 C6/4","F5/2 A5/2 D6/4 C6/2 A5/2 F5/4 | G5/2 B5/2 D6/4 F6/4 D6/4 | E6/4 G6/4 E6/2 D6/2 C6/4 | G5/4 E5/4 C5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["F2","G2","E2","A2"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"),bas(["D3","G2","C3","C3"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"))},
   {w:"p12",v:0.028,s:AABA(arp(["F4 A4 C5 E5","G4 B4 D5","E4 G4 B4","A4 C5 E5"],16,1),arp(["D4 F4 A4","G4 B4 D5 F5","C4 E4 G4","C4 E4 G4"],16,1))},{d:1,v:.35,s:rep("k/2 h/2 s/2 h/1 k/1 k/2 h/2 s/2 h/2",4)}]},
@@ -468,15 +468,15 @@ const TR={
  victory:{bpm:132,once:1,ch:[{w:"p25",v:0.083,vib:1,s:"G5/1 C6/1 E6/1 G6/1 ./2 E6/2 G6/8 | F6/2 E6/2 D6/2 C6/2 D6/4 G5/4 | C6/2 E6/2 G6/2 C7/2 B6/2 G6/2 D6/4 | C7/12 ./4"},{w:"p12",v:0.042,s:"E5/8 C5/8 | A5/8 B5/8 | E5/8 F5/8 | E6/12 ./4"},
   {w:"bass",v:0.102,s:bas(["C3","F2","G2"],"R/2 R^/2 R/2 R^/2 R/2 R^/2 R/2 R^/2")+" C3/12 ./4"},{d:1,v:.4,s:rep("k/4 s/4 k/4 s/4",3)+" k/4 s/4 ./8"}]},
  lose:{bpm:70,once:1,ch:[{w:"triangle",v:0.135,vib:1,s:"E5/4 D5/4 C5/4 B4/4 | A4/8 ./8 | F5/4 E5/4 D5/4 C5/4 | B4/4 G#4/4 A4/8"},{w:"bass",v:0.076,s:"A2/16 A2/16 D2/16 E2/8 A1/8"}]},
- map:{bpm:100,ch:[{w:"p25",v:0.062,vib:1,env:{a:.004,s:.35,d:.07},s:AABA("F5/4 A5/4 C6/4 A5/2 G5/2 | F5/4 D5/4 A4/8 | Bb4/2 D5/2 F5/4 D6/4 C6/2 Bb5/2 | A5/4 G5/4 C5/8","G5/4 Bb5/4 D6/4 C6/2 Bb5/2 | A5/4 C6/4 E6/8 | D6/2 C6/2 Bb5/2 A5/2 G5/4 F5/4 | E5/4 G5/4 C6/4 Bb5/4")},
-  {w:"bass",v:0.093,s:AABA(bas(["F2","D2","Bb1","C2"],"R/4 R^/4 R/4 R^/4"),bas(["G2","A2","Bb1","C2"],"R/4 R^/4 R/4 R^/4"))},{w:"triangle",v:0.047,s:AABA(arp(["F4 A4 C5","D4 F4 A4","Bb3 D4 F4","C4 E4 G4"],16,2),arp(["G3 Bb3 D4","A3 C4 E4","Bb3 D4 F4","C4 E4 G4"],16,2))},{d:1,v:.3,s:rep("k/8 h/4 h/4",4)}]},
+ map:{bpm:100,ch:[{w:"p25",v:0.07,vib:1,env:{a:.004,s:.55,d:.07},s:AABA("F5/4 A5/4 C6/4 A5/2 G5/2 | F5/4 D5/4 A4/8 | Bb4/2 D5/2 F5/4 D6/4 C6/2 Bb5/2 | A5/4 G5/4 C5/8","G5/4 Bb5/4 D6/4 C6/2 Bb5/2 | A5/4 C6/4 E6/8 | D6/2 C6/2 Bb5/2 A5/2 G5/4 F5/4 | E5/4 G5/4 C6/4 Bb5/4")},
+  {w:"bass",v:0.093,s:AABA(bas(["F3","D3","Bb2","C3"],"R/4 R^/4 R/4 R^/4"),bas(["G3","A3","Bb2","C3"],"R/4 R^/4 R/4 R^/4"))},{w:"p12",v:0.026,o:12,s:AABA(arp(["F4 A4 C5","D4 F4 A4","Bb3 D4 F4","C4 E4 G4"],16,2),arp(["G3 Bb3 D4","A3 C4 E4","Bb3 D4 F4","C4 E4 G4"],16,2))},{d:1,v:.3,s:rep("k/8 h/4 h/4",4)}]},
  torre:{bpm:108,ch:[{w:"triangle",v:0.121,vib:1,s:AABA("A5/6 C6/2 B5/4 E5/4 | G5/6 B5/2 A5/8 | F5/4 A5/4 C6/4 B5/4 | G#5/8 E5/8","D6/6 F6/2 E6/4 D6/4 | B5/6 D6/2 G5/8 | C6/4 E6/4 G6/4 E6/4 | D6/4 B5/4 G#5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["A2","E2","F2","E2"],"R/8 R^/8"),bas(["D2","G2","C3","E2"],"R/8 R^/8"))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5 C5","E4 G4 B4 G4","F4 A4 C5 A4","E4 G#4 B4 G#4"],16,1),arp(["D4 F4 A4 F4","D4 G4 B4 G4","C4 E4 G4 E4","E4 G#4 B4 G#4"],16,1))},{d:1,v:.25,s:rep("k/8 h/8",4)}]},
  puzzle:{bpm:128,ch:[{w:"p25",v:0.068,s:AABA("E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 C6/4 | A5/2 C6/2 E6/2 C6/2 A5/4 ./4 | F#5/2 A5/2 D6/2 A5/2 F#5/2 A5/2 D6/4 | B5/2 D6/2 G6/4 F6/2 D6/2 B5/4","A5/4 C6/2 A5/2 F5/4 A5/4 | Ab5/4 C6/2 Ab5/2 F5/8 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | D6/2 B5/2 G5/2 B5/2 D6/2 F6/2 G6/4")},
   {w:"bass",v:0.093,s:AABA(bas(["C3","A2","D3","G2"],rep("R/2 R^/2",4)),bas(["F2","F2","E2","G2"],rep("R/2 R^/2",4)))},{w:"p12",v:0.022,s:AABA(arp(["C5 E5 G5","A4 C5 E5","D5 F#5 A5","G4 B4 D5"],16,1),arp(["F4 A4 C5","F4 Ab4 C5","E4 G4 B4","G4 B4 D5"],16,1))},{d:1,v:.4,s:rep("k/2 h/2 s/2 h/2",8)}]}};
 /* peso de combate en el teléfono (bocina sin graves): bajo más suave, arpegio más alto, melodía doblada una octava abajo en pulso, tarola aguda */
 const PESO=(t,o)=>{const [m,b,a,d]=t.ch;b.v*=o.b;a.v*=o.a;d.sn=1;t.ch.push({w:"p25",v:m.v*o.d,o:-12,s:m.s,mel:1});return t};
-["wild","trainer"].forEach(k=>PESO(TR[k],AUD.peso));["boss","boss2","boss3"].forEach(k=>PESO(TR[k],AUD.pesoJ));
+["wild","trainer"].forEach(k=>PESO(TR[k],AUD.peso));["boss","boss2","boss3"].forEach(k=>PESO(TR[k],AUD.pesoJ));PESO(TR.title,AUD.pesoT);
 Object.values(TR).forEach(t=>{t.ch.forEach(c=>c.p=parseCh(c.s));t.len=Math.max(...t.ch.map(c=>c.p.len))});
 /* ---------- variación AABA: A · A′ (cadencia nueva sobre el acorde) · B (con redoble al final) · A″ (lead una octava abajo + contramelodía) ----------
    Se aplica sobre lo ya analizado a toda pista de 16 compases; la batería deja de ser un compás ×4: 16 compases con remates en 8, 12 y 16. */
@@ -494,12 +494,26 @@ function VARIA(t){if(t.once||t.len!==256)return;const ch=t.ch,mel=ch.filter((c,i
   /* lo que sonaba en 112–119 y cruzaba 120 se respeta (las notas largas se recortan solas por la envolvente) */
   for(const k of Object.keys(at))if(at[k]===null)delete at[k];c.p={at,len:c.p.len}});
  /* contramelodía en A″: notas del acorde (arpegio) en la octava 5, blancas, pulso 12.5 % suave */
- if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,pan:-.4,s:"",p:{at,len:256}})}
+ if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,pan:-.4,s:"",p:{at,len:256}})
+  /* pad: dos notas del acorde por compás, redondas; solo suena en ciertas vueltas (musEv) */
+  const pd={};for(let st=0;st<256;st+=16){const e=arp.p.at[st%arp.p.len],f=arp.p.at[(st+2)%arp.p.len]||arp.p.at[(st+4)%arp.p.len];if(e)pd[st]=[[nearN(e[0][0],"G5"),16]].concat(f?[[nearN(f[0][0],"C6"),16]]:[])}
+  ch.push({w:"p12",v:.02,pad:1,pan:.25,env:{a:.12,s:.8,d:.4},s:"",p:{at:pd,len:256}})}
  /* batería de 16 compases: remate corto al final de A′, redoble en el último compás de B, remate final */
  const d=ch.find(c=>c.d);if(d)d.p=bat16(d.p)}
-function bat16(p){const L=p.len,at={};for(let st=0;st<256;st++){const e=p.at[st%L];if(e)at[st]=e}
- for(let st=124;st<128;st++)at[st]=[["s",1]];for(let st=184;st<192;st++)at[st]=[[st%2?"s":"k",1]];for(let st=248;st<256;st+=2)at[st]=[["s",2]];return{at,len:256}}
+function batLen(p,L){if(L!==384)return p;const at=Object.assign({},p.at);for(let st=128;st<192;st++)if(p.at[st])at[st+128]=p.at[st];for(let st=0;st<64;st++)if(p.at[st])at[st+320]=p.at[st];return{at,len:384}}
+/* redobles (último medio compás de B): cada región puede elegir el suyo en regiones.json "musica.redoble" */
+const REDOBLES={redoble:st=>[[st%2?"s":"k",1]],tresillo:st=>(st-184)%3===0?[["s",1]]:(st%2?null:[["k",1]]),platillo:st=>[["h",1]].concat(st%4===0?[["k",1]]:[]),tambor:st=>st<188?[["k",1]]:[["s",1]],eco:st=>st%2?null:[["s",2]]};
+function bat16(p,f){const L=p.len,at={},F=REDOBLES[f]||REDOBLES.redoble;for(let st=0;st<256;st++){const e=p.at[st%L];if(e)at[st]=e}
+ for(let st=124;st<128;st++)at[st]=[["s",1]];for(let st=184;st<192;st++){const e=F(st);if(e)at[st]=e;else delete at[st]}for(let st=248;st<256;st+=2)at[st]=[["s",2]];return{at,len:256}}
 Object.values(TR).forEach(VARIA);
+/* combates largos: tras AABA, B′ (el puente un tono arriba, todas las voces) y A con el arpegio una octava arriba → 24 compases */
+const NOMS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],trN=(n,k)=>{const m=midi(n)+k;return NOMS[m%12]+(Math.floor(m/12)-1)};
+function nearN(n,ref){let best=n;for(let k=-3;k<=3;k++){const y=octN(n,k);if(Math.abs(midi(y)-midi(ref))<Math.abs(midi(best)-midi(ref)))best=y}return best}
+function LARGO(t){if(t.len!==256)return;t.ch.forEach(c=>{if(c.p.len!==256)return;const at=Object.assign({},c.p.at);
+ for(let st=128;st<192;st++){const e=c.p.at[st];if(e)at[st+128]=c.d?e:e.map(([n,d])=>[trN(n,2),d])}
+ for(let st=0;st<64;st++){const e=c.p.at[st];if(e)at[st+320]=c.arp?e.map(([n,d])=>[octN(n,1),d]):e}
+ c.p={at,len:384}});t.len=384}
+["wild","trainer","boss3"].forEach(k=>LARGO(TR[k]));
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0,pass:0,rj:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
 /* cambio de pista: la anterior se apaga en 150 ms y la nueva entra en 250 ms; al entrar a combate, un remate de "encuentro" de 0.6 s */
@@ -514,9 +528,13 @@ function sting(w,out){const g=out||MG,k=AUD.sting;["E4","G4","A#4","C#5","E5","G
 /* variación por vuelta: la misma pista no suena igual dos vueltas seguidas.
    Caminata: 1.ª completa · 2.ª sin batería · 3.ª arpegio una octava arriba · 4.ª melodía callada 8 compases.
    Combate (sin quitar la batería): 2.ª arpegio arriba · 3.ª melodía callada 8 compases (bajo y batería) · 4.ª completa. */
-function musEv(t,c,st,combat){const e=c.p.at[st%t.len%c.p.len];if(!e||t.once)return e;const pv=Math.floor(st/t.len)%4,ls=st%t.len;
+function musEv(t,c,st,combat){const pv=Math.floor(st/t.len)%4,ls=st%t.len;
+ /* en combate, la vuelta «sin melodía» lleva contramelodía (notas del acorde, blancas) en vez de silencio */
+ if(combat&&pv===2&&c.cm&&ls<128){if(ls%8)return null;const a=t.ch.find(x=>x.arp),e=a&&(a.p.at[ls%a.p.len]||a.p.at[(ls+1)%a.p.len]);return e?[[nearN(e[0][0],"E5"),8]]:null}
+ const e=c.p.at[st%t.len%c.p.len];if(!e||t.once)return e;
+ if(c.pad&&pv!==(combat?3:1))return null;
  const up=combat?pv===1:pv===2,mute=combat?pv===2:pv===3;
- if(!combat&&pv===1&&c.d)return null;if(mute&&c.mel&&ls<128)return null;if(up&&c.arp)return e.map(([n,d])=>[octN(n,1),d]);return e}
+ if(!combat&&pv===1&&c.d)return null;if(combat&&pv===3&&c===t.ch[0])return e.map(([n,d])=>[octN(n,-1),d]);if(mute&&c.mel&&ls<128)return null;if(up&&c.arp)return e.map(([n,d])=>[octN(n,1),d]);return e}
 function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>RESP){RESP=0;sndApply(1.5)}
  if(!MUS.tr||SND<2||HIDE)return;if(!MUS.g){MUS.g=AC.createGain();MUS.g.connect(MG)}
  /* respiro contra la fatiga: cada ~10 min de música (±30 % al azar), 25 s de silencio (no en combate ni con pregunta en pantalla) */
@@ -544,14 +562,15 @@ function duck(on){document.body.classList.toggle("quiz",!!on);QSTRIP=!!on&&MODE=
 /* identidad de región sin tocar la pista: "lead" = timbre de la melodía, "bajo" = timbre del bajo, "ritmo" = patrón de batería (nombre o notación k/s/h) */
 const LEADS={p12:1,p25:1,triangle:1,sawtooth:1,square:1},BAJOS={bass:1,triangle:1,p25:1,p12:1};
 const RITMOS={marcha:"k/4 s/4 k/2 k/2 s/4",vals:"k/6 h/2 s/4 h/4",shuffle:"k/3 h/1 s/3 h/1 k/3 h/1 s/4",suave:"k/8 h/8",galope:"k/2 h/1 h/1 s/2 h/1 h/1 k/2 h/1 h/1 s/2 h/2",bossa:"k/3 h/3 s/2 k/2 h/2 s/2 h/2"};
-function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo)return null;const c=Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
+function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo&&!m.redoble)return null;const c=Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
  if(LEADS[m.lead])c.ch[0].w=m.lead;const b=c.ch.find(x=>x.w==="bass")||c.ch[1];if(b&&BAJOS[m.bajo])b.w=m.bajo;
- const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=t.len===256&&!t.once?bat16(parseCh(s)):parseCh(s)}}return c}
+ const d=c.ch.find(x=>x.d);if(d&&m.ritmo){const s=RITMOS[m.ritmo]||String(m.ritmo);if(/^([ksh.]\/\d+\s*)+$/.test(s.trim())){d.s=s;d.p=t.len>=256&&!t.once?batLen(bat16(parseCh(s),m.redoble),t.len):parseCh(s)}}
+ else if(d&&m.redoble&&REDOBLES[m.redoble]&&t.len>=256&&!t.once)d.p=batLen(bat16(parseCh(d.s),m.redoble),t.len);return c}
 /* la región también colorea los combates comunes (wild, trainer): mismo tono y mismo timbre/ritmo, tempo propio del combate */
 function regMus(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;return{m,tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k]}}
-function combatMusic(name){const {m,tp}=regMus(),v=walkVar(name,m);music(name,{tp,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
+function combatMusic(name){const {m,tp}=regMus(),v=walkVar(name,m);music(name,{tp,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo,m.redoble].join("/"):""})}
 function walkMusic(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;const p=TR[m.pista]&&/^walk/.test(m.pista)?m.pista:"walk";const v=walkVar(p,m);
- music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo].join("/"):""})}
+ music(p,{tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],bpm:+m.bpm||TR[p].bpm,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo,m.redoble].join("/"):""})}
 /* ================= voz, vibración, alerta ================= */
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 /* voz: es-MX → es-US → cualquier es-*; velocidad y lectura de opciones en 💾 PARTIDA; la música baja mientras habla; tono según el personaje */
@@ -588,9 +607,16 @@ function alarmEv(w,e,g){const j=(Math.random()*2-1)*.08;
  alarmEv.k=(alarmEv.k||0)+1;if(alarmEv.k%2){almT(w,800,.36,"square",AUD.al4,g,0,2500);return .44+j}
  [2500,2850,3200].forEach((f,i)=>almT(w+i*.11,f,.1,"square",AUD.al4,g));return .4+j}
 /* voz de alarma: la única que suena con la alarma («¡Despierta, Alfredo!»), solo con el modo narcolepsia y fuera de DISCRETA */
-function sayAl(t){try{const u=new SpeechSynthesisUtterance(t);if(!VOZ)vozPick();u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=1.1;u.volume=1;ALM.su=u;speechSynthesis.speak(u)}catch(e){}}
+/* mientras habla, la alarma baja 12 dB (ALM.dk) para que la frase se entienda; al terminar vuelve */
+function almDuck(on){ALM.duck=on?1:0;try{if(ALM.dk)ALM.dk.gain.setTargetAtTime(on?AUD.alVoz:1,AC.currentTime,on?.02:.08)}catch(e){}}
+function sayAl(t){try{const u=new SpeechSynthesisUtterance(t);if(!VOZ)vozPick();u.lang=VOZ?VOZ.lang:"es-MX";if(VOZ)u.voice=VOZ;u.rate=1.1;u.volume=1;ALM.su=u;
+ u.onstart=()=>{if(ALM.su===u&&ALM.on)almDuck(1)};u.onend=u.onerror=()=>{if(ALM.su===u)almDuck(0)};speechSynthesis.speak(u)}catch(e){}}
+/* la frase va en el reloj de audio, no en un temporizador: una fuente muda termina a los 15 s y luego cada 10 s, y su «ended» la dispara
+   (con la pestaña oculta los temporizadores se frenan; los eventos de audio no) */
+function almVozArm(at){try{const c=AC.createConstantSource(),z=AC.createGain();z.gain.value=0;c.connect(z);z.connect(ALM.g);c.onended=almVozTick;c.start(AC.currentTime);c.stop(Math.max(AC.currentTime+.05,at));ALM.vs=c}catch(e){}}
+function almVozTick(){if(!ALM.on)return;if(NARCO()&&ALMODO()!=="discreta")sayAl("¡Despierta, Alfredo!");almVozArm(AC.currentTime+10)}
 function alarmPump(){if(!ALM.on||!AC)return;const now=AC.currentTime,ahead=document.hidden?70:1.5;
- if(now-ALM.t0>=15&&now-ALM.vz>=10&&NARCO()&&ALMODO()!=="discreta"){ALM.vz=now;sayAl("¡Despierta, Alfredo!")}if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.soft?0:ALM.next-ALM.t0,ALM.g);
+ if(ALM.next<now)ALM.next=now+.02;while(ALM.next<now+ahead)ALM.next+=alarmEv(ALM.next,ALM.soft?0:ALM.next-ALM.t0,ALM.g);
  const e=now-ALM.t0,n=Date.now();if(n-ALM.vt>=(e<15?700:400)-20){ALM.vt=n;vib(e<15?[200,100,200]:[300,60,300,60,300])}}
 /* modo de alarma (rm_almodo): normal = suena solo con el juego en pantalla (si te vas a otra cosa, se apaga y no cuenta);
    discreta = sin sonido, solo vibración y destello (reuniones, casa, lugares en silencio); fondo = también suena con la pantalla oculta o apagada */
@@ -605,8 +631,8 @@ const almDiscG=()=>{try{return navigator.vibrate?0:AUD.alDisc}catch(e){return AU
 function almPrueba(){if(!AC||!AG)return 0;try{AC.resume()}catch(e){}const g=AC.createGain();g.gain.value=ALMODO()==="discreta"?almDiscG():1;g.connect(AG);const t0=AC.currentTime+.1;let n=0;
  [0,5,15,30].forEach((b,i)=>{let e=b;while(e<b+3){e+=alarmEv(t0+i*3.3+(e-b),e,g);n++}});setTimeout(()=>{try{g.disconnect()}catch(e){}},14500);if(ALMODO()==="discreta")vib([200,100,200]);return n}
 function alarmaOff(){alertOn=false;alertIv.forEach(clearInterval);alarmStop();const a=$("#alert");if(a)a.classList.remove("on");clearTimeout(idleT)}
-function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.vz=-1e9;ALM.su=null;ALM.voz=SAYING&&SAYT?SAYT:null;try{SAYU=null;speechSynthesis.cancel()}catch(e){}SAYING=0;sndApply(.05);ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();ALM.soft=0;if(ALMODO()==="discreta"){ALM.g.gain.value=almDiscG();ALM.soft=1}ALM.g.connect(outBus("A"));alarmPump();ALM.iv=setInterval(alarmPump,200)}
-function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);if(ALM.su){ALM.su=null;try{speechSynthesis.cancel()}catch(e){}}if(ALMQ.iv)almqFin(0);sndApply(.6);if(ALM.voz){const v=ALM.voz;ALM.voz=null;setTimeout(()=>{if(!ALM.on)say(v[0],v[1])},900)}const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function alarmStart(){if(!AC||ALM.on)return;try{AC.resume()}catch(e){}ALM.on=1;ALM.vz=-1e9;ALM.su=null;ALM.voz=SAYING&&SAYT?SAYT:null;try{SAYU=null;speechSynthesis.cancel()}catch(e){}SAYING=0;sndApply(.05);ALM.t0=AC.currentTime;ALM.next=ALM.t0+.03;ALM.vt=0;ALM.g=AC.createGain();ALM.soft=0;if(ALMODO()==="discreta"){ALM.g.gain.value=almDiscG();ALM.soft=1}ALM.dk=AC.createGain();ALM.g.connect(ALM.dk);ALM.dk.connect(outBus("A"));ALM.duck=0;almVozArm(ALM.t0+15);alarmPump();ALM.iv=setInterval(alarmPump,200)}
+function alarmStop(){if(!ALM.on)return;ALM.on=0;clearInterval(ALM.iv);try{ALM.vs&&(ALM.vs.onended=null,ALM.vs.stop())}catch(e){}ALM.duck=0;if(ALM.su){ALM.su=null;try{speechSynthesis.cancel()}catch(e){}}if(ALMQ.iv)almqFin(0);sndApply(.6);if(ALM.voz){const v=ALM.voz;ALM.voz=null;setTimeout(()=>{if(!ALM.on)say(v[0],v[1])},900)}const g=ALM.g;try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.03)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},150);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 let idleT=null,alertOn=false,tgtHits=0,alertIv=[];
 function idleLimit(){return (S.idle+Math.min(40,words(pn.innerText).length*.25))*1000}
 function poke(){unlockAudio();if(alertOn)return;clearTimeout(idleT);idleT=setTimeout(fireAlert,idleLimit())}
