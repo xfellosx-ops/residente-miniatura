@@ -411,27 +411,37 @@ function parseCh(str){const at={};let t=0;str.trim().split(/\s+/).forEach(tok=>{
 /* canales: w = p12/p25 (pulso), triangle, sawtooth, "bass" (triángulo + pulso 25 % para que el grave se oiga en el celular); vib = vibrato en notas largas */
 const BP="R/2 ./2 R^/2 ./2 R/2 ./2 R^/2 ./2";
 const TR={
- title:{bpm:92,ch:[{w:"p25",v:0.075,vib:1,s:AABA("E5/4 G5/2 C6/6 B5/2 A5/2 | A5/4 E5/4 C5/2 E5/2 A5/4 | F5/2 A5/2 C6/4 D6/2 C6/2 A5/4 | B5/4 G5/4 D6/8","A5/4 C6/4 F6/4 E6/2 D6/2 | D6/6 B5/2 G5/4 D6/4 | E6/4 D6/2 B5/2 G5/4 B5/4 | A5/2 B5/2 C6/2 D6/2 G5/8")},
+ title:{bpm:92,ch:[{w:"p12",v:0.08,vib:1,env:{a:.025,s:.75,d:.25},s:AABA("E5/4 G5/2 C6/6 B5/2 A5/2 | A5/4 E5/4 C5/2 E5/2 A5/4 | F5/2 Ab5/2 C6/4 Db6/2 C6/2 Ab5/4 | B5/4 G5/4 D6/8","A5/4 C6/4 F6/4 E6/2 D6/2 | D6/6 B5/2 G5/4 D6/4 | E6/4 D6/2 B5/2 G5/4 B5/4 | A5/2 B5/2 C6/2 D6/2 G5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["C3","A2","F2","G2"],"R/4 R^/4 R/4 R^/4"),bas(["F2","G2","E2","G2"],"R/4 R^/4 R/4 R^/4"))},
-  {w:"p12",v:0.031,s:AABA(arp(["C5 E5 G5","A4 C5 E5","F4 A4 C5","G4 B4 D5"],16,2),arp(["F4 A4 C5","G4 B4 D5","E4 G4 B4","G4 B4 D5"],16,2))},{d:1,v:.5,s:rep("k/8 s/8",4)}]},
+  {w:"p12",v:0.031,s:AABA(arp(["C5 E5 G5","A4 C5 E5","F4 Ab4 C5","G4 B4 D5"],16,2),arp(["F4 A4 C5","G4 B4 D5","E4 G4 B4","G4 B4 D5"],16,2))},{d:1,v:.5,s:rep("k/8 s/8",4)}]},
  /* tres caminatas genéricas; cada región elige una en data/regiones.json ("musica") */
  walk:{bpm:118,ch:[{w:"p25",v:0.068,vib:1,s:AABA("G5/2 ./1 G5/1 A5/2 B5/2 D6/4 B5/4 | C6/2 B5/2 A5/2 G5/2 E5/4 ./4 | E5/2 G5/2 C6/2 B5/2 A5/4 G5/4 | F#5/2 A5/2 D6/4 C6/2 B5/2 A5/4","E5/2 G5/2 C6/4 B5/2 A5/2 G5/4 | F#5/2 A5/2 D6/6 C6/2 B5/4 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | A5/4 F#5/2 A5/2 D5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["G2","E2","C3","D3"],BP),bas(["C3","D3","E2","D3"],BP))},{w:"p12",v:0.028,s:AABA(arp(["G4 B4 D5","E4 G4 B4","C5 E4 G4","D4 F#4 A4"],16,2),arp(["C5 E4 G4","D4 F#4 A4","E4 G4 B4","D4 F#4 A4"],16,2))},{d:1,v:.35,s:rep("k/4 h/4 s/4 h/4",4)}]},
  walk2:{bpm:112,ch:[{w:"p25",v:0.068,vib:1,s:AABA("D5/2 F5/2 A5/2 B5/2 C6/4 A5/4 | B5/2 G5/2 D5/2 G5/2 B5/4 D6/4 | C6/2 A5/2 F5/2 A5/2 D6/2 C6/2 A5/4 | G5/2 E5/2 C5/2 E5/2 G5/8","F5/4 Bb5/4 D6/6 C6/2 | E6/4 D6/2 C6/2 G5/8 | A5/2 C6/2 E6/4 D6/2 C6/2 A5/4 | C#6/4 E6/4 A5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["D3","G2","D3","C3"],"R/3 R/1 ./2 R^/2 R/3 R/1 ./2 R^/2"),bas(["Bb2","C3","A2","A2"],"R/3 R/1 ./2 R^/2 R/3 R/1 ./2 R^/2"))},
   {w:"p12",v:0.028,s:AABA(arp(["D4 F4 A4","D4 G4 B4","D4 F4 A4","C4 E4 G4"],16,1),arp(["Bb3 D4 F4","C4 E4 G4","A3 C4 E4","A3 C#4 E4"],16,1))},{d:1,v:.35,s:rep("k/3 k/1 h/2 h/2 s/4 h/2 h/2",4)}]},
- walk3:{bpm:104,ch:[{w:"p25",v:0.068,vib:1,s:AABA("A5/6 C6/2 B5/4 A5/4 | G5/6 B5/2 D6/8 | C6/4 A5/4 F5/4 A5/4 | G5/12 ./4","F5/4 A5/4 D6/8 | D6/4 C6/4 Bb5/4 F5/4 | G5/6 Bb5/2 D6/4 C6/4 | E5/4 G5/4 C6/8")},
+ walk3:{bpm:104,ch:[{w:"p25",v:0.066,vib:1,env:{a:.03,s:.8,d:.3},s:AABA("A5/6 C6/2 B5/4 A5/4 | G5/6 B5/2 D6/8 | C6/4 A5/4 F5/4 A5/4 | G5/12 ./4","F5/4 A5/4 D6/8 | D6/4 C6/4 Bb5/4 F5/4 | G5/6 Bb5/2 D6/4 C6/4 | E5/4 G5/4 C6/8")},
   {w:"bass",v:0.093,s:AABA(bas(["F2","G2","F2","C3"],"R/8 R^/4 R/4"),bas(["D3","Bb2","G2","C3"],"R/8 R^/4 R/4"))},{w:"triangle",v:0.054,s:AABA(arp(["F4 A4 C5","G4 B4 D5","F4 A4 C5","E4 G4 C5"],16,2),arp(["D4 F4 A4","Bb3 D4 F4","G3 Bb3 D4","E4 G4 C5"],16,2))},{d:1,v:.3,s:rep("k/8 h/4 h/4",4)}]},
  /* tres caminatas más (folk mixolidio, vals menor, lidio brillante) para que ninguna región repita la misma en más de 2 */
  walk4:{bpm:122,ch:[{w:"p25",v:0.068,vib:1,s:AABA("D5/2 F#5/2 A5/4 B5/2 A5/2 F#5/4 | G5/2 E5/2 C5/4 E5/2 G5/2 C6/4 | B5/3 A5/1 G5/2 B5/2 D6/4 B5/4 | A5/2 F#5/2 E5/2 F#5/2 D5/8","F#5/4 B5/4 D6/4 C#6/2 B5/2 | D6/6 B5/2 G5/4 B5/4 | C#6/2 E6/2 A6/4 G6/2 E6/2 C#6/4 | E6/4 C#6/4 A5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["D3","C3","G2","D3"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"),bas(["B2","G2","A2","A2"],"R/2 ./2 R^/2 R/2 R/2 ./2 R^/2 R/2"))},
   {w:"p12",v:0.028,s:AABA(arp(["D4 F#4 A4","C4 E4 G4","G4 B4 D5","D4 F#4 A4"],16,2),arp(["B3 D4 F#4","G3 B3 D4","A3 C#4 E4","A3 C#4 E4"],16,2))},{d:1,v:.35,s:rep("k/4 h/2 h/2 s/4 h/2 h/2",4)}]},
- walk5:{bpm:100,ch:[{w:"p25",v:0.068,vib:1,s:AABA("E5/4 G5/4 B5/6 A5/2 | G5/4 E5/4 C5/8 | A5/4 C6/4 E6/4 D6/2 C6/2 | B5/6 A5/2 F#5/4 D#5/4","D6/4 B5/4 G5/4 B5/4 | A5/4 F#5/4 D6/8 | E6/4 D6/2 C6/2 B5/4 A5/4 | F#5/4 A5/4 B5/8")},
+ walk5:{bpm:100,ch:[{w:"p12",v:0.072,vib:1,env:{a:.015,s:.7,d:.2},s:AABA("E5/4 G5/4 B5/6 A5/2 | G5/4 E5/4 C5/8 | A5/4 C6/4 E6/4 D6/2 C6/2 | B5/6 A5/2 F#5/4 D#5/4","D6/4 B5/4 G5/4 B5/4 | A5/4 F#5/4 D6/8 | E6/4 D6/2 C6/2 B5/4 A5/4 | F#5/4 A5/4 B5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["E2","C3","A2","B2"],"R/6 R^/2 R/4 R^/4"),bas(["G2","D3","C3","B2"],"R/6 R^/2 R/4 R^/4"))},
   {w:"triangle",v:0.054,s:AABA(arp(["E4 G4 B4","C4 E4 G4","A3 C4 E4","B3 D#4 F#4"],16,2),arp(["G3 B3 D4","D4 F#4 A4","C4 E4 G4","B3 D#4 F#4"],16,2))},{d:1,v:.3,s:rep("k/6 h/2 s/4 h/4",4)}]},
- walk6:{bpm:126,ch:[{w:"p25",v:0.068,vib:1,s:AABA("A5/2 C6/2 B5/2 C6/2 A5/4 F5/4 | B5/2 D6/2 C#6/2 D6/2 B5/4 G5/4 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | A5/4 E5/4 A5/2 B5/2 C6/4","F5/2 A5/2 D6/4 C6/2 A5/2 F5/4 | G5/2 B5/2 D6/4 F6/4 D6/4 | E6/4 G6/4 E6/2 D6/2 C6/4 | G5/4 E5/4 C5/8")},
+ walk6:{bpm:126,ch:[{w:"p25",v:0.068,vib:1,env:{a:.004,s:.4,d:.06},s:AABA("A5/2 C6/2 B5/2 C6/2 A5/4 F5/4 | B5/2 D6/2 C#6/2 D6/2 B5/4 G5/4 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | A5/4 E5/4 A5/2 B5/2 C6/4","F5/2 A5/2 D6/4 C6/2 A5/2 F5/4 | G5/2 B5/2 D6/4 F6/4 D6/4 | E6/4 G6/4 E6/2 D6/2 C6/4 | G5/4 E5/4 C5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["F2","G2","E2","A2"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"),bas(["D3","G2","C3","C3"],"R/1 ./1 R/2 R^/2 ./2 R/1 ./1 R/2 R^/2 ./2"))},
   {w:"p12",v:0.028,s:AABA(arp(["F4 A4 C5 E5","G4 B4 D5","E4 G4 B4","A4 C5 E5"],16,1),arp(["D4 F4 A4","G4 B4 D5 F5","C4 E4 G4","C4 E4 G4"],16,1))},{d:1,v:.35,s:rep("k/2 h/2 s/2 h/1 k/1 k/2 h/2 s/2 h/2",4)}]},
+ /* tres más (r3): ninguna región comparte caminata */
+ walk7:{bpm:116,ch:[{w:"p25",v:0.068,vib:1,env:{a:.008,s:.55,d:.12},s:AABA("E5/2 A5/2 C#6/4 B5/2 A5/2 E5/4 | F#5/2 A5/2 C#6/2 F#6/2 E6/4 C#6/4 | D6/3 C#6/1 B5/2 A5/2 F#5/4 A5/4 | G#5/2 B5/2 E6/4 D6/2 B5/2 G#5/4","F#6/4 E6/2 D6/2 A5/8 | G#5/4 B5/4 E6/8 | E6/2 C#6/2 G#5/2 C#6/2 E6/4 G#6/4 | F#6/4 E6/4 B5/4 G#5/4")},
+  {w:"bass",v:0.093,s:AABA(bas(["A2","F#2","D3","E2"],"R/2 R^/2 R/2 R^/2 R/4 R^/4"),bas(["D3","E2","C#3","E2"],"R/2 R^/2 R/2 R^/2 R/4 R^/4"))},
+  {w:"p12",v:0.028,s:AABA(arp(["A4 C#5 E5","F#4 A4 C#5","D4 F#4 A4","E4 G#4 B4"],16,2),arp(["D4 F#4 A4","E4 G#4 B4","C#4 E4 G#4","E4 G#4 B4"],16,2))},{d:1,v:.35,s:rep("k/4 h/2 h/2 s/4 k/2 h/2",4)}]},
+ walk8:{bpm:96,ch:[{w:"triangle",v:0.085,vib:1,env:{a:.03,s:.85,d:.3},s:AABA("A5/6 F5/2 D5/4 F5/4 | G5/4 B5/4 D6/6 C6/2 | A5/4 F5/2 E5/2 D5/4 A4/4 | C5/4 E5/4 G5/8","A5/4 C6/4 F6/6 E6/2 | E6/4 D6/2 C6/2 G5/8 | B5/4 D6/4 G6/4 F6/2 D6/2 | C#6/4 E6/4 A5/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["D2","G2","D2","C3"],"R/6 R/2 R^/4 R/4"),bas(["F2","C3","G2","A2"],"R/6 R/2 R^/4 R/4"))},
+  {w:"p12",v:0.03,s:AABA(arp(["D4 F4 A4","G3 B3 D4","D4 F4 A4","C4 E4 G4"],16,2),arp(["F4 A4 C5","C4 E4 G4","G3 B3 D4","A3 C#4 E4"],16,2))},{d:1,v:.28,s:rep("k/8 h/4 s/4",4)}]},
+ walk9:{bpm:112,ch:[{w:"p25",v:0.066,vib:1,env:{a:.005,s:.45,d:.09},s:AABA("D5/2 F5/2 Bb5/3 A5/1 Bb5/2 D6/2 F5/4 | G5/2 Bb5/2 D6/4 C6/2 Bb5/2 G5/4 | Eb5/2 G5/2 Bb5/2 Eb6/2 D6/2 C6/2 Bb5/4 | A5/3 C6/3 F6/2 Eb6/2 C6/2 A5/4","Eb6/4 C6/2 G5/2 Eb5/4 G5/4 | F5/2 A5/2 C6/4 Eb6/4 C6/4 | D6/3 F6/3 A6/2 F6/2 D6/2 A5/4 | C6/2 A5/2 F5/2 A5/2 C6/8")},
+  {w:"bass",v:0.093,s:AABA(bas(["Bb2","G2","Eb2","F2"],"R/3 R^/3 R/2 R/3 R/3 R^/2"),bas(["C3","F2","D3","F2"],"R/3 R^/3 R/2 R/3 R/3 R^/2"))},
+  {w:"p12",v:0.028,s:AABA(arp(["Bb4 D5 F5","G4 Bb4 D5","Eb4 G4 Bb4","F4 A4 C5"],16,1),arp(["C4 Eb4 G4","F4 A4 C5 Eb5","D4 F4 A4","F4 A4 C5"],16,1))},{d:1,v:.35,s:rep("k/3 h/3 s/2 k/2 h/2 s/2 h/2",4)}]},
  wild:{bpm:150,ch:[{w:"p25",v:0.075,s:AABA("A5/2 E5/2 A5/2 C6/2 B5/2 A5/2 G#5/4 | G5/2 B5/2 D6/4 C6/2 B5/2 G5/4 | C6/2 B5/2 A5/2 G5/2 F5/4 A5/4 | E5/2 G#5/2 B5/2 E6/2 D6/4 B5/4","F5/2 A5/2 D6/2 F6/2 E6/2 D6/2 A5/4 | G#5/2 B5/2 E6/2 G#6/2 F6/4 E6/4 | E6/2 C6/2 A5/2 C6/2 E6/2 A6/2 G6/4 | F6/2 E6/2 D6/2 B5/2 G#5/4 E5/4")},
   {w:"bass",v:0.102,s:AABA(bas(["A2","G2","F2","E2"],rep("R/1 R^/1",8)),bas(["D2","E2","A2","E2"],rep("R/1 R^/1",8)))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5","G4 B4 D5","F4 A4 C5","E4 G#4 B4"],16,1),arp(["D4 F4 A4","E4 G#4 B4","A4 C5 E5","E4 G#4 B4"],16,1))},{d:1,v:.5,s:rep("k/2 h/2 s/2 h/2",8)}]},
  trainer:{bpm:156,ch:[{w:"p25",v:0.075,s:AABA("E5/2 G5/2 B5/2 E6/2 D6/2 B5/2 G5/2 B5/2 | C#6/4 E6/4 D6/2 C#6/2 A5/4 | D6/2 F#6/2 G6/4 F#6/2 D6/2 B5/4 | A5/2 C#6/2 E6/4 F#6/8","G6/2 E6/2 C6/2 E6/2 G6/4 E6/4 | F#6/2 D6/2 A5/2 D6/2 F#6/4 A6/4 | D#6/4 F#6/4 A6/4 F#6/4 | D#6/4 B5/4 F#5/8")},
@@ -452,12 +462,12 @@ const TR={
  victory:{bpm:132,once:1,ch:[{w:"p25",v:0.083,vib:1,s:"G5/1 C6/1 E6/1 G6/1 ./2 E6/2 G6/8 | F6/2 E6/2 D6/2 C6/2 D6/4 G5/4 | C6/2 E6/2 G6/2 C7/2 B6/2 G6/2 D6/4 | C7/12 ./4"},{w:"p12",v:0.042,s:"E5/8 C5/8 | A5/8 B5/8 | E5/8 F5/8 | E6/12 ./4"},
   {w:"bass",v:0.102,s:bas(["C3","F2","G2"],"R/2 R^/2 R/2 R^/2 R/2 R^/2 R/2 R^/2")+" C3/12 ./4"},{d:1,v:.4,s:rep("k/4 s/4 k/4 s/4",3)+" k/4 s/4 ./8"}]},
  lose:{bpm:70,once:1,ch:[{w:"triangle",v:0.135,vib:1,s:"E5/4 D5/4 C5/4 B4/4 | A4/8 ./8 | F5/4 E5/4 D5/4 C5/4 | B4/4 G#4/4 A4/8"},{w:"bass",v:0.076,s:"A2/16 A2/16 D2/16 E2/8 A1/8"}]},
- map:{bpm:100,ch:[{w:"p25",v:0.06,vib:1,s:AABA("F5/4 A5/4 C6/4 A5/2 G5/2 | F5/4 D5/4 A4/8 | Bb4/2 D5/2 F5/4 D6/4 C6/2 Bb5/2 | A5/4 G5/4 C5/8","G5/4 Bb5/4 D6/4 C6/2 Bb5/2 | A5/4 C6/4 E6/8 | D6/2 C6/2 Bb5/2 A5/2 G5/4 F5/4 | E5/4 G5/4 C6/4 Bb5/4")},
+ map:{bpm:100,ch:[{w:"p25",v:0.062,vib:1,env:{a:.004,s:.35,d:.07},s:AABA("F5/4 A5/4 C6/4 A5/2 G5/2 | F5/4 D5/4 A4/8 | Bb4/2 D5/2 F5/4 D6/4 C6/2 Bb5/2 | A5/4 G5/4 C5/8","G5/4 Bb5/4 D6/4 C6/2 Bb5/2 | A5/4 C6/4 E6/8 | D6/2 C6/2 Bb5/2 A5/2 G5/4 F5/4 | E5/4 G5/4 C6/4 Bb5/4")},
   {w:"bass",v:0.093,s:AABA(bas(["F2","D2","Bb1","C2"],"R/4 R^/4 R/4 R^/4"),bas(["G2","A2","Bb1","C2"],"R/4 R^/4 R/4 R^/4"))},{w:"triangle",v:0.047,s:AABA(arp(["F4 A4 C5","D4 F4 A4","Bb3 D4 F4","C4 E4 G4"],16,2),arp(["G3 Bb3 D4","A3 C4 E4","Bb3 D4 F4","C4 E4 G4"],16,2))},{d:1,v:.3,s:rep("k/8 h/4 h/4",4)}]},
  torre:{bpm:108,ch:[{w:"triangle",v:0.121,vib:1,s:AABA("A5/6 C6/2 B5/4 E5/4 | G5/6 B5/2 A5/8 | F5/4 A5/4 C6/4 B5/4 | G#5/8 E5/8","D6/6 F6/2 E6/4 D6/4 | B5/6 D6/2 G5/8 | C6/4 E6/4 G6/4 E6/4 | D6/4 B5/4 G#5/8")},
   {w:"bass",v:0.093,s:AABA(bas(["A2","E2","F2","E2"],"R/8 R^/8"),bas(["D2","G2","C3","E2"],"R/8 R^/8"))},{w:"p12",v:0.028,s:AABA(arp(["A4 C5 E5 C5","E4 G4 B4 G4","F4 A4 C5 A4","E4 G#4 B4 G#4"],16,1),arp(["D4 F4 A4 F4","D4 G4 B4 G4","C4 E4 G4 E4","E4 G#4 B4 G#4"],16,1))},{d:1,v:.25,s:rep("k/8 h/8",4)}]},
- puzzle:{bpm:128,ch:[{w:"p25",v:0.068,s:AABA("E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 C6/4 | A5/2 C6/2 E6/2 C6/2 A5/4 ./4 | F5/2 A5/2 D6/2 A5/2 F5/2 A5/2 D6/4 | B5/2 D6/2 G6/4 F6/2 D6/2 B5/4","A5/4 C6/2 A5/2 F5/4 A5/4 | Ab5/4 C6/2 Ab5/2 F5/8 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | D6/2 B5/2 G5/2 B5/2 D6/2 F6/2 G6/4")},
-  {w:"bass",v:0.093,s:AABA(bas(["C3","A2","D3","G2"],rep("R/2 R^/2",4)),bas(["F2","F2","E2","G2"],rep("R/2 R^/2",4)))},{w:"p12",v:0.022,s:AABA(arp(["C5 E5 G5","A4 C5 E5","D5 F5 A5","G4 B4 D5"],16,1),arp(["F4 A4 C5","F4 Ab4 C5","E4 G4 B4","G4 B4 D5"],16,1))},{d:1,v:.4,s:rep("k/2 h/2 s/2 h/2",8)}]}};
+ puzzle:{bpm:128,ch:[{w:"p25",v:0.068,s:AABA("E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 C6/4 | A5/2 C6/2 E6/2 C6/2 A5/4 ./4 | F#5/2 A5/2 D6/2 A5/2 F#5/2 A5/2 D6/4 | B5/2 D6/2 G6/4 F6/2 D6/2 B5/4","A5/4 C6/2 A5/2 F5/4 A5/4 | Ab5/4 C6/2 Ab5/2 F5/8 | G5/2 B5/2 E6/4 D6/2 B5/2 G5/4 | D6/2 B5/2 G5/2 B5/2 D6/2 F6/2 G6/4")},
+  {w:"bass",v:0.093,s:AABA(bas(["C3","A2","D3","G2"],rep("R/2 R^/2",4)),bas(["F2","F2","E2","G2"],rep("R/2 R^/2",4)))},{w:"p12",v:0.022,s:AABA(arp(["C5 E5 G5","A4 C5 E5","D5 F#5 A5","G4 B4 D5"],16,1),arp(["F4 A4 C5","F4 Ab4 C5","E4 G4 B4","G4 B4 D5"],16,1))},{d:1,v:.4,s:rep("k/2 h/2 s/2 h/2",8)}]}};
 /* peso de combate en el teléfono (bocina sin graves): bajo más suave, arpegio más alto, melodía doblada una octava abajo en pulso, tarola aguda */
 const PESO=(t,o)=>{const [m,b,a,d]=t.ch;b.v*=o.b;a.v*=o.a;d.sn=1;t.ch.push({w:"p25",v:m.v*o.d,o:-12,s:m.s,mel:1});return t};
 ["wild","trainer"].forEach(k=>PESO(TR[k],AUD.peso));["boss","boss2","boss3"].forEach(k=>PESO(TR[k],AUD.pesoJ));
@@ -466,7 +476,7 @@ Object.values(TR).forEach(t=>{t.ch.forEach(c=>c.p=parseCh(c.s));t.len=Math.max(.
    Se aplica sobre lo ya analizado a toda pista de 16 compases; la batería deja de ser un compás ×4: 16 compases con remates en 8, 12 y 16. */
 const octN=(n,k)=>{const m=/^([A-G][#b]?)(\d)(\^?)$/.exec(n);return m?m[1]+(+m[2]+k)+m[3]:n};
 function VARIA(t){if(t.once||t.len!==256)return;const ch=t.ch,mel=ch.filter((c,i)=>i===0||c.mel),arp=ch.find((c,i)=>i>0&&!c.d&&!c.mel&&c.w!=="bass"),near=(n,ref)=>{let x=n,best=n;for(let k=-3;k<=3;k++){const y=octN(n,k);if(Math.abs(midi(y)-midi(ref))<Math.abs(midi(best)-midi(ref)))best=y}return best};
- ch[0].mel=1;if(arp)arp.arp=1;
+ ch[0].mel=1;if(arp)arp.arp=1;if(ch[0].pan==null)ch[0].pan=-.15;if(arp&&arp.pan==null)arp.pan=.35;
  mel.forEach(c=>{const at={};for(const [k,ev] of Object.entries(c.p.at)){const st=+k;let e=ev;
    /* A″: el lead baja una octava; su doble (ya una octava abajo) sube: las voces se cruzan */
    if(st>=192)e=ev.map(([n,d])=>[octN(n,c===ch[0]?-1:1),d]);
@@ -478,7 +488,7 @@ function VARIA(t){if(t.once||t.len!==256)return;const ch=t.ch,mel=ch.filter((c,i
   /* lo que sonaba en 112–119 y cruzaba 120 se respeta (las notas largas se recortan solas por la envolvente) */
   for(const k of Object.keys(at))if(at[k]===null)delete at[k];c.p={at,len:c.p.len}});
  /* contramelodía en A″: notas del acorde (arpegio) en la octava 5, blancas, pulso 12.5 % suave */
- if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,s:"",p:{at,len:256}})}
+ if(arp){const at={};for(let st=192;st<256;st+=8){const e=arp.p.at[st%arp.p.len]||arp.p.at[(st+1)%arp.p.len];if(e)at[st]=[[near(e[0][0],"E5"),8]]}ch.push({w:"p12",v:.032,cm:1,pan:-.4,s:"",p:{at,len:256}})}
  /* batería de 16 compases: remate corto al final de A′, redoble en el último compás de B, remate final */
  const d=ch.find(c=>c.d);if(d)d.p=bat16(d.p)}
 function bat16(p){const L=p.len,at={};for(let st=0;st<256;st++){const e=p.at[st%L];if(e)at[st]=e}
@@ -507,6 +517,10 @@ function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>R
  if(!MUS.rj)MUS.rj=.7+Math.random()*.6;MUS.play+=.04;if(MUS.play>=AUD.respMin*60*MUS.rj&&!COMBAT[MUS.name]&&!DUCK){MUS.play=0;MUS.rj=.7+Math.random()*.6;RESP=AC.currentTime+AUD.respSeg;sndApply(1.2)}
  const sp=60/MUS.bpm/4;if(MUS.next<AC.currentTime-.1)MUS.next=AC.currentTime+.05;
  while(MUS.next<AC.currentTime+.15){const st=MUS.step;if(MUS.tr.once&&st>=MUS.tr.len){MUS.tr=null;return}const cb=!!COMBAT[MUS.name];MUS.pass=Math.floor(st/MUS.tr.len);MUS.tr.ch.forEach(c=>{const e=musEv(MUS.tr,c,st,cb);if(e)e.forEach(([n,du])=>playN(c,n,du*sp,MUS.next))});MUS.step++;MUS.next+=sp}}
+/* envolvente del lead por pista (a = ataque, s = nivel sostenido, d = caída) y paneo estéreo (un StereoPanner por bus y posición) */
+const ENV0={a:.006,s:.6,d:.12};
+function panTo(out,pan){if(!pan||!out.context.createStereoPanner)return out;const m=out._pn||(out._pn={});if(!m[pan]){const p=out.context.createStereoPanner(),k=out.context.createGain();p.pan.value=pan;k.gain.value=Math.SQRT2;p.connect(k);k.connect(out);m[pan]=p}return m[pan]}
+/* (el panoramizador de potencia constante deja una fuente mono a −3 dB en el centro; ×√2 la devuelve al nivel sin paneo, también en la bocina mono) */
 function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);const bus={t:w,g:out};
  if(c.d){if(n==="k"){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(180,w);o.frequency.exponentialRampToValueAtTime(45,w+.11);g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.3*c.v,w+.003);g.gain.exponentialRampToValueAtTime(.0001,w+.16);o.connect(g);g.connect(out);o.start(w);o.stop(w+.18);noise(.02,.2*c.v,0,3200,"bandpass",0,bus)}
   else if(n==="s"){if(c.sn){noise(.1,.24*c.v,0,3800,"bandpass",0,bus);toneAt(w,330,.05,"triangle",.1*c.v,240,out)}else{noise(.11,.2*c.v,0,1800,"bandpass",0,bus);toneAt(w,220,.06,"triangle",.12*c.v,150,out)}}else noise(.035,.08*c.v,0,7000,"highpass",0,bus);return}
@@ -514,7 +528,7 @@ function playN(c,n,dur,w,out){try{out=out||(MUS.g&&MUS.g.context===AC?MUS.g:MG);
  if(c.w==="bass"){const a=osc("triangle"),b=osc("p25"),bg=AC.createGain();bg.gain.value=AUD.bassP;a.connect(g);b.connect(bg);bg.connect(g);os.push(a,b)}else{const a=osc(c.w);a.connect(g);os.push(a)}
  os.forEach(o=>o.frequency.setValueAtTime(f,w));
  if(c.vib&&dur>.25){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,w+.15);lg.gain.linearRampToValueAtTime(f*.012,w+.3);l.connect(lg);os.forEach(o=>lg.connect(o.frequency));l.start(w);l.stop(end)}
- g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(c.v,w+.006);g.gain.linearRampToValueAtTime(c.v*.6,w+Math.min(.12,dur*.5));g.gain.linearRampToValueAtTime(0,w+dur*.92);g.connect(out);os.forEach(o=>{o.start(w);o.stop(end)})}catch(e){}}
+ const E=c.env||ENV0;g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(c.v,w+Math.min(E.a,dur*.3));g.gain.linearRampToValueAtTime(c.v*E.s,w+Math.min(E.d,dur*.5));g.gain.linearRampToValueAtTime(0,w+dur*.92);g.connect(panTo(out,c.pan));os.forEach(o=>{o.start(w);o.stop(end)})}catch(e){}}
 /* mientras hay una pregunta en pantalla la música baja (el ruido de fondo estorba la lectura); el estado DUCK lo respeta sndApply */
 function sinTactil(){try{return matchMedia("(pointer:fine)").matches&&!matchMedia("(any-pointer:coarse)").matches&&!("ontouchstart" in window)&&!(navigator.maxTouchPoints>0)}catch(e){return false}}
 try{document.body.classList.toggle("sintactil",sinTactil());matchMedia("(pointer:fine)").addEventListener("change",()=>document.body.classList.toggle("sintactil",sinTactil()))}catch(e){}

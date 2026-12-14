@@ -69,6 +69,7 @@ const path=require('path');const {chromium}=require('playwright');
   out.rep={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const c=t.ch[0],bars=[];for(let s=0;s<c.p.len;s+=16)bars.push(JSON.stringify(Array.from({length:16},(_,i)=>c.p.at[s+i]||0)));const d=t.ch.find(c=>c.d);out.rep[k]={mel:new Set(bars).size,de:bars.length,bat:d?d.p.len:0,cm:t.ch.some(c=>c.cm)}}
   /* material distinto en 4 vueltas (con la variación por vuelta): compases únicos × duración del compás */
   out.distinto={};for(const [k,t] of Object.entries(TR)){if(t.once)continue;const cb=!!COMBAT[k],u=new Set();for(let b=0;b<64;b++)u.add(JSON.stringify(t.ch.map(c=>Array.from({length:16},(_,i)=>musEv(t,c,b*16+i,cb)||0))));out.distinto[k]=+(u.size*16*60/t.bpm/4).toFixed(1)}
+  out.timbre={env:new Set(Object.values(TR).map(t=>JSON.stringify(t.ch[0].env||ENV0))).size,leads:new Set(Object.values(TR).map(t=>t.ch[0].w)).size,pan:TR.walk.ch.find(c=>c.arp).pan,iv:/Ab4/.test(TR.title.ch[2].s),vv:/F#5/.test(TR.puzzle.ch[2].s)};
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
   /* alarma 0–20 s con su programador real */
   {const d=await rend(40,()=>{let t=.02;while(t<39.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
@@ -81,10 +82,10 @@ const path=require('path');const {chromium}=require('playwright');
   AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tp=keep.tp;MUS.tr=keep.tr;
   {const a0=ALM.on;ALM.on=0;const fx0=fxLevel();ALM.on=1;out.alarmaManda={mus:musLevel(),fx:fxLevel(),fx0};ALM.on=a0}return out});
  const T=(c,m)=>{if(!c)fail(m)};const COMB=['wild','trainer','boss','boss2','boss3'];
- for(const k of ['title','walk','walk2','walk3','walk4','walk5','walk6','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
+ for(const k of ['title','walk','walk2','walk3','walk4','walk5','walk6','walk7','walk8','walk9','map','torre','puzzle'])T(M.mus[k].seg>=25,'bucle de juego corto: '+k+' '+M.mus[k].seg+' s');
  for(const k of ['wild','trainer','boss','boss2','boss3'])T(M.mus[k]&&M.mus[k].seg>=22,'combate corto: '+k+' '+(M.mus[k]&&M.mus[k].seg)+' s');
  T(M.boss2dif,'la fase 2 del jefe no tiene material propio');
- const gm=['title','walk','walk2','walk3','walk4','walk5','walk6','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
+ const gm=['title','walk','walk2','walk3','walk4','walk5','walk6','walk7','walk8','walk9','map','torre'].map(k=>M.mus[k].rms),mm=gm.reduce((a,b)=>a+b)/gm.length;T(mm>-24&&mm<-16,'música fuera de −20 dBFS RMS: '+mm.toFixed(1));
  T(M.fx.ok.rms-mm>=3.8&&M.fx.bad.rms-mm>=3.8&&M.fx.ok.rms-mm<=8,'efectos no quedan por encima de la música: ok '+M.fx.ok.rms+' bad '+M.fx.bad.rms+' música '+mm.toFixed(1));
  for(const [k,v] of Object.entries(M.fx)){T(!v.clics,'clic en sfx.'+k+': '+v.clics);if(v.pico!=null)T(v.pico<=-0.5,'sfx.'+k+' satura: '+v.pico)}
  T(M.fx.roar.hi>=.4&&M.fx.step.hi>=.2,'roar/step sin agudos para la bocina: '+M.fx.roar.hi+' / '+M.fx.step.hi);
@@ -96,12 +97,13 @@ const path=require('path');const {chromium}=require('playwright');
  {const d=hb('boss')-hb('walk');T(d>=2&&d<=3,'jefe vs caminata (>300 Hz) fuera de +2–3 dB: '+d.toFixed(1))}
  /* identidad por región: lead/bajo/ritmo sobre una copia; ninguna caminata en más de 2 regiones */
  T(M.variante.lead==='p12'&&M.variante.bajo==='triangle'&&M.variante.ritmo&&M.variante.intacta&&M.variante.basura&&M.variante.nada,'variante de región mal aplicada: '+JSON.stringify(M.variante));
- {const R=require('../data/regiones.json'),n={};R.forEach(r=>{const k=(r.musica||{}).pista||'walk';n[k]=(n[k]||0)+1});for(const [k,c] of Object.entries(n))T(c<=2&&M.mus[k],'la caminata '+k+' se repite en '+c+' regiones o no existe')}
+ {const R=require('../data/regiones.json'),n={};R.forEach(r=>{const k=(r.musica||{}).pista||'walk';n[k]=(n[k]||0)+1});for(const [k,c] of Object.entries(n))T(c<=1&&M.mus[k],'la caminata '+k+' se repite en '+c+' regiones o no existe')}
  /* interfaz audible: tick ~1500 Hz y conf cerca de −24 dB; remate ≥ −15 dB y la pista entra cuando el remate termina */
  for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
  T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
  for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat===256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
  for(const [k,v] of Object.entries(M.distinto))T(v>=(COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
+ T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
