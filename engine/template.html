@@ -1569,25 +1569,28 @@ const ALLYF={mac:["macro","#c8b0e8"],neutra:["neutro","#e8cce8"],bento:["linfB",
 const ALLYT={Depurador:"macro",Fagocito:"neutro",Humoral:"linfB",Regulador:"treg",Supresor:"treg",Antimetabolito:"tableta",Endosomal:"paraguas",Podoprotector:"podo","Anti-citocina":"mab",Depletor:"mab",Alquilante:"ciclon",
  Glucocorticoide:"llama",Recambio:"bolsa","Anti-C5aR":"capsula","Diurético":"gota",Nefroprotector:"hexa",Sonda:"sonda","Anti-complemento":"mab"};
 function allyForm(id,cr){return ALLYF[id]||[ALLYT[cr.type]||"macro",FXCOL[cr.type]||"#c8b0e8"]}
-function allySpr(id,cr,evo,fr){const F=allyForm(id,cr),form=F[0],c0=cr.color||F[1],c=form==="sonda"?mix(c0,(REGPAL[+regionOf(META.id).id]||REGPAL[1])[2],.5):c0;
- return sprite("ab|"+id+"|"+form+"|"+c+"|"+(evo?1:0)+"|"+fr+"|"+(form==="sonda"?regionOf(META.id).id:""),48,48,()=>{const X=24,B=47,P=(a,b,w,h,cc)=>px(X+a,B+b,w,h,cc),C=(a,b,r,cc)=>circ(X+a,B+b,r,cc),E=(a,b,rx,ry,cc)=>oval(X+a,B+b,rx,ry,cc),L=(a,b,a2,b2,cc,w)=>line(X+a,B+b,X+a2,B+b2,cc,w);
+/* back=1: sprite DE ESPALDAS nativo a 64×64 (escala 4/3 trazada con primitivas, sin reescalar píxeles): lo que es «de frente» (núcleo, ventana, panel, etiqueta) se ve a través del citoplasma o se cambia por la cara dorsal */
+function allySpr(id,cr,evo,fr,back){const F=allyForm(id,cr),form=F[0],c0=cr.color||F[1],c=form==="sonda"?mix(c0,(REGPAL[+regionOf(META.id).id]||REGPAL[1])[2],.5):c0;
+ const SZ=back?64:48,K=back?4/3:1,R=Math.round;
+ return sprite("ab|"+id+"|"+form+"|"+c+"|"+(evo?1:0)+"|"+fr+"|"+(form==="sonda"?regionOf(META.id).id:"")+(back?"|b":""),SZ,SZ,()=>{const X=SZ/2,B=SZ-1,P=(a,b,w,h,cc)=>{const x0=X+R(a*K),y0=B+R(b*K);px(x0,y0,Math.max(1,X+R((a+w)*K)-x0),Math.max(1,B+R((b+h)*K)-y0),cc)},C=(a,b,r,cc)=>circ(X+R(a*K),B+R(b*K),Math.max(1,R(r*K)),cc),E=(a,b,rx,ry,cc)=>oval(X+R(a*K),B+R(b*K),Math.max(1,R(rx*K)),Math.max(1,R(ry*K)),cc),L=(a,b,a2,b2,cc,w)=>line(X+R(a*K),B+R(b*K),X+R(a2*K),B+R(b2*K),cc,Math.max(1,R((w||1)*K)));
+  const NU=col=>back?mix(col,c,.6):col;
   const dk=tint(c,-.28),lt=tint(c,.35),nuc="#5a2a9a",ink="#22202c";
   const Yab=(x,y,s,col)=>{L(x,y,x,y-3*s,col,2);L(x,y-3*s,x-2*s,y-5*s,col,2);L(x,y-3*s,x+2*s,y-5*s,col,2)};
   switch(form){
    case"macro":E(0,-14,16,13,c);C(-9,-22,8,c);C(8,-24,8,c);L(-12,-14,-21,-6,c,4);C(-22,-5,3,c);L(12,-18,21,-26,c,4);C(22,-27,3,c);L(-6,-28,-11,-36+fr,c,3);C(-11,-37+fr,2,c);L(5,-30,9,-38-fr,c,3);C(9,-39-fr,2,c);
-    E(3,-19,7,5,"#3a1a7a");E(2,-20,5,3,"#6a3ac0");C(6,-17,2,"#3a1a7a");P(0,-21,2,1,"#a888e8");C(-5,-15,3,tint(c,-.12));C(7,-11,2,tint(c,-.12));C(-1,-7,2,tint(c,-.08));P(-13,-3,26,2,dk);break;
-   case"neutro":C(0,-17,16,c);for(let i=0;i<12;i++){const a=Math.PI+i*Math.PI/11;C(Math.cos(a)*16,-17+Math.sin(a)*16,2,c)}C(-6,-18,4,tint(nuc,.3));C(1,-22,4,tint(nuc,.3));C(7,-16,4,tint(nuc,.3));P(-6,-19,13,2,tint(nuc,.3));
+    E(3,-19,7,5,NU("#3a1a7a"));E(2,-20,5,3,NU("#6a3ac0"));C(6,-17,2,NU("#3a1a7a"));if(!back)P(0,-21,2,1,"#a888e8");C(-5,-15,3,tint(c,-.12));C(7,-11,2,tint(c,-.12));C(-1,-7,2,tint(c,-.08));P(-13,-3,26,2,dk);break;
+   case"neutro":C(0,-17,16,c);for(let i=0;i<12;i++){const a=Math.PI+i*Math.PI/11;C(Math.cos(a)*16,-17+Math.sin(a)*16,2,c)}C(-6,-18,4,NU(tint(nuc,.3)));C(1,-22,4,NU(tint(nuc,.3)));C(7,-16,4,NU(tint(nuc,.3)));P(-6,-19,13,2,NU(tint(nuc,.3)));
     for(let i=0;i<16;i++)P(-12+(i*7)%24,-29+((i*11)%24),1,1,"#b878c0");break;
-   case"linfB":C(0,-16,15,c);C(1,-17,11,tint("#3a2a8a",.45));C(-3,-21,4,tint("#3a2a8a",.6));for(let i=0;i<5;i++){const a=Math.PI*1.15+i*Math.PI*.175,x=Math.cos(a)*15,y=-16+Math.sin(a)*15;Yab(x,y,1.3,"#e86aa8")}break;
+   case"linfB":C(0,-16,15,c);C(1,-17,11,NU(tint("#3a2a8a",.45)));if(!back)C(-3,-21,4,tint("#3a2a8a",.6));for(let i=0;i<5;i++){const a=Math.PI*1.15+i*Math.PI*.175,x=Math.cos(a)*15,y=-16+Math.sin(a)*15;Yab(x,y,1.3,"#e86aa8")}break;
    case"treg":P(-13,-24,26,20,dk);P(-14,-6,28,3,tint(dk,-.2));C(0,-18,14,c);C(0,-20,9,tint(c,.15));for(let i=0;i<16;i++){const a=i*Math.PI/8;P(Math.cos(a)*11-1,-38+Math.sin(a)*3,2,1,i%2?"#fff3a0":"#f2c531")}break;
-   case"robot":P(-11,-4,8,4,"#5a5f70");P(3,-4,8,4,"#5a5f70");P(-15,-31,30,27,c);P(-15,-31,30,2,lt);P(-10,-27,20,15,dk);for(let i=0;i<4;i++)P(-8,-25+i*3,16,1,tint(dk,-.25));P(-19,-27,4,14,"#8a8fa0");P(15,-27,4,14,"#8a8fa0");P(-1,-39,2,8,"#8a8fa0");C(0,-40,2,"#5b8fd6");lbl("MMF",X-6,B-10,"#fff","#3a4050");break;
+   case"robot":P(-11,-4,8,4,"#5a5f70");P(3,-4,8,4,"#5a5f70");P(-15,-31,30,27,c);P(-15,-31,30,2,lt);if(back){/* espalda: batería y rejilla de ventilación */P(-9,-27,18,8,"#5a5f70");P(-8,-26,7,6,"#3a4050");P(1,-26,7,6,"#3a4050");for(let i=0;i<3;i++){P(-7+i*2,-24,1,3,"#7fd35f");P(2+i*2,-24,1,3,i<2?"#7fd35f":"#5a5f70")}P(-1,-28,2,2,"#3a4050");for(let i=0;i<4;i++)P(-10,-16+i*3,20,1,tint(dk,-.25))}else{P(-10,-27,20,15,dk);for(let i=0;i<4;i++)P(-8,-25+i*3,16,1,tint(dk,-.25))}P(-19,-27,4,14,"#8a8fa0");P(15,-27,4,14,"#8a8fa0");P(-1,-39,2,8,"#8a8fa0");C(0,-40,2,"#5b8fd6");if(!back)lbl("MMF",X-6,B-10,"#fff","#3a4050");break;
    case"sonda":{/* la Sonda cambia de equipo según la región: antena, plato de radar, brazo con pipeta o sensor doble */const rg=+(regionOf(META.id).id)||1,va=rg%4;
     /* silueta distinta por región: 1 plato de radar grande · 2 dos pinzas · 3 periscopio y orugas altas · 0 sonda de serie */
     if(va===1){L(-9,-22,-14,-36,"#8a8fa0",2);E(-14,-38,9,3,"#c8ccd8");E(-14,-39,8,2,"#eef0f6");C(-14,-38,1,"#e0504a")}
     else if(va===2){for(const g of[-1,1]){L(g*15,-12,g*22,-18,"#8a8fa0",3);L(g*22,-18,g*20,-25,"#8a8fa0",2);L(g*22,-18,g*25,-24,"#8a8fa0",2);C(g*20,-26,1,"#e0504a");C(g*25,-25,1,"#e0504a")}}
     else if(va===3){P(-12,-40,3,18,"#5a5f70");P(-14,-42,7,3,"#3a4050");C(-11,-41,1,"#5cff8a");P(-20,-9,40,9,"#2a3040");for(let i=0;i<8;i++)C(-17+i*5,-4,2,"#8a8fa0")}}
     P(-17,-7,34,7,"#3a4050");for(let i=0;i<6;i++)C(-14+i*5.6,-3,2,"#5a5f70");P(-17,-7,34,1,"#5a5f70");
-    E(0,-16,16,9,c);P(-16,-16,32,8,c);P(-16,-9,32,2,dk);for(let i=0;i<3;i++)P(-12+i*9,-14,6,1,dk);C(-5,-25,5,"#9ad0f0");C(-6,-26,2,"#e8f6ff");L(9,-22,12,-34,"#8a8fa0",2);C(12,-35,2,"#5cff8a");L(-15,-10,-22,-3,"#3a4050",2);break;
+    E(0,-16,16,9,c);P(-16,-16,32,8,c);P(-16,-9,32,2,dk);for(let i=0;i<3;i++)P(-12+i*9,-14,6,1,dk);if(back){C(-5,-25,5,"#5a5f70");for(let i=0;i<3;i++)P(-8,-27+i*2,6,1,"#3a4050")}else{C(-5,-25,5,"#9ad0f0");C(-6,-26,2,"#e8f6ff")}L(9,-22,12,-34,"#8a8fa0",2);C(12,-35,2,"#5cff8a");L(-15,-10,-22,-3,"#3a4050",2);break;
    case"paraguas":P(-1,-24,2,20,"#7a5a2a");P(-1,-4,4,1,"#7a5a2a");P(2,-6,1,2,"#7a5a2a");P(-7,-4,4,4,"#3d5a8a");P(3,-4,4,4,"#3d5a8a");
     for(let y=-44;y<=-22;y++){const k=(y+44)/22,w=Math.round(22*Math.sqrt(Math.min(1,k*1.15)));for(let x=-w;x<w;x++)P(x,y,1,1,(Math.floor((x+w)/(w/3+1))%2)?c:lt)}for(let i=-3;i<=3;i++)L(0,-44,i*7,-22,dk);for(let i=0;i<6;i++)C(-18+i*7,-22,2,c);break;
    case"podo":P(-20,-4,40,3,"#f2e6a0");P(-20,-1,40,1,tint("#f2e6a0",-.3));for(let i=0;i<10;i++)P(-19+i*4,-8,2,4,i%2?dk:c);L(-8,-20,-14,-8,c,3);L(8,-20,14,-8,c,3);L(0,-18,0,-8,c,3);C(0,-25,12,c);C(1,-24,6,tint(nuc,.45));break;
@@ -1600,13 +1603,13 @@ function allySpr(id,cr,evo,fr){const F=allyForm(id,cr),form=F[0],c0=cr.color||F[
     {const hx=(x0,y0)=>{for(let i=0;i<6;i++){const a=i*Math.PI/3,b=a+Math.PI/3;L(x0+Math.cos(a)*3,y0+Math.sin(a)*3,x0+Math.cos(b)*3,y0+Math.sin(b)*3,"#c87a10")}};hx(-5,-16);hx(1,-16);hx(-2,-21);hx(4,-21)}break;
    case"capsula":C(-9,-13,10,"#f4f4f0");P(-9,-23,11,21,"#f4f4f0");C(9,-13,10,c);P(2,-23,7,21,c);P(2,-23,1,21,ink);P(-15,-19,9,2,"#ffffff");P(5,-20,6,1,lt);P(-17,-2,34,2,dk);break;
    case"tableta":E(0,-11,19,8,dk);P(-19,-17,38,6,dk);E(0,-17,19,10,c);E(-1,-18,17,8,tint(c,.12));P(-15,-17,30,1,dk);E(-7,-22,5,2,lt);break;
-   case"bolsa":P(-3,-44,6,4,"#c8ccd8");P(-13,-40,26,32,"#f4f0e6");P(-12,-28,24,19,c);P(-12,-28,24,1,lt);P(-8,-37,16,5,"#ffffff");P(-6,-36,12,1,"#8a8fa0");P(-2,-8,4,7,"#c8ccd8");P(-6,-1,12,1,"#8a8fa0");break;
+   case"bolsa":P(-3,-44,6,4,"#c8ccd8");P(-13,-40,26,32,"#f4f0e6");P(-12,-28,24,19,c);P(-12,-28,24,1,lt);if(!back){P(-8,-37,16,5,"#ffffff");P(-6,-36,12,1,"#8a8fa0")}else P(-12,-40,2,32,tint("#f4f0e6",-.12));P(-2,-8,4,7,"#c8ccd8");P(-6,-1,12,1,"#8a8fa0");break;
    case"hexa":for(let y=-36;y<=-4;y++){const w=Math.round(16-Math.abs(y+20)*.5);P(-w,y,w*2,1,c)}for(let y=-28;y<=-12;y++){const w=Math.round(8-Math.abs(y+20)*.5);P(-w,y,w*2,1,lt)}C(12,-29,3,"#e0555a");P(-18,-21,4,2,dk);P(14,-14,4,2,dk);break;
    case"gota":C(0,-14,13,c);for(let k=0;k<26;k++){const w=Math.round(k*.5);P(-w,-41+k,w*2+1,1,c)}C(-5,-18,3,lt);P(-3,-30,2,6,lt);P(-14,-2,28,2,dk);break}
   if(evo){P(-6,-46,2,3,"#f2c94c");P(-1,-47,2,4,"#f2c94c");P(4,-46,2,3,"#f2c94c")}
-  autoShade(48,48);rimDark(48,48,form==="macro"?.38:.58);
+  autoShade(SZ,SZ);rimDark(SZ,SZ,form==="macro"?.38:.58);
   /* punto de luz en la parte alta izquierda de la silueta */
-  try{let xl=-1,t0=0;const d=cx.getImageData(0,0,48,48).data;for(t0=0;t0<48;t0++){let f1=0;for(let x=0;x<48;x++)if(d[(t0*48+x)*4+3]>40){f1=1;break}if(f1)break}const yy=Math.min(47,t0+4);for(let x=0;x<48;x++)if(d[(yy*48+x)*4+3]>40){xl=x;break}if(xl>=0){px(xl+3,yy,2,2,"#ffffff");px(xl+5,yy-1,1,1,"#ffffff")}}catch(e){}})}
+  try{let xl=-1,t0=0;if(back)throw 0;const d=cx.getImageData(0,0,48,48).data;for(t0=0;t0<48;t0++){let f1=0;for(let x=0;x<48;x++)if(d[(t0*48+x)*4+3]>40){f1=1;break}if(f1)break}const yy=Math.min(47,t0+4);for(let x=0;x<48;x++)if(d[(yy*48+x)*4+3]>40){xl=x;break}if(xl>=0){px(xl+3,yy,2,2,"#ffffff");px(xl+5,yy-1,1,1,"#ffffff")}}catch(e){}})}
 /* contorno interior: el borde de la silueta se oscurece (salvo el labio superior), para que se lea sobre cualquier fondo */
 function rimDark(w,h,q){q=q||.58;try{const im=cx.getImageData(0,0,w,h),d=im.data,A=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>40,o=new Uint8ClampedArray(d);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!A(x,y))continue;if(A(x-1,y)&&A(x+1,y)&&A(x,y+1)&&(A(x,y-1)))continue;if(!A(x,y-1)&&A(x,y+1)&&A(x-1,y)&&A(x+1,y))continue;const i=(y*w+x)*4;for(let c=0;c<3;c++)o[i+c]=d[i+c]*q}
@@ -1810,9 +1813,9 @@ function fitSprA(c,ref,x,y,w,h,ID,clip){const b=sprBox(ref||c),bw=b[2]-b[0]+1,bh
  cx.save();if(clip){cx.beginPath();cx.rect(clip[0],clip[1],clip[2],clip[3]);cx.clip()}try{cx.drawImage(c,0,0,c.width,c.height,L,T,W,H)}catch(e){}cx.restore()}
 function rbPhase(f){return f.hp>66?1:f.hp>33?2:3}
 function rbArena(rb){return{sky:mix(rb.color,"#000000",.78),band:mix(rb.color,"#000000",.55),gr:mix(rb.color,"#22202c",.62)}}
-/* ALIADO DE ESPALDAS, estilo GBA: más grande que el enemigo (×ASC), apoyado abajo y recortado por el borde del lienzo; la cara que vemos es la dorsal:
+/* ALIADO DE ESPALDAS, estilo GBA: sprite dorsal propio de 64×64 a escala entera (×1), más grande que el enemigo y apoyado en el borde inferior; la cara que vemos es la dorsal:
    en sombra de abajo hacia arriba (la luz viene del lado del rival) y con filo de luz solo en el contorno superior derecho */
-const ASC=1.3,ABOT=99,ABK=new WeakMap();
+const ASC=1,ABOT=96,ABK=new WeakMap();
 function allyBack(s){let o=ABK.get(s);if(o)return o;o=document.createElement("canvas");o.width=s.width;o.height=s.height;const g=o.getContext("2d");g.drawImage(s,0,0);
  try{const W=o.width,H=o.height,im=g.getImageData(0,0,W,H),d=im.data,A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>40;let y0=H,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A(x,y)){y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const out=new Uint8ClampedArray(d);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!A(x,y))continue;const i=(y*W+x)*4,t=(y-y0)/Math.max(1,y1-y0),k=1-Math.max(0,t-.35)*.55-(x<W*.3?.08:0);
@@ -1848,9 +1851,9 @@ function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zone
    if(wf)drawSq(tintSpr(s,"#ffffff"),x+ID[0],Math.max(oy+3+(s.height-1-bb[1]),s.height-bb[0]+1)+bob+rc[1]+ID[1],sq[0]*pop*ID[2],sq[1]*pop*ID[3],1);else if(hit||atk){const ts2=tintSpr(s,hit?"#ff4030":typeColor(f.type));drawSq(ts2,x+ID[0],Math.max(oy+3+(s.height-1-bb[1]),s.height-bb[0]+1)+bob+rc[1]+ID[1],sq[0]*pop*ID[2]*(hit?1.06:1),sq[1]*pop*ID[3]*(hit?.92:1),hit?.45:.3)}}
   if(b.blink>0)b.blink--}
  /* aliado (de espaldas) */
- if(b.af&&b.af.t<22){const o=b.af;o.t++;drawSq(allySpr(o.o.id,CREA[o.o.id],o.o.evo,0),AX0,90+Math.round(o.t*1.4),1,1,1-o.t/22,86)}
+ if(b.af&&b.af.t<22){const o=b.af;o.t++;drawSq(allyBack(allySpr(o.o.id,CREA[o.o.id],o.o.evo,0,1)),AX0,90+Math.round(o.t*1.4),1,1,1-o.t/22,86)}
  else if(a){const cr=CREA[a.id],ash=b.ashake>0?(b.ashake--%2?2:-2):0,rc=fxRecoil(b,"ally"),sq=fxSquash(b,"ally"),ain=b.af?E((b.ain=(b.ain||0)+1)/14):1,breathe=Math.round(Math.sin(frame/14)*.6);
-  drawSq(allyBack(allySpr(a.id,cr,a.evo,fr)),AX0+ash+rc[0]+aOff+Math.round((1-ain)*-80),ABOT+rc[1],sq[0]*ASC,sq[1]*ASC*(1+breathe*.02),b.ablink>0?.7:1);if(b.fx&&b.fx.kind==="foe"&&b.fx.fc>0&&b.fx.fc<=2)drawSq(tintSpr(allyBack(allySpr(a.id,cr,a.evo,fr)),"#ffffff"),AX0+ash+rc[0]+aOff,ABOT+rc[1],sq[0]*ASC,sq[1]*ASC,1);if(b.ablink>0)b.ablink--;
+  drawSq(allyBack(allySpr(a.id,cr,a.evo,fr,1)),AX0+ash+rc[0]+aOff+Math.round((1-ain)*-80),ABOT+rc[1],sq[0]*ASC,sq[1]*ASC*(1+breathe*.02),b.ablink>0?.7:1);if(b.fx&&b.fx.kind==="foe"&&b.fx.fc>0&&b.fx.fc<=2)drawSq(tintSpr(allyBack(allySpr(a.id,cr,a.evo,fr,1)),"#ffffff"),AX0+ash+rc[0]+aOff,ABOT+rc[1],sq[0]*ASC,sq[1]*ASC,1);if(b.ablink>0)b.ablink--;
   if(b.lvup&&frame-b.lvup<50){const t=frame-b.lvup;for(let i=0;i<6;i++){const yy=82-((t*1.2+i*9)%40);px(22+i*7,yy,1,3,"#fff3a0");px(21+i*7,yy+1,3,1,"#fff3a0")}if(t<40)ftxt("¡NV↑!",40,46-Math.min(8,t/3),"#f2c531",{ol:"#22202c",al:"c"})}}
  cx.restore();
  /* cajas (entran tras las plataformas) */
