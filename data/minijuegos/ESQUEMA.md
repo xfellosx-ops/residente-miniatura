@@ -12,6 +12,6 @@ Cada archivo es una lista de objetos:
 - `a`: índice (0-based) de la correcta. Reparte la posición de la correcta de forma balanceada.
 - `x`: explicación ≤25 palabras que enseña el porqué (no repite la pregunta).
 - `ref`: fuente vigente según `docs/GUIAS_VIGENTES.md` y la política de CLAUDE.md (CCN 7.ª ed., KDIGO incluidos borradores, IMIN; lo demás ≤5 años salvo parteaguas). No citar PMID de memoria.
-- `cat`: concepto | definicion | criterio | histo | clinica | clasif | dx | corte | respuesta | tx | dosis | mecanismo | adverso | ensayo | interpretacion | riesgo | induccion
+- `cat`: blanco | interaccion | ajuste | banff | donante | concepto | definicion | criterio | histo | clinica | clasif | dx | corte | respuesta | tx | dosis | mecanismo | adverso | ensayo | interpretacion | riesgo | induccion
 - `tema_id`: 1–26 según `data/temario.json`.
 - Español de México. Nada de datos de pacientes reales.
