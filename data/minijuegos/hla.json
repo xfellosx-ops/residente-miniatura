@@ -111,7 +111,7 @@
   "datos": "Suero tomado 10 días después de timoglobulina: FCXM-T pos y FCXM-B pos, sin DSA nuevos.",
   "q": "¿Causa probable?",
   "opts": [
-   "DSA de novo de clase I",
+   "DSA de novo clase I",
    "Anticuerpos de la ATG",
    "Autoanticuerpo IgM"
   ],
@@ -142,7 +142,7 @@
   "q": "¿Primera explicación técnica?",
   "opts": [
    "Unión a receptores Fc",
-   "DSA de clase I potente",
+   "DSA clase I potente",
    "Efecto de prozona"
   ],
   "a": 0,
@@ -156,7 +156,7 @@
   "datos": "FCXM-T pos, FCXM-B neg, Luminex sin DSA.",
   "q": "¿Cómo se interpreta?",
   "opts": [
-   "DSA de clase II típico y fuerte",
+   "DSA clase II típico y fuerte",
    "Artefacto o anticuerpo no HLA",
    "Riesgo bajo confirmado"
   ],
@@ -187,7 +187,7 @@
   "q": "¿Explicación más probable?",
   "opts": [
    "HLA desnaturalizado",
-   "DSA por memoria inmune",
+   "DSA por memoria",
    "Efecto prozona"
   ],
   "a": 0,
@@ -216,7 +216,7 @@
   "datos": "Retrasplante; primer donante DR15. Hoy sin anti-DR15, pero un suero de 2019 tenía MFI 8000.",
   "q": "¿Cómo considerar DR15?",
   "opts": [
-   "Antígeno ya aceptable",
+   "Antígeno aceptable",
    "Irrelevante hoy",
    "Antígeno inaceptable"
   ],
@@ -293,7 +293,7 @@
   "opts": [
    "Sí, suero vigente",
    "No, repetir Luminex",
-   "Sí, el cPRA lo resuelve"
+   "Sí, por el cPRA"
   ],
   "a": 1,
   "x": "Tras transfusión, embarazo o trasplante se repiten anticuerpos 2-4 semanas después; el suero previo ya no representa.",
@@ -442,7 +442,7 @@
   "q": "¿Cómo se clasifica el DSA?",
   "opts": [
    "De novo persistente",
-   "Anticuerpo no HLA tardío",
+   "Anticuerpo no HLA",
    "Preformado transitorio"
   ],
   "a": 2,
@@ -471,7 +471,7 @@
   "q": "¿Por qué la discordancia?",
   "opts": [
    "Luminex: más sensible",
-   "La CDC es más sensible",
+   "CDC: más sensible",
    "Luminex detecta IgM"
   ],
   "a": 0,
@@ -552,7 +552,7 @@
   "cat": "concepto",
   "q": "¿Qué representa el cPRA?",
   "opts": [
-   "% de lisis en el panel celular",
+   "% de lisis del panel",
    "% de donantes incompatibles",
    "MFI del DSA más alto"
   ],
@@ -567,7 +567,7 @@
   "q": "¿De qué depende el cPRA?",
   "opts": [
    "MFI promedio total",
-   "Número de embarazos previos",
+   "Embarazos previos",
    "Antígenos inaceptables"
   ],
   "a": 2,
@@ -649,7 +649,7 @@
   "q": "¿Qué DSA de novo predomina?",
   "opts": [
    "Clase II, sobre todo DQ",
-   "Clase I, sobre todo HLA-A",
+   "Clase I, sobre todo A",
    "Clase I, sobre todo C"
   ],
   "a": 0,
@@ -1120,7 +1120,7 @@
   "opts": [
    "PRA por CDC histórico",
    "DSA preformado con FCXM+",
-   "Edad avanzada del donante"
+   "Edad del donante"
   ],
   "a": 1,
   "x": "El DSA preformado con citometría positiva es el principal predictor de AMR temprano.",
@@ -1268,7 +1268,7 @@
   "cat": "induccion",
   "q": "Mecanismo de basiliximab:",
   "opts": [
-   "Depleta los linfocitos T",
+   "Depleta linfocitos T",
    "Bloquea CD80 y CD86",
    "Bloquea CD25 del IL-2R"
   ],
@@ -1365,7 +1365,7 @@
   "cat": "induccion",
   "q": "Indicación de imlifidasa autorizada por la EMA:",
   "opts": [
-   "AMR crónico activo de inicio tardío",
+   "AMR crónico activo tardío",
    "Inducción en riesgo bajo",
    "Cruzada positiva con fallecido"
   ],
@@ -1406,7 +1406,7 @@
   "cat": "induccion",
   "q": "Tratamiento estándar del AMR activo:",
   "opts": [
-   "Bolos de esteroide aislados",
+   "Bolos de esteroide",
    "Plasmaféresis más IgIV",
    "Aumentar micofenolato"
   ],
@@ -1488,7 +1488,7 @@
   "cat": "induccion",
   "q": "El intercambio pareado sirve para:",
   "opts": [
-   "Negativizar la cruzada con IgIV",
+   "Negativizar la cruzada",
    "Reducir la isquemia fría",
    "Evitar DSA contra el donante"
   ],
@@ -1723,7 +1723,7 @@
   "cat": "banff",
   "q": "cg1a significa dobles contornos vistos:",
   "opts": [
-   "Por microscopía de luz común",
+   "Por microscopía de luz",
    "Por microscopía electrónica"
   ],
   "a": 1,
@@ -1765,7 +1765,7 @@
   "q": "La hialinosis arteriolar «ah» sugiere sobre todo:",
   "opts": [
    "Toxicidad por CNI",
-   "Rechazo celular agudo",
+   "Rechazo celular",
    "Infección por BK"
   ],
   "a": 0,
@@ -1808,7 +1808,7 @@
   "opts": [
    "5-10 células por túbulo",
    "1-4 células por túbulo",
-   "Más de 10 células por túbulo"
+   ">10 células por túbulo"
   ],
   "a": 0,
   "x": "t1 = 1-4, t2 = 5-10, t3 = >10 células mononucleares por corte tubular o rotura de membrana basal.",
@@ -1833,7 +1833,7 @@
   "cat": "banff",
   "q": "Grado II de TCMR crónico activo:",
   "opts": [
-   "Tubulitis t3 en zonas de fibrosis",
+   "Tubulitis t3 en fibrosis",
    "Arteriopatía crónica del injerto"
   ],
   "a": 1,
@@ -2191,7 +2191,7 @@
   "q": "Maastricht III corresponde a:",
   "opts": [
    "Retiro planeado de soporte",
-   "Paro cardiaco fuera del hospital",
+   "Paro extrahospitalario",
    "Paro en muerte encefálica"
   ],
   "a": 0,
