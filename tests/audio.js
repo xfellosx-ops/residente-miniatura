@@ -110,7 +110,7 @@ const path=require('path');const {chromium}=require('playwright');
  {const R=require('../data/regiones.json'),n={};R.forEach(r=>{const k=(r.musica||{}).pista||'walk';n[k]=(n[k]||0)+1});for(const [k,c] of Object.entries(n))T(c<=1&&M.mus[k],'la caminata '+k+' se repite en '+c+' regiones o no existe')}
  /* interfaz audible: tick ~1500 Hz y conf cerca de −24 dB; remate ≥ −15 dB y la pista entra cuando el remate termina */
  for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
- T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
+ /* r6: el nivel del remate se fija en teléfono (≈ −13.5 dB, más abajo); aquí solo que no quede flojo en banda completa */T(M.fx.sting.rms>=-18.5,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
  for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat>=256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
  for(const [k,v] of Object.entries(M.distinto))T(v>=(['boss','boss2'].includes(k)?90:['wild','trainer'].includes(k)?80:COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
@@ -121,6 +121,22 @@ const path=require('path');const {chromium}=require('playwright');
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
  T(M.mus.victory.once&&M.mus.lose.once,'victoria y derrota se repiten en bucle');
  if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(M,null,1));
+ /* r6: jerarquía y poderes medidos como en una bocina de teléfono (pasaaltos 400 Hz 24 dB/oct, pasabajos 7 kHz, +4 dB en 3 kHz; RMS máximo en 400 ms) */
+ const PH=await p.evaluate(async()=>{const SR=44100,keep={AC,MG,FG,AG,NZ,g:MUS.g,tr:MUS.tr};MUS.tr=null;SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;const db=x=>20*Math.log10(Math.max(x,1e-9));
+  async function rend(sec,fn){const off=new OfflineAudioContext(1,Math.ceil((sec+.3)*SR),SR);audioGraph(off);off.suspend(.3).then(()=>{fn(off);off.resume()});const buf=await off.startRendering();
+   const o2=new OfflineAudioContext(1,buf.length,SR),s=o2.createBufferSource();s.buffer=buf;let n=s;
+   for(const [t,f,q] of [["highpass",400,.707],["highpass",400,.707],["lowpass",7000,.707],["peaking",3000,1]]){const x=o2.createBiquadFilter();x.type=t;x.frequency.value=f;x.Q.value=q;if(t==="peaking")x.gain.value=4;n.connect(x);n=x}
+   n.connect(o2.destination);s.start();return (await o2.startRendering()).getChannelData(0).subarray(Math.floor(.3*SR))}
+  const st400=d=>{const W=17640;let m=0;for(let o=0;o+W<=d.length;o+=W/4){let q=0;for(let i=o;i<o+W;i++)q+=d[i]*d[i];m=Math.max(m,Math.sqrt(q/W))}return m};
+  const out={fx:{},pow:{}};for(const k of ['tick','conf','ok','bad','small','lvlup','win','master','heal']){OKR=0;out.fx[k]=+db(st400(await rend(2.2,()=>sfx[k]()))).toFixed(1)}
+  out.fx.sting=+db(st400(await rend(1.5,()=>sting(.31,MG)))).toFixed(1);
+  for(const k of Object.keys(POW))out.pow[k]=+db(st400(await rend(1.5,()=>sfx.power('player',k)))).toFixed(1);
+  AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tr=keep.tr;return out});
+ {const f=PH.fx,ord=[['tick','conf'],['conf','ok'],['conf','bad'],['ok','small'],['bad','small'],['small','lvlup'],['lvlup','win'],['win','master']];
+  for(const [a,c] of ord)T(f[a]<f[c],'jerarquía en teléfono: sfx.'+a+' ('+f[a]+') no queda debajo de sfx.'+c+' ('+f[c]+')');
+  T(Math.abs(f.ok-f.bad)<=1.5,'ok y bad desparejos en teléfono: '+f.ok+' / '+f.bad);T(f.heal<=-15,'sfx.heal demasiado fuerte en teléfono: '+f.heal);T(f.sting<=-12.5&&f.sting>=-15,'remate fuera de ≈ −13.5 dB en teléfono: '+f.sting);
+  const pv=Object.values(PH.pow),mx=Math.max(...pv),mn=Math.min(...pv);T(mx-mn<=4,'poderes desparejos en teléfono (>4 dB): '+JSON.stringify(PH.pow));for(const [k,v] of Object.entries(PH.pow))T(Math.abs(v+17)<=2,'poder '+k+' fuera de −17 ±2 dB en teléfono: '+v)}
+ if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(PH));
  /* voz: lee la retroalimentación (≤40 palabras tras el encabezado), 🔁 repite, la alarma la calla y se retoma */
  {const q=await b.newPage({viewport:{width:400,height:800}});q.on('pageerror',e=>errs.push(e.message));await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
   await q.addInitScript(()=>{window.__said=[];const ss={speak:u=>{window.__said.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>{u.onend&&u.onend()},300)},10)},cancel:()=>{window.__said.push('<cancel>')},getVoices:()=>[],addEventListener:()=>{}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:ss})});

@@ -330,7 +330,7 @@ function interleave(qs){const by={};qs.forEach(q=>(by[q.tema||"?"]=by[q.tema||"?
    Buses: MG (música, con eco ligero) y FG (efectos) → compresor → maestro → salida.
    AG (alarma) va directo a la salida, con ganancia alta y por encima de todo; no lo toca el botón de sonido. */
 let AC=null,MG=null,FG=null,AG=null,NZ=null,PW={},SND=2,DUCK=0,SAYING=0,RESP=0,HIDE=0;try{const v=localStorage.getItem("rm_snd");if(v!=null)SND=+v}catch(e){}
-const AUD={mus:1.45,fx:1.4,alarm:1,tick:.11,conf:.07,sting:2.7,al1:.55,al2:.32,al3:.5,al4:.68,alVoz:.25,shelfF:300,shelfG:-9,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoT:{b:.7,a:1.6,d:.5},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25};
+const AUD={mus:1.45,fx:1.4,alarm:1,tick:.11,conf:.075,sting:1.2,al1:.55,al2:.32,al3:.5,al4:.68,alVoz:.25,shelfF:300,shelfG:-9,bassP:.5,alDisc:.12,peso:{b:.6,a:1.8,d:.6},pesoT:{b:.7,a:1.6,d:.5},pesoJ:{b:.6,a:2,d:.75},master:1,respMin:10,respSeg:25,fxk:{bad:1.45,small:.78,lvlup:1.45,win:2.25,master:2.15,heal:.55}};
 /* onda de pulso (12.5 % / 25 %) como los canales de la GBA */
 function pulseWave(ctx,duty){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*duty)/(Math.PI*k);im[k]=(1-Math.cos(2*Math.PI*k*duty))/(Math.PI*k)}return ctx.createPeriodicWave(re,im)}
 function audioGraph(ctx){AC=ctx;const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=4;cmp.attack.value=.003;cmp.release.value=.15;cmp.knee.value=6;
@@ -363,26 +363,30 @@ function osc(t){const o=AC.createOscillator();if(t[0]==="p"){if(PW.ctx!==AC)PW={
 function outBus(b){return b==="A"?(AG&&AG.context===AC?AG:AC.destination):b&&b.connect?b:FG}
 function toneAt(w,f,d,t,v,f2,bus){try{if(!AC)return;const o=osc(t||"square"),g=AC.createGain();o.frequency.setValueAtTime(f,w);if(f2)o.frequency.exponentialRampToValueAtTime(f2,w+d);
  const D=Math.max(d,.012);g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(v,w+.004);g.gain.setValueAtTime(v,w+.004+D*.3);g.gain.exponentialRampToValueAtTime(.0001,w+D);o.connect(g);g.connect(outBus(bus));o.start(w);o.stop(w+Math.max(d,.012)+.03)}catch(e){}}
-function tone(f,d,t="square",v=.08,at=0,f2=0,bus){if(AC)toneAt(AC.currentTime+at,f,d,t,v,f2,bus)}
+/* FXV: ganancia temporal de un efecto (jerarquía medida en bocina de teléfono, AUD.fxk y POWG); solo vale mientras se agenda el efecto */
+let FXV=1;
+function tone(f,d,t="square",v=.08,at=0,f2=0,bus){if(AC)toneAt(AC.currentTime+at,f,d,t,v*FXV,f2,bus)}
 function beep(f=660,d=.1,t="square",v=.08,bus){tone(f,d,t,v,0,0,bus)}
 function noise(d,v=.08,at=0,fq=2000,ft="highpass",fq2=0,bus){try{if(!AC)return;const w=(bus&&bus.t)||AC.currentTime+at,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;fl.type=ft;fl.frequency.setValueAtTime(fq,w);if(fq2)fl.frequency.exponentialRampToValueAtTime(fq2,w+d);
- g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(v,w+.004);g.gain.exponentialRampToValueAtTime(.0001,w+Math.max(d,.012));s.connect(fl);fl.connect(g);g.connect(bus==="A"?outBus("A"):(bus&&bus.g)||FG);s.start(w);s.stop(w+Math.max(d,.012)+.03)}catch(e){}}
+ v*=FXV;g.gain.value=0;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(v,w+.004);g.gain.exponentialRampToValueAtTime(.0001,w+Math.max(d,.012));s.connect(fl);fl.connect(g);g.connect(bus==="A"?outBus("A"):(bus&&bus.g)||FG);s.start(w);s.stop(w+Math.max(d,.012)+.03)}catch(e){}}
 const arpT=(fs,dt,t="square",v=.07,d=.12)=>fs.forEach((f,i)=>tone(f,d,t,v,i*dt));
 /* sonidos de poderes: cada tipo de movimiento o de enemigo tiene su firma */
+/* POWG: nivel parejo de los poderes en la bocina (−17 ±2 dB); los graves llevan además un parcial una octava arriba */
+const POWG={Alquilante:1.55,Depletor:.87,Depurador:1.5,Endosomal:.72,Fagocito:3.5,Supresor:.71,Molecular:1.5,Celular:2.3,Innato:2,Inmunocomplejo:1.9,Complemento:1.9};
 const POW={Alquilante:()=>{tone(900,.35,"sawtooth",.07,0,120);noise(.3,.06,0,3000,"bandpass",400)},
  Antimetabolito:()=>{for(let i=0;i<6;i++)tone(400+i*160,.06,"square",.06,i*.045)},
  Depletor:()=>{tone(1200,.4,"triangle",.09,0,90);tone(1210,.4,"square",.03,0,95)},
  Depurador:()=>{noise(.45,.08,0,300,"bandpass",3000);arpT([523,784,1047],.08,"triangle",.06)},
  Endosomal:()=>{for(let i=0;i<4;i++)tone(300+i*90,.09,"sine",.1,i*.07,600+i*120)},
- Fagocito:()=>{tone(180,.18,"p25",.1,0,60);tone(140,.2,"p25",.1,.12,50);noise(.15,.06,.05,800,"lowpass")},
+ Fagocito:()=>{tone(180,.18,"p25",.1,0,60);tone(140,.2,"p25",.1,.12,50);tone(360,.18,"p25",.06,0,120);tone(280,.2,"p25",.06,.12,100);noise(.15,.06,.05,800,"lowpass")},
  Humoral:()=>{arpT([659,880,1319,1760],.05,"triangle",.07,.18)},
  Podoprotector:()=>{tone(392,.35,"triangle",.08,0,784);tone(587,.35,"triangle",.06,.05,1175)},
  Regulador:()=>{tone(440,.12,"square",.06);tone(660,.12,"square",.06,.1);tone(550,.25,"triangle",.07,.2)},
  Supresor:()=>{tone(600,.5,"sine",.1,0,70);noise(.4,.04,0,1200,"lowpass",200)},
  Molecular:()=>{for(let i=0;i<5;i++)tone(1400-i*180,.05,"square",.05,i*.04)},
- Celular:()=>{tone(220,.25,"p25",.08,0,110);noise(.1,.05,.1,1500)},
- Innato:()=>{noise(.25,.09,0,4000,"highpass",800);tone(300,.15,"square",.06,.05,150)},
- Inmunocomplejo:()=>{tone(160,.3,"p25",.08,0,320);tone(170,.3,"p25",.05,.05,340)},
+ Celular:()=>{tone(220,.25,"p25",.08,0,110);tone(440,.25,"p25",.06,0,220);noise(.1,.05,.1,1500)},
+ Innato:()=>{noise(.25,.09,0,4000,"highpass",800);tone(300,.15,"square",.06,.05,150);tone(600,.15,"square",.05,.05,300)},
+ Inmunocomplejo:()=>{tone(160,.3,"p25",.08,0,320);tone(170,.3,"p25",.05,.05,340);tone(320,.3,"p25",.05,0,640)},
  Complemento:()=>{arpT([330,415,494,659,831],.04,"sawtooth",.05,.1)}};
 /* efectos con jerarquía: tick < conf < ok/bad < small < lvlup < win < master. La racha de aciertos sube ok +2 semitonos (tope +7). */
 let OKR=0,OKT=0;const st2=s=>Math.pow(2,s/12);
@@ -409,7 +413,9 @@ const sfx={ok(){const n=Date.now();if(n-OKT>90000)OKR=0;OKT=n;const m=st2(Math.m
  conf(){tone(1175,.035,"p25",AUD.conf);tone(1568,.06,"p25",AUD.conf,.04)},
  /* cuenta regresiva del DESPERTADOR: sube de tono y acelera (1, 2 y 4 golpes por segundo) */
  count(left){const n=left>3?1:left>1?2:4,f=660*st2((6-Math.max(0,left))*2);for(let i=0;i<n;i++)tone(f*st2(i),.05,"p25",.07,i*.9/n)},
- power(kind,type){(POW[type]||POW.Molecular)();if(kind==="foe")tone(90,.25,"p25",.05,.15,60)}};
+ power(kind,type){const k=POW[type]?type:"Molecular",o=FXV;FXV=o*(POWG[k]||1);try{POW[k]()}finally{FXV=o}if(kind==="foe")tone(90,.25,"p25",.05,.15,60)}};
+/* jerarquía medida en bocina de teléfono (pasaaltos 400 Hz, RMS en 400 ms): tick −27 < conf −25 < ok/bad −16 < small −15.5 < lvlup −14 < win −13 < master −12 dB */
+for(const k of Object.keys(AUD.fxk)){const f=sfx[k];sfx[k]=function(){const o=FXV;FXV=o*(AUD.fxk[k]||1);try{return f.apply(this,arguments)}finally{FXV=o}}}
 /* ---------- secuenciador: 1 paso = semicorchea; "C5/4" = nota de 4 pasos, "." = silencio, "^" = octava arriba; k/s/h = bombo/tarola/platillo ---------- */
 const NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function midi(s){const m=/^([A-G])(#|b)?(\d)(\^?)$/.exec(s);return 12*(+m[3]+1)+NN[m[1]]+(m[2]==="#"?1:m[2]==="b"?-1:0)+(m[4]?12:0)}
