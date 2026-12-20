@@ -44,4 +44,24 @@ await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout
 {const r=await p.evaluate(()=>{const nv=navigator.vibrate;Object.defineProperty(navigator,'vibrate',{configurable:true,value:undefined});localStorage.setItem('rm_almodo','discreta');userT=Date.now();shieldUntil=0;fireAlert();const g=ALM.g&&ALM.g.gain.value,soft=ALM.soft;alarmaOff();
  Object.defineProperty(navigator,'vibrate',{configurable:true,value:nv});localStorage.setItem('rm_almodo','normal');return{g,soft}});
  if(!(r.g>0&&r.g<=.2&&r.soft)){console.log('ALARMA: discreta sin vibración quedó muda o fuerte '+JSON.stringify(r));bad++}}
+/* DISCRETA escala: sin respuesta en 60 s pasa a fase 2 a todo volumen (también con 🔇 de 2 h) */
+{const r=await p.evaluate(async()=>{const o={};for(const modo of ['fijo','almq']){alarmaOff();shieldUntil=0;userT=Date.now();if(modo==='fijo'){localStorage.setItem('rm_almodo','discreta');localStorage.removeItem('rm_almq')}else{localStorage.setItem('rm_almodo','normal');localStorage.setItem('rm_almq',Date.now()+3600e3)}
+  fireAlert();const s0=ALM.soft;ALM.st=AC.currentTime-30;alarmPump();const s30=ALM.soft;ALM.st=AC.currentTime-61;alarmPump();await new Promise(r=>setTimeout(r,250));o[modo]={s0,s30,soft:ALM.soft,esc:ALM.esc,g:+ALM.g.gain.value.toFixed(2),fase:+(AC.currentTime-ALM.t0).toFixed(1)};alarmaOff()}
+ localStorage.removeItem('rm_almq');localStorage.setItem('rm_almodo','normal');return o});
+ for(const [k,v] of Object.entries(r))if(!(v.s0===1&&v.s30===1&&v.soft===0&&v.esc===1&&v.g>.9&&v.fase>=5&&v.fase<6.5)){console.log('ALARMA: DISCRETA no escala a los 60 s ('+k+') '+JSON.stringify(v));bad++}}
+/* voz de alarma: alterna frases sin repetir la anterior; la primera es «¡Despierta, Alfredo!» */
+{const r=await p.evaluate(()=>{const sa=sayAl,out=[];sayAl=t=>out.push(t);localStorage.setItem('rm_narco','1');localStorage.setItem('rm_almodo','normal');alarmaOff();userT=Date.now();shieldUntil=0;fireAlert();for(let i=0;i<20;i++)almVozTick();alarmaOff();sayAl=sa;localStorage.removeItem('rm_narco');return out});
+ const rep=r.some((t,i)=>i&&t===r[i-1]),dis=new Set(r.map(t=>t.replace(/\d+/g,'#'))).size;
+ if(r[0]!=='¡Despierta, Alfredo!'||rep||dis<3||!r.some(t=>/Son las \d+ y \d\d/.test(t))){console.log('ALARMA: la voz no alterna frases '+JSON.stringify(r.slice(0,8)));bad++}}
+/* iPhone: con el modo narcolepsia la sesión de audio pasa a «playback» (suena con el interruptor de silencio) */
+/* comprobación diaria: primera sesión del día suena ~1 s y pregunta (no bloquea); NO da el consejo del volumen; una vez al día */
+{const c=await b.newPage({viewport:{width:400,height:860}});await c.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+ await c.addInitScript(()=>{window.__almchk=1;try{Object.defineProperty(navigator,'audioSession',{configurable:true,value:{type:'auto'}})}catch(e){}});
+ await c.goto(p.url());await c.evaluate(()=>{localStorage.removeItem('rm_almchk');localStorage.removeItem('rm_narco');localStorage.setItem('rm_almodo','normal')});await c.reload();await c.waitForTimeout(300);
+ await c.click('#t1');await c.waitForTimeout(1900);const sess=await c.evaluate(()=>navigator.audioSession.type);
+ const ban=await c.evaluate(()=>{const d=document.querySelector('#almchk');return d?d.textContent:''});const modo=await c.evaluate(()=>MODE);
+ if(await c.$('#acN'))await c.click('#acN');const no=await c.evaluate(()=>{const d=document.querySelector('#almchk');return d?d.textContent:''});
+ await c.reload();await c.waitForTimeout(300);await c.click('#t1');await c.waitForTimeout(1900);const otra=await c.evaluate(()=>!!document.querySelector('#almchk'));
+ const r={sess,ban,modo,no,otra};
+ if(sess!=='playback'||!/¿La oíste\?/.test(ban)||modo==='title'||!/volumen multimedia/.test(no)||!/silencio/.test(no)||otra){console.log('ALARMA: comprobación diaria / iPhone '+JSON.stringify(r));bad++}await c.close()}
 console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();
