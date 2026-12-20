@@ -37,7 +37,7 @@ const path=require('path');const {chromium}=require('playwright');
  const fan=await p.evaluate(async()=>{SND=2;sndApply();music("walk");await new Promise(r=>setTimeout(r,300));music("victory",{bpm:900});await new Promise(r=>setTimeout(r,2200));const v=MUS.tr;const r0=AUD.respMin;AUD.respMin=.001;MUS.play=0;music("walk");await new Promise(r=>setTimeout(r,400));const resp=RESP>0&&musLevel()===0;AUD.respMin=r0;RESP=0;sndApply();return{v,resp}});
  if(fan.v!==null)fail('la victoria se repite en bucle');if(!fan.resp)fail('no hay respiro de música');
  /* ---------- medición con OfflineAudioContext: el mismo grafo (buses, compresor, eco) que en el juego ---------- */
- const M=await p.evaluate(async()=>{alarmaOff();const SR=44100,keep={AC,MG,FG,AG,NZ,g:MUS.g,tp:MUS.tp};const out={mus:{},fx:{}};SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;
+ const M=await p.evaluate(async()=>{alarmaOff();const SR=44100,keep={AC,MG,FG,AG,NZ,g:MUS.g,tp:MUS.tp,tr:MUS.tr};MUS.tr=null;const out={mus:{},fx:{}};SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;
   const db=x=>20*Math.log10(Math.max(x,1e-9));
   /* el compresor arranca atenuando: se deja .3 s de silencio antes de sonar (en el juego el contexto ya está corriendo) */
   async function rend(sec,fn){const off=new OfflineAudioContext(1,Math.ceil((sec+.3)*SR),SR);audioGraph(off);off.suspend(.3).then(()=>{fn(off);off.resume()});return (await off.startRendering()).getChannelData(0).subarray(Math.floor(.3*SR))}
@@ -94,6 +94,12 @@ const path=require('path');const {chromium}=require('playwright');
  T(M.fx.roar.h500>=.5&&M.fx.hit.h500>=.5,'golpe/rugido sin presencia en la bocina (>500 Hz): '+M.fx.hit.h500+' / '+M.fx.roar.h500);
  T(M.fx.roar.hi>=.4&&M.fx.step.hi>=.2,'roar/step sin agudos para la bocina: '+M.fx.roar.hi+' / '+M.fx.step.hi);
  for(const k of ['ok','bad'])T(M.fx[k].hi>=.5,'sfx.'+k+' sin energía >300 Hz: '+M.fx[k].hi);
+ /* r5: fanfarrias audibles en bocina de teléfono (≥65 % de energía sobre 300 Hz) */
+ for(const k of ['lvlup','win','master'])T(M.fx[k].hi>=.65,'fanfarria sfx.'+k+' sin agudos para la bocina: '+M.fx[k].hi);
+ /* r5: nivel parejo entre caminatas: todas dentro de ±1.5 dB de −20.5 dBFS RMS */
+ for(const k of Object.keys(M.mus).filter(k=>/^walk\d*$/.test(k)))T(Math.abs(M.mus[k].rms+20.5)<=1.5,'caminata fuera de −20.5 ±1.5 dBFS: '+k+' '+M.mus[k].rms);
+ /* r5: pistas que eran graves, con ≥65 % de energía sobre 300 Hz */
+ for(const k of ['puzzle','walk6','walk9'])T(M.mus[k].hi>=.65,'pista grave para la bocina: '+k+' hi '+M.mus[k].hi);
  T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3&&M.alarma.f3<M.alarma.f4,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3,M.alarma.f4]);T(!M.alarma.clics,'clics en la alarma');
  /* peso en teléfono: combates con >35 % de energía sobre 300 Hz; jefe 2–3 dB por encima de la caminata tras un pasaaltos de 300 Hz */
  const hb=k=>M.mus[k].rms+10*Math.log10(Math.max(M.mus[k].hi,1e-6));
@@ -106,7 +112,7 @@ const path=require('path');const {chromium}=require('playwright');
  for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
  T(M.fx.sting.rms>=-15,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
  for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat>=256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
- for(const [k,v] of Object.entries(M.distinto))T(v>=(['wild','trainer'].includes(k)?80:COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
+ for(const [k,v] of Object.entries(M.distinto))T(v>=(['boss','boss2'].includes(k)?90:['wild','trainer'].includes(k)?80:COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
  /* bocina: en las pistas que se repiten, menos del 60 % de la energía bajo 500 Hz */
  for(const [k,v] of Object.entries(M.mus))if(!v.once)T(v.lo<.6,'demasiado grave para la bocina: '+k+' '+v.lo);
