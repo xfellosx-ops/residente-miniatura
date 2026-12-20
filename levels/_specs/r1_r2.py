@@ -242,7 +242,7 @@ LEVELS = [
    "minis": [("stones", "Antes de la biopsia", ["Confirmar indicación que cambie la conducta", "Ultrasonido: dos riñones de tamaño normal", "Controlar la presión arterial", "Suspender antiagregantes y anticoagulantes", "Corregir coagulación; desmopresina si uremia", "Vigilancia 24 h tras el procedimiento"])],
    "exit": (J, "Prepárate. Hay algo escondido en el sedimento."),
    "card": "Biopsia: indicación que cambie conducta; contraindicada con sangrado no corregido, HTA descontrolada, infección, riñones pequeños. ≥10 glomérulos; LM + IF + ME."}],
- "boss": {"name": "El Sedimento Oculto", "form": "cristal", "escenario": {"fondo": "cristal", "primer": "cristales"}, "short": "Sedimento", "color": "#b8860b", "dark": "#4a3200",
+ "boss": {"name": "El Sedimento Oculto", "form": "sedimento", "escenario": {"fondo": "cristal", "primer": "cristales"}, "short": "Sedimento", "color": "#b8860b", "dark": "#4a3200",
   "intro": [("El Sedimento", "Estoy en el fondo del tubo. Nadie me centrifuga, nadie me mira."), (J, "Cinco médicos le dijeron «perfecta». Seis, si cuentas al laboratorio. Míralo tú.")],
   "phases": [("TFG y proteinuria", ("El Sedimento", "¿Cuánto filtras en realidad?")), ("Sedimento", ("El Sedimento", "Interprétame.")), ("Imagen", ("El Sedimento", "Elige el estudio.")), ("Biopsia", ("El Sedimento", "¿Te atreves a picar?"))],
   "outro": [("El Sedimento", "Me viste. Pocos lo hacen. Su biopsia llegará a tiempo."), ("Enfermera Lupita", "¡Doctor J.! Cama 4: choque séptico. Ya no orina."), ("Tú", "¿Otra vez? ¿Quién estuvo en la cama 4, doctor?"), (J, "…Ponte la bata, residente. Esta noche nada es simulacro.")]},

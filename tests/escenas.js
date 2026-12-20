@@ -35,8 +35,11 @@ const root=path.join(__dirname,'..');
    const ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])),lab=new Set();
    const chk=i=>{const L=E._lab||[],A=(E._drawn||[]).filter(d=>d.w<120&&d.al>.5).map(d=>({n:d.a.a,b:[Math.round(d.x-d.w/2),Math.round(d.y-d.h/2),d.w,d.h]}));
     /* las cajas de rótulo (del fondo, de la escena y de los actores) tampoco se tocan: 1 px de aire entre ellas */
-    for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++){const a=L[x].b;if(ov([a[0]-1,a[1]-1,a[2]+2,a[3]+2],L[y].b)>0)lab.add('paso '+(i+1)+': rótulos encimados o pegados «'+L[x].t+'» y «'+L[y].t+'»')}
-    for(const l of L){if(l.lens)continue;for(const a of A)if(ov(l.b,a.b)>=12&&!(E._lens&&ov(a.b,E._lens)>0))lab.add('paso '+(i+1)+': «'+l.t+'» tapa al actor '+a.n)}};
+    /* 2 px de aire entre cajas (con 1 px se leían como una sola palabra) y máximo 3 rótulos fuera de la lupa */
+    for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++){const a=L[x].b;if(ov([a[0]-2,a[1]-2,a[2]+4,a[3]+4],L[y].b)>0)lab.add('paso '+(i+1)+': rótulos encimados o pegados «'+L[x].t+'» y «'+L[y].t+'»')}
+    if(L.filter(l=>!l.lens).length>3)lab.add('paso '+(i+1)+': más de 3 rótulos ('+L.filter(l=>!l.lens).map(l=>l.t).join(', ')+')');
+    /* RÓTULO CONTRA ACTOR: cualquier rótulo (de la escena, del fondo o de otro actor) que tape ≥8 px² de un actor */
+    for(const l of L){if(l.lens)continue;for(const a of A)if(ov(l.b,a.b)>=8&&!(E._lens&&ov(a.b,E._lens)>0))lab.add('paso '+(i+1)+': «'+l.t+'» tapa al actor '+a.n)}};
    try{for(let i=0;i<D.pasos.length;i++){escGo(E,i);let prev=null;for(let t=0;t<260;t++){escTick(E);escDraw(E);if(t>=60&&t%20===0)chk(i);if(t%2===0){const L=lum();if(prev!=null){const d=Math.abs(L-prev)/255;worst=Math.max(worst,d);if(d>.3)jumps++}prev=L}}}}
    catch(e){out.push(D.id+': '+e.message)}
    lab.forEach(m=>out.push(D.id+' '+m));if(jumps>2)out.push(D.id+': '+jumps+' saltos de brillo (destello)');const ms=(performance.now()-t0)/(D.pasos.length*260);if(ms>4)out.push(D.id+': '+ms.toFixed(2)+' ms por cuadro')}
