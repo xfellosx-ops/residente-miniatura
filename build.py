@@ -22,6 +22,8 @@ ESCENAS = json.loads(_es.read_text(encoding="utf-8")) if _es.exists() else []
 # pruebas diagnósticas: tarjeta breve «🔬 Prueba diagnóstica» tras responder (qué mide, por qué es diagnóstica, umbrales y rendimiento)
 _pb = root / "data/pruebas.json"
 PRUEBAS = json.loads(_pb.read_text(encoding="utf-8")) if _pb.exists() else []
+# minijuegos de apoyo: cada data/minijuegos/<mazo>.json entra como MJ.<mazo>
+MJ = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((root / "data/minijuegos").glob("*.json"))} if (root / "data/minijuegos").exists() else {}
 # número de versión visible en la pantalla de inicio: cuenta de commits + fecha (sirve para saber qué copia tiene cada dispositivo)
 import subprocess, datetime
 try: BUILD = subprocess.run(["git", "rev-list", "--count", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip() or "0"
@@ -124,7 +126,12 @@ def asignar_imagenes(levels):
             if m: IMGMAP[q["id"]] = m
 def write(levels, title, names, pwa=False):
     asignar_imagenes(levels)
-    out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__PRUEBAS__", dump(PRUEBAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP))
+    if "patologia" in MJ:
+        for it in MJ["patologia"]:
+            for k in ("u", "autor", "lic", "link"):
+                if it["c"] in LIBRES and k in LIBRES[it["c"]]: it[k] = LIBRES[it["c"]][k]
+    MJ["atlas"] = {c: [{"f": x["f"], "m": x.get("m", "")} for x in (g if isinstance(g, list) else [g])] for c, g in ELEG.items() if c in MJ.get("atlas_dx", {})}
+    out = t.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__PRUEBAS__", dump(PRUEBAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP)).replace("__MJ__", dump(MJ))
     out = KAL(out)  # hipopotasemia/hiperpotasemia en todo el contenido
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)

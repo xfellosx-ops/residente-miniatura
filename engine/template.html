@@ -75,6 +75,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 /* pregunta fuera de combate (guardia, repaso, Torre, siesta): sin lienzo, todo en una pantalla; caso largo con su propio desplazamiento */
 #pn.f16 .small,#pn.f16 .opt,#pn.f16 .box,#pn.f16 td,#pn.f16 summary{font-size:16px;line-height:1.15}
 @media (max-width:999px){body.res canvas{display:none}body.res .panel{max-height:none}}body.quiz.nocv canvas{display:none}body.quiz.nocv .panel{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}body.quiz .q,body.quiz .opt{font-size:17px;line-height:1.12}body.quiz .case{font-size:16px;line-height:1.12}.case.long{max-height:30vh;max-height:30dvh;overflow:auto}
+.mjbar{height:6px;background:#3a3550;margin:4px 0;border-radius:3px;overflow:hidden}.mjbar i{display:block;height:100%;width:100%;background:#f2c94c;transition:width .1s linear}.mjimg img{display:block;max-width:100%;max-height:34vh;margin:4px auto;image-rendering:auto}.mjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}.mjth{display:flex;flex-direction:column;align-items:center;padding:4px}.mjth img{width:100%;height:96px;object-fit:cover;image-rendering:auto}
 #gen{margin:6px 0}
 .chip{padding:4px 8px;font-size:9px}#dz .small,#tdz .small{font-size:11px!important;line-height:1.2}.chip.on{background:#f2c94c;color:#2b2a33}
 .btn.big{width:100%;font-size:11px;padding:12px 8px;margin-bottom:4px}.bad2{background:#f6dede}.hoy{background:#fff7d6;font-size:13px!important;line-height:1.35}.hoy .bar{margin:4px 0}.dom td{padding:2px 4px;font-size:10px}.dom{border-collapse:collapse;width:100%}
@@ -175,7 +176,7 @@ body.sintactil .ctrl::before{content:"⌨ Flechas o WASD: caminar · Z / Enter: 
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__,MJ=__MJ__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -190,7 +191,7 @@ function gsave(){try{localStorage.setItem(GKEY,JSON.stringify(G));touch(GKEY)}ca
 /* ================= utilidades ================= */
 const $=s=>document.querySelector(s), pn=$("#pn");
 /* pantalla nueva en el panel → arriba (en teléfono la cifra principal quedaba fuera de la vista) */
-try{new MutationObserver(()=>{pn.scrollTop=0;document.body.classList.toggle("res",!!pn.querySelector(".who[data-res]"))}).observe(pn,{childList:true})}catch(e){}
+try{new MutationObserver(()=>{pn.scrollTop=0;document.body.classList.toggle("res",!!pn.querySelector(".who[data-res],.who[data-mj]"))}).observe(pn,{childList:true})}catch(e){}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cleanEx=t=>String(t||"").replace(/^\s*(Correct[oa]|Incorrect[oa]|Falso|Verdadero)\s*[.:,;—-]\s*/i,"");
@@ -3301,7 +3302,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
  pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión __BUILD__</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
-  '<div class="row icos"><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
+  '<div class="row icos"><button class="btn alt" id="t13">🎮 MINIJUEGOS</button><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
   '<details class="mas"><summary class="btn alt">☰ MÁS · dominio, siesta, alerta, partida…</summary><div class="row"><button class="btn alt" id="t12">⏱ CONTRARRELOJ</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div></details>'+
   hoyBox()+
   '<div class="small" title="'+esc(LG.map(x=>(x[2]?"✓ ":"· ")+x[1]).join("\n"))+'">🏅 Logros '+got.length+'/'+LG.length+': '+LG.filter(x=>x[0]!=="📗").map(x=>x[2]?x[0]:'<span style="opacity:.3">'+x[0]+'</span>').join(" ")+' · 📗 temas '+LG.filter(x=>x[0]==="📗"&&x[2]).length+'/'+LG.filter(x=>x[0]==="📗").length+(got.length?' <span class="small">('+esc(got.slice(-4).map(x=>x[1]).join(" · "))+')</span>':'')+'</div>'+
@@ -3311,7 +3312,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
  const dj=diarioList();if(dj.length){$("#t5").insertAdjacentHTML("afterend",'<button class="btn alt" id="t10">📓 DIARIO DE J. ('+dj.length+')</button>');$("#t10").onclick=()=>modal('<div class="who">📓 DIARIO DEL DR. J.</div>'+dj.map(f=>'<div class="box small"><b>Racha '+f.r+':</b> '+f.lines.map(l=>(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])).join("<br>")+'</div>').join(""))}
  if(multi){$("#t4").onclick=()=>mapa(title);$("#t8").onclick=()=>torre(title)}
  $("#t5").onclick=()=>partida(title);$("#t2").onclick=()=>pvt(title);$("#t3").onclick=()=>review(title);$("#tg").onclick=()=>{unlockAudio();guardia(title)};if($("#tz"))$("#tz").onclick=()=>despertar(title);
- $("#t6").onclick=()=>dominio(title);$("#t12").onclick=()=>{unlockAudio();contrarreloj(title)};$("#t7").onclick=()=>siesta(title);if($("#t11"))$("#t11").onclick=()=>{unlockAudio();mecanismo(title)};$("#t9").onclick=()=>{unlockAudio();casoDia(title)}}
+ $("#t6").onclick=()=>dominio(title);$("#t13").onclick=()=>{unlockAudio();arcade(title)};$("#t12").onclick=()=>{unlockAudio();contrarreloj(title)};$("#t7").onclick=()=>siesta(title);if($("#t11"))$("#t11").onclick=()=>{unlockAudio();mecanismo(title)};$("#t9").onclick=()=>{unlockAudio();casoDia(title)}}
 
 /* ================= estadística por tema ================= */
 /* límite inferior de Wilson (80 %): el color no se pone verde con 3 aciertos de suerte */
@@ -3395,6 +3396,152 @@ function contrarreloj(back){held=null;MODE="dialog";clearAll();music("wild");$("
   const ult=C.hist.slice(-5).map(h=>h.ok+"/"+h.n+" en "+fmtS(h.ms)).join(" · ");
   pn.innerHTML='<div class="who" data-res>⏱ CONTRARRELOJ · TERMINADO</div><div class="box"><b>'+R.ok+'/'+R.n+' correctas en '+fmtS(ms)+'</b> · '+sp.toFixed(0)+' s por pregunta<br>Puntos: <b>'+pts.toLocaleString("es-MX")+'</b> (1000 por acierto − 1 por segundo)'+(nuevo?(B?'<br>⭐ <b>¡Nuevo récord!</b> Antes: '+B.ok+'/'+B.n+' en '+fmtS(B.ms)+' · +100 nefronas':'<br>⭐ Primer récord registrado'):'<br>Récord: '+B.ok+'/'+B.n+' en '+fmtS(B.ms)+' ('+B.pts.toLocaleString("es-MX")+' pts)')+'<br><span class="small">Últimas: '+ult+'</span><br><span class="small">El reloj cuenta solo el tiempo hasta responder (máx. 3 min por pregunta); leer la explicación no cuenta. Las falladas no se repiten aquí, pero sí entran a tu repaso.</span></div><div class="row"><button class="btn" id="cr1">⏱ OTRA VEZ</button><button class="btn alt" id="cr2">ATRÁS</button></div>';
   $("#cr1").onclick=()=>contrarreloj(back);$("#cr2").onclick=back;KEYA=back},{gen:1,noRe:1});}
+/* ================= 🎮 MINIJUEGOS DE APOYO: ráfagas cortas con repaso espaciado propio (G.mj) ================= */
+function mjS(){G.mj=G.mj||{box:{},best:{},fx:{},pistas:3};if(G.mj.pistas==null)G.mj.pistas=3;G.mj.fx=G.mj.fx||{};G.mj.best=G.mj.best||{};G.mj.box=G.mj.box||{};return G.mj}
+const MJDIAS=[0,1,3,7,16,35];
+function mjGrade(id,ok){const M=mjS(),b=M.box[id]||{b:0,n:0,ok:0};b.n++;if(ok){b.ok++;b.b=Math.min(5,b.b+1)}else b.b=0;b.due=Date.now()+(ok?MJDIAS[b.b]*DAY:0);M.box[id]=b}
+/* orden: falladas y vencidas → nuevas repartidas por tema (una de cada tema por vuelta) → el resto */
+function mjPick(deck,n,f){const M=mjS(),now=Date.now(),L=(deck||[]).filter(x=>!f||f(x));
+ const due=shuf(L.filter(x=>M.box[x.id]&&M.box[x.id].due<=now));const byT={};shuf(L.filter(x=>!M.box[x.id])).forEach(x=>(byT[x.tema_id||0]=byT[x.tema_id||0]||[]).push(x));
+ const ts=shuf(Object.keys(byT)),rr=[];for(let go=1;go;){go=0;for(const t of ts){const v=byT[t].shift();if(v){rr.push(v);go=1}}}
+ const rest=shuf(L.filter(x=>M.box[x.id]&&M.box[x.id].due>now)).sort((a,b)=>M.box[a.id].b-M.box[b.id].b);
+ const out=[],seen=new Set();for(const x of [...due.slice(0,Math.ceil(n*.4)),...rr,...due,...rest]){if(out.length>=n)break;if(!seen.has(x.id)){seen.add(x.id);out.push(x)}}return out}
+/* baraja las opciones conservando la correcta (V/F se queda en su orden) */
+function mjOpts(it){if(it.opts.length===2&&/^verdadero$/i.test(it.opts[0]))return{opts:it.opts.slice(),a:it.a};const o=it.opts.map((t,i)=>[t,i===it.a]);const s=shuf(o);return{opts:s.map(x=>x[0]),a:s.findIndex(x=>x[1])}}
+function mjBest(k,pts,extra){const M=mjS(),B=M.best[k];const nuevo=!B||pts>B.pts;if(nuevo)M.best[k]=Object.assign({pts,f:hoyF()},extra||{});return{nuevo,B}}
+function mjFin(k,titulo,R,back,again,extra){const {nuevo,B}=mjBest(k,R.pts,extra);G.nef=(G.nef||0)+R.ok*5;gsave();sfx.win();
+ const mal=R.res.filter(x=>!x.ok);
+ pn.innerHTML='<div class="who" data-res>'+titulo+' · TERMINADO</div><div class="box"><b>'+R.ok+'/'+R.res.length+' correctas</b> · <b>'+R.pts.toLocaleString("es-MX")+'</b> puntos'+(R.extra?'<br>'+R.extra:'')+(nuevo?(B?'<br>⭐ <b>¡Nuevo récord!</b> (antes '+B.pts.toLocaleString("es-MX")+')':'<br>⭐ Primer récord'):'<br>Récord: '+B.pts.toLocaleString("es-MX"))+'</div>'+
+  (mal.length?'<details class="box small" open><summary>▸ Repasa las '+mal.length+' falladas (vuelven en tu próxima partida)</summary>'+mal.map(x=>'<div>• '+esc(x.q)+' → <b>'+esc(x.c)+'</b></div>').join("")+'</details>':'')+
+  '<div class="row"><button class="btn" id="mj1">↻ OTRA VEZ</button><button class="btn alt" id="mj2">MINIJUEGOS</button></div>';
+ $("#mj1").onclick=again;$("#mj2").onclick=back;KEYA=again}
+function arcade(back){back=back||title;held=null;MODE="dialog";clearAll();KEYNAV=null;music("puzzle",{bpm:110});$("#ttl").textContent="🎮 MINIJUEGOS";OVER=drawTitle;
+ const M=mjS(),B=M.best,n=k=>(MJ[k]||[]).length,me=()=>arcade(back);
+ const J=[["fx","🚲 FIXIE","Preguntas relámpago a contratiempo de los 26 temas",n("rapidas"),fixie],["pa","🔬 PATOLOGÍA","Imagen ↔ hallazgo: histología, sedimento, imagen y clínica",n("patologia"),patologia],["fo","🧮 FÓRMULAS","Ácido-base, sodio, función renal y diálisis, con pistas",Object.keys(CALC).length,formulas],["hl","🧬 HISTOCOMPATIBILIDAD","Incompatibilidades, DSA, pruebas cruzadas, Banff, KDPI",n("hla")+1,hlaLab],["fa","💊 FARMACIA","Mecanismos, blancos, dosis y efectos adversos",n("farmacos"),b=>mazo("fa",b)],["es","📚 CLUB DE REVISTAS","Ensayos clave: población, resultado y qué cambiaron",n("estudios"),b=>mazo("es",b)]];
+ pn.innerHTML='<div class="who" data-mj>🎮 MINIJUEGOS DE APOYO</div><div class="box small">Ráfagas de 2–5 minutos para memorizar y pensar rápido. Lo que fallas vuelve pronto. Son apoyo: la guardia diaria sigue primero.</div>'+
+  J.map(g=>'<button class="opt" data-g="'+g[0]+'"'+(g[3]?'':' disabled')+'><b>'+g[1]+'</b> '+esc(g[2])+'<span class="small"> · '+(g[3]?(g[0]==="hl"?'ejercicios generados + '+(g[3]-1)+' casos':g[3]+' ítems'):'en preparación')+(B[g[0]]?' · récord '+B[g[0]].pts.toLocaleString("es-MX"):'')+'</span></button>').join("")+
+  '<div class="row"><button class="btn alt" id="mjb">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{unlockAudio();J.find(g=>g[0]===b.dataset.g)[4](me)});$("#mjb").onclick=back;KEYA=back}
+
+/* ---------- tarjeta genérica: pregunta corta, 2–4 opciones (texto o imagen), reloj opcional ---------- */
+function mjCard(o){/* o: {who, it:{q,datos,opts,a,x,ref,img}, imgs (urls por opción), seg, onDone(ok,ms)} */
+ const it=o.it,t0=Date.now();let done=false,tm=null;const seg=o.seg||0;
+ pn.innerHTML='<div class="who" data-mj>'+o.who+'</div>'+(seg?'<div class="mjbar"><i id="mjbi"></i></div>':'')+(it.img?'<div class="mjimg"><img src="'+esc(it.img)+'" alt=""></div>':'')+(it.datos?'<div class="box small case">'+esc(it.datos)+'</div>':'')+'<div class="q">'+esc(it.q)+'</div>'+
+  (o.imgs?'<div class="mjgrid">'+o.imgs.map((u,i)=>'<button class="opt mjth" data-o="'+i+'"><b>'+"ABCD"[i]+'</b><img src="'+esc(u)+'" alt=""></button>').join("")+'</div>':it.opts.map((t,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCD"[i]+'</b>'+esc(t)+'</button>').join(""));
+ const fin=k=>{if(done)return;done=true;if(tm)clearInterval(tm);const ok=k===it.a,ms=Date.now()-t0;pn.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;const j=+b.dataset.o;if(j===it.a)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+  ok?sfx.ok():(sfx.bad(),vib(80));const c=o.imgs?(it.dxs?it.dxs[it.a]:""):it.opts[it.a];
+  pn.insertAdjacentHTML("beforeend",'<div class="box small">'+(ok?'<b>¡Bien!</b> ':k<0?'<b>⏰ Tiempo.</b> ':'<b>Era: '+esc(c)+'.</b> ')+esc(it.x||"")+(it.ref?'<br><span class="small">📖 '+esc(it.ref)+'</span>':'')+'</div><div class="row"><button class="btn" id="mjc">A · CONTINUAR ▶</button></div>');
+  const go=()=>{KEYA=null;o.onDone(ok,ms,c)};$("#mjc").onclick=go;KEYA=go;if(ok&&o.auto)later(()=>{if($("#mjc"))go()},o.auto)};
+ pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>fin(+b.dataset.o));KEYA=null;
+ if(seg){tm=setInterval(()=>{const f=(Date.now()-t0)/(seg*1000),e=$("#mjbi");if(e)e.style.width=Math.max(0,100-100*f)+"%";if(f>=1)fin(-1)},100);T.iv.add(tm)}}
+
+/* ---------- 💊 FARMACIA y 📚 CLUB DE REVISTAS: 12 tarjetas con reloj suave ---------- */
+function mazo(k,back){const D={fa:["farmacos","💊 FARMACIA",18],es:["estudios","📚 CLUB DE REVISTAS",22]}[k];held=null;MODE="dialog";clearAll();music("puzzle",{bpm:126});$("#ttl").textContent=D[1];OVER=drawTitle;
+ const items=mjPick(MJ[D[0]],12);if(!items.length)return modal("Este mazo aún está en preparación.",back);const R={ok:0,pts:0,res:[]};let i=0;
+ const step=()=>{if(i>=items.length)return mjFin(k,D[1],R,back,()=>mazo(k,back));const it=items[i],m=mjOpts(it);
+  mjCard({who:D[1]+' · '+(i+1)+'/'+items.length+(it.trial?' · '+esc(it.trial):''),it:Object.assign({},it,m),seg:D[2],onDone:(ok,ms,c)=>{mjGrade(it.id,ok);if(ok){R.ok++;R.pts+=100+Math.max(0,Math.round(100*(1-ms/(D[2]*1000))))}R.res.push({ok,q:it.q,c});i++;step()}})};step()}
+
+/* ---------- 🔬 PATOLOGÍA: imagen → diagnóstico, o hallazgo → ¿cuál imagen? ---------- */
+async function patologia(back){held=null;MODE="dialog";clearAll();music("puzzle",{bpm:104});$("#ttl").textContent="🔬 PATOLOGÍA";OVER=drawTitle;
+ const P=(MJ.patologia||[]).filter(x=>x.u).map(x=>Object.assign({},x,{src:x.u}));
+ /* figuras del atlas que el residente cargó en su dispositivo (no se publican): solo en modo imagen → diagnóstico */
+ const AT=[];try{for(const c in (MJ.atlas||{}))for(const f of MJ.atlas[c]){const b=await IDBI.get(f.f);if(b)AT.push({id:"A-"+f.f,c,dx:(MJ.atlas_dx||{})[c],g:"atlas",m:f.m,src:URL.createObjectURL(b)})}}catch(e){}
+ const ALLI=P.concat(AT);if(ALLI.length<4)return modal("Faltan imágenes para este juego.",back);
+ const items=mjPick(ALLI,12);const R={ok:0,pts:0,res:[]};let i=0;
+ const step=()=>{if(i>=items.length)return mjFin("pa","🔬 PATOLOGÍA",R,back,()=>patologia(back),null);const it=items[i];
+  /* distractores del mismo grupo (histología con histología, sedimento con sedimento…) y con diagnóstico distinto */
+  const pool=shuf(ALLI.filter(x=>x.dx!==it.dx&&(x.g===it.g||(it.g==="atlas"&&x.g==="histo")||(x.g==="atlas"&&it.g==="histo"))));const ds=[];for(const x of pool){if(ds.length>=2)break;if(!ds.some(y=>y.dx===x.dx))ds.push(x)}
+  if(ds.length<2)shuf(ALLI.filter(x=>x.dx!==it.dx)).forEach(x=>{if(ds.length<2&&!ds.some(y=>y.dx===x.dx))ds.push(x)});
+  const set=shuf([it,...ds]),a=set.indexOf(it),modo=it.hall&&set.every(x=>x.src)&&i%2===1?"h":"i";
+  const card=modo==="h"?{q:"¿Cuál muestra: "+it.hall.charAt(0).toLowerCase()+it.hall.slice(1)+"?",opts:set.map(x=>x.dx),dxs:set.map(x=>x.dx),a,x:it.dx+(it.m?" · "+it.m:"")}:{img:it.src,q:(it.m?it.m+": ":"")+"¿qué es?",opts:set.map(x=>x.dx),a,x:(it.hall||"")+(it.autor?" · Imagen: "+it.autor+" ("+it.lic+")":"")};
+  mjCard({who:"🔬 PATOLOGÍA · "+(i+1)+"/"+items.length,it:card,imgs:modo==="h"?set.map(x=>x.src):null,seg:25,onDone:(ok,ms,c)=>{mjGrade(it.id,ok);if(ok){R.ok++;R.pts+=100+Math.max(0,Math.round(100*(1-ms/25000)))}R.res.push({ok,q:modo==="h"?it.hall:"Imagen ("+(it.m||"")+")",c:it.dx});i++;step()}})};step()}
+
+/* ---------- 🧮 FÓRMULAS: CALC + nuevas, pistas que se ganan, más práctica de las que fallas ---------- */
+const crEpi=(cr,ed,muj)=>{const k=muj?.7:.9,al=muj?-.241:-.302;return 142*Math.pow(Math.min(cr/k,1),al)*Math.pow(Math.max(cr/k,1),-1.2)*Math.pow(.9938,ed)*(muj?1.012:1)};
+Object.assign(CALC,{
+ racid:()=>{const pc=rnd(52,80,2),cr=Math.random()<.5,e=r1(24+(pc-40)/10*(cr?3.5:1));return{q:"Acidosis respiratoria "+(cr?"crónica":"aguda")+", pCO₂ "+pc+". ¿HCO₃ esperado?",a:e,d:[r1(24+(pc-40)/10*(cr?1:3.5)),r1(24+(pc-40)/10*2),r1(e+4)],f:"Aguda: +1 de HCO₃ por cada 10 de pCO₂; crónica: +3.5 (aprox. 3–4). 24 + "+r1((pc-40)/10)+" × "+(cr?3.5:1)+" = "+e}},
+ ralc:()=>{const pc=rnd(20,32),cr=Math.random()<.5,e=r1(24-(40-pc)/10*(cr?4:2));return{q:"Alcalosis respiratoria "+(cr?"crónica":"aguda")+", pCO₂ "+pc+". ¿HCO₃ esperado?",a:e,d:[r1(24-(40-pc)/10*(cr?2:4)),r1(24-(40-pc)/10),r1(e-3)],f:"Aguda: −2 de HCO₃ por cada 10 de pCO₂; crónica: −4 (a −5). 24 − "+r1((40-pc)/10)+" × "+(cr?4:2)+" = "+e}},
+ malc:()=>{const hc=rnd(30,44),e=r1(.7*hc+21);return{q:"Alcalosis metabólica con HCO₃ "+hc+". ¿pCO₂ esperada?",a:e+" ± 2",d:[r1(1.5*hc+8)+" ± 2",r1(hc+15)+" ± 2",r1(e-7)+" ± 2"],f:"pCO₂ = 0.7 × HCO₃ + 21 ± 2 = "+e+". Si es menor: alcalosis respiratoria agregada"}},
+ uag:()=>{const na=rnd(20,90),k=rnd(10,60),cl=rnd(40,140);const v=na+k-cl;return{q:"Acidosis sin brecha. Orina: Na "+na+", K "+k+", Cl "+cl+". ¿Brecha aniónica urinaria e interpretación?",a:v+(v<0?": NH₄⁺ adecuado (pérdida digestiva)":": NH₄⁺ bajo (ATR distal)"),d:[v+(v<0?": NH₄⁺ bajo (ATR distal)":": NH₄⁺ adecuado (pérdida digestiva)"),(cl-na-k)+(v<0?": NH₄⁺ bajo (ATR distal)":": NH₄⁺ adecuado (pérdida digestiva)")],f:"BAU = Na + K − Cl = "+v+". Negativa: el NH₄⁺ (con Cl) está alto → riñón sano, pérdida digestiva. Positiva: excreción de NH₄⁺ baja"}},
+ hcodef:()=>{const kg=rnd(50,90),hc=rnd(5,12);const v=Math.round(.5*kg*(24-hc));return{q:kg+" kg, HCO₃ "+hc+". ¿Déficit de bicarbonato hasta 24 (mEq)?",a:v,d:[Math.round(.5*kg*(24-hc)/2),Math.round(kg*(24-hc)),Math.round(.5*kg*(12-hc+12)+50)],f:"Déficit = 0.5 × peso × (24 − HCO₃) = "+v+" mEq (espacio de distribución mayor en acidosis grave)"}},
+ nagl:()=>{const na=rnd(124,136),gl=rnd(300,900,20);const v=r1(na+1.6*(gl-100)/100);return{q:"Na "+na+", glucosa "+gl+" mg/dL. ¿Na corregido (factor 1.6)?",a:v,d:[r1(na+2.4*(gl-100)/100),r1(na-1.6*(gl-100)/100),na],f:"Na corregido = Na + 1.6 × (glucosa − 100)/100 = "+v+" (con 2.4 de Hillier: "+r1(na+2.4*(gl-100)/100)+")"}},
+ efwc:()=>{const v=r1(rnd(1,4,.5)),una=rnd(20,120),uk=rnd(20,80),pna=rnd(120,150);const c=r1(v*(1-(una+uk)/pna));return{q:"Orina "+v+" L/d, UNa "+una+", UK "+uk+", Na plasma "+pna+". ¿Depuración de agua libre de electrolitos (L/d)?",a:c,d:[r1(v*(1-una/pna)),r1(v*((una+uk)/pna)),r1(-c)],f:"CeH₂O = V × [1 − (UNa + UK)/PNa] = "+c+". Negativa: el riñón retiene agua libre (empeora la hiponatremia)"}},
+ ckdepi:()=>{const muj=Math.random()<.5,ed=rnd(30,80),cr=r1(rnd(.8,3.2,.1));const v=Math.round(crEpi(cr,ed,muj));return{q:(muj?"Mujer":"Hombre")+" de "+ed+" años, creatinina "+cr+" mg/dL. ¿TFGe CKD-EPI 2021?",a:v,d:[Math.round(crEpi(cr,ed,!muj)),Math.round(v*1.35),Math.round(v*.7)],f:"CKD-EPI 2021 sin raza: 142 × min(Cr/κ,1)^α × max(Cr/κ,1)^−1.200 × 0.9938^edad × 1.012 si mujer (κ 0.7/0.9; α −0.241/−0.302) = "+v}},
+ cg:()=>{const muj=Math.random()<.5,ed=rnd(30,85),kg=rnd(45,95),cr=r1(rnd(.8,3.5,.1));const v=Math.round((140-ed)*kg/(72*cr)*(muj?.85:1));return{q:(muj?"Mujer":"Hombre")+", "+ed+" años, "+kg+" kg, Cr "+cr+". ¿Depuración de creatinina (Cockcroft-Gault)?",a:v,d:[Math.round((140-ed)*kg/(72*cr)*(muj?1:.85)),Math.round((140-ed)*kg/(72*cr)/1.73),Math.round((140-ed)/(cr))],f:"CG = (140 − edad) × peso / (72 × Cr) × 0.85 si mujer = "+v+" mL/min (todavía se usa en fichas de dosis)"}},
+ ccr24:()=>{const ucr=rnd(40,160,5),vol=rnd(800,2500,50),pcr=r1(rnd(.8,4,.1));const v=Math.round(ucr*vol/(pcr*1440));return{q:"Orina de 24 h: Cr orina "+ucr+" mg/dL, volumen "+vol+" mL; Cr plasma "+pcr+". ¿Depuración de creatinina?",a:v,d:[Math.round(ucr*vol/(pcr*60)),Math.round(pcr*vol/(ucr*1440)*100),Math.round(v*1.73)],f:"DCr = (UCr × V)/(PCr × 1440 min) = "+v+" mL/min. Comprueba la colección: 15–25 mg/kg/d de creatinina"}},
+ urr:()=>{const pre=rnd(60,110),post=rnd(18,45);const v=Math.round(100*(pre-post)/pre);return{q:"BUN prediálisis "+pre+", posdiálisis "+post+". ¿URR y cumple la meta?",a:v+" % · "+(v>=65?"cumple (≥65 %)":"no cumple (<65 %)"),d:[Math.round(100*post/pre)+" % · "+(100*post/pre>=65?"cumple (≥65 %)":"no cumple (<65 %)"),v+" % · "+(v>=65?"no cumple (<65 %)":"cumple (≥65 %)")],f:"URR = (pre − post)/pre × 100 = "+v+" %. Meta ≥65 % (≈ Kt/V 1.2)"}},
+ ktv:()=>{const pre=rnd(70,110),post=rnd(20,40),t=[3.5,4][rnd(0,1)],uf=r1(rnd(1.5,3.5,.5)),w=rnd(55,85);const R=post/pre,v=r1(-Math.log(R-.008*t)+(4-3.5*R)*uf/w);return{q:"BUN pre "+pre+", post "+post+", "+t+" h, UF "+uf+" L, peso post "+w+" kg. ¿Kt/V (Daugirdas II)?",a:v,d:[r1(-Math.log(R)),r1(v+.4),r1(v-.35)],f:"spKt/V = −ln(R − 0.008 × t) + (4 − 3.5R) × UF/peso, R = post/pre = "+r1(R*100)/100+" → "+v+". Meta ≥1.4 (mínimo 1.2)"}},
+ tsat:()=>{const fe=rnd(25,110),tibc=rnd(200,420,10);const v=Math.round(100*fe/tibc);return{q:"Hierro sérico "+fe+" µg/dL, TIBC "+tibc+". ¿Saturación de transferrina?",a:v+" %",d:[Math.round(100*tibc/fe/10)+" %",Math.round(v*1.5)+" %",Math.round(v/2)+" %"],f:"TSAT = hierro/TIBC × 100 = "+v+" %. En ERC: hierro si TSAT ≤30 % y ferritina ≤500 (KDIGO)"}},
+ upcr:()=>{const p=rnd(30,600,10),c=rnd(40,200,10);const v=r1(p/c);return{q:"Orina aislada: proteínas "+p+" mg/dL, creatinina "+c+" mg/dL. ¿Proteinuria estimada (g/día)?",a:v,d:[r1(c/p),r1(p/c*10),r1(v/2)],f:"Cociente proteína/creatinina (mg/mg) ≈ g/día = "+v+". Nefrótico ≥3.5 g/día"}},
+ capr:()=>{const ca=r1(rnd(8,10.5,.1)),p=r1(rnd(4,9,.1));const v=Math.round(ca*p);return{q:"Ca "+ca+" mg/dL, fósforo "+p+" mg/dL. ¿Producto Ca × P?",a:v,d:[Math.round(ca+p),Math.round(ca*p/2),Math.round(v+15)],f:"Ca × P = "+v+" mg²/dL². KDIGO ya no lo usa como meta: trata cada valor por separado"}},
+ femg:()=>{const umg=r1(rnd(2,12,.5)),pmg=r1(rnd(1,1.8,.1)),ucr=rnd(40,150,5),pcr=r1(rnd(.6,1.5,.1));const v=r1(100*umg*pcr/(.7*pmg*ucr));return{q:"Hipomagnesemia. Mg orina "+umg+", Cr orina "+ucr+"; Mg plasma "+pmg+", Cr plasma "+pcr+". ¿FEMg (%)?",a:v,d:[r1(100*umg*pcr/(pmg*ucr)),r1(v*3),r1(v/3)],f:"FEMg = (UMg × PCr)/(0.7 × PMg × UCr) × 100 = "+v+" % (solo el 70 % del Mg se filtra). >4 %: pérdida renal; <2 %: digestiva"}},
+ ganz:()=>{const kg=rnd(50,90),hb=r1(rnd(7,10.5,.5));const v=Math.round(kg*(15-hb)*2.4+500);return{q:kg+" kg, Hb "+hb+" g/dL, meta 15, depósito 500 mg. ¿Déficit de hierro (Ganzoni)?",a:v+" mg",d:[Math.round(kg*(15-hb)*2.4)+" mg",Math.round(kg*(15-hb)*24+500)+" mg",Math.round(v*1.5)+" mg"],f:"Déficit = peso × (Hb meta − Hb) × 2.4 + depósito = "+v+" mg"}}});
+const FXN={ag:["Brecha aniónica corregida","BA = Na − (Cl + HCO₃); corregida = BA + 2.5 × (4 − albúmina)","ab"],winter:["Fórmula de Winter","pCO₂ esperada = 1.5 × HCO₃ + 8 ± 2","ab"],delta:["Delta/delta","Δ/Δ = (BA − 12) / (24 − HCO₃): <1 sin brecha agregada; >2 alcalosis agregada","ab"],racid:["Compensación de acidosis respiratoria","HCO₃ sube 1 (aguda) o 3.5 (crónica) por cada 10 de pCO₂","ab"],ralc:["Compensación de alcalosis respiratoria","HCO₃ baja 2 (aguda) o 4–5 (crónica) por cada 10 de pCO₂","ab"],malc:["Compensación de alcalosis metabólica","pCO₂ = 0.7 × HCO₃ + 21 ± 2","ab"],uag:["Brecha aniónica urinaria","BAU = Na + K − Cl (orina); negativa = NH₄⁺ adecuado","ab"],hcodef:["Déficit de bicarbonato","0.5 × peso × (HCO₃ deseado − HCO₃)","ab"],osm:["Brecha osmolar","Osm calc = 2Na + glucosa/18 + BUN/2.8; brecha = medida − calculada (>10)","na"],fwd:["Déficit de agua libre","ACT × (Na/140 − 1); ACT 0.6 hombre joven, 0.5 mujer o anciano","na"],adro:["Adrogué-Madias","ΔNa por litro = (Na infundido + K infundido − Na sérico)/(ACT + 1); NaCl 3 % = 513","na"],nagl:["Na corregido por glucosa","Na + 1.6 × (glucosa − 100)/100 (Hillier: 2.4)","na"],efwc:["Depuración de agua libre de electrolitos","V × [1 − (UNa + UK)/PNa]","na"],fena:["FENa","(UNa × PCr)/(PNa × UCr) × 100; <1 % prerrenal","fr"],feurea:["FEUrea","(UUrea × PCr)/(PUrea × UCr) × 100; <35 % prerrenal","fr"],ckdepi:["CKD-EPI 2021","142 × min(Cr/κ,1)^α × max(Cr/κ,1)^−1.2 × 0.9938^edad × 1.012 mujer; κ 0.7/0.9, α −0.241/−0.302","fr"],cg:["Cockcroft-Gault","(140 − edad) × peso / (72 × Cr), × 0.85 en mujer","fr"],ccr24:["Depuración de creatinina en 24 h","(UCr × volumen mL)/(PCr × 1440)","fr"],upcr:["Cociente proteína/creatinina","proteína (mg/dL) / creatinina (mg/dL) ≈ g/día","fr"],femg:["FEMg","(UMg × PCr)/(0.7 × PMg × UCr) × 100; >4 % pérdida renal","fr"],urr:["URR","(BUN pre − BUN post)/pre × 100; meta ≥65 %","di"],ktv:["Kt/V de Daugirdas II","−ln(R − 0.008 × t) + (4 − 3.5R) × UF/peso; R = post/pre","di"],ca:["Calcio corregido","Ca + 0.8 × (4 − albúmina)","mi"],capr:["Producto calcio-fósforo","Ca × P (mg/dL)","mi"],tsat:["Saturación de transferrina","hierro / TIBC × 100","mi"],ganz:["Ganzoni","peso × (Hb meta − Hb) × 2.4 + depósito (500 mg)","mi"]};
+const FXF={"":"Todas, más práctica de las que fallas",ab:"Ácido-base",na:"Sodio y agua",fr:"Función renal y orina",di:"Diálisis",mi:"Minerales y hierro"};
+function formulas(back,fam){held=null;MODE="dialog";clearAll();music("puzzle",{bpm:96});$("#ttl").textContent="🧮 FÓRMULAS";OVER=drawTitle;const M=mjS();
+ if(fam==null){pn.innerHTML='<div class="who" data-mj>🧮 FÓRMULAS · elige familia</div><div class="box small">8 cálculos con valores nuevos cada vez. Ganas 💡 1 pista por cada 3 aciertos seguidos; úsala para ver la fórmula antes de responder. Tienes 💡 '+M.pistas+'.</div>'+Object.entries(FXF).map(([k,t])=>'<button class="opt" data-f="'+k+'"><b>'+esc(t)+'</b><span class="small"> · '+Object.keys(FXN).filter(x=>!k||FXN[x][2]===k).length+' fórmulas</span></button>').join("")+'<details class="box small"><summary>▸ Ver todas las fórmulas</summary>'+Object.values(FXN).map(x=>'<div><b>'+esc(x[0])+':</b> '+esc(x[1])+'</div>').join("")+'</details><div class="row"><button class="btn alt" id="fob">ATRÁS</button></div>';
+  pn.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>formulas(back,b.dataset.f));$("#fob").onclick=back;KEYA=back;return}
+ const keys=Object.keys(FXN).filter(k=>CALC[k]&&(!fam||FXN[k][2]===fam));
+ /* peso: las que nunca has hecho y las que fallas salen más */
+ const w=k=>{const s=M.fx[k];return !s?3:1+3*(1-s.ok/Math.max(1,s.n))};const seq=[];for(let j=0;j<8;j++){let t=keys.reduce((a,k)=>a+w(k),0)*Math.random(),pk=keys[0];for(const k of keys){t-=w(k);if(t<=0){pk=k;break}}if(seq.length&&seq[seq.length-1]===pk&&keys.length>1)pk=keys[(keys.indexOf(pk)+1)%keys.length];seq.push(pk)}
+ const R={ok:0,pts:0,res:[]};let i=0,racha=0;
+ const step=()=>{if(i>=seq.length)return mjFin("fo","🧮 FÓRMULAS",Object.assign(R,{extra:"💡 Pistas guardadas: "+M.pistas}),back,()=>formulas(back,fam));const k=seq[i],P=CALC[k]();
+  const opts=shuf([P.a].concat([...new Set(P.d.map(String))].filter(x=>x!==String(P.a)).slice(0,3)));const a=opts.findIndex(o=>String(o)===String(P.a));let usada=false;
+  mjCard({who:"🧮 "+esc(FXN[k][0])+" · "+(i+1)+"/8 · 💡 "+M.pistas,it:{q:P.q,opts:opts.map(String),a,x:P.f},onDone:(ok,ms,c)=>{const s=M.fx[k]||{n:0,ok:0};s.n++;if(ok)s.ok++;M.fx[k]=s;if(ok){R.ok++;R.pts+=usada?50:100;racha++;if(racha%3===0){M.pistas++;toast("💡 +1 pista")}}else racha=0;gsave();R.res.push({ok,q:FXN[k][0]+": "+P.q,c:String(P.a)});i++;step()}});
+  if(M.pistas>0){pn.querySelector(".q").insertAdjacentHTML("afterend",'<div class="row"><button class="btn alt" id="fop">💡 VER FÓRMULA ('+M.pistas+')</button></div>');$("#fop").onclick=()=>{if(usada)return;usada=true;M.pistas--;gsave();$("#fop").outerHTML='<div class="box small">💡 <b>'+esc(FXN[k][0])+':</b> '+esc(FXN[k][1])+'</div>'}}};step()}
+
+/* ---------- 🧬 HISTOCOMPATIBILIDAD: ejercicios generados (incompatibilidades, DSA) + casos del mazo ---------- */
+const HLAP={A:["A1","A2","A3","A11","A24","A26","A68"],B:["B7","B8","B35","B39","B44","B51","B57"],DR:["DR1","DR4","DR7","DR11","DR13","DR15","DR17"]};
+function hlaTip(){const t={};for(const l in HLAP){const a=pick(HLAP[l]),b=Math.random()<.2?a:pick(HLAP[l]);t[l]=[...new Set([a,b])]}return t}
+const hlaStr=t=>Object.keys(HLAP).map(l=>t[l].join(",")).join("  ");
+function hlaMM(){const r=hlaTip(),d=hlaTip();if(Math.random()<.5)d.A=[r.A[0],d.A[d.A.length-1]].filter((x,i,s)=>s.indexOf(x)===i);const mm=Object.keys(HLAP).map(l=>d[l].filter(x=>!r[l].includes(x)).length);const a=mm.join("-");
+ const alt=new Set();while(alt.size<2){const v=mm.slice();const j=rnd(0,2);v[j]=Math.max(0,Math.min(2,v[j]+(Math.random()<.5?1:-1)));const s=v.join("-");if(s!==a)alt.add(s)}const opts=shuf([a,...alt]);
+ return{id:"HG-mm",q:"¿Incompatibilidades A-B-DR del donante?",datos:"Receptor: "+hlaStr(r)+" · Donante: "+hlaStr(d),opts,a:opts.indexOf(a),x:"Cuenta los antígenos del DONANTE que el receptor no tiene, por locus (un donante homocigoto aporta uno solo). DR pesa más en la supervivencia del injerto.",ref:"KDIGO trasplante; CCN 7.ª ed."}}
+function hlaDSA(){const d=hlaTip(),th=[1000,1500,2000][rnd(0,2)];const da=Object.values(d).flat(),otros=Object.values(HLAP).flat().filter(x=>!da.includes(x));
+ const ab=[];shuf(da).slice(0,rnd(1,2)).forEach(x=>ab.push([x,rnd(300,9000,100)]));shuf(otros).slice(0,3).forEach(x=>ab.push([x,rnd(1500,12000,100)]));const L=shuf(ab);
+ const dsa=L.filter(x=>da.includes(x[0])&&x[1]>=th).map(x=>x[0]);const fmt=s=>s.length?s.join(" y "):"Ninguno relevante";const a=fmt(dsa);
+ const c=new Set([a]);const w1=L.filter(x=>x[1]>=th).map(x=>x[0]).slice(0,2);c.add(fmt(w1));c.add(fmt(L.filter(x=>da.includes(x[0])).map(x=>x[0])));if(c.size<3)c.add(fmt(dsa.length?[]:[L[0][0]]));if(c.size<3)c.add(fmt(otros.slice(0,1)));
+ const opts=shuf([...c].slice(0,3));return{id:"HG-dsa",q:"¿Qué DSA relevantes hay? (umbral del laboratorio: MFI ≥ "+th+")",datos:"Donante: "+hlaStr(d)+" · Antígeno único: "+L.map(x=>x[0]+" "+x[1].toLocaleString("es-MX")).join(", "),opts,a:opts.indexOf(a),x:"DSA = anticuerpo contra un antígeno que el donante SÍ tiene y que supera el umbral. Los anticuerpos contra otros antígenos no importan para este donante.",ref:"Consenso STAR 2019 y 2022"}}
+function hlaLab(back){held=null;MODE="dialog";clearAll();music("puzzle",{bpm:100});$("#ttl").textContent="🧬 HISTOCOMPATIBILIDAD";OVER=drawTitle;
+ const deck=mjPick(MJ.hla||[],8),items=[];for(let j=0,g=0;j<12;j++){if((j%3===0||!deck.length)&&g<4){items.push(g%2?hlaDSA():hlaMM());g++}else if(deck.length)items.push(deck.shift());else items.push(j%2?hlaDSA():hlaMM())}
+ const R={ok:0,pts:0,res:[]};let i=0;
+ const step=()=>{if(i>=items.length)return mjFin("hl","🧬 HISTOCOMPATIBILIDAD",R,back,()=>hlaLab(back));const it=items[i],m=it.id.startsWith("HG")?{opts:it.opts,a:it.a}:mjOpts(it);
+  mjCard({who:"🧬 LABORATORIO · "+(i+1)+"/"+items.length,it:Object.assign({},it,m),seg:it.datos?40:20,onDone:(ok,ms,c)=>{if(!it.id.startsWith("HG"))mjGrade(it.id,ok);if(ok){R.ok++;R.pts+=100+Math.max(0,Math.round(100*(1-ms/((it.datos?40:20)*1000))))}R.res.push({ok,q:(it.datos?it.datos+" · ":"")+it.q,c});i++;step()}})};step()}
+
+/* ---------- 🚲 FIXIE: el residente en bici esquiva criaturas; cada acierto acorta el tiempo de la siguiente ---------- */
+let FXG=null;
+const fxT=v=>Math.max(2200,Math.round(9000*Math.pow(.9,v)));
+function fixie(back){const items=mjPick(MJ.rapidas||[],30);if(!items.length)return modal("Este mazo aún está en preparación.",back);
+ held=null;MODE="dialog";clearAll();music("wild");$("#ttl").textContent="🚲 FIXIE";const M=mjS(),B=M.best.fx;
+ FXG={items,i:0,lane:0,v:Math.max(0,((B&&B.vmax)||0)-3),vmax:0,lives:3,pts:0,ok:0,res:[],state:"run",t0:0,T:0,crash:0,back,dist:0,racha:0};OVER=drawFixie;fxRound()}
+function fxRound(){const F=FXG;if(!F)return;if(F.i>=F.items.length||F.lives<=0)return fxEnd();const it=F.items[F.i];F.m=mjOpts(it);F.T=fxT(F.v);F.t0=performance.now();F.state="run";F.lane=Math.min(F.lane,F.m.opts.length-1);
+ F.foes=F.m.opts.map(()=>pick(Object.keys(TYPECOL)));
+ pn.innerHTML='<div class="who">🚲 FIXIE · '+(F.i+1)+'/'+F.items.length+' · '+"❤".repeat(F.lives)+"🖤".repeat(3-F.lives)+' · '+(F.T/1000).toFixed(1)+' s · '+F.pts.toLocaleString("es-MX")+' pts'+(F.racha>=3?' · 🔥'+F.racha:'')+'</div><div class="q">'+esc(it.q)+'</div>'+F.m.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><b>C'+(i+1)+'</b>'+esc(o)+'</button>').join("")+'<div class="small">Toca tu carril para esquivar ya (más puntos si respondes antes); con ▲▼ cambias y A confirma.</div>';
+ pn.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{F.lane=+b.dataset.i;fxMark();fxHit()});fxMark();KEYNAV=d=>{if(F.state!=="run")return;if(d==="up")F.lane=Math.max(0,F.lane-1);if(d==="down")F.lane=Math.min(F.m.opts.length-1,F.lane+1);fxMark()};KEYA=()=>fxHit()}
+function fxMark(){pn.querySelectorAll(".opt").forEach((b,i)=>b.classList.toggle("sel",i===FXG.lane))}
+function fxHit(){const F=FXG;if(!F||F.state!=="run")return;F.state="hit";const it=F.items[F.i],ok=F.lane===F.m.a,el=performance.now()-F.t0,left=Math.max(0,1-el/F.T);mjGrade(it.id,ok);F.res.push({ok,q:it.q,c:it.opts[it.a]});
+ pn.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===F.m.a)b.classList.add("ok");else if(i===F.lane)b.classList.add("bad")});
+ if(ok){F.ok++;F.racha++;const p=10*(F.v+1)+Math.round(10*(F.v+1)*left);F.pts+=p;F.v++;F.vmax=Math.max(F.vmax,F.v);sfx.ok();F.pass=performance.now();later(()=>{F.i++;fxRound()},450)}
+ else{F.lives--;F.racha=0;F.v=Math.max(0,F.v-1);F.crash=24;sfx.bad();vib(150);
+  /* el error enseña: se detiene hasta que lees por qué */
+  pn.insertAdjacentHTML("beforeend",'<div class="box small"><b>Era: '+esc(it.opts[it.a])+'.</b> '+esc(it.x||"")+(it.ref?'<br><span class="small">📖 '+esc(it.ref)+'</span>':'')+'</div><div class="row"><button class="btn" id="fxc">A · SEGUIR ▶</button></div>');const go=()=>{KEYA=null;F.i++;fxRound()};$("#fxc").onclick=go;KEYA=go}}
+function fxEnd(){const F=FXG;KEYNAV=null;OVER=drawTitle;const seg=(fxT(F.vmax)/1000).toFixed(1);FXG=null;
+ mjFin("fx","🚲 FIXIE",{ok:F.ok,pts:F.pts,res:F.res,extra:"Velocidad máxima: "+seg+" s por pregunta (nivel "+F.vmax+") · la próxima empiezas cerca de ahí"},F.back,()=>fixie(F.back),{vmax:Math.max(F.vmax,(mjS().best.fx||{}).vmax||0)});
+ /* el récord de velocidad se guarda aunque no superes los puntos */const M=mjS();M.best.fx=M.best.fx||{pts:F.pts};M.best.fx.vmax=Math.max(M.best.fx.vmax||0,F.vmax);gsave()}
+function drawFixie(){const F=FXG;if(!F){drawTitle();return}const n=(F.m&&F.m.opts.length)||2,top=34,lh=(96-top)/n,now=performance.now();
+ if(F.state==="run"&&now-F.t0>=F.T)fxHit();const sp=1.5+F.v*.35;F.dist+=F.state==="run"||F.pass&&now-F.pass<450?sp:sp*.3;
+ /* cielo y ciudad hospitalaria al fondo */px(0,0,160,top,"#2a2f5a");px(0,top-10,160,10,"#3b4372");for(let k=0;k<9;k++){const x=((k*23-F.dist*.25)%207+207)%207-24,h=8+(k*7)%14;px(x,top-h,18,h,"#4b5490");for(let w=0;w<3;w++)px(x+3+w*5,top-h+3,2,2,(k+w)%3?"#ffe08a":"#5d66a8")}
+ px(70,4,10,10,"#fff3c4");/* luna */
+ /* calle con carriles */px(0,top,160,96-top,"#3a3a44");for(let i=1;i<n;i++)for(let k=0;k<10;k++){const x=((k*20-F.dist)%200+200)%200-20;px(x,top+i*lh-1,10,2,"#e8e2c8")}
+ px(0,top,160,2,"#9aa0b4");
+ /* obstáculos: una criatura por carril; al acertar, la de tu carril se aparta */
+ const g=F.state==="run"?160-(160-40)*Math.min(1,(now-F.t0)/F.T):40;
+ for(let i=0;i<n;i++){const y=top+i*lh+lh/2;if(F.state==="hit"&&i===F.lane&&F.lane===F.m.a)continue;try{creatureSprite(g,y-2,6,F.foes[i]||"Molecular")}catch(e){px(g-5,y-5,10,10,"#c38bff")}ftxt("C"+(i+1),g+9,y-4,"#fff",{ol:true})}
+ /* la fixie metálica y el residente */const y0=top+F.lane*lh+lh/2+(F.crash>0?(F.crash--%4<2?2:-2):0),x0=20;cx.save();cx.lineWidth=1.5;cx.strokeStyle="#c9d1db";
+ for(const wx of [x0,x0+16]){cx.beginPath();cx.arc(wx,y0+5,5,0,Math.PI*2);cx.stroke();const a=F.dist*.3;cx.beginPath();cx.moveTo(wx+Math.cos(a)*5,y0+5+Math.sin(a)*5);cx.lineTo(wx-Math.cos(a)*5,y0+5-Math.sin(a)*5);cx.strokeStyle="#7f8794";cx.stroke();cx.strokeStyle="#c9d1db"}
+ cx.beginPath();cx.moveTo(x0,y0+5);cx.lineTo(x0+6,y0-1);cx.lineTo(x0+13,y0-1);cx.lineTo(x0+16,y0+5);cx.moveTo(x0+6,y0-1);cx.lineTo(x0+8,y0+5);cx.lineTo(x0+13,y0-1);cx.moveTo(x0+13,y0-1);cx.lineTo(x0+14,y0-4);cx.stroke();cx.restore();
+ person(x0,y0-15,"#ffffff","right",(F.dist>>3)&1?1:3,"#f2c79b","player");
+ if(F.state==="hit"&&F.lane!==F.m.a)ftxt("¡CHOQUE!",x0+18,y0-12,"#ff6b6b",{ol:true});else if(F.pass&&now-F.pass<450)ftxt("¡ESQUIVA!",x0+18,y0-12,"#7fd35f",{ol:true})}
 /* ================= DOMINIO: qué temas sé, qué tan calibrado estoy y cuáles pesan más ================= */
 const shortT=n=>n.replace(/^(Enfermedad(es)?|Alteraciones del?|Bases) /,"").replace(/^(equilibrio|riñón|renal) /,"").split(" ").slice(0,3).join(" ");
 function dominio(back,all){duck(0);held=null;MODE="dialog";clearAll();$("#ttl").textContent="📊 DOMINIO";OVER=drawTitle;const T=Object.values(temaStats()).sort((a,b)=>b.pri-a.pri);
@@ -4197,7 +4344,7 @@ function memoria(back){const C=escCat(),all=Object.values(C),seen=all.filter(e=>
   (seen.length?seen.map(e=>'<button class="opt" data-esc="'+esc(e.id)+'"><b>🎬</b>'+esc(e.titulo)+'</button>').join(""):'<div class="box small">Aún no has visto escenas. Aparecen al entrar a ciertas zonas, en las fases del jefe y con «🎬 Ver cómo pasa» tras fallar.</div>')+
   '<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
  pn.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>escena(b.dataset.esc,()=>{}));$("#bk").onclick=back}
-window.__G={decide,torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
+window.__G={decide,MJ,CALC,arcade,get FXG(){return FXG},torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 /* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
    Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
 function fitCv(){try{const B=document.body.classList,R=document.documentElement.style;
