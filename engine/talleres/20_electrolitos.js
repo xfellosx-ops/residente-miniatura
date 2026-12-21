@@ -572,7 +572,7 @@ const ECASOS=[
     fb:"El K aporta tonicidad: el Na sube más rápido de lo que esperarías. Vigila el límite."},
    {t:"Nada: la diuresis acuosa es la curación",pts:0,sig:"fin",ef:st=>{st.na+=12;st.d24+=12;st.est="deterioro tardío"},
     fb:"Sobrecorrección: la mitad de los casos por tiazida se pasan justo así."}]}},
- fin:st=>"Na final "+tN(st.na,1)+" (Δ "+tN(st.d24,1)+"). Claves: el ácido úrico bajo y el K bajo apuntan a tiazida; el riesgo mayor llega al suspenderla.",
+ fin:st=>"Na final "+tN(st.na,1)+" (Δ "+tN(st.d24,1)+"). Claves: fármaco reciente, K bajo y mujer mayor delgada. El urato bajo no distingue de SIADH; en la tiazídica la FEurato se normaliza al corregir el Na. El riesgo mayor llega al suspender el fármaco.",
  ref:"Adrogué/Madias, JAMA 2022;328:280; CCN 7.ª ed., cap. 8"},
 
 /* 5 */{id:"e-hiperna",titulo:"Hipernatremia del adulto mayor",
