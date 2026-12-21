@@ -415,8 +415,9 @@ const sfx={ok(){const n=Date.now();if(n-OKT>90000)OKR=0;OKT=n;const m=st2(Math.m
  conf(){tone(1175,.035,"p25",AUD.conf);tone(1568,.06,"p25",AUD.conf,.04)},
  /* cuenta regresiva del DESPERTADOR: sube de tono y acelera (1, 2 y 4 golpes por segundo) */
  count(left){const n=left>3?1:left>1?2:4,f=660*st2((6-Math.max(0,left))*2);for(let i=0;i<n;i++)tone(f*st2(i),.05,"p25",.07,i*.9/n)},
- power(kind,type){const k=POW[type]?type:"Molecular",o=FXV;FXV=o*(POWG[k]||1);try{POW[k]()}finally{FXV=o}if(kind==="foe")tone(90,.25,"p25",.05,.15,60)}};
+ power(kind,type){(POW[type]||POW.Molecular)();if(kind==="foe")tone(90,.25,"p25",.05,.15,60)}};
 /* jerarquía medida en bocina de teléfono (pasaaltos 400 Hz, RMS en 400 ms): tick −27 < conf −25 < ok/bad −16 < small −15.5 < lvlup −14 < win −13 < master −12 dB */
+for(const k of Object.keys(POW)){const f=POW[k];POW[k]=()=>{const o=FXV;FXV=o*(POWG[k]||1);try{f()}finally{FXV=o}}}
 for(const k of Object.keys(AUD.fxk)){const f=sfx[k];sfx[k]=function(){const o=FXV;FXV=o*(AUD.fxk[k]||1);try{return f.apply(this,arguments)}finally{FXV=o}}}
 /* ---------- secuenciador: 1 paso = semicorchea; "C5/4" = nota de 4 pasos, "." = silencio, "^" = octava arriba; k/s/h = bombo/tarola/platillo ---------- */
 const NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -534,11 +535,15 @@ function LARGO(t,k=2){if(t.len!==256)return;t.ch.forEach(c=>{if(c.p.len!==256)re
 ["wild","trainer","boss3"].forEach(k=>LARGO(TR[k]));
 /* jefes 1 y 2 también largos (≥90 s de material distinto): el B′ del jefe sube medio tono (tensión frigia), el de la fase 2 un tono */
 LARGO(TR.boss,1);LARGO(TR.boss2,2);
+/* jefe fase 3 aún más largo (≥106 s de material distinto): tras los 24 compases, A una tercera menor arriba y B un tono abajo → 32 compases */
+function EXT(t,secs){const L=t.len,tot=secs.reduce((s,[a,b])=>s+b-a,0);t.ch.forEach(c=>{if(c.p.len!==L)return;const at=Object.assign({},c.p.at);let off=L;
+ secs.forEach(([a,b,k])=>{for(let st=a;st<b;st++){const e=c.p.at[st];if(e)at[off+st-a]=c.d?e:e.map(([n,d])=>[trN(n,k),d])}off+=b-a});c.p={at,len:L+tot}});t.len=L+tot}
+EXT(TR.boss3,[[0,64,3],[64,128,-2]]);
 /* brillo para bocina de teléfono (≥65 % de energía sobre 300 Hz): bajo más suave y arpegio más alto en las pistas más graves */
 const BRILLO={walk6:{b:.7,a:1.6},walk9:{b:.75,a:1.5},puzzle:{b:.75,a:1.5}};
 for(const [k,o] of Object.entries(BRILLO))TR[k].ch.forEach(c=>{if(c.w==="bass")c.v*=o.b;else if(c.arp)c.v*=o.a});
 /* nivel parejo entre caminatas (−20.5 dBFS RMS ±1.5 dB): corrección en dB por pista, a todas sus voces */
-const GAN={walk3:-.9,walk5:.6,walk6:3.2,walk8:-2.5,walk9:2};
+const GAN={walk3:-.9,walk5:.6,walk6:3.2,walk8:-2.5,walk9:2,/* r6, medido en teléfono: */torre:-2,map:1.5,lab:-3.5};
 for(const [k,db] of Object.entries(GAN))TR[k].ch.forEach(c=>c.v*=Math.pow(10,db/20));
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0,pass:0,rj:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};
@@ -566,7 +571,8 @@ function musTick(){if(!AC||AC.state!=="running")return;if(RESP&&AC.currentTime>R
  /* respiro contra la fatiga: cada ~10 min de música (±30 % al azar), 25 s de silencio (no en combate ni con pregunta en pantalla) */
  if(!MUS.rj)MUS.rj=.7+Math.random()*.6;MUS.play+=.04;if(MUS.play>=AUD.respMin*60*MUS.rj&&!COMBAT[MUS.name]&&!DUCK){MUS.play=0;MUS.rj=.7+Math.random()*.6;RESP=AC.currentTime+AUD.respSeg;sndApply(1.2)}
  const sp=60/MUS.bpm/4;if(MUS.next<AC.currentTime-.1)MUS.next=AC.currentTime+.05;
- while(MUS.next<AC.currentTime+.15){const st=MUS.step;if(MUS.tr.once&&st>=MUS.tr.len){MUS.tr=null;return}const cb=!!COMBAT[MUS.name];MUS.pass=Math.floor(st/MUS.tr.len);MUS.tr.ch.forEach(c=>{const e=musEv(MUS.tr,c,st,cb);if(e)e.forEach(([n,du])=>playN(c,n,du*sp,MUS.next))});MUS.step++;MUS.next+=sp}}
+ /* se agenda 0.25 s adelante: un tirón del hilo principal (GC, dibujo) no deja huecos */
+ while(MUS.next<AC.currentTime+.25){const st=MUS.step;if(MUS.tr.once&&st>=MUS.tr.len){MUS.tr=null;return}const cb=!!COMBAT[MUS.name];MUS.pass=Math.floor(st/MUS.tr.len);MUS.tr.ch.forEach(c=>{const e=musEv(MUS.tr,c,st,cb);if(e)e.forEach(([n,du])=>playN(c,n,du*sp,MUS.next))});MUS.step++;MUS.next+=sp}}
 /* envolvente del lead por pista (a = ataque, s = nivel sostenido, d = caída) y paneo estéreo (un StereoPanner por bus y posición) */
 const ENV0={a:.006,s:.6,d:.12};
 function panTo(out,pan){if(!pan||!out.context.createStereoPanner)return out;const m=out._pn||(out._pn={});if(!m[pan]){const p=out.context.createStereoPanner(),k=out.context.createGain();p.pan.value=pan;k.gain.value=Math.SQRT2;p.connect(k);k.connect(out);m[pan]=p}return m[pan]}

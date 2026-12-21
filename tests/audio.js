@@ -112,7 +112,7 @@ const path=require('path');const {chromium}=require('playwright');
  for(const k of ['tick','conf'])T(M.fx[k].rms>=-26&&M.fx[k].rms<=-21,'sfx.'+k+' fuera de ≈ −24 dB: '+M.fx[k].rms);
  /* r6: el nivel del remate se fija en teléfono (≈ −13.5 dB, más abajo); aquí solo que no quede flojo en banda completa */T(M.fx.sting.rms>=-18.5,'remate flojo: '+M.fx.sting.rms);T(M.fx.sting.fin<=M.stingd+.02,'la pista entra antes de que acabe el remate: '+M.fx.sting.fin+' > '+M.stingd);
  for(const [k,r] of Object.entries(M.rep))T(r.mel>=13&&r.bat>=256&&r.cm,'pista repetitiva '+k+': '+JSON.stringify(r));
- for(const [k,v] of Object.entries(M.distinto))T(v>=(['boss','boss2'].includes(k)?90:['wild','trainer'].includes(k)?80:COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
+ for(const [k,v] of Object.entries(M.distinto))T(v>=(k==='boss3'?106:['boss','boss2'].includes(k)?90:['wild','trainer'].includes(k)?80:COMB.includes(k)?40:60),'poco material distinto en '+k+': '+v+' s');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
  /* bocina: en las pistas que se repiten, menos del 60 % de la energía bajo 500 Hz */
  for(const [k,v] of Object.entries(M.mus))if(!v.once)T(v.lo<.6,'demasiado grave para la bocina: '+k+' '+v.lo);
