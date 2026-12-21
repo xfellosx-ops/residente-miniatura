@@ -48,25 +48,28 @@ function tCalc(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl"
    caso={id,titulo,intro, st:{...estado inicial}, inicio:"n1",
      nodos:{n1:{t:(st)=>"texto", monitor:(st)=>[[etiqueta,valor,nivel]] o (ctx,st)=>dibujo,
                 op:[{t:"opción", ef:(st)=>{muta st}, fb:"consecuencia" o (st)=>texto, pts:0..2, sig:"n2"|"fin"}]}},
-     fin:(st)=>"resumen", ref:"texto"} */
+     fin:(st)=>"resumen", ref:"texto"}
+   Opcional: st puede ser función (genera un estado nuevo cada vez, p. ej. retos al azar); op puede ser (st)=>[...];
+   pts y sig pueden ser (st)=>valor (se evalúan antes de ef); pre:(st)=>{} corre al entrar al nodo; canvas:(ctx,st) a nivel de caso sirve de pantalla para
+   todos los nodos y se redibuja tras cada decisión. */
 function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="🩺 "+caso.titulo;OVER=drawTitle;
- const st=JSON.parse(JSON.stringify(caso.st||{}));let pts=0,max=0,paso=0;const log=[];
+ const st=JSON.parse(JSON.stringify((typeof caso.st==="function"?caso.st():caso.st)||{}));let pts=0,max=0,paso=0;const log=[];
  const vis=(m)=>{if(!m)return"";const r=typeof m==="function"?m(st):m;if(!Array.isArray(r))return"";return'<div class="tmon">'+r.map(z=>'<div class="'+(z[2]||"")+'"><span>'+esc(z[0])+'</span><b>'+esc(z[1])+'</b></div>').join("")+'</div>'};
  const show=(id)=>{if(id==="fin"||!caso.nodos[id]){const S=tS(),C=S.casos[caso.id]=S.casos[caso.id]||{n:0,mejor:0};C.n++;const pc=max?Math.round(100*pts/max):100;C.mejor=Math.max(C.mejor,pc);save();
    pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · resultado</div>'+vis(caso.monitor)+'<div class="box">'+(caso.fin?caso.fin(st):"")+'</div><div class="box small"><b>Tus decisiones ('+pc+' %):</b><br>'+log.map(l=>'• '+esc(l)).join("<br>")+'</div>'+(caso.ref?'<div class="small">📖 '+esc(caso.ref)+'</div>':'')+
     '<div class="row"><button class="btn" id="tcr">↻ REPETIR</button><button class="btn alt" id="tcb">ATRÁS</button></div>';pc>=70?sfx.win():sfx.small();
    $("#tcr").onclick=()=>tCaso(caso,back);$("#tcb").onclick=back;KEYA=back;return}
-  const n=caso.nodos[id];paso++;const m=n.monitor||caso.monitor;
+  const n=caso.nodos[id];paso++;if(n.pre)n.pre(st);const m=n.monitor||caso.monitor,ops=typeof n.op==="function"?n.op(st):n.op,cd=n.canvas||caso.canvas,P=o=>+(typeof o.pts==="function"?o.pts(st):(o.pts||0));
   pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · paso '+paso+'</div>'+(paso===1&&caso.intro?'<div class="box small case">'+caso.intro+'</div>':'')+vis(m)+
-   (n.canvas?'<canvas class="tscr" width="320" height="192"></canvas>':'')+'<div class="q">'+(typeof n.t==="function"?n.t(st):n.t)+'</div>'+
-   n.op.map((o,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[i]+'</b>'+esc(o.t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
-  const cv=pn.querySelector(".tscr");if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;n.canvas(x,st)}
+   (cd?'<canvas class="tscr" width="320" height="192"></canvas>':'')+'<div class="q">'+(typeof n.t==="function"?n.t(st):n.t)+'</div>'+
+   ops.map((o,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[i]+'</b>'+esc(o.t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
+  const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st)}catch(e){}}};dc();
   $("#tcb").onclick=back;KEYA=back;
-  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=n.op[+b.dataset.o];const mp=Math.max(...n.op.map(z=>z.pts||0));max+=mp;pts+=(o.pts||0);if(o.ef)o.ef(st);
-   const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+((o.pts||0)<mp?' → '+(fb.split(". ")[0]||""):''));(o.pts||0)>=mp?sfx.ok():sfx.bad();
-   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add((o.pts||0)>=mp?"ok":"bad")});
+  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg=typeof o.sig==="function"?o.sig(st):o.sig;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
+   const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
+   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
    pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');
-   const go=()=>show(o.sig||"fin");$("#tcn").onclick=go;KEYA=go;$("#tcn").scrollIntoView({block:"nearest"})})};
+   const go=()=>show(sg||"fin");$("#tcn").onclick=go;KEYA=go;$("#tcn").scrollIntoView({block:"nearest"})})};
  show(caso.inicio||Object.keys(caso.nodos)[0])}
 
 /* Lista de casos de un taller */
