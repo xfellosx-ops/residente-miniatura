@@ -1,0 +1,695 @@
+/* ================= 🫀 TALLER: Hemodiálisis y hemodiafiltración =================
+   Herramienta de guardia (prescribir / revisar) y aprendizaje con casos.
+   Fuentes: Comprehensive Clinical Nephrology 7.ª ed., cap. 99 (Kuhlmann et al.: Daugirdas II, eKt/V por
+   ecuación de tasa para FAV y catéter, metas de Kt/V, Na del baño ≤ 2–3 mmol/L sobre el sérico, K < 2 evitar,
+   Ca 1.25–1.50, HCO3 35–40, UFR ideal < 10 mL/kg/h, HDF ≥ 23 L/1.73 m²); KDOQI HD adequacy 2015 (spKt/V meta 1.4,
+   mínimo 1.2; stdKt/V meta 2.3, mínimo 2.1; HD 2×/sem si hay función residual relevante);
+   Canaud & Davenport, Semin Dial 2022;35:413 (prescripción de HDF en línea); CONVINCE (Blankestijn, NEJM 2023;389:700);
+   Dilaver & Ikizler, Clin Kidney J 2024;17:sfad210 (electrolitos personalizados); MyTEMP (Lancet 2022;400:1693);
+   Depner & Daugirdas, JASN 1996;7:780 (nPCR); Leypoldt, Semin Dial 2004 (stdKt/V) y Daugirdas, Hemodial Int 2010 (corrección por UF);
+   Watson, Am J Clin Nutr 1980 (agua corporal); Michaels 1966 (depuración con KoA); Hladunewich, JASN 2014 (embarazo);
+   Armstrong, BMJ Open 2024;14:e075195 y Murea, Kidney Int Rep 2020;5:135 (HD incremental).
+   Las pantallas imitan el ESTILO de un monitor de HD: sin logotipos ni marcas. Los modelos de Na/K/HCO3 post
+   y el riesgo de hipotensión son DIDÁCTICOS: muestran tendencias, no sustituyen la medición. */
+
+/* ---------- motor de cálculo (una sola fuente de verdad) ---------- */
+function hdNum(x,d){const n=+x;return isFinite(n)?n:d}
+// Dializadores genéricos (sin marcas). [id, texto, KoA urea in vitro (mL/min), superficie m², Kuf mL/h/mmHg]
+const HD_DZ=[["bajo13","Bajo flujo 1.3 m² · KoA ~650",650,1.3,10],["af10","Alto flujo 1.0 m² · KoA ~700",700,1,45],
+ ["af14","Alto flujo 1.4 m² · KoA ~1050",1050,1.4,55],["af17","Alto flujo 1.7 m² · KoA ~1250",1250,1.7,65],
+ ["af19","Alto flujo 1.9 m² · KoA ~1400",1400,1.9,75],["af22","Alto flujo 2.2 m² · KoA ~1600",1600,2.2,80],
+ ["mco","Corte medio (MCO) 1.7 m² · KoA ~1250",1250,1.7,50],["propio","El mío (abajo)",0,0,0]];
+const HD_ACC=[["fav","FAV madura (aguja 15G)"],["favn","FAV nueva (aguja 17G)"],["injerto","Injerto (aguja 15–16G)"],["cvc","Catéter tunelizado"],["cvct","Catéter temporal"]];
+const HD_MOD=[["hd","HD alto flujo"],["hdf","HDF postdilución"]];
+const HD_ANTI=[["hnf","Heparina no fraccionada"],["hbpm","HBPM dosis única"],["sin","Sin heparina (lavados)"]];
+function hdWatson(sexo,edad,talla,peso){return sexo==="f"?-2.097+.1069*talla+.2466*peso:2.447-.09516*edad+.1074*talla+.3362*peso}
+function hdMichaels(qb,qd,koa){if(qb<=0||qd<=0||koa<=0)return 0;const z=qb/qd;if(Math.abs(1-z)<1e-4)return qb*koa/(qb+koa);
+ const e=Math.exp(koa/qb*(1-z));return qb*(e-1)/(e-z)}
+function hdDaugR(kv,th,uf,w){let R=.35;for(let i=0;i<40;i++)R=Math.min(.98,Math.max(.02,Math.exp(-(kv-(4-3.5*R)*uf/w))+.008*th));return R} // inversa de Daugirdas II
+function hdDaug(R,th,uf,w){const a=R-.008*th;return a>0?-Math.log(a)+(4-3.5*R)*uf/w:NaN}
+function hdStd(ekv,tmin,n,ufs,V){if(!(ekv>0))return 0;const e=1-Math.exp(-ekv),S=10080*e/tmin/(e/ekv+10080/(n*tmin)-1);const cor=1-(.74/n)*(ufs*n/V);return cor>.2?S/cor:S}
+function hdDonnan(pt){return (1.007-.009*pt)/(.989-.0047*pt)} // Gotch: Na isonatrémico ≈ Na sérico × este factor
+function hdCalc(v){
+ const peso=Math.max(20,hdNum(v.peso,70)),talla=Math.max(100,hdNum(v.talla,168)),edad=Math.max(16,hdNum(v.edad,55)),sexo=v.sexo||"m";
+ const Vw=hdWatson(sexo,edad,talla,peso),V=Math.max(10,hdNum(v.vol,0)>0?+v.vol:Vw);
+ const tmin=Math.max(30,hdNum(v.tmin,240)),th=tmin/60,qb=Math.max(50,hdNum(v.qb,350)),qd=Math.max(100,hdNum(v.qd,500));
+ const dz=HD_DZ.find(d=>d[0]===v.dz)||HD_DZ[4],prop=dz[0]==="propio";
+ const koa=prop?Math.max(100,hdNum(v.koa,1000)):dz[2],sup=prop?Math.max(.3,hdNum(v.sup,1.8)):dz[3],kuf=prop?Math.max(5,hdNum(v.kuf,60)):dz[4];
+ const hto=Math.min(.6,Math.max(.15,hdNum(v.hto,33)/100)),acc=v.acc||"fav",cvc=acc==="cvc"||acc==="cvct";
+ const qbw=qb*((1-hto)*.93+hto*.72);                                   // flujo de agua sanguínea
+ const koaIv=koa*.85*(1+.1*Math.min(1,Math.max(0,(qd-500)/300)));    // KoA in vivo (~85 %); Qd 800 lo sube poco
+ const kd=hdMichaels(qbw,qd,koaIv);
+ const mod=v.mod||"hd",hdf=mod==="hdf",qsub=hdf?Math.max(0,hdNum(v.qsub,0)):0;
+ const uf=Math.max(0,hdNum(v.uf,2.5)),qufn=uf*1000/tmin,qf=qsub+qufn;
+ const kt=kd+qf*(1-kd/qbw);                                             // + convección (cribado de urea = 1)
+ const rec=Math.min(.8,Math.max(0,hdNum(v.recirc,0)/100)),keff=kt*(1-rec)/(1-rec*kt/qb);
+ const kru=Math.max(0,hdNum(v.kru,0)),n=Math.max(1,Math.min(7,hdNum(v.ses,3)));
+ const kv=keff*tmin/(V*1000),R=hdDaugR(kv,th,uf,peso),urr=1-R;
+ const ekv=cvc?kv-.47*kv/th+.02:kv-.6*kv/th+.03,etat=kv*tmin/(tmin+(cvc?22:35));
+ const std=hdStd(ekv,tmin,n,uf,V),stdT=std+kru*10080/(V*1000);
+ const ufr=uf*1000/th/peso;
+ // Sodio: modelo de una poza hacia el Na de equilibrio (Gibbs-Donnan opcional) + glucosada 5 % en la línea venosa
+ const nap=hdNum(v.nap,140),nad=Math.min(160,Math.max(120,hdNum(v.nad,138))),pt=Math.max(3,Math.min(10,hdNum(v.prot,7)));
+ const fdn=v.donnan==="no"?1:hdDonnan(pt),naEq=nad/fdn,dw=Math.max(0,hdNum(v.dw,0))/60,dna=keff;
+ const naInf=dna*naEq/(dna+dw),nak=(dna+dw)/(V*1000),napost=naInf+(nap-naInf)*Math.exp(-nak*tmin),dna1=(naInf-nap)*(1-Math.exp(-nak*60));
+ const kp=hdNum(v.kp,5.5),kdl=hdNum(v.kd,2),kpost=kdl+(kp-kdl)*Math.exp(-keff*tmin/(1.4*V*1000));
+ const bp=hdNum(v.hco3p,21),bd=hdNum(v.hco3d,35),bpost=bd+(bp-bd)*Math.exp(-keff*tmin/(1.7*V*1000));
+ const cad=hdNum(v.cad,1.25),temp=hdNum(v.temp,36.5),cond=nad/10+.03*(bd-32)/10;
+ const ureaP=Math.max(1,hdNum(v.urea,150)),ureaPost=ureaP*R,bun=ureaP/2.14;
+ // Presiones (didácticas): aguja/catéter, estenosis del retorno, coagulación
+ const accf={fav:1,favn:1.45,injerto:1.05,cvc:1.15,cvct:1.3}[acc]||1,esten=Math.min(95,Math.max(0,hdNum(v.esten,0))),coag=Math.min(100,Math.max(0,hdNum(v.coag,0)));
+ const pa=-Math.round(25+qb*.42*accf+(hdNum(v.flujoacc,0)?Math.max(0,qb-hdNum(v.flujoacc,0))*.8:0));
+ const pv=Math.round(35+qb*.36*accf+esten*esten*.025+coag*1.3);
+ const ffb=100*qf/qb,ffp=100*qf/(qb*(1-hto));
+ const tmp=Math.round((qf*60)/kuf+15+coag*1.6+(ffb>30?(ffb-30)*14:0));
+ const vconv=(qsub*tmin+uf*1000)/1000,bsa=Math.sqrt(talla*peso/3600),vconvS=vconv*1.73/bsa;
+ // Riesgo de hipotensión (puntaje didáctico 0–95)
+ const pas=hdNum(v.pas,130),fr=v.fragil==="si";
+ let rh=8+(ufr>13?35:ufr>10?20:ufr>8?8:0)+(temp>=36.5?10:temp<=35.5?-4:0)+(nad<nap-2?10:0)+(fr?15:0)+(pas<100?20:pas<120?8:0)+(bd>=38?4:0)-(hdf?3:0)+(cad<1.25?5:0);
+ rh=Math.max(2,Math.min(95,rh));
+ const dNa=napost-nap,desq=(v.primera==="si"||bun>100)&&urr>.45;
+ const al=[];
+ if(pa<-250)al.push("PRESIÓN ARTERIAL");if(pv>250)al.push("PRESIÓN VENOSA");if(tmp>300)al.push("TMP ALTA");
+ if(hdf&&ffb>30)al.push("FF ALTA");if(ufr>13)al.push("UF RÁPIDA");if(Math.abs(dNa)>8)al.push("ΔNa > 8");
+ if(kpost<3)al.push("K POST BAJO");if(bpost>30)al.push("ALCALOSIS POST");if(temp>37)al.push("TEMPERATURA");if(desq)al.push("DESEQUILIBRIO");
+ return {peso,talla,edad,sexo,V,Vw,tmin,th,qb,qd,koa,koaIv,sup,kuf,hto,acc,cvc,qbw,kd,mod,hdf,qsub,uf,qufn,qf,kt,rec,keff,kru,n,kv,R,urr,ekv,etat,std,stdT,ufr,
+  nap,nad,pt,fdn,naEq,dw,napost,dna1,dNa,kp,kdl,kpost,bp,bd,bpost,cad,temp,cond,ureaP,ureaPost,bun,pa,pv,ffb,ffp,tmp,vconv,vconvS,bsa,pas,rh,desq,al,dzn:dz[1],anti:v.anti||"hnf",dwml:hdNum(v.dw,0)}
+}
+const hdNivKtv=k=>k<1.2?"bad":k<1.4?"warn":"ok";
+const hdNivUfr=u=>u>13?"bad":u>10?"warn":"ok";
+const hdNivRh=r=>r>=55?"bad":r>=30?"warn":"ok";
+const hdNivNa=d=>Math.abs(d)>8?"bad":Math.abs(d)>6?"warn":"ok";
+
+/* ---------- pantalla "estilo" monitor de HD (320×192; 160×96 lógicos ×2) ---------- */
+function hdPx(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X*2,Y*2,W*2,H*2)}
+function hdTx(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||9)+"px monospace";x.textBaseline="top";x.fillText(s,X*2,Y*2)}
+function hdLn(x,pts,c,w){x.strokeStyle=c;x.lineWidth=(w||2)*2;x.lineJoin="miter";x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*2,p[1]*2):x.moveTo(p[0]*2,p[1]*2));x.stroke()}
+function hdGotas(x,pts,c,t,vel){ // puntos que viajan por la línea (flujo)
+ let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+ for(let k=0;k<4;k++){let s=((t*vel/1000)+k*L/4)%L;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const f=s/seg[i],X=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,Y=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;hdPx(x,X-1,Y-1,2,2,c);break}s-=seg[i]}}}
+function hdBomba(x,cx,cy,c,t,vel){hdPx(x,cx-7,cy-7,14,14,"#17283a");x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.arc(cx*2,cy*2,12,0,7);x.stroke();
+ const a=(t*vel/40000)%(Math.PI*2);for(let k=0;k<2;k++){const an=a+k*Math.PI;x.fillStyle=c;x.beginPath();x.arc(cx*2+Math.cos(an)*7,cy*2+Math.sin(an)*7,3,0,7);x.fill()}}
+function hdMaq(x,v,t){
+ const R=hdCalc(v),P=TPAL;t=t||0;x.fillStyle=P.scr;x.fillRect(0,0,320,192);
+ hdPx(x,0,0,160,10,"#0b2338");hdTx(x,(R.hdf?"HDF POST":"HD")+" · "+tN(R.tmin,0)+" min",3,1.5,"#9fe8ff",9);
+ const parp=R.al.length&&Math.floor(t/420)%2===0;
+ if(R.al.length){hdPx(x,82,0,78,10,parp?"#7a1420":"#3a1018");hdTx(x,"⚠ "+R.al[0].slice(0,17),84,1.5,parp?"#ffd2d2":"#ff8d8d",9)}
+ else hdTx(x,"EN TRATAMIENTO",106,1.5,P.ok,9);
+ // brazo / catéter
+ hdPx(x,2,70,30,17,"#1d3550");hdPx(x,4,72,26,13,"#2b4a6b");
+ if(R.cvc){hdPx(x,14,64,4,8,"#d8d8d8");hdTx(x,"CVC",8,78,"#bcd8f0",8)}else{x.strokeStyle="#8a3a5a";x.lineWidth=3;x.beginPath();x.moveTo(8,160);x.quadraticCurveTo(30,146,58,158);x.stroke();hdTx(x,"FAV",8,80,"#bcd8f0",8)}
+ // línea arterial (roja) → bomba → dializador (entra arriba)
+ const art=[[12,70],[12,30]],art2=[[20,15],[48,15],[48,20]];hdLn(x,art,P.rojo,2);hdGotas(x,art,"#ffb3b3",t,R.qb/8);
+ hdBomba(x,16,24,P.rojo,t,R.qb);hdLn(x,[[20,17],[20,15],[48,15],[48,20]],P.rojo,2);hdGotas(x,art2,"#ffb3b3",t,R.qb/8);
+ if(R.anti==="hnf"){hdPx(x,26,6,12,5,"#d8d8d8");hdPx(x,26,6,5,5,"#8fa7bd");hdLn(x,[[32,11],[32,15]],"#d8d8d8",1)}
+ // dializador (sangre arriba→abajo; dializado abajo→arriba)
+ hdPx(x,43,20,12,50,"#132b40");const hc=R.hdf?Math.min(1,Math.max(0,(R.ffb-15)/20)):0,co=hdNum(v.coag,0)/100;
+ for(let i=0;i<5;i++)hdPx(x,45+i*2,22,1,46,co>.5&&i%2===0?"#4a1118":hc>.7?"#7a1418":hc>.4?"#9e1f22":"#c42a2c");
+ hdPx(x,43,20,12,2,"#2b4a6b");hdPx(x,43,68,12,2,"#2b4a6b");hdTx(x,tN(R.sup,1)+"m²",57,68,"#6f8aa3",8);
+ // dializado limpio (verde) entra abajo; efluente (amarillo) sale arriba: contracorriente
+ const dlz=[[92,62],[58,62],[55,62]],efl=[[55,26],[58,26],[92,26]];hdLn(x,[[92,62],[55,62]],P.verde,2);hdLn(x,[[55,26],[92,26]],P.amar,2);
+ hdGotas(x,dlz,"#bff5c8",t,R.qd/10);hdGotas(x,efl,"#fff2a8",t,R.qd/10);
+ hdTx(x,"Qd "+tN(R.qd,0),62,64,"#9ff0b0",8);hdTx(x,"efluente",62,20,P.amar,8);
+ // retorno venoso (azul) con cámara y pinza
+ const ven=[[49,70],[49,82],[38,82],[38,76],[30,76]];hdLn(x,[[49,70],[49,82],[38,82]],P.azul,2);
+ hdPx(x,34,74,8,12,"#17283a");hdPx(x,35,78,6,7,P.azul);if(co>.5)hdPx(x,36,79,4,3,"#4a1118");hdLn(x,[[34,79],[30,79],[30,72]],P.azul,2);
+ hdGotas(x,[[49,70],[49,82],[42,82]],"#bcd8f0",t,R.qb/8);
+ // sustitución postdilución (morada) hacia la cámara venosa
+ if(R.hdf&&R.qsub>0){hdLn(x,[[86,62],[86,76],[38,76],[38,74]],P.morado,1.5);hdGotas(x,[[86,62],[86,76],[38,76]],"#d9b3ff",t,R.qsub/3);hdTx(x,"sust "+tN(R.qsub,0),60,78,"#d9b3ff",8)}
+ hdTx(x,"Qb "+tN(R.qb,0),2,36,"#ffb3b3",8);
+ // panel derecho de lecturas
+ const fila=(i,lab,val,c)=>{hdTx(x,lab,96,12+i*9.5,"#6f8aa3",8);hdTx(x,val,120,12+i*9.5,c,9)};
+ fila(0,"PA",R.pa+"",R.pa<-250?P.bad:R.pa<-200?P.warn:"#ffb3b3");
+ fila(1,"PV",R.pv+"",R.pv>250?P.bad:R.pv>200?P.warn:"#a8d0ff");
+ fila(2,"TMP",R.tmp+"",R.tmp>300?P.bad:R.tmp>220?P.warn:"#9fe8ff");
+ fila(3,"COND",tN(R.cond,1),"#9fe8ff");fila(4,"TEMP",tN(R.temp,1)+"°",R.temp>37?P.bad:R.temp>=36.5?P.warn:P.ok);
+ fila(5,"UF",tN(R.uf,1)+"L "+tN(R.ufr,0),R.ufr>13?P.bad:R.ufr>10?P.warn:P.ok);
+ fila(6,"Kt/V",tN(R.kv,2),hdNivKtv(R.kv)==="ok"?P.ok:hdNivKtv(R.kv)==="warn"?P.warn:P.bad);
+ fila(7,"Na→",tN(R.napost,0),Math.abs(R.dNa)>8?P.bad:"#9fe8ff");
+ // barra inferior
+ hdPx(x,0,88.5,160,7.5,"#0b2338");
+ hdTx(x,"URR "+tN(R.urr*100,0)+"%",2,89.5,R.urr<.65?P.warn:P.ok,9);hdTx(x,"eKt/V "+tN(R.ekv,2),36,89.5,R.ekv<1.05?P.warn:"#9fe8ff",9);
+ hdTx(x,"K→"+R.kpost.toFixed(1),84,89.5,R.kpost<3?P.warn:"#9fe8ff",9);hdTx(x,"HCO₃→"+tN(R.bpost,0),114,89.5,R.bpost>30?P.warn:"#9fe8ff",9)}
+
+/* ---------- 1. SIMULADOR ---------- */
+const HD_CAMPOS_PX=[{k:"peso",lab:"Peso seco",u:"kg",v:70,step:1},{k:"talla",lab:"Talla",u:"cm",v:168,step:1},{k:"edad",lab:"Edad",u:"años",v:55,step:1},
+ {k:"sexo",lab:"Sexo",v:"m",opts:[["m","Hombre"],["f","Mujer"]]}];
+const HD_SIM={id:"hd_sim",titulo:"Simulador de máquina de HD",
+ intro:'Mueve la prescripción y mira el monitor. <b>Estilo de monitor, sin marcas.</b> Na, K y HCO₃ post son modelos didácticos: mide siempre.',
+ campos:[{k:"mod",lab:"Modalidad",v:"hd",opts:HD_MOD},{k:"acc",lab:"Acceso",v:"fav",opts:HD_ACC},
+  {k:"qb",lab:"Qb sangre",u:"mL/min",v:350,step:25},{k:"qd",lab:"Qd dializado",u:"mL/min",v:500,step:50},
+  {k:"tmin",lab:"Tiempo",u:"min",v:240,step:15},{k:"uf",lab:"UF total",u:"L",v:2.5,step:.1},
+  {k:"dz",lab:"Dializador",v:"af19",opts:HD_DZ.map(d=>[d[0],d[1]])},{k:"koa",lab:"KoA del mío",u:"mL/min",v:1000,step:50},
+  {k:"sup",lab:"Superficie del mío",u:"m²",v:1.8,step:.1},{k:"kuf",lab:"Kuf del mío",u:"mL/h/mmHg",v:60,step:5},
+  {k:"qsub",lab:"Sustitución (HDF)",u:"mL/min",v:90,step:5},{k:"anti",lab:"Anticoagulación",v:"hnf",opts:HD_ANTI},
+  {k:"nad",lab:"Na del baño",u:"mmol/L",v:138,step:1},{k:"kd",lab:"K del baño",u:"mmol/L",v:2,step:1},
+  {k:"hco3d",lab:"HCO₃ del baño",u:"mmol/L",v:32,step:1},{k:"cad",lab:"Ca del baño",u:"mmol/L",v:1.25,step:.25},
+  {k:"temp",lab:"Temperatura",u:"°C",v:36.5,step:.5},{k:"nap",lab:"Na pre",u:"mmol/L",v:138,step:1},
+  {k:"kp",lab:"K pre",u:"mmol/L",v:5.5,step:.1},{k:"hco3p",lab:"HCO₃ pre",u:"mmol/L",v:21,step:1},
+  {k:"urea",lab:"Urea pre",u:"mg/dL",v:150,step:5},{k:"hto",lab:"Hematocrito",u:"%",v:33,step:1},
+  {k:"pas",lab:"TAS pre",u:"mmHg",v:135,step:5},{k:"fragil",lab:"Cardiópata / diabético frágil",v:"no",opts:[["no","No"],["si","Sí"]]},
+  {k:"recirc",lab:"Recirculación",u:"%",v:0,step:5},{k:"esten",lab:"Estenosis del retorno",u:"%",v:0,step:10},
+  {k:"coag",lab:"Coagulación del circuito",u:"%",v:0,step:10},{k:"ses",lab:"Sesiones por semana",v:3,step:1},
+  {k:"kru",lab:"Kru residual (urea)",u:"mL/min",v:0,step:.5},{k:"prot",lab:"Proteínas totales",u:"g/dL",v:7,step:.5},
+  {k:"donnan",lab:"Ajuste Gibbs-Donnan",v:"si",opts:[["si","Sí (Gotch)"],["no","No: Na eq = Na baño"]]}].concat(HD_CAMPOS_PX),
+ pantalla:(x,v)=>hdMaq(x,v,Date.now()),anima:(x,v,t)=>hdMaq(x,v,t),
+ calc:v=>{const R=hdCalc(v),o=[];
+  o.push({lab:"Depuración del dializador (Michaels)",val:R.kd,u:"mL/min",d:0,nivel:"ok",nota:"Con convección y recirculación: K efectiva "+tN(R.keff,0)+" mL/min. KoA in vivo ≈ "+tN(R.koaIv,0)+"."});
+  o.push({lab:"spKt/V previsto",val:R.kv,d:2,nivel:hdNivKtv(R.kv),nota:"V de Watson "+tN(R.V,1)+" L. Meta 1.4; mínimo 1.2 (3×/sem)."});
+  o.push({lab:"URR prevista",val:R.urr*100,u:"%",d:0,nivel:R.urr<.65?"warn":"ok",nota:"Urea post ≈ "+tN(R.ureaPost,0)+" mg/dL. Meta ≥ 65–70 %."});
+  o.push({lab:"eKt/V (ecuación de tasa)",val:R.ekv,d:2,nivel:R.ekv<1.05?"warn":"ok",nota:"Tattersall: "+tN(R.etat,2)+". "+(R.cvc?"Catéter: menos rebote.":"FAV: incluye recirculación cardiopulmonar.")});
+  o.push({lab:"stdKt/V semanal",val:R.stdT,d:2,nivel:R.stdT<2.1?"bad":R.stdT<2.3?"warn":"ok",nota:R.n+" sesiones, corregido por UF"+(R.kru?" + Kru":"")+". Meta 2.3; mínimo 2.1."});
+  o.push({lab:"Tasa de UF",val:R.ufr,u:"mL/kg/h",d:1,nivel:hdNivUfr(R.ufr),nota:"Ideal < 10; > 13 se asocia a más mortalidad."});
+  if(R.hdf){o.push({lab:"Volumen convectivo",val:R.vconv,u:"L/sesión",d:1,nivel:R.vconvS<23?"warn":"ok",nota:"= "+tN(R.vconvS,1)+" L/1.73 m². CONVINCE: meta ≥ 23 L."});
+   o.push({lab:"Fracción de filtración (Qf/Qb)",val:R.ffb,u:"%",d:0,nivel:R.ffb>33?"bad":R.ffb>30?"warn":"ok",nota:"Sobre plasma: "+tN(R.ffp,0)+" %. Sustitución ≈ 25–30 % del Qb."})}
+  o.push({lab:"Na post estimado",val:R.napost,u:"mmol/L",d:1,nivel:hdNivNa(R.dNa),nota:"Cambio "+(R.dNa>0?"+":"")+tN(R.dNa,1)+". Na de equilibrio "+tN(R.naEq,1)+"."});
+  o.push({lab:"K post estimado",val:R.kpost,u:"mmol/L",d:1,nivel:R.kpost<3?"bad":R.kpost<3.5?"warn":"ok",nota:"Rebota 30 % o más en 1–2 h. Baño < 2 aumenta arritmias."});
+  o.push({lab:"HCO₃ post estimado",val:R.bpost,u:"mmol/L",d:0,nivel:R.bpost>30?"warn":"ok",nota:"Alcalosis post: ↓ Ca iónico, ↓ K, arritmia."});
+  o.push({lab:"Riesgo de hipotensión",val:R.rh>=55?"alto":R.rh>=30?"moderado":"bajo",nivel:hdNivRh(R.rh),nota:"Puntaje didáctico: UF, temperatura, Na, TAS, fragilidad."});
+  o.push({lab:"Presiones PA / PV / TMP",val:R.pa+" / "+R.pv+" / "+R.tmp,u:"mmHg",nivel:R.pa<-250||R.pv>250||R.tmp>300?"bad":"ok",nota:"PA −80 a −250; PV +50 a +250. Vale la tendencia."});
+  o.push({lab:"Conductividad",val:R.cond,u:"mS/cm",d:1,nivel:"ok",nota:"≈ Na del baño / 10."});
+  if(R.al.length)o.push({lab:"Alarmas",val:R.al.join(" · "),nivel:"bad"});return o},
+ formula:'<b>Agua sanguínea</b> Qbw = Qb × [(1−Hto)·0.93 + Hto·0.72].<br><b>Michaels</b>: K<sub>d</sub> = Qbw·(e<sup>Z</sup>−1)/(e<sup>Z</sup>−Qbw/Qd), Z = KoA/Qbw·(1−Qbw/Qd).<br>'+
+  '<b>Convección</b>: K = K<sub>d</sub> + Q<sub>f</sub>·(1 − K<sub>d</sub>/Qbw). <b>Recirculación</b>: K<sub>ef</sub> = K·(1−R)/(1−R·K/Qb).<br>'+
+  '<b>spKt/V</b> = K<sub>ef</sub>·t/V (V de Watson). <b>Daugirdas II</b>: −ln(R−0.008t) + (4−3.5R)·UF/P.<br>'+
+  '<b>eKt/V</b> = spKt/V − 0.6·spKt/V/t + 0.03 (FAV) o − 0.47·…/t + 0.02 (catéter).<br>'+
+  '<b>Na</b>(t) = Na<sub>eq</sub> + (Na<sub>0</sub>−Na<sub>eq</sub>)·e<sup>−D·t/V</sup>, D ≈ K<sub>ef</sub>; Na<sub>eq</sub> = Na<sub>baño</sub>/f<sub>GD</sub>, f<sub>GD</sub> = (1.007−0.009·PT)/(0.989−0.0047·PT).<br>'+
+  '<small>K y HCO₃ post usan volúmenes aparentes de 1.4 y 1.7 × V; presiones, TMP y riesgo de hipotensión son modelos didácticos para ver tendencias.</small>',
+ ref:"CCN 7.ª ed. cap. 99 · KDOQI HD adequacy 2015 · Canaud & Davenport, Semin Dial 2022 · CONVINCE, NEJM 2023 · Dilaver & Ikizler, CKJ 2024"};
+
+/* ---------- 2. PRIMERA PRESCRIPCIÓN (paciente crónico que inicia) ---------- */
+const HD_PRIMERA={id:"hd_primera",titulo:"Primera prescripción de HD",
+ intro:'Paso a paso para el paciente que <b>inicia</b> HD crónica. La pantalla muestra la sesión que te propongo. Ajusta a tu unidad y a la clínica.',
+ campos:[{k:"peso",lab:"Peso actual",u:"kg",v:74,step:.5},{k:"pseco",lab:"Peso seco estimado",u:"kg",v:70,step:.5},
+  {k:"talla",lab:"Talla",u:"cm",v:168,step:1},{k:"edad",lab:"Edad",u:"años",v:55,step:1},{k:"sexo",lab:"Sexo",v:"m",opts:[["m","Hombre"],["f","Mujer"]]},
+  {k:"acc",lab:"Acceso",v:"cvc",opts:HD_ACC},{k:"sesion",lab:"Sesión número",v:"1",opts:[["1","1.ª"],["2","2.ª"],["3","3.ª"],["cron","Ya crónica (≥ 4.ª)"]]},
+  {k:"urea",lab:"Urea pre",u:"mg/dL",v:280,step:10},{k:"nap",lab:"Na sérico",u:"mmol/L",v:136,step:1},{k:"kp",lab:"K sérico",u:"mmol/L",v:5.6,step:.1},
+  {k:"hco3p",lab:"HCO₃ sérico",u:"mmol/L",v:16,step:1},{k:"diur",lab:"Diuresis",u:"mL/día",v:900,step:100},{k:"kru",lab:"Kru medido (urea)",u:"mL/min",v:0,step:.5},
+  {k:"sangra",lab:"Riesgo de sangrado",v:"no",opts:[["no","Habitual"],["alto","Alto / sangrado activo"]]},
+  {k:"fragil",lab:"Cardiópata o frágil",v:"no",opts:[["no","No"],["si","Sí"]]},{k:"edema",lab:"Edema pulmonar",v:"no",opts:[["no","No"],["si","Sí"]]}],
+ _plan:v=>{const peso=Math.max(20,hdNum(v.peso,74)),ps=Math.max(20,hdNum(v.pseco,70)),urea=hdNum(v.urea,280),bun=urea/2.14,acc=v.acc||"cvc",ses=String(v.sesion||"1");
+  const cvc=acc==="cvc"||acc==="cvct",prim=ses!=="cron",alto=bun>100;
+  const tmin=ses==="1"?(alto?120:150):ses==="2"?180:ses==="3"?210:240;
+  const qbCron={fav:375,favn:250,injerto:350,cvc:325,cvct:300}[acc]||300;
+  const dz=prim&&ses!=="3"?"af14":"af19",base={peso,talla:v.talla,edad:v.edad,sexo:v.sexo,acc,dz,tmin,qd:500,uf:0,primera:prim?"si":"no",urea};
+  let qb=qbCron;if(prim&&alto){const meta=ses==="1"?.4:ses==="2"?.5:.6;qb=100;for(let q=100;q<=qbCron;q+=25){if(hdCalc(Object.assign({},base,{qb:q})).urr<=meta+.02)qb=q}}
+  const exc=Math.max(0,peso-ps),ufMax=(v.fragil==="si"?8:10)*peso*tmin/60/1000;let uf=Math.min(exc+.3,ufMax);if(prim&&v.edema!=="si")uf=Math.min(uf,2);uf=Math.max(0,Math.floor(uf*10)/10);
+  const kp=hdNum(v.kp,5.6),hp=hdNum(v.hco3p,16),nap=hdNum(v.nap,136);
+  const kd=kp>5?2:kp>=4?(v.fragil==="si"?3:2):3,hd=hp<18&&prim?32:hp<22?35:hp<=26?32:30,nad=nap<130?Math.max(130,nap+4):nap>150?Math.min(150,nap-4):Math.min(140,Math.max(135,Math.round(nap)));
+  return Object.assign(base,{qb,uf,kd,hco3d:hd,nad,nap,kp,hco3p:hp,cad:1.25,temp:36,anti:v.sangra==="alto"?"sin":"hnf",kru:hdNum(v.kru,0),fragil:v.fragil,exc,bun,alto,ses,prim,cvc})},
+ pantalla:(x,v)=>hdMaq(x,HD_PRIMERA._plan(v),Date.now()),anima:(x,v,t)=>hdMaq(x,HD_PRIMERA._plan(v),t),
+ calc:v=>{const p=HD_PRIMERA._plan(v),R=hdCalc(p),o=[],peso=p.peso;
+  o.push({lab:"1 · Peso seco y UF",val:tN(p.uf,1)+" L hoy",nivel:R.ufr>10?"warn":"ok",nota:"Exceso "+tN(p.exc,1)+" kg. Tasa "+tN(R.ufr,1)+" mL/kg/h. Llega al peso seco en varias sesiones; reevalúa cada semana."});
+  o.push({lab:"2 · Tiempo",val:p.tmin,u:"min",d:0,nivel:"ok",nota:p.prim?"Sube 30–60 min por sesión hasta ≥ 240 (≥ 12 h/semana).":"Crónico: ≥ 4 h; nunca < 3 h si la función residual es baja."});
+  o.push({lab:"3 · Qb",val:p.qb,u:"mL/min",d:0,nivel:"ok",nota:(p.prim&&p.alto?"Elegido para URR ≈ "+tN(R.urr*100,0)+" % (desequilibrio). ":"")+
+   ({fav:"FAV madura: aguja 15G, Qb 350–400.",favn:"FAV nueva: 17G y Qb 200–250; sube 50 por semana si no hay infiltración.",injerto:"Injerto: 15–16G, Qb 350–400.",cvc:"Catéter tunelizado: Qb 300–350 si las presiones lo permiten.",cvct:"Catéter temporal: Qb 250–300; vigila PA y recirculación."}[p.acc])});
+  o.push({lab:"4 · Dializador",val:p.dz==="af14"?"alto flujo 1.4 m²":"alto flujo 1.8–1.9 m²",nivel:"ok",nota:"spKt/V previsto "+tN(R.kv,2)+"; crónico meta 1.4 (mínimo 1.2)."});
+  o.push({lab:"5 · Baño",val:"Na "+p.nad+" · K "+p.kd+" · HCO₃ "+p.hco3d+" · Ca 1.25",nivel:"ok",
+   nota:(p.nap<130||p.nap>150?"Disnatremia: no cambies > 8 mmol/L en 24 h (ve “Disnatremias”). ":"Na del baño ≤ 2–3 sobre el sérico. ")+(p.hco3p<15&&p.prim?"Acidosis grave: no la corrijas de golpe (tetania, hipoventilación).":"")});
+  o.push({lab:"6 · Anticoagulación",val:p.anti==="sin"?"sin heparina":"HNF",nivel:p.anti==="sin"?"warn":"ok",
+   nota:p.anti==="sin"?"Lavados de 100–200 mL de SSN cada 15–30 min y Qb alto; alternativa: citrato regional.":"Bolo 25–50 UI/kg (≈ "+tN(Math.round(peso*35/100)*100,0)+" UI) + 500–1000 UI/h; suspende 30–60 min antes del final. HBPM: dosis única al inicio, por la línea venosa."});
+  o.push({lab:"7 · Temperatura",val:"36.0 °C",nivel:"ok",nota:"0.5 °C bajo la central si hay hipotensión. MyTEMP no mostró beneficio cardiovascular de enfriar a todos."});
+  const kru=p.kru||0,diur=hdNum(v.diur,900),cand=(kru>=3||(!kru&&diur>=500));
+  const R2=hdCalc(Object.assign({},p,{tmin:240,qb:Math.max(p.qb,{fav:375,favn:250,injerto:350,cvc:325,cvct:300}[p.acc]||300),dz:"af19",ses:2,uf:Math.min(3,p.uf+1)}));
+  const falta=Math.max(0,(2.1-R2.std)*R2.V*1000/10080),llega=R2.stdT>=2.1;
+  o.push({lab:"8 · ¿HD incremental (2×/semana)?",val:cand?(llega?"candidato":"posible: falta Kru"):"3×/semana",nivel:cand&&llega?"ok":"warn",
+   nota:cand?"stdKt/V 2 × 4 h"+(kru?" + Kru":"")+": "+tN(R2.stdT,2)+" (meta ≥ 2.1; requiere Kru ≈ "+tN(falta,1)+" mL/min). Sin sobrecarga ni K alto. Mide Kru cada 1–3 meses.":"Kru < 3 mL/min o diuresis < 500 mL/día: dosis completa."});
+  o.push({lab:"9 · Desequilibrio",val:p.alto&&p.prim?"riesgo: URR ≤ "+(p.ses==="1"?"40":p.ses==="2"?"50":"60")+" %":"riesgo bajo",nivel:p.alto&&p.prim?"warn":"ok",
+   nota:"BUN pre "+tN(p.bun,0)+" mg/dL. Sesiones cortas y diarias al inicio, Qb bajo, Na del baño ≥ sérico."});
+  return o},
+ formula:'<b>BUN</b> = urea / 2.14. <b>URR</b> prevista con Daugirdas II inverso y la V de Watson.<br><b>Qb para desequilibrio</b>: el mayor Qb que da URR ≈ 40 % (1.ª), 50 % (2.ª), 60 % (3.ª) con dializador de 1.4 m².<br>'+
+  '<b>UF</b> ≤ 10 mL/kg/h (8 si es frágil); primeras sesiones ≤ 2 L salvo edema pulmonar.<br><b>K del baño</b>: K &gt; 5 → 2; 4–5 → 2–3; &lt; 4 → 3 o más (Dilaver & Ikizler 2024).<br>'+
+  '<b>HCO₃ del baño</b>: sérico &lt; 22 → 34–35 (primeras sesiones con HCO₃ &lt; 18: 32); 22–26 → 32; &gt; 26 → &lt; 32.<br><b>Incremental</b>: Kru (urea) ≥ 3 mL/min o diuresis ≥ 500 mL/día, stdKt/V total ≥ 2.1.',
+ ref:"CCN 7.ª ed. cap. 99 · KDOQI HD adequacy 2015 · Dilaver & Ikizler, CKJ 2024 · Murea, Kidney Int Rep 2020 · MyTEMP, Lancet 2022"};
+
+/* ---------- 3. DISNATREMIAS Y ELECTROLITOS DEL BAÑO ---------- */
+const HD_NA={id:"hd_na",titulo:"Sodio en HD: predicción y estrategias",
+ intro:'El Na sérico tiende al del baño. En hiponatremia crónica el riesgo es <b>corregir de más</b>: límite 8 mmol/L en 24 h (4–6 si hay alto riesgo).',
+ campos:[{k:"nap",lab:"Na pre",u:"mmol/L",v:112,step:1},{k:"nad",lab:"Na del baño",u:"mmol/L",v:130,step:1},
+  {k:"qb",lab:"Qb",u:"mL/min",v:100,step:25},{k:"qd",lab:"Qd",u:"mL/min",v:300,step:50},{k:"tmin",lab:"Tiempo",u:"min",v:120,step:15},
+  {k:"dz",lab:"Dializador",v:"af10",opts:HD_DZ.filter(d=>d[0]!=="propio").map(d=>[d[0],d[1]])},
+  {k:"dw",lab:"Glucosada 5 % en línea venosa",u:"mL/h",v:0,step:50},{k:"uf",lab:"UF total",u:"L",v:0,step:.1},
+  {k:"riesgo",lab:"Riesgo de desmielinización",v:"alto",opts:[["alto","Alto (alcohol, desnutrición, K bajo, hepatopatía)"],["hab","Habitual"]]},
+  {k:"prot",lab:"Proteínas totales",u:"g/dL",v:6.5,step:.5},{k:"donnan",lab:"Ajuste Gibbs-Donnan",v:"si",opts:[["si","Sí (Gotch)"],["no","No"]]},
+  {k:"acc",lab:"Acceso",v:"cvct",opts:HD_ACC}].concat(HD_CAMPOS_PX),
+ pantalla:(x,v)=>hdMaq(x,v,Date.now()),anima:(x,v,t)=>hdMaq(x,v,t),
+ calc:v=>{const R=hdCalc(v),lim=v.riesgo==="hab"?8:6,o=[];const hipo=R.nap<R.nad;
+  // tiempo hasta el límite con esta prescripción
+  const nak=(R.keff+R.dw)/(R.V*1000),naInf=R.keff*R.naEq/(R.keff+R.dw),gap=naInf-R.nap;let tl="no lo alcanza";
+  if(Math.abs(gap)>lim){const f=1-Math.sign(gap)*lim/gap;tl=tN(-Math.log(f)/nak,0)+" min"}
+  o.push({lab:"Na post estimado",val:R.napost,u:"mmol/L",d:1,nivel:Math.abs(R.dNa)>lim?"bad":"ok",nota:"Cambio "+(R.dNa>0?"+":"")+tN(R.dNa,1)+" (límite que usas: "+lim+"/24 h)."});
+  o.push({lab:"Cambio en la 1.ª hora",val:R.dna1,u:"mmol/L",d:1,nivel:Math.abs(R.dna1)>4?"warn":"ok"});
+  o.push({lab:"Tiempo hasta el límite",val:tl,nivel:/min/.test(tl)?"warn":"ok",nota:"Mide Na cada hora; detén la sesión al llegar."});
+  o.push({lab:"Na de equilibrio",val:R.naEq,u:"mmol/L",d:1,nivel:"ok",nota:"Factor Gibbs-Donnan "+tN(R.fdn,3)+". La mayoría de las máquinas no baja de 130–135."});
+  o.push({lab:"Depuración usada (≈ dialisancia de Na)",val:R.keff,u:"mL/min",d:0,nivel:"ok",nota:"Agua corporal (Watson) "+tN(R.V,1)+" L."});
+  if(R.dw>0)o.push({lab:"Glucosada 5 % en la sesión",val:R.dwml*R.tmin/60,u:"mL",d:0,nivel:"ok",nota:"Agua libre que frena la subida; súmala a la UF si no quieres ganar volumen."});
+  o.push({lab:"Estrategia",val:hipo?"frenar la corrección":R.nap>R.nad?"bajar sin pasar el límite":"neutral",nivel:"ok",
+   nota:hipo?"Qb 50–150, Qd bajo, dializador pequeño, 1–2 h, Na de baño mínimo, glucosada 5 % en línea venosa; o TRRC con bolsa modificada.":"Hipernatremia: Na del baño cercano al sérico (≤ 3–5 abajo) o TRRC; corrige ≤ 10–12 mmol/L/24 h."});
+  o.push({lab:"Después de la sesión",val:"el Na sigue moviéndose",nivel:"warn",nota:"Agua oral, sueros y diuresis cuentan. Ten listos D5 % y desmopresina si te pasas."});
+  return o},
+ formula:'<b>Na(t)</b> = Na<sub>∞</sub> + (Na<sub>0</sub> − Na<sub>∞</sub>)·e<sup>−(D+q)·t/V</sup>, con Na<sub>∞</sub> = D·Na<sub>eq</sub>/(D+q).<br>'+
+  'D = dialisancia de Na ≈ K efectiva de urea; q = glucosada 5 % (mL/min); V = agua corporal.<br>'+
+  '<b>Na<sub>eq</sub></b> = Na<sub>baño</sub>/f<sub>GD</sub>; f<sub>GD</sub> = (1.007 − 0.009·PT)/(0.989 − 0.0047·PT) (Gotch 1980, empírico: PT en g/dL).<br>'+
+  '<small>Modelo de una poza: no incluye ingesta, sueros ni diuresis. Úsalo para elegir la intensidad y mide el Na cada hora.</small>',
+ ref:"CCN 7.ª ed. cap. 99 · Dilaver & Ikizler, CKJ 2024 · Rosner & Connor, CJASN 2018;13:787 · Guía europea de hiponatremia 2014 (límites de corrección)"};
+
+const HD_BANO={id:"hd_bano",titulo:"Potasio, bicarbonato y calcio del baño",
+ intro:'Personaliza el baño con el laboratorio pre. Evita <b>K del baño < 2</b> y la alcalosis post.',
+ campos:[{k:"kp",lab:"K pre",u:"mmol/L",v:5.8,step:.1},{k:"kd",lab:"K del baño",u:"mmol/L",v:2,step:1},
+  {k:"hco3p",lab:"HCO₃ pre",u:"mmol/L",v:19,step:1},{k:"hco3d",lab:"HCO₃ del baño",u:"mmol/L",v:35,step:1},
+  {k:"cas",lab:"Ca sérico",u:"mg/dL",v:8.8,step:.1},{k:"cad",lab:"Ca del baño",u:"mmol/L",v:1.25,step:.25},
+  {k:"qb",lab:"Qb",u:"mL/min",v:350,step:25},{k:"tmin",lab:"Tiempo",u:"min",v:240,step:15},
+  {k:"dz",lab:"Dializador",v:"af19",opts:HD_DZ.filter(d=>d[0]!=="propio").map(d=>[d[0],d[1]])},
+  {k:"arr",lab:"Arritmia / digoxina / QT largo",v:"no",opts:[["no","No"],["si","Sí"]]},
+  {k:"hipo",lab:"Hipotensión intradiálisis",v:"no",opts:[["no","No"],["si","Sí"]]}].concat(HD_CAMPOS_PX),
+ calc:v=>{const R=hdCalc(v),o=[],arr=v.arr==="si",cas=hdNum(v.cas,8.8),grad=R.kp-R.kdl;
+  const kS=R.kp>5?(arr?"2 (y vigila monitor) o 3":"2"):R.kp>=4?(arr?"3":"2–3"):"3–4";
+  o.push({lab:"K post estimado",val:R.kpost,u:"mmol/L",d:1,nivel:R.kpost<3?"bad":R.kpost<3.5?"warn":"ok",nota:"Gradiente sérico–baño "+tN(grad,1)+" mmol/L. Rebote 30 % o más en 1–2 h."});
+  o.push({lab:"K del baño sugerido",val:kS,u:"mmol/L",nivel:R.kdl<2?"bad":"ok",nota:R.kdl<2?"K < 2: más muerte súbita y arritmias; solo en hiperpotasemia extrema y con monitor.":"K pre > 5 → 2; 4–5 → 2–3; < 4 → 3 o más."});
+  o.push({lab:"HCO₃ post estimado",val:R.bpost,u:"mmol/L",d:0,nivel:R.bpost>30?"bad":R.bpost>28?"warn":"ok",nota:"HCO₃ pre ideal 20–23 (asociación con supervivencia)."});
+  o.push({lab:"HCO₃ del baño sugerido",val:R.bp<22?"34–35":R.bp<=26?"32":"≤ 30",u:"mmol/L",nivel:"ok",nota:"Suma el acetato o citrato del ácido (3–4 mmol/L). DOPPS: baño > 38 se asoció a más mortalidad."});
+  o.push({lab:"Ca del baño sugerido",val:cas>10.2?"1.0–1.25":v.hipo==="si"?"1.5":"1.25",u:"mmol/L",nivel:"ok",nota:"KDIGO: 1.25–1.50 mmol/L (2.5–3.0 mEq/L). Más bajo: más hipotensión y arritmia; más alto: balance de Ca positivo."});
+  o.push({lab:"Ojo con el combo",val:R.bpost>28&&R.kpost<3.5?"alcalosis + K bajo":"sin combinación de riesgo",nivel:R.bpost>28&&R.kpost<3.5?"bad":"ok",nota:"La alcalosis mete K a la célula y baja el Ca iónico: riesgo de arritmia al final de la sesión."});
+  return o},
+ formula:'<b>K post</b> ≈ K<sub>baño</sub> + (K<sub>pre</sub> − K<sub>baño</sub>)·e<sup>−K·t/(1.4·V)</sup> (didáctico; el K sale de la célula despacio).<br>'+
+  '<b>HCO₃ post</b> ≈ HCO₃<sub>baño</sub> + (pre − baño)·e<sup>−K·t/(1.7·V)</sup> (los amortiguadores amplían el volumen aparente).<br>'+
+  '<small>1 mmol/L de Ca = 2 mEq/L = 4 mg/dL.</small>',
+ ref:"CCN 7.ª ed. cap. 99 · Dilaver & Ikizler, CKJ 2024 · KDIGO CKD-MBD 2017 (Ca del baño) · Tentori, AJKD 2013 (DOPPS, bicarbonato)"};
+
+/* ---------- 4. CALCULADORAS ---------- */
+const HD_UNID=[["urea","Urea (mg/dL)"],["bun","BUN (mg/dL)"],["mmol","Urea (mmol/L)"]];
+const hdABun=(x,u)=>u==="bun"?x:u==="mmol"?x*2.8:x/2.14;
+const HD_KTV={id:"hd_ktv",titulo:"Kt/V, URR, eKt/V, stdKt/V, nPCR y TAC",
+ intro:'Con urea pre y post de la misma sesión. Toma la post a los 15 s de bajar el Qb a 50–100 (sin recirculación).',
+ campos:[{k:"un",lab:"Unidad",v:"urea",opts:HD_UNID},{k:"c0",lab:"Pre",v:150,step:1},{k:"ct",lab:"Post",v:45,step:1},
+  {k:"tmin",lab:"Tiempo",u:"min",v:240,step:5},{k:"uf",lab:"UF",u:"L",v:2.5,step:.1},{k:"peso",lab:"Peso post",u:"kg",v:70,step:.5},
+  {k:"acc",lab:"Acceso",v:"fav",opts:[["fav","FAV o injerto"],["cvc","Catéter"]]},{k:"ses",lab:"Sesiones/semana",v:3,step:1},
+  {k:"cuando",lab:"Muestra de",v:"mid",opts:[["ini","Inicio de semana"],["mid","Mitad de semana"],["fin","Fin de semana"]]},
+  {k:"c0n",lab:"Pre de la siguiente sesión",v:140,step:1},{k:"inter",lab:"Intervalo interdiálisis",u:"h",v:44,step:1},
+  {k:"kru",lab:"Kru residual (urea)",u:"mL/min",v:0,step:.5}].concat(HD_CAMPOS_PX.slice(1)),
+ calc:v=>{const c0=Math.max(1,hdNum(v.c0,150)),ct=Math.max(.1,hdNum(v.ct,45)),t=Math.max(30,hdNum(v.tmin,240)),th=t/60,uf=Math.max(0,hdNum(v.uf,2.5)),w=Math.max(20,hdNum(v.peso,70));
+  const Rr=ct/c0,sp=hdDaug(Rr,th,uf,w),cvc=v.acc==="cvc",ek=cvc?sp-.47*sp/th+.02:sp-.6*sp/th+.03,ta=sp*t/(t+(cvc?22:35));
+  const n=Math.max(1,hdNum(v.ses,3)),V=hdWatson(v.sexo||"m",hdNum(v.edad,55),hdNum(v.talla,168),w),kru=Math.max(0,hdNum(v.kru,0));
+  const std=hdStd(ek,t,n,uf,V),stdT=std+kru*10080/(V*1000);
+  const bun=hdABun(c0,v.un),cf={ini:[36.3,5.48,53.5],mid:[25.8,1.15,56.4],fin:[16.3,4.3,56.6]}[v.cuando||"mid"];
+  const npcr=sp>0?bun/(cf[0]+cf[1]*sp+cf[2]/sp)+.168:NaN;
+  const c0n=Math.max(0,hdNum(v.c0n,140)),th2=Math.max(1,hdNum(v.inter,44))*60,tac=(t*(c0+ct)+th2*(ct+c0n))/(2*(t+th2));
+  return [{lab:"URR",val:(1-Rr)*100,u:"%",d:1,nivel:Rr>.35?"warn":"ok",nota:"Meta ≥ 65–70 %. No cuenta UF ni generación de urea."},
+   {lab:"spKt/V (Daugirdas II)",val:sp,d:2,nivel:hdNivKtv(sp),nota:"Validada para 0.8–2.0. Meta 1.4; mínimo 1.2 (3×/sem)."},
+   {lab:"eKt/V (ecuación de tasa)",val:ek,d:2,nivel:ek<1.05?"warn":"ok",nota:"Tattersall: "+tN(ta,2)+". El rebote baja el Kt/V real ~0.15–0.2."},
+   {lab:"stdKt/V semanal",val:stdT,d:2,nivel:stdT<2.1?"bad":stdT<2.3?"warn":"ok",nota:"Leypoldt con corrección por UF"+(kru?" + Kru":"")+". V Watson "+tN(V,1)+" L."},
+   {lab:"nPCR",val:npcr,u:"g/kg/día",d:2,nivel:npcr<1?"warn":"ok",nota:"Depner-Daugirdas ("+({ini:"inicio",mid:"mitad",fin:"fin"}[v.cuando||"mid"])+" de semana). Meta ≥ 1.0–1.2."},
+   {lab:"TAC de urea",val:tac,u:v.un==="mmol"?"mmol/L":"mg/dL",d:0,nivel:"ok",nota:"Promedio en el tiempo: la sesión y el intervalo, pesados por su duración."}]},
+ formula:'<b>URR</b> = 1 − C<sub>t</sub>/C<sub>0</sub>.<br><b>spKt/V</b> = −ln(R − 0.008·t) + (4 − 3.5·R)·UF/P (t en h, UF en L, P post en kg).<br>'+
+  '<b>eKt/V</b> = sp − 0.6·sp/t + 0.03 (FAV) · sp − 0.47·sp/t + 0.02 (catéter). <b>Tattersall</b>: sp·T/(T + 35) (FAV) o T/(T + 22) (catéter), T en min.<br>'+
+  '<b>stdKt/V</b> = [10080·(1−e<sup>−eKt/V</sup>)/T] / [(1−e<sup>−eKt/V</sup>)/eKt/V + 10080/(N·T) − 1], ÷ [1 − (0.74/N)·(UF<sub>sem</sub>/V)]; + Kru·10080/V.<br>'+
+  '<b>nPCR</b> = BUN<sub>0</sub>/(a + b·Kt/V + c/(Kt/V)) + 0.168; mitad 25.8/1.15/56.4, inicio 36.3/5.48/53.5, fin 16.3/4.3/56.6.<br>'+
+  '<b>TAC</b> = [T·(C<sub>0</sub>+C<sub>t</sub>) + θ·(C<sub>t</sub>+C<sub>0</sub>′)] / [2·(T+θ)]. BUN = urea/2.14.',
+ ref:"CCN 7.ª ed. cap. 99 (tabla 99.1) · KDOQI HD adequacy 2015 · Depner & Daugirdas, JASN 1996 · Daugirdas, Hemodial Int 2010 (stdKt/V con UF)"};
+
+const HD_MICH={id:"hd_mich",titulo:"Depuración del dializador (Michaels)",
+ intro:'Cuánto aclara el filtro según Qb, Qd y KoA. Verás que el Qb rinde menos cuanto más subes: el KoA pone el techo.',
+ campos:[{k:"qb",lab:"Qb",u:"mL/min",v:350,step:25},{k:"qd",lab:"Qd",u:"mL/min",v:500,step:50},{k:"koa",lab:"KoA in vitro",u:"mL/min",v:1400,step:50},
+  {k:"hto",lab:"Hematocrito",u:"%",v:33,step:1},{k:"uf",lab:"UF total",u:"L",v:2.5,step:.1},{k:"tmin",lab:"Tiempo",u:"min",v:240,step:15},
+  {k:"recirc",lab:"Recirculación",u:"%",v:0,step:5}],
+ pantalla:(x,v)=>hdCurvaK(x,v),
+ calc:v=>{const R=hdCalc(Object.assign({},v,{dz:"propio",sup:1.8,kuf:60}));const up=hdCalc(Object.assign({},v,{dz:"propio",qb:R.qb+50})),dq=hdCalc(Object.assign({},v,{dz:"propio",qd:800}));
+  return [{lab:"K difusiva (Michaels)",val:R.kd,u:"mL/min",d:0,nivel:"ok",nota:"Con agua sanguínea "+tN(R.qbw,0)+" mL/min y KoA in vivo "+tN(R.koaIv,0)+"."},
+   {lab:"Extracción (K/Qbw)",val:100*R.kd/R.qbw,u:"%",d:0,nivel:"ok",nota:"Fracción de urea que sale en cada paso."},
+   {lab:"K con UF y recirculación",val:R.keff,u:"mL/min",d:0,nivel:R.rec>.1?"warn":"ok"},
+   {lab:"Si subes Qb 50",val:up.keff-R.keff,u:"mL/min más",d:0,nivel:"ok",nota:"Rendimiento decreciente: el KoA limita."},
+   {lab:"Si Qd 800",val:dq.keff-R.keff,u:"mL/min más",d:0,nivel:"ok",nota:"Ganancia pequeña con filtros modernos."},
+   {lab:"Litros depurados (K·t)",val:R.keff*R.tmin/1000,u:"L",d:1,nivel:"ok"}]},
+ formula:'K<sub>d</sub> = Qb·(e<sup>Z</sup> − 1)/(e<sup>Z</sup> − Qb/Qd), Z = (KoA/Qb)·(1 − Qb/Qd); si Qb = Qd, K = Qb·KoA/(Qb + KoA).<br>Se usa el flujo de agua sanguínea y un KoA in vivo ≈ 85 % del in vitro.',
+ ref:"Michaels, ASAIO Trans 1966 · CCN 7.ª ed. cap. 99 · Daugirdas, Handbook of Dialysis 6.ª ed. 2026"};
+function hdCurvaK(x,v){x.fillStyle=TPAL.scr;x.fillRect(0,0,320,192);hdTx(x,"K vs Qb · KoA:",4,2,"#9fe8ff",9);
+ const X0=18,Y0=84,W=136,H=68,qd=Math.max(100,hdNum(v.qd,500));hdLn(x,[[X0,Y0-H],[X0,Y0],[X0+W,Y0]],"#2b4a6b",1);
+ [[600,TPAL.gris],[1000,TPAL.azul],[1600,TPAL.morado],[Math.max(100,hdNum(v.koa,1400)),TPAL.amar]].forEach((c,j)=>{const pts=[];for(let q=50;q<=600;q+=25)pts.push([X0+W*q/600,Y0-H*hdMichaels(q*.86,qd,c[0]*.85)/400]);hdLn(x,pts,c[1],j===3?1.5:1);
+  hdTx(x,(j===3?"tuyo ":"")+c[0],70+j*22-(j===3?8:0),3,c[1],8)});
+ hdLn(x,[[X0,Y0],[X0+W*400/600,Y0-H]],"#3a4a5c",.5);hdTx(x,"K = Qb",X0+W*400/600-14,Y0-H+2,"#6f8aa3",8);hdTx(x,"400",X0-16,Y0-H,"#6f8aa3",8);
+ const qb=Math.max(50,hdNum(v.qb,350));hdPx(x,X0+W*Math.min(600,qb)/600-1,Y0-H*hdMichaels(qb*.86,qd,Math.max(100,hdNum(v.koa,1400))*.85)/400-1,3,3,TPAL.bad);
+ hdTx(x,"Qb 0–600 · Qd "+qd,X0+20,Y0+2,"#6f8aa3",8)}
+
+const HD_IDWG={id:"hd_idwg",titulo:"Ganancia interdiálisis y tasa de UF",
+ intro:'Cuánto quitar y en cuánto tiempo. La tasa importa tanto como el total: <b>ideal < 10 mL/kg/h</b>.',
+ campos:[{k:"ppre",lab:"Peso pre",u:"kg",v:73.5,step:.1},{k:"ppost0",lab:"Peso post anterior",u:"kg",v:70.2,step:.1},{k:"pseco",lab:"Peso seco",u:"kg",v:70,step:.1},
+  {k:"extra",lab:"Lavado + líquidos en sesión",u:"L",v:.3,step:.1},{k:"tmin",lab:"Tiempo",u:"min",v:240,step:15}],
+ calc:v=>{const pre=hdNum(v.ppre,73.5),p0=hdNum(v.ppost0,70.2),ps=Math.max(20,hdNum(v.pseco,70)),ex=Math.max(0,hdNum(v.extra,.3)),t=Math.max(30,hdNum(v.tmin,240));
+  const g=pre-p0,uf=Math.max(0,pre-ps+ex),ufr=uf*1000/(t/60)/ps,t10=uf*1000/(10*ps)*60,t13=uf*1000/(13*ps)*60;
+  return [{lab:"Ganancia interdiálisis",val:g,u:"kg",d:1,nivel:g/ps>.04?"warn":"ok",nota:"= "+tN(100*g/ps,1)+" % del peso seco. > 4 % se asocia a más eventos."},
+   {lab:"UF de la sesión",val:uf,u:"L",d:1,nivel:"ok"},{lab:"Tasa de UF",val:ufr,u:"mL/kg/h",d:1,nivel:hdNivUfr(ufr)},
+   {lab:"Tiempo para ≤ 10 mL/kg/h",val:t10,u:"min",d:0,nivel:t10>t?"warn":"ok",nota:"Para ≤ 13: "+tN(t13,0)+" min."},
+   {lab:"Si no alcanza",val:"alarga, añade sesión o acepta subir el peso",nivel:"ok",nota:"Revisa sal (no solo agua), diuréticos si hay diuresis y el peso seco."}]},
+ formula:'<b>Tasa de UF</b> = UF (mL) / horas / peso seco. <b>UF</b> = peso pre − peso seco + lavado e ingesta en sesión.',
+ ref:"CCN 7.ª ed. cap. 99 · Flythe, Kidney Int 2011;79:250 (UFR > 13 y mortalidad)"};
+
+const HD_RES={id:"hd_res",titulo:"Función renal residual",
+ intro:'Orina de todo el intervalo interdiálisis. El promedio de depuración de urea y creatinina estima el FG residual.',
+ campos:[{k:"vu",lab:"Volumen de orina",u:"mL",v:1200,step:50},{k:"horas",lab:"Horas de recolección",u:"h",v:44,step:1},
+  {k:"uu",lab:"Urea urinaria",u:"mg/dL",v:700,step:10},{k:"up",lab:"Urea plasmática post previa",u:"mg/dL",v:50,step:1},{k:"upre",lab:"Urea plasmática pre",u:"mg/dL",v:150,step:1},
+  {k:"cu",lab:"Creatinina urinaria",u:"mg/dL",v:60,step:1},{k:"cp",lab:"Creatinina post previa",u:"mg/dL",v:4,step:.1},{k:"cpre",lab:"Creatinina pre",u:"mg/dL",v:8,step:.1}].concat(HD_CAMPOS_PX),
+ calc:v=>{const vu=Math.max(0,hdNum(v.vu,1200)),min=Math.max(1,hdNum(v.horas,44))*60,uu=hdNum(v.uu,700),up=(hdNum(v.up,50)+hdNum(v.upre,150))/2,cu=hdNum(v.cu,60),cp=(hdNum(v.cp,4)+hdNum(v.cpre,8))/2;
+  const ku=up>0?uu*vu/min/up:0,kc=cp>0?cu*vu/min/cp:0,m=(ku+kc)/2,peso=Math.max(20,hdNum(v.peso,70)),bsa=Math.sqrt(Math.max(100,hdNum(v.talla,168))*peso/3600),V=hdWatson(v.sexo||"m",hdNum(v.edad,55),hdNum(v.talla,168),peso);
+  return [{lab:"Kru urea",val:ku,u:"mL/min",d:2,nivel:ku>=3?"ok":"warn",nota:"≥ 3 mL/min: candidato a HD incremental."},{lab:"Depuración de creatinina",val:kc,u:"mL/min",d:2,nivel:"ok",nota:"Sobreestima (secreción tubular)."},
+   {lab:"FG residual (promedio)",val:m,u:"mL/min",d:2,nivel:"ok",nota:"= "+tN(m*1.73/bsa,2)+" mL/min/1.73 m²."},{lab:"Diuresis",val:vu/min*1440,u:"mL/día",d:0,nivel:vu/min*1440>=500?"ok":"warn"},
+   {lab:"Aporte a stdKt/V",val:ku*10080/(V*1000),d:2,nivel:"ok",nota:"Kru·10080/V; súmalo al stdKt/V de la diálisis."},
+   {lab:"Cómo protegerla",val:"evita hipotensión y nefrotóxicos",nivel:"ok",nota:"UF suave, sin AINE ni contraste innecesario; IECA/ARA2 y diuréticos si hay diuresis."}]},
+ formula:'<b>K</b> = U × V<sub>orina</sub> / (minutos × P media), con P media = (post previa + pre actual)/2.<br><b>FG residual</b> = (K<sub>urea</sub> + K<sub>creat</sub>)/2. <b>SC</b> (Mosteller) = √(talla·peso/3600).',
+ ref:"KDOQI HD adequacy 2015 · CCN 7.ª ed. cap. 99 · Murea, Kidney Int Rep 2020;5:135"};
+
+const HD_HDF={id:"hd_hdf",titulo:"HDF: volumen convectivo y FF",
+ intro:'Meta de CONVINCE: <b>≥ 23 L de volumen convectivo por sesión</b> en postdilución. Sube el Qb antes que la sustitución.',
+ campos:[{k:"qb",lab:"Qb",u:"mL/min",v:400,step:25},{k:"qsub",lab:"Sustitución postdilución",u:"mL/min",v:100,step:5},{k:"uf",lab:"UF neta total",u:"L",v:2.5,step:.1},
+  {k:"tmin",lab:"Tiempo",u:"min",v:240,step:15},{k:"hto",lab:"Hematocrito",u:"%",v:33,step:1},{k:"sup",lab:"Superficie del dializador",u:"m²",v:1.9,step:.1},
+  {k:"kuf",lab:"Kuf del dializador",u:"mL/h/mmHg",v:75,step:5},{k:"peso",lab:"Peso",u:"kg",v:70,step:1},{k:"talla",lab:"Talla",u:"cm",v:168,step:1}],
+ calc:v=>{const R=hdCalc(Object.assign({},v,{mod:"hdf",dz:"propio",koa:1400}));const qmax=.3*R.qb-R.qufn;
+  return [{lab:"Volumen convectivo",val:R.vconv,u:"L",d:1,nivel:R.vconv<23?"warn":"ok",nota:"Sustitución × tiempo + UF neta."},
+   {lab:"Ajustado a 1.73 m²",val:R.vconvS,u:"L",d:1,nivel:R.vconvS<23?"warn":"ok",nota:"SC "+tN(R.bsa,2)+" m²."},
+   {lab:"FF (Qf/Qb)",val:R.ffb,u:"%",d:0,nivel:R.ffb>33?"bad":R.ffb>30?"warn":"ok",nota:"Sobre plasma: "+tN(R.ffp,0)+" %. Mantén Qf ≈ 25–30 % del Qb."},
+   {lab:"Sustitución máxima a FF 30 %",val:qmax,u:"mL/min",d:0,nivel:"ok"},
+   {lab:"Qb que pide el dializador",val:200*R.sup,u:"mL/min",d:0,nivel:R.qb<200*R.sup?"warn":"ok",nota:"Regla: 200 mL/min por m² para perfundir todas las fibras."},
+   {lab:"TMP estimada",val:R.tmp,u:"mmHg",d:0,nivel:R.tmp>300?"bad":R.tmp>250?"warn":"ok",nota:"Límite de seguridad habitual ≈ 350 mmHg."},
+   {lab:"Plan escalonado",val:"50 → +25/sem → 100–125",u:"mL/min",nivel:"ok",nota:"Si el Qb es < 350, considera predilución o dilución mixta."}]},
+ formula:'<b>V<sub>conv</sub></b> = Q<sub>sust</sub>·t + UF neta. <b>FF</b> = (Q<sub>sust</sub> + Q<sub>UF</sub>)/Qb; sobre plasma: ÷ (1 − Hto).<br><b>Ajuste</b> a 1.73 m²: V<sub>conv</sub>·1.73/SC.',
+ ref:"CONVINCE, NEJM 2023;389:700 · Canaud & Davenport, Semin Dial 2022;35:413 · CCN 7.ª ed. cap. 99"};
+
+const HD_RECI={id:"hd_reci",titulo:"Recirculación del acceso",
+ intro:'Prueba de tres muestras de urea: arterial (A) y venosa (V) en la línea, y sistémica (S) tras bajar el Qb.',
+ campos:[{k:"a",lab:"Urea arterial (A)",u:"mg/dL",v:100,step:1},{k:"vv",lab:"Urea venosa (V)",u:"mg/dL",v:40,step:1},{k:"s",lab:"Urea sistémica (S)",u:"mg/dL",v:110,step:1},
+  {k:"acc",lab:"Acceso",v:"fav",opts:[["fav","FAV o injerto"],["cvc","Catéter"]]}],
+ calc:v=>{const a=hdNum(v.a,100),vv=hdNum(v.vv,40),s=hdNum(v.s,110),r=s!==vv?100*(s-a)/(s-vv):NaN,lim=v.acc==="cvc"?10:10;
+  return [{lab:"Recirculación",val:r,u:"%",d:1,nivel:r>lim?"bad":r>5?"warn":"ok",nota:"R = (S − A)/(S − V). Con este método, > 10 % es significativa."},
+   {lab:"Qué buscar",val:v.acc==="cvc"?"líneas invertidas, catéter mal posicionado":"agujas juntas o invertidas, Qa < Qb (estenosis)",nivel:"ok",nota:"En FAV: estudia el flujo del acceso y la anatomía (Doppler)."},
+   {lab:"Efecto en la dosis",val:"Kt/V cae aunque la máquina marque igual",nivel:"warn",nota:"Prueba: K efectiva en el simulador con la recirculación medida."}]},
+ formula:'<b>R</b> = (S − A)/(S − V) × 100. S se toma 2 min después de bajar el Qb a 50 mL/min (o del brazo contrario).',
+ ref:"KDOQI acceso vascular 2019 · Daugirdas, Handbook of Dialysis 6.ª ed. 2026"};
+
+/* ---------- 5. LÁMINAS ANIMADAS ---------- */
+function hdFl(x,x0,y0,x1,c){x.strokeStyle=c;x.lineWidth=1;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y0);x.stroke();const s=x1>x0?-3:3;x.beginPath();x.moveTo(x1,y0);x.lineTo(x1+s,y0-2);x.lineTo(x1+s,y0+2);x.closePath();x.fillStyle=c;x.fill()}
+function hdFibra(x,X,Y,W,H){tBox(x,X,Y,W,H,"#132b40","#2b4a6b");tBox(x,X,Y+H/2-1,W,2,"#9fe8ff")}
+function hdGraf(x,X0,Y0,W,H,f,c,n){x.strokeStyle=c;x.lineWidth=1;x.beginPath();for(let i=0;i<=(n||60);i++){const u=i/(n||60),y=f(u);i?x.lineTo(X0+u*W,Y0-y*H):x.moveTo(X0+u*W,Y0-y*H)}x.stroke()}
+const HD_L1=[
+ {t:"La sangre corre en un sentido y el dializado en el <b>contrario</b>. Así, en cada punto de la fibra hay gradiente de urea y la difusión no se detiene.",
+  dib:(x,f)=>{tTxt(x,"CONTRACORRIENTE",4,3,TPAL.txt,8);hdFibra(x,10,24,140,40);
+   for(let i=0;i<8;i++){const p=(f*1.6+i*17)%136;tBox(x,12+p,30,3,3,TPAL.rojo);if(i%2===0)tBox(x,12+p,36,2,2,p<70?TPAL.amar:"#8a7a20")}
+   for(let i=0;i<8;i++){const p=(f*1.3+i*17)%136;tBox(x,146-p,54,3,3,TPAL.verde);if(i%2)tBox(x,146-p,50,2,2,p>70?TPAL.amar:"#4a5a20")}
+   hdFl(x,12,20,60,TPAL.rojo);tTxt(x,"sangre",64,16,TPAL.rojo,7);hdFl(x,148,72,100,TPAL.verde);tTxt(x,"dializado",56,70,TPAL.verde,7)}},
+ {t:"Si los dos flujos fueran en el mismo sentido, las concentraciones se igualarían a la mitad de la fibra. A contracorriente el gradiente se mantiene: más depuración con el mismo filtro.",
+  dib:(x,f)=>{tTxt(x,"GRADIENTE A LO LARGO DE LA FIBRA",4,3,TPAL.txt,7);tBox(x,10,16,140,64,"#0e1c2c","#2b4a6b");
+   const co=Math.floor(f/30)%2;tTxt(x,co?"contracorriente":"mismo sentido",14,20,co?TPAL.ok:TPAL.warn,8);
+   hdGraf(x,12,76,136,50,u=>co?.9-.6*u:.45+.45*Math.exp(-4*u),TPAL.rojo);hdGraf(x,12,76,136,50,u=>co?.6-.6*u:.45-.45*Math.exp(-4*u),TPAL.verde);
+   tTxt(x,"sangre",112,26,TPAL.rojo,7);tTxt(x,"dializado",104,66,TPAL.verde,7)}},
+ {t:"Pasan bien las moléculas pequeñas: urea, K, creatinina. El fosfato sale más lento (difunde despacio desde las células). La β2-microglobulina casi no pasa por difusión.",
+  dib:(x,f)=>{tTxt(x,"QUÉ CRUZA POR DIFUSIÓN",4,3,TPAL.txt,8);const L=[["urea 60 Da",1,TPAL.ok],["K⁺",1,TPAL.ok],["creatinina",.85,TPAL.ok],["fosfato",.55,TPAL.warn],["β2M 11.8 kDa",.12,TPAL.bad]];
+   L.forEach((e,i)=>{tTxt(x,e[0],6,18+i*14,TPAL.txt,7);tBox(x,70,18+i*14,80,8,"#0e1c2c","#2b4a6b");tBox(x,70,18+i*14,Math.round(80*e[1]*Math.min(1,f/30)),8,e[2])})}},
+ {t:"La difusión va en los dos sentidos: el <b>bicarbonato</b> y, según el baño, el <b>calcio</b> pasan del dializado a la sangre. Por eso el baño es una receta, no un detalle.",
+  dib:(x,f)=>{tTxt(x,"EL BAÑO TAMBIÉN ENTRA",4,3,TPAL.txt,8);hdFibra(x,10,26,140,36);
+   for(let i=0;i<5;i++){const p=(f*1.4+i*26)%30;tBox(x,22+i*26,58-p,3,3,TPAL.azul)}for(let i=0;i<5;i++){const p=(f*1.4+i*26)%30;tBox(x,34+i*26,30+p,3,3,TPAL.amar)}
+   tTxt(x,"HCO₃⁻ y Ca²⁺ ↑ a la sangre",16,68,TPAL.azul,7);tTxt(x,"urea y K⁺ ↓ al dializado",16,78,TPAL.amar,7)}}];
+const HD_L2=[
+ {t:"El <b>KoA</b> es la capacidad del filtro para la urea: la depuración que tendría con flujos infinitos. Depende de la superficie y de la permeabilidad de la membrana.",
+  dib:(x,f)=>{tTxt(x,"KoA = K₀ × A",4,3,TPAL.txt,8);tBox(x,20,22,30,56,"#132b40","#2b4a6b");tBox(x,90,16,50,68,"#132b40","#2b4a6b");
+   for(let i=0;i<4;i++)tBox(x,24+i*7,24,2,52,"#c42a2c");for(let i=0;i<8;i++)tBox(x,94+i*6,18,2,64,"#c42a2c");
+   tTxt(x,"1.0 m²",20,82,TPAL.dim,7);tTxt(x,"2.0 m²",98,86,TPAL.dim,7);tTxt(x,Math.floor(f/14)%2?"KoA ~700":"",18,12,TPAL.gris,7);tTxt(x,Math.floor(f/14)%2?"KoA ~1500":"",96,8,TPAL.amar,7)}},
+ {t:"Con <b>Michaels</b>, la depuración sube con el Qb pero se aplana: cerca del KoA cada 50 mL/min extra rinden poco. Con KoA alto, subir Qb rinde más.",
+  dib:(x,f)=>{tTxt(x,"K vs Qb",4,3,TPAL.txt,8);tBox(x,14,12,140,72,"#0e1c2c","#2b4a6b");
+   [[600,TPAL.gris],[1000,TPAL.azul],[1600,TPAL.morado]].forEach(c=>hdGraf(x,16,82,136,66,u=>hdMichaels(u*600*.86,500,c[0]*.85)/400,c[1]));
+   const u=(f%60)/60;tBox(x,16+u*136-1,82-66*hdMichaels(u*600*.86,500,1600*.85)/400-1,3,3,TPAL.amar);tTxt(x,"Qb "+Math.round(u*600),110,16,TPAL.amar,7);
+   tTxt(x,"KoA 600",120,60,TPAL.gris,6);tTxt(x,"1600",130,30,TPAL.morado,6)}},
+ {t:"Subir el <b>Qd</b> de 500 a 800 da pocos mL/min con los filtros actuales. Antes de subirlo, revisa tiempo, Qb y superficie.",
+  dib:(x,f)=>{tTxt(x,"Qd 500 vs 800 (Qb 400, KoA 1400)",4,3,TPAL.txt,7);const a=hdMichaels(344,500,1190),b=hdMichaels(344,800,1190*1.1);
+   tBox(x,20,30,Math.round(a/3),14,TPAL.azul);tTxt(x,"Qd 500 → "+Math.round(a),24,33,"#ffffff",7);
+   tBox(x,20,52,Math.round(b/3*Math.min(1,f/20)),14,TPAL.verde);tTxt(x,"Qd 800 → "+Math.round(b),24,55,"#ffffff",7);tTxt(x,"(+ "+Math.round(b-a)+" mL/min)",60,74,TPAL.warn,8)}},
+ {t:"El KoA real cae con <b>coágulos</b>, fibras tapadas o reúso: el Kt/V baja sin que cambie la prescripción. Si cae el Kt/V, revisa filtro, acceso y tiempo efectivo.",
+  dib:(x,f)=>{tTxt(x,"KoA QUE SE PIERDE",4,3,TPAL.bad,8);tBox(x,50,16,40,64,"#132b40","#2b4a6b");const n=Math.floor(f/12)%7;
+   for(let i=0;i<7;i++)tBox(x,53+i*5,18,2,60,i<n?"#4a1118":"#c42a2c");tTxt(x,"fibras útiles "+(7-n)+"/7",48,84,n>3?TPAL.bad:TPAL.txt,7)}}];
+const HD_L3=[
+ {t:"En <b>convección</b>, el agua plasmática cruza la membrana y arrastra solutos medianos como la β2-microglobulina, que la difusión casi no mueve.",
+  dib:(x,f)=>{tTxt(x,"CONVECCIÓN",4,3,TPAL.txt,8);hdFibra(x,10,22,140,30);for(let i=0;i<8;i++){const p=(f*2+i*16)%120;tBox(x,14+p,26+(i*5)%10,3,3,"#9fe8ff");tBox(x,14+((p+30)%120),54+((f+i*7)%16),3,3,"#9fe8ff")}
+   for(let i=0;i<4;i++){tBox(x,28+i*30,56,4,10,TPAL.morado)}tTxt(x,"agua + β2M ↓",50,74,"#9fe8ff",7)}},
+ {t:"En <b>postdilución</b> la sustitución entra después del filtro: cada litro depura al máximo, pero la sangre se concentra dentro. Mantén el filtrado ≈ 25–30 % del Qb.",
+  dib:(x,f)=>{tTxt(x,"POSTDILUCIÓN",4,3,TPAL.txt,8);tBox(x,40,22,50,40,"#132b40","#2b4a6b");const ff=[20,25,30,35][Math.floor(f/16)%4];
+   tBox(x,82,22,8,40,ff>30?"#5a0d12":ff>25?"#7a1418":"#c42a2c");hdFl(x,10,42,38,TPAL.rojo);hdFl(x,92,42,140,TPAL.azul);tBox(x,110,24,3,12,TPAL.morado);
+   tTxt(x,"sust",104,14,TPAL.morado,7);tTxt(x,"FF "+ff+" %",48,68,ff>30?TPAL.bad:ff>25?TPAL.warn:TPAL.ok,9)}},
+ {t:"<b>CONVINCE</b> (2023): HDF de alto volumen (≥ 23 L) frente a HD de alto flujo redujo la mortalidad por cualquier causa (HR 0.77). El volumen convectivo es la dosis.",
+  dib:(x,f)=>{tTxt(x,"CONVINCE · NEJM 2023",4,3,TPAL.txt,8);tBox(x,20,22,50,50,"#0e1c2c",TPAL.gris);tBox(x,90,22,50,50,"#0e1c2c",TPAL.ok);
+   tTxt(x,"HD alto",26,28,TPAL.gris,7);tTxt(x,"flujo",30,36,TPAL.gris,7);tTxt(x,"HDF",106,28,TPAL.ok,8);tTxt(x,"≥ 23 L",102,38,TPAL.ok,8);
+   tTxt(x,"muerte: HR 0.77",44,78,Math.floor(f/12)%2?TPAL.ok:TPAL.txt,8)}},
+ {t:"Para llegar a 23 L: Qb ≥ 350–400 (agujas 15G), 4 h sin acortar, dializador de 1.6–1.9 m² muy permeable y sustitución que sube 25 mL/min por semana.",
+  dib:(x,f)=>{tTxt(x,"CÓMO LLEGAR A 23 L",4,3,TPAL.txt,8);["Qb 350–400 mL/min","4 h (no acortar)","1.6–1.9 m², Kuf > 50","sust 50 → 125 mL/min"].forEach((s,i)=>{const on=Math.floor(f/14)%4===i;
+   tBox(x,10,18+i*18,140,14,on?"#17283a":"#0e1c2c",on?TPAL.morado:"#2b4a6b");tTxt(x,s,16,21+i*18,on?"#d9b3ff":TPAL.txt,8)})}}];
+const HD_L4=[
+ {t:"Durante la sesión el Na sérico se acerca al del <b>baño</b> de forma exponencial: rápido al principio y luego más lento. Qb, KoA y tiempo deciden cuánto llega.",
+  dib:(x,f)=>{tTxt(x,"Na SÉRICO EN LA SESIÓN",4,3,TPAL.txt,8);tBox(x,14,14,140,70,"#0e1c2c","#2b4a6b");
+   hdGraf(x,16,80,136,60,u=>.1+.75*(1-Math.exp(-3*u)),TPAL.amar);hdGraf(x,16,80,136,60,u=>.1+.75*(1-Math.exp(-.8*u)),TPAL.ok);
+   x.strokeStyle=TPAL.dim;x.setLineDash([2,2]);x.beginPath();x.moveTo(16,35);x.lineTo(152,35);x.stroke();x.setLineDash([]);
+   tTxt(x,"Na del baño",100,28,TPAL.dim,7);tTxt(x,"Qb alto",110,46,TPAL.amar,7);tTxt(x,"Qb bajo",110,66,TPAL.ok,7)}},
+ {t:"<b>Gibbs-Donnan</b>: las proteínas con carga negativa retienen Na en el plasma. Un baño isonatrémico queda ~1–2 mmol/L por debajo del Na sérico medido.",
+  dib:(x,f)=>{tTxt(x,"GIBBS-DONNAN",4,3,TPAL.txt,8);tBox(x,10,18,64,60,"#1d3550","#2b4a6b");tBox(x,86,18,64,60,"#16402a","#2b4a6b");tBox(x,78,18,2,60,"#9fe8ff");
+   for(let i=0;i<4;i++)tTxt(x,"−",18+i*14,30+(i%2)*20,TPAL.bad,9);for(let i=0;i<7;i++)tBox(x,16+((i*9+f)%50),24+(i*13)%48,2,2,TPAL.amar);
+   for(let i=0;i<6;i++)tBox(x,90+((i*9+f)%50),24+(i*13)%48,2,2,TPAL.amar);tTxt(x,"plasma",20,80,TPAL.txt,7);tTxt(x,"baño",104,80,TPAL.txt,7)}},
+ {t:"Baño <b>más alto</b> que el sérico: carga de Na, sed, más ganancia de peso e hipertensión. <b>Más bajo</b>: calambres e hipotensión. Alinéalo, ±2–3 mmol/L.",
+  dib:(x,f)=>{tTxt(x,"GRADIENTE DE SODIO",4,3,TPAL.txt,8);const s=Math.floor(f/24)%2;tBox(x,10,20,140,26,"#0e1c2c",s?TPAL.warn:TPAL.azul);
+   tTxt(x,s?"baño > sérico":"baño < sérico",16,24,s?TPAL.warn:TPAL.azul,8);tTxt(x,s?"sed · peso ↑ · TA ↑":"calambres · hipotensión",16,34,TPAL.txt,7);
+   tBox(x,10,52,140,24,"#0e1c2c",TPAL.ok);tTxt(x,"alinea con el Na del paciente",16,60,TPAL.ok,7)}},
+ {t:"Na 112 que necesita diálisis: <b>frena</b>. Qb 50–150, dializador pequeño, 1–2 h, baño mínimo y glucosada 5 % en la línea venosa. Mide Na cada hora.",
+  dib:(x,f)=>{tTxt(x,"HIPONATREMIA GRAVE",4,3,TPAL.bad,8);["Qb 50–150","dializador pequeño","1–2 h","baño 130 + D5 % venoso"].forEach((s,i)=>{const on=Math.floor(f/14)%4===i;
+   tBox(x,10,18+i*18,140,14,on?"#17283a":"#0e1c2c",on?TPAL.ok:"#2b4a6b");tTxt(x,s,16,21+i*18,on?TPAL.ok:TPAL.txt,8)})}}];
+const HD_L5=[
+ {t:"La urea vive en dos pozas: la sangre, que la diálisis limpia rápido, y las células y el músculo, que la sueltan despacio.",
+  dib:(x,f)=>{tTxt(x,"DOS POZAS",4,3,TPAL.txt,8);tBox(x,10,22,60,50,"#1d3550","#2b4a6b");tBox(x,90,30,50,34,"#3a1018","#2b4a6b");
+   tTxt(x,"células",22,74,TPAL.txt,7);tTxt(x,"sangre",100,66,TPAL.txt,7);const n=Math.max(1,12-Math.floor(f/5)%12);
+   for(let i=0;i<14;i++)tBox(x,14+(i*7)%52,26+(i*11)%42,2,2,TPAL.amar);for(let i=0;i<n/2;i++)tBox(x,94+(i*9)%42,34+(i*7)%26,2,2,TPAL.amar);hdFl(x,72,46,88,TPAL.amar)}},
+ {t:"Al terminar, la urea de las células vuelve a la sangre: el <b>rebote</b> dura 30–60 min. La muestra post inmediata subestima la urea real.",
+  dib:(x,f)=>{tTxt(x,"REBOTE",4,3,TPAL.txt,8);tBox(x,14,14,140,70,"#0e1c2c","#2b4a6b");
+   hdGraf(x,16,80,90,60,u=>1-.7*(1-Math.exp(-1.6*u))/(1-Math.exp(-1.6)),TPAL.amar);hdGraf(x,106,80,46,60,u=>.3+.1*(1-Math.exp(-4*u)),TPAL.bad);
+   tTxt(x,"sesión",40,16,TPAL.dim,7);tTxt(x,"+30–60 min",106,16,TPAL.bad,7)}},
+ {t:"Por eso el spKt/V <b>sobrestima</b> la dosis. El eKt/V corrige el rebote: sp − 0.6·sp/t + 0.03 con FAV. Diferencia típica 0.15–0.25.",
+  dib:(x,f)=>{tTxt(x,"spKt/V vs eKt/V",4,3,TPAL.txt,8);const sp=1.5,ek=sp-.6*sp/4+.03;tBox(x,20,30,Math.round(sp*70),14,TPAL.amar);tTxt(x,"sp 1.50",24,33,"#17283a",8);
+   tBox(x,20,52,Math.round(ek*70*Math.min(1,f/20)),14,TPAL.ok);tTxt(x,"e "+tN(ek,2),24,55,"#17283a",8);tTxt(x,"4 h, FAV",60,74,TPAL.dim,7)}},
+ {t:"Sesiones <b>cortas e intensas</b> tienen más rebote: un Qb altísimo en 2.5 h aparenta un Kt/V que no se entrega. El tiempo vale más que la velocidad.",
+  dib:(x,f)=>{tTxt(x,"TIEMPO vs INTENSIDAD",4,3,TPAL.txt,8);[[2.5,1.5],[4,1.5]].forEach((c,i)=>{const ek=c[1]-.6*c[1]/c[0]+.03;tBox(x,10,22+i*30,140,24,"#0e1c2c",i?TPAL.ok:TPAL.warn);
+   tTxt(x,c[0]+" h · sp "+c[1],16,26+i*30,TPAL.txt,8);tTxt(x,"eKt/V "+tN(ek,2),16,36+i*30,i?TPAL.ok:TPAL.warn,8)})}}];
+const HD_L6=[
+ {t:"<b>Presión arterial</b> (antes de la bomba, negativa): refleja cuánto le cuesta al acceso dar el Qb. Muy negativa: aguja mal puesta, estenosis de entrada o catéter pegado.",
+  dib:(x,f)=>{tTxt(x,"PRESIÓN ARTERIAL",4,3,TPAL.txt,8);tBox(x,10,20,140,14,"#0e1c2c","#2b4a6b");const v=80+((f*4)%200);tBox(x,10,20,Math.round(140*v/280),14,v>250?TPAL.bad:v>200?TPAL.warn:TPAL.rojo);
+   tTxt(x,"−"+v+" mmHg",56,40,v>250?TPAL.bad:TPAL.txt,8);tTxt(x,"rango −80 a −250",36,56,TPAL.dim,7)}},
+ {t:"<b>Presión venosa</b> alta: aguja infiltrada o cámara coagulada si es súbita; estenosis de salida si sube sesión tras sesión y sangra más al retirar las agujas.",
+  dib:(x,f)=>{tTxt(x,"PRESIÓN VENOSA",4,3,TPAL.txt,8);tBox(x,14,14,140,60,"#0e1c2c","#2b4a6b");x.strokeStyle=TPAL.azul;x.beginPath();
+   for(let i=0;i<10;i++){const y=66-i*5-(i>6?(i-6)*4:0);i?x.lineTo(18+i*14,y):x.moveTo(18,y)}x.stroke();tTxt(x,"sesiones →",60,76,TPAL.dim,7);tTxt(x,"estenosis",100,18,TPAL.bad,7)}},
+ {t:"<b>Recirculación</b>: sangre ya dializada vuelve a entrar. Ocurre con agujas invertidas o muy juntas, o si el flujo del acceso es menor que el Qb. Baja el Kt/V real.",
+  dib:(x,f)=>{tTxt(x,"RECIRCULACIÓN",4,3,TPAL.txt,8);tBox(x,10,40,140,14,"#3a1a2a","#8a3a5a");tBox(x,40,30,4,12,TPAL.rojo);tBox(x,60,30,4,12,TPAL.azul);
+   const p=(f*2)%20;tBox(x,62-p,46,3,3,"#bcd8f0");hdFl(x,64,62,40,TPAL.warn);tTxt(x,"agujas juntas o Qa < Qb",22,68,TPAL.warn,7);tTxt(x,"R = (S−A)/(S−V)",34,80,TPAL.txt,7)}}];
+
+/* ---------- 6. CASOS ---------- */
+const hdBase=o=>Object.assign({mod:"hd",acc:"fav",qb:350,qd:500,tmin:240,uf:2.5,dz:"af19",qsub:0,anti:"hnf",nad:138,kd:2,hco3d:32,cad:1.25,temp:36.5,
+ nap:138,kp:5.2,hco3p:21,urea:150,hto:33,pas:130,fragil:"no",recirc:0,esten:0,coag:0,ses:3,kru:0,prot:7,donnan:"si",peso:70,talla:168,edad:55,sexo:"m",dw:0,sx:"estable"},o||{});
+function hdMon(st){const R=hdCalc(st);return [["TA sistólica",st.pas+" mmHg",st.pas<90?"bad":st.pas<105?"warn":"ok"],["Paciente",st.sx,/estable|bien|sin/.test(st.sx)?"ok":"warn"],
+ ["Qb / t",tN(R.qb,0)+" · "+tN(R.tmin,0)+" min","ok"],["UF",tN(R.ufr,1)+" mL/kg/h",hdNivUfr(R.ufr)],["spKt/V",tN(R.kv,2),hdNivKtv(R.kv)],
+ ["Na post",tN(R.napost,0)+" ("+(R.dNa>0?"+":"")+tN(R.dNa,0)+")",hdNivNa(R.dNa)],["K post",tN(R.kpost,1),R.kpost<3?"bad":"ok"],["HCO₃ post",tN(R.bpost,0),R.bpost>30?"warn":"ok"],
+ ["PA / PV",R.pa+" / "+R.pv,R.pa<-250||R.pv>250?"bad":"ok"],["Riesgo hipot.",R.rh>=55?"alto":R.rh>=30?"medio":"bajo",hdNivRh(R.rh)]].concat(R.hdf?[["V conv",tN(R.vconv,1)+" L",R.vconv<23?"warn":"ok"],["FF",tN(R.ffb,0)+" %",R.ffb>30?"bad":"ok"]]:[])}
+const hdCv=(x,st)=>hdMaq(x,st,Date.now());
+const HD_CASOS=[
+{id:"hd_c1",titulo:"Hipotensión a la mitad de la sesión",
+ intro:'Mujer de 68 años, diabética. Ganó 4.2 kg; prescripción de 3.5 h. A las 2 h: TA 82/50, náusea y bostezos.',
+ st:hdBase({uf:4.2,tmin:210,temp:36.8,nad:136,nap:140,pas:82,fragil:"si",peso:62,sexo:"f",sx:"náusea, mareo"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces ahora?",
+  op:[
+   {t:"Bolo de solución salina y seguir con la misma UF programada",pts:0,sig:"n2",ef:st=>{st.pas=88;st.sx="vuelve a caer"},fb:"La UF sigue por encima del rellenado vascular: la TA vuelve a caer en minutos."},
+   {t:"Trendelenburg, pausar la UF y bolo de 100–250 mL de SSN",pts:2,sig:"n2",ef:st=>{st.uf=2.6;st.pas=108;st.sx="mejora"},fb:"Correcto. Pausar la UF permite el rellenado vascular; reanúdala más lenta cuando la TA se recupere."},
+   {t:"Terminar ya la sesión y regresar toda la sangre del circuito",pts:1,sig:"n2",ef:st=>{st.tmin=120;st.uf=2.2;st.pas=104;st.sx="estable, sin terminar"},fb:"Resuelve el momento, pero pierde dosis y queda sobrecargada. Primero pausa la UF y repón."}]},
+  n2:{t:"Para las próximas sesiones, ¿qué cambias?",
+  op:[
+   {t:"Na del baño fijo en 145 en todas las sesiones para sostener la TA",pts:1,sig:"fin",ef:st=>{st.nad=145;st.pas=112;st.sx="sed"},fb:"Sostiene la TA, pero carga Na: sed, más ganancia y más hipertensión. Úsalo poco y alinea el baño."},
+   {t:"Midodrina antes de cada sesión, misma prescripción de UF",pts:1,sig:"fin",ef:st=>{st.pas=100;st.sx="mareo leve"},fb:"Puede ayudar, pero no corrige la causa: una tasa de UF de 15 mL/kg/h."},
+   {t:"Dializado a 36 °C, 4 h y revisar peso seco y antihipertensivos",pts:2,sig:"fin",ef:st=>{st.temp=36;st.tmin=240;st.uf=3.2;st.nad=140;st.pas=118;st.sx="estable"},fb:"Baja la tasa de UF y el calor. MyTEMP no mostró beneficio general, pero enfriar ayuda al hipotenso."}]}},
+ fin:st=>{const R=hdCalc(st);return "Tasa de UF final "+tN(R.ufr,1)+" mL/kg/h; riesgo "+(R.rh>=55?"alto":R.rh>=30?"medio":"bajo")+". La causa más común es UF rápida: tiempo, sal y peso seco."},
+ ref:"CCN 7.ª ed. cap. 99 · MyTEMP, Lancet 2022;400:1693 · Flythe, Kidney Int 2011"},
+{id:"hd_c2",titulo:"Síndrome de desequilibrio",
+ intro:'Hombre de 34 años, primera HD por catéter temporal. Urea pre 380 mg/dL. Le prescribieron 4 h con Qb 350 y filtro grande.',
+ st:hdBase({primera:"si",urea:380,acc:"cvct",uf:1.5,nap:134,pas:150,sx:"cefalea, vómito, confusión"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"A las 2.5 h: cefalea intensa, vómito y confusión. ¿Qué haces?",
+  op:[
+   {t:"Bajar el Qb a 250 mL/min y completar las 4 h que faltan",pts:0,sig:"n2",ef:st=>{st.qb=250;st.sx="convulsión"},fb:"La urea siguió cayendo y el gradiente osmótico creció: convulsionó."},
+   {t:"Ondansetrón IV y seguir con la misma prescripción completa de hoy",pts:0,sig:"n2",ef:st=>{st.sx="estupor"},fb:"Tratas el síntoma, no la causa: la urea sigue cayendo rápido."},
+   {t:"Detener la sesión y dar soporte; osmoterapia si convulsiona",pts:2,sig:"n2",ef:st=>{st.tmin=150;st.sx="somnoliento, mejora"},fb:"Correcto. Es edema cerebral por caída rápida de urea: se detiene la diálisis. Manitol o salina hipertónica si hay convulsiones."}]},
+  n2:{t:"Ya está estable. ¿Cómo planeas la sesión de mañana? Urea pre 260.",pre:st=>{st.urea=260;st.tmin=240;st.qb=350},
+  op:[
+   {t:"4 h con la prescripción completa, porque ya pasó lo peor",pts:0,sig:"fin",ef:st=>{st.sx="cefalea otra vez"},fb:st=>"URR prevista "+tN(hdCalc(st).urr*100,0)+" % con urea aún alta: el riesgo persiste."},
+   {t:"2 h, Qb 200 y filtro de 1.4 m² (URR ≈ 40 %); luego diario",pts:2,sig:"fin",ef:st=>{st.tmin=120;st.qb=200;st.dz="af14";st.sx="bien"},fb:st=>"URR prevista "+tN(hdCalc(st).urr*100,0)+" %. Luego 50 % y 60 %: la urea baja por pasos."},
+   {t:"Esperar una semana sin diálisis para que se recupere del todo",pts:0,sig:"fin",ef:st=>{st.urea=420;st.tmin=0;st.sx="urémico, frote"},fb:"La uremia avanza. La solución es dializar poco y seguido, no dejar de dializar."}]}},
+ fin:st=>"Prevención: URR ≤ 40 % la 1.ª vez, Qb bajo, filtro pequeño, Na del baño ≥ sérico y sesiones cortas diarias al inicio.",
+ ref:"CCN 7.ª ed. cap. 99 · Daugirdas, Handbook of Dialysis 6.ª ed. 2026"},
+{id:"hd_c3",titulo:"Hiperpotasemia de urgencia",
+ intro:'Hombre de 61 años en HD, faltó a dos sesiones. K 7.8, ondas T picudas y QRS ancho. El equipo de HD tardará 40 min.',
+ st:hdBase({kp:7.8,acc:"cvct",urea:210,pas:140,sx:"T picudas, QRS ancho"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces primero?",
+  op:[
+   {t:"Esperar la diálisis sin otro tratamiento; llega en 40 minutos",pts:0,sig:"n2",ef:st=>{st.sx="bradicardia"},fb:"40 minutos con QRS ancho es riesgo de paro. Estabiliza primero."},
+   {t:"Bicarbonato de sodio IV solo, mientras se prepara la máquina",pts:0,sig:"n2",ef:st=>{st.sx="QRS ancho"},fb:"Efecto lento e inconstante sobre el K y no estabiliza la membrana."},
+   {t:"Gluconato de calcio, insulina con glucosa y salbutamol",pts:2,sig:"n2",ef:st=>{st.kp=7;st.sx="QRS se angosta"},fb:"Correcto. El calcio estabiliza la membrana en minutos; insulina y β2 meten K a la célula. Solo la HD lo saca."}]},
+  n2:{t:"Ya está conectado. ¿Baño y prescripción?",
+  op:[
+   {t:"K 2, Qb 325, 3.5 h; K a la hora y 2 h al terminar",pts:2,sig:"fin",ef:st=>{st.kd=2;st.qb=325;st.tmin=210;st.sx="ritmo sinusal"},fb:st=>"K post ≈ "+tN(hdCalc(st).kpost,1)+". Habrá rebote (más tras la insulina): mide después."},
+   {t:"Baño sin K (K 0) para bajarlo lo más rápido posible",pts:0,sig:"fin",ef:st=>{st.kd=0;st.sx="extrasístoles"},fb:st=>"K post ≈ "+tN(hdCalc(st).kpost,1)+". El gradiente enorme causa arritmias y muerte súbita: evita K < 2."},
+   {t:"K 3 durante 2 h para no arriesgar una hipopotasemia",pts:1,sig:"fin",ef:st=>{st.kd=3;st.tmin=120;st.sx="estable"},fb:st=>"K post ≈ "+tN(hdCalc(st).kpost,1)+": seguro, pero quita poco y volverá a subir."}]}},
+ fin:st=>{const R=hdCalc(st);return "K post estimado "+tN(R.kpost,1)+" mmol/L. Estabiliza, redistribuye y luego quita; nunca baño sin K de rutina."},
+ ref:"CCN 7.ª ed. cap. 99 · KDIGO Controversies Conference on potassium, Kidney Int 2020;97:42 · Dilaver & Ikizler, CKJ 2024"},
+{id:"hd_c4",titulo:"Hiponatremia de 112 que necesita diálisis",
+ intro:'Mujer de 72 años en HD, desnutrida, faltó a dos sesiones. Na 112, K 6.4, urea 220, confusa sin convulsiones.',
+ st:hdBase({nap:112,kp:6.4,urea:220,acc:"cvct",uf:1,peso:58,sexo:"f",edad:72,talla:155,prot:6,sx:"confusa"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Cómo la dializas?",
+  op:[
+   {t:"Prescripción habitual: 4 h, Qb 350 y Na del baño 138",pts:0,sig:"n2",ef:st=>{},fb:st=>{const R=hdCalc(st);return "Na post ≈ "+tN(R.napost,0)+": sube "+tN(R.dNa,0)+" mmol/L. Riesgo alto de desmielinización osmótica."}},
+   {t:"Qb 100, Qd 300, filtro pequeño, 2 h, Na del baño 130",pts:2,sig:"n2",ef:st=>{st.qb=100;st.qd=300;st.dz="af10";st.tmin=120;st.nad=130},fb:st=>{const R=hdCalc(st);return "Na post ≈ "+tN(R.napost,0)+" ("+(R.dNa>0?"+":"")+tN(R.dNa,1)+"). Bajas el K sin pasar el límite."}},
+   {t:"No dializar todavía y corregir con NaCl 3 % intravenoso",pts:0,sig:"n2",ef:st=>{st.kp=6.9;st.sx="K 6.9, crepitantes"},fb:"Sin diálisis sube el K, y en anuria el 3 % solo carga volumen. Necesita HD lenta o TRRC."}]},
+  n2:{t:st=>"A la hora el Na va en "+tN(st.nap+hdCalc(st).dna1,0)+". ¿Qué ajustas?",
+  op:[
+   {t:"Subir el Qb a 250 mL/min para terminar más pronto",pts:0,sig:"fin",ef:st=>{st.qb=250},fb:st=>"Na post ≈ "+tN(hdCalc(st).napost,0)+": más depuración también es más sodio."},
+   {t:"Mantener todo igual y medir el Na solo al final",pts:1,sig:"fin",ef:st=>{},fb:st=>"Na post ≈ "+tN(hdCalc(st).napost,0)+". Sin medir cada hora no sabrás cuándo parar."},
+   {t:"Glucosada 5 % a 300 mL/h en la línea venosa",pts:2,sig:"fin",ef:st=>{st.dw=300},fb:st=>"Na post ≈ "+tN(hdCalc(st).napost,0)+". El agua libre frena la subida; súmala a la UF."}]}},
+ fin:st=>{const R=hdCalc(st);return "Na post "+tN(R.napost,0)+" (cambio "+tN(R.dNa,1)+"). Límite 8/24 h, 6 si hay alto riesgo. La TRRC con bolsa de Na bajo es alternativa."},
+ ref:"Rosner & Connor, CJASN 2018;13:787 · Guía europea de hiponatremia 2014 · CCN 7.ª ed. cap. 99"},
+{id:"hd_c5",titulo:"Hipernatremia en paciente en HD",
+ intro:'Hombre de 80 años en HD con neumonía, sin acceso libre al agua. Na 160, urea 180, mucosas secas. Le toca su sesión.',
+ st:hdBase({nap:160,urea:180,pas:105,peso:62,edad:80,sx:"somnoliento, seco"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué baño y prescripción?",
+  op:[
+   {t:"Baño de 152 (cerca del sérico), Qb 250, 3 h; agua libre luego",pts:2,sig:"n2",ef:st=>{st.nad=152;st.qb=250;st.tmin=180},fb:st=>"Na post ≈ "+tN(hdCalc(st).napost,0)+". Bajas despacio y repones el agua que falta."},
+   {t:"Baño habitual de 138 mmol/L para corregir el sodio lo más rápido",pts:0,sig:"n2",ef:st=>{},fb:st=>{const R=hdCalc(st);return "Na post ≈ "+tN(R.napost,0)+": baja "+tN(-R.dNa,0)+" en 4 h. En hipernatremia crónica eso es edema cerebral."}},
+   {t:"TRRC con bolsa de Na ajustado, porque está inestable",pts:2,sig:"n2",ef:st=>{st.nad=155;st.qb=150;st.tmin=240;st.qd=300},fb:"Opción válida: la TRRC corrige de forma más predecible. Meta ≤ 10–12 mmol/L en 24 h."}]},
+  n2:{t:"Está hipovolémico. ¿Cuánta UF?",
+  op:[
+   {t:"La UF habitual de 2.5 L, como en cada sesión",pts:0,sig:"fin",ef:st=>{st.uf=2.5;st.pas=84;st.sx="hipotenso"},fb:"Hipotensión: quitaste volumen a un paciente deshidratado."},
+   {t:"Ninguna o mínima, porque está deshidratado",pts:2,sig:"fin",ef:st=>{st.uf=0;st.pas=115;st.sx="más despierto"},fb:"Correcto: está seco. Quitar volumen empeora la perfusión."},
+   {t:"Quitar 1 L para dejar margen de volumen",pts:1,sig:"fin",ef:st=>{st.uf=1;st.pas=100;st.sx="estable"},fb:"Tolerado, pero no había razón para quitar líquido."}]}},
+ fin:st=>{const R=hdCalc(st);return "Na post "+tN(R.napost,0)+". Hipernatremia = falta de agua: corrige despacio y repón agua libre."},
+ ref:"CCN 7.ª ed. cap. 99 · Rosner & Connor, CJASN 2018"},
+{id:"hd_c6",titulo:"Alcalosis por bicarbonato alto",
+ intro:'Mujer de 52 años con vómito de tres días. HCO₃ pre 30, K 3.6. Baño HCO₃ 37 y K 2. Al final: palpitaciones y parestesias.',
+ st:hdBase({hco3p:30,hco3d:37,kp:3.6,kd:2,nap:136,sexo:"f",peso:60,sx:"palpitaciones, parestesias"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué cambias del baño?",
+  op:[
+   {t:"Solo subir el K del baño a 3 y dejar el HCO₃ igual",pts:1,sig:"n2",ef:st=>{st.kd=3},fb:st=>"K post ≈ "+tN(hdCalc(st).kpost,1)+", pero el HCO₃ post sigue en "+tN(hdCalc(st).bpost,0)+"."},
+   {t:"Dejar el baño igual y dar gluconato de calcio IV",pts:0,sig:"n2",ef:st=>{},fb:"Tratas un síntoma; la alcalosis y el K bajo siguen."},
+   {t:"HCO₃ del baño al mínimo (≈ 28) y K del baño 3",pts:2,sig:"n2",ef:st=>{st.hco3d=28;st.kd=3;st.sx="mejora"},fb:st=>{const R=hdCalc(st);return "HCO₃ post ≈ "+tN(R.bpost,0)+", K post ≈ "+tN(R.kpost,1)+": menos alcalosis y menos hipopotasemia."}}]},
+  n2:{t:"¿Por qué importa la alcalosis post?",
+  op:[
+   {t:"No importa: el HCO₃ alto protege el hueso del paciente",pts:0,sig:"fin",fb:"La acidosis pre daña, pero la alcalosis post también: se busca el punto medio."},
+   {t:"Baja el Ca iónico y el K, y favorece arritmias",pts:2,sig:"fin",fb:"Además, en DOPPS los baños de HCO₃ > 38 se asociaron a más mortalidad."},
+   {t:"Solo produce náusea y desaparece al terminar la sesión",pts:0,sig:"fin",fb:"Su riesgo principal es eléctrico: Ca iónico y K bajos."}]}},
+ fin:st=>{const R=hdCalc(st);return "HCO₃ post "+tN(R.bpost,0)+", K post "+tN(R.kpost,1)+". Personaliza el HCO₃ del baño con el valor pre."},
+ ref:"Dilaver & Ikizler, CKJ 2024 · Tentori, AJKD 2013;62:738 (DOPPS) · CCN 7.ª ed. cap. 99"},
+{id:"hd_c7",titulo:"Calambres al final de la sesión",
+ intro:'Hombre de 45 años. En la última hora, calambres intensos en las piernas. Ya va 0.8 kg por debajo de su peso seco de hace un mes.',
+ st:hdBase({uf:3.8,tmin:210,nad:135,nap:139,peso:68,pas:110,sx:"calambres"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[
+   {t:"Pausar la UF y dar SSN o solución hipertónica",pts:2,sig:"n2",ef:st=>{st.uf=3;st.sx="cede"},fb:"Correcto. Los calambres reflejan contracción de volumen e hipoosmolalidad."},
+   {t:"Quinina por vía oral antes de cada sesión",pts:0,sig:"n2",ef:st=>{},fb:"No se recomienda: arritmias, trombocitopenia y hemólisis."},
+   {t:"Masaje en las piernas y seguir con la misma UF",pts:0,sig:"n2",ef:st=>{st.sx="más calambres";st.pas=96},fb:"La causa sigue: más volumen sale del que se rellena."}]},
+  n2:{t:"¿Y para la próxima semana?",
+  op:[
+   {t:"Na del baño fijo en 145 mmol/L en todas las sesiones",pts:1,sig:"fin",ef:st=>{st.nad=145;st.sx="sed"},fb:"Quita calambres, pero carga sodio: sed y más ganancia."},
+   {t:"Acortar la sesión 30 min para que dure menos el malestar",pts:0,sig:"fin",ef:st=>{st.tmin=180},fb:st=>"La tasa de UF sube a "+tN(hdCalc(st).ufr,1)+" mL/kg/h: más calambres."},
+   {t:"Subir el peso seco, alinear el Na del baño y menos sal",pts:2,sig:"fin",ef:st=>{st.nad=139;st.uf=2.6;st.tmin=240;st.sx="sin calambres"},fb:"Ataca las tres causas: peso seco bajo, Na del baño bajo y ganancia grande."}]}},
+ fin:st=>{const R=hdCalc(st);return "Tasa de UF "+tN(R.ufr,1)+" mL/kg/h. Calambres frecuentes = revisa peso seco, Na del baño y ganancia."},
+ ref:"CCN 7.ª ed. cap. 99 · Dilaver & Ikizler, CKJ 2024"},
+{id:"hd_c8",titulo:"Presión venosa que sube",
+ intro:'FAV braquiocefálica de 3 años. La PV sube sesión tras sesión: hoy 300 mmHg con Qb 400. Sangra más al retirar agujas y el Kt/V bajó.',
+ st:hdBase({qb:400,esten:70,sx:"sangrado post punción"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Primer paso en esta sesión?",
+  op:[
+   {t:"Subir el límite de la alarma de PV para terminar la sesión",pts:0,sig:"n2",ef:st=>{},fb:"Silencias la señal y te arriesgas a perder el acceso."},
+   {t:"Revisar aguja venosa, líneas y cámara por coágulos",pts:2,sig:"n2",ef:st=>{},fb:"Lo agudo primero. Si aguja y cámara están bien, el patrón progresivo apunta a estenosis de salida."},
+   {t:"Bajar el Qb a 300 mL/min y seguir como si nada",pts:1,sig:"n2",ef:st=>{st.qb=300},fb:"Baja la PV, pero también la dosis, y no estudia la causa."}]},
+  n2:{t:"Aguja y cámara sin problema. ¿Y luego?",
+  op:[
+   {t:"Doppler o fistulografía, y angioplastia si hay estenosis",pts:2,sig:"fin",ef:st=>{st.esten=10;st.qb=400;st.sx="sin sangrado prolongado"},fb:st=>"Tras la angioplastia la PV baja a "+hdCalc(st).pv+" mmHg."},
+   {t:"Aumentar la dosis de heparina en bolo y en infusión continua",pts:0,sig:"fin",ef:st=>{st.sx="sangra más"},fb:"No es coagulación: es anatomía. Más heparina solo sangra más."},
+   {t:"Esperar a que se trombose para mandarlo a cirugía",pts:0,sig:"fin",ef:st=>{st.esten=90;st.sx="thrill débil"},fb:"Una trombosis cuesta catéter y a veces el acceso."}]}},
+ fin:st=>{const R=hdCalc(st);return "PV "+R.pv+" mmHg. La tendencia de PV, el sangrado prolongado y la caída del Kt/V juntos sugieren estenosis."},
+ ref:"KDOQI acceso vascular 2019 · CCN 7.ª ed."},
+{id:"hd_c9",titulo:"Kt/V que cae: recirculación",
+ intro:'El Kt/V bajó de 1.5 a 1.1 sin cambiar la prescripción. FAV radiocefálica; enfermería coloca las agujas a 2 cm.',
+ st:hdBase({recirc:30,sx:"estable"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[
+   {t:"Subir el Qb a 450 mL/min para recuperar la dosis",pts:0,sig:"n2",ef:st=>{st.qb=450},fb:st=>"K efectiva "+tN(hdCalc(st).keff,0)+" mL/min: el Qb extra regresa por el acceso."},
+   {t:"Alargar la sesión 30 min y repetir el Kt/V en un mes",pts:1,sig:"n2",ef:st=>{st.tmin=270},fb:"Compensa en parte, pero no corrige la causa."},
+   {t:"Medir la recirculación y revisar las agujas",pts:2,sig:"n2",ef:st=>{},fb:"Urea A 100, V 40, S 125: R = (125−100)/(125−40) = 29 %. Hay recirculación."}]},
+  n2:{t:"¿Cómo lo corriges?",
+  op:[
+   {t:"Invertir las líneas arterial y venosa del circuito hoy",pts:0,sig:"fin",ef:st=>{st.recirc=40},fb:"Invertir las líneas aumenta la recirculación."},
+   {t:"Separar las agujas, orientarlas bien y medir el Qa",pts:2,sig:"fin",ef:st=>{st.recirc=0;st.qb=350},fb:st=>"spKt/V vuelve a "+tN(hdCalc(st).kv,2)+"."},
+   {t:"Dejarlo así y alargar la sesión a 5 horas cada vez",pts:1,sig:"fin",ef:st=>{st.tmin=300},fb:"Sube la dosis con un costo de tiempo; el acceso sigue sin estudiar."}]}},
+ fin:st=>{const R=hdCalc(st);return "spKt/V "+tN(R.kv,2)+" con recirculación "+tN(R.rec*100,0)+" %. Más de 10 % por urea es significativa."},
+ ref:"KDOQI acceso vascular 2019 · Daugirdas, Handbook of Dialysis 6.ª ed. 2026"},
+{id:"hd_c10",titulo:"Primera sesión de un paciente urémico",
+ intro:'Hombre de 50 años, ERC G5 sin control: urea 320, K 6.0, HCO₃ 13, Na 132; edema de piernas sin edema pulmonar. Catéter tunelizado nuevo.',
+ st:hdBase({primera:"si",urea:320,kp:6,hco3p:13,nap:132,nad:138,acc:"cvc",uf:4,peso:72,sx:"náusea, edema"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Cuál es su primera prescripción?",
+  op:[
+   {t:"4 h, Qb 400, filtro de 1.9 m² y UF de 4 L completos",pts:0,sig:"n2",ef:st=>{st.qb=400;st.sx="cefalea, hipotensión";st.pas=88},fb:st=>"URR ≈ "+tN(hdCalc(st).urr*100,0)+" % y UF rápida: desequilibrio e hipotensión."},
+   {t:"Solo ultrafiltración aislada de 4 L, sin difusión",pts:0,sig:"n2",ef:st=>{st.qd=100;st.tmin=120;st.pas=90;st.sx="hipotenso, K igual"},fb:"Quita líquido, pero no trata el K ni la acidosis; 4 L en 2 h baja la TA."},
+   {t:"2 h, Qb 200, filtro 1.4 m², K 2, HCO₃ 32, UF 1.5 L",pts:2,sig:"n2",ef:st=>{st.tmin=120;st.qb=200;st.dz="af14";st.nad=135;st.kd=2;st.hco3d=32;st.uf=1.5;st.sx="tolera bien"},fb:st=>"URR ≈ "+tN(hdCalc(st).urr*100,0)+" %, sin cambios bruscos de Na ni de HCO₃."}]},
+  n2:{t:"¿Cómo sigues los próximos días?",
+  op:[
+   {t:"Saltar mañana a 4 h con Qb 400 y la dosis ya completa",pts:1,sig:"fin",ef:st=>{st.tmin=240;st.qb=400;st.urea=250;st.qd=500},fb:"Con urea aún alta todavía hay riesgo de desequilibrio: mejor escalonar."},
+   {t:"Diario: 3 h, luego 3.5–4 h; medir función residual",pts:2,sig:"fin",ef:st=>{st.tmin=210;st.qb=300;st.dz="af19";st.uf=2;st.qd=500;st.urea=180;st.sx="mejor"},fb:"Así llegas a la dosis completa sin desequilibrio y decides si es candidato a HD incremental."},
+   {t:"Pasar ya a dos sesiones de 2 h por semana (incremental)",pts:0,sig:"fin",ef:st=>{st.ses=2;st.tmin=120;st.qd=500},fb:"Dosis insuficiente. La incremental exige Kru ≥ 3 mL/min y sesiones de duración normal."}]}},
+ fin:st=>"Primera semana: sesiones cortas y diarias, URR 40 → 50 → 60 %, UF ≤ 2 L y corrección gradual de la acidosis.",
+ ref:"CCN 7.ª ed. cap. 99 · KDOQI HD adequacy 2015"},
+{id:"hd_c11",titulo:"HD en el embarazo (resumen)",
+ intro:'Mujer de 28 años en HD 3 × 4 h. Prueba de embarazo positiva, 14 SDG. Urea pre 120 mg/dL.',
+ st:hdBase({sexo:"f",edad:28,peso:60,talla:160,kp:4.2,hco3p:24,urea:120,uf:1.5,sx:"14 SDG"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Cómo cambias la dosis?",
+  op:[
+   {t:"Mantener las 12 h por semana que ya recibe",pts:0,sig:"n2",ef:st=>{},fb:"Con 12 h/semana el pronóstico fetal es claramente peor."},
+   {t:"Subir a 4 sesiones por semana de 4 h cada una",pts:1,sig:"n2",ef:st=>{st.ses=4;st.urea=100},fb:"Mejora, pero queda lejos de las ≥ 36 h asociadas a mejores resultados."},
+   {t:"≥ 36 h/semana, con BUN pre < 50 mg/dL",pts:2,sig:"n2",ef:st=>{st.ses=6;st.tmin=360;st.urea=80;st.uf=.8},fb:"Más horas se asociaron a más nacidos vivos y mayor peso al nacer (Hladunewich 2014)."}]},
+  n2:{t:"Con diálisis casi diaria, ¿qué ajustas del baño?",
+  op:[
+   {t:"HCO₃ 25–28, K 3–4, Ca 1.5 y vigilar el fósforo",pts:2,sig:"fin",ef:st=>{st.hco3d=26;st.kd=3;st.cad=1.5},fb:"Evitas alcalosis (ya hay alcalosis respiratoria), hipopotasemia e hipofosfatemia."},
+   {t:"Mantener el mismo baño estándar que ya usaba antes",pts:0,sig:"fin",ef:st=>{},fb:st=>"HCO₃ post ≈ "+tN(hdCalc(st).bpost,0)+" y K post ≈ "+tN(hdCalc(st).kpost,1)+": alcalosis e hipopotasemia."},
+   {t:"K 2 y HCO₃ 38 para compensar la diálisis diaria",pts:0,sig:"fin",ef:st=>{st.kd=2;st.hco3d=38},fb:"Lo contrario: más alcalosis y más K bajo."}]}},
+ fin:st=>"UF suave, ganancia 0.3–0.5 kg/semana en 2.º–3.er trimestre, heparina sí, más eritropoyetina, hierro y ácido fólico. Equipo con obstetricia.",
+ ref:"Hladunewich, JASN 2014;25:1103 · CCN 7.ª ed. (embarazo y diálisis)"},
+{id:"hd_c12",titulo:"Cambio a HDF postdilución",
+ intro:'Hombre de 58 años, estable, FAV con agujas 16G y Qb 300. Tu unidad empieza HDF en línea.',
+ st:hdBase({qb:300,dz:"af17",sx:"estable"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Cómo lo preparas?",
+  op:[
+   {t:"Sustitución de 150 mL/min desde hoy, con el mismo Qb de 300",pts:0,sig:"n2",ef:st=>{st.mod="hdf";st.qsub=150},fb:st=>"FF "+tN(hdCalc(st).ffb,0)+" %: hemoconcentración, TMP alta y filtro coagulado."},
+   {t:"Agujas 15G, Qb 375–400, 4 h; sustitución 50 → +25/sem",pts:2,sig:"n2",ef:st=>{st.mod="hdf";st.qb=390;st.dz="af19";st.qsub=100},fb:st=>{const R=hdCalc(st);return "A las 3 semanas: volumen convectivo "+tN(R.vconv,1)+" L, FF "+tN(R.ffb,0)+" %."}},
+   {t:"HDF y acortar a 3 h, porque depura más por hora",pts:0,sig:"n2",ef:st=>{st.mod="hdf";st.qb=350;st.qsub=100;st.tmin=180},fb:st=>"Volumen convectivo "+tN(hdCalc(st).vconv,1)+" L: no llega a 23. El tiempo no se recorta."}]},
+  n2:{t:"La TMP sube y alarma la FF. ¿Qué haces?",pre:st=>{st.coag=Math.max(st.coag,25)},
+  op:[
+   {t:"Subir el límite de TMP para no perder volumen convectivo",pts:0,sig:"fin",ef:st=>{st.coag=70},fb:"El filtro se coaguló y perdiste la sangre del circuito."},
+   {t:"Más heparina, sin tocar los flujos programados",pts:1,sig:"fin",ef:st=>{st.coag=15},fb:"Ayuda poco: el problema es la hemoconcentración, no la anticoagulación."},
+   {t:"Bajar la sustitución; si no alcanza, predilución",pts:2,sig:"fin",ef:st=>{st.coag=5;st.qsub=Math.max(40,Math.min(st.qsub,Math.round(.28*st.qb-st.uf*1000/st.tmin)))},fb:st=>"FF "+tN(hdCalc(st).ffb,0)+" %; TMP "+hdCalc(st).tmp+" mmHg."}]}},
+ fin:st=>{const R=hdCalc(st);return R.hdf?"Volumen convectivo "+tN(R.vconv,1)+" L, FF "+tN(R.ffb,0)+" %. Meta CONVINCE ≥ 23 L con FF ≤ 30 %.":"Sigue en HD."},
+ ref:"Canaud & Davenport, Semin Dial 2022;35:413 · CONVINCE, NEJM 2023;389:700"}];
+
+/* ---------- registro ---------- */
+taller({id:"hd",icon:"🫀",titulo:"Hemodiálisis y hemodiafiltración",
+ desc:"Simulador de máquina, primera prescripción, sodio, cálculos, casos y láminas.",grupo:"2 · Terapias extracorpóreas",orden:40,
+ abrir:back=>tMenu("🫀 HEMODIÁLISIS Y HDF",
+  'Para prescribir y revisar en la guardia, y para estudiar. Meta: <b>spKt/V 1.4</b> (mínimo 1.2), <b>UF &lt; 10–13 mL/kg/h</b>, HDF <b>≥ 23 L</b>. Pantallas estilo monitor, sin marcas.',
+  [{icon:"🖥️",t:"Simulador de máquina",d:"Qb, Qd, baño, dializador, HDF: Kt/V, Na, K, presiones y alarmas en vivo.",fn:b=>tCalc(HD_SIM,b)},
+   {icon:"🧭",t:"Primera prescripción",d:"Paso a paso: peso seco, tiempo, Qb, filtro, baño, heparina, incremental.",fn:b=>tCalc(HD_PRIMERA,b)},
+   {icon:"🧂",t:"Disnatremias y baño",d:"Na post previsto, hipo e hipernatremia, K, HCO₃ y Ca del baño.",fn:b=>tMenu("🧂 Sodio y baño","",
+    [{icon:"🧂",t:"Sodio: predicción y estrategias",fn:c=>tCalc(HD_NA,c)},{icon:"⚡",t:"K, HCO₃ y Ca del baño",fn:c=>tCalc(HD_BANO,c)},
+     {icon:"📖",t:"Lámina: dinámica del sodio",fn:c=>tLamina("Dinámica del sodio",HD_L4,c)}],b)},
+   {icon:"🧮",t:"Cálculos",d:"Kt/V, eKt/V, stdKt/V, nPCR, TAC, Michaels, UF, residual, HDF, recirculación.",fn:b=>tMenu("🧮 Cálculos de HD","",
+    [{icon:"📐",t:"Kt/V, URR, eKt/V, stdKt/V, nPCR, TAC",fn:c=>tCalc(HD_KTV,c)},{icon:"🧽",t:"Depuración del dializador (Michaels)",fn:c=>tCalc(HD_MICH,c)},
+     {icon:"⚖️",t:"Ganancia interdiálisis y tasa de UF",fn:c=>tCalc(HD_IDWG,c)},{icon:"💧",t:"Función renal residual",fn:c=>tCalc(HD_RES,c)},
+     {icon:"🌀",t:"HDF: volumen convectivo y FF",fn:c=>tCalc(HD_HDF,c)},{icon:"🔁",t:"Recirculación del acceso",fn:c=>tCalc(HD_RECI,c)}],b)},
+   {icon:"🩺",t:"Casos",d:"12 casos donde tus decisiones cambian la máquina y al paciente.",fn:b=>tCasos("Casos de hemodiálisis",HD_CASOS,b)},
+   {icon:"📖",t:"Láminas",d:"Contracorriente, Michaels, HDF, sodio, rebote de urea y presiones.",fn:b=>tMenu("📖 Láminas de HD","",
+    [{icon:"🔀",t:"Difusión a contracorriente",fn:c=>tLamina("Difusión a contracorriente",HD_L1,c)},
+     {icon:"📈",t:"KoA y ecuación de Michaels",fn:c=>tLamina("KoA y Michaels",HD_L2,c)},
+     {icon:"🌀",t:"Convección: HDF postdilución",fn:c=>tLamina("HDF postdilución",HD_L3,c)},
+     {icon:"🧂",t:"Dinámica del sodio",fn:c=>tLamina("Dinámica del sodio",HD_L4,c)},
+     {icon:"↩️",t:"Rebote de urea y eKt/V",fn:c=>tLamina("Rebote de urea",HD_L5,c)},
+     {icon:"🩸",t:"Presiones y recirculación",fn:c=>tLamina("Presiones y recirculación",HD_L6,c)}],b)}],back)});
