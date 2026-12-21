@@ -1,0 +1,670 @@
+/* ================= 🫧 TALLER: Diálisis peritoneal =================
+   Herramienta de consulta/guardia (prescribir, PET, peritonitis) y aprendizaje con casos.
+   Fuentes: Comprehensive Clinical Nephrology 7.ª ed., caps. 101 (Bargman & Auguste: principios, PET, tres poros,
+   soluciones, Kt/V) y 102 (Davies & Wilkie: complicaciones, falla de UF, EPS); Rastogi, Lerma & Bargman,
+   Applied Peritoneal Dialysis; Handbook of Dialysis 6.ª ed. (caps. de DP).
+   Guías: ISPD prescripción de alta calidad dirigida a metas (Brown, Perit Dial Int 2020;40:244-253);
+   ISPD peritonitis 2022 (Li, Perit Dial Int 2022;42:110-153, tabla 5 de dosis IP); ISPD infecciones del catéter 2023
+   (Chow, Perit Dial Int 2023;43:201-219); ISPD disfunción de membrana 2021 (Morelle, Perit Dial Int 2021;41:352-372);
+   ISPD acceso peritoneal 2019 (Crabtree, Perit Dial Int 2019;39:414-436); ISPD DP en LRA 2020 (Cullis, Perit Dial Int 2021;41:15-31);
+   ISPD EPS 2017 (posición sobre tiempo en DP y EPS).
+   Fórmulas: V de Watson (Am J Clin Nutr 1980); ASC de DuBois; PET de Twardowski (cortes clásicos a 4 h con 2.5 %);
+   PNA de Bergström (20.1 + 7.5 × UNA). El modelo de UF/cinética es didáctico (calibrado a los valores del cap. 101 y de ISPD 2021:
+   UF a 4 h con 4.25 % ≈ 600 mL en promedio, < 400 mL = UF insuficiente), no una predicción validada.
+   Las pantallas imitan el ESTILO de una cicladora y de bolsas de DPCA con sus colores habituales: sin logotipos ni marcas. */
+
+/* ---------- motor de cálculo ---------- */
+function dpNum(x,d){if(x===null||x===""||x===undefined)return d;const n=+x;return isFinite(n)?n:d}
+// soluciones: gl = g/L de glucosa anhidra (1.5 % de dextrosa monohidratada = 1.36 % de glucosa), mm = mmol/L
+const DP_SOL={g15:{t:"1.5 %",gl:13.6,mm:75.5,c:"#f5d33a",osm:346},g25:{t:"2.5 %",gl:22.7,mm:126,c:"#3cbf5a",osm:396},
+ g425:{t:"4.25 %",gl:38.6,mm:214,c:"#e0393e",osm:485},ico:{t:"ICO 7.5 %",ico:1,c:"#9b59d0",osm:284}};
+const DP_SOLOP=[["g15","1.5 % (amarilla)"],["g25","2.5 % (verde)"],["g425","4.25 % (roja)"],["ico","Icodextrina (morada)"]];
+const DP_TR=[["rapido","Rápido (alto) · D/P 0.88"],["pa","Promedio alto · D/P 0.73"],["pb","Promedio bajo · D/P 0.57"],["lento","Lento (bajo) · D/P 0.42"]];
+const DP_DPV={rapido:.88,pa:.73,pb:.57,lento:.42};
+const DP_MEM=[["normal","Membrana sin disfunción"],["aqp","Baja conductancia osmótica (acuaporinas/fibrosis)"],["linf","Reabsorción de líquido aumentada"]];
+const DP_SEXO=[["H","Hombre"],["M","Mujer"]];
+function dpPac(v){return{dp:DP_DPV[v.tr]||dpNum(v.dp,.65),aq:v.mem==="aqp"?.55:1,reab:v.mem==="linf"?1.7:1,na:dpNum(v.na,138)}}
+// V de Watson (litros)
+function dpWatson(v){const e=dpNum(v.edad,55),h=dpNum(v.talla,168),w=dpNum(v.peso,70);return v.sexo==="M"?-2.097+.1069*h+.2466*w:2.447-.09516*e+.1074*h+.3362*w}
+function dpASC(v){return .007184*Math.pow(Math.max(20,dpNum(v.peso,70)),.425)*Math.pow(Math.max(100,dpNum(v.talla,168)),.725)}
+/* Una permanencia: solución s, volumen V (L), t (min), paciente P. Devuelve UF (mL), volumen drenado, D/P, depuraciones (L), glucosa absorbida (g), Na removido (mmol).
+   D/P creat = 1 − e^(−k·t), k fijado por el D/P a 4 h; urea difunde ≈2.2× más rápido; D/D0 glucosa = e^(−kg·t) con D/D0(4 h) ligado al D/P;
+   UF = a·[glucosa]·(1 − e^(−kg·t))/kg − R·t (gradiente que se disipa menos reabsorción); icodextrina: UF casi lineal y sostenida (coloide). */
+function dpDwell(s,V,t,P){const S=DP_SOL[s]||DP_SOL.g15,dp=P.dp,fv=Math.pow(2/V,.3),k0=-Math.log(1-Math.min(.97,dp))/240*fv;
+ const dpc=1-Math.exp(-k0*t),dpu=1-Math.exp(-2.2*k0*t);
+ const R=.72*(dp/.65)*Math.sqrt(V/2)*(P.reab||1);let uf,dd=1,glu=0,ico=0,sv=0;
+ if(S.ico){const tt=Math.min(t,1000);uf=((.95+.6*(dp-.65))*tt-.0004*tt*tt)*Math.pow(V/2,.7)-((P.reab||1)-1)*R*t*.6-(t>1000?R*(t-1000):0);ico=75*V*.4*(1-Math.exp(-t/600))}
+ else{const dd4=tCl(.38-.75*(dp-.65),.1,.65),kg=-Math.log(dd4)/240*fv,a=.02346*Math.pow(V/2,.7)*(P.aq||1);
+  uf=a*S.mm*(1-Math.exp(-kg*t))/kg-R*t;dd=Math.exp(-kg*t);sv=9*(S.mm/214)*((P.aq||1)<1?.3:1)}
+ uf=Math.max(uf,-V*600);const Vo=V+uf/1000;
+ if(!S.ico)glu=Math.max(0,S.gl*V-S.gl*dd*Vo);
+ const kn=.5*k0,tm=t/60,dna=132+(P.na-132)*(1-Math.exp(-kn*t))-sv*tm*Math.exp(1-tm);
+ return{uf,Vo,dpc,dpu,dd:S.ico?null:dd,urea:Vo*dpu,cr:Vo*dpc,glu,ico,na:Vo*dna-V*132,dna}}
+/* Simulación de un día completo: DPCA (bolsas) o DPA (cicladora) */
+function dpSim(v){const P=dpPac(v),dw=[],mod=v.mod||"dpca";let tc=0,vol=0,bolsas=0;
+ if(mod==="dpca"){const n=tCl(Math.round(dpNum(v.n,3)),0,5),V=tCl(dpNum(v.vol,2),.5,3.5),Vn=tCl(dpNum(v.voln,2),.5,3.5),noc=v.noc||"g25";
+  const tn=noc==="no"?9:tCl(dpNum(v.tnoc,9),4,14),dia=noc==="no"?15:24-tn,h4=tCl(Math.round(dpNum(v.n425,0)),0,n);
+  for(let i=0;i<n;i++){const s=(i>=n-h4)?"g425":(v.sold||"g15");dw.push({sol:s,V,t:dia*60/n,f:"día",d:dpDwell(s,V,dia*60/n,P)})}
+  if(noc!=="no")dw.push({sol:noc,V:Vn,t:tn*60,f:"noche",d:dpDwell(noc,Vn,tn*60,P)});
+  vol=n*V+(noc!=="no"?Vn:0);bolsas=dw.length}
+ else{const n=tCl(Math.round(dpNum(v.cic,5)),1,20),tot=tCl(dpNum(v.vtot,10),1,30),tid=tCl(dpNum(v.tidal,100),50,100)/100,perm=tCl(dpNum(v.perm,90),10,600);
+  const Vf=Math.min(3.5,tot/(1+(n-1)*tid)),ult=v.ult||"no",Vu=tCl(dpNum(v.vult,2),.5,3.5),sola=v.sola||"g15";
+  if(ult!=="no")tc+=Vu*1000/120;                                    // drenaje inicial del día húmedo anterior
+  for(let i=0;i<n;i++){const last=i===n-1,fillV=i&&tid<1?tid*Vf:Vf,d=dpDwell(sola,Vf,perm,P);tc+=fillV*1000/200+perm;
+   const drV=Math.max(.05,(last||tid>=1?Vf:tid*Vf)+d.uf/1000);tc+=drV*1000/120;
+   let e=Object.assign({},d);if(!last&&tid<1){const fx=drV/d.Vo;e.urea=drV*Math.min(1,d.dpu+(1-d.dpu)*(1-tid)*.4);e.cr=drV*Math.min(1,d.dpc+(1-d.dpc)*(1-tid)*.4);e.na=d.na*fx}
+   dw.push({sol:sola,V:Vf,t:perm,f:"ciclo "+(i+1),d:e})}
+  if(ult!=="no"){tc+=Vu*1000/200;const td=Math.max(60,1440-tc);dw.push({sol:ult,V:Vu,t:td,f:"día húmedo",d:dpDwell(ult,Vu,td,P)})}
+  vol=tot+(ult!=="no"?Vu:0);bolsas=Math.ceil(tot/5)+(ult!=="no"?1:0)}
+ const S=k=>dw.reduce((a,x)=>a+(x.d[k]||0),0);
+ const uf=S("uf"),urea=S("urea"),cr=S("cr"),glu=S("glu"),ico=S("ico"),na=S("na");
+ const Vw=Math.max(15,dpWatson(v)),bsa=dpASC(v),kru=Math.max(0,dpNum(v.kru,0)),krcr=Math.max(0,dpNum(v.krcr,kru*1.6)),diu=Math.max(0,dpNum(v.diu,0));
+ const ktvP=urea*7/Vw,ktvR=kru*1.44*7/Vw,crclP=cr*7*1.73/bsa,crclR=(kru+krcr)/2*1.44*7*1.73/bsa;
+ const n425=dw.filter(x=>x.sol==="g425").length;
+ return{mod,dw,P,tc,vol,bolsas,uf,urea,cr,glu,ico,na,kcal:glu*3.75,sal:na*.0585,Vw,bsa,kru,diu,ktvP,ktvR,ktv:ktvP+ktvR,crclP,crclR,crcl:crclP+crclR,n425,liq:uf+diu}}
+const dpNivKtv=k=>k>=1.7?"ok":k>=1.5?"warn":"bad";
+const dpNivGlu=g=>g>=200?"bad":g>=130?"warn":"ok";
+const dpH=m=>Math.floor(m/60)+":"+String(Math.round(m%60)).padStart(2,"0");
+const dpSig=x=>(x>=0?"+":"")+tN(x,0);
+
+/* ---------- dibujo (coordenadas lógicas 160×96; la lámina ya escala ×2, la pantalla usa dpEsc) ---------- */
+function dpEsc(x){x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false}
+function dpR(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X,Y,W,H)}
+function dpT(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||4.5)+"px monospace";x.textBaseline="top";x.fillText(s,X,Y)}
+function dpL(x,pts,c,w){x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()}
+// bolsa de DPCA: cuerpo transparente, franja de color de la concentración y puerto
+function dpBolsa(x,X,Y,s,lleno,et){const S=DP_SOL[s]||DP_SOL.g15;lleno=lleno==null?1:lleno;
+ dpR(x,X,Y,12,17,"#cfd9e2");dpR(x,X+1,Y+1,10,15,"#eef4f8");dpR(x,X+1,Y+1+15*(1-lleno),10,15*lleno,S.ico?"#e9dcf5":"#e3f0f7");
+ dpR(x,X+1,Y+3,10,4,S.c);dpR(x,X+5,Y+17,2,3,"#9aa3ad");if(et!==false)dpT(x,S.ico?"ICO":S.t.replace(" %",""),X+1,Y+8,"#1c1f2b",4)}
+// bolsa de drenaje: amarilla clara o turbia
+function dpDren(x,X,Y,niv,turbio){dpR(x,X,Y,13,11,"#cfd9e2");dpR(x,X+1,Y+1,11,9,"#f4f4f4");dpR(x,X+1,Y+1+9*(1-niv),11,9*niv,turbio?"#d9cfa6":"#f6eeb0");
+ if(turbio)for(let i=0;i<5;i++)dpR(x,X+2+(i*3)%9,Y+4+(i*5)%5,1,1,"#a89a6a")}
+// paciente: abdomen con nivel de líquido, edema, hidrotórax, catéter
+function dpPersona(x,X,Y,o){o=o||{};const piel="#e5b48f",ropa="#2f7de1";
+ dpR(x,X+7,Y,8,8,piel);dpR(x,X+7,Y,8,2,"#3a2a1c");dpR(x,X+9,Y+3,1,1,"#1c1f2b");dpR(x,X+12,Y+3,1,1,"#1c1f2b");
+ dpR(x,X+3,Y+9,16,19,ropa);dpR(x,X+1,Y+10,3,13,piel);dpR(x,X+18,Y+10,3,13,piel);
+ // pulmones (si hidrotórax, derrame derecho blanco)
+ dpR(x,X+5,Y+10,5,7,"#2a5b9e");dpR(x,X+12,Y+10,5,7,"#2a5b9e");if(o.hidro)dpR(x,X+5,Y+13,5,4,"#e8f4ff");
+ // abdomen con dializado
+ const ab=o.abd==null?.5:o.abd,ex=o.hernia?2:0;dpR(x,X+4,Y+18,14,10,"#1d3550");dpR(x,X+5,Y+19+8*(1-ab),12,8*ab,o.turbio?"#cdbf86":"#7fd3f0");
+ if(o.hernia){dpR(x,X+15,Y+26,4+ex,4,"#e5b48f");dpR(x,X+16,Y+27,3,2,"#7fd3f0")}
+ if(o.cat!==false){dpR(x,X+16,Y+23,4,1,"#f4f4f4");dpR(x,X+19,Y+22,1,3,o.orificio?"#ff5d5d":"#f4f4f4")}
+ // piernas (edema = más gruesas)
+ const e=tCl(o.edema||0,0,3);dpR(x,X+5-e/2,Y+28,4+e,10,"#22344d");dpR(x,X+13-e/2,Y+28,4+e,10,"#22344d");
+ if(e)dpR(x,X+5-e/2,Y+34,4+e,4,piel),dpR(x,X+13-e/2,Y+34,4+e,4,piel)}
+// cicladora "estilo" de DPA (sin marca): cuerpo bajo, placa calefactora arriba, pantalla y casete
+function dpCicladora(x,X,Y,l1,l2,s,t){dpR(x,X,Y+7,46,22,"#d9dee4");dpR(x,X,Y+27,46,3,"#9aa3ad");dpR(x,X+2,Y+2,42,5,"#b9c1ca");
+ dpBolsa(x,X+14,Y-12,s,.8,false);dpR(x,X+12,Y+1,16,2,"#e0e5ea");
+ dpR(x,X+3,Y+10,24,13,"#0b2a3a");dpR(x,X+4,Y+11,22,11,"#0f3d52");dpT(x,l1,X+5,Y+12,"#9fe8ff",3.6);dpT(x,l2,X+5,Y+17,"#d8f3ff",3.6);
+ const on=Math.floor((t||0)/500)%2;dpR(x,X+31,Y+11,4,4,"#1d6a3a");dpR(x,X+37,Y+11,4,4,on?"#4fd18b":"#1d6a3a");dpR(x,X+31,Y+18,10,5,"#7a8796");dpR(x,X+32,Y+19,8,3,"#c7d0d9")}
+
+/* Pantalla del simulador: bolsas o cicladora + paciente + línea de 24 h con UF por permanencia + HUD */
+function dpPantalla(x,v,t){const R=dpSim(v);t=t||0;dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);
+ dpR(x,0,0,160,8,"#0b2338");
+ const tit=R.mod==="dpca"?"DPCA · "+R.dw.length+" recambios · "+tN(R.vol,1)+" L":"DPA · "+R.dw.filter(d=>d.f.startsWith("ciclo")).length+" ciclos · "+dpH(R.tc)+" h";
+ dpT(x,tit,3,1.6,"#9fe8ff",4.5);dpT(x,"UF "+dpSig(R.uf)+" mL",120,1.6,R.uf<0?TPAL.bad:R.uf<400?TPAL.warn:TPAL.ok,4.5);
+ const n=Math.max(1,R.dw.length),per=2600,k=Math.floor(t/per)%n,fr=(t%per)/per,act=R.dw[k]||R.dw[0];
+ const fase=fr<.25?"LLENADO":fr<.75?"PERMANENCIA":"DRENAJE",abd=fr<.25?fr/.25:fr<.75?1:1-(fr-.75)/.25;
+ if(R.mod==="dpca"){
+  R.dw.slice(0,6).forEach((d,i)=>{const X=4+i*15,a=i===k;dpBolsa(x,X,12+(a?0:3),d.sol,a&&fr<.25?1-fr/.25:i<k?0:1);if(a)dpR(x,X,32,12,1,"#9fe8ff");dpT(x,d.f==="noche"?"noche":"día",X,35,a?"#9fe8ff":TPAL.dim,3.6)});
+  dpDren(x,96,40,fr>.75?(fr-.75)/.25:0,v.turbio);dpT(x,"drenaje",93,52,TPAL.dim,3.6);
+  if(act){const X=4+k*15+6;dpL(x,[[X,32],[X,44],[118,44],[118,36]],fr<.25?"#9fe8ff":"#4a5664",1);dpL(x,[[118,40],[102,40]],fr>.75?"#f6eeb0":"#4a5664",1)}
+ }else{const cic=R.dw.filter(d=>d.f.startsWith("ciclo")).length,l1=act?(act.f.startsWith("ciclo")?"CICLO "+(k+1)+"/"+cic:"DÍA HÚMEDO"):"",l2={LLENADO:"LLENA",PERMANENCIA:"PERM",DRENAJE:"DRENA"}[fase]+" "+tN(act?act.V*1000*(fase==="DRENAJE"?1:abd):0,0);
+  dpCicladora(x,6,22,l1,l2,v.sola||"g15",t);
+  for(let i=0;i<Math.min(3,R.bolsas);i++)dpBolsa(x,56+i*13,14,i<Math.ceil(R.bolsas)-(v.ult&&v.ult!=="no"?1:0)?(v.sola||"g15"):v.ult,1);
+  if(v.ult&&v.ult!=="no")dpBolsa(x,56+Math.min(3,R.bolsas-1)*13,14,v.ult,1);
+  dpL(x,[[52,40],[118,40],[118,36]],fase==="LLENADO"?"#9fe8ff":"#4a5664",1);dpL(x,[[30,52],[30,56],[96,56]],fase==="DRENAJE"?"#f6eeb0":"#4a5664",1);
+  dpDren(x,96,50,fase==="DRENAJE"?1-abd:0,v.turbio)}
+ dpPersona(x,128,12,{abd,edema:v.edema||0,turbio:v.turbio});dpT(x,fase,122,52,"#d8f3ff",3.6);
+ // línea de 24 h: ancho proporcional al tiempo, barra de UF hacia arriba (+) o abajo (−)
+ dpR(x,2,59,156,26,"#0a1a2c");dpT(x,"24 h · UF por permanencia",4,59.5,TPAL.dim,3.6);const y0=74;dpL(x,[[4,y0],[156,y0]],"#2b4a6b",.5);
+ const tot=R.dw.reduce((a,d)=>a+d.t,0)||1;let X=4;R.dw.forEach((d,i)=>{const w=Math.max(2,152*d.t/(Math.max(1440,tot))),S=DP_SOL[d.sol],h=tCl(d.d.uf/40,-10,10);
+  dpR(x,X,y0+.5,w-.5,2,S.c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);if(i===k)dpR(x,X,y0+3,w-.5,.6,"#ffffff");X+=w});
+ dpR(x,0,87,160,9,"#0b2338");
+ dpT(x,"Kt/V "+tN(R.ktv,2),2,89,R.ktv>=1.7?TPAL.ok:TPAL.warn,4.3);dpT(x,"Glu "+tN(R.glu,0)+" g",42,89,R.glu>=130?TPAL.warn:"#9fe8ff",4.3);
+ dpT(x,"Na "+tN(R.na,0)+" mmol",82,89,R.na<70?TPAL.warn:"#9fe8ff",4.3);dpT(x,(R.mod==="dpa"?"⏱"+dpH(R.tc):R.dw.length+" bolsas"),128,89,"#9fe8ff",4.3);
+ x.setTransform(1,0,0,1,0,0)}
+
+/* ---------- 1. SIMULADORES (DPCA con bolsas · DPA con cicladora) ---------- */
+const DP_PACF=[{k:"sexo",lab:"Sexo",v:"H",opts:DP_SEXO},{k:"edad",lab:"Edad",u:"años",v:55,step:1},{k:"talla",lab:"Talla",u:"cm",v:168,step:1},{k:"peso",lab:"Peso seco",u:"kg",v:70,step:1},
+ {k:"tr",lab:"Transporte (PET)",v:"pa",opts:DP_TR},{k:"mem",lab:"Membrana",v:"normal",opts:DP_MEM},
+ {k:"diu",lab:"Diuresis",u:"mL/día",v:800,step:100},{k:"kru",lab:"Kru renal (urea)",u:"mL/min",v:2,step:.5},{k:"krcr",lab:"ClCr renal",u:"mL/min",v:3.5,step:.5},{k:"na",lab:"Na plasmático",u:"mmol/L",v:138,step:1}];
+function dpSalida(R){const o=[];
+ if(R.mod==="dpa")o.push({lab:"Tiempo total en la cicladora",val:dpH(R.tc),u:"h",nivel:R.tc>630?"warn":"ok",nota:"Llenado ≈200 mL/min y drenaje ≈120 mL/min estimados; día húmedo: "+dpH(Math.max(0,1440-R.tc))+" h."});
+ o.push({lab:"UF peritoneal estimada",val:dpSig(R.uf),u:"mL/día",nivel:R.uf<0?"bad":R.liq<1000?"warn":"ok",nota:R.dw.map(d=>DP_SOL[d.sol].t+" "+dpH(d.t)+"h: "+dpSig(d.d.uf)).join(" · ")});
+ o.push({lab:"Líquido total removido (UF + orina)",val:R.liq,u:"mL/día",d:0,nivel:R.liq<750?"bad":R.liq<1000?"warn":"ok",nota:"Compáralo con la ingesta y el peso: la meta es euvolemia, no un número."});
+ o.push({lab:"Kt/V urea semanal",val:tN(R.ktv,2)+" (perit. "+tN(R.ktvP,2)+" + renal "+tN(R.ktvR,2)+")",nivel:dpNivKtv(R.ktv),nota:"ISPD 2020: 1.7 ya no es meta rígida. Si hay síntomas urémicos, sobrecarga o desnutrición, sube la dosis."});
+ o.push({lab:"Depuración de creatinina semanal",val:R.crcl,u:"L/1.73 m²",d:0,nivel:R.crcl>=45?"ok":"warn",nota:"Peritoneal "+tN(R.crclP,0)+" + renal "+tN(R.crclR,0)+" (promedio urea-creatinina). Referencia histórica, no meta."});
+ o.push({lab:"Glucosa absorbida",val:tN(R.glu,0)+" g ≈ "+tN(R.kcal,0)+" kcal",u:"/día",nivel:dpNivGlu(R.glu),nota:(R.ico?"Icodextrina absorbida ≈ "+tN(R.ico,0)+" g (pasa a maltosa). ":"")+(R.n425?R.n425+" bolsa(s) de 4.25 %: dañan membrana; busca alternativas.":"Rango habitual 80–200 g/día (CCN cap. 102).")});
+ o.push({lab:"Sodio removido (peritoneal)",val:tN(R.na,0)+" mmol ≈ "+tN(R.sal,1)+" g de sal",u:"/día",nivel:R.na<0?"bad":R.na<70&&R.diu<500?"warn":"ok",nota:"Ciclos cortos remueven poco sodio por el cribado; la icodextrina remueve más por mL de UF."});
+ o.push({lab:"Volumen de solución",val:tN(R.vol,1)+" L · "+R.bolsas+" bolsa(s)",nivel:"ok",nota:"V de Watson "+tN(R.Vw,1)+" L · ASC "+tN(R.bsa,2)+" m²."});
+ return o}
+const DP_FORM='<b>D/P creat(t)</b> = 1 − e<sup>−k·t</sup>, k fijado por el D/P a 4 h; urea ≈2.2× más rápida.<br><b>UF</b> = a·[glucosa]·(1 − e<sup>−kg·t</sup>)/kg − R·t (gradiente que se disipa − reabsorción).<br>'+
+ '<b>Kt/V semanal</b> = 7 × (Σ volumen drenado × D/P urea + Kru × 1.44) / V. <b>V (Watson)</b> hombre = 2.447 − 0.09516·edad + 0.1074·talla + 0.3362·peso; mujer = −2.097 + 0.1069·talla + 0.2466·peso.<br>'+
+ '<b>ClCr semanal</b> = 7 × [Σ drenado × D/P creat + (Kru + ClCr renal)/2 × 1.44] × 1.73/ASC (DuBois).<br><b>Glucosa absorbida</b> = G<sub>0</sub>·V<sub>in</sub> − G<sub>0</sub>·D/D<sub>0</sub>·V<sub>out</sub> (glucosa anhidra: 1.5 % = 13.6 g/L), × 3.75 kcal/g.<br>'+
+ '<b>Na removido</b> = V<sub>out</sub>·Na<sub>D</sub>(t) − V<sub>in</sub>·132; Na<sub>D</sub> cae por cribado (acuaporinas) y sube por difusión.<br><small>Modelo didáctico calibrado a CCN 7.ª ed. y ISPD 2021; confirma con mediciones reales (24 h, PET).</small>';
+const DP_SIMA={id:"dp_sima",titulo:"Bolsas de DPCA",
+ intro:'Arma la DPCA y mira la UF de cada recambio en la línea de 24 h. Colores habituales: <b>amarilla 1.5 %</b>, <b>verde 2.5 %</b>, <b>roja 4.25 %</b>, <b>morada icodextrina</b>. Sin marcas.',
+ campos:[{k:"n",lab:"Recambios de día",v:3,step:1},{k:"sold",lab:"Bolsa de día",v:"g15",opts:DP_SOLOP.slice(0,3)},{k:"n425",lab:"De ellos, con 4.25 %",v:0,step:1},{k:"vol",lab:"Volumen de día",u:"L",v:2,step:.25},
+  {k:"noc",lab:"Recambio nocturno",v:"g25",opts:DP_SOLOP.concat([["no","Sin recambio (noche seca)"]])},{k:"voln",lab:"Volumen nocturno",u:"L",v:2,step:.25},{k:"tnoc",lab:"Permanencia nocturna",u:"h",v:9,step:.5}].concat(DP_PACF),
+ pantalla:(x,v)=>dpPantalla(x,Object.assign({mod:"dpca"},v),Date.now()),anima:(x,v,t)=>dpPantalla(x,Object.assign({mod:"dpca"},v),t),
+ calc:v=>dpSalida(dpSim(Object.assign({mod:"dpca"},v))),formula:DP_FORM,
+ ref:"CCN 7.ª ed. caps. 101-102 · ISPD prescripción 2020 (Brown, PDI 2020;40:244) · ISPD membrana 2021 (Morelle, PDI 2021;41:352)"};
+const DP_SIMB={id:"dp_simb",titulo:"Cicladora (DPA)",
+ intro:'Programa la cicladora: volumen total, ciclos, permanencia, tidal y último llenado. Mira el tiempo de máquina y cuánto sodio se pierde con ciclos cortos. Pantalla de estilo genérico.',
+ campos:[{k:"vtot",lab:"Volumen total nocturno",u:"L",v:10,step:.5},{k:"cic",lab:"Ciclos",v:5,step:1},{k:"perm",lab:"Permanencia por ciclo",u:"min",v:90,step:5},{k:"tidal",lab:"Tidal (100 = sin tidal)",u:"%",v:100,step:5},
+  {k:"sola",lab:"Bolsa nocturna",v:"g15",opts:DP_SOLOP.slice(0,3)},{k:"ult",lab:"Último llenado",v:"ico",opts:[["no","Día seco"]].concat(DP_SOLOP)},{k:"vult",lab:"Volumen del día húmedo",u:"L",v:2,step:.25}].concat(DP_PACF),
+ pantalla:(x,v)=>dpPantalla(x,Object.assign({mod:"dpa"},v),Date.now()),anima:(x,v,t)=>dpPantalla(x,Object.assign({mod:"dpa"},v),t),
+ calc:v=>{const R=dpSim(Object.assign({mod:"dpa"},v)),o=dpSalida(R),c=R.dw.find(d=>d.f==="ciclo 1");
+  if(c)o.splice(1,0,{lab:"Llenado por ciclo",val:c.V*1000,u:"mL",d:0,nivel:c.V>3?"warn":"ok",nota:(dpNum(v.tidal,100)<100?"Tidal: drena "+tN(dpNum(v.tidal,100),0)+" % por ciclo; útil para dolor o alarmas de drenaje, no para depurar más. ":"")+"En decúbito se tolera más volumen."});
+  if(dpNum(v.perm,90)<60)o.push({lab:"Ojo con los ciclos cortos",val:"< 60 min",nivel:"warn",nota:"Más tiempo de llenado/drenaje, más costo y menos sodio removido (cribado)."});
+  return o},formula:DP_FORM,
+ ref:"CCN 7.ª ed. cap. 101 (DPA, tidal) · ISPD prescripción 2020 · ISPD membrana 2021"};
+
+/* ---------- 2. PET ---------- */
+function dpCat(d){return d>=.82?["Rápido (alto)","rapido"]:d>=.65?["Promedio alto","pa"]:d>=.50?["Promedio bajo","pb"]:["Lento (bajo)","lento"]}
+function dpCatG(g){return g<=.25?"rápido":g<=.38?"promedio alto":g<.49?"promedio bajo":"lento"}
+const DP_PETB=[1,.81,.65,.50,.34],DP_PETG=[.12,.26,.38,.49,.61],DP_PETC=["#5a2330","#5a4a23","#235a3a","#23405a"];
+function dpPetDib(x,v,res,t){dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);const mini=v.prueba==="mini",T=mini?1:4;
+ const R0=dpPetCalc(v),gx=(X0,h)=>X0+h/4*64,gy=(Y0,val)=>Y0+60-val*58;
+ [[8,"D/P creatinina"],[86,"D/D0 glucosa"]].forEach(([X0,tit],p)=>{dpR(x,X0,12,66,62,"#0a1a2c");dpT(x,tit,X0,4,"#9fe8ff",4.5);
+  const B=p?DP_PETG:DP_PETB;for(let b=0;b<4;b++){x.fillStyle=DP_PETC[p?b:b];x.beginPath();
+   for(let h=0;h<=4.01;h+=.25){const f=p?Math.pow(B[b],h/4):1-Math.pow(1-Math.min(.999,B[b]),h/4);x.lineTo(gx(X0,h),gy(12,f))}
+   for(let h=4;h>=-.01;h-=.25){const f=p?Math.pow(B[b+1],h/4):1-Math.pow(1-B[b+1],h/4);x.lineTo(gx(X0,h),gy(12,f))}x.fill()}
+  for(let h=0;h<=4;h++){dpT(x,h+"",gx(X0,h)-1,75,TPAL.dim,3.6)}dpT(x,"h",X0+62,80,TPAL.dim,3.6);
+  const lab=p?["rápido","p. alto","p. bajo","lento"].reverse():["rápido","p. alto","p. bajo","lento"];
+  const ys=p?[37,44,51,58]:[17,27,36,45];lab.forEach((s,i)=>dpT(x,s,X0+44,ys[i],"#d8f3ff",3.4))});
+ // punto del paciente (si es mini-PET, se dibuja en 1 h)
+ const blink=Math.floor((t||0)/400)%2;
+ if(isFinite(R0.dpc)){const X=gx(8,T),Y=gy(12,tCl(R0.dpc,0,1.05));dpR(x,X-1.5,Y-1.5,3,3,blink?"#ffffff":TPAL.amar);
+  const k=-Math.log(Math.max(.01,1-Math.min(.99,R0.dpc)))/T;x.strokeStyle="#ffffff";x.lineWidth=.6;x.beginPath();for(let h=0;h<=T;h+=.2)x.lineTo(gx(8,h),gy(12,1-Math.exp(-k*h)));x.stroke()}
+ if(isFinite(R0.dd)){const X=gx(86,T),Y=gy(12,tCl(R0.dd,0,1));dpR(x,X-1.5,Y-1.5,3,3,blink?"#ffffff":TPAL.amar);
+  const k=-Math.log(Math.max(.01,R0.dd))/T;x.strokeStyle="#ffffff";x.lineWidth=.6;x.beginPath();for(let h=0;h<=T;h+=.2)x.lineTo(gx(86,h),gy(12,Math.exp(-k*h)));x.stroke()}
+ dpR(x,0,86,160,10,"#0b2338");
+ dpT(x,(mini?"mini-PET 1 h":"PET "+(v.prueba==="pet425"?"4.25 %":"2.5 %"))+" · UF "+dpSig(R0.uf)+" mL"+(R0.dip!=null?" · dip Na "+tN(R0.dip,1):""),3,88,R0.ufbaja||(R0.dip!=null&&R0.dip<=5)?TPAL.warn:"#9fe8ff",4.3);
+ x.setTransform(1,0,0,1,0,0)}
+function dpPetCalc(v){const f=v.metodo==="jaffe"?dpNum(v.fac,.000531):0;
+ const dcr=dpNum(v.dcr,6.5)-f*dpNum(v.dglu,1100),pcr=Math.max(.1,dpNum(v.pcr,9)),dpc=dcr/pcr;
+ const g0=Math.max(1,dpNum(v.g0,2200)),dd=dpNum(v.dglu,1100)/g0,uf=dpNum(v.dren,2300)-dpNum(v.inf,2000);
+ const hiper=v.prueba!=="pet25",ufbaja=v.prueba==="mini"?null:(hiper?uf<400:uf<100);
+ const dip=hiper&&v.na0!==""&&v.na0!=null&&v.na60!=null&&v.na60!==""?dpNum(v.na0,132)-dpNum(v.na60,126):null;
+ const pna=Math.max(100,dpNum(v.pna,138));let fwt=null;
+ if(v.prueba==="mini"){const naRem=dpNum(v.dren,2300)/1000*dpNum(v.na60,126)-dpNum(v.inf,2000)/1000*dpNum(v.na0,132),ufsp=naRem/pna*1000;fwt=uf-ufsp}
+ return{dcr,dpc,dd,uf,hiper,ufbaja,dip,fwt,pna}}
+const DP_PET={id:"dp_pet",titulo:"PET y cribado de sodio",
+ intro:'PET a 4 h (Twardowski): D/P creatinina y D/D0 glucosa. Con <b>4.25 %</b> agrega UF y <b>dip de sodio a 1 h</b> (ISPD 2021). Hazlo ≥4–6 semanas tras el catéter y lejos de una peritonitis.',
+ campos:[{k:"prueba",lab:"Prueba",v:"pet425",opts:[["pet25","PET clásico 2.5 % (4 h)"],["pet425","PET modificado 4.25 % (4 h + Na 1 h)"],["mini","Mini-PET 4.25 % (1 h)"]]},
+  {k:"dcr",lab:"Creatinina del dializado (final)",u:"mg/dL",v:6.5,step:.1},{k:"pcr",lab:"Creatinina plasmática",u:"mg/dL",v:9,step:.1},
+  {k:"g0",lab:"Glucosa dializado 0 h",u:"mg/dL",v:3600,step:50},{k:"dglu",lab:"Glucosa dializado final",u:"mg/dL",v:1300,step:50},
+  {k:"metodo",lab:"Método de creatinina",v:"enz",opts:[["enz","Enzimático (sin corrección)"],["jaffe","Jaffé (corrige por glucosa)"]]},{k:"fac",lab:"Factor de corrección del laboratorio",u:"mg/dL por mg/dL",v:.000531,step:.00001},
+  {k:"inf",lab:"Volumen infundido",u:"mL",v:2000,step:50},{k:"dren",lab:"Volumen drenado",u:"mL",v:2450,step:10},
+  {k:"na0",lab:"Na dializado 0 min",u:"mmol/L",v:132,step:.5},{k:"na60",lab:"Na dializado 60 min",u:"mmol/L",v:125,step:.5},{k:"pna",lab:"Na plasmático",u:"mmol/L",v:138,step:1}],
+ pantalla:(x,v)=>dpPetDib(x,v,null,Date.now()),anima:(x,v,t)=>dpPetDib(x,v,null,t),
+ calc:v=>{const R=dpPetCalc(v),o=[],mini=v.prueba==="mini";
+  if(v.metodo==="jaffe")o.push({lab:"Creatinina del dializado corregida",val:R.dcr,u:"mg/dL",d:2,nivel:"ok",nota:"Cr − factor × glucosa. El factor es de cada laboratorio; con método enzimático no se corrige."});
+  const c=dpCat(R.dpc);
+  o.push({lab:mini?"D/P creatinina a 1 h":"D/P creatinina a 4 h",val:R.dpc,d:2,nivel:mini?"ok":c[1]==="rapido"?"bad":c[1]==="lento"?"warn":"ok",
+   nota:mini?"El mini-PET no usa los cortes de 4 h: sirve para agua libre y sodio.":"Categoría: "+c[0]+". Cortes: ≥0.82 rápido · 0.65–0.81 promedio alto · 0.50–0.64 promedio bajo · <0.50 lento."});
+  if(!mini)o.push({lab:"D/D0 glucosa a 4 h",val:R.dd,d:2,nivel:"ok",nota:"Sugiere transporte "+dpCatG(R.dd)+(v.prueba==="pet425"?". Con 4.25 % el D/D0 no usa los mismos cortes; manda el D/P creatinina.":". Si discrepa del D/P creatinina, repite o revisa la muestra.")});
+  o.push({lab:"UF neta",val:dpSig(R.uf),u:"mL",nivel:R.ufbaja?"bad":"ok",nota:mini?"UF a 60 min.":v.prueba==="pet425"?"< 400 mL con 4.25 % = capacidad de UF baja (ISPD 2021, 1B).":"< 100 mL con 2.5 % sugiere UF baja; confirma con 4.25 %."});
+  if(R.dip!=null)o.push({lab:"Dip de sodio a 1 h",val:R.dip,u:"mmol/L",d:1,nivel:R.dip<=5?"bad":"ok",nota:"≤ 5 mmol/L (o cribado ≤ 0.03) = baja conductancia osmótica: acuaporinas o fibrosis (ISPD 2021, 2B). Cribado ΔD/P Na = "+tN(R.dip/R.pna,3)+"."});
+  if(R.fwt!=null)o.push({lab:"Transporte de agua libre (1 h)",val:R.fwt,u:"mL",d:0,nivel:R.uf>0&&R.fwt/R.uf<.3?"warn":"ok",nota:"UF − UF por poros pequeños (Na removido / Na plasmático). "+(R.uf>0?tN(100*R.fwt/R.uf,0)+" % de la UF. ":"")+"Dato complementario, no rutinario (ISPD 2021)."});
+  // interpretación de falla de UF
+  if(R.ufbaja){let t;const cat=c[1];
+   if(cat==="rapido")t="Tipo 1 (transporte rápido): el gradiente se disipa pronto. Ciclos cortos/DPA e icodextrina en la permanencia larga.";
+   else if(R.dip!=null&&R.dip<=5)t="Tipo 4 / baja conductancia osmótica: acuaporinas o fibrosis. Si es adquirida tras años, habla de EPS y planea HD o trasplante.";
+   else if(cat==="lento")t="Tipo 2 (área efectiva baja): adherencias, peritonitis previas o EPS. Poca UF y poca depuración: piensa en transferir.";
+   else t="Tipo 3: transporte y cribado normales. Busca reabsorción alta, fuga, catéter mal colocado o estreñimiento antes de culpar a la membrana.";
+   o.push({lab:"Interpretación de la falla de UF",val:"UF insuficiente",nivel:"bad",nota:t})}
+  else if(!mini)o.push({lab:"Capacidad de UF",val:"Conservada",nivel:"ok",nota:"Si clínicamente no ultrafiltra, revisa apego, sodio de la dieta, fugas y catéter."});
+  return o},
+ formula:'<b>D/P creat</b> = creatinina del dializado / plasmática (Jaffé: Cr<sub>D</sub> − factor × glucosa<sub>D</sub>). <b>D/D0</b> = glucosa final / glucosa a 0 h.<br>'+
+  '<b>UF</b> = drenado − infundido. <b>Dip de Na</b> = Na<sub>D</sub>(0) − Na<sub>D</sub>(60 min) con 4.25 %. <b>Agua libre</b> = UF − [V<sub>out</sub>·Na<sub>60</sub> − V<sub>in</sub>·Na<sub>0</sub>]/Na<sub>P</sub>.<br>'+
+  'Clasificación clásica de falla de UF: 1 transporte rápido · 2 área baja · 3 reabsorción alta · 4 acuaporinas. ISPD 2021 la reemplaza por una taxonomía fisiopatológica: PSTR rápido, baja conductancia osmótica y reabsorción/causas mecánicas.',
+ ref:"Twardowski (PET) · CCN 7.ª ed. caps. 101-102 · ISPD membrana 2021 (Morelle, PDI 2021;41:352-372)"};
+
+/* ---------- 3. Kt/V y depuración medidas (recolección de 24 h) ---------- */
+const DP_KTV={id:"dp_ktv",titulo:"Kt/V y ClCr medidos (24 h)",
+ intro:'Con la recolección de 24 h de dializado y orina. Escribe urea en mg/dL (si tu laboratorio da BUN, elige BUN). <b>ISPD 2020</b>: guía, no meta; decide con síntomas, volumen y nutrición.',
+ campos:[{k:"sexo",lab:"Sexo",v:"H",opts:DP_SEXO},{k:"edad",lab:"Edad",u:"años",v:55,step:1},{k:"talla",lab:"Talla",u:"cm",v:168,step:1},{k:"peso",lab:"Peso",u:"kg",v:70,step:.5},
+  {k:"un",lab:"Unidad de nitrógeno",v:"urea",opts:[["urea","Urea (mg/dL)"],["bun","BUN (mg/dL)"]]},
+  {k:"vd",lab:"Dializado drenado 24 h",u:"L",v:8.6,step:.1},{k:"du",lab:"Urea/BUN en dializado",u:"mg/dL",v:95,step:1},{k:"dc",lab:"Creatinina en dializado",u:"mg/dL",v:6.2,step:.1},
+  {k:"pu",lab:"Urea/BUN plasmática",u:"mg/dL",v:110,step:1},{k:"pc",lab:"Creatinina plasmática",u:"mg/dL",v:9,step:.1},
+  {k:"vo",lab:"Orina 24 h",u:"L",v:.6,step:.05},{k:"ou",lab:"Urea/BUN urinaria",u:"mg/dL",v:450,step:5},{k:"oc",lab:"Creatinina urinaria",u:"mg/dL",v:60,step:1}],
+ calc:v=>{const Vw=dpWatson(v),bsa=dpASC(v),pu=Math.max(1,dpNum(v.pu,110)),pc=Math.max(.1,dpNum(v.pc,9)),vd=dpNum(v.vd,0),vo=dpNum(v.vo,0);
+  const kp=vd*dpNum(v.du,0)/pu,kr=vo*dpNum(v.ou,0)/pu,cp=vd*dpNum(v.dc,0)/pc,cr=vo*dpNum(v.oc,0)/pc;
+  const ktvP=7*kp/Vw,ktvR=7*kr/Vw,crP=7*cp*1.73/bsa,crR=7*(kr+cr)/2*1.73/bsa;
+  const fN=v.un==="bun"?1:1/2.14,una=(vd*dpNum(v.du,0)+vo*dpNum(v.ou,0))*10*fN/1000,pna=20.1+7.5*una,npna=pna/(Vw/.58);
+  const kru=kr*1000/1440,clcr=cr*1000/1440;
+  return [{lab:"Kt/V urea semanal total",val:ktvP+ktvR,d:2,nivel:dpNivKtv(ktvP+ktvR),nota:"Peritoneal "+tN(ktvP,2)+" + renal "+tN(ktvR,2)+". ≥1.7 era la meta mínima; hoy es referencia (ISPD 2020)."},
+   {lab:"ClCr semanal",val:crP+crR,u:"L/1.73 m²",d:0,nivel:crP+crR>=45?"ok":"warn",nota:"Peritoneal "+tN(crP,0)+" + renal "+tN(crR,0)+" (renal = promedio de urea y creatinina)."},
+   {lab:"Función renal residual",val:tN(kru,1)+" / "+tN(clcr,1),u:"mL/min (Kru / ClCr)",nivel:vo>=.1?"ok":"warn",nota:"Mídela cada 3–6 meses y protégela: evita nefrotóxicos, hipotensión y depleción (ISPD 2020)."},
+   {lab:"nPNA (Bergström)",val:npna,u:"g/kg/día",d:2,nivel:npna>=1?"ok":"warn",nota:"PNA = 20.1 + 7.5 × UNA (g N/día); normalizado a V/0.58. Bajo con Kt/V alto: mira apetito y peritoneo."},
+   {lab:"V de Watson · ASC",val:tN(Vw,1)+" L · "+tN(bsa,2)+" m²",nivel:"ok",nota:"V estimada; en obesidad o amputación la incertidumbre es grande (Davies & Finkelstein, PDI 2020)."}]},
+ formula:'<b>Kt/V</b> = 7 × [V<sub>D</sub>·U<sub>D</sub>/U<sub>P</sub> + V<sub>O</sub>·U<sub>O</sub>/U<sub>P</sub>] / V<sub>Watson</sub>.<br><b>ClCr</b> = 7 × [V<sub>D</sub>·Cr<sub>D</sub>/Cr<sub>P</sub> + (Kru + ClCr<sub>renal</sub>)/2] × 1.73/ASC.<br>'+
+  '<b>UNA</b> (g/día) = nitrógeno ureico en dializado + orina (urea → BUN: ÷ 2.14). <b>PNA</b> = 20.1 + 7.5 × UNA; nPNA = PNA / (V/0.58).',
+ ref:"CCN 7.ª ed. cap. 101 · ISPD prescripción 2020 (Brown, PDI 2020;40:244) · Watson, Am J Clin Nutr 1980 · Bergström (PNA en DP)"};
+
+/* ---------- 4. Volumen de llenado y presión intraperitoneal ---------- */
+const DP_VOL={id:"dp_vol",titulo:"Volumen de llenado y PIP",
+ intro:'Volumen sugerido por superficie corporal y presión intraperitoneal (PIP). Mide la PIP en decúbito: altura de la columna en la línea de drenaje, cero en la línea axilar media.',
+ campos:[{k:"peso",lab:"Peso",u:"kg",v:70,step:1},{k:"talla",lab:"Talla",u:"cm",v:168,step:1},{k:"vol",lab:"Volumen que planeas",u:"L",v:2,step:.25},
+  {k:"pos",lab:"Posición durante la permanencia",v:"sup",opts:[["sup","Decúbito (DPA nocturna)"],["sen","Sentado/de pie (DPCA de día)"]]},
+  {k:"pip",lab:"PIP medida (0 si no la tienes)",u:"cm H₂O",v:0,step:.5},{k:"her",lab:"Hernia, fuga o cirugía reciente",v:"no",opts:[["no","No"],["si","Sí"]]}],
+ calc:v=>{const p=dpNum(v.peso,70),h=dpNum(v.talla,168),bsa=dpASC(v),imc=p/Math.pow(h/100,2),V=dpNum(v.vol,2);
+  const sug=bsa<1.7?2:bsa<=2?2.5:3,est=6+3.5*V+.35*(imc-25)+(v.pos==="sen"?3:0),pip=dpNum(v.pip,0)>0?dpNum(v.pip,0):est;
+  const lim=v.her==="si"?14:18;
+  return [{lab:"Superficie corporal · IMC",val:tN(bsa,2)+" m² · "+tN(imc,1),nivel:imc>=35?"warn":"ok",nota:"DuBois. Obesidad: más PIP, más fugas y hernias; el volumen se sube por tolerancia y PIP, no por peso."},
+   {lab:"Volumen de llenado de referencia",val:sug,u:"L",d:2,nivel:"ok",nota:"ASC < 1.7 → 2 L; 1.7–2.0 → 2.5 L; > 2.0 → 3 L. En decúbito (DPA) se tolera más; de pie, menos."},
+   {lab:dpNum(v.pip,0)>0?"PIP medida":"PIP estimada (modelo didáctico)",val:pip,u:"cm H₂O",d:1,nivel:pip>=lim?"bad":pip>=lim-3?"warn":"ok",nota:"La mayoría tolera < 18 cm H₂O; ≥ 18 da molestias, fugas, hernias y menos UF por reabsorción (CCN cap. 101)."},
+   {lab:"Inicio urgente o con hernia",val:v.her==="si"?"Volúmenes bajos en decúbito":"Sin restricción adicional",nivel:v.her==="si"?"warn":"ok",nota:"Empieza con 1–1.5 L en decúbito (DPA) y días secos; sube en 1–2 semanas según tolerancia (ISPD acceso 2019)."}]},
+ formula:'<b>ASC</b> (DuBois) = 0.007184 × peso<sup>0.425</sup> × talla<sup>0.725</sup>.<br><b>PIP estimada</b> = 6 + 3.5 × V (L) + 0.35 × (IMC − 25) [+3 sentado]. Es una aproximación para enseñar; mide la real.<br>Medición (Durand): decúbito, cero en línea axilar media, promedio de la columna en inspiración y espiración.',
+ ref:"CCN 7.ª ed. cap. 101 (PIP < 18 cm H₂O) · ISPD acceso peritoneal 2019 (Crabtree, PDI 2019;39:414) · ISPD prescripción 2020"};
+
+/* ---------- 5. Peritonitis: diagnóstico, dosis IP y duración (ISPD 2022, tabla 5) ---------- */
+const DP_GERMEN=[["pend","Sin cultivo todavía"],["scn","Estafilococo coagulasa negativo"],["sa","S. aureus"],["strep","Estreptococo / Corynebacterium"],["ent","Enterococo"],
+ ["pseu","Pseudomonas"],["gn","Enterobacteria (E. coli, Klebsiella…)"],["poli","Polimicrobiana entérica"],["neg","Cultivo negativo"],["hongo","Hongos (levaduras)"]];
+const DP_DUR={pend:"Ajusta en cuanto tengas cultivo y sensibilidad (1C).",scn:"2 semanas con cefalosporina o vancomicina según sensibilidad; considera reentrenar la técnica.",
+ sa:"3 semanas. Si es SAMS, cefazolina; SAMR, vancomicina. Busca infección del orificio/túnel.",strep:"2 semanas (Corynebacterium jeikeium: vancomicina).",
+ ent:"3 semanas con amoxicilina oral (si es sensible) o vancomicina IP; VRE: linezolid o daptomicina.",pseu:"3 semanas con DOS antibióticos de mecanismo distinto. Con infección de orificio/túnel: retiro del catéter. Sin respuesta al día 5: retiro, no un tercer antibiótico.",
+ gn:"Al menos 3 semanas con antibiótico eficaz; vigila BLEE.",poli:"Piensa en fuente intestinal: valoración quirúrgica urgente, cobertura de anaerobios (metronidazol) y al menos 3 semanas.",
+ neg:"2 semanas si mejora pronto. Si a los 3 días no crece y no mejora: conteo y cultivos especiales (micobacterias, hongos).",hongo:"Retiro INMEDIATO del catéter (1C) y antifúngico ≥ 2 semanas después del retiro."};
+const DP_PERIT={id:"dp_perit",titulo:"Peritonitis: diagnóstico y antibiótico IP",
+ intro:'Diagnóstico ≥ 2 de 3 (ISPD 2022): dolor o efluente turbio · leucocitos > 100/µL con > 50 % PMN tras ≥ 2 h de permanencia · cultivo positivo. Inicia antibiótico <b>sin esperar</b> el cultivo.',
+ campos:[{k:"cli",lab:"Dolor abdominal o efluente turbio",v:"si",opts:[["si","Sí"],["no","No"]]},{k:"leu",lab:"Leucocitos del efluente",u:"/µL",v:1200,step:10},{k:"pmn",lab:"Polimorfonucleares",u:"%",v:80,step:1},
+  {k:"perm",lab:"Permanencia de la muestra",u:"h",v:4,step:.5},{k:"cult",lab:"Cultivo",v:"pend",opts:[["pend","Pendiente"],["pos","Positivo"],["neg","Negativo"]]},
+  {k:"peso",lab:"Peso",u:"kg",v:70,step:1},{k:"mod",lab:"Modalidad",v:"dpca",opts:[["dpca","DPCA"],["dpa","DPA"]]},{k:"diu",lab:"Orina > 100 mL/día",v:"si",opts:[["si","Sí"],["no","No (anúrico)"]]},
+  {k:"gp",lab:"Gram positivos",v:"cfz",opts:[["cfz","Cefazolina"],["vanco","Vancomicina (SAMR frecuente)"]]},{k:"gn",lab:"Gram negativos",v:"cftz",opts:[["cftz","Ceftazidima"],["genta","Gentamicina"],["amika","Amikacina"],["cfp","Cefepima (monoterapia)"]]},
+  {k:"esq",lab:"Esquema",v:"int",opts:[["int","Intermitente (1 permanencia ≥ 6 h/día)"],["cont","Continuo (todas las bolsas)"]]},{k:"vb",lab:"Volumen por bolsa",u:"L",v:2,step:.25},
+  {k:"dia",lab:"Día de tratamiento",v:1,step:1},{k:"germ",lab:"Germen",v:"pend",opts:DP_GERMEN}],
+ calc:v=>{const o=[],p=dpNum(v.peso,70),dpa=v.mod==="dpa",rr=v.diu==="si",vb=dpNum(v.vb,2),cont=v.esq==="cont",m25=rr?1.25:1,leu=dpNum(v.leu,0),pmn=dpNum(v.pmn,0),perm=dpNum(v.perm,4),dia=dpNum(v.dia,1);
+  const c1=v.cli==="si",c2=leu>100&&pmn>50,c3=v.cult==="pos",n=c1+c2+c3;
+  o.push({lab:"Criterios ISPD 2022",val:n+" de 3",nivel:n>=2?"bad":n===1?"warn":"ok",nota:(n>=2?"Peritonitis: trata ya. ":n===1&&c1?"Efluente turbio = trátalo como peritonitis hasta descartarla (1C). ":"")+(perm<2?"Permanencia < 2 h (DPA): el % de PMN > 50 % pesa más que el conteo; repite tras 2 h.":"")});
+  const R=(a,b)=>tN(a,0)+(b?"–"+tN(b,0):"")+" mg";
+  if(v.gp==="cfz")o.push({lab:"Cefazolina IP",val:cont?"Carga "+R(500*vb)+" · mant. "+R(125*vb*m25)+"/bolsa":R(p*(dpa?20:15)*m25)+" c/24 h",nivel:"ok",
+   nota:cont?"Carga 500 mg/L, mantenimiento 125 mg/L"+(rr?" (+25 % por función residual)":"")+".":(dpa?"20 mg/kg/día (permanencia corta, DPA)":"15 mg/kg/día en la permanencia larga")+(rr?"; +25 % por orina > 100 mL/día.":".")});
+  else o.push({lab:"Vancomicina IP",val:cont?"Carga "+R(p*20,p*25)+" · mant. "+R(25*vb)+"/bolsa":dpa?R(p*15)+" c/4 días":R(p*15,p*30)+" c/5–7 días",nivel:"ok",
+   nota:cont?"Carga 20–25 mg/kg, mantenimiento 25 mg/L.":(dpa?"15 mg/kg c/4 días en DPA; puede requerir dosis extra. ":"15–30 mg/kg c/5–7 días en DPCA. ")+"Redosifica guiado por nivel sérico (muchos centros, si < 15 mg/L)."});
+  const gn=v.gn;
+  if(gn==="cftz")o.push({lab:"Ceftazidima IP",val:cont?"Carga "+R(500*vb)+" · mant. "+R(125*vb*m25)+"/bolsa":dpa?R(p*20*m25)+" c/24 h":R(1000*m25,1500*m25)+" c/24 h",nivel:"ok",nota:(cont?"Carga 500 mg/L, mant. 125 mg/L.":dpa?"20 mg/kg/día en permanencia corta.":"1–1.5 g/día en la permanencia larga.")+(rr?" +25 % por función residual.":"")+" Falla más con BLEE."});
+  if(gn==="cfp")o.push({lab:"Cefepima IP (monoterapia)",val:cont?"Carga "+R(500*vb)+" · mant. "+R(125*vb*m25)+"/bolsa":R(1000*m25)+" c/24 h",nivel:"ok",nota:"Alternativa aceptable como esquema único (2B)."+(rr?" +25 % por función residual.":"")});
+  if(gn==="genta"||gn==="amika"){const mg=gn==="genta"?.6:2;o.push({lab:(gn==="genta"?"Gentamicina":"Amikacina")+" IP",val:cont?"Continuo NO aconsejado":R(p*mg)+" c/24 h",nivel:cont?"bad":"ok",
+   nota:"Solo intermitente diaria (2B). Evita cursos prolongados (ototoxicidad, 1C); N-acetilcisteína 600 mg c/12 h puede proteger el oído (2B)."})}
+  o.push({lab:"Profilaxis antifúngica",val:"Nistatina 500 000 U c/6 h o fluconazol 200 mg c/48 h",nivel:"ok",nota:"Siempre que reciba antibióticos, por cualquier causa (ISPD 2022, 1B)."});
+  if(dpa)o.push({lab:"En DPA",val:"Dosis intermitente en permanencia ≥ 6 h",nivel:"warn",nota:"Usa el día húmedo. No hay evidencia suficiente para pasar a DPCA durante el tratamiento (sin grado)."});
+  o.push({lab:"Duración y conducta",val:(DP_GERMEN.find(g=>g[0]===v.germ)||DP_GERMEN[0])[1],nivel:v.germ==="hongo"||v.germ==="poli"?"bad":"ok",nota:DP_DUR[v.germ]||DP_DUR.pend});
+  if(dia>=5&&leu>100)o.push({lab:"Peritonitis refractaria",val:"Día "+dia+" con "+tN(leu,0)+"/µL",nivel:"bad",nota:"Retira el catéter (1D); puedes observar más si los leucocitos van claramente a la baja (2C)."});
+  else if(dia>=3&&leu>1000)o.push({lab:"Mal pronóstico",val:"> 1000/µL al día 3–4",nivel:"warn",nota:"Predice falla del tratamiento: repite cultivo, revisa orificio y túnel, ajusta."});
+  return o},
+ formula:'Dosis de la <b>tabla 5 de ISPD 2022</b> (intermitente = una permanencia diaria de ≥ 6 h). Continuo: carga en la primera bolsa, mantenimiento en cada bolsa.<br>'+
+  '+25 % en cefazolina, ceftazidima y cefepima si la orina es > 100 mL/día (ensayo de cefepima; ISPD 2022, nota d).<br>Aminoglucósidos: continuo no aconsejado. Recidivante (mismo germen o estéril < 4 semanas), recurrente (otro germen < 4 semanas) y repetida (mismo germen > 4 semanas): considera retiro oportuno (1C).',
+ ref:"ISPD peritonitis 2022 (Li, Perit Dial Int 2022;42:110-153, tabla 5)"};
+
+/* ---------- 6. LÁMINAS ---------- */
+// capilar peritoneal (arriba sangre, abajo cavidad) con poros
+function dpCapilar(x,f){dpR(x,6,14,148,22,"#5a1a22");dpR(x,6,36,148,4,"#c9a27a");dpR(x,6,40,148,34,"#123049");
+ dpT(x,"capilar",8,16,"#ffb3b3",6);dpT(x,"cavidad peritoneal",8,64,"#9fe8ff",6)}
+function dpCurva(x,X,Y,W,H,fn,t0,t1,y0,y1,c,w){x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();for(let i=0;i<=40;i++){const t=t0+(t1-t0)*i/40,v=fn(t);x.lineTo(X+W*i/40,Y+H-(v-y0)/(y1-y0)*H)}x.stroke()}
+const DP_PAV={dp:.65,aq:1,reab:1,na:138};
+const DP_L1=[
+ {t:"<b>Modelo de tres poros</b>: el peritoneo funciona como la pared del capilar. Poros pequeños (40–50 Å, >95 %), poros grandes (~250 Å, muy escasos) y acuaporinas-1 (<4 Å, ~2 %).",
+  dib:(x,f)=>{dpT(x,"TRES POROS",4,3,TPAL.txt,7);dpCapilar(x,f);
+   for(let i=0;i<8;i++)dpR(x,14+i*17,36,4,4,"#3a2a1c");dpR(x,120,35,8,6,"#1d1d1d");dpR(x,60,36,1.5,4,"#9fe8ff");dpR(x,94,36,1.5,4,"#9fe8ff");
+   dpT(x,"pequeño",8,44,"#f5d33a",5.5);dpT(x,"grande",112,44,"#f08a24",5.5);dpT(x,"AQP-1",52,44,"#9fe8ff",5.5);
+   const p=(f%30)/30;dpR(x,60,28+p*20,1.5,2,"#9fe8ff");dpR(x,15,26+p*22,2,2,"#f5d33a");dpR(x,122,26+((f+15)%30)/30*20,3,3,"#f08a24")}},
+ {t:"<b>Acuaporinas</b>: solo pasa agua libre, sin sodio, empujada por la glucosa (σ ≈ 1 en este poro). Explican cerca de la mitad de la UF con glucosa.",
+  dib:(x,f)=>{dpT(x,"ACUAPORINA-1",4,3,TPAL.txt,7);dpCapilar(x,f);dpR(x,74,36,4,4,"#1d6a8a");
+   for(let i=0;i<4;i++){const p=((f+i*8)%32)/32;dpR(x,75,20+p*34,2,2,"#9fe8ff")}
+   for(let i=0;i<6;i++)dpR(x,20+i*8,24,2,2,"#ffd166");dpT(x,"Na⁺ se queda",14,28,"#ffd166",5.5);
+   for(let i=0;i<7;i++)dpR(x,96+(i*7)%40,48+(i*5)%16,3,3,"#f5f5f5");dpT(x,"glucosa",100,66,"#f5f5f5",5.5)}},
+ {t:"<b>Poros pequeños</b>: urea, creatinina y glucosa difunden; el agua va con su sodio (convección). Aquí también se <b>reabsorbe</b> líquido cuando se agota el gradiente.",
+  dib:(x,f)=>{dpT(x,"POROS PEQUEÑOS",4,3,TPAL.txt,7);dpCapilar(x,f);for(let i=0;i<8;i++)dpR(x,14+i*17,36,4,4,"#3a2a1c");
+   for(let i=0;i<6;i++){const p=((f+i*6)%30)/30;dpR(x,15+i*17,20+p*34,2,2,"#f5d33a");dpR(x,32+i*17,54-p*34,2,2,"#f5f5f5")}
+   dpT(x,"urea, creat ↓",100,18,"#f5d33a",5.5);dpT(x,"glucosa ↑",100,66,"#f5f5f5",5.5)}},
+ {t:"<b>Icodextrina</b> no cruza: actúa como coloide en los poros pequeños (σ ≈ 0.5) y sostiene la UF 12–16 h. No usa acuaporinas, por eso <b>no hay cribado de sodio</b>.",
+  dib:(x,f)=>{dpT(x,"ICODEXTRINA",4,3,TPAL.txt,7);dpCapilar(x,f);for(let i=0;i<8;i++)dpR(x,14+i*17,36,4,4,"#3a2a1c");
+   for(let i=0;i<9;i++)dpR(x,12+(i*16)%136,48+(i*7)%18,6,4,"#9b59d0");
+   for(let i=0;i<5;i++){const p=((f+i*6)%30)/30;dpR(x,15+i*34,24+p*22,2,2,"#9fe8ff");dpR(x,18+i*34,26+p*22,2,2,"#ffd166")}
+   dpT(x,"agua + Na",104,18,"#ffd166",5.5)}}];
+const DP_L2=[
+ {t:"<b>PET</b>: 2 L, 4 h. El D/P de creatinina sube conforme difunde; la glucosa del dializado (D/D0) baja porque se absorbe. Las dos curvas son espejo.",
+  dib:(x,f)=>{dpT(x,"PET · 4 HORAS",4,3,TPAL.txt,7);dpR(x,10,14,64,62,"#0a1a2c");dpR(x,86,14,64,62,"#0a1a2c");dpT(x,"D/P creat",12,16,"#f5d33a",5);dpT(x,"D/D0 gluc",88,16,"#f5f5f5",5);
+   const h=Math.min(4,(f%60)/12);dpCurva(x,10,22,64*h/4,52,t=>1-Math.pow(.35,t/4),0,h,0,1,"#f5d33a",1.2);dpCurva(x,86,22,64*h/4,52,t=>Math.pow(.38,t/4),0,h,0,1,"#f5f5f5",1.2);
+   dpT(x,tN(h,1)+" h",68,80,TPAL.dim,6)}},
+ {t:"<b>Rápido (alto)</b>: D/P ≥ 0.82. Depura bien pero pierde pronto el gradiente de glucosa y reabsorbe en permanencias largas. Más mortalidad si no se ajusta.",
+  dib:(x,f)=>{dpT(x,"RÁPIDO vs LENTO",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");
+   dpCurva(x,10,16,140,56,t=>dpDwell("g25",2,t,{dp:.88,aq:1,reab:1,na:138}).uf,0,720,-600,900,TPAL.bad,1.3);
+   dpCurva(x,10,16,140,56,t=>dpDwell("g25",2,t,{dp:.42,aq:1,reab:1,na:138}).uf,0,720,-600,900,TPAL.ok,1.3);
+   dpL(x,[[10,16+56*900/1500],[150,16+56*900/1500]],"#2b4a6b",.5);dpT(x,"UF con 2.5 %, 0–12 h",14,66,TPAL.dim,5.5);dpT(x,"lento",120,22,TPAL.ok,5.5);dpT(x,"rápido",116,56,TPAL.bad,5.5);
+   const k=(f%40)/40;dpR(x,10+140*k,16,.6,56,"#ffffff")}},
+ {t:"<b>Lento (bajo)</b>: D/P < 0.50. Mantiene la UF pero depura poco. Necesita permanencias largas y más volumen; si la función residual se va, puede no alcanzar.",
+  dib:(x,f)=>{dpT(x,"LENTO",4,3,TPAL.txt,7);const c=[["rápido",.88,TPAL.bad],["p. alto",.73,TPAL.warn],["p. bajo",.57,TPAL.azul],["lento",.42,TPAL.ok]];
+   c.forEach((z,i)=>{const on=Math.floor(f/14)%4===i;dpR(x,10,16+i*17,140,13,on?"#17283a":"#0e1c2c");dpT(x,z[0],14,19+i*17,z[2],6);
+    dpR(x,60,20+i*17,80*z[1],5,z[2]);dpT(x,"D/P "+z[1],100,19+i*17,on?"#ffffff":TPAL.dim,5.5)})}},
+ {t:"<b>Prescribe según el transporte</b>: rápido → ciclos cortos (DPA) e icodextrina en la permanencia larga. Lento → permanencias largas, más volumen. Repite el PET si cambia la UF.",
+  dib:(x,f)=>{dpT(x,"AJUSTE",4,3,TPAL.txt,7);dpBolsa(x,20,22,"ico",1);dpBolsa(x,36,22,"g15",1);dpT(x,"rápido:",14,46,TPAL.bad,6);dpT(x,"DPA + ICO",14,54,"#9fe8ff",6);
+   dpBolsa(x,98,22,"g25",1);dpBolsa(x,114,22,"g25",1);dpT(x,"lento:",94,46,TPAL.ok,6);dpT(x,"más tiempo y L",86,54,"#9fe8ff",6);const b=Math.floor(f/8)%2;if(b)dpR(x,78,20,1,40,"#2b4a6b")}}];
+const DP_L3=[
+ {t:"<b>UF con glucosa</b>: el pico llega a las 2–4 h y luego se reabsorbe. A mayor concentración, más UF y más glucosa absorbida.",
+  dib:(x,f)=>{dpT(x,"UF · GLUCOSA",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
+   [["g15","#f5d33a"],["g25","#3cbf5a"],["g425","#e0393e"]].forEach(([s,c])=>dpCurva(x,10,16,140*k,56,t=>dpDwell(s,2,t,DP_PAV).uf,0,720*k,-400,1000,c,1.3));
+   dpL(x,[[10,16+56*1000/1400],[150,16+56*1000/1400]],"#2b4a6b",.5);dpT(x,"0",4,52,TPAL.dim,5);dpT(x,"12 h",134,78,TPAL.dim,5);dpT(x,tN(720*k/60,1)+" h",70,78,"#ffffff",5)}},
+ {t:"<b>Icodextrina</b>: UF lenta pero sostenida (12–16 h), sin pico ni reabsorción temprana. Por eso va en la permanencia larga: noche en DPCA, día en DPA.",
+  dib:(x,f)=>{dpT(x,"GLUCOSA vs ICODEXTRINA",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
+   dpCurva(x,10,16,140*k,56,t=>dpDwell("g25",2,t,DP_PAV).uf,0,900*k,-400,1000,"#3cbf5a",1.3);dpCurva(x,10,16,140*k,56,t=>dpDwell("ico",2,t,DP_PAV).uf,0,900*k,-400,1000,"#9b59d0",1.5);
+   dpL(x,[[10,16+56*1000/1400],[150,16+56*1000/1400]],"#2b4a6b",.5);dpT(x,"ico",126,34,"#9b59d0",6);dpT(x,"2.5 %",122,54,"#3cbf5a",6);dpT(x,"15 h",134,78,TPAL.dim,5)}},
+ {t:"<b>Precio de la glucosa</b>: 80–200 g absorbidos al día (300–800 kcal), hiperglucemia, dislipidemia y daño de membrana con bolsas hipertónicas. Ahorra glucosa: icodextrina, sal baja, diuréticos.",
+  dib:(x,f)=>{dpT(x,"CARGA DE GLUCOSA",4,3,TPAL.txt,7);const n=Math.floor(f/10)%5;for(let i=0;i<4;i++)dpBolsa(x,14+i*16,22,i<2?"g15":i<3?"g25":"g425",1);
+   for(let i=0;i<n*4;i++)dpR(x,90+(i%8)*7,64-Math.floor(i/8)*6,5,5,"#f5f5f5");dpT(x,"g/día ↑",94,24,TPAL.warn,6);dpT(x,"kcal, lípidos, membrana",14,74,TPAL.dim,5.5)}},
+ {t:"<b>Glucómetros</b>: la icodextrina se vuelve maltosa. Los de GDH-PQQ la leen como glucosa y dan cifras falsamente altas: riesgo de hipoglucemia por insulina de más.",
+  dib:(x,f)=>{dpT(x,"MALTOSA ≠ GLUCOSA",4,3,TPAL.txt,7);dpR(x,30,22,40,48,"#2b4a6b");dpR(x,34,26,32,18,"#0f3d52");dpT(x,Math.floor(f/8)%2?"380":"???",38,30,TPAL.bad,9);
+   dpT(x,"GDH-PQQ",34,50,"#d8f3ff",5.5);dpR(x,96,22,40,48,"#2b4a6b");dpR(x,100,26,32,18,"#0f3d52");dpT(x,"142",104,30,TPAL.ok,9);dpT(x,"laboratorio",98,50,"#d8f3ff",5.5)}}];
+const DP_L4=[
+ {t:"<b>Cribado de sodio</b>: en la primera hora con 4.25 % entra agua libre por acuaporinas; el sodio del dializado se diluye y cae (de 132 a ≈ 123 mmol/L).",
+  dib:(x,f)=>{dpT(x,"Na DEL DIALIZADO",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
+   dpCurva(x,10,16,140*k,56,t=>dpDwell("g425",2,t,DP_PAV).dna,0,360*k,118,140,"#ffd166",1.4);dpL(x,[[10+140/6,16],[10+140/6,72]],"#2b4a6b",.5);
+   dpT(x,"1 h",22,72,TPAL.dim,5.5);dpT(x,"6 h",136,72,TPAL.dim,5.5);dpT(x,"dip",30,46,"#ffd166",6)}},
+ {t:"Luego el sodio difunde desde la sangre y la curva sube. <b>Dip ≤ 5 mmol/L</b> a 1 h = baja conductancia osmótica: acuaporinas o fibrosis (ISPD 2021).",
+  dib:(x,f)=>{dpT(x,"DIP NORMAL vs BAJO",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");
+   dpCurva(x,10,16,140,56,t=>dpDwell("g425",2,t,DP_PAV).dna,0,360,118,140,"#ffd166",1.4);dpCurva(x,10,16,140,56,t=>dpDwell("g425",2,t,{dp:.65,aq:.55,reab:1,na:138}).dna,0,360,118,140,TPAL.bad,1.4);
+   dpT(x,"normal",44,60,"#ffd166",5.5);dpT(x,"acuaporinas ↓",70,22,TPAL.bad,5.5);if(Math.floor(f/8)%2)dpR(x,10+140/6,16,.8,56,"#ffffff")}},
+ {t:"<b>Consecuencia</b>: el agua libre sale sin sodio. Ciclos cortos de DPA quitan agua pero poco sodio: sed, hipertensión y edema. La icodextrina y las permanencias largas quitan más.",
+  dib:(x,f)=>{dpT(x,"Na REMOVIDO POR CICLO",4,3,TPAL.txt,7);const d=[[60,"g15"],[90,"g25"],[240,"g25"],[600,"ico"]];
+   d.forEach(([t,s],i)=>{const r=dpDwell(s,2,t,DP_PAV),on=Math.floor(f/12)%4===i;dpR(x,12,16+i*16,136,12,on?"#17283a":"#0e1c2c");
+    dpT(x,(s==="ico"?"ICO":DP_SOL[s].t)+" "+t+" min",15,19+i*16,DP_SOL[s].c,5.5);dpR(x,84,19+i*16,Math.max(1,r.na*.6),6,"#ffd166");dpT(x,tN(r.na,0),130,19+i*16,on?"#ffffff":TPAL.dim,5.5)})}}];
+const DP_L5=[
+ {t:"<b>Peritonitis</b>: dolor o efluente turbio. Cuenta células tras ≥ 2 h: > 100/µL con > 50 % PMN. Gram y cultivo en frascos de hemocultivo. No esperes el resultado.",
+  dib:(x,f)=>{dpT(x,"EFLUENTE TURBIO",4,3,TPAL.txt,7);dpDren(x,20,22,1,true);dpDren(x,40,22,1,false);dpT(x,"turbio",18,36,TPAL.warn,5.5);dpT(x,"claro",40,36,TPAL.ok,5.5);
+   dpR(x,80,18,64,52,"#e8e2d0");for(let i=0;i<16;i++){const X=84+(i*13+f)%56,Y=22+(i*7)%44;dpR(x,X,Y,3,3,"#7a5ea8");dpR(x,X+1,Y+1,1,1,"#2a1a4a")}dpT(x,"PMN",104,72,"#d8f3ff",6)}},
+ {t:"<b>Empírico</b> del centro, cubre gram + (cefazolina o vancomicina) y gram − (ceftazidima o aminoglucósido); cefepima sola es alternativa. Vía <b>intraperitoneal</b>, en la bolsa.",
+  dib:(x,f)=>{dpT(x,"ANTIBIÓTICO EN LA BOLSA",4,3,TPAL.txt,7);dpBolsa(x,30,20,"g15",1);dpR(x,50,26,20,3,"#d8d8d8");dpR(x,50,26,8,3,"#8fa7bd");dpR(x,70,27,6,1,"#d8d8d8");
+   const p=(f%20)/20;dpR(x,36,38+p*10,2,2,"#4fd18b");dpL(x,[[36,40],[36,58],[110,58],[110,40]],"#9fe8ff",1);dpPersona(x,104,18,{abd:.8,turbio:true})}},
+ {t:"<b>Desde la cavidad</b> el antibiótico llega alto al sitio de infección y se absorbe a la sangre (la vancomicina ≈ 90 % con peritoneo inflamado). Intermitente: una permanencia ≥ 6 h al día.",
+  dib:(x,f)=>{dpT(x,"ABSORCIÓN",4,3,TPAL.txt,7);dpCapilar(x,f);for(let i=0;i<8;i++){const p=((f+i*5)%30)/30;dpR(x,14+i*17,54-p*34,2,2,"#4fd18b")}dpT(x,"inflamado = más absorción",40,78,TPAL.dim,5.5)}},
+ {t:"<b>Antifúngico</b> siempre que haya antibióticos: nistatina o fluconazol. Si hay hongos en el efluente, <b>retira el catéter</b> de inmediato. Sin mejoría al día 5: refractaria, retiro.",
+  dib:(x,f)=>{dpT(x,"HONGOS Y DÍA 5",4,3,TPAL.txt,7);for(let i=0;i<6;i++){dpR(x,16+i*8,30+(i%2)*6,4,4,"#f5f5f5");dpR(x,19+i*8,28+(i%2)*6,2,2,"#f5f5f5")}dpT(x,"levaduras",14,46,TPAL.warn,6);
+   for(let d=1;d<=5;d++){const on=Math.floor(f/8)%5>=d-1;dpR(x,80+(d-1)*14,30,11,11,on?(d===5?TPAL.bad:"#2b4a6b"):"#0e1c2c");dpT(x,"D"+d,82+(d-1)*14,33,"#d8f3ff",5)}dpT(x,"turbio al día 5 → retiro",76,48,TPAL.bad,5.5)}}];
+const DP_L6=[
+ {t:"<b>ISPD 2020</b>: prescripción dirigida a metas y decidida en conjunto. Calidad de vida, volumen, nutrición y síntomas pesan más que un Kt/V.",
+  dib:(x,f)=>{dpT(x,"DP DIRIGIDA A METAS",4,3,TPAL.txt,7);["síntomas","volumen","nutrición","vida diaria","Kt/V"].forEach((s,i)=>{const on=Math.floor(f/12)%5===i;dpR(x,14,16+i*14,132,11,on?"#17283a":"#0e1c2c");dpT(x,s,18,18+i*14,i===4?TPAL.dim:"#9fe8ff",6)})}},
+ {t:"<b>Kt/V ≥ 1.7</b> ya no es meta rígida: subir dosis solo para alcanzarlo no mejora supervivencia. Si hay síntomas urémicos, sobrecarga o desnutrición, sí se aumenta.",
+  dib:(x,f)=>{dpT(x,"Kt/V",4,3,TPAL.txt,7);dpR(x,14,40,132,10,"#0e1c2c");dpR(x,14,40,132*Math.min(1,((f%50)/50)*1.3),10,"#2f7de1");dpL(x,[[14+132*1.7/2.6,34],[14+132*1.7/2.6,56]],TPAL.warn,1);
+   dpT(x,"1.7",14+132*1.7/2.6-4,26,TPAL.warn,6);dpT(x,"referencia, no meta",40,62,TPAL.dim,6)}},
+ {t:"<b>Incremental</b>: con función residual, empieza con menos (1–2 recambios o pocas noches de DPA) y sube cuando baje la orina. Resultados al menos iguales y menos carga.",
+  dib:(x,f)=>{dpT(x,"DP INCREMENTAL",4,3,TPAL.txt,7);const m=Math.floor(f/16)%4;for(let i=0;i<4;i++){dpBolsa(x,20+i*16,24,i<1+m?"g15":"g15",i<1+m?1:0);}
+   dpR(x,100,24,40,6,"#0e1c2c");dpR(x,100,24,40*(1-m/4),6,"#f6eeb0");dpT(x,"orina",104,34,TPAL.dim,6);dpT(x,"meses →",100,48,TPAL.dim,6)}},
+ {t:"<b>Protege la función residual</b>: evita nefrotóxicos, hipotensión y depleción de volumen; usa diuréticos de asa en dosis altas si orina. Mídela cada 3–6 meses.",
+  dib:(x,f)=>{dpT(x,"FUNCIÓN RESIDUAL",4,3,TPAL.txt,7);dpR(x,60,22,40,40,"#6b2a2a");dpR(x,66,28,28,28,"#a8484a");const b=Math.floor(f/6)%2;dpR(x,78,62,4,10+b*2,"#f6eeb0");
+   dpT(x,"AINE ✗",14,30,TPAL.bad,6);dpT(x,"contraste ✗",14,42,TPAL.bad,6);dpT(x,"furosemida ✓",104,30,TPAL.ok,6);dpT(x,"sin hipoTA",104,42,TPAL.ok,6)}},
+ {t:"<b>Inicio urgente</b> (< 2 semanas tras el catéter): DPA en decúbito con 1–1.5 L, días secos y aumento gradual. Así bajan fugas y desplazamientos del catéter.",
+  dib:(x,f)=>{dpT(x,"INICIO URGENTE",4,3,TPAL.txt,7);dpR(x,14,50,70,8,"#d9dee4");dpPersona(x,30,30,{abd:.35});dpT(x,"decúbito",20,62,"#9fe8ff",6);
+   const v=1+Math.min(1,(f%60)/60);dpT(x,tN(v,1)+" L",100,30,"#9fe8ff",9);dpT(x,"día 1 → 14",96,48,TPAL.dim,6)}}];
+const DP_L7=[
+ {t:"<b>Catéter que no drena</b>: lo más común es el estreñimiento. Luego fibrina (heparina 500 U/L en la bolsa), migración (radiografía) o atrapamiento por epiplón (laparoscopia).",
+  dib:(x,f)=>{dpT(x,"DISFUNCIÓN DEL CATÉTER",4,3,TPAL.txt,7);dpR(x,40,16,80,60,"#1d3550");dpL(x,[[120,30],[90,40],[70,62],[60,66]],"#f4f4f4",1.5);
+   for(let i=0;i<6;i++)dpR(x,48+i*10,24+(i%2)*6,7,5,"#6a4a2a");dpT(x,"heces",48,18,"#c9a27a",5.5);if(Math.floor(f/8)%2)dpR(x,58,64,6,4,"#e8e2d0")}},
+ {t:"<b>Fugas y hernias</b>: edema de la pared o genital, peso que sube sin UF. Confirma con glucosa en el líquido o TC con contraste IP. Reposo peritoneal, DPA supina o reparación.",
+  dib:(x,f)=>{dpT(x,"FUGA / HERNIA",4,3,TPAL.txt,7);dpPersona(x,60,18,{abd:.9,hernia:true,edema:1});const p=(f%20)/20;dpR(x,80,46+p*6,2,2,"#7fd3f0")}},
+ {t:"<b>Hidrotórax</b>: derrame, casi siempre derecho, al iniciar DP. Glucosa pleural mayor que la sérica o gammagrama. Suspende o baja volúmenes; repara o pasa a HD.",
+  dib:(x,f)=>{dpT(x,"HIDROTÓRAX",4,3,TPAL.txt,7);dpPersona(x,66,16,{abd:.8,hidro:true});const p=(f%24)/24;dpR(x,73,36-p*8,2,2,"#7fd3f0");dpT(x,"diafragma",98,34,TPAL.dim,6)}},
+ {t:"<b>Hemoperitoneo</b>: a menudo menstruación u ovulación, benigno. Lavados rápidos y heparina si hay coágulos. Si hay inestabilidad o persiste, busca causa intraabdominal.",
+  dib:(x,f)=>{dpT(x,"HEMOPERITONEO",4,3,TPAL.txt,7);dpR(x,40,24,24,30,"#cfd9e2");dpR(x,41,25+Math.floor(f/6)%4,22,28,"#d86a6a");dpT(x,"rosado",38,58,"#ffb3b3",6);dpT(x,"ciclo menstrual",80,34,TPAL.dim,6)}},
+ {t:"<b>Hipopotasemia</b> (10–60 %): poca ingesta y pérdida por el dializado sin potasio. Se asocia a peritonitis y muerte: dieta, potasio oral y revisar nutrición (ISPD 2022).",
+  dib:(x,f)=>{dpT(x,"HIPOPOTASEMIA",4,3,TPAL.txt,7);dpT(x,"K⁺",30,30,"#9fe8ff",12);const k=3.5-.6*((f%40)/40);dpT(x,tN(k,1),60,32,k<3?TPAL.bad:TPAL.warn,10);dpT(x,"plátano, KCl VO",24,60,TPAL.ok,6)}},
+ {t:"<b>EPS</b>: el intestino queda envuelto en un capullo fibroso. Riesgo mayor con años en DP (2–3 % a 5 años), peritonitis graves y al suspender DP. Cirugía experta y nutrición.",
+  dib:(x,f)=>{dpT(x,"PERITONITIS ESCLEROSANTE",4,3,TPAL.txt,7);x.strokeStyle="#e8e2d0";x.lineWidth=3;x.beginPath();x.ellipse(80,50,40,22,0,0,7);x.stroke();
+   for(let i=0;i<5;i++){x.strokeStyle="#d98a8a";x.lineWidth=3;x.beginPath();x.arc(60+i*10,50+((i+Math.floor(f/8))%2)*4,5,0,7);x.stroke()}}}];
+const DP_L8=[
+ {t:"<b>Orificio infectado</b> = secreción purulenta (ISPD 2023). Eritema sin pus puede ser infección temprana. Cultiva y da antibiótico oral contra S. aureus (y Pseudomonas si ya la tuvo).",
+  dib:(x,f)=>{dpT(x,"ORIFICIO DE SALIDA",4,3,TPAL.txt,7);dpR(x,20,30,120,30,"#e5b48f");dpR(x,70,40,20,10,"#c96a5a");dpR(x,78,42,4,6,"#f4f4f4");dpL(x,[[80,45],[140,30]],"#f4f4f4",2);
+   if(Math.floor(f/8)%2)dpR(x,74,38,4,3,"#e8d66a");dpT(x,"pus",64,62,TPAL.warn,6)}},
+ {t:"<b>Túnel</b>: eritema, dolor o induración sobre el trayecto, con o sin colección por ultrasonido. Con peritonitis por el mismo germen, retira el catéter; reinserción diferida.",
+  dib:(x,f)=>{dpT(x,"TÚNEL Y MANGUITOS",4,3,TPAL.txt,7);dpR(x,10,26,140,34,"#e5b48f");dpL(x,[[20,50],[140,34]],"#f4f4f4",2);dpR(x,56,42,8,5,"#c9a27a");dpR(x,108,36,8,5,"#c9a27a");
+   dpT(x,"manguito superficial",40,62,TPAL.dim,5);const p=(f%30)/30;dpR(x,30+p*70,47-p*9,4,3,"#e05a5a")}},
+ {t:"<b>Duración</b>: ISPD 2023 la liga a la respuesta clínica temprana; reevalúa pronto. Si no cede, opciones antes del retiro: rasurar el manguito externo o reubicar el orificio.",
+  dib:(x,f)=>{dpT(x,"SI NO CEDE",4,3,TPAL.txt,7);["antibiótico","reevaluar","rasurar manguito","reubicar orificio","retiro"].forEach((s,i)=>{const on=Math.floor(f/12)%5===i;dpR(x,14,16+i*14,132,11,on?"#17283a":"#0e1c2c");dpT(x,(i+1)+". "+s,18,18+i*14,on?"#ffffff":"#9fe8ff",6)})}}];
+const DP_L9=[
+ {t:"<b>DPA</b>: la cicladora llena, espera y drena de noche. El <b>último llenado</b> deja líquido de día (día húmedo); sin él, el día queda seco y baja la depuración.",
+  dib:(x,f)=>{dpT(x,"CICLADORA",4,3,TPAL.txt,7);dpCicladora(x,12,34,"CICLO "+(1+Math.floor(f/20)%5)+"/5",["LLENADO","PERMANENCIA","DRENAJE"][Math.floor(f/7)%3],"g15",f*110);
+   dpPersona(x,110,22,{abd:[.3,1,.5][Math.floor(f/7)%3]});dpL(x,[[58,50],[116,50]],"#9fe8ff",1)}},
+ {t:"<b>Tidal</b>: deja una reserva y drena solo una parte en cada ciclo. Sirve para el dolor al final del drenaje o alarmas de drenaje lento; no aumenta la depuración.",
+  dib:(x,f)=>{dpT(x,"TIDAL 75 %",4,3,TPAL.txt,7);dpR(x,50,20,60,50,"#1d3550");const p=(f%30)/30,lv=p<.5?.25+.75*p*2:1-.75*(p-.5)*2;dpR(x,52,22+46*(1-lv),56,46*lv,"#7fd3f0");
+   dpL(x,[[50,22+46*.75],[110,22+46*.75]],TPAL.warn,1);dpT(x,"reserva 25 %",116,56,TPAL.warn,5.5)}},
+ {t:"<b>Ciclos cortos</b> ganan UF en rápidos, pero ojo: más tiempo muerto de llenado/drenaje y menos sodio removido. Ajusta permanencia, volumen y el día húmedo juntos.",
+  dib:(x,f)=>{dpT(x,"CICLOS: CORTO vs LARGO",4,3,TPAL.txt,7);for(let i=0;i<8;i++)dpR(x,14+i*16,26,12,10,i%2?"#2b4a6b":"#3cbf5a");for(let i=0;i<4;i++)dpR(x,14+i*32,50,28,10,i%2?"#2b4a6b":"#3cbf5a");
+   dpT(x,"8 × 45 min: poco Na",14,38,TPAL.warn,5.5);dpT(x,"4 × 100 min",14,62,TPAL.ok,5.5)}}];
+const DP_FUENTES=[
+ {t:"<b>Base</b>: Comprehensive Clinical Nephrology 7.ª ed., caps. 101 (principios, PET, adecuación) y 102 (complicaciones); Applied Peritoneal Dialysis (Rastogi, Lerma, Bargman); Handbook of Dialysis 6.ª ed.",
+  dib:(x,f)=>{dpT(x,"FUENTES",4,3,TPAL.txt,7);for(let i=0;i<3;i++)dpR(x,30+i*36,24,28,40,["#2f7de1","#e0393e","#3cbf5a"][i]);dpT(x,"libros",64,70,TPAL.dim,6)}},
+ {t:"<b>ISPD</b>: prescripción dirigida a metas 2020 (PDI 40:244) · peritonitis 2022 (PDI 42:110) · infecciones del catéter 2023 (PDI 43:201) · disfunción de membrana 2021 (PDI 41:352).",
+  dib:(x,f)=>{dpT(x,"GUÍAS ISPD",4,3,TPAL.txt,7);["2020 metas","2021 membrana","2022 peritonitis","2023 catéter"].forEach((s,i)=>{dpR(x,14,16+i*15,132,12,"#0e1c2c");dpT(x,s,18,18+i*15,"#9fe8ff",6)})}},
+ {t:"<b>También</b>: ISPD acceso peritoneal 2019 (PDI 39:414), DP en LRA 2020 (PDI 41:15) y posición sobre EPS 2017. El modelo de UF es didáctico; confirma con PET y 24 h.",
+  dib:(x,f)=>{dpT(x,"Y MÁS",4,3,TPAL.txt,7);dpBolsa(x,40,24,"g15",1);dpBolsa(x,56,24,"g25",1);dpBolsa(x,72,24,"g425",1);dpBolsa(x,88,24,"ico",1);dpT(x,"sin marcas comerciales",34,58,TPAL.dim,6)}}];
+
+/* ---------- 7. CASOS ---------- */
+// monitor: lo que mide el simulador con la prescripción actual del caso + datos clínicos que el caso agregue
+function dpMon(st){const m=[];if(st.rx!==false){const R=dpSim(st);
+  m.push(["UF peritoneal",dpSig(R.uf)+" mL/d",R.uf<0?"bad":R.liq<1000?"warn":"ok"],["Kt/V semanal",tN(R.ktv,2),dpNivKtv(R.ktv)],["Glucosa abs.",tN(R.glu,0)+" g/d",dpNivGlu(R.glu)],["Na removido",tN(R.na,0)+" mmol/d",R.na<60?"warn":"ok"])}
+ if(st.diu!=null)m.push(["Diuresis",tN(st.diu,0)+" mL/d",st.diu<100?"warn":"ok"]);
+ if(st.edema!=null)m.push(["Edema",["no","+","++","+++"][tCl(st.edema,0,3)],st.edema>=2?"bad":st.edema?"warn":"ok"]);
+ if(st.efl!=null)m.push(["Leucos efluente",tN(st.efl,0)+"/µL",st.efl>100?"bad":"ok"]);
+ if(st.cult)m.push(["Cultivo",st.cult,/pend/.test(st.cult)?"warn":/neg|estéril/.test(st.cult)?"ok":"bad"]);
+ if(st.cat)m.push(["Catéter",st.cat,/retir|purul|túnel/.test(st.cat)?"bad":/funciona|sano/.test(st.cat)?"ok":"warn"]);
+ (st.x||[]).forEach(z=>m.push(z));return m}
+// escena del caso: bolsas de la prescripción (o cicladora), paciente con edema/turbio/derrame, catéter
+function dpCasoCv(x,st){dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);dpR(x,0,0,160,8,"#0b2338");const t=Date.now();
+ dpT(x,(st.hd?"HEMODIÁLISIS PUENTE":st.mod==="dpa"?"DPA · cicladora":"DPCA · bolsas")+(st.etq?" · "+st.etq:""),3,1.6,"#9fe8ff",4.5);
+ if(st.rx!==false&&!st.hd){const R=dpSim(st);if(st.mod==="dpa")dpCicladora(x,6,40,"CICLOS "+R.dw.filter(d=>d.f.startsWith("ciclo")).length,dpH(R.tc)+" h",st.sola||"g15",t);
+  else R.dw.slice(0,6).forEach((d,i)=>dpBolsa(x,4+i*15,14,d.sol,1));
+  let X=4;const y0=82;dpL(x,[[4,y0],[96,y0]],"#2b4a6b",.5);R.dw.forEach(d=>{const w=Math.max(2,92*d.t/1440),h=tCl(d.d.uf/50,-9,9);dpR(x,X,y0+.5,w-.5,2,DP_SOL[d.sol].c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);X+=w})}
+ else if(st.hd){dpR(x,10,20,30,46,"#d9dee4");dpR(x,14,24,22,12,"#0f3d52");dpT(x,"HD",20,27,"#9fe8ff",6);dpL(x,[[40,40],[110,40]],TPAL.rojo,1.5)}
+ dpPersona(x,116,16,{abd:st.hd||st.cat==="retirado"?0:.8,edema:st.edema||0,turbio:st.efl>100,hidro:st.hidro,hernia:st.hernia,cat:st.cat!=="retirado",orificio:/purul|túnel/.test(st.cat||"")});
+ if(st.efl!=null)dpDren(x,100,58,1,st.efl>100);
+ const et=[];if(st.edema)et.push("edema "+["","+","++","+++"][tCl(st.edema,0,3)]);if(st.efl>100)et.push("turbio");if(st.hidro)et.push("derrame");if(st.hernia)et.push("hernia");if(st.cat==="retirado")et.push("sin catéter");
+ et.forEach((s,i)=>dpT(x,s,104,58-(et.length-1-i)*6+(st.efl!=null?-12:0),/turbio|derrame|hernia|edema \+\+/.test(s)?TPAL.bad:TPAL.warn,4.3));
+ if(st.eps){x.strokeStyle="#e8e2d0";x.lineWidth=1.5;x.beginPath();x.ellipse(127,40,8,5,0,0,7);x.stroke()}
+ x.setTransform(1,0,0,1,0,0)}
+const dpB=o=>Object.assign({sexo:"H",edad:55,talla:168,peso:70,tr:"pa",mem:"normal",kru:2,krcr:3.5,diu:800,na:138,mod:"dpca",n:3,sold:"g15",n425:0,vol:2,noc:"g25",voln:2,tnoc:9,
+ vtot:10,cic:5,perm:90,tidal:100,sola:"g15",ult:"ico",vult:2},o||{});
+const dpFin=st=>{const R=dpSim(st);return st.rx===false||st.hd?"El paciente quedó fuera de DP por ahora; la meta fue resolver la complicación y proteger la membrana.":"Prescripción final: UF "+dpSig(R.uf)+" mL/d, Kt/V "+tN(R.ktv,2)+", glucosa "+tN(R.glu,0)+" g/d, Na "+tN(R.na,0)+" mmol/d. Ensaya variantes en el simulador."};
+const DP_CASOS=[
+{id:"dp_c1",titulo:"Inicio con función residual",
+ intro:'Hombre de 58 años, ERC 5 por nefroesclerosis, eTFG 7, orina 1.2 L/día y Kru 4 mL/min. Quiere seguir trabajando. Catéter listo hace 3 semanas.',
+ st:dpB({kru:4,krcr:6,diu:1200,n:0,noc:"no",edema:1,etq:"inicio"}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Con qué prescripción empiezas?",
+  op:[{t:"DPCA incremental: dos recambios de 2 L al 1.5 % y vigilar la orina",pts:2,sig:"n2",ef:st=>{st.n=1;st.noc="g15";st.tnoc=10;st.edema=0},
+    fb:"Bien: con esa función residual el Kt/V total pasa de 1.7 con poca carga. ISPD 2020: incremental, al menos tan bueno como completa."},
+   {t:"DPCA completa: cuatro recambios de 2 L al 2.5 % desde el inicio",pts:1,sig:"n2",ef:st=>{st.n=3;st.sold="g25";st.noc="g25";st.edema=0},
+    fb:"Funciona, pero triplica la glucosa absorbida y el tiempo dedicado sin ganancia clara mientras orine bien."},
+   {t:"Hemodiálisis por catéter venoso yugular hasta que la orina caiga del todo",pts:0,sig:"n2",ef:st=>{st.hd=true;st.rx=false;st.kru=2.5;st.diu=700},
+    fb:"Pierde la ventaja de la DP: la HD acelera la pérdida de función residual y suma un catéter venoso."}]},
+  n2:{t:st=>st.hd?"A los 6 meses decide pasar a DP. Orina 500 mL, Kru 1.5, náusea y edema leve. ¿Qué indicas?":"A los 6 meses: orina 500 mL, Kru 1.5 mL/min, náusea y edema leve. ¿Qué cambias?",
+   pre:st=>{st.kru=1.5;st.krcr=2.5;st.diu=500;st.edema=1;if(st.hd){st.hd=false;st.rx=undefined;st.n=1;st.noc="g15";st.tnoc=10}},
+  op:[{t:"Agrego recambios hasta cuatro y furosemida oral a dosis alta",pts:2,sig:"fin",ef:st=>{st.n=3;st.sold="g15";st.noc="g25";st.edema=0},
+    fb:"Correcto: con síntomas y menos orina se escala la dosis; el diurético de asa mantiene la diuresis."},
+   {t:"Sigo igual, porque el Kt/V total todavía queda cerca de la meta de 1.7",pts:0,sig:"fin",ef:st=>{st.edema=2},
+    fb:"La náusea y el edema mandan: ISPD 2020 pide subir la dosis con síntomas aunque el número parezca suficiente."},
+   {t:"Cambio todas sus bolsas a 4.25 % para sacar más líquido",pts:0,sig:"fin",ef:st=>{st.sold="g425";st.noc="g425";st.n=Math.max(1,st.n);st.edema=0},
+    fb:"Saca líquido, pero la glucosa daña la membrana y la sobrecarga metabólica; además no mejora la depuración."}]}},
+ fin:dpFin,ref:"ISPD prescripción 2020 (Brown, PDI 2020;40:244) · Blake, incremental PD (PDI 2020;40:320)"},
+{id:"dp_c2",titulo:"Transportador rápido con sobrecarga",
+ intro:'Mujer de 46 años, 2 años en DPCA (3 × 2 L 1.5 % + noche 2.5 %). Anúrica. Edema ++, TA 158/96. La bolsa de la noche sale con menos de lo que entró.',
+ st:dpB({sexo:"M",edad:46,talla:158,peso:64,tr:"rapido",kru:0,krcr:0,diu:50,edema:2}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"PET: D/P creatinina 0.86. ¿Qué explica mejor la sobrecarga?",
+  op:[{t:"Reabsorbe en la permanencia larga por transporte rápido",pts:2,sig:"n2",fb:"Exacto: el gradiente de glucosa se disipa en 2–3 h y luego reabsorbe por poros pequeños y linfáticos."},
+   {t:"Come demasiada sal en casa y eso explica todo su edema",pts:1,sig:"n2",fb:"La sal suma, pero la UF negativa nocturna es de la membrana; corrige ambas."},
+   {t:"El catéter drena lento y deja líquido dentro",pts:0,sig:"n2",fb:"El drenaje fue completo; el líquido 'faltante' se reabsorbió."}]},
+  n2:{t:"¿Qué cambio haces?",
+  op:[{t:"Icodextrina en la noche, sin tocar el resto",pts:2,sig:"fin",ef:st=>{st.noc="ico";st.edema=1},fb:"La icodextrina sostiene la UF en rápidos (1A) y mejora el volumen. Mira la UF nocturna en el monitor."},
+   {t:"DPA con ciclos cortos y día húmedo con icodextrina",pts:2,sig:"fin",ef:st=>{st.mod="dpa";st.vtot=10;st.cic=5;st.perm=80;st.ult="ico";st.edema=1},fb:"También correcto: ciclos cortos aprovechan el pico de UF y la icodextrina cubre el día."},
+   {t:"Todas las bolsas a 4.25 % y permanencias más largas",pts:0,sig:"fin",ef:st=>{st.sold="g425";st.noc="g425";st.n425=3;st.tnoc=11},fb:"Más glucosa, más daño de membrana y la permanencia larga sigue reabsorbiendo en un rápido."}]}},
+ fin:dpFin,ref:"ISPD membrana 2021 (Morelle, PDI 2021;41:352) · CCN 7.ª ed. cap. 102"},
+{id:"dp_c3",titulo:"Peritonitis por S. aureus",
+ intro:'Hombre de 62 años en DPCA. Dolor abdominal y bolsa turbia desde la mañana. Orificio con pus. Efluente: 1800 leucocitos/µL, 85 % PMN.',
+ st:dpB({efl:1800,cult:"pendiente",cat:"orificio purulento",edema:0}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"Son las 22 h en urgencias. ¿Qué haces?",
+  op:[{t:"Cultivo y antibiótico IP contra gram + y gram − ya",pts:2,sig:"n2",ef:st=>{st.efl=900},fb:"Correcto: cada hora de retraso sube la falla. Cefazolina o vancomicina más ceftazidima o aminoglucósido."},
+   {t:"Solo cultivo; antibiótico cuando llegue el resultado",pts:0,sig:"n2",ef:st=>{st.efl=2600},fb:"Error: el retraso de 24 h triplica el riesgo de perder el catéter. Si no hay quien ponga IP, inicia IV."},
+   {t:"Ciprofloxacino oral solo y alta a su casa",pts:0,sig:"n2",ef:st=>{st.efl=2000},fb:"La monoterapia con quinolona no se recomienda: resistencia y menor eficacia (ISPD 2022)."}]},
+  n2:{t:"Cultivo: S. aureus meticilino-sensible, el mismo del orificio. Día 3, efluente aclarando. ¿Ajuste?",pre:st=>{st.cult="SAMS"},
+  op:[{t:"Cefazolina IP 3 semanas, retiro el gram − y nistatina",pts:2,sig:"n3",ef:st=>{st.efl=120},fb:"Bien: S. aureus 3 semanas (2C), dirigido por sensibilidad y con profilaxis antifúngica (1B)."},
+   {t:"Vancomicina 2 semanas y suspendo la nistatina",pts:0,sig:"n3",ef:st=>{st.efl=300},fb:"Duración corta para S. aureus y sin antifúngico: riesgo de recaída y de peritonitis fúngica."},
+   {t:"Retiro hoy mismo el catéter, aunque el efluente ya aclara",pts:1,sig:"n3",ef:st=>{st.efl=150},fb:"Prematuro: está respondiendo. Pero vigila el túnel: si está infectado, el retiro sí se discute."}]},
+  n3:{t:"Día 6: efluente 60/µL, pero el túnel duele y el ultrasonido muestra colección. ¿Qué haces?",pre:st=>{st.efl=60;st.cat="túnel infectado"},
+  op:[{t:"Retiro el catéter; HD puente y reinserción diferida",pts:2,sig:"fin",ef:st=>{st.cat="retirado";st.hd=true;st.rx=false},fb:"Peritonitis relacionada al catéter con túnel infectado: retiro y nuevo catéter después, no en el mismo acto."},
+   {t:"Retiro y coloco otro catéter nuevo en el mismo acto quirúrgico",pts:0,sig:"fin",ef:st=>{st.cat="nuevo, en riesgo"},fb:"La reinserción simultánea se sugiere solo sin infección de orificio o túnel (2C)."},
+   {t:"Sigo cefazolina seis semanas sin otra medida",pts:0,sig:"fin",ef:st=>{st.efl=400},fb:"Un túnel con colección rara vez cura solo con antibiótico; arriesgas recaída."}]}},
+ fin:dpFin,ref:"ISPD peritonitis 2022 (Li, PDI 2022;42:110) · ISPD catéter 2023 (Chow, PDI 2023;43:201)"},
+{id:"dp_c4",titulo:"Peritonitis por Pseudomonas",
+ intro:'Mujer de 50 años en DPA. Tuvo infección del orificio por Pseudomonas hace 2 meses. Hoy, efluente turbio con 2400 leucocitos/µL.',
+ st:dpB({sexo:"M",edad:50,talla:160,peso:62,mod:"dpa",efl:2400,cult:"P. aeruginosa",cat:"orificio sano",diu:300,kru:.8,krcr:1.5}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"Cultivo: P. aeruginosa sensible a ceftazidima, aminoglucósidos y ciprofloxacino. ¿Esquema?",
+  op:[{t:"Dos antibióticos de mecanismo distinto, tres semanas",pts:2,sig:"n2",ef:st=>{st.efl=1500},fb:"Correcto (2C): por ejemplo ceftazidima IP más ciprofloxacino oral o aminoglucósido diario."},
+   {t:"Ceftazidima IP sola durante dos semanas completas",pts:0,sig:"n2",ef:st=>{st.efl=1900},fb:"Pseudomonas recae con monoterapia y cursos cortos."},
+   {t:"Ceftazidima con gentamicina continua por seis semanas",pts:0,sig:"n2",ef:st=>{st.efl=1600},fb:"Aminoglucósido continuo no se aconseja y los cursos largos dan ototoxicidad (1C)."}]},
+  n2:{t:"Día 5: efluente sigue turbio, 900 leucocitos/µL. ¿Siguiente paso?",pre:st=>{st.efl=900},
+  op:[{t:"Retiro el catéter, sigo antibióticos y paso a HD",pts:2,sig:"fin",ef:st=>{st.cat="retirado";st.hd=true;st.rx=false;st.efl=200},fb:"Refractaria por Pseudomonas: retiro temprano (2D) protege la membrana y la vida."},
+   {t:"Agrego un tercer antibiótico para salvar el catéter",pts:0,sig:"fin",ef:st=>{st.efl=700},fb:"ISPD 2022 sugiere retirar, no agregar un tercer antibiótico (2D)."},
+   {t:"Sigo igual y reviso otra vez al décimo día",pts:0,sig:"fin",ef:st=>{st.efl=800},fb:"Persistir más allá del día 5 sin descenso claro aumenta muerte y pérdida de membrana."}]}},
+ fin:dpFin,ref:"ISPD peritonitis 2022 (Li, PDI 2022;42:110)"},
+{id:"dp_c5",titulo:"Peritonitis fúngica",
+ intro:'Hombre de 67 años, diabético, terminó hace 10 días 3 semanas de antibióticos por neumonía, sin antifúngico. Bolsa turbia; Gram: levaduras.',
+ st:dpB({edad:67,efl:1400,cult:"levaduras",cat:"funciona",diu:400,kru:1,krcr:1.8}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[{t:"Retiro inmediato del catéter y antifúngico dos semanas o más",pts:2,sig:"n2",ef:st=>{st.cat="retirado";st.hd=true;st.rx=false;st.efl=150},fb:"Correcto (1C): retirar pronto baja la mortalidad. El antifúngico sigue ≥ 2 semanas tras el retiro."},
+   {t:"Fluconazol IP y conservar el catéter, vigilando la respuesta cinco días",pts:0,sig:"n2",ef:st=>{st.efl=1600},fb:"Conservar el catéter en peritonitis fúngica eleva muerte y fracaso."},
+   {t:"Anfotericina B IP por el catéter durante dos semanas",pts:0,sig:"n2",ef:st=>{st.efl=1500},fb:"La anfotericina IP irrita el peritoneo (peritonitis química) y no evita el retiro."}]},
+  n2:{t:"¿Qué habría evitado este episodio?",
+  op:[{t:"Nistatina o fluconazol cada vez que reciba antibióticos",pts:2,sig:"fin",fb:"Sí (1B): por cualquier indicación, no solo por peritonitis."},
+   {t:"Mupirocina nasal cada semana en todos los pacientes en diálisis",pts:0,sig:"fin",fb:"La mupirocina apunta a S. aureus; no previene hongos."},
+   {t:"Cambiar a icodextrina en todas las bolsas del día",pts:0,sig:"fin",fb:"La solución no se relaciona con la peritonitis fúngica."}]}},
+ fin:dpFin,ref:"ISPD peritonitis 2022 (Li, PDI 2022;42:110)"},
+{id:"dp_c6",titulo:"Falla de ultrafiltración",
+ intro:'Hombre de 52 años, 8 años en DP, anúrico, con varias peritonitis. UF diaria 200 mL, edema ++. Usa ya dos bolsas de 4.25 %.',
+ st:dpB({edad:52,tr:"pa",mem:"aqp",kru:0,krcr:0,diu:0,n425:2,edema:2}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Cuál es tu primer paso?",
+  op:[{t:"Descarto fuga, catéter mal colocado y estreñimiento",pts:2,sig:"n2",fb:"Bien: ISPD 2021 pide excluir causas mecánicas antes de culpar a la membrana."},
+   {t:"Asumo transporte rápido y lo paso a DPA desde hoy mismo",pts:0,sig:"n2",fb:"Sin PET no sabes el tipo; además el PET de hace años no sirve."},
+   {t:"Le agrego una tercera bolsa de 4.25 % al día",pts:0,sig:"n2",ef:st=>{st.n425=3},fb:"Más glucosa acelera el daño de membrana sin corregir la causa."}]},
+  n2:{t:"Sin fugas. PET 4.25 %: UF 250 mL, D/P creatinina 0.70, dip de sodio 2 mmol/L. ¿Interpretación?",pre:st=>{st.x=[["PET","UF 250 · D/P 0.70","bad"],["Dip Na","2 mmol/L","bad"]]},
+  op:[{t:"Baja conductancia osmótica: acuaporinas o fibrosis",pts:2,sig:"n3",fb:"Correcto: transporte casi promedio con dip ≤ 5 mmol/L. Tras 8 años y peritonitis, piensa en fibrosis."},
+   {t:"Transporte rápido: el gradiente se disipa muy pronto",pts:0,sig:"n3",fb:"D/P 0.70 es promedio alto, no rápido; el dato clave es el dip casi nulo."},
+   {t:"Reabsorción linfática alta con membrana sana",pts:0,sig:"n3",fb:"Con reabsorción aislada el dip se conserva; aquí falta el agua libre."}]},
+  n3:{t:"¿Qué le propones?",
+  op:[{t:"Planear HD o trasplante y hablar del riesgo de EPS",pts:2,sig:"fin",ef:st=>{st.hd=true;st.rx=false;st.edema=1},fb:"Sin función residual y con membrana dañada, la transferencia oportuna evita sobrecarga y EPS (ISPD 2021)."},
+   {t:"Seguir con más 4.25 % hasta que aparezca obstrucción",pts:0,sig:"fin",ef:st=>{st.n425=3;st.edema=3},fb:"Prolonga la exposición a glucosa y aumenta el riesgo de EPS."},
+   {t:"Icodextrina nocturna y revalorar en un año sin más",pts:1,sig:"fin",ef:st=>{st.noc="ico";st.edema=2},fb:"La icodextrina ayuda algo (usa poros pequeños), pero sin un plan de transferencia te quedas corto."}]}},
+ fin:dpFin,ref:"ISPD membrana 2021 (Morelle, PDI 2021;41:352) · CCN 7.ª ed. cap. 102"},
+{id:"dp_c7",titulo:"Hidrotórax",
+ intro:'Mujer de 44 años, inició DPCA hace 2 semanas. Disnea progresiva; derrame pleural derecho grande. Sin insuficiencia cardiaca.',
+ st:dpB({sexo:"M",edad:44,talla:156,peso:60,hidro:true,diu:900,kru:3,krcr:5,edema:0,x:[["SpO₂","90 %","bad"]]}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Cómo confirmas la causa?",
+  op:[{t:"Toracocentesis: glucosa pleural mucho mayor que la sérica",pts:2,sig:"n2",ef:st=>{st.x=[["Glucosa pleural","480 mg/dL","bad"]]},fb:"Así se confirma la fuga de dializado; el gammagrama con isótopo IP también sirve."},
+   {t:"Diurético intravenoso y seguir la DP igual que antes",pts:0,sig:"n2",ef:st=>{st.x=[["SpO₂","88 %","bad"]]},fb:"El derrame es dializado; el diurético no lo quita mientras siga entrando."},
+   {t:"Pleurodesis inmediata con talco, sin estudiar antes el líquido pleural",pts:0,sig:"n2",fb:"Primero confirma; hay otras causas de derrame en ERC."}]},
+  n2:{t:"Confirmado. ¿Manejo inicial?",
+  op:[{t:"Suspendo la DP o bajo a volúmenes pequeños en decúbito",pts:2,sig:"n3",ef:st=>{st.hidro=false;st.mod="dpa";st.vtot=6;st.cic=4;st.ult="no";st.x=[["SpO₂","96 %","ok"]]},fb:"Baja la presión que empuja el líquido por el diafragma; HD temporal si hace falta."},
+   {t:"Subo el volumen de las bolsas para compensar la UF que se pierde",pts:0,sig:"n3",ef:st=>{st.vol=2.5;st.voln=2.5},fb:"Más volumen = más presión intraperitoneal y más fuga."},
+   {t:"Agrego icodextrina en la noche y sigo igual de día",pts:0,sig:"n3",ef:st=>{st.noc="ico"},fb:"No cierra el defecto diafragmático."}]},
+  n3:{t:"Al reiniciar volúmenes completos, el derrame vuelve. ¿Opciones?",
+  op:[{t:"Reparación por toracoscopia o pleurodesis, o pasar a HD",pts:2,sig:"fin",ef:st=>{st.hd=true;st.rx=false},fb:"Hay reportes de éxito con reparación; si no es posible, la HD es lo más seguro (CCN cap. 102)."},
+   {t:"Toracocentesis seriadas cada semana y seguir con la DP sin cambios",pts:0,sig:"fin",ef:st=>{st.hidro=true},fb:"Expone a neumotórax e infección y no resuelve la fuga."},
+   {t:"Diálisis con cicladora de noche y volúmenes completos",pts:0,sig:"fin",ef:st=>{st.hidro=true},fb:"El decúbito ayuda solo con volúmenes bajos; con volumen completo recurre."}]}},
+ fin:dpFin,ref:"CCN 7.ª ed. cap. 102 (hidrotórax) · Applied Peritoneal Dialysis"},
+{id:"dp_c8",titulo:"Diabético con carga de glucosa",
+ intro:'Hombre de 60 años, diabético, en DPCA con 2 bolsas de 4.25 % para controlar volumen. HbA1c 9.4 %, triglicéridos 380 mg/dL, orina 300 mL.',
+ st:dpB({edad:60,peso:82,talla:172,sold:"g25",n425:2,noc:"g25",diu:300,kru:1,krcr:1.6,edema:1}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Cómo bajas la glucosa sin perder UF?",
+  op:[{t:"Icodextrina en la noche, menos sal y furosemida oral",pts:2,sig:"n2",ef:st=>{st.noc="ico";st.n425=0;st.sold="g15";st.edema=1},fb:"Ahorra glucosa sin perder volumen: icodextrina, sal baja y diurético mientras haya orina."},
+   {t:"Más insulina basal y conservar las dos bolsas diarias de 4.25 %",pts:1,sig:"n2",fb:"Trata la glucemia pero no la carga de glucosa sobre la membrana ni los lípidos."},
+   {t:"Todas a 1.5 %, aunque se quede con edema",pts:0,sig:"n2",ef:st=>{st.n425=0;st.sold="g15";st.noc="g15";st.edema=3},fb:"Cambias un problema por otro: la sobrecarga mata más que la glucosa."}]},
+  n2:{t:"Con icodextrina, su glucómetro marca 380 mg/dL sin síntomas. ¿Qué haces?",
+  op:[{t:"Verifico con laboratorio o glucómetro sin GDH-PQQ",pts:2,sig:"fin",ef:st=>{st.x=[["Glucosa sérica","148 mg/dL","ok"]]},fb:"La maltosa da lecturas falsas altas en GDH-PQQ; corregir con insulina puede causar hipoglucemia grave."},
+   {t:"Subo la insulina rápida según su esquema de escala",pts:0,sig:"fin",ef:st=>{st.x=[["Glucosa sérica","48 mg/dL","bad"]]},fb:"Hipoglucemia: el glucómetro leía maltosa."},
+   {t:"Suspendo la icodextrina por hiperglucemia grave",pts:0,sig:"fin",ef:st=>{st.noc="g425";st.n425=1},fb:"La glucosa real era normal; perdiste la mejor herramienta para ahorrar glucosa."}]}},
+ fin:dpFin,ref:"CCN 7.ª ed. caps. 101-102 · ISPD prescripción 2020"},
+{id:"dp_c9",titulo:"Cambio a DPA",
+ intro:'Hombre de 34 años en DPCA, trabaja de día y no puede hacer recambios en la oficina. Transporte promedio alto. Orina 300 mL.',
+ st:dpB({edad:34,peso:74,talla:175,diu:300,kru:1,krcr:1.6,edema:0}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Qué prescripción de DPA propones?",
+  op:[{t:"Cinco ciclos de 2 L en 9 h y día húmedo con icodextrina",pts:2,sig:"n2",ef:st=>{st.mod="dpa";st.vtot=10;st.cic=5;st.perm=90;st.ult="ico"},fb:"Buen equilibrio: el día húmedo sostiene depuración y UF sin recambios en la oficina."},
+   {t:"Cinco ciclos de 2 L en 9 h y dejar el día completamente seco",pts:1,sig:"n2",ef:st=>{st.mod="dpa";st.vtot=10;st.cic=5;st.perm=90;st.ult="no"},fb:"Cómodo, pero con poca orina el Kt/V y la UF caen: mira el monitor."},
+   {t:"Quince ciclos de 30 minutos para depurar mucho más",pts:0,sig:"n2",ef:st=>{st.mod="dpa";st.vtot=20;st.cic=15;st.perm=10;st.ult="no"},fb:"Tiempo muerto de llenado/drenaje, más costo y muy poco sodio removido."}]},
+  n2:{t:"A los 3 meses: TA 162/98, sed, edema +. UF nocturna buena pero sodio removido bajo. ¿Ajuste?",pre:st=>{st.edema=1;st.x=[["TA","162/98","bad"]]},
+  op:[{t:"Menos sal y alargo las permanencias de la noche",pts:2,sig:"fin",ef:st=>{st.cic=4;st.perm=110;st.edema=0;st.x=[["TA","138/84","ok"]]},fb:"Permanencias más largas recuperan sodio tras el cribado; la sal es la otra mitad."},
+   {t:"Más ciclos cortos para sacar más agua de noche",pts:0,sig:"fin",ef:st=>{st.cic=8;st.perm=40;st.x=[["TA","168/100","bad"]]},fb:"Más agua libre sin sodio: más sed y más hipertensión."},
+   {t:"Cambio todos los ciclos nocturnos a la bolsa de 2.5 %",pts:1,sig:"fin",ef:st=>{st.sola="g25";st.x=[["TA","150/92","warn"]]},fb:"Saca más agua, pero sube la glucosa y el sodio sigue rezagado si los ciclos son cortos."}]}},
+ fin:dpFin,ref:"CCN 7.ª ed. cap. 101 (DPA) · ISPD membrana 2021 (cribado de sodio)"},
+{id:"dp_c10",titulo:"Hipopotasemia",
+ intro:'Mujer de 71 años en DPCA, come poco. K 2.8 mEq/L, albúmina 2.9 g/dL. Estreñimiento y debilidad.',
+ st:dpB({sexo:"M",edad:71,talla:152,peso:52,diu:400,kru:1,krcr:1.5,edema:0,x:[["K sérico","2.8 mEq/L","bad"],["Albúmina","2.9 g/dL","warn"]]}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[{t:"Potasio oral, dieta con potasio y evaluar nutrición",pts:2,sig:"n2",ef:st=>{st.x=[["K sérico","3.7 mEq/L","ok"],["Albúmina","3.1 g/dL","warn"]]},fb:"ISPD 2020 y 2022: suplementa por dieta o vía oral; refleja mala ingesta."},
+   {t:"Cloruro de potasio en cada bolsa como rutina fija",pts:1,sig:"n2",ef:st=>{st.x=[["K sérico","3.5 mEq/L","ok"],["Albúmina","2.9 g/dL","warn"]]},fb:"Puede usarse en casos seleccionados, pero no trata la causa nutricional."},
+   {t:"Nada: en diálisis peritoneal el potasio bajo es frecuente y benigno",pts:0,sig:"n2",ef:st=>{st.x=[["K sérico","2.6 mEq/L","bad"],["Albúmina","2.8 g/dL","bad"]]},fb:"Frecuente sí, benigno no: se asocia a peritonitis y muerte."}]},
+  n2:{t:"¿Por qué importa además del riesgo de arritmia?",
+  op:[{t:"Se asocia a peritonitis entérica por menor motilidad",pts:2,sig:"fin",fb:"Hipomotilidad y sobrecrecimiento bacteriano favorecen la translocación (ISPD 2022, 2C)."},
+   {t:"Acelera la pérdida de la función renal residual",pts:0,sig:"fin",fb:"No es el mecanismo descrito; el riesgo clave es infeccioso y nutricional."},
+   {t:"Disminuye la depuración peritoneal de la creatinina",pts:0,sig:"fin",fb:"El transporte de solutos no depende del potasio sérico."}]}},
+ fin:dpFin,ref:"ISPD peritonitis 2022 (hipopotasemia, 2C) · ISPD prescripción 2020"},
+{id:"dp_c11",titulo:"Obesidad, presión y hernia",
+ intro:'Hombre de 49 años, IMC 36, en DPCA con 2.5 L. Molestia abdominal, PIP 21 cm H₂O, aumento de volumen inguinal y edema genital.',
+ st:dpB({edad:49,peso:105,talla:171,vol:2.5,voln:2.5,hernia:true,edema:1,diu:600,kru:2,krcr:3,x:[["PIP","21 cm H₂O","bad"]]}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Qué sugiere el edema genital?",
+  op:[{t:"Hernia inguinal o conducto peritoneovaginal permeable",pts:2,sig:"n2",fb:"Correcto; la TC con contraste IP o el gammagrama muestran el trayecto."},
+   {t:"Sobrecarga generalizada por mala adherencia a la dieta",pts:0,sig:"n2",fb:"La sobrecarga da edema simétrico; el genital aislado orienta a fuga."},
+   {t:"Trombosis venosa pélvica por compresión del catéter",pts:0,sig:"n2",fb:"Poco probable; primero descarta fuga por hernia."}]},
+  n2:{t:"TC: hernia inguinal derecha con dializado. ¿Manejo?",
+  op:[{t:"Reparar la hernia; mientras, DPA supina con volúmenes bajos",pts:2,sig:"fin",ef:st=>{st.hernia=false;st.mod="dpa";st.vtot=9;st.cic=6;st.perm=70;st.ult="no";st.x=[["PIP","13 cm H₂O","ok"]]},fb:"Hernias se reparan; baja la PIP en decúbito y reinicia volúmenes de forma gradual."},
+   {t:"Subo a 3 L por recambio para compensar la UF que se va por la hernia",pts:0,sig:"fin",ef:st=>{st.vol=3;st.voln=3;st.x=[["PIP","24 cm H₂O","bad"]]},fb:"Más presión, más fuga y riesgo de estrangulación."},
+   {t:"Faja abdominal y sigo la misma prescripción de DPCA",pts:0,sig:"fin",fb:"No corrige el defecto; la fuga continúa."}]}},
+ fin:dpFin,ref:"CCN 7.ª ed. caps. 101-102 (PIP, fugas, hernias) · ISPD acceso 2019"},
+{id:"dp_c12",titulo:"Peritonitis esclerosante encapsulante",
+ intro:'Mujer de 41 años, 9 años en DP con 4 peritonitis; pasó a HD hace 4 meses. Vómito, distensión, pérdida de 8 kg. TC: asas agrupadas con peritoneo engrosado y calcificado.',
+ st:dpB({sexo:"M",edad:41,talla:158,peso:48,rx:false,hd:true,eps:true,cat:"retirado",diu:0,x:[["Peso","−8 kg","bad"],["PCR","45 mg/L","warn"]]}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Diagnóstico más probable?",
+  op:[{t:"Peritonitis esclerosante encapsulante tras dejar la DP",pts:2,sig:"n2",fb:"Clínica de obstrucción + imagen de capullo. Muchas aparecen tras pasar a HD o trasplante."},
+   {t:"Adherencias simples por cirugías abdominales previas",pts:0,sig:"n2",fb:"El engrosamiento y calcificación peritoneal con encapsulamiento orientan a EPS."},
+   {t:"Peritonitis bacteriana tardía por un catéter residual",pts:0,sig:"n2",fb:"No hay catéter ni datos de infección activa."}]},
+  n2:{t:"¿Manejo?",
+  op:[{t:"Nutrición y equipo quirúrgico experto en enterólisis",pts:2,sig:"fin",ef:st=>{st.x=[["Peso","estable","ok"]]},fb:"La cirugía experta cura 70–80 %; la nutrición parenteral prepara. ~50 % de los leves cede solo."},
+   {t:"Tamoxifeno como única terapia y alta a domicilio",pts:0,sig:"fin",fb:"Tamoxifeno y esteroides se usan, pero sin evidencia sólida; no reemplazan nutrición ni cirugía."},
+   {t:"Reiniciar la DP para lavar la fibrina y los restos de la cavidad",pts:0,sig:"fin",fb:"Con EPS en DP el consenso es suspenderla, no reiniciarla."}]}},
+ fin:st=>"La EPS es rara pero grave; el tiempo en DP es el mayor factor de riesgo (2–3 % a 5 años, hasta 6–20 % a 10).",ref:"CCN 7.ª ed. cap. 102 · ISPD posición EPS 2017"},
+{id:"dp_c13",titulo:"DP de inicio urgente",
+ intro:'Hombre de 39 años, ERC 5 sin acceso, K 6.1, sin edema pulmonar, náusea. Se colocó catéter por laparoscopía ayer. Quiere evitar el catéter venoso.',
+ st:dpB({edad:39,peso:68,talla:170,diu:900,kru:3,krcr:4.5,n:0,noc:"no",rx:false,edema:0,x:[["K sérico","6.1 mEq/L","bad"]]}),monitor:dpMon,canvas:dpCasoCv,
+ nodos:{n1:{t:"¿Cómo inicias?",
+  op:[{t:"DPA en decúbito con 1 L por ciclo y días secos",pts:2,sig:"n2",ef:st=>{st.rx=undefined;st.mod="dpa";st.vtot=8;st.cic=8;st.perm=50;st.ult="no";st.x=[["K sérico","4.9 mEq/L","ok"]]},fb:"Inicio urgente seguro: baja presión, menos fugas; sube a 2 L en 1–2 semanas."},
+   {t:"DPCA de 4 × 2 L desde hoy con el paciente caminando",pts:0,sig:"n2",ef:st=>{st.rx=undefined;st.n=3;st.noc="g15";st.x=[["K sérico","4.8 mEq/L","ok"],["Fuga","pericatéter","bad"]]},fb:"Volumen alto de pie con catéter recién puesto: fuga pericatéter frecuente."},
+   {t:"Esperar dos semanas sin diálisis aunque suba el K",pts:0,sig:"n2",ef:st=>{st.x=[["K sérico","6.8 mEq/L","bad"]]},fb:"Con hiperpotasemia y síntomas no se espera; el inicio urgente en DP es una opción válida."}]},
+  n2:{t:"Día 5: sale líquido claro por el orificio; glucosa del líquido alta. ¿Qué haces?",
+  op:[{t:"Reposo o volúmenes más bajos unos días, cultivo y vigilar",pts:2,sig:"fin",ef:st=>{st.vtot=6;st.x=[["Fuga","cediendo","ok"]]},fb:"La mayoría de las fugas tempranas cierran con reposo; la fuga aumenta el riesgo de infección."},
+   {t:"Sigo igual: es normal que se moje un poco el orificio al inicio de la DP",pts:0,sig:"fin",ef:st=>{st.x=[["Fuga","persistente","bad"]]},fb:"Glucosa alta = dializado. Ignorarla favorece infección del túnel."},
+   {t:"Retiro el catéter y lo paso a hemodiálisis definitiva",pts:0,sig:"fin",ef:st=>{st.hd=true;st.rx=false},fb:"Excesivo: la fuga temprana suele resolverse sin perder la modalidad."}]}},
+ fin:dpFin,ref:"ISPD acceso peritoneal 2019 (Crabtree, PDI 2019;39:414) · CCN 7.ª ed. cap. 102 (fugas)"}];
+
+/* ---------- registro ---------- */
+taller({id:"dp",icon:"🫧",titulo:"Diálisis peritoneal",desc:"Bolsas, cicladora, PET, peritonitis, casos y láminas.",grupo:"2 · Terapias extracorpóreas",orden:50,
+ abrir:back=>tMenu("🫧 DIÁLISIS PERITONEAL",
+  'Para prescribir y revisar en consulta o guardia, y para estudiar. ISPD 2020: prescripción <b>dirigida a metas</b>; Kt/V 1.7 es referencia, no meta rígida. Pantallas de estilo genérico, sin marcas: confirma con tu equipo y el inserto.',
+  [{icon:"🧴",t:"Bolsas de DPCA",d:"Recambios, volúmenes, concentraciones e icodextrina: UF, Kt/V, glucosa y sodio.",fn:b=>tCalc(DP_SIMA,b)},
+   {icon:"🖥️",t:"Cicladora (DPA)",d:"Volumen, ciclos, permanencia, tidal y último llenado; tiempo de máquina.",fn:b=>tCalc(DP_SIMB,b)},
+   {icon:"🧪",t:"PET y falla de UF",d:"D/P creatinina, D/D0, dip de sodio, mini-PET y tipo de falla.",fn:b=>tCalc(DP_PET,b)},
+   {icon:"📝",t:"Prescripción",d:"Kt/V medido, volumen de llenado/PIP y metas ISPD 2020.",fn:b=>tMenu("📝 Prescripción de DP","",
+    [{icon:"📏",t:"Kt/V y ClCr medidos (24 h)",fn:c=>tCalc(DP_KTV,c)},
+     {icon:"🎈",t:"Volumen de llenado y PIP",fn:c=>tCalc(DP_VOL,c)},
+     {icon:"🎯",t:"Metas, incremental e inicio urgente",fn:c=>tLamina("Prescripción ISPD 2020",DP_L6,c)},
+     {icon:"🔁",t:"DPA: ciclos, tidal y último llenado",fn:c=>tLamina("DPA",DP_L9,c)}],b)},
+   {icon:"🦠",t:"Peritonitis e infecciones",d:"Diagnóstico, dosis IP ISPD 2022, duración; orificio y túnel.",fn:b=>tMenu("🦠 Infecciones en DP","",
+    [{icon:"💉",t:"Diagnóstico y antibiótico IP",fn:c=>tCalc(DP_PERIT,c)},
+     {icon:"🩹",t:"Orificio de salida y túnel (ISPD 2023)",fn:c=>tLamina("Orificio y túnel",DP_L8,c)}],b)},
+   {icon:"⚠️",t:"Complicaciones",d:"Catéter, fugas, hernias, hidrotórax, hemoperitoneo, hipopotasemia y EPS.",fn:b=>tLamina("Complicaciones de la DP",DP_L7,b)},
+   {icon:"🩺",t:"Casos",d:DP_CASOS.length+" casos donde tus decisiones cambian UF, Kt/V, edema, cultivo y catéter.",fn:b=>tCasos("Casos de DP",DP_CASOS,b)},
+   {icon:"📖",t:"Láminas",d:"Tres poros, PET, glucosa vs icodextrina, cribado de sodio y peritonitis.",fn:b=>tMenu("📖 Láminas de DP","",
+    [{icon:"🫧",t:"Modelo de tres poros",fn:c=>tLamina("Modelo de tres poros",DP_L1,c)},
+     {icon:"📈",t:"Transporte y curvas del PET",fn:c=>tLamina("Transporte y PET",DP_L2,c)},
+     {icon:"🍬",t:"UF: glucosa vs icodextrina",fn:c=>tLamina("Glucosa vs icodextrina",DP_L3,c)},
+     {icon:"🧂",t:"Cribado de sodio",fn:c=>tLamina("Cribado de sodio",DP_L4,c)},
+     {icon:"🦠",t:"Peritonitis y antibióticos IP",fn:c=>tLamina("Peritonitis y vía IP",DP_L5,c)},
+     {icon:"📚",t:"Fuentes",fn:c=>tLamina("Fuentes del taller",DP_FUENTES,c)}],b)}],back)});
