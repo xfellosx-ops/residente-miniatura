@@ -113,7 +113,8 @@ const ECALC_PLAN={id:"plan",titulo:"Plan hora por hora",
   tTxt(x,tN(hi,0),4,Y0-2,TPAL.dim,9);tTxt(x,tN(lo,0),4,Y0+H-8,TPAL.dim,9);
   tTxt(x,"0 h",X0,Y0+H+4,TPAL.dim,9);tTxt(x,"12 h",px(12)-8,Y0+H+4,TPAL.dim,9);tTxt(x,"24 h",px(24)-16,Y0+H+4,TPAL.dim,9);
   tTxt(x,"limite +"+tN(lim,0),px(hmax)-62,py(na0+lim)-10,TPAL.warn,9);
-  const fin=nav(24);if(isFinite(fin))tTxt(x,"24 h: "+tN(fin,1),px(hmax)-72,py(tCl(fin,lo,hi))+4,fin-na0>lim?TPAL.bad:TPAL.ok,10)},
+  const fin=nav(24);if(isFinite(fin)){const Yf=tCl(py(tCl(fin,lo,hi))+4,Y0+2,Y0+H-12);
+   tTxt(x,"24 h: "+tN(fin,1),px(hmax)-96,Yf,fin-na0>lim?TPAL.bad:TPAL.ok,10)}},
  formula:"Na(t) = [ACT·Na₀ + V<sub>inf</sub>·(Na+K)<sub>inf</sub> − V<sub>orina</sub>·(Na+K)<sub>orina</sub>] / (ACT + V<sub>inf</sub> − V<sub>orina</sub>)<br>"+
   "Es Adrogué-Madias con la orina incluida (balance de tonicidad de Barsoum-Levine). Vuelve a medir el Na cada 2–4 h: la fórmula no sabe cuándo se apaga la ADH.",
  ref:"Barsoum & Levine, Nephrol Dial Transplant 2002; guía europea de hiponatremia 2014; JAMA 2022;328:280"};
@@ -394,7 +395,8 @@ const ELAM_AM=[
  {t:"Un litro de salina 3 % trae 513 mEq de Na. El paciente con Na 118 y 42 L de agua tiene 42 × 118 ≈ 4956 mEq disueltos.",
   dib:(x,f)=>{tBox(x,0,0,160,96,TPAL.scr);eCuerpo(x,16,28,TPAL.azul);tTxt(x,"Na 118",10,80,TPAL.txt,8);
    tBox(x,80,20,54,50,"#0b2436","#23405c");tTxt(x,"3 %",96,26,TPAL.blanco,9);tTxt(x,"513",94,40,TPAL.amar,10);tTxt(x,"mEq/L",92,54,TPAL.dim,7);
-   eGota(x,74,30+((f*3)%34),TPAL.amar)}},
+   for(let i=0;i<3;i++)eGota(x,72,24+((f*3+i*12)%36),TPAL.amar);
+   tBox(x,66,72,16,2,TPAL.amar);tBox(x,78,70,2,6,TPAL.amar)}},
  {t:"Al entrar, el numerador sube 513 y el denominador sube 1 L. El Na nuevo = (4956 + 513) / 43 ≈ 127… eso es la fórmula de Adrogué-Madias.",
   dib:(x,f)=>{tBox(x,0,0,160,96,TPAL.scr);tTxt(x,"(ACTxNa + 513)",14,24,TPAL.txt,9);tBox(x,12,36,124,2,TPAL.txt);
    tTxt(x,"ACT + 1",52,42,TPAL.txt,9);tTxt(x,"118  ->  127",34,62,((f>>3)%2)?TPAL.ok:TPAL.amar,11);tTxt(x,"+9 mEq/L por litro",26,80,TPAL.dim,8)}},
