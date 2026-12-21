@@ -74,7 +74,8 @@ function analiza(v){
  if(o.agE){if(N(v.lac)&&v.lac>=4)P.push("Lactato ≥4: acidosis láctica (tipo A hipoperfusión; tipo B metformina, linfoma, tiamina).");
   else if(N(v.lac)&&v.lac>2)P.push("Lactato 2–4: aporta, pero puede no explicar toda la brecha.");
   if(N(v.glu)&&v.glu>=250)P.push("Glucosa alta + brecha: busca cetoacidosis (β-hidroxibutirato ≥3 mmol/L).");
-  else P.push("Glucosa normal + brecha: piensa CAD euglucémica (iSGLT2), cetoacidosis alcohólica o de ayuno, uremia, tóxicos (metanol, etilenglicol, salicilatos), 5-oxoprolina.");
+  else if(N(v.glu))P.push("Glucosa <250 + brecha: piensa CAD euglucémica (iSGLT2), cetoacidosis alcohólica o de ayuno, uremia, tóxicos (metanol, etilenglicol, salicilatos), 5-oxoprolina.");
+  else P.push("Brecha alta: mide glucosa, cetonas, lactato, creatinina y osmolalidad (cetoacidosis, láctica, uremia, tóxicos, 5-oxoprolina).");
   if(o.og!=null&&o.og>10)P.push("Brecha osmolar alta + brecha aniónica: alcohol tóxico (metanol/etilenglicol) hasta demostrar lo contrario.");}
  if(o.agBaja)P.push("Brecha muy baja: hipoalbuminemia, paraproteína IgG catiónica, litio o bromuro (artefacto de cloro).");
  if(p==="am"&&!o.agE)P.push("Sin brecha: diarrea, SS 0.9 %, ATR, ERC temprana, ureterosigmoidostomía. Usa la BAU (NH₄⁺) y el pH urinario.");
@@ -106,7 +107,8 @@ function mapa(x,P,t){
  // zona normal
  x.strokeStyle=TPAL.ok;x.lineWidth=1;x.strokeRect(Math.round(mX(7.35))+.5,Math.round(mY(26))+.5,Math.round(mX(7.45)-mX(7.35)),Math.round(mY(22)-mY(26)));
  CUR.forEach(([pts,c,lab])=>{curva(x,pts,c);let k=pts.length-1;while(k>0){const X=mX(pts[k][0]),Y=mY(pts[k][1]);if(enM(X,Y))break;k--}
-  const X=Math.round(mX(pts[k][0])),Y=Math.round(mY(pts[k][1]));tTxt(x,lab,tCl(X-(lab==="AM"?2:6),MX+1,MX+MW-12),tCl(Y+(lab==="ALc"||lab==="AM"?1:-7),MY+1,MY+MH-6),c,5)});
+  if(lab==="AM"){k=0;while(k<pts.length-1&&!enM(mX(pts[k][0]),mY(pts[k][1])))k++}
+  const X=Math.round(mX(pts[k][0])),Y=Math.round(mY(pts[k][1]));tTxt(x,lab,tCl(X-(lab==="AM"?-2:6),MX+1,MX+MW-12),tCl(Y+(lab==="ALc"?1:lab==="AM"?-8:-7),MY+1,MY+MH-6),c,5)});
  // ejes
  [7.0,7.2,7.4,7.6].forEach(ph=>{const X=Math.round(mX(ph));x.fillStyle=TPAL.dim;x.fillRect(X,MY+MH,1,2);tTxt(x,ph.toFixed(1),X-5,MY+MH+2,TPAL.dim,5)});
  [10,24,40].forEach(h=>{const Y=Math.round(mY(h));x.fillStyle=TPAL.dim;x.fillRect(MX-2,Y,2,1);tTxt(x,String(h),MX-11,Y-2,TPAL.dim,5)});
@@ -125,7 +127,7 @@ function gasometro(x,P,t){x.save();x.setTransform(2,0,0,2,0,0);x.imageSmoothingE
  fila("pH",N(P.ph)?(+P.ph).toFixed(2):"—",nivPH(P.ph)||TPAL.txt,5);
  fila("pCO₂",N(P.pc)?String(Math.round(P.pc)):"—",!N(P.pc)?TPAL.txt:P.pc<35||P.pc>45?TPAL.warn:TPAL.ok,24);
  fila("HCO₃",N(P.h)?String(Math.round(P.h)):"—",!N(P.h)?TPAL.txt:P.h<22||P.h>26?TPAL.warn:TPAL.ok,43);
- fila(P.l4||"BA",N(P.v4)?String(Math.round(P.v4)):"—",P.c4||TPAL.txt,62);
+ fila(P.l4||"BA",N(P.v4)?(+P.v4).toFixed(P.d4||0):"—",P.c4||TPAL.txt,62);
  tTxt(x,(P.tag||"").slice(0,10),6,82,P.ctag||TPAL.txt,5);
  const on=((t||0)/500|0)%2===0;x.fillStyle=on?TPAL.ok:"#1d5a3a";x.fillRect(50,5,2,2);
  mapa(x,P,t);x.restore()}
@@ -248,7 +250,7 @@ const MON={ph:["pH",s=>(+s.ph).toFixed(2),s=>lvPH(s.ph)],pco2:["pCO₂",s=>Math.
 function caso(id,titulo,intro,st,claves,nodos,fin,ref){if(st.na!=null&&st.cl!=null)st.ag=st.na-st.cl-st.hco3;if(st.ph==null)st.ph=r2(phDe(st.hco3,st.pco2));st.tr=[];
  return{id:"ab_"+id,titulo,intro,st,nodos,inicio:"n1",ref,
   monitor:s=>["ph","pco2","hco3"].concat(claves,["est"]).filter(k=>s[k]!=null).map(k=>[MON[k][0],String(MON[k][1](s)),MON[k][2](s)]),
-  canvas:(x,s)=>{const o=analiza({ph:s.ph,pco2:s.pco2,hco3:s.hco3,na:s.na,cl:s.cl})||{};gasometro(x,{ph:s.ph,pc:s.pco2,h:s.hco3,tr:s.tr,v4:s.k,l4:"K⁺",c4:s.k<3.5||s.k>5.2?TPAL.warn:TPAL.ok,tag:TAGP[o.prim]||"",ctag:TPAL.warn},Date.now())},
+  canvas:(x,s)=>{const o=analiza({ph:s.ph,pco2:s.pco2,hco3:s.hco3,na:s.na,cl:s.cl})||{};gasometro(x,{ph:s.ph,pc:s.pco2,h:s.hco3,tr:s.tr,v4:s.k,l4:"K⁺",d4:1,c4:s.k<3.5||s.k>5.2?TPAL.warn:TPAL.ok,tag:TAGP[o.prim]||"",ctag:TPAL.warn},Date.now())},
   fin:s=>fin(s)+'<br><span class="small">Final: pH '+(+s.ph).toFixed(2)+' · pCO₂ '+Math.round(s.pco2)+' · HCO₃ '+Math.round(s.hco3)+(s.k!=null?' · K '+tN(s.k,1):'')+'</span>'}}
 const D=(vis,mas)=>vis+(mas?'<details><summary>Ver más</summary>'+mas+'</details>':'');
 
@@ -257,18 +259,18 @@ caso("cad","Cetoacidosis diabética",
  "Mujer de 19 años con DM1. Dos días de vómito y dolor abdominal. Respira profundo y rápido; mucosas secas, FC 124, PA 96/60.",
  {na:132,cl:96,hco3:8,pco2:20,k:5.6,glu:520,est:"Kussmaul, deshidratada",lv:"bad"},["k","ag","glu"],{
  n1:{t:"β-hidroxibutirato 6.2 mmol/L. Acidosis con brecha 28 y Winter adecuado (20 ± 2). ¿Qué haces primero?",op:[
-  {t:"Cristaloide IV 1–1.5 L en la primera hora y medir K antes de la insulina",pts:2,ef:s=>{mv(s,{hco3:9,pco2:21,k:5.4,glu:440,est:"mejor perfundida",lv:"warn"})},fb:D("Correcto: el volumen baja la glucosa, mejora la perfusión y permite revisar el K.","ADA 2024 acepta SS 0.9 % o cristaloide balanceado; luego 250–500 mL/h según volemia y Na corregido.")},
-  {t:"Bolo de insulina IV de inmediato, antes de los líquidos",pts:0,ef:s=>{mv(s,{hco3:8,pco2:20,k:4.6,glu:470,est:"hipotensa (PA 82/50)",lv:"bad"})},fb:"La insulina sin volumen mete agua y K a la célula: cae la PA y baja el K. Primero volumen; revisa K antes de la insulina."},
-  {t:"Bicarbonato de sodio 100 mEq IV",pts:0,ef:s=>{mv(s,{hco3:11,pco2:24,k:5.0,est:"sin cambio clínico",lv:"bad"})},fb:D("Con pH ≥7.0 no está indicado (ADA 2024). Baja el K, sube la pCO₂ y retrasa la depuración de cetonas.","El bicarbonato se considera solo con pH <7.0.")}]},
+  {t:"Cristaloide 1–1.5 L en 1 h; insulina tras ver el K",pts:2,ef:s=>{mv(s,{hco3:9,pco2:21,k:5.4,glu:440,est:"mejor perfundida",lv:"warn"})},fb:D("Correcto: el volumen baja la glucosa, mejora la perfusión y permite revisar el K.","ADA 2024 acepta SS 0.9 % o cristaloide balanceado; luego 250–500 mL/h según volemia y Na corregido.")},
+  {t:"Bolo de insulina IV ya: la glucosa es lo más urgente",pts:0,ef:s=>{mv(s,{hco3:8,pco2:20,k:4.6,glu:470,est:"hipotensa (PA 82/50)",lv:"bad"})},fb:"La insulina sin volumen mete agua y K a la célula: cae la PA y baja el K. Primero volumen; revisa K antes de la insulina."},
+  {t:"Bicarbonato 100 mEq IV por el HCO₃ de 8 y Kussmaul",pts:0,ef:s=>{mv(s,{hco3:11,pco2:24,k:5.0,est:"sin cambio clínico",lv:"bad"})},fb:D("Con pH ≥7.0 no está indicado (ADA 2024). Baja el K, sube la pCO₂ y retrasa la depuración de cetonas.","El bicarbonato se considera solo con pH <7.0.")}]},
  n2:{t:s=>"K⁺ "+tN(s.k,1)+". ¿Cómo inicias la insulina?",op:[
-  {t:"Insulina IV 0.1 U/kg/h; K en los líquidos cuando baje de 5.0–5.2",pts:2,ef:s=>{mv(s,{hco3:13,pco2:26,k:4.3,glu:260,est:"mejorando",lv:"warn"})},fb:"Bien: con K 3.5–5.0 agregas 20–30 mEq/L de K; si K <3.5 retrasa la insulina y repón K primero."},
-  {t:"Insulina IV y KCl 40 mEq/h desde ya",pts:0,ef:s=>{mv(s,{hco3:12,pco2:25,k:6.2,glu:270,est:"ondas T picudas",lv:"bad"})},fb:"Con K ≥5.0–5.2 no se agrega K: se mide cada 2 h. Provocaste hiperpotasemia."},
-  {t:"Solo líquidos: la glucosa bajará sola",pts:0,ef:s=>{mv(s,{hco3:9,pco2:21,k:5.2,glu:330,est:"cetosis persistente",lv:"bad"})},fb:"Los líquidos bajan la glucosa, pero solo la insulina frena la cetogénesis. La brecha no cierra."}]},
+  {t:"Insulina 0.1 U/kg/h; K al bajar de 5.0–5.2",pts:2,ef:s=>{mv(s,{hco3:13,pco2:26,k:4.3,glu:260,est:"mejorando",lv:"warn"})},fb:"Bien: con K 3.5–5.0 agregas 20–30 mEq/L de K; si K <3.5 retrasa la insulina y repón K primero."},
+  {t:"Insulina IV y KCl 40 mEq/h desde ahora, preventivo",pts:0,ef:s=>{mv(s,{hco3:12,pco2:25,k:6.2,glu:270,est:"ondas T picudas",lv:"bad"})},fb:"Con K ≥5.0–5.2 no se agrega K: se mide cada 2 h. Provocaste hiperpotasemia."},
+  {t:"Solo líquidos por ahora: la glucosa bajará sola",pts:0,ef:s=>{mv(s,{hco3:9,pco2:21,k:5.2,glu:330,est:"cetosis persistente",lv:"bad"})},fb:"Los líquidos bajan la glucosa, pero solo la insulina frena la cetogénesis. La brecha no cierra."}]},
  n3:{pre:s=>{mv(s,{hco3:15,pco2:29,cl:110,na:136,glu:220,k:4.1,est:"despierta, tolera VO",lv:"warn"})},t:"A las 10 h: glucosa 220, HCO₃ 15, Cl 110, BA 11; β-hidroxibutirato 0.8. ¿Qué pasa?",op:[
-  {t:"Ahora es acidosis sin brecha (hiperclorémica): sigue insulina con dextrosa",pts:2,ef:s=>{mv(s,{hco3:19,pco2:33,cl:109,est:"resolviendo",lv:"ok"})},fb:D("Exacto: se perdieron cetoaniones (potencial HCO₃) en la orina y entró Cl del SS. Es esperable y se corrige solo.","Resolución ADA 2024: cetonas <0.6 mmol/L y pH venoso ≥7.3 o HCO₃ ≥18. Agrega dextrosa cuando la glucosa baje de 250.")},
-  {t:"Cambiar a solución balanceada para no seguir subiendo el Cl",pts:2,ef:s=>{mv(s,{hco3:19,pco2:33,cl:107,est:"resolviendo",lv:"ok"})},fb:"Razonable: menos Cl, menos acidosis hiperclorémica. No cambia el plan de insulina."},
-  {t:"Fracaso: duplica la insulina sin dextrosa",pts:0,ef:s=>{mv(s,{glu:58,est:"hipoglucemia",lv:"bad"})},fb:"La brecha ya cerró: el HCO₃ bajo es hiperclorémico, no cetosis. Provocaste hipoglucemia."},
-  {t:"Bicarbonato IV para normalizar el HCO₃",pts:0,ef:s=>{mv(s,{hco3:20,pco2:35,k:3.4,na:140,est:"hipopotasemia",lv:"warn"})},fb:"Innecesario: el riñón regenerará HCO₃. Bajaste el K."}]}},
+  {t:"Ya es sin brecha: sigue insulina con dextrosa",pts:2,ef:s=>{mv(s,{hco3:19,pco2:33,cl:109,est:"resolviendo",lv:"ok"})},fb:D("Exacto: se perdieron cetoaniones (potencial HCO₃) en la orina y entró Cl del SS. Es esperable y se corrige solo.","Resolución ADA 2024: cetonas <0.6 mmol/L y pH venoso ≥7.3 o HCO₃ ≥18. Agrega dextrosa cuando la glucosa baje de 250.")},
+  {t:"Cambiar a solución balanceada para frenar el Cl",pts:2,ef:s=>{mv(s,{hco3:19,pco2:33,cl:107,est:"resolviendo",lv:"ok"})},fb:"Razonable: menos Cl, menos acidosis hiperclorémica. No cambia el plan de insulina."},
+  {t:"Cetosis persistente: duplica insulina sin dextrosa",pts:0,ef:s=>{mv(s,{glu:58,est:"hipoglucemia",lv:"bad"})},fb:"La brecha ya cerró: el HCO₃ bajo es hiperclorémico, no cetosis. Provocaste hipoglucemia."},
+  {t:"Bicarbonato IV hasta normalizar el HCO₃ a 24",pts:0,ef:s=>{mv(s,{hco3:20,pco2:35,k:3.4,na:140,est:"hipopotasemia",lv:"warn"})},fb:"Innecesario: el riñón regenerará HCO₃. Bajaste el K."}]}},
  s=>D("La CAD empieza con brecha y suele terminar sin brecha. Δ/Δ inicial ≈1 por la cetonuria.","Diagnóstico ADA 2024: glucosa ≥200 (o DM conocida), cetonas ≥3 mmol/L, pH <7.3 o HCO₃ <18. Insulina IV fija 0.1 U/kg/h; K 3.5–5.0: agregar; <3.5: retrasar insulina. Bicarbonato solo si pH <7.0. Fosfato solo si <1 mg/dL o compromiso cardiaco/respiratorio."),
  "Umpierrez GE y cols. Hyperglycemic crises in adults with diabetes: consensus report. Diabetes Care 2024;47:1257; CCN 7.ª ed."),
 
@@ -276,18 +278,18 @@ caso("metanol","Metanol (alcohol adulterado)",
  "Hombre de 45 años tras beber alcohol de origen dudoso en una fiesta. 24 h después: visión borrosa \"como nieve\", dolor abdominal, taquipnea.",
  {na:140,cl:102,hco3:7,pco2:18,k:4.6,lac:2.6,og:39,est:"visión borrosa",lv:"bad"},["ag","og","lac"],{
  n1:{t:"BA 31, osmolalidad medida 330 (calculada 291): brecha osmolar 39. Etanol negativo. ¿Qué explica el cuadro?",op:[
-  {t:"Alcohol tóxico: metanol (formato → daño retiniano)",pts:2,fb:D("Brecha aniónica + brecha osmolar alta + síntomas visuales = metanol hasta demostrar lo contrario.","Al inicio la brecha osmolar es alta y la aniónica baja; al metabolizarse, sube la BA y baja la brecha osmolar. Una brecha osmolar normal no descarta el tóxico tardío.")},
-  {t:"Cetoacidosis alcohólica",pts:0,fb:D("Puede subir la brecha osmolar, pero casi nunca a ~39 ni con daño visual.","En cetoacidosis alcohólica la brecha osmolar suele ser <20 (acetona, glicerol).")},
-  {t:"Acidosis láctica por convulsión",pts:0,fb:"Lactato 2.6 no explica una BA de 31 ni la brecha osmolar."}]},
+  {t:"Metanol: el formato daña la retina",pts:2,fb:D("Brecha aniónica + brecha osmolar alta + síntomas visuales = metanol hasta demostrar lo contrario.","Al inicio la brecha osmolar es alta y la aniónica baja; al metabolizarse, sube la BA y baja la brecha osmolar. Una brecha osmolar normal no descarta el tóxico tardío.")},
+  {t:"Cetoacidosis alcohólica con acetona",pts:0,fb:D("Puede subir la brecha osmolar, pero casi nunca a ~39 ni con daño visual.","En cetoacidosis alcohólica la brecha osmolar suele ser <20 (acetona, glicerol).")},
+  {t:"Acidosis láctica por crisis convulsiva",pts:0,fb:"Lactato 2.6 no explica una BA de 31 ni la brecha osmolar."}]},
  n2:{t:"Metanol sérico 850 mg/L. ¿Tratamiento?",op:[
-  {t:"Fomepizol 15 mg/kg IV, ácido fólico y hemodiálisis urgente",pts:2,ef:s=>{mv(s,{hco3:14,pco2:27,og:18,est:"en hemodiálisis",lv:"warn"})},fb:D("Correcto: EXTRIP recomienda TRE con BA >24, pH ≤7.15, déficit visual o metanol >700 mg/L con fomepizol.","Hemodiálisis intermitente de elección. El folato es cofactor para eliminar el ácido fórmico. Bicarbonato IV para pH <7.30 mientras tanto.")},
-  {t:"Etanol IV/VO (no hay fomepizol) y hemodiálisis urgente",pts:2,ef:s=>{mv(s,{hco3:13,pco2:26,og:24,est:"en hemodiálisis",lv:"warn"})},fb:"Válido: el etanol bloquea la alcohol deshidrogenasa. Meta de etanol 100–150 mg/dL; ajusta dosis durante la HD."},
-  {t:"Solo fomepizol y observar",pts:1,ef:s=>{mv(s,{hco3:9,pco2:21,est:"visión peor",lv:"bad"})},fb:"El antídoto frena el metabolismo, pero el formato ya formado sigue dañando. Con estos criterios EXTRIP indica TRE."},
-  {t:"Bicarbonato y furosemida para \"lavar\"",pts:0,ef:s=>{mv(s,{hco3:11,pco2:24,est:"ceguera progresiva",lv:"bad"})},fb:"El metanol no se elimina por diuresis forzada. Faltan antídoto y diálisis."}]},
+  {t:"Fomepizol, ácido fólico y hemodiálisis",pts:2,ef:s=>{mv(s,{hco3:14,pco2:27,og:18,est:"en hemodiálisis",lv:"warn"})},fb:D("Correcto: EXTRIP recomienda TRE con BA >24, pH ≤7.15, déficit visual o metanol >700 mg/L con fomepizol.","Hemodiálisis intermitente de elección. El folato es cofactor para eliminar el ácido fórmico. Bicarbonato IV para pH <7.30 mientras tanto.")},
+  {t:"Sin fomepizol: etanol y hemodiálisis",pts:2,ef:s=>{mv(s,{hco3:13,pco2:26,og:24,est:"en hemodiálisis",lv:"warn"})},fb:"Válido: el etanol bloquea la alcohol deshidrogenasa. Meta de etanol 100–150 mg/dL; ajusta dosis durante la HD."},
+  {t:"Solo fomepizol y vigilar la visión",pts:1,ef:s=>{mv(s,{hco3:9,pco2:21,est:"visión peor",lv:"bad"})},fb:"El antídoto frena el metabolismo, pero el formato ya formado sigue dañando. Con estos criterios EXTRIP indica TRE."},
+  {t:"Bicarbonato y furosemida para eliminarlo",pts:0,ef:s=>{mv(s,{hco3:11,pco2:24,est:"ceguera progresiva",lv:"bad"})},fb:"El metanol no se elimina por diuresis forzada. Faltan antídoto y diálisis."}]},
  n3:{t:"Va en hemodiálisis. ¿Qué ajustas?",op:[
-  {t:"Fomepizol cada 4 h durante la HD; seguir hasta metanol <200 mg/L con mejoría",pts:2,ef:s=>{mv(s,{hco3:21,pco2:36,og:6,est:"visión mejora",lv:"ok"})},fb:D("Exacto: el fomepizol se dializa; se ajusta la dosis.","EXTRIP 2015: suspender TRE con metanol <200 mg/L y mejoría clínica. Vigila rebote 12 h después.")},
-  {t:"Suspender el fomepizol: la diálisis basta",pts:0,ef:s=>{mv(s,{hco3:17,pco2:31,og:12,est:"rebote de acidosis",lv:"warn"})},fb:"El metanol remanente se sigue metabolizando a formato. Mantén el antídoto."},
-  {t:"Una sesión de 1 h y alta a piso",pts:0,ef:s=>{mv(s,{hco3:13,pco2:26,og:22,est:"rebote",lv:"bad"})},fb:"Insuficiente: la duración depende de la concentración (a menudo 6–8 h o más)."}]}},
+  {t:"Fomepizol cada 4 h en HD; parar con metanol <200",pts:2,ef:s=>{mv(s,{hco3:21,pco2:36,og:6,est:"visión mejora",lv:"ok"})},fb:D("Exacto: el fomepizol se dializa; se ajusta la dosis.","EXTRIP 2015: suspender TRE con metanol <200 mg/L y mejoría clínica. Vigila rebote 12 h después.")},
+  {t:"Suspender fomepizol: la diálisis ya lo depura",pts:0,ef:s=>{mv(s,{hco3:17,pco2:31,og:12,est:"rebote de acidosis",lv:"warn"})},fb:"El metanol remanente se sigue metabolizando a formato. Mantén el antídoto."},
+  {t:"Sesión única de 1 h y pase a piso si mejora",pts:0,ef:s=>{mv(s,{hco3:13,pco2:26,og:22,est:"rebote",lv:"bad"})},fb:"Insuficiente: la duración depende de la concentración (a menudo 6–8 h o más)."}]}},
  s=>D("Brecha osmolar + brecha aniónica + síntomas visuales: metanol. Antídoto + folato + hemodiálisis.","Etilenglicol (EXTRIP 2023): TRE si BA >27, glicolato >12 mmol/L, coma, convulsiones o LRA; con etanol, EG >50 mmol/L o brecha osmolar >50. Cristales de oxalato de calcio en orina; tiamina y piridoxina."),
  "Roberts DM y cols. EXTRIP methanol. Crit Care Med 2015;43:461; Ghannoum M y cols. EXTRIP ethylene glycol. Crit Care 2023;27:56; CCN 7.ª ed."),
 
@@ -295,16 +297,16 @@ caso("lactica","Acidosis láctica en choque séptico",
  "Hombre de 67 años con choque séptico por neumonía, intubado. Norepinefrina 0.3 µg/kg/min, oliguria 12 h, creatinina 3.1 (basal 1.0).",
  {na:138,cl:100,hco3:8,pco2:21,k:5.4,lac:9,est:"choque, LRA KDIGO 3",lv:"bad"},["k","ag","lac"],{
  n1:{t:"Lactato 9, BA 30, Δ/Δ ≈1.1. Winter 20 ± 2: adecuado. ¿Prioridad?",op:[
-  {t:"Control de fuente, antibiótico y reanimación guiada (volumen, vasopresor)",pts:2,ef:s=>{mv(s,{lac:6,hco3:9,pco2:22,est:"perfusión mejora",lv:"warn"})},fb:"Sí: el lactato es consecuencia. Tratar la causa es lo único que baja la producción."},
+  {t:"Fuente, antibiótico y reanimación guiada",pts:2,ef:s=>{mv(s,{lac:6,hco3:9,pco2:22,est:"perfusión mejora",lv:"warn"})},fb:"Sí: el lactato es consecuencia. Tratar la causa es lo único que baja la producción."},
   {t:"Bicarbonato para pH >7.30 como prioridad",pts:1,ef:s=>{mv(s,{hco3:14,pco2:28,na:143,est:"sin cambio hemodinámico",lv:"bad"})},fb:"Puede ayudar después, pero no sustituye control de la fuente ni reanimación."},
-  {t:"Esperar 6 h y repetir lactato",pts:0,ef:s=>{mv(s,{lac:12,hco3:6,pco2:20,est:"peor",lv:"bad"})},fb:"El choque no espera: la acidosis empeora."}]},
+  {t:"Repetir lactato en 6 h antes de actuar",pts:0,ef:s=>{mv(s,{lac:12,hco3:6,pco2:20,est:"peor",lv:"bad"})},fb:"El choque no espera: la acidosis empeora."}]},
  n2:{t:s=>"pH "+(+s.ph).toFixed(2)+" con LRA KDIGO 3. ¿Bicarbonato IV?",op:[
-  {t:"Sí, infusión para pH ≥7.30, ajustando la ventilación",pts:2,ef:s=>{mv(s,{hco3:17,pco2:31,na:144,k:4.6,est:"pH mejora, sin TRR aún",lv:"warn"})},fb:D("Razonable: BICARICU-2 no bajó mortalidad, pero redujo el uso de TRR (35 % vs 50 %).","BICAR-ICU (2018) mostró beneficio en el subgrupo con LRA; BICARICU-2 (JAMA 2025, pH ≤7.20 y LRA moderada-grave) fue neutro en mortalidad a 90 días.")},
-  {t:"No dar: no cambia la mortalidad",pts:1,ef:s=>{mv(s,{hco3:9,pco2:22,k:5.9,est:"se indica TRR",lv:"bad"})},fb:"Defendible, pero pierdes la reducción en TRR que mostró BICARICU-2."},
-  {t:"Bolos rápidos de 8.4 % sin tocar el ventilador",pts:0,ef:s=>{mv(s,{hco3:16,pco2:48,na:147,est:"hipercapnia, Ca ionizado bajo",lv:"bad"})},fb:"El HCO₃ genera CO₂: si no subes la ventilación, la pCO₂ sube y empeora la acidosis intracelular."}]},
+  {t:"Sí: infusión a pH ≥7.30 y más ventilación",pts:2,ef:s=>{mv(s,{hco3:17,pco2:31,na:144,k:4.6,est:"pH mejora, sin TRR aún",lv:"warn"})},fb:D("Razonable: BICARICU-2 no bajó mortalidad, pero redujo el uso de TRR (35 % vs 50 %).","BICAR-ICU (2018) mostró beneficio en el subgrupo con LRA; BICARICU-2 (JAMA 2025, pH ≤7.20 y LRA moderada-grave) fue neutro en mortalidad a 90 días.")},
+  {t:"No: en BICARICU-2 no bajó la mortalidad",pts:1,ef:s=>{mv(s,{hco3:9,pco2:22,k:5.9,est:"se indica TRR",lv:"bad"})},fb:"Defendible, pero pierdes la reducción en TRR que mostró BICARICU-2."},
+  {t:"Bolos de 8.4 % sin cambiar el ventilador",pts:0,ef:s=>{mv(s,{hco3:16,pco2:48,na:147,est:"hipercapnia, Ca ionizado bajo",lv:"bad"})},fb:"El HCO₃ genera CO₂: si no subes la ventilación, la pCO₂ sube y empeora la acidosis intracelular."}]},
  n3:{t:"Ya recibe bicarbonato. ¿Qué vigilas?",op:[
-  {t:"Na, volumen, K, Ca ionizado y ventilación minuto",pts:2,ef:s=>{mv(s,{lac:3,hco3:20,pco2:34,est:"estable",lv:"ok"})},fb:"Exacto: hipernatremia, sobrecarga, hipopotasemia e hipocalcemia iónica son los riesgos."},
-  {t:"Solo el pH cada 6 h",pts:0,ef:s=>{mv(s,{na:152,est:"hipernatremia y edema",lv:"bad"})},fb:"Te faltaron Na, volumen y electrolitos: aparecieron hipernatremia y sobrecarga."}]}},
+  {t:"Na, volumen, K, Ca iónico y ventilación",pts:2,ef:s=>{mv(s,{lac:3,hco3:20,pco2:34,est:"estable",lv:"ok"})},fb:"Exacto: hipernatremia, sobrecarga, hipopotasemia e hipocalcemia iónica son los riesgos."},
+  {t:"Solo el pH y el lactato cada 6 h, nada más",pts:0,ef:s=>{mv(s,{na:152,est:"hipernatremia y edema",lv:"bad"})},fb:"Te faltaron Na, volumen y electrolitos: aparecieron hipernatremia y sobrecarga."}]}},
  s=>D("La acidosis láctica se trata con la causa. El bicarbonato en pH ≤7.20 con LRA es opción que reduce TRR, no mortalidad.","Tipo A: hipoperfusión. Tipo B: metformina, linfomas, déficit de tiamina, linezolid, propofol. D-láctica: síndrome de intestino corto (el lactato habitual sale normal)."),
  "Jung B, Jaber S y cols. BICARICU-2. JAMA 2025;334:2000; Jaber S y cols. BICAR-ICU. Lancet 2018;392:31; CCN 7.ª ed."),
 
@@ -312,16 +314,16 @@ caso("atr1","ATR distal (tipo 1)",
  "Mujer de 34 años con boca y ojos secos, debilidad generalizada y litiasis renal de repetición.",
  {na:140,cl:115,hco3:15,pco2:30,k:2.6,est:"debilidad proximal",lv:"bad"},["k","ag","cl"],{
  n1:{t:"Acidosis sin brecha (BA 10). Orina: Na 40, K 30, Cl 50, pH 6.8. ¿Interpretación?",op:[
-  {t:"BAU +20 y pH urinario >5.5: no excreta NH₄⁺/H⁺ → ATR distal",pts:2,fb:D("Correcto: con acidosis sistémica, la orina debería ser ácida y con NH₄⁺ alto.","Causas en adulta: Sjögren, LES, cirrosis biliar primaria, anfotericina, litio, ifosfamida. Nefrocalcinosis por hipercalciuria e hipocitraturia.")},
-  {t:"Pérdida digestiva de bicarbonato",pts:0,fb:"En diarrea la BAU es negativa (NH₄⁺ alto). Aquí es positiva."},
-  {t:"ATR proximal (tipo 2)",pts:0,fb:"En la proximal, con HCO₃ bajo el umbral, la orina se acidifica (pH <5.5)."}]},
+  {t:"ATR distal: BAU positiva y pH urinario >5.5",pts:2,fb:D("Correcto: con acidosis sistémica, la orina debería ser ácida y con NH₄⁺ alto.","Causas en adulta: Sjögren, LES, cirrosis biliar primaria, anfotericina, litio, ifosfamida. Nefrocalcinosis por hipercalciuria e hipocitraturia.")},
+  {t:"Pérdida digestiva oculta de bicarbonato",pts:0,fb:"En diarrea la BAU es negativa (NH₄⁺ alto). Aquí es positiva."},
+  {t:"ATR proximal (tipo 2) por bicarbonaturia",pts:0,fb:"En la proximal, con HCO₃ bajo el umbral, la orina se acidifica (pH <5.5)."}]},
  n2:{t:"K⁺ 2.6 con debilidad. ¿Qué corriges primero?",op:[
   {t:"Potasio IV primero; el álcali después",pts:2,ef:s=>{mv(s,{k:3.4,est:"fuerza mejora",lv:"warn"})},fb:"Exacto: corregir la acidosis mete K a la célula y puede causar parálisis o arritmia."},
   {t:"Bicarbonato de sodio IV rápido",pts:0,ef:s=>{mv(s,{hco3:20,pco2:35,cl:110,k:2.0,est:"parálisis, extrasístoles",lv:"bad"})},fb:"Error clásico: el álcali bajó el K a 2.0."},
   {t:"Citrato de potasio oral, ambos a la vez",pts:1,ef:s=>{mv(s,{k:2.9,hco3:16,pco2:31,est:"sigue débil",lv:"warn"})},fb:"Es el tratamiento crónico, pero con K 2.6 sintomática necesitas KCl IV."}]},
  n3:{t:"¿Tratamiento a largo plazo?",op:[
-  {t:"Citrato de potasio 1–2 mEq/kg/día para HCO₃ normal",pts:2,ef:s=>{mv(s,{hco3:23,pco2:39,cl:106,k:3.9,est:"estable, sin litos nuevos",lv:"ok"})},fb:D("Bien: corrige acidosis y K, y el citrato urinario protege contra los litos.","En niños se requieren dosis mayores (hasta 4–8 mEq/kg/día).")},
-  {t:"Bicarbonato de sodio solo",pts:1,ef:s=>{mv(s,{hco3:22,pco2:38,cl:107,k:3.1,est:"K bajo persiste",lv:"warn"})},fb:"Corrige el HCO₃, pero no el K y la carga de Na aumenta la calciuria."},
+  {t:"Citrato de potasio 1–2 mEq/kg/día",pts:2,ef:s=>{mv(s,{hco3:23,pco2:39,cl:106,k:3.9,est:"estable, sin litos nuevos",lv:"ok"})},fb:D("Bien: corrige acidosis y K, y el citrato urinario protege contra los litos.","En niños se requieren dosis mayores (hasta 4–8 mEq/kg/día).")},
+  {t:"Bicarbonato de sodio como único álcali",pts:1,ef:s=>{mv(s,{hco3:22,pco2:38,cl:107,k:3.1,est:"K bajo persiste",lv:"warn"})},fb:"Corrige el HCO₃, pero no el K y la carga de Na aumenta la calciuria."},
   {t:"Tiazida para bajar el calcio urinario",pts:0,ef:s=>{mv(s,{k:2.7,est:"hipopotasemia",lv:"bad"})},fb:"No corrige la acidosis y empeora el K."}]}},
  s=>D("ATR distal: BAU positiva, pH urinario >5.5, K bajo, litiasis. K primero, luego citrato de potasio.","Variante hiperpotasémica (por voltaje): obstrucción, amilorida, trimetoprim; pH urinario >5.5 con K alto."),
  "Palmer BF, Kelepouris E, Clegg DJ. Renal tubular acidosis and management strategies. Adv Ther 2021;38:949; CCN 7.ª ed."),
@@ -330,13 +332,13 @@ caso("atr2","ATR proximal (Fanconi)",
  "Hombre de 52 años con VIH en tratamiento con tenofovir disoproxil (TDF). Dolor óseo; glucosuria con glucosa sérica 95; fosfato 1.9 mg/dL; ácido úrico 2.1.",
  {na:139,cl:112,hco3:16,pco2:31,k:3.2,est:"dolor óseo",lv:"warn"},["k","ag"],{
  n1:{t:"Acidosis sin brecha; pH urinario 5.2. Al dar bicarbonato, el pH urinario sube a 7.8 y la FE de HCO₃ es 20 %. ¿Diagnóstico?",op:[
-  {t:"ATR proximal (tipo 2) dentro de un síndrome de Fanconi por TDF",pts:2,fb:D("Correcto: umbral bajo de reabsorción de HCO₃; con carga, bicarbonaturia (FE >15 %).","Fanconi: glucosuria normoglucémica, fosfaturia (osteomalacia), uricosuria, aminoaciduria, proteinuria de bajo peso molecular. Otras causas: mieloma (cadenas ligeras), ifosfamida, acetazolamida.")},
-  {t:"ATR distal (tipo 1)",pts:0,fb:"En la distal el pH urinario nunca baja de 5.5; aquí bajó a 5.2."},
-  {t:"Diabetes mal controlada",pts:0,fb:"La glucosuria con glucosa sérica de 95 es tubular."}]},
+  {t:"Fanconi por TDF con ATR proximal",pts:2,fb:D("Correcto: umbral bajo de reabsorción de HCO₃; con carga, bicarbonaturia (FE >15 %).","Fanconi: glucosuria normoglucémica, fosfaturia (osteomalacia), uricosuria, aminoaciduria, proteinuria de bajo peso molecular. Otras causas: mieloma (cadenas ligeras), ifosfamida, acetazolamida.")},
+  {t:"ATR distal (tipo 1) por el TDF",pts:0,fb:"En la distal el pH urinario nunca baja de 5.5; aquí bajó a 5.2."},
+  {t:"Diabetes con glucosuria intermitente",pts:0,fb:"La glucosuria con glucosa sérica de 95 es tubular."}]},
  n2:{t:"¿Manejo?",op:[
-  {t:"Cambiar TDF por otro fármaco con infectología; reponer fosfato, K y álcali",pts:2,ef:s=>{mv(s,{hco3:20,pco2:35,cl:109,k:3.7,est:"mejora tubular",lv:"ok"})},fb:"Correcto: retirar la causa. Tenofovir alafenamida (TAF) tiene menos toxicidad tubular."},
+  {t:"Retirar TDF; reponer fosfato, K y álcali",pts:2,ef:s=>{mv(s,{hco3:20,pco2:35,cl:109,k:3.7,est:"mejora tubular",lv:"ok"})},fb:"Correcto: retirar la causa. Tenofovir alafenamida (TAF) tiene menos toxicidad tubular."},
   {t:"Bicarbonato 1 mEq/kg/día y seguir igual",pts:1,ef:s=>{mv(s,{hco3:17,pco2:32,k:2.9,est:"sin cambio",lv:"warn"})},fb:"La proximal pide 10–15 mEq/kg/día (se orina el álcali) y empeora el K. Falta retirar la causa."},
-  {t:"Continuar TDF: es efecto benigno",pts:0,ef:s=>{mv(s,{hco3:15,pco2:30,k:3.0,est:"osteomalacia",lv:"bad"})},fb:"La toxicidad tubular progresa: osteomalacia y deterioro de la TFG."}]}},
+  {t:"Seguir TDF: la tubulopatía es benigna",pts:0,ef:s=>{mv(s,{hco3:15,pco2:30,k:3.0,est:"osteomalacia",lv:"bad"})},fb:"La toxicidad tubular progresa: osteomalacia y deterioro de la TFG."}]}},
  s=>D("ATR proximal: orina ácida en estado estable, bicarbonaturia al dar álcali, rasgos de Fanconi.",""),
  "Palmer BF y cols. Adv Ther 2021; CCN 7.ª ed. (tubulopatías y nefrotoxicidad por antivirales)."),
 
@@ -344,17 +346,17 @@ caso("atr4","ATR tipo 4 en diabetes",
  "Hombre de 66 años con DM2, ERC G3b (TFGe 38) e HTA tratada con IECA. En control: K⁺ 6.1.",
  {na:138,cl:112,hco3:17,pco2:32,k:6.1,est:"asintomático",lv:"warn"},["k","ag","cl"],{
  n1:{t:"BA 9. Orina: pH 5.2, BAU +15. Renina y aldosterona bajas. ¿Patrón?",op:[
-  {t:"ATR tipo 4: la hiperpotasemia suprime la amoniogénesis",pts:2,fb:D("Correcto: acidifica (pH <5.5), pero produce poco NH₄⁺.","Hipoaldosteronismo hiporreninémico típico de nefropatía diabética; también IECA/ARA, AINE, heparina, trimetoprim, inhibidores de calcineurina.")},
-  {t:"ATR distal clásica (tipo 1)",pts:0,fb:"En la tipo 1 el pH urinario es >5.5 y el K suele estar bajo."},
-  {t:"ATR proximal",pts:0,fb:"La proximal no produce hiperpotasemia ni BAU positiva en estado estable."}]},
+  {t:"ATR tipo 4 (hipoaldosteronismo)",pts:2,fb:D("Correcto: acidifica (pH <5.5), pero produce poco NH₄⁺.","Hipoaldosteronismo hiporreninémico típico de nefropatía diabética; también IECA/ARA, AINE, heparina, trimetoprim, inhibidores de calcineurina.")},
+  {t:"ATR distal clásica (tipo 1) por DM",pts:0,fb:"En la tipo 1 el pH urinario es >5.5 y el K suele estar bajo."},
+  {t:"ATR proximal por nefropatía diabética",pts:0,fb:"La proximal no produce hiperpotasemia ni BAU positiva en estado estable."}]},
  n2:{t:"¿Cómo bajas el K sin perder la nefroprotección?",op:[
-  {t:"Dieta baja en K, diurético de asa o tiazida y quelante (patiromer o SZC)",pts:2,ef:s=>{mv(s,{k:5.0,hco3:19,pco2:34,cl:110,est:"K controlado con IECA",lv:"ok"})},fb:D("Bien: al bajar el K se recupera la amoniogénesis y sube el HCO₃.","KDIGO 2024 favorece manejar la hiperpotasemia para mantener el bloqueo del SRAA.")},
+  {t:"Dieta, diurético y quelante de K",pts:2,ef:s=>{mv(s,{k:5.0,hco3:19,pco2:34,cl:110,est:"K controlado con IECA",lv:"ok"})},fb:D("Bien: al bajar el K se recupera la amoniogénesis y sube el HCO₃.","KDIGO 2024 favorece manejar la hiperpotasemia para mantener el bloqueo del SRAA.")},
   {t:"Suspender el IECA definitivamente",pts:1,ef:s=>{mv(s,{k:5.3,hco3:18,pco2:33,est:"pierde nefroprotección",lv:"warn"})},fb:"Baja el K, pero pierdes protección renal y cardiovascular. Es el último recurso."},
-  {t:"Fludrocortisona 0.1 mg/día",pts:1,ef:s=>{mv(s,{k:5.0,hco3:19,pco2:34,est:"edema, PA 160/95",lv:"warn"})},fb:"Funciona, pero retiene Na: HTA y edema. Mejor en pacientes sin HTA ni sobrecarga."}]},
+  {t:"Fludrocortisona 0.1 mg/día por la ATR",pts:1,ef:s=>{mv(s,{k:5.0,hco3:19,pco2:34,est:"edema, PA 160/95",lv:"warn"})},fb:"Funciona, pero retiene Na: HTA y edema. Mejor en pacientes sin HTA ni sobrecarga."}]},
  n3:{pre:s=>{mv(s,{hco3:17,pco2:32,k:5.0,cl:113})},t:"Tres meses después: K 5.0, HCO₃ 17. ¿Álcali?",op:[
-  {t:"Bicarbonato de sodio oral; vigilar PA, volumen y no pasar del límite normal",pts:2,ef:s=>{mv(s,{hco3:22,pco2:37,cl:109,k:4.7,est:"estable",lv:"ok"})},fb:"KDIGO 2024: considerar tratamiento farmacológico si HCO₃ <18, sin exceder el límite normal."},
+  {t:"Bicarbonato oral sin pasar de lo normal",pts:2,ef:s=>{mv(s,{hco3:22,pco2:37,cl:109,k:4.7,est:"estable",lv:"ok"})},fb:"KDIGO 2024: considerar tratamiento farmacológico si HCO₃ <18, sin exceder el límite normal."},
   {t:"Meta HCO₃ 30 para proteger el hueso",pts:0,ef:s=>{mv(s,{hco3:30,pco2:45,cl:101,est:"edema, alcalosis",lv:"warn"})},fb:"No: no debe pasar del límite normal; carga de Na y alcalosis."},
-  {t:"Nunca dar álcali en ERC",pts:0,ef:s=>{mv(s,{hco3:16,pco2:31,est:"acidosis persiste",lv:"warn"})},fb:"Con HCO₃ <18 la guía sugiere considerarlo."}]}},
+  {t:"No dar álcali: empeora la PA en ERC",pts:0,ef:s=>{mv(s,{hco3:16,pco2:31,est:"acidosis persiste",lv:"warn"})},fb:"Con HCO₃ <18 la guía sugiere considerarlo."}]}},
  s=>D("ATR 4: K alto, pH urinario <5.5, NH₄⁺ bajo. Bajar el K mejora la acidosis.",""),
  "KDIGO 2024 Clinical Practice Guideline for CKD. Kidney Int 2024;105(4S):S117; Palmer BF y cols. Adv Ther 2021; CCN 7.ª ed."),
 
@@ -362,17 +364,17 @@ caso("vomito","Alcalosis por vómito",
  "Hombre de 40 años con 5 días de vómito por estenosis pilórica ulcerosa. Mareo al ponerse de pie, FC 112.",
  {na:136,cl:84,hco3:38,pco2:49,k:2.9,est:"hipovolémico",lv:"warn"},["k","cl","ag"],{
  n1:{t:"pCO₂ esperada ≈ 40 + 0.7 × 14 = 50: compensada. Orina: Na 35, K 40, Cl 8, pH 7.5. ¿Volumen?",op:[
-  {t:"Hipovolemia: manda el Cl urinario bajo",pts:2,fb:D("Correcto: el Na urinario sube por bicarbonaturia (arrastra Na y K); el Cl <20 refleja la avidez real.","En vómito crónico, cuando se alcanza nuevo estado estable, el Na urinario también baja.")},
-  {t:"Euvolemia: Na urinario >20",pts:0,fb:"En alcalosis metabólica el Na urinario engaña; usa el Cl urinario."},
-  {t:"Exceso de mineralocorticoide",pts:0,fb:"No hay HTA y el Cl urinario es bajo: es cloro-sensible."}]},
+  {t:"Hipovolémico: lo dice el Cl urinario",pts:2,fb:D("Correcto: el Na urinario sube por bicarbonaturia (arrastra Na y K); el Cl <20 refleja la avidez real.","En vómito crónico, cuando se alcanza nuevo estado estable, el Na urinario también baja.")},
+  {t:"Euvolémico: lo dice el Na urinario >20",pts:0,fb:"En alcalosis metabólica el Na urinario engaña; usa el Cl urinario."},
+  {t:"Exceso de mineralocorticoide primario",pts:0,fb:"No hay HTA y el Cl urinario es bajo: es cloro-sensible."}]},
  n2:{t:"¿Tratamiento?",op:[
   {t:"SS 0.9 % con KCl e IBP",pts:2,ef:s=>{mv(s,{hco3:28,pco2:42,cl:99,k:3.7,est:"euvolémico",lv:"ok"})},fb:"Correcto: Cl, volumen y K permiten que el riñón excrete el HCO₃."},
-  {t:"SS 0.9 % sin potasio",pts:1,ef:s=>{mv(s,{hco3:32,pco2:45,cl:94,k:2.6,est:"K más bajo",lv:"warn"})},fb:"Mejora, pero la hipopotasemia mantiene la reabsorción de HCO₃ y la amoniogénesis."},
-  {t:"Acetazolamida",pts:0,ef:s=>{mv(s,{hco3:34,pco2:47,k:2.3,est:"más hipovolemia",lv:"bad"})},fb:"Con hipovolemia y K bajo, empeora ambos. Se usa en alcalosis con sobrecarga de volumen."}]},
+  {t:"Solo SS 0.9 %, sin KCl",pts:1,ef:s=>{mv(s,{hco3:32,pco2:45,cl:94,k:2.6,est:"K más bajo",lv:"warn"})},fb:"Mejora, pero la hipopotasemia mantiene la reabsorción de HCO₃ y la amoniogénesis."},
+  {t:"Acetazolamida 250 mg IV",pts:0,ef:s=>{mv(s,{hco3:34,pco2:47,k:2.3,est:"más hipovolemia",lv:"bad"})},fb:"Con hipovolemia y K bajo, empeora ambos. Se usa en alcalosis con sobrecarga de volumen."}]},
  n3:{t:"¿Por qué el riñón no excretaba el exceso de HCO₃?",op:[
-  {t:"Hipovolemia, déficit de Cl y de K mantienen la reabsorción",pts:2,fb:D("Exacto: la pendrina necesita Cl luminal para secretar HCO₃.","Aldosterona alta y K bajo estimulan la secreción de H⁺ distal y la amoniogénesis.")},
-  {t:"Porque el pulmón retuvo CO₂",pts:0,fb:"La hipoventilación es compensación, no la causa del mantenimiento."},
-  {t:"Hiperaldosteronismo primario",pts:0,fb:"El aldosteronismo secundario a hipovolemia participa, pero no es primario."}]}},
+  {t:"Hipovolemia y déficit de Cl y de K",pts:2,fb:D("Exacto: la pendrina necesita Cl luminal para secretar HCO₃.","Aldosterona alta y K bajo estimulan la secreción de H⁺ distal y la amoniogénesis.")},
+  {t:"La hipoventilación retuvo el CO₂",pts:0,fb:"La hipoventilación es compensación, no la causa del mantenimiento."},
+  {t:"Un hiperaldosteronismo primario",pts:0,fb:"El aldosteronismo secundario a hipovolemia participa, pero no es primario."}]}},
  s=>D("Alcalosis cloro-sensible: Cl urinario <20; se corrige con NaCl y KCl.","Generación (pérdida de H⁺) vs mantenimiento (volumen, Cl, K): separarlas guía el tratamiento."),
  "Do C, Vasquez PC, Soleimani M. Metabolic alkalosis: core curriculum 2022. Am J Kidney Dis 2022; CCN 7.ª ed."),
 
@@ -380,17 +382,17 @@ caso("gitelman","Diurético o Gitelman",
  "Mujer de 24 años, delgada, con calambres y fatiga. PA 100/60. Niega medicamentos.",
  {na:137,cl:92,hco3:32,pco2:45,k:2.8,mg:1.2,est:"calambres",lv:"warn"},["k","mg","cl"],{
  n1:{t:"Alcalosis metabólica compensada. Cl urinario 60. ¿Qué significa?",op:[
-  {t:"Cloro-resistente: diurético en curso o Gitelman/Bartter",pts:2,fb:"Correcto: con PA normal-baja, el riñón pierde NaCl de forma primaria."},
-  {t:"Vómito oculto",pts:0,fb:"En vómito el Cl urinario es <20 (salvo si también usa diuréticos)."},
-  {t:"Hiperaldosteronismo primario",pts:0,fb:"Daría HTA, no PA 100/60."}]},
+  {t:"Cloro-resistente: diurético o tubulopatía",pts:2,fb:"Correcto: con PA normal-baja, el riñón pierde NaCl de forma primaria."},
+  {t:"Cloro-sensible: vómito autoinducido oculto",pts:0,fb:"En vómito el Cl urinario es <20 (salvo si también usa diuréticos)."},
+  {t:"Exceso mineralocorticoide primario",pts:0,fb:"Daría HTA, no PA 100/60."}]},
  n2:{t:"Mg 1.2, calciuria baja. Antes de etiquetarlo como Gitelman, ¿qué pides?",op:[
-  {t:"Escrutinio de diuréticos en orina (varias muestras) y luego genética SLC12A3",pts:2,fb:D("Correcto: el uso oculto de tiazidas imita a Gitelman.","Gitelman: hipocalciuria + hipomagnesemia (NCC). Bartter: calciuria normal o alta (NKCC2/ROMK/ClC-Kb), a veces nefrocalcinosis.")},
+  {t:"Diuréticos en orina, luego genética",pts:2,fb:D("Correcto: el uso oculto de tiazidas imita a Gitelman.","Gitelman: hipocalciuria + hipomagnesemia (NCC). Bartter: calciuria normal o alta (NKCC2/ROMK/ClC-Kb), a veces nefrocalcinosis.")},
   {t:"Ya es Gitelman: inicia tratamiento",pts:1,fb:"Probable, pero falta descartar diuréticos ocultos o vómito."},
-  {t:"Biopsia renal",pts:0,fb:"No aporta al diagnóstico de una tubulopatía."}]},
+  {t:"Biopsia renal para tipificar la tubulopatía",pts:0,fb:"No aporta al diagnóstico de una tubulopatía."}]},
  n3:{t:"Escrutinio negativo; variantes en SLC12A3. ¿Tratamiento?",op:[
-  {t:"Dieta libre en sal, KCl y Mg oral; amilorida o espironolactona si persiste",pts:2,ef:s=>{mv(s,{hco3:28,pco2:42,k:3.3,mg:1.7,cl:97,est:"menos calambres",lv:"ok"})},fb:"Bien: metas realistas K ≥3.0 y Mg ≥1.46 mg/dL (0.6 mmol/L)."},
-  {t:"Tiazida",pts:0,ef:s=>{mv(s,{hco3:35,pco2:47,k:2.3,mg:1.0,est:"peor",lv:"bad"})},fb:"Imitas el defecto: más pérdida de K y Mg."},
-  {t:"Solo dieta rica en plátano",pts:0,ef:s=>{mv(s,{k:2.9,mg:1.2,est:"sin cambio",lv:"warn"})},fb:"Insuficiente: necesita suplementos de K y Mg."}]}},
+  {t:"Sal libre, KCl y Mg; amilorida si falta",pts:2,ef:s=>{mv(s,{hco3:28,pco2:42,k:3.3,mg:1.7,cl:97,est:"menos calambres",lv:"ok"})},fb:"Bien: metas realistas K ≥3.0 y Mg ≥1.46 mg/dL (0.6 mmol/L)."},
+  {t:"Tiazida a dosis baja como en la litiasis",pts:0,ef:s=>{mv(s,{hco3:35,pco2:47,k:2.3,mg:1.0,est:"peor",lv:"bad"})},fb:"Imitas el defecto: más pérdida de K y Mg."},
+  {t:"Solo dieta rica en plátano y aguacate",pts:0,ef:s=>{mv(s,{k:2.9,mg:1.2,est:"sin cambio",lv:"warn"})},fb:"Insuficiente: necesita suplementos de K y Mg."}]}},
  s=>D("Alcalosis cloro-resistente sin HTA: diurético, Gitelman o Bartter. Descarta diurético oculto antes de la genética.",""),
  "Blanchard A y cols. Gitelman syndrome: consensus and guidance from a KDIGO Controversies Conference. Kidney Int 2017;91:24 (guía vigente no actualizada); CCN 7.ª ed."),
 
@@ -402,12 +404,12 @@ caso("epoc","EPOC con alcalosis superpuesta",
   {t:"Acidosis respiratoria crónica compensada",pts:0,fb:"Para crónica a 80 esperarías HCO₃ ≈38 y pH menos bajo."},
   {t:"Acidosis respiratoria + acidosis metabólica",pts:0,fb:"El HCO₃ está por encima del rango agudo desde 40: no hay acidosis metabólica."}]},
  n2:{t:"Ventilación mecánica. ¿Meta de pCO₂?",op:[
-  {t:"Bajar poco a poco hacia su basal (~55–60)",pts:2,ef:s=>{mv(s,{pco2:58,hco3:33,est:"despierto",lv:"warn"})},fb:"Correcto: su riñón ya retiene HCO₃; normalizar la pCO₂ produce alcalemia."},
-  {t:"Normalizar a 40 de inmediato",pts:0,ef:s=>{mv(s,{pco2:40,hco3:33,est:"alcalemia, arritmias",lv:"bad"})},fb:"Alcalosis poshipercápnica: pH ~7.53 con riesgo de convulsiones y arritmias."}]},
+  {t:"Bajar despacio hasta su basal (~55–60)",pts:2,ef:s=>{mv(s,{pco2:58,hco3:33,est:"despierto",lv:"warn"})},fb:"Correcto: su riñón ya retiene HCO₃; normalizar la pCO₂ produce alcalemia."},
+  {t:"Normalizar la pCO₂ a 40 en la primera hora",pts:0,ef:s=>{mv(s,{pco2:40,hco3:33,est:"alcalemia, arritmias",lv:"bad"})},fb:"Alcalosis poshipercápnica: pH ~7.53 con riesgo de convulsiones y arritmias."}]},
  n3:{pre:s=>{mv(s,{pco2:60,hco3:40,cl:86,k:3.3,est:"recibió furosemida",lv:"warn"})},t:"Día 3, tras furosemida: pCO₂ 60, HCO₃ 40 (crónica esperada ≈31). ¿Qué hay?",op:[
-  {t:"Alcalosis metabólica agregada: KCl y acetazolamida si hay sobrecarga",pts:2,ef:s=>{mv(s,{hco3:33,pco2:56,cl:93,k:4.0,est:"mejor destete",lv:"ok"})},fb:D("Exacto: el HCO₃ excede la compensación; la alcalemia deprime el estímulo respiratorio y dificulta el destete.","Acetazolamida 250–500 mg; si hay hipovolemia, NaCl en lugar de acetazolamida.")},
-  {t:"Es compensación: no hacer nada",pts:0,ef:s=>{mv(s,{hco3:41,pco2:62,k:3.1,est:"destete difícil",lv:"warn"})},fb:"Un HCO₃ 9 por encima de lo esperado no es compensación."},
-  {t:"Más furosemida",pts:0,ef:s=>{mv(s,{hco3:43,pco2:63,cl:83,k:2.9,est:"peor",lv:"bad"})},fb:"La contracción de volumen y la hipopotasemia agravan la alcalosis."}]}},
+  {t:"Alcalosis metabólica: KCl y acetazolamida",pts:2,ef:s=>{mv(s,{hco3:33,pco2:56,cl:93,k:4.0,est:"mejor destete",lv:"ok"})},fb:D("Exacto: el HCO₃ excede la compensación; la alcalemia deprime el estímulo respiratorio y dificulta el destete.","Acetazolamida 250–500 mg; si hay hipovolemia, NaCl en lugar de acetazolamida.")},
+  {t:"Es compensación renal: no hacer nada",pts:0,ef:s=>{mv(s,{hco3:41,pco2:62,k:3.1,est:"destete difícil",lv:"warn"})},fb:"Un HCO₃ 9 por encima de lo esperado no es compensación."},
+  {t:"Más furosemida para destetar del ventilador",pts:0,ef:s=>{mv(s,{hco3:43,pco2:63,cl:83,k:2.9,est:"peor",lv:"bad"})},fb:"La contracción de volumen y la hipopotasemia agravan la alcalosis."}]}},
  s=>D("En retenedores crónicos, la meta es su basal. Un HCO₃ por arriba de lo esperado es alcalosis metabólica agregada.",""),
  "Berend K, de Vries APJ, Gans ROB. NEJM 2014;371:1434; CCN 7.ª ed."),
 
@@ -415,13 +417,13 @@ caso("triple","Triple trastorno",
  "Hombre de 50 años con alcoholismo, 4 días de vómito y sin comer. Febril, FR 32, crepitantes en base derecha. Glucosa 82.",
  {na:135,cl:86,hco3:18,pco2:22,k:3.1,est:"taquipneico",lv:"bad"},["k","ag","cl"],{
  n1:{t:"pH alcalémico, HCO₃ 18, pCO₂ 22, BA 31 (Δ/Δ ≈3). ¿Cuántos trastornos?",op:[
-  {t:"Tres: alcalosis respiratoria + acidosis con brecha + alcalosis metabólica",pts:2,fb:D("Correcto: la BA subió 19 y el HCO₃ bajó solo 6.","Para acidosis con HCO₃ 18 esperarías pCO₂ 35 (Winter); 22 es alcalosis respiratoria (sepsis, abstinencia). El Δ/Δ >2 revela el vómito.")},
-  {t:"Dos: acidosis con brecha + alcalosis respiratoria",pts:1,fb:"Te faltó el Δ/Δ: el HCO₃ cayó mucho menos que lo que subió la BA."},
-  {t:"Solo alcalosis respiratoria crónica",pts:0,fb:"Una BA de 31 nunca es compensación."}]},
+  {t:"Tres: dos metabólicos y uno respiratorio",pts:2,fb:D("Correcto: la BA subió 19 y el HCO₃ bajó solo 6.","Para acidosis con HCO₃ 18 esperarías pCO₂ 35 (Winter); 22 es alcalosis respiratoria (sepsis, abstinencia). El Δ/Δ >2 revela el vómito.")},
+  {t:"Dos: acidosis con brecha y alcalosis respiratoria",pts:1,fb:"Te faltó el Δ/Δ: el HCO₃ cayó mucho menos que lo que subió la BA."},
+  {t:"Uno: alcalosis respiratoria crónica",pts:0,fb:"Una BA de 31 nunca es compensación."}]},
  n2:{t:"β-hidroxibutirato 5, lactato 2, brecha osmolar 8. ¿Tratamiento?",op:[
-  {t:"Tiamina, luego SG 5 % con NaCl 0.9 % y KCl; antibiótico",pts:2,ef:s=>{mv(s,{hco3:24,pco2:32,cl:100,k:3.8,est:"mejorando",lv:"warn"})},fb:"Correcto: cetoacidosis alcohólica. La glucosa y el volumen frenan la cetogénesis; tiamina antes."},
-  {t:"Insulina en infusión",pts:0,ef:s=>{mv(s,{k:2.6,est:"hipoglucemia",lv:"bad"})},fb:"La glucosa es 82: es cetoacidosis alcohólica, no CAD. Provocaste hipoglucemia e hipopotasemia."},
-  {t:"Bicarbonato por la brecha alta",pts:0,ef:s=>{mv(s,{hco3:24,pco2:22,est:"alcalemia grave",lv:"bad"})},fb:"¡El pH ya está alto! Agravaste la alcalemia."}]}},
+  {t:"Tiamina, SG 5 % con NaCl y KCl",pts:2,ef:s=>{mv(s,{hco3:24,pco2:32,cl:100,k:3.8,est:"mejorando",lv:"warn"})},fb:"Correcto: cetoacidosis alcohólica. La glucosa y el volumen frenan la cetogénesis; tiamina antes."},
+  {t:"Insulina en infusión por la cetosis",pts:0,ef:s=>{mv(s,{k:2.6,est:"hipoglucemia",lv:"bad"})},fb:"La glucosa es 82: es cetoacidosis alcohólica, no CAD. Provocaste hipoglucemia e hipopotasemia."},
+  {t:"Bicarbonato IV por la brecha de 31",pts:0,ef:s=>{mv(s,{hco3:24,pco2:22,est:"alcalemia grave",lv:"bad"})},fb:"¡El pH ya está alto! Agravaste la alcalemia."}]}},
  s=>D("Lee siempre el Δ/Δ: puede esconder un tercer trastorno.","Salicilatos: otro clásico de alcalosis respiratoria + acidosis con brecha."),
  "Berend K y cols. NEJM 2014;371:1434; CCN 7.ª ed."),
 
@@ -429,16 +431,16 @@ caso("salina","Acidosis por SS 0.9 %",
  "Mujer de 55 años en el posoperatorio de colectomía. Recibió 8 L de SS 0.9 % en 24 h. Hemodinámicamente estable.",
  {na:141,cl:117,hco3:17,pco2:32,k:4.0,est:"estable",lv:"warn"},["cl","ag"],{
  n1:{t:"BA 7 (albúmina 3.0 → corregida 9.5). ¿Causa principal?",op:[
-  {t:"Acidosis hiperclorémica por SS (menor diferencia de iones fuertes)",pts:2,fb:D("Correcto: el SS tiene Na y Cl iguales (154): baja la diferencia Na − Cl plasmática.","Visión de Stewart: menos diferencia de iones fuertes = más disociación de agua = más H⁺.")},
-  {t:"Acidosis láctica oculta",pts:1,fb:"Vale medir el lactato, pero la BA corregida es normal."},
-  {t:"ATR distal",pts:0,fb:"El contexto explica todo; no hay razón para pensar en ATR."}]},
+  {t:"Hiperclorémica por la SS 0.9 %",pts:2,fb:D("Correcto: el SS tiene Na y Cl iguales (154): baja la diferencia Na − Cl plasmática.","Visión de Stewart: menos diferencia de iones fuertes = más disociación de agua = más H⁺.")},
+  {t:"Acidosis láctica oculta por hipoperfusión",pts:1,fb:"Vale medir el lactato, pero la BA corregida es normal."},
+  {t:"ATR distal desenmascarada por cirugía",pts:0,fb:"El contexto explica todo; no hay razón para pensar en ATR."}]},
  n2:{t:"¿Qué cambias?",op:[
-  {t:"Si aún necesita líquidos, cristaloide balanceado; si no, suspender",pts:2,ef:s=>{mv(s,{hco3:21,pco2:36,cl:110,est:"mejora",lv:"ok"})},fb:"Correcto: se corrige sola al dejar de aportar Cl."},
-  {t:"Bicarbonato IV",pts:0,ef:s=>{mv(s,{hco3:22,pco2:37,na:145,est:"más sodio y volumen",lv:"warn"})},fb:"Innecesario: corrige un número y agrega Na y volumen."},
-  {t:"Más SS para \"mejorar la diuresis\"",pts:0,ef:s=>{mv(s,{hco3:15,pco2:30,cl:120,est:"edema",lv:"bad"})},fb:"Más Cl, más acidosis y edema."}]},
+  {t:"Balanceado si aún los necesita; si no, nada",pts:2,ef:s=>{mv(s,{hco3:21,pco2:36,cl:110,est:"mejora",lv:"ok"})},fb:"Correcto: se corrige sola al dejar de aportar Cl."},
+  {t:"Bicarbonato IV hasta llevar el HCO₃ a 24",pts:0,ef:s=>{mv(s,{hco3:22,pco2:37,na:145,est:"más sodio y volumen",lv:"warn"})},fb:"Innecesario: corrige un número y agrega Na y volumen."},
+  {t:"Más SS 0.9 % para mejorar la diuresis",pts:0,ef:s=>{mv(s,{hco3:15,pco2:30,cl:120,est:"edema",lv:"bad"})},fb:"Más Cl, más acidosis y edema."}]},
  n3:{t:"¿Qué dice la evidencia de balanceadas vs SS?",op:[
-  {t:"SMART: menos eventos renales mayores; BaSICS y PLUS: sin cambio en mortalidad",pts:2,fb:"Correcto: beneficio modesto, mayor con volúmenes grandes."},
-  {t:"El SS protege al riñón",pts:0,fb:"No: en SMART fue al revés."}]}},
+  {t:"Balanceadas: menos eventos renales (SMART)",pts:2,fb:"Correcto: beneficio modesto, mayor con volúmenes grandes."},
+  {t:"SS 0.9 %: menos LRA en SMART y también en PLUS",pts:0,fb:"No: en SMART fue al revés."}]}},
  s=>D("La acidosis por SS es sin brecha y se resuelve al dejar de aportar cloro.",""),
  "Semler MW y cols. SMART. NEJM 2018; Zampieri FG y cols. BaSICS. JAMA 2021; Finfer S y cols. PLUS. NEJM 2022."),
 
@@ -446,16 +448,16 @@ caso("erc","Bicarbonato en ERC",
  "Hombre de 78 años con ERC G4 (TFGe 22). HCO₃ venoso 20, PA 150/90, edema leve. Pregunta si el bicarbonato \"protege el riñón\".",
  {na:139,cl:108,hco3:20,pco2:36,k:5.0,est:"edema leve",lv:"warn"},["k","ag"],{
  n1:{t:"HCO₃ 20. ¿Inicias bicarbonato de sodio?",op:[
-  {t:"Todavía no: vigilar; más frutas y verduras cuidando el K",pts:2,ef:s=>{mv(s,{hco3:20,pco2:36,est:"igual",lv:"warn"})},fb:D("Correcto: KDIGO 2024 sugiere considerar fármacos si HCO₃ <18. BiCARB (≥60 años, ERC 4, HCO₃ <22): sin beneficio.","Ley anterior: KDIGO 2012 sugería álcali si HCO₃ <22. Cambió tras BiCARB y VALOR-CKD (veverimer, neutro).")},
-  {t:"Sí, para meta 24–26",pts:0,ef:s=>{mv(s,{hco3:24,pco2:39,est:"más edema, PA 160/95",lv:"bad"})},fb:"Ley anterior. Con HCO₃ 20 no hay beneficio probado y la carga de Na empeoró PA y edema."}]},
+  {t:"Aún no: dieta con más vegetales y vigilar",pts:2,ef:s=>{mv(s,{hco3:20,pco2:36,est:"igual",lv:"warn"})},fb:D("Correcto: KDIGO 2024 sugiere considerar fármacos si HCO₃ <18. BiCARB (≥60 años, ERC 4, HCO₃ <22): sin beneficio.","Ley anterior: KDIGO 2012 sugería álcali si HCO₃ <22. Cambió tras BiCARB y VALOR-CKD (veverimer, neutro).")},
+  {t:"Sí, bicarbonato oral para una meta de 24–26",pts:0,ef:s=>{mv(s,{hco3:24,pco2:39,est:"más edema, PA 160/95",lv:"bad"})},fb:"Ley anterior. Con HCO₃ 20 no hay beneficio probado y la carga de Na empeoró PA y edema."}]},
  n2:{pre:s=>{mv(s,{hco3:16,pco2:31,k:5.6,cl:112})},t:"Seis meses después: HCO₃ 16, K 5.6. ¿Ahora?",op:[
-  {t:"Bicarbonato de sodio oral sin pasar del límite normal; diurético si hay sobrecarga",pts:2,ef:s=>{mv(s,{hco3:21,pco2:36,k:5.1,cl:108,est:"estable",lv:"ok"})},fb:"Correcto: HCO₃ <18. Vigila PA, edema y K; el álcali también baja el K."},
-  {t:"Esperar a la diálisis",pts:0,ef:s=>{mv(s,{hco3:14,pco2:29,k:5.9,est:"debilidad, catabolismo",lv:"bad"})},fb:"La acidosis persistente causa catabolismo muscular, pérdida ósea y más K."},
-  {t:"Veverimer",pts:0,fb:"No está disponible y VALOR-CKD no mostró beneficio renal."}]},
+  {t:"Bicarbonato oral sin pasar de lo normal",pts:2,ef:s=>{mv(s,{hco3:21,pco2:36,k:5.1,cl:108,est:"estable",lv:"ok"})},fb:"Correcto: HCO₃ <18. Vigila PA, edema y K; el álcali también baja el K."},
+  {t:"Esperar a iniciar la diálisis crónica",pts:0,ef:s=>{mv(s,{hco3:14,pco2:29,k:5.9,est:"debilidad, catabolismo",lv:"bad"})},fb:"La acidosis persistente causa catabolismo muscular, pérdida ósea y más K."},
+  {t:"Veverimer para evitar la carga de sodio",pts:0,fb:"No está disponible y VALOR-CKD no mostró beneficio renal."}]},
  n3:{t:"Con bicarbonato de sodio aparece más edema y PA 165/95.",op:[
-  {t:"Ajustar diurético de asa y restricción de sal; mantener el álcali",pts:2,ef:s=>{mv(s,{est:"PA 140/85, sin edema",lv:"ok"})},fb:"Correcto: el diurético también ayuda con el K."},
-  {t:"Suspender el álcali y aceptar HCO₃ 16",pts:1,ef:s=>{mv(s,{hco3:16,pco2:31,est:"acidosis persiste",lv:"warn"})},fb:"Opción si no tolera, pero primero intenta el diurético."},
-  {t:"Cambiar a citrato de sodio a dosis alta",pts:0,ef:s=>{mv(s,{est:"edema igual",lv:"warn"})},fb:"El citrato de sodio aporta el mismo Na."}]}},
+  {t:"Diurético de asa, menos sal; sigue álcali",pts:2,ef:s=>{mv(s,{est:"PA 140/85, sin edema",lv:"ok"})},fb:"Correcto: el diurético también ayuda con el K."},
+  {t:"Suspender el álcali y aceptar un HCO₃ 16",pts:1,ef:s=>{mv(s,{hco3:16,pco2:31,est:"acidosis persiste",lv:"warn"})},fb:"Opción si no tolera, pero primero intenta el diurético."},
+  {t:"Cambiar a citrato de sodio a dosis más alta",pts:0,ef:s=>{mv(s,{est:"edema igual",lv:"warn"})},fb:"El citrato de sodio aporta el mismo Na."}]}},
  s=>D("En ERC: tratar si HCO₃ <18, sin pasar del límite normal y vigilando PA, volumen y K.",""),
  "KDIGO 2024 CKD. Kidney Int 2024;105(4S):S117; BiCARB (Witham MD y cols. BMC Med 2020); VALOR-CKD (Tangri N y cols. JASN 2024)."),
 
@@ -463,16 +465,16 @@ caso("oxoprolina","5-oxoprolina y D-láctica",
  "Mujer de 76 años, desnutrida, con sepsis urinaria y ERC G3a. Recibe paracetamol 1 g cada 6 h desde hace 3 semanas y flucloxacilina.",
  {na:138,cl:104,hco3:10,pco2:23,k:4.2,lac:1.4,og:6,est:"confusa",lv:"bad"},["ag","lac","og"],{
  n1:{t:"BA 24. Lactato normal, cetonas negativas, brecha osmolar 6, creatinina estable. ¿Qué sospechas?",op:[
-  {t:"Acidosis por 5-oxoprolina (ácido piroglutámico)",pts:2,fb:D("Correcto: paracetamol crónico con glutatión agotado (desnutrición, sepsis, ERC, mujer, flucloxacilina).","Confirma con ácidos orgánicos en orina. Es una brecha sin explicación por las causas habituales.")},
-  {t:"Acidosis urémica",pts:0,fb:"Con ERC G3a y creatinina estable, la uremia no explica una BA de 24."},
-  {t:"Cetoacidosis de ayuno",pts:0,fb:"Las cetonas son negativas."}]},
+  {t:"5-oxoprolina (ácido piroglutámico)",pts:2,fb:D("Correcto: paracetamol crónico con glutatión agotado (desnutrición, sepsis, ERC, mujer, flucloxacilina).","Confirma con ácidos orgánicos en orina. Es una brecha sin explicación por las causas habituales.")},
+  {t:"Acidosis urémica por progresión de ERC",pts:0,fb:"Con ERC G3a y creatinina estable, la uremia no explica una BA de 24."},
+  {t:"Cetoacidosis de ayuno por desnutrición",pts:0,fb:"Las cetonas son negativas."}]},
  n2:{t:"¿Manejo?",op:[
-  {t:"Suspender paracetamol (y flucloxacilina), N-acetilcisteína y nutrición",pts:2,ef:s=>{mv(s,{hco3:19,pco2:33,cl:105,est:"más despierta",lv:"warn"})},fb:"Correcto: la NAC repone glutatión y corta el ciclo del γ-glutamilo."},
-  {t:"Bicarbonato y seguir el paracetamol",pts:0,ef:s=>{mv(s,{hco3:12,pco2:25,est:"sin mejoría",lv:"bad"})},fb:"La producción continúa mientras siga el paracetamol."}]},
+  {t:"Retirar paracetamol; N-acetilcisteína",pts:2,ef:s=>{mv(s,{hco3:19,pco2:33,cl:105,est:"más despierta",lv:"warn"})},fb:"Correcto: la NAC repone glutatión y corta el ciclo del γ-glutamilo."},
+  {t:"Bicarbonato y seguir con el paracetamol",pts:0,ef:s=>{mv(s,{hco3:12,pco2:25,est:"sin mejoría",lv:"bad"})},fb:"La producción continúa mientras siga el paracetamol."}]},
  n3:{t:"Otro paciente: intestino corto, confusión y ataxia tras comer pan dulce. Lactato del laboratorio normal. ¿Qué pides?",op:[
-  {t:"D-lactato específico",pts:2,ef:s=>{mv(s,{hco3:21,pco2:35,est:"(siguiente caso aclarado)",lv:"ok"})},fb:D("Correcto: el ensayo habitual solo mide L-lactato.","Manejo: restringir carbohidratos simples, antibiótico oral (metronidazol) y bicarbonato.")},
-  {t:"Repetir el lactato",pts:0,fb:"Volverá a salir normal: mide L-lactato."},
-  {t:"Solo TC de cráneo",pts:0,fb:"Puede ser normal; la clave es metabólica."}]}},
+  {t:"D-lactato por método específico",pts:2,ef:s=>{mv(s,{hco3:21,pco2:35,est:"(siguiente caso aclarado)",lv:"ok"})},fb:D("Correcto: el ensayo habitual solo mide L-lactato.","Manejo: restringir carbohidratos simples, antibiótico oral (metronidazol) y bicarbonato.")},
+  {t:"Repetir el lactato en gasometría",pts:0,fb:"Volverá a salir normal: mide L-lactato."},
+  {t:"TC de cráneo como único estudio",pts:0,fb:"Puede ser normal; la clave es metabólica."}]}},
  s=>D("Brecha \"sin explicación\": piensa 5-oxoprolina (paracetamol) y D-lactato (intestino corto).",""),
  "Comprehensive Clinical Nephrology 7.ª ed. (acidosis metabólica con brecha); Emmett M. Acetaminophen toxicity and 5-oxoproline. CJASN 2014 (parteaguas).")
 ];
@@ -574,7 +576,8 @@ const LAMINAS=[
  {t:"Generación de bicarbonato (amoniogénesis)",pasos:[
   {t:"Túbulo proximal: reabsorbe ≈80 % del HCO₃⁻ filtrado. NHE3 secreta H⁺; la anhidrasa carbónica luminal lo convierte en CO₂, que entra y vuelve a formar HCO₃⁻.",dib:(x,f)=>{tubulo(x,f,"PROXIMAL: RECUPERA");for(let i=0;i<4;i++){const p=(f*2+i*18)%40;bola(x,30+i*30,22+p,TPAL.naranja)}tTxt(x,"NHE3",8,36,TPAL.rojo,5)}},
   {t:"La glutamina se metaboliza en el proximal: 1 glutamina → 2 NH₄⁺ + 2 HCO₃⁻ nuevos. El HCO₃⁻ va a la sangre; el NH₄⁺ debe salir por la orina o se pierde la ganancia.",dib:(x,f)=>{tubulo(x,f,"GLUTAMINA → 2 NH₄⁺ + 2 HCO₃⁻");
-   tTxt(x,"Gln",70,46,TPAL.verde,7);const p=(f*1.5)%22;bola(x,74,40-p,TPAL.morado,"NH₄⁺");bola(x,74,56+p,TPAL.naranja,"HCO₃⁻")}},
+   tBox(x,60,42,26,12,"#f4e3c8",TPAL.ink);tTxt(x,"Gln",64,44,TPAL.ink,8);const p=(f*1.5)%24;bola(x,73,38-p,TPAL.morado);bola(x,73,58+p,TPAL.naranja);
+   tTxt(x,"2 NH₄⁺ → orina",92,13,TPAL.morado,6);tTxt(x,"2 HCO₃⁻ → sangre",92,76,TPAL.naranja,6)}},
   {t:"Asa gruesa: el NH₄⁺ se reabsorbe por NKCC2 (en lugar de K⁺) y se acumula NH₃ en el intersticio medular, listo para el colector.",dib:(x,f)=>{titulo(x,"ASA GRUESA → MÉDULA");tBox(x,30,12,14,80,"#23405c");tBox(x,46,12,14,80,"#23405c");
    for(let i=0;i<5;i++){const p=(f*1.2+i*16)%80;bola(x,53,12+p,TPAL.morado)}for(let i=0;i<6;i++){const p=(f+i*9)%60;bola(x,64+p,40+(i*7)%40,TPAL.morado,i===0?"NH₃":"")}}},
   {t:"Colector: la célula intercalada α secreta H⁺ (H⁺-ATPasa). NH₃ + H⁺ → NH₄⁺ queda atrapado en la luz. Además, acidez titulable (fosfato). pH urinario mínimo ≈4.5.",dib:(x,f)=>{tubulo(x,f,"COLECTOR: ATRAPA NH₄⁺");
@@ -587,8 +590,8 @@ const LAMINAS=[
    ["Henderson","pH","Primario","Compensación","BA y Δ/Δ","Causa"].forEach((s,i)=>{const on=(f/10|0)%6===i;tBox(x,6,12+i*13,148,11,on?"#2d5a80":"#16243a");tTxt(x,(i+1)+". "+s,10,14+i*13,on?TPAL.amar:TPAL.txt,7)})}},
   {t:"Atajos: pH normal con valores anormales = mixto. BA alta aun con pH normal = acidosis oculta. La clínica manda: busca la causa de cada trastorno que nombres.",dib:(x,f)=>{titulo(x,"ATAJOS");gasometroMini(x,f)}}]}
 ];
-function barras(x,ba,h){tBox(x,14,86,140,1,TPAL.dim);tBox(x,24,86-ba*2.4,20,ba*2.4,TPAL.morado);tTxt(x,"BA "+ba,22,78-ba*2.4,TPAL.morado,6);tBox(x,56,86-h*2.4,20,h*2.4,TPAL.naranja);tTxt(x,"HCO₃ "+h,52,78-h*2.4,TPAL.naranja,6);
- x.fillStyle=TPAL.dim;x.fillRect(24,86-12*2.4,20,1);x.fillRect(56,86-24*2.4,20,1)}
+function barras(x,ba,h){const k=2.2,Y=v=>Math.round(86-v*k);tBox(x,14,86,140,1,TPAL.dim);tBox(x,24,Y(ba),20,86-Y(ba),TPAL.morado);tTxt(x,"BA "+ba,48-24,Math.max(11,Y(ba)-8),TPAL.morado,6);
+ tBox(x,56,Y(h),20,86-Y(h),TPAL.naranja);tTxt(x,"HCO₃ "+h,52,Math.max(11,Y(h)-8),TPAL.naranja,6);x.fillStyle=TPAL.blanco;x.fillRect(22,Y(12),24,1);x.fillRect(54,Y(24),24,1)}
 function tubulo(x,f,t){titulo(x,t);tBox(x,0,10,160,24,"#13263d");tTxt(x,"luz",140,12,TPAL.dim,5);tBox(x,0,34,160,30,"#c98a6a");for(let i=0;i<160;i+=20){x.fillStyle="#a96b4e";x.fillRect(i,34,1,30)}
  x.fillStyle="#e8b896";for(let i=0;i<160;i+=4)x.fillRect(i,33,2,1);tBox(x,0,64,160,32,"#3a1220");tTxt(x,"sangre",128,86,TPAL.dim,5)}
 function gasometroMini(x,f){const P=[[7.32,14,"simple"],[7.40,14,"¡mixto!"],[7.48,30,"simple"],[7.40,30,"¡mixto!"]][(f/18|0)%4];
@@ -607,5 +610,6 @@ taller({id:"acidobase",icon:"⚗️",titulo:"Ácido-base",desc:"gasometría comp
   {icon:"🩺",t:"Casos",d:CASOS.length+" pacientes: tus decisiones cambian la gasometría",fn:b=>tCasos("Casos ácido-base",CASOS,b)},
   {icon:"🎲",t:"Reto",d:"gasometrías nuevas cada vez: diagnóstico completo en 5 pasos",fn:b=>tCasos("Reto ácido-base",RETOS,b)},
   {icon:"📖",t:"Aprende",d:"láminas animadas",fn:b=>tMenu("📖 APRENDE ÁCIDO-BASE","",LAMINAS.map(l=>({icon:"🎞️",t:l.t,fn:c=>tLamina(l.t,l.pasos,c)})),b)}],back)});
+AB.CASOS=CASOS;AB.genReto=genReto;AB.LAMINAS=LAMINAS;
 if(typeof window!=="undefined")window.__AB=AB;
 })();
