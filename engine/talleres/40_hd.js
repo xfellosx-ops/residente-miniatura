@@ -69,7 +69,7 @@ function hdCalc(v){
  let rh=8+(ufr>13?35:ufr>10?20:ufr>8?8:0)+(temp>=36.5?10:temp<=35.5?-4:0)+(nad<nap-2?10:0)+(fr?15:0)+(pas<100?20:pas<120?8:0)+(bd>=38?4:0)-(hdf?3:0)+(cad<1.25?5:0);
  rh=Math.max(2,Math.min(95,rh));
  const dNa=napost-nap,desq=(v.primera==="si"||bun>100)&&urr>.45;
- const al=[];
+ const al=[];if(v.alarma)al.push(String(v.alarma));
  if(pa<-250)al.push("PRESIÓN ARTERIAL");if(pv>250)al.push("PRESIÓN VENOSA");if(tmp>300)al.push("TMP ALTA");
  if(hdf&&ffb>30)al.push("FF ALTA");if(ufr>13)al.push("UF RÁPIDA");if(Math.abs(dNa)>8)al.push("ΔNa > 8");
  if(kpost<3)al.push("K POST BAJO");if(bpost>30)al.push("ALCALOSIS POST");if(temp>37)al.push("TEMPERATURA");if(desq)al.push("DESEQUILIBRIO");
@@ -528,7 +528,7 @@ const HD_CASOS=[
    {t:"Gluconato de calcio, insulina con glucosa y salbutamol",pts:2,sig:"n2",ef:st=>{st.kp=7;st.sx="QRS se angosta"},fb:"Correcto. El calcio estabiliza la membrana en minutos; insulina y β2 meten K a la célula. Solo la HD lo saca."}]},
   n2:{t:"Ya está conectado. ¿Baño y prescripción?",
   op:[
-   {t:"K 2, Qb 325, 3.5 h; K a la hora y 2 h al terminar",pts:2,sig:"fin",ef:st=>{st.kd=2;st.qb=325;st.tmin=210;st.sx="ritmo sinusal"},fb:st=>"K post ≈ "+hdK(hdCalc(st).kpost)+". Habrá rebote (más tras la insulina): mide después."},
+   {t:"K 2, Qb 325, 3.5 h; K a la hora y 2 h tras terminar",pts:2,sig:"fin",ef:st=>{st.kd=2;st.qb=325;st.tmin=210;st.sx="ritmo sinusal"},fb:st=>"K post ≈ "+hdK(hdCalc(st).kpost)+". Habrá rebote (más tras la insulina): mide después."},
    {t:"Baño sin K (K 0) para bajarlo lo más rápido posible",pts:0,sig:"fin",ef:st=>{st.kd=0;st.sx="extrasístoles"},fb:st=>"K post ≈ "+hdK(hdCalc(st).kpost)+". El gradiente enorme causa arritmias y muerte súbita: evita K < 2."},
    {t:"K 3 durante 2 h para no arriesgar una hipopotasemia",pts:1,sig:"fin",ef:st=>{st.kd=3;st.tmin=120;st.sx="estable"},fb:st=>"K post ≈ "+hdK(hdCalc(st).kpost)+": seguro, pero quita poco y volverá a subir."}]}},
  fin:st=>{const R=hdCalc(st);return "K post estimado "+hdK(R.kpost)+" mmol/L. Estabiliza, redistribuye y luego quita; nunca baño sin K de rutina."},
@@ -669,9 +669,179 @@ const HD_CASOS=[
  fin:st=>{const R=hdCalc(st);return R.hdf?"Volumen convectivo "+tN(R.vconv,1)+" L, FF "+tN(R.ffb,0)+" %. Meta CONVINCE ≥ 23 L con FF ≤ 30 %.":"Sigue en HD."},
  ref:"Canaud & Davenport, Semin Dial 2022;35:413 · CONVINCE, NEJM 2023;389:700"}];
 
+/* ---------- 7. GUARDIA: ACCESO VASCULAR Y FÁRMACOS ---------- */
+const HD_ACCESO={id:"hd_acceso",titulo:"Acceso vascular: vigilancia y catéter",
+ intro:'La base es la <b>exploración física</b> cada sesión (KDOQI 2019). El Qa y las presiones ayudan; ninguna cifra sola manda a angioplastia.',
+ campos:[{k:"tipo",lab:"Acceso",v:"fav",opts:[["fav","FAV"],["injerto","Injerto (PTFE)"],["cvc","Catéter tunelizado"]]},
+  {k:"qa",lab:"Qa medido (0 = no medido)",u:"mL/min",v:700,step:50},{k:"qa0",lab:"Qa previo (0 = no hay)",u:"mL/min",v:1000,step:50},
+  {k:"qb",lab:"Qb que logras",u:"mL/min",v:350,step:25},{k:"pa",lab:"Presión arterial prebomba",u:"mmHg",v:-180,step:10},
+  {k:"gc",lab:"Gasto cardiaco (0 = no medido)",u:"L/min",v:0,step:.5},{k:"recirc",lab:"Recirculación medida",u:"%",v:0,step:1},
+  {k:"sangra",lab:"Sangrado al retirar agujas > 20 min",v:"no",opts:[["no","No"],["si","Sí"]]}],
+ calc:v=>{const t=v.tipo||"fav",qa=Math.max(0,hdNum(v.qa,0)),qa0=Math.max(0,hdNum(v.qa0,0)),qb=hdNum(v.qb,350),pa=hdNum(v.pa,-180),gc=Math.max(0,hdNum(v.gc,0)),rc=Math.max(0,hdNum(v.recirc,0)),o=[];
+  if(t==="cvc"){const dis=qb<300&&pa<-250;
+   o.push({lab:"Función del catéter",val:dis?"disfunción":"adecuada",nivel:dis?"bad":"ok",nota:"Disfunción: no sostiene el Qb sin alargar la sesión (en la práctica < 300 mL/min con PA < −250)."});
+   o.push({lab:"Qué hacer",val:dis?"lavado → reposición → alteplasa":"vigila tendencia",nivel:dis?"warn":"ok",nota:"Lavado enérgico, cambiar posición; si no cede: alteplasa 1–2 mg por luz 30–60 min. Si recurre: vaina de fibrina, recambio."});
+   o.push({lab:"No inviertas las líneas de rutina",val:"recircula ~10–20 %",nivel:"warn",nota:"Solo como recurso temporal; baja el Kt/V entregado."});
+   o.push({lab:"Plan",val:"FAV o injerto",nivel:"ok",nota:"KDOQI 2019: acceso AV preferido sobre catéter en la mayoría por menos infección. El catéter necesita plan de salida."});return o}
+  const caida=qa&&qa0?100*(qa0-qa)/qa0:0,lim=t==="injerto"?600:500;
+  o.push({lab:"Qa",val:qa?qa:"no medido",u:qa?"mL/min":"",d:0,nivel:!qa?"ok":qa<lim||caida>25?"bad":qa>2000?"warn":"ok",
+   nota:qa?(qa<lim?"Bajo: estudia con Doppler o fistulografía. ":"")+(caida>25?"Cayó "+tN(caida,0)+" %: >25 % sugiere estenosis. ":"")+"Umbral clásico: injerto < 600, FAV < 400–500 mL/min.":"La exploración física sigue siendo la base."});
+  if(qa&&qa<qb)o.push({lab:"Qa menor que Qb",val:"recirculación obligada",nivel:"bad",nota:"El circuito pide más sangre de la que llega al acceso: estenosis de entrada o agujas mal puestas."});
+  o.push({lab:"Recirculación",val:rc,u:"%",d:0,nivel:rc>10?"bad":rc>5?"warn":"ok",nota:"> 10 % (flujo bajo): revisa agujas y estudia el acceso."});
+  const ratio=qa&&gc?qa/(gc*1000):0;
+  o.push({lab:"Alto flujo (corazón)",val:ratio?tN(100*ratio,0)+" % del GC":qa>2000?"Qa > 2 L/min":"sin datos de alto flujo",nivel:ratio>.3||qa>2000?"warn":"ok",nota:"Qa > 1.5–2 L/min o > 30 % del gasto: riesgo de IC de gasto alto; considera reducir flujo."});
+  o.push({lab:"Exploración que no falla",val:v.sangra==="si"?"sangrado prolongado: estenosis de salida":"pulso, thrill, elevación del brazo",nivel:v.sangra==="si"?"warn":"ok",
+   nota:"Pulso saltón, thrill solo sistólico o brazo elevado que no colapsa sugieren estenosis. Punción en escalera; ojal (buttonhole) solo en casos selectos por infección."});
+  return o},
+ formula:'<b>Umbrales clásicos de Qa</b>: injerto &lt; 600 mL/min o caída &gt; 25 %; FAV &lt; 400–500 mL/min. KDOQI 2019 no recomienda vigilancia rutinaria con Qa añadida a la exploración para mejorar permeabilidad: úsalos como apoyo.<br>'+
+  '<b>Alto flujo</b>: Qa &gt; 1.5–2 L/min o Qa/GC &gt; 0.3. <b>Recirculación</b> &gt; 10 % por urea (flujo bajo).',
+ ref:"KDOQI acceso vascular 2019 (Lok, Am J Kidney Dis 2020;75:S1) · CCN 7.ª ed. · Daugirdas, Handbook of Dialysis 6.ª ed. 2025"};
+
+const HD_FARM={id:"hd_farm",titulo:"Antibióticos alrededor de la HD",
+ intro:'Los fármacos pequeños, hidrosolubles y poco unidos a proteínas <b>se dializan</b>: dalos al final de la sesión. Confirma con farmacia y niveles.',
+ campos:[{k:"peso",lab:"Peso",u:"kg",v:70,step:1},{k:"f",lab:"Antibiótico",v:"vanco",opts:[["vanco","Vancomicina"],["cefaz","Cefazolina"],["ceftaz","Ceftazidima"],["genta","Gentamicina / tobramicina"]]},
+  {k:"niv",lab:"Nivel pre-HD de vancomicina (0 = sin nivel)",u:"mg/L",v:0,step:1}],
+ calc:v=>{const p=Math.max(20,hdNum(v.peso,70)),f=v.f||"vanco",r=(x,s)=>Math.round(x/s)*s,o=[];
+  if(f==="vanco"){const niv=hdNum(v.niv,0);
+   o.push({lab:"Carga",val:r(20*p,250),u:"mg",d:0,nivel:"ok",nota:"20 mg/kg (peso real) en la última hora de la HD o al terminar."});
+   o.push({lab:"Mantenimiento",val:"500 mg",nivel:"ok",nota:"En los últimos 30 min de cada sesión (IDSA 2009). Con filtros de alto flujo suele necesitarse más: guíate por el nivel."});
+   o.push({lab:"Nivel pre-HD",val:niv?niv:"pídelo antes de la 3.ª dosis",u:niv?"mg/L":"",d:0,nivel:!niv?"ok":niv<15?"warn":niv>25?"bad":"ok",
+    nota:niv?(niv<15?"Bajo: aumenta la dosis post-HD.":niv>25?"Alto: omite o reduce la siguiente dosis.":"En rango habitual 15–20 (hasta 25 en infección grave)."):"Meta habitual pre-HD 15–20 mg/L."})}
+  else if(f==="cefaz"){o.push({lab:"Cefazolina",val:r(20*p,500),u:"mg tras cada HD",d:0,nivel:"ok",nota:"20 mg/kg al final de cada sesión. De elección para S. aureus sensible a meticilina."})}
+  else if(f==="ceftaz"){o.push({lab:"Ceftazidima",val:"1 g tras cada HD",nivel:"ok",nota:"Cobertura de gram negativos en bacteriemia por catéter, junto con vancomicina."})}
+  else {o.push({lab:"Gentamicina",val:Math.min(100,r(p,10)),u:"mg tras cada HD",d:0,nivel:"warn",nota:"1 mg/kg (máximo 100 mg). Ototóxica: evita cursos largos y si hay función residual."})}
+  o.push({lab:"Bacteriemia por catéter",val:"vancomicina + gram negativo",nivel:"ok",nota:"Hemocultivos de catéter y periferia antes de iniciar. S. aureus, Pseudomonas o Candida: retira el catéter."});
+  o.push({lab:"Regla general",val:"dosis después de dializar",nivel:"ok",nota:"Si la HD cae en el horario de una dosis, dala al terminar; la HDF y el alto flujo quitan más."});return o},
+ formula:'Dosis de la guía IDSA de bacteriemia por catéter (2009, vigente sin actualización), en pacientes en HD: vancomicina 20 mg/kg de carga y 500 mg al final de cada sesión; cefazolina 20 mg/kg; ceftazidima 1 g; gentamicina 1 mg/kg (máx 100 mg); todas después de la HD.',
+ ref:"Mermel, Clin Infect Dis 2009;49:1 (IDSA, bacteriemia por catéter) · Rybak, Am J Health Syst Pharm 2020;77:835 (vancomicina) · KDOQI acceso vascular 2019"};
+
+const hdLista=(tit,c,items)=>(x,f)=>{tTxt(x,tit,4,3,c,8);items.forEach((s,i)=>{const on=Math.floor(f/14)%items.length===i;
+ tBox(x,6,16+i*16,148,13,on?"#17283a":"#0e1c2c",on?c:"#2b4a6b");tTxt(x,s,10,19+i*16,on?c:TPAL.txt,7)})};
+const HD_L7=[
+ {t:"<b>Embolia aérea</b>: pinza la línea venosa, para la bomba, decúbito lateral izquierdo con la cabeza abajo y O₂ al 100 %. Cámara hiperbárica si hay déficit neurológico.",
+  dib:hdLista("EMBOLIA AÉREA",TPAL.bad,["pinza venosa · para bomba","decúbito lateral izquierdo","cabeza abajo","O₂ 100 % · hiperbárica"])},
+ {t:"<b>Hemólisis</b> (sangre color vino, dolor torácico o lumbar): para y <b>no regreses la sangre</b>. Trata el K. Revisa temperatura, conductividad, agua y líneas acodadas.",
+  dib:hdLista("HEMÓLISIS",TPAL.rojo,["para y no regreses la sangre","K, Hb, LDH, ECG","temperatura · conductividad","agua: cloraminas · líneas"])},
+ {t:"<b>Reacción tipo A</b> (minutos, anafilaxia): para, no regreses la sangre, adrenalina. <b>Tipo B</b> (20–40 min, dolor torácico o lumbar leve): sigue la sesión y vigila.",
+  dib:hdLista("REACCIÓN AL DIALIZADOR",TPAL.warn,["A: minutos · anafilaxia","A: para · adrenalina IM","B: 20–40 min · dolor leve","B: continúa y vigila"])},
+ {t:"<b>Hipoglucemia</b>: el baño sin glucosa saca glucosa, más con insulina o sulfonilureas. Usa baño con glucosa 100 mg/dL en diabéticos y mide glucemia si hay síntomas.",
+  dib:hdLista("HIPOGLUCEMIA",TPAL.amar,["baño con glucosa 100 mg/dL","insulina: ajusta el día de HD","glucemia capilar si síntomas","no comer en la sesión ≠ ayuno"])},
+ {t:"<b>Dolor torácico o arritmia</b>: baja Qb y UF, O₂, ECG y troponina. Piensa en hipotensión, K o Ca bajos al final, y en isquemia por UF rápida.",
+  dib:hdLista("DOLOR TORÁCICO",TPAL.naranja,["baja Qb y UF · O₂","ECG · troponina · K · Ca","¿UF rápida? ¿K post bajo?","alcalosis post: ↓ Ca iónico"])}];
+const HD_L8=[
+ {t:"<b>Exploración</b> cada sesión: mira, palpa y ausculta. Thrill continuo es normal; pulso saltón, thrill solo sistólico o brazo elevado que no colapsa sugieren estenosis.",
+  dib:hdLista("EXPLORA LA FAV",TPAL.morado,["mira: aneurisma · piel","palpa: thrill continuo","pulso saltón = salida","eleva el brazo: ¿colapsa?"])},
+ {t:"<b>Punción</b> en escalera (rotar sitios). El ojal (buttonhole) se reserva a casos selectos por más infecciones. Agujas separadas y en sentido del flujo.",
+  dib:hdLista("PUNCIÓN",TPAL.azul,["escalera: rota los sitios","ojal: solo casos selectos","agujas separadas","15G para Qb ≥ 350"])},
+ {t:"<b>Catéter</b> disfuncional: no da el Qb sin alargar la sesión. Lavado, reposición y alteplasa por luz. Fiebre al conectar: hemocultivos y antibiótico después de la HD.",
+  dib:hdLista("CATÉTER",TPAL.gris,["Qb < 300 con PA < −250","lavado · reposición","alteplasa 1–2 mg por luz","fiebre: cultivos + vanco"])},
+ {t:"<b>Alto flujo</b>: Qa > 1.5–2 L/min o > 30 % del gasto cardiaco puede causar IC de gasto alto. Se trata reduciendo el flujo, no ligando de entrada.",
+  dib:hdLista("FAV DE ALTO FLUJO",TPAL.bad,["Qa > 1.5–2 L/min","Qa/GC > 30 %","disnea · FEVI conservada","reducción de flujo"])}];
+const HD_L9=[
+ {t:"<b>Incremental</b>: con Kru ≥ 3 mL/min, 2 sesiones por semana y aumentar al caer la función residual. Mide Kru cada 1–3 meses y protégela.",
+  dib:hdLista("HD INCREMENTAL",TPAL.ok,["Kru ≥ 3 mL/min","2 × 4 h por semana","stdKt/V total ≥ 2.1","mide Kru cada 1–3 meses"])},
+ {t:"<b>Frecuente</b>: FHN (6 por semana en centro) mejoró masa del VI o muerte, con más intervenciones del acceso. La <b>nocturna</b> no logró sus desenlaces principales.",
+  dib:hdLista("FRECUENTE Y NOCTURNA",TPAL.azul,["FHN: 6×/sem en centro","stdKt/V 3.5 vs 2.5","↓ masa VI, TA y fósforo","más eventos del acceso"])},
+ {t:"<b>LRA en HD intermitente</b>: Kt/V 3.9 por semana (1.3 × 3) y mídelo. La V real es mayor por edema. Inestable: TRRC o SLED.",
+  dib:hdLista("LRA · HD INTERMITENTE",TPAL.warn,["Kt/V 3.9/sem (KDIGO)","mide la dosis entregada","catéter yugular derecho","inestable: TRRC o SLED"])},
+ {t:"<b>Insuficiencia cardiaca</b>: UF lenta (≤ 10 mL/kg/h), sesiones más largas o una extra, Na del baño sin carga y revisar Qa. Evita hipotensión: aturde al miocardio.",
+  dib:hdLista("HD E INSUFICIENCIA CARDIACA",TPAL.bad,["UF ≤ 10 mL/kg/h","más tiempo o 4.ª sesión","Na del baño ≤ sérico","revisa el Qa de la FAV"])}];
+
+HD_CASOS.push(
+{id:"hd_c13",titulo:"Sangre color vino: hemólisis",
+ intro:'Hombre de 66 años con FAV. A los 40 min: dolor torácico y lumbar, disnea; la sangre de la línea venosa se ve color vino. Otros dos del turno tienen náusea.',
+ st:hdBase({peso:72,sx:"dolor torácico, disnea"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[
+   {t:"Bajar el Qb a 200 mL/min y seguir vigilando la presión",pts:0,sig:"n2",ef:st=>{st.qb=200;st.kp=7.4;st.sx="bradicardia"},fb:"La hemólisis sigue: libera K y puede causar paro. Hay que detener."},
+   {t:"Parar la bomba, pinzar y no regresar la sangre del circuito",pts:2,sig:"n2",ef:st=>{st.qb=50;st.tmin=40;st.kp=7.1;st.sx="monitorizado"},fb:"Correcto: la sangre hemolizada trae K alto. Pide K, Hb, LDH y ECG; oxígeno y monitor."},
+   {t:"Regresar la sangre del circuito y terminar la sesión",pts:0,sig:"n2",ef:st=>{st.tmin=40;st.kp=7.6;st.sx="T picudas"},fb:"Devuelves sangre hemolizada cargada de K: riesgo de arritmia grave."}]},
+  n2:{t:"K 7.1. Varios pacientes del turno con síntomas. ¿Qué buscas?",
+  op:[
+   {t:"Una aguja delgada con un Qb alto en este paciente",pts:1,sig:"fin",fb:"Causa mecánica real (aguja, líneas acodadas), pero explica un caso, no todo el turno."},
+   {t:"Temperatura, conductividad y agua: cloraminas, cobre",pts:2,sig:"fin",fb:"Varios afectados = causa común: baño sobrecalentado o hipotónico, o agua contaminada. Cierra el turno y avisa."},
+   {t:"Un error de tipificación de sangre del paciente",pts:0,sig:"fin",fb:"No hubo transfusión; varios pacientes a la vez apuntan al agua o al baño."}]}},
+ fin:st=>"K "+hdK(st.kp)+". Hemólisis: para, no regreses la sangre, trata el K y revisa agua, temperatura, conductividad y líneas.",
+ ref:"Daugirdas, Handbook of Dialysis 6.ª ed. 2025 (complicaciones agudas) · CCN 7.ª ed."},
+{id:"hd_c14",titulo:"Disnea a los 5 minutos: reacción al dializador",
+ intro:'Mujer de 47 años, primera sesión con un dializador nuevo. A los 5 min: prurito, urticaria, sibilancias y TA 80/40.',
+ st:hdBase({sexo:"f",peso:60,pas:80,sx:"urticaria, sibilancias"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[
+   {t:"Antihistamínico IV y continuar la sesión con el mismo filtro",pts:0,sig:"n2",ef:st=>{st.pas=70;st.sx="estridor"},fb:"Es anafilaxia: seguir expone más al alérgeno y puede progresar a paro."},
+   {t:"Bajar Qb a 150 y la UF a cero, y observar 15 minutos",pts:0,sig:"n2",ef:st=>{st.pas=74;st.sx="peor"},fb:"No trata la anafilaxia. Detén y da adrenalina."},
+   {t:"Parar sin regresar la sangre y aplicar adrenalina IM",pts:2,sig:"n2",ef:st=>{st.pas=112;st.tmin=30;st.sx="mejora"},fb:"Reacción tipo A: minutos tras iniciar. No devuelvas la sangre; adrenalina, antihistamínico, esteroide y soporte."}]},
+  n2:{t:"Ya estable. ¿Qué cambias para la próxima sesión?",
+  op:[
+   {t:"El mismo filtro, con premedicación de esteroide",pts:0,sig:"fin",fb:"Repetir la exposición al mismo material arriesga otra anafilaxia."},
+   {t:"Otra membrana y otra esterilización; enjuague amplio",pts:2,sig:"fin",fb:"Causas: óxido de etileno, membrana (PAN con IECA) o heparina. Cambia membrana y esterilización (vapor o rayos γ) y enjuaga bien."},
+   {t:"Suspender la diálisis hasta que la valore alergología",pts:0,sig:"fin",fb:"La uremia no espera: dializa con otro filtro y monitor."}]}},
+ fin:st=>"Tipo A: minutos, anafilaxia, se detiene sin regresar sangre. Tipo B: dolor torácico o lumbar leve a los 20–40 min; se continúa.",
+ ref:"Daugirdas, Handbook of Dialysis 6.ª ed. 2025 · CCN 7.ª ed."},
+{id:"hd_c15",titulo:"Alarma de aire: embolia aérea",
+ intro:'Hombre de 59 años con catéter yugular. Se aflojó la conexión arterial prebomba; suena el detector de aire. Tose, disnea súbita y dolor torácico.',
+ st:hdBase({acc:"cvc",alarma:"DETECTOR DE AIRE",pas:92,sx:"disnea súbita, tos"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[
+   {t:"Sentarlo erguido para que respire, O₂ por puntas y reanudar despacio",pts:0,sig:"n2",ef:st=>{st.pas=78;st.sx="confuso"},fb:"Sentado, el aire puede subir por las venas al cerebro. Y reanudar mete más aire."},
+   {t:"Pinzar, parar la bomba; decúbito lateral izquierdo, cabeza abajo, O₂",pts:2,sig:"n2",ef:st=>{st.alarma="";st.pas=104;st.sx="mejora"},fb:"Correcto: así el aire queda en el ventrículo derecho. O₂ al 100 %; hiperbárica si hay déficit neurológico."},
+   {t:"Purgar el aire por la cámara venosa con la bomba en marcha",pts:0,sig:"n2",ef:st=>{st.pas=70;st.sx="cianosis"},fb:"Más aire entra al paciente. Primero pinza y para la bomba."}]},
+  n2:{t:"¿Cómo lo previenes?",
+  op:[
+   {t:"Bajar la sensibilidad del detector para evitar alarmas",pts:0,sig:"fin",fb:"Nunca: el detector es la última barrera."},
+   {t:"Usar solo FAV; nunca se deben usar catéteres",pts:1,sig:"fin",fb:"La FAV reduce el riesgo, pero muchos necesitan catéter: la técnica es la prevención."},
+   {t:"Catéter pinzado y tapado; Valsalva al abrirlo",pts:2,sig:"fin",fb:"La mayoría ocurre al conectar o retirar el catéter. Pinzas cerradas, Valsalva o Trendelenburg y detector activo."}]}},
+ fin:st=>"Embolia aérea: pinza, para, decúbito lateral izquierdo con cabeza abajo y O₂ al 100 %.",
+ ref:"Daugirdas, Handbook of Dialysis 6.ª ed. 2025 · KDOQI acceso vascular 2019"},
+{id:"hd_c16",titulo:"Fiebre al conectar: bacteriemia por catéter",
+ intro:'Hombre de 63 años, 70 kg, catéter tunelizado. Al conectar: escalofrío, 39 °C, TA 100/60. Sin otro foco aparente.',
+ st:hdBase({acc:"cvc",peso:70,pas:100,sx:"fiebre, escalofrío"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[
+   {t:"Hemocultivos de catéter y periferia; vancomicina y ceftazidima",pts:2,sig:"n2",ef:st=>{st.sx="en tratamiento"},fb:"Correcto: empírico contra gram positivos y negativos, dosis al final de la HD."},
+   {t:"Paracetamol y seguir la sesión; cultivos si sigue la fiebre",pts:0,sig:"n2",ef:st=>{st.pas=86;st.sx="hipotenso"},fb:"Retrasas una bacteriemia con riesgo de choque, endocarditis y osteomielitis."},
+   {t:"Retirar hoy el catéter y colocar uno femoral temporal",pts:1,sig:"n2",ef:st=>{st.acc="cvct";st.sx="nuevo catéter"},fb:"Se retira si hay choque, túnel infectado o S. aureus, Pseudomonas o Candida; estable, cultiva primero."}]},
+  n2:{t:"Crece S. aureus sensible a meticilina. ¿Esquema?",
+  op:[
+   {t:"Cefazolina 1 g cada 8 h, como con función renal normal",pts:0,sig:"fin",fb:"Se acumula: en HD se da 20 mg/kg al final de cada sesión."},
+   {t:"Vancomicina y sellos del catéter, sin cambiarlo",pts:0,sig:"fin",fb:"Para S. aureus sensible la cefazolina es mejor, y S. aureus obliga a retirar el catéter."},
+   {t:"Cefazolina tras cada HD, retirar catéter y ecocardiograma",pts:2,sig:"fin",fb:st=>"Cefazolina "+tN(Math.round(20*st.peso/500)*.5,1)+" g (20 mg/kg) tras cada HD. Retira el catéter y busca endocarditis: 4–6 semanas si hay complicación."}]}},
+ fin:st=>"En HD, tras la sesión: vancomicina 20 mg/kg y luego 500 mg; cefazolina 20 mg/kg; ceftazidima 1 g; gentamicina 1 mg/kg (máx 100).",
+ ref:"Mermel, Clin Infect Dis 2009;49:1 (IDSA) · KDOQI acceso vascular 2019 (Lok, AJKD 2020;75:S1)"},
+{id:"hd_c17",titulo:"LRA en terapia intensiva: HD intermitente",
+ intro:'Hombre de 64 años, choque séptico que mejora (norepinefrina 0.05). LRA anúrica, K 6.2, urea 210; pesa 90 kg (habitual 80).',
+ st:hdBase({acc:"cvct",peso:90,talla:172,edad:64,urea:210,kp:6.2,hco3p:16,uf:2,pas:105,fragil:"si",sx:"edema, en UCI"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Modalidad y dosis?",
+  op:[
+   {t:"HD de 4 h con UF de 5 L cada sesión para quitar el exceso",pts:0,sig:"n2",ef:st=>{st.uf=5;st.pas=78;st.sx="hipotenso"},fb:st=>"Tasa de UF "+tN(hdCalc(st).ufr,1)+" mL/kg/h con norepinefrina: hipotensión y más lesión renal."},
+   {t:"TRRC o SLED; si es HD intermitente, Kt/V 1.3 tres veces",pts:2,sig:"n2",ef:st=>{st.qb=300;st.tmin=240;st.uf=2;st.ses=3},fb:"KDIGO: Kt/V 3.9 por semana en HD intermitente; TRRC si hay inestabilidad. La V real es mayor por edema: mide la dosis."},
+   {t:"HD dos veces por semana, como en un crónico con Kru",pts:0,sig:"n2",ef:st=>{st.ses=2},fb:"Insuficiente: en LRA hipercatabólica se necesitan ≥ 3 sesiones (Kt/V 3.9 por semana)."}]},
+  n2:{t:"La spKt/V medida fue 0.9 con catéter femoral. ¿Por qué?",pre:st=>{st.recirc=15},
+  op:[
+   {t:"Error de laboratorio: la diálisis aguda siempre llega a la meta",pts:0,sig:"fin",fb:"En LRA la dosis entregada suele ser menor que la prescrita: hay que medirla."},
+   {t:"El dializador de alto flujo no sirve en el paciente agudo",pts:0,sig:"fin",fb:"El filtro es el mismo; el problema es acceso, volumen y tiempo."},
+   {t:"Recirculación del catéter, V mayor por edema y tiempo perdido",pts:2,sig:"fin",ef:st=>{st.recirc=5;st.tmin=270},fb:"Las tres son típicas en UCI. Catéter yugular derecho de buena longitud y más tiempo o frecuencia."}]}},
+ fin:st=>{const R=hdCalc(st);return "spKt/V prevista "+tN(R.kv,2)+" × "+R.n+" sesiones. KDIGO: Kt/V 3.9 por semana; mide lo entregado."},
+ ref:"KDIGO LRA 2012 §5.8.3 · CCN 7.ª ed. · Daugirdas, Handbook of Dialysis 6.ª ed. 2025"},
+{id:"hd_c18",titulo:"Insuficiencia cardiaca y FAV de alto flujo",
+ intro:'Hombre de 52 años, FAV braquiocefálica de 6 años. Disnea de esfuerzo progresiva con peso seco estable. FEVI 55 %, gasto cardiaco alto; Qa 2.6 L/min.',
+ st:hdBase({peso:75,pas:128,sx:"disnea de esfuerzo"}),monitor:hdMon,canvas:hdCv,
+ nodos:{n1:{t:"¿Qué piensas?",
+  op:[
+   {t:"Sobrecarga de volumen: bajar 2 kg el peso seco y nada más",pts:1,sig:"n2",ef:st=>{st.uf=3.5},fb:"Revisa el peso seco, pero aquí la clave es el flujo del acceso."},
+   {t:"IC de gasto alto por la FAV: Qa > 2 L/min y > 30 % del GC",pts:2,sig:"n2",fb:"Al ocluir la FAV baja la frecuencia cardiaca (signo de Nicoladoni-Branham). Descarta otras causas y mide Qa/GC."},
+   {t:"Cardiopatía isquémica: coronariografía antes que nada",pts:0,sig:"n2",fb:"Con FEVI conservada y gasto alto, el acceso es el principal sospechoso."}]},
+  n2:{t:"¿Tratamiento?",
+  op:[
+   {t:"Subir el Qb a 500 para aprovechar el flujo del acceso",pts:0,sig:"fin",ef:st=>{st.qb=500},fb:"El Qb no cambia el flujo de la FAV ni el gasto cardiaco."},
+   {t:"Ligar ya la FAV y dializar por un catéter tunelizado",pts:1,sig:"fin",ef:st=>{st.acc="cvc"},fb:"Resuelve el gasto, pero pierde el acceso y suma infecciones del catéter."},
+   {t:"Reducir el flujo (banding u otra cirugía) y conservarla",pts:2,sig:"fin",fb:"Banding o reconstrucción bajan el Qa y conservan el acceso. Ligar solo si falla o ya hay otro acceso."}]}},
+ fin:st=>"En IC: UF lenta, sesiones más largas, Na del baño sin carga y Qa del acceso. Qa > 1.5–2 L/min o > 30 % del GC: piensa en el acceso.",
+ ref:"KDOQI acceso vascular 2019 (Lok, AJKD 2020;75:S1) · CCN 7.ª ed."});
+
 /* ---------- registro ---------- */
 taller({id:"hd",icon:"🫀",titulo:"Hemodiálisis y hemodiafiltración",
- desc:"Simulador de máquina, primera prescripción, sodio, cálculos, casos y láminas.",grupo:"2 · Terapias extracorpóreas",orden:40,
+ desc:"Simulador de máquina, primera prescripción, sodio, cálculos, guardia (acceso, complicaciones, antibióticos), casos y láminas.",grupo:"2 · Terapias extracorpóreas",orden:40,
  abrir:back=>tMenu("🫀 HEMODIÁLISIS Y HDF",
   'Para prescribir y revisar en la guardia, y para estudiar. Meta: <b>spKt/V 1.4</b> (mínimo 1.2), <b>UF &lt; 10–13 mL/kg/h</b>, HDF <b>≥ 23 L</b>. Pantallas estilo monitor, sin marcas.',
   [{icon:"🖥️",t:"Simulador de máquina",d:"Qb, Qd, baño, dializador, HDF: Kt/V, Na, K, presiones y alarmas en vivo.",fn:b=>tCalc(HD_SIM,b)},
@@ -683,7 +853,11 @@ taller({id:"hd",icon:"🫀",titulo:"Hemodiálisis y hemodiafiltración",
     [{icon:"📐",t:"Kt/V, URR, eKt/V, stdKt/V, nPCR, TAC",fn:c=>tCalc(HD_KTV,c)},{icon:"🧽",t:"Depuración del dializador (Michaels)",fn:c=>tCalc(HD_MICH,c)},
      {icon:"⚖️",t:"Ganancia interdiálisis y tasa de UF",fn:c=>tCalc(HD_IDWG,c)},{icon:"💧",t:"Función renal residual",fn:c=>tCalc(HD_RES,c)},
      {icon:"🌀",t:"HDF: volumen convectivo y FF",fn:c=>tCalc(HD_HDF,c)},{icon:"🔁",t:"Recirculación del acceso",fn:c=>tCalc(HD_RECI,c)}],b)},
-   {icon:"🩺",t:"Casos",d:"12 casos donde tus decisiones cambian la máquina y al paciente.",fn:b=>tCasos("Casos de hemodiálisis",HD_CASOS,b)},
+   {icon:"🚨",t:"Guardia: acceso, complicaciones y fármacos",d:"Vigilancia de FAV y catéter, antibióticos post-HD, complicaciones agudas.",fn:b=>tMenu("🚨 Guardia de HD","",
+    [{icon:"🩸",t:"Acceso vascular: vigilancia y catéter",fn:c=>tCalc(HD_ACCESO,c)},{icon:"💊",t:"Antibióticos alrededor de la HD",fn:c=>tCalc(HD_FARM,c)},
+     {icon:"⚠️",t:"Lámina: complicaciones agudas",fn:c=>tLamina("Complicaciones agudas",HD_L7,c)},{icon:"🦾",t:"Lámina: acceso vascular",fn:c=>tLamina("Acceso vascular",HD_L8,c)},
+     {icon:"🗓️",t:"Lámina: incremental, frecuente, LRA e IC",fn:c=>tLamina("Modalidades y situaciones",HD_L9,c)}],b)},
+   {icon:"🩺",t:"Casos",d:"18 casos donde tus decisiones cambian la máquina y al paciente.",fn:b=>tCasos("Casos de hemodiálisis",HD_CASOS,b)},
    {icon:"📖",t:"Láminas",d:"Contracorriente, Michaels, HDF, sodio, rebote de urea y presiones.",fn:b=>tMenu("📖 Láminas de HD","",
     [{icon:"🔀",t:"Difusión a contracorriente",fn:c=>tLamina("Difusión a contracorriente",HD_L1,c)},
      {icon:"📈",t:"KoA y ecuación de Michaels",fn:c=>tLamina("KoA y Michaels",HD_L2,c)},
