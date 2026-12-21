@@ -1,0 +1,86 @@
+/* ================= 🧪 TALLERES: núcleo común =================
+   Cada módulo (engine/talleres/NN_nombre.js) llama taller({...}) para registrarse.
+   Ver engine/talleres/LEEME.md. El motor no conoce talleres concretos. */
+const TALLERES=[];
+function taller(d){TALLERES.push(d);TALLERES.sort((a,b)=>(a.orden||99)-(b.orden||99))}
+function tS(){G.tall=G.tall||{casos:{},uso:{}};G.tall.casos=G.tall.casos||{};G.tall.uso=G.tall.uso||{};return G.tall}
+const TPAL={ink:"#1c1f2b",bg:"#0d1526",scr:"#06121f",txt:"#d8f3ff",dim:"#6f8aa3",ok:"#4fd18b",warn:"#f2c14e",bad:"#ff5d5d",
+ rojo:"#e0393e",azul:"#2f7de1",amar:"#f5d33a",verde:"#3cbf5a",morado:"#9b59d0",blanco:"#f4f4f4",naranja:"#f08a24",gris:"#9aa3ad"};
+const tN=(x,d=1)=>(x==null||!isFinite(x))?"—":(+x).toLocaleString("es-MX",{maximumFractionDigits:d,minimumFractionDigits:0});
+const tCl=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+/* Hub */
+function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();KEYNAV=null;music("puzzle",{bpm:100});$("#ttl").textContent="🧪 TALLERES";OVER=drawTitle;
+ const me=()=>talleres(back),S=tS(),grupos=[];TALLERES.forEach(t=>{const g=t.grupo||"Otros";if(!grupos.includes(g))grupos.push(g)});
+ pn.innerHTML='<div class="who" data-mj>🧪 TALLERES CLÍNICOS</div><div class="box small">Calculadoras para la guardia, casos donde tus decisiones cambian al paciente y explicaciones visuales. Para estudiar el Consejo, empieza por ácido-base y agua/sodio.</div>'+
+  (TALLERES.length?grupos.map(g=>'<div class="small" style="margin:8px 0 2px"><b>'+esc(g)+'</b></div>'+TALLERES.filter(t=>(t.grupo||"Otros")===g).map(t=>'<button class="opt" data-t="'+t.id+'"><b>'+t.icon+' '+esc(t.titulo)+'</b> '+esc(t.desc||"")+(S.uso[t.id]?'<span class="small"> · abierto '+S.uso[t.id]+'×</span>':'')+'</button>').join("")).join(""):'<div class="box small">En preparación.</div>')+
+  '<div class="row"><button class="btn alt" id="tlb">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{unlockAudio();const t=TALLERES.find(x=>x.id===b.dataset.t);S.uso[t.id]=(S.uso[t.id]||0)+1;save();t.abrir(me)});$("#tlb").onclick=back;KEYA=back}
+
+/* Menú de un taller: secciones [{icon,t,d,fn(back)}] */
+function tMenu(tit,intro,secs,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=tit;OVER=drawTitle;const me=()=>tMenu(tit,intro,secs,back);
+ pn.innerHTML='<div class="who" data-mj>'+esc(tit)+'</div>'+(intro?'<div class="box small">'+intro+'</div>':'')+secs.map((s,i)=>'<button class="opt" data-s="'+i+'"><b>'+s.icon+' '+esc(s.t)+'</b> '+esc(s.d||"")+'</button>').join("")+'<div class="row"><button class="btn alt" id="tmb">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{clearAll();secs[+b.dataset.s].fn(me)});$("#tmb").onclick=back;KEYA=back}
+
+/* Calculadora genérica.
+   def={titulo, intro, campos:[{k,lab,u,v,step,min,max,opts:[[valor,texto]]}], calc(v)->[{lab,val,u,d,nivel:"ok"|"warn"|"bad",nota}],
+        formula:"texto", ref:"texto", pantalla:(cv,v,res)=>dibujo opcional (canvas 160×96 escalado)} */
+function tCalc(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;
+ const V={};def.campos.forEach(c=>V[c.k]=c.v);const S=tS();const mem=(S.calc||{})[def.id||def.titulo];if(mem)Object.assign(V,mem);
+ pn.innerHTML='<div class="who" data-mj>🧮 '+esc(def.titulo)+'</div>'+(def.intro?'<div class="box small">'+def.intro+'</div>':'')+
+  (def.pantalla?'<canvas class="tscr" width="320" height="192"></canvas>':'')+
+  '<div class="tgrid">'+def.campos.map(c=>'<label class="tlab">'+esc(c.lab)+(c.u?' <span class="small">('+esc(c.u)+')</span>':'')+
+   (c.opts?'<select class="tin" data-k="'+c.k+'">'+c.opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(V[c.k])?' selected':'')+'>'+esc(o[1])+'</option>').join("")+'</select>'
+   :'<input class="tin" type="number" inputmode="decimal" data-k="'+c.k+'" value="'+esc(V[c.k])+'"'+(c.step!=null?' step="'+c.step+'"':' step="any"')+'>')+'</label>').join("")+'</div>'+
+  '<div id="tres"></div>'+(def.formula?'<details class="box small"><summary>📐 <b>Fórmulas</b> (toca)</summary>'+def.formula+'</details>':'')+(def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+
+  '<div class="row"><button class="btn alt" id="tcb">ATRÁS</button></div>';
+ const cv=pn.querySelector(".tscr");
+ const upd=()=>{pn.querySelectorAll("[data-k]").forEach(e=>{const c=def.campos.find(x=>x.k===e.dataset.k);V[e.dataset.k]=c.opts?(isNaN(+e.value)?e.value:+e.value):(e.value===""?null:+e.value)});
+  let R=[];try{R=def.calc(Object.assign({},V))||[]}catch(e){R=[{lab:"Revisa los datos",val:"",nivel:"warn"}]}
+  $("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
+  if(cv&&def.pantalla){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{def.pantalla(x,Object.assign({},V),R)}catch(e){}}
+  S.calc=S.calc||{};S.calc[def.id||def.titulo]=Object.assign({},V)};
+ pn.querySelectorAll("[data-k]").forEach(e=>{e.oninput=upd;e.onchange=()=>{upd();save()}});upd();
+ if(cv&&def.anima){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{def.anima(x,Object.assign({},V),Date.now())}catch(e){}},120);T.iv.add(iv)}
+ $("#tcb").onclick=()=>{save();back()};KEYA=()=>{save();back()}}
+
+/* Caso clínico interactivo con estado: las decisiones cambian al paciente (no siempre hay una sola correcta).
+   caso={id,titulo,intro, st:{...estado inicial}, inicio:"n1",
+     nodos:{n1:{t:(st)=>"texto", monitor:(st)=>[[etiqueta,valor,nivel]] o (ctx,st)=>dibujo,
+                op:[{t:"opción", ef:(st)=>{muta st}, fb:"consecuencia" o (st)=>texto, pts:0..2, sig:"n2"|"fin"}]}},
+     fin:(st)=>"resumen", ref:"texto"} */
+function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="🩺 "+caso.titulo;OVER=drawTitle;
+ const st=JSON.parse(JSON.stringify(caso.st||{}));let pts=0,max=0,paso=0;const log=[];
+ const vis=(m)=>{if(!m)return"";const r=typeof m==="function"?m(st):m;if(!Array.isArray(r))return"";return'<div class="tmon">'+r.map(z=>'<div class="'+(z[2]||"")+'"><span>'+esc(z[0])+'</span><b>'+esc(z[1])+'</b></div>').join("")+'</div>'};
+ const show=(id)=>{if(id==="fin"||!caso.nodos[id]){const S=tS(),C=S.casos[caso.id]=S.casos[caso.id]||{n:0,mejor:0};C.n++;const pc=max?Math.round(100*pts/max):100;C.mejor=Math.max(C.mejor,pc);save();
+   pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · resultado</div>'+vis(caso.monitor)+'<div class="box">'+(caso.fin?caso.fin(st):"")+'</div><div class="box small"><b>Tus decisiones ('+pc+' %):</b><br>'+log.map(l=>'• '+esc(l)).join("<br>")+'</div>'+(caso.ref?'<div class="small">📖 '+esc(caso.ref)+'</div>':'')+
+    '<div class="row"><button class="btn" id="tcr">↻ REPETIR</button><button class="btn alt" id="tcb">ATRÁS</button></div>';pc>=70?sfx.win():sfx.small();
+   $("#tcr").onclick=()=>tCaso(caso,back);$("#tcb").onclick=back;KEYA=back;return}
+  const n=caso.nodos[id];paso++;const m=n.monitor||caso.monitor;
+  pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · paso '+paso+'</div>'+(paso===1&&caso.intro?'<div class="box small case">'+caso.intro+'</div>':'')+vis(m)+
+   (n.canvas?'<canvas class="tscr" width="320" height="192"></canvas>':'')+'<div class="q">'+(typeof n.t==="function"?n.t(st):n.t)+'</div>'+
+   n.op.map((o,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[i]+'</b>'+esc(o.t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
+  const cv=pn.querySelector(".tscr");if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;n.canvas(x,st)}
+  $("#tcb").onclick=back;KEYA=back;
+  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=n.op[+b.dataset.o];const mp=Math.max(...n.op.map(z=>z.pts||0));max+=mp;pts+=(o.pts||0);if(o.ef)o.ef(st);
+   const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+((o.pts||0)<mp?' → '+(fb.split(". ")[0]||""):''));(o.pts||0)>=mp?sfx.ok():sfx.bad();
+   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add((o.pts||0)>=mp?"ok":"bad")});
+   pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');
+   const go=()=>show(o.sig||"fin");$("#tcn").onclick=go;KEYA=go;$("#tcn").scrollIntoView({block:"nearest"})})};
+ show(caso.inicio||Object.keys(caso.nodos)[0])}
+
+/* Lista de casos de un taller */
+function tCasos(tit,casos,back){held=null;MODE="dialog";clearAll();KEYNAV=null;const S=tS(),me=()=>tCasos(tit,casos,back);
+ pn.innerHTML='<div class="who" data-mj>🩺 '+esc(tit)+'</div>'+casos.map((c,i)=>{const r=S.casos[c.id];return'<button class="opt" data-c="'+i+'"><b>'+esc(c.titulo)+'</b>'+(r?'<span class="small"> · mejor '+r.mejor+' %</span>':'')+'</button>'}).join("")+'<div class="row"><button class="btn alt" id="tlb">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>tCaso(casos[+b.dataset.c],me));$("#tlb").onclick=back;KEYA=back}
+
+/* Lámina explicativa animada: pasos [{t:"texto ≤40 palabras", dib:(ctx,f)=>{...}}] sobre canvas 160×96 (escala 2) */
+function tLamina(tit,pasos,back){held=null;MODE="dialog";clearAll();KEYNAV=null;let i=0,f=0;
+ const show=()=>{const p=pasos[i];pn.innerHTML='<div class="who" data-mj>📖 '+esc(tit)+' · '+(i+1)+'/'+pasos.length+'</div><canvas class="tscr" width="320" height="192"></canvas><div class="box small">'+p.t+'</div><div class="row">'+(i?'<button class="btn alt" id="tlp">◀</button>':'')+(i<pasos.length-1?'<button class="btn" id="tln">▶ SIGUE</button>':'')+'<button class="btn alt" id="tlb">ATRÁS</button></div>';
+  const cv=pn.querySelector(".tscr"),x=cv.getContext("2d");x.imageSmoothingEnabled=false;f=0;const dr=()=>{x.save();x.scale(2,2);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);try{p.dib(x,f++)}catch(e){}x.restore()};dr();
+  const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dr()},110);T.iv.add(iv);
+  if($("#tlp"))$("#tlp").onclick=()=>{i--;show()};if($("#tln"))$("#tln").onclick=()=>{i++;show()};$("#tlb").onclick=back;KEYA=()=>{if(i<pasos.length-1){i++;show()}else back()}};show()}
+
+/* Dibujo: texto pixelado pequeño y barras */
+function tTxt(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||7)+"px monospace";x.textBaseline="top";x.fillText(s,X,Y)}
+function tBox(x,X,Y,W,H,c,borde){x.fillStyle=c;x.fillRect(X,Y,W,H);if(borde){x.strokeStyle=borde;x.lineWidth=1;x.strokeRect(X+.5,Y+.5,W-1,H-1)}}
