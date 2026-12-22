@@ -653,8 +653,12 @@ const LAMINAS=[
 ];
 function barras(x,ba,h){const k=2.2,Y=v=>Math.round(86-v*k);pB(x,14,86,140,1,TPAL.dim);pB(x,24,Y(ba),20,86-Y(ba),TPAL.morado);pTxt(x,"BA "+ba,48-24,Math.max(11,Y(ba)-8),TPAL.morado,6);
  pB(x,56,Y(h),20,86-Y(h),TPAL.naranja);pTxt(x,"HCO₃ "+h,52,Math.max(11,Y(h)-8),TPAL.naranja,6);x.fillStyle=TPAL.blanco;x.fillRect(22,Y(12),24,1);x.fillRect(54,Y(24),24,1)}
-function tubulo(x,f,t){titulo(x,t);pB(x,0,10,160,24,"#13263d");pTxt(x,"luz",157,27,TPAL.dim,5,{al:"r"});pB(x,0,34,160,30,"#c98a6a");for(let i=0;i<160;i+=20){x.fillStyle="#a96b4e";x.fillRect(i,34,1,30)}
- x.fillStyle="#e8b896";for(let i=0;i<160;i+=4)x.fillRect(i,33,2,1);pB(x,0,64,160,32,"#3a1220");pTxt(x,"sangre",128,86,TPAL.dim,5)}
+function tubulo(x,f,t){titulo(x,t);
+ /* luz con orina, epitelio con borde en cepillo, núcleos y uniones, intersticio y capilar peritubular (mismo estilo que el taller de túbulo) */
+ pR(x,0,10,160,24,"#f6e8b8");for(let i=0;i<160;i+=6)pR(x,i+((i/6)%2?2:0),16,3,1,"#e8d898");pTxt(x,"luz",157,25,"#7a6a30",5,{al:"r",ol:false});
+ pR(x,0,34,160,30,"#e0a080");pR(x,0,35,160,2,"#f0c0a0");for(let i=0;i<160;i+=2)pR(x,i,33,1,2,"#e0a080");pR(x,0,33,160,1,PXO);pR(x,0,63,160,1,PXO);
+ for(let i=0;i<160;i+=20){pR(x,i,35,1,28,"#b87058");pR(x,i-1,35,3,2,"#8a4a3a");pO(x,i+10,50,3,2,"#6a3a8a");for(let m=0;m<2;m++)pO(x,i+6+m*7,59,2,1,"#c86848")}
+ pR(x,0,64,160,32,"#f4d4cc");pR(x,0,74,160,14,PXO);pR(x,0,75,160,12,"#c04050");for(let i=0;i<160;i+=18)pG(x,()=>rbc(i+((f||0)%18),81,3));pTxt(x,"sangre",156,89,"#ffd0d8",5,{al:"r"})}
 function gasometroMini(x,f){const P=[[7.32,14,"simple"],[7.40,14,"¡mixto!"],[7.48,30,"simple"],[7.40,30,"¡mixto!"]][(f/18|0)%4];
  pTxt(x,"pH "+P[0].toFixed(2)+"  HCO₃ "+P[1],8,20,TPAL.txt,7);pTxt(x,P[2],8,36,P[2]==="simple"?TPAL.ok:TPAL.bad,9);
  const X=Math.round(20+(P[0]-7.2)/0.4*120);pB(x,20,62,120,4,"#23405c");x.fillStyle=TPAL.ok;x.fillRect(Math.round(20+(7.35-7.2)/0.4*120),60,Math.round(0.1/0.4*120),8);x.fillStyle=TPAL.amar;x.fillRect(X-1,58,3,12);pTxt(x,"7.20",14,72,TPAL.dim,5);pTxt(x,"7.60",128,72,TPAL.dim,5)}

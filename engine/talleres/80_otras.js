@@ -570,8 +570,11 @@ const OTR_L3=[
   dib:(x,f)=>{pFondo(x);pTit(x,"¿QUÉ ATRAPA?",TPAL.txt);[["CytoSorb","5–60 kDa",TPAL.naranja],["Polimixina B","endotoxina",TPAL.verde],["Seraph 100","bacterias/virus",TPAL.morado],["oXiris","endotoxina + TRRC",TPAL.azul]].forEach((r,i)=>{
    const on=Math.floor(f/14)%4===i;pB(x,8,16+i*18,144,14,on?"#17283a":"#0e1c2c",r[2]);pTxt(x,r[0],12,19+i*18,r[2],8);pTxt(x,r[1],80,20+i*18,TPAL.dim,7)})}},
  {t:"La columna <b>se satura</b> en horas y también atrapa <b>antibióticos</b>. Sin plan de cambio ni ajuste de dosis, puedes quitar más fármaco que citocina.",
-  dib:(x,f)=>{pFondo(x);pTit(x,"SATURACIÓN",TPAL.txt);const s=Math.min(1,(f%120)/90);pB(x,20,30,120,14,"#0e1c2c","#2b4a6b");pB(x,20,30,Math.round(120*s),14,s>.8?TPAL.bad:TPAL.naranja);
-   pTxt(x,Math.round(s*100)+" % saturada",54,33,TPAL.txt,7);pTxt(x,"antibiótico también se adsorbe",14,56,TPAL.warn,7);pTxt(x,"CytoSorb: máx. 24 h/cartucho",24,68,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"SATURACIÓN",TPAL.txt);const s2=Math.min(1,(f%120)/90);
+   pPanel(x,12,16,26,56,"#2a3a4a");for(let r=0;r<10;r++)for(let c=0;c<4;c++){const lleno=(r/10)<s2;pC(x,18+c*5,22+r*5,2,lleno?((r+c)%3?TPAL.naranja:"#7fb2ff"):"#4a5a6a")}pTxt(x,"columna",25,74,TPAL.dim,5,{al:"c"});
+   pMed(x,48,20,104,10,s2,s2>.8?TPAL.bad:TPAL.naranja);pTxt(x,Math.round(s2*100)+" % saturada",100,22,TPAL.txt,5,{al:"c"});
+   pDato(x,48,36,50,"citocinas",s2>.8?"ya no":"se pegan",s2>.8?TPAL.bad:TPAL.ok);pDato(x,102,36,50,"antibiótico","también",TPAL.warn);
+   pReloj(x,56,66,(f/10|0)%12);pTxt(x,"máx. 24 h por cartucho",66,63,"#a8c4dc",5);pRot(x,"cambia el cartucho y ajusta dosis")}},
  {t:"<b>Quizá</b>: polimixina B con EAA 0.60–0.89 y MODS alto (Tigris; SSC 2026 aún en contra); retiro de ticagrelor en cirugía urgente. <b>No</b>: sepsis 'de rutina' o fuente sin controlar.",
   dib:(x,f)=>trrcLista(x,f,"DECISIÓN",["fuente y antibiótico primero","perfil definido (EAA, fármaco)","objetivo medible","plan de cambio y dosis","suspende si no cambia"],TPAL.ok)}];
 
@@ -587,9 +590,10 @@ const OTR_L4=[
  {t:"<b>Ensayos</b>: UNLOAD (más peso perdido, menos reingresos), CARRESS-HF (en cardiorrenal, peor creatinina y más eventos), AVOID-HF (UF ajustable, detenido antes, sin diferencia clara).",
   dib:(x,f)=>trrcLista(x,f,"ENSAYOS",["UNLOAD 2007: favorable","CARRESS-HF 2012: desfavorable","AVOID-HF 2016: incierto","ESC: UF IIb en refractario"],TPAL.amar)},
  {t:"Usa la UF como <b>rescate</b> tras diuréticos escalonados guiados por natriuresis. Ajusta la velocidad a presión, hematocrito y creatinina; no a los kilos que faltan.",
-  dib:(x,f)=>{pFondo(x);pTit(x,"UF AJUSTABLE",TPAL.txt);const pts=[];for(let i=0;i<=28;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);pts.push([10+i*5,80-v/5])}
-   x.strokeStyle=TPAL.amar;x.lineWidth=1.5;x.beginPath();pts.slice(0,Math.min(pts.length,1+Math.floor(f/3)%pts.length)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
-   pTxt(x,"mL/h según tolerancia",40,80,TPAL.dim,7)}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"UF AJUSTABLE",TPAL.txt);const g=pGraf(x,4,14,100,58,{ylab:"mL/h",xlab:"horas"});const n=1+Math.floor(f/3)%29,P=[];
+   for(let i=0;i<n;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);P.push([g.X(i/28),g.Y(v/260)])}pPoli(x,P,TPAL.amar,2);if(P.length){const q=P[P.length-1];pBola(x,q[0],q[1],2,"#ffffff")}
+   const i=n-1,pa=i>18?"baja":"ok";pDato(x,108,14,48,"presión",i>18?"cae":"estable",i>18?TPAL.bad:TPAL.ok);pDato(x,108,38,48,"Hto",i>18?"↑ 38 %":"33 %",i>18?TPAL.warn:TPAL.txt);pDato(x,108,62,48,"creatinina",i>18?"↑":"=",i>18?TPAL.warn:TPAL.txt);
+   pTxt(x,"ajusta a la tolerancia",54,76,"#a8c4dc",5,{al:"c"});pRot(x,i>18?"cae la presión: baja la UF":"no persigas los kilos")}}];
 
 /* fichas de guardia (láminas de lista) */
 const OTR_F1=[
