@@ -2015,10 +2015,13 @@ function typeIcon(t,x,y){const c=typeColor(t)!=="#cccccc"?typeColor(t):(FXCOL[t]
   default:txt3(String(t)[0].toUpperCase(),3,1,ink)}},true),x,y)}
 /* abreviaturas habituales para nombres que no caben en dos renglones */
 const ABBR=[[/\banticuerpos?\b/gi,"Ac"],[/\bmetilprednisolona\b/gi,"Metilpred."],[/\bciclofosfamida\b/gi,"Ciclofosf."],[/\bglomerulonefritis\b/gi,"GN"],[/\binmunocomplejos?\b/gi,"IC"],[/\bgranulocito\b/gi,"Granuloc."],[/\blinfocito\b/gi,"Linfoc."],
- [/\bestructura\b/gi,"Estruct."],[/\bterciaria\b/gi,"Terc."],[/\bhipertensi[oó]n\b/gi,"HTA"],[/\binsuficiencia\b/gi,"Insuf."],[/\bsíndrome\b/gi,"Sx"],[/\bnefrotoxicidad\b/gi,"Nefrotox."],[/\bescurridiz[oa]\b/gi,"Escurr."],[/\buropat[oó]gen[ao]\b/gi,"UPEC"]];
+ [/\bestructura\b/gi,"Estruct."],[/\bterciaria\b/gi,"Terc."],[/\bhipertensi[oó]n\b/gi,"HTA"],[/\binsuficiencia\b/gi,"Insuf."],[/\bsíndrome\b/gi,"Sx"],[/\bnefrotoxicidad\b/gi,"Nefrotox."],[/\bescurridiz[oa]\b/gi,"Escurr."],[/\buropat[oó]gen[ao]\b/gi,"UPEC"],
+ [/\bepitelial(es)?\b/gi,"Epit."],[/\btubular(es)?\b/gi,"Tub."],[/\bproximal(es)?\b/gi,"Prox."],[/\bglomerular(es)?\b/gi,"Glom."],[/\bmesangial(es)?\b/gi,"Mesang."],[/\bendotelial(es)?\b/gi,"Endot."],[/\bintersticial(es)?\b/gi,"Interst."],[/\bplasm[aá]tic[oa]s?\b/gi,"Plasm."]];
 /* nombre en 1 o 2 renglones de F4: completo si cabe; si no, en dos renglones sin partir palabras; si no, con abreviaturas del diccionario; al final, recortado */
 function nbLines2(name,w1,w2){const n=String(name);if(fw(n)<=w1)return[n];const ok=L=>L.length<=2&&!L.some(l=>/-$/.test(l)||/…$/.test(l));let L=wrapName(n,w2,w2,2);if(ok(L))return L;
- let b=n.replace(/\s+(de|del|la|las|el|los|por|en|y|con|a)\s+/gi," ");for(const [re,r] of ABBR)b=b.replace(re,r);if(fw(b)<=w1)return[b];L=wrapName(b,w2,w2,2);if(ok(L))return L;return[fclip(b,w2),fclip(String(name).split(" ").slice(1).join(" "),w2)].filter(Boolean).slice(0,2)}
+ let b=n.replace(/\s+(de|del|la|las|el|los|por|en|y|con|a)\s+/gi," ");for(const [re,r] of ABBR)b=b.replace(re,r);if(fw(b)<=w1)return[b];L=wrapName(b,w2,w2,2);if(ok(L))return L;
+ /* último recurso: palabras enteras en el primer renglón y un solo «…» al final del segundo (antes salían dos: «Célula… Epitelial…») */
+ const ws=b.split(" ");let l1="";while(ws.length&&fw(l1?l1+" "+ws[0]:ws[0])<=w1)l1=l1?l1+" "+ws.shift():ws.shift();if(!l1)return[fclip(b,w1)];return ws.length?[l1,fclip(ws.join(" "),w2)]:[l1]}
 function nbH(w,name,lvTxt){return nbLines2(name,72-14,72-14).length>1?24:16}
 /* CAJA DE NOMBRE (Gen III): 72 px de ancho, 16 px con nombre de un renglón y 24 con dos; icono de tipo, nivel DENTRO del marco arriba a la derecha y barra de PS abajo;
    los PS en cifras van en la fila de la barra (aliado) */
@@ -2105,7 +2108,7 @@ function drawBattle(){const b=BAT;const p=STORY.zones[Math.min(S.zone,STORY.zone
   for(let i=0;i<b.foes.length;i++){const xx=x+26+i*7;circ(xx,y+7,3,"#22202c");circ(xx,y+7,2,b.foes[i].hp>0?"#e0504a":"#8a8fa0");px(xx-2,y+7,5,1,"#22202c")}}
  if(a){const nv="Nv"+a.lvl,an=cName(a);nameBox(85+ual,95-nbH(72,an,nv)-1,72,an,nv,CREA[a.id].type,hpShown(a)/a.max,a.hp+"/"+a.max)}
  /* números de daño que suben y se desvanecen */
- /* cifra ×2 que salta y rebota dos veces antes de irse */for(const d of b.dn){d.t++;if(d.t<40){const t=d.t,bo=t<8?-t*1.6:t<16?-12.8+Math.abs(Math.sin((t-8)/8*Math.PI))*-5+(t-8)*1.6:t<22?-Math.abs(Math.sin((t-16)/6*Math.PI))*3:0;cx.globalAlpha=t>32?(40-t)/8:1;if(d.big){/* primer crítico del combate: cifra ×3 dorada con rótulo */fbig("-"+d.v,d.x,Math.round(d.y+bo),"#ffea33",3,{al:"c",sh:"#22202c"});if(t<34)lbl("CRÍTICO",d.x-14,Math.max(1,Math.round(d.y+bo)-9),"#201c2c","#ffea33")}else fbig("-"+d.v,d.x,Math.round(d.y+bo),d.c||"#ffffff",2,{al:"c",sh:"#22202c"});cx.globalAlpha=1}}b.dn=b.dn.filter(d=>d.t<40);
+ /* cifra ×2 que salta y rebota dos veces antes de irse */for(const d of b.dn){d.t++;if(d.t<40){const t=d.t,bo=t<8?-t*1.6:t<16?-12.8+Math.abs(Math.sin((t-8)/8*Math.PI))*-5+(t-8)*1.6:t<22?-Math.abs(Math.sin((t-16)/6*Math.PI))*3:0;cx.globalAlpha=t>32?(40-t)/8:1;/* a la escala del juego (×1, con contorno): sin pixeles dobles junto a los sprites */if(d.big){ftxt("-"+d.v,d.x,Math.round(d.y+bo),"#ffea33",{al:"c",ol:"#22202c"});if(t<34)lbl("CRÍTICO",d.x-14,Math.max(1,Math.round(d.y+bo)-9),"#201c2c","#ffea33")}else ftxt("-"+d.v,d.x,Math.round(d.y+bo),d.c||"#ffffff",{al:"c",ol:"#22202c"});cx.globalAlpha=1}}b.dn=b.dn.filter(d=>d.t<40);
  if(b.fx)drawFx(b);
  /* entrada: barrido de franjas (sin destellos) */
  if(it<14){const k=it/14;for(let i=0;i<12;i++){const w=Math.round(160*(1-E(k+(i%3)*.04)));px(i%2?160-w:0,i*8,w,8,"#22202c")}}}
@@ -2145,14 +2148,19 @@ function drawTorre(){const t=frame;px(0,0,160,96,"#140a1c");for(let i=0;i<6;i++)
  ftxt("TORRE DEL CONSEJO",80,2,"#d8d0e0",{al:"c",sh:"#3e2a4e"});
  for(let i=0;i<8;i++){const y=96-((t*.25+i*13)%96),x=(i*41+Math.sin((t+i*30)/30)*3)%160;px(x,y,1,1,"#8a7a9a")}}
 /* Pantalla VS antes del jefe: retratos ×2 (escala entera), letras de la F4 */
+/* «VS» trazado a 1 px (trazo de 2, diagonales en escalón): la misma escala de pixel que los sprites */
+function vsLogo(x,y,c,sh){const V=(ox,oy,col)=>{for(let r=0;r<12;r++){const d=r>>1;px(ox+d,oy+r,2,1,col);px(ox+10-d,oy+r,2,1,col)}},
+ S=(ox,oy,col)=>{px(ox+1,oy,9,2,col);px(ox,oy+1,2,4,col);px(ox+1,oy+5,8,2,col);px(ox+8,oy+6,2,5,col);px(ox,oy+10,9,2,col)};
+ V(x+1,y+1,sh);S(x+16,y+1,sh);V(x,y,c);S(x+15,y,c)}
 function drawVS(R){const t=frame;const B=R||STORY.boss,bc=B.color||"#c23a7a";px(0,0,160,96,"#101a3a");for(let i=0;i<12;i++)px(0,i*8,160,4,"#14214a");
  for(let y=0;y<64;y++){const x=88-y*.4;px(x,y,160-x,1,mix("#101a3a",bc,.18+((y>>2)%2)*.04))}
  vortex(80,40,30,t,["#1a2a5a","#3a4a9a","#8a9ae0","#e8ecff"]);
- const frameBox=(x,c)=>{px(x-1,11,44,52,"#0a0a18");px(x,12,42,50,c);px(x+2,14,38,46,"#0e1838")};frameBox(6,"#4a8ae8");frameBox(112,mix(bc,"#e04a6a",.4));
- cx.imageSmoothingEnabled=false;try{cx.drawImage(personSpr("#ffffff","down",0,"#f2c79b","player"),9,16,36,42)}catch(e){}
- const bs=bossSprite(R?2:Math.min(3,Math.max(2,S.boss?S.boss.phase:2)),bc,B.dark||"#6a1f5e",B.heads||1,(t>>4)%2,R);fitSpr(bs,114,14,38,46)
- const k=(t>>3)%8===0?1:0;fbig("VS",80,26-k,"#f2c531",3,{al:"c",sh:"#7a4a0a"});
- ftxt("RESIDENTE",9,65,"#9ac0ff",{sh:"#0a0a18"});const bn=fclip(R?R.name:META.bossShort,70);ftxt(bn,152,65,"#ffa8b8",{al:"r",sh:"#0a0a18"});
+ /* todo a ×1: el residente miniatura (18×21) en su marco pequeño frente al jefe (64×60) en el grande; el contraste de tamaño es el chiste */
+ const frameBox=(x,y,w,h,c)=>{px(x-1,y-1,w+2,h+2,"#0a0a18");px(x,y,w,h,c);px(x+2,y+2,w-4,h-4,"#0e1838")};frameBox(12,35,26,29,"#4a8ae8");frameBox(88,1,70,64,mix(bc,"#e04a6a",.4));
+ try{stamp(personSpr("#ffffff","down",(t>>4)%2,"#f2c79b","player"),16,40)}catch(e){}
+ const bs=bossSprite(R?2:Math.min(3,Math.max(2,S.boss?S.boss.phase:2)),bc,B.dark||"#6a1f5e",B.heads||1,(t>>4)%2,R);stamp(bs,91,3);
+ const k=(t>>3)%8===0?1:0;vsLogo(51,20-k,"#f2c531","#7a4a0a");
+ ftxt("RESIDENTE",25,66,"#9ac0ff",{al:"c",sh:"#0a0a18"});const bn=fclip(R?R.name:META.bossShort,70);ftxt(bn,123,66,"#ffa8b8",{al:"c",sh:"#0a0a18"});
  const r=R?{id:R.rid,name:R.rname}:regionOf(META.id);ftxt(fclip("Región "+r.id+" · "+r.name,156),80,76,"#e8ecff",{al:"c"});ftxt(fclip(R?"Jefe de región · 15 recordadas del examen":META.id+" · "+META.title,156),80,86,"#f2c531",{al:"c"})}
 /* ================= título: riñón con corteza, pirámides, pelvis y uréter (paleta del riñón sano) ================= */
 /* triángulo relleno por filas */
