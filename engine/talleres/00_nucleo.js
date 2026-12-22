@@ -69,7 +69,7 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
    pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
    pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');
-   const go=()=>show(sg||"fin");$("#tcn").onclick=go;KEYA=go;$("#tcn").scrollIntoView({block:"nearest"})})};
+   const go=()=>show(sg||"fin");$("#tcn").onclick=go;KEYA=go;setTimeout(()=>{const b=$("#tcn");if(b)b.scrollIntoView({block:"end"})},60)})};
  show(caso.inicio||Object.keys(caso.nodos)[0])}
 
 /* Lista de casos de un taller */
