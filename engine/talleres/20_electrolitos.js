@@ -30,9 +30,8 @@ function EBAL(act,na0,vin,naIn,vout,naOut){const A=+act||1;const num=A*na0+vin*n
  return den>0.1?num/den:NaN}
 
 /* ---------- dibujo: silueta y gotas pixeladas ---------- */
-function eCuerpo(x,X,Y,c){pB(x,X+4,Y,8,8,c);pB(x,X+2,Y+9,12,18,c);pB(x,X,Y+11,2,10,c);pB(x,X+14,Y+11,2,10,c);
- pB(x,X+3,Y+28,4,12,c);pB(x,X+9,Y+28,4,12,c)}
-function eGota(x,X,Y,c){x.fillStyle=c;x.fillRect(X+1,Y,2,1);x.fillRect(X,Y+1,4,3);x.fillRect(X+1,Y+4,2,1)}
+function eCuerpo(x,X,Y,c){pPersona(x,X-1,Y+1,{ropa:c})}
+function eGota(x,X,Y,c){pGota(x,X+2,Y+2,c)}
 
 taller({id:"electrolitos",icon:"💧",titulo:"Agua y electrolitos",
  desc:"Na, K, Ca/P/Mg: calculadoras de guardia, 15 casos y láminas.",grupo:"1 · Para el Consejo",orden:20,
@@ -222,29 +221,28 @@ const ECALC_SIADH={id:"siadh",titulo:"SIADH y tratamiento crónico",
 
 function eRescate(back){tLamina("RESCATE DE SOBRECORRECCIÓN",[
  {t:"Sobrecorrección: el Na subió >10 mEq/L en 24 h (>8 si hay alto riesgo). Riesgo: desmielinización osmótica a los 2–6 días. Baja el Na otra vez.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"Na 24 h",6,6,TPAL.txt,8);
-   x.strokeStyle=TPAL.warn;x.setLineDash([3,2]);x.beginPath();x.moveTo(10,60);x.lineTo(150,60);x.stroke();x.setLineDash([]);
-   x.strokeStyle=TPAL.bad;x.beginPath();x.moveTo(10,80);for(let i=0;i<=((f%40)*3.5);i++)x.lineTo(10+i,80-i*0.45);x.stroke();
-   pTxt(x,"limite +8",100,50,TPAL.warn,7);pTxt(x,"real",60,26,TPAL.bad,7)}},
+  dib:(x,f)=>{pFondo(x);const n=Math.min(1,(f%60)/40);eGrafNa(x,2,2,110,82,[{fn:t=>12*t,c:TPAL.bad,n}],{max:14,marcas:[[10,TPAL.bad,"10"],[8,TPAL.warn,"8"]]});
+   pEti(x,"+12",100,10,TPAL.bad);pCerebro(x,136,24);pO(x,136,36,4,3,"#e05a6a");pTxt(x,"2-6 días",136,48,TPAL.amar,5,{al:"c"});pChip(x,"BÁJALO",116,60,40,true,TPAL.bad);pRot(x,"se pasó: hay que re-bajar")}},
  {t:"Reactiva: ya se pasó. Glucosado 5 % 6 mL/kg en 1–2 h baja el Na ~2 mEq/L; repite hasta volver a la meta. Añade desmopresina 2 µg IV c/6–8 h si sigue subiendo.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);eCuerpo(x,24,26,TPAL.azul);pTxt(x,"D5 6 mL/kg",56,30,TPAL.txt,8);
-   for(let i=0;i<4;i++)eGota(x,70+i*14,50+((f+i*3)%16),TPAL.azul);pTxt(x,"baja ~2 mEq/L",48,74,TPAL.ok,8)}},
+  dib:(x,f)=>{pFondo(x);pBolsa(x,10,8,TPAL.azul,1-((f%40)/40)*.6);pTxt(x,"D5",16,32,TPAL.txt,8,{al:"c"});pTxt(x,"6 mL/kg",16,42,TPAL.txt,5,{al:"c"});
+   for(let i=0;i<3;i++){const p=((f*2+i*12)%36)/36;pGota(x,30+p*36,20)}pCuerpoAgua(x,70,10,.6);
+   pPanel(x,104,10,52,34,"#16283f");pTxt(x,"Na",130,14,TPAL.dim,5,{al:"c"});const v=134-2*Math.min(1,(f%40)/30);pTxt(x,tN(v,0),130,24,v<133?TPAL.ok:TPAL.bad,8,{al:"c"});
+   pChip(x,"+ dDAVP 2 µg",96,50,60,((f>>4)%2)===1,TPAL.amar);pRot(x,"D5 6 mL/kg: -2 mEq/L")}},
  {t:"Proactiva: en alto riesgo das desmopresina al detectar diuresis acuosa (>100 mL/h con orina diluida) y frenas la subida antes de pasarte.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"diuresis acuosa",8,8,TPAL.txt,8);
-   for(let i=0;i<6;i++)eGota(x,14+i*22,((f*2+i*9)%60)+24,"#7ad1ff");pTxt(x,"dDAVP 2 ug IV",34,78,TPAL.amar,8)}},
+  dib:(x,f)=>{pFondo(x);pOrina(x,10,20,"#f6f6d0",.3+((f%40)/40)*.6);pTxt(x,">100 mL/h",16,42,TPAL.warn,5,{al:"c"});pTxt(x,"Uosm <100",16,50,TPAL.warn,5,{al:"c"});
+   pFlecha(x,34,28,56,28,TPAL.txt);pAct(x,"adh","",70,28,2);pTxt(x,"dDAVP",70,40,TPAL.amar,5,{al:"c"});pFlecha(x,84,28,100,28,TPAL.txt);
+   pAct(x,"aqp2","",112,28,2);pTxt(x,"orina ↓",112,42,TPAL.ok,5,{al:"c"});eGrafNa(x,4,56,152,28,[{fn:t=>t<.5?14*t:7,c:TPAL.ok}],{max:12});pRot(x,"frena antes de pasarte")}},
  {t:"Clamp: desmopresina c/6–8 h desde el inicio + salina 3 % calculada. Controlas tú la velocidad porque apagas la diuresis acuosa. Vigila: el agua libre que des sí retiene.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,20,30,120,36,"#0b2436","#23405c");
-   pTxt(x,"dDAVP fija + 3 %",28,40,TPAL.txt,8);const w=((f%30)*4);pB(x,24,54,Math.min(w,112),6,TPAL.ok);
-   pTxt(x,"velocidad bajo control",22,74,TPAL.ok,8)}},
+  dib:(x,f)=>{pFondo(x);pAct(x,"adh","",20,22,2);pTxt(x,"dDAVP fija",20,34,TPAL.amar,5,{al:"c"});pTxt(x,"+",44,20,TPAL.txt,8);pBolsa(x,54,10,TPAL.rojo,.8);pTxt(x,"3 %",60,34,TPAL.bad,5,{al:"c"});
+   pPanel(x,84,8,72,30,"#16283f");pTxt(x,"perilla",120,10,TPAL.dim,5,{al:"c"});const a=-2.4+((f%40)/40)*1.6;pC(x,120,26,7,"#9aa3ad");pL(x,120,26,120+Math.cos(a)*6,26+Math.sin(a)*6,PXO,2);
+   eGrafNa(x,4,44,152,40,[{fn:t=>7*t,c:TPAL.ok}],{max:12,banda:[6,8]});pChip(x,"agua libre: ojo",86,46,66,((f>>4)%2)===1,TPAL.warn);pRot(x,"tú controlas la velocidad")}},
  {t:"Alto riesgo de desmielinización: Na ≤105, hipopotasemia, alcoholismo, desnutrición, hepatopatía. En ellos 5 de 7 casos de la serie de 2023 ocurrieron con ritmos ≤8.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);const L=["Na <=105","hipoK","alcohol","desnutricion","higado"];
-   L.forEach((s,i)=>{pB(x,12,14+i*15,8,8,(f>>3)%L.length===i?TPAL.bad:TPAL.dim);pTxt(x,s,26,14+i*15,TPAL.txt,8)})}},
+  dib:(x,f)=>{pFondo(x);const L=[["Na ≤105","na"],["hipoK","k"],["alcohol",""],["desnutrición",""],["hepatopatía",""]];
+   L.forEach(([s,i],k)=>{const on=(f>>3)%L.length===k;pPanel(x,6,4+k*16,100,14,on?"#5a2030":"#16283f");if(i)eIon(x,i,14,11+k*16);else pBola(x,14,11+k*16,2,on?TPAL.bad:TPAL.dim);pTxt(x,s,24,7+k*16,on?TPAL.blanco:TPAL.txt,8)});
+   pCerebro(x,134,30);pChip(x,"techo 8",112,50,44,true,TPAL.warn);pRot(x,"alto riesgo: techo 8")}},
  {t:"Y el otro error: quedarse corto. Corregir menos de 6 mEq/L el primer día se asoció a más mortalidad en 3274 y en 11 811 pacientes. Apunta a 6–8, no a 2.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,14,20,132,54,"#071a2a","#23405c");
-   x.strokeStyle=TPAL.warn;x.setLineDash([3,2]);x.beginPath();x.moveTo(16,30);x.lineTo(144,30);x.stroke();
-   x.strokeStyle=TPAL.dim;x.beginPath();x.moveTo(16,62);x.lineTo(144,62);x.stroke();x.setLineDash([]);
-   x.strokeStyle=TPAL.ok;x.beginPath();x.moveTo(16,70);x.lineTo(16+(f%40)*3.2,70-(f%40)*0.6);x.stroke();
-   pTxt(x,"techo",118,22,TPAL.warn,7);pTxt(x,"piso 6",20,54,TPAL.dim,7);pTxt(x,"zona util",20,78,TPAL.ok,8)}}
+  dib:(x,f)=>{pFondo(x);const n=Math.min(1,(f%60)/40);eGrafNa(x,2,2,112,82,[{fn:t=>2*t,c:TPAL.dim,n},{fn:t=>7*t,c:TPAL.ok,n}],{max:12,banda:[6,8],marcas:[[8,TPAL.warn,"8"],[6,TPAL.ok,"6"]]});
+   pEti(x,"+2: corto",84,62,TPAL.dim);pPanel(x,116,4,42,40,"#16283f");pTxt(x,"<6 el",137,7,TPAL.txt,5,{al:"c"});pTxt(x,"día 1:",137,15,TPAL.txt,5,{al:"c"});pTxt(x,"más",137,25,TPAL.bad,8,{al:"c"});pTxt(x,"muerte",137,34,TPAL.bad,5,{al:"c"});pDato(x,116,48,42,"n","3274",TPAL.txt);pRot(x,"meta 6-8, no 2")}}
 ],back)}
 
 /* ================= POTASIO ================= */
@@ -448,99 +446,130 @@ function eLamMenu(back){tMenu("📖 LÁMINAS","Cinco explicaciones visuales. Toc
  {icon:"🍌",t:"K transcelular",fn:b=>tLamina("DESPLAZAMIENTO DEL POTASIO",ELAM_K,b)},
  {icon:"🧠",t:"Desmielinización osmótica",fn:b=>tLamina("ADAPTACIÓN CEREBRAL",ELAM_ODS,b)}],back)}
 
+/* --- piezas de las láminas de electrolitos --- */
+const eIon=(x,s,X,Y,z)=>pAct(x,"ion",s,X,Y,z);
+/* compartimento con placa de nombre */
+function eComp(x,X,Y,W,H,c,t,tc){pPanel(x,X,Y,W,H,c);if(t)pEti(x,t,X+W/2,Y+2,tc||"#ffffff","#1c2a44",{al:"c"})}
+/* gráfica ΔNa en 24 h con techo y piso; v(t) en mEq/L, t 0–1 */
+function eGrafNa(x,X,Y,W,H,lin,o){o=o||{};const G=pGraf(x,X,Y,W,H,{ylab:"ΔNa",xlab:"24 h",izq:16,abajo:9});const mx=o.max||14,Yv=v=>G.Y(v/mx);
+ if(o.banda){pTrama(x,G.L+1,Yv(o.banda[1]),G.R-G.L-1,Yv(o.banda[0])-Yv(o.banda[1]),"#2a6a48")}
+ for(const [v,c,t] of o.marcas||[]){pDash(x,G.L+1,Yv(v),G.R,Yv(v),c);pTxt(x,t,G.L-2,Yv(v)-3,c,5,{al:"r"})}
+ const ph=((Date.now()/2600)%1);for(const L of lin){const P=[];for(let i=0;i<=40;i++){const t=i/40;P.push([G.X(t),Yv(L.fn(t))])}pPoli(x,P,PXO,3);pPoli(x,P,L.c,1);const e=P[Math.round(ph*40)];pBola(x,e[0],e[1],2,L.c)}return G}
 const ELAM_AGUA=[
  {t:"El agua corporal es el 60 % del peso: dos tercios dentro de las células, un tercio fuera. De ese extracelular, solo la cuarta parte es plasma.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,10,16,88,64,"#13507a","#23405c");pTxt(x,"INTRA 2/3",22,44,TPAL.txt,8);
-   pB(x,102,16,48,64,"#1c7fb8","#23405c");pTxt(x,"EXTRA",110,30,TPAL.txt,8);pB(x,104,56,44,22,TPAL.rojo,"#23405c");pTxt(x,"plasma",112,64,TPAL.blanco,7);
-   eGota(x,50+((f*2)%40),8,"#7ad1ff")}},
+  dib:(x,f)=>{pFondo(x);pCuerpoAgua(x,6,14,.6);pTxt(x,"60 %",15,70,TPAL.amar,8,{al:"c"});
+   eComp(x,32,8,72,62,"#1f5a86","INTRA 2/3");pCelula(x,58,44,15,"#7fb8e0",false);pC(x,62,48,4,"#4a2a7a");for(let i=0;i<6;i++)eIon(x,"k",48+(i%3)*8,36+Math.floor(i/3)*8);pTxt(x,"28 L",68,24,TPAL.txt,8,{al:"c"});
+   eComp(x,108,8,48,40,"#2a7ab0","INTERST.");for(let i=0;i<4;i++)pL(x,114+i*10,24,118+i*10,42,"#bfe0f0");pTxt(x,"10.5 L",132,34,TPAL.txt,8,{al:"c"});
+   eComp(x,108,50,48,20,"#8a2a3a","PLASMA");pG(x,()=>{rbc(118,64,2);rbc(146,64,2)});pTxt(x,"3.5",132,60,TPAL.txt,8,{al:"c"});
+   pGota(x,30+((f*2)%76),78);pRot(x,"70 kg: 42 L de agua")}},
  {t:"El sodio no cruza la membrana: es el soluto que manda afuera. Por eso el Na plasmático dice cuánta agua hay, no cuánta sal.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,70,8,4,80,TPAL.gris);pTxt(x,"Na+",20,14,TPAL.amar,9);pTxt(x,"K+",104,14,TPAL.verde,9);
-   for(let i=0;i<5;i++){pB(x,16+i*9,30,5,5,TPAL.amar);pB(x,100+i*9,30,5,5,TPAL.verde)}
-   const p=(f%30)/30;eGota(x,66,20+p*50,"#7ad1ff");eGota(x,78,70-p*50,"#7ad1ff");pTxt(x,"solo el agua cruza",28,82,TPAL.txt,8)}},
+  dib:(x,f)=>{pFondo(x);pR(x,0,12,76,72,"#173a5a");pR(x,84,12,76,72,"#3a2a5a");pMemb(x,77,12,84);pAct(x,"aqp1","",80,48);
+   pTxt(x,"FUERA",38,14,TPAL.txt,8,{al:"c"});pTxt(x,"DENTRO",122,14,TPAL.txt,8,{al:"c"});
+   for(let i=0;i<6;i++){const b=(f+i*5)%20,dx=b<10?b:20-b;eIon(x,"na",12+(i%3)*18+(i===1?dx:0),34+Math.floor(i/3)*24,i===1?2:0)}
+   for(let i=0;i<6;i++)eIon(x,"k",96+(i%3)*20,34+Math.floor(i/3)*24);
+   const p=(f%24)/24;pGota(x,60+p*40,46);pGota(x,100-p*40,58);
+   pEti(x,"Na+",28,62,"#f2c531");pEti(x,"K+",128,62,"#c8a0f0");pEti(x,"AQP1",80,26,"#9fe8ff","#1c2a44",{al:"c"});pRot(x,"solo el agua cruza")}},
  {t:"Tonicidad = solutos que no cruzan (Na, glucosa). La urea sí cruza: sube la osmolalidad pero no mueve agua. Por eso usamos la osmolalidad efectiva.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"UREA",12,16,TPAL.dim,9);pB(x,70,8,4,80,TPAL.gris);
-   const u=(f*3)%60;pB(x,14+u,34,6,6,TPAL.dim);pTxt(x,"cruza: no hay",92,40,TPAL.dim,8);pTxt(x,"paso de agua",92,52,TPAL.dim,8);
-   pTxt(x,"GLUCOSA sin insulina: si",12,74,TPAL.amar,8)}},
+  dib:(x,f)=>{pFondo(x);pTxt(x,"UREA",40,2,"#c8c8c8",8,{al:"c"});pTxt(x,"GLUCOSA",120,2,TPAL.amar,8,{al:"c"});pR(x,80,0,1,86,"#2a3a5a");
+   pCelula(x,40,44,18,"#7fb8e0");for(let i=0;i<5;i++){const a=i*1.26+f*.08,r=8+((i*7+f)%16);eIon(x,"urea",40+Math.cos(a)*r*1.4,44+Math.sin(a)*r)}
+   pTxt(x,"entra y sale",40,68,TPAL.dim,5,{al:"c"});
+   const enc=Math.min(5,(f%60)/10);pCelula(x,120,44,18-Math.round(enc),"#7fb8e0");for(let i=0;i<6;i++){const a=i*1.05;eIon(x,"glu",120+Math.cos(a)*27,44+Math.sin(a)*24)}
+   const p=(f%20)/20;pGota(x,120+p*12,40-p*8);pTxt(x,"se encoge",120,68,TPAL.bad,5,{al:"c"});pRot(x,"Osm ef = 2 Na + glu/18")}},
  {t:"Agua pura (glucosado 5 %) se reparte en toda el agua corporal; la salina se queda afuera. Por eso 1 L de 0.9 % casi no mueve el Na.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"D5",14,10,TPAL.txt,9);pTxt(x,"SS 0.9%",92,10,TPAL.txt,9);
-   pB(x,8,24,64,56,"#13507a","#23405c");for(let i=0;i<8;i++)eGota(x,12+(i%4)*15,30+Math.floor(i/4)*20+((f+i)%6),"#7ad1ff");
-   pB(x,88,24,64,56,"#13507a","#23405c");pB(x,88,24,64,18,"#1c7fb8");for(let i=0;i<4;i++)eGota(x,92+i*15,26+((f+i)%5),"#bfe9ff");
-   pTxt(x,"se reparte",12,84,TPAL.dim,7);pTxt(x,"se queda fuera",88,84,TPAL.dim,7)}}];
-
+  dib:(x,f)=>{pFondo(x);const k=Math.min(1,(f%50)/30);
+   const col=(X,t,c,fr)=>{pBolsa(x,X+30,2,c,1-k*.8);pTxt(x,t,X+18,6,TPAL.txt,8,{al:"r"});const tot=72,F=[["intra",fr[0],"#1f5a86"],["inters",fr[1],"#2a7ab0"],["plasma",fr[2],"#8a2a3a"]];
+    let yy=28;F.forEach(([n,v,cc])=>{pPanel(x,X,yy,tot,16,"#16283f");pR(x,X+1,yy+1,Math.round((tot-2)*v*k),14,cc);pTxt(x,n,X+3,yy+4,TPAL.txt,5);pTxt(x,Math.round(1000*v*k)+"",X+tot-3,yy+4,TPAL.amar,5,{al:"r"});yy+=18})};
+   col(4,"D5",TPAL.azul,[.667,.25,.083]);col(84,"0.9 %","#f2c531",[0,.75,.25]);pRot(x,"1 L: a dónde va (mL)")}}];
 const ELAM_AM=[
  {t:"Un litro de salina 3 % trae 513 mEq de Na. El paciente con Na 118 y 42 L de agua tiene 42 × 118 ≈ 4956 mEq disueltos.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);eCuerpo(x,16,28,TPAL.azul);pTxt(x,"Na 118",10,80,TPAL.txt,8);
-   pB(x,80,20,54,50,"#0b2436","#23405c");pTxt(x,"3 %",96,26,TPAL.blanco,9);pTxt(x,"513",94,40,TPAL.amar,10);pTxt(x,"mEq/L",92,54,TPAL.dim,7);
-   for(let i=0;i<3;i++)eGota(x,72,24+((f*3+i*12)%36),TPAL.amar);
-   pB(x,66,72,16,2,TPAL.amar);pB(x,78,70,2,6,TPAL.amar)}},
+  dib:(x,f)=>{pFondo(x);pCuerpoAgua(x,14,14,.55);pDato(x,4,62,46,"ACT × Na","4956","#f2c531");
+   pBolsa(x,98,8,"#f2c531",.9);pEti(x,"3 %",104,30,"#f2c531","#1c2a44",{al:"c"});pPoli(x,[[104,30],[104,44],[40,44],[40,34]],"#9aa3ad");
+   for(let i=0;i<3;i++){const p=((f*2+i*14)%42)/42;eIon(x,"na",104-p*64,44)}
+   pDato(x,84,52,64,"1 litro trae","513 mEq",TPAL.amar);pTxt(x,"Na 118",26,4,TPAL.bad,8,{al:"c"});pRot(x,"el Na mide agua, no sal")}},
  {t:"Al entrar, el numerador sube 513 y el denominador sube 1 L. El Na nuevo = (4956 + 513) / 43 ≈ 127… eso es la fórmula de Adrogué-Madias.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"(ACTxNa + 513)",14,24,TPAL.txt,9);pB(x,12,36,124,2,TPAL.txt);
-   pTxt(x,"ACT + 1",52,42,TPAL.txt,9);pTxt(x,"118  ->  127",34,62,((f>>3)%2)?TPAL.ok:TPAL.amar,11);pTxt(x,"+9 mEq/L por litro",26,80,TPAL.dim,8)}},
+  dib:(x,f)=>{pFondo(x);pPanel(x,4,8,104,52,"#16283f");pTxt(x,"4956 + 513",56,14,TPAL.amar,8,{al:"c"});pR(x,12,26,88,2,TPAL.txt);pTxt(x,"42 + 1",56,32,"#7fd6ea",8,{al:"c"});
+   pTxt(x,"mEq",104,14,TPAL.dim,5,{al:"r"});pTxt(x,"L",104,32,TPAL.dim,5,{al:"r"});pTxt(x,"= 127",56,44,TPAL.ok,8,{al:"c"});
+   const k=Math.min(1,(f%40)/24),v=118+9*k;pPanel(x,120,6,22,74,"#16283f");pR(x,128,12,6,62,"#0a1424");const y=Math.round(72-(v-114)*4);pR(x,128,y,6,74-y,v>126?TPAL.ok:TPAL.amar);
+   for(const [n,c] of[[118,TPAL.bad],[127,TPAL.ok]]){const yy=72-(n-114)*4;pR(x,124,yy,4,1,c);pTxt(x,n+"",118,yy-3,c,5,{al:"r"})}
+   pFlecha(x,40,66,96,66,TPAL.amar);pTxt(x,"+9 por litro",68,70,TPAL.amar,5,{al:"c"});pRot(x,"Adrogué-Madias")}},
  {t:"La fórmula ignora la orina. Si el paciente empieza a orinar agua libre, el Na sube mucho más rápido que lo calculado: mídelo cada 2–4 h.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"calculado",8,14,TPAL.ok,8);pTxt(x,"real",8,26,TPAL.bad,8);
-   x.strokeStyle=TPAL.ok;x.beginPath();x.moveTo(14,80);x.lineTo(14+(f%40)*3.4,80-(f%40)*0.8);x.stroke();
-   x.strokeStyle=TPAL.bad;x.beginPath();x.moveTo(14,80);x.lineTo(14+(f%40)*3.4,80-(f%40)*1.6);x.stroke();
-   pTxt(x,"diuresis acuosa",62,84,TPAL.dim,8)}},
+  dib:(x,f)=>{pFondo(x);const n=(f%60)/40;
+   eGrafNa(x,2,2,118,82,[{fn:t=>6*t,c:TPAL.ok,n:Math.min(1,n)},{fn:t=>t<.4?6*t:2.4+(t-.4)*26,c:TPAL.bad,n:Math.min(1,n)}],{marcas:[[8,TPAL.warn,"+8"]]});
+   pTxt(x,"calculado",120,8,TPAL.ok,5);pTxt(x,"real",120,16,TPAL.bad,5);pOrina(x,126,30,"#f6f0c0",Math.min(1,n));pTxt(x,"agua",132,50,"#7fd6ea",5,{al:"c"});
+   pReloj(x,128,68,(f>>2)%12);pTxt(x,"2-4 h",138,65,TPAL.txt,5);pRot(x,"mide el Na cada 2-4 h")}},
  {t:"El potasio del suero cuenta igual: 40 mEq de KCl por litro suben el Na como si fueran 40 mEq de Na. No lo olvides al reponer K.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"Na + K",46,16,TPAL.txt,10);pB(x,30,32,40,36,TPAL.amar);pTxt(x,"Na",42,46,TPAL.ink,9);
-   pB(x,90,32,40,36,TPAL.verde);pTxt(x,"K",106,46,TPAL.ink,9);pTxt(x,"= misma tonicidad",24,78,((f>>3)%2)?TPAL.ok:TPAL.dim,8)}}];
-
+  dib:(x,f)=>{pFondo(x);pBolsa(x,14,10,"#f2c531",1);pTxt(x,"NaCl",20,34,TPAL.amar,5,{al:"c"});pBolsa(x,40,10,"#a070e0",1);pTxt(x,"+KCl",46,34,"#c8a0f0",5,{al:"c"});
+   pPanel(x,90,10,58,56,"#16283f");pR(x,92,30,54,34,"#2a5a8a");for(let i=0;i<8;i++){const p=((f+i*6)%48)/48;eIon(x,i%3===2?"k":"na",96+(i*7)%48,32+((i*11+f)%28))}
+   pTxt(x,"plasma",119,14,TPAL.txt,8,{al:"c"});pFlecha(x,58,40,86,40,TPAL.txt);
+   pTxt(x,"Na + K",40,52,TPAL.txt,8,{al:"c"});pTxt(x,"= tonicidad",40,62,TPAL.ok,5,{al:"c"});pRot(x,"el K del suero también cuenta")}}];
 const ELAM_ADH=[
  {t:"Sin ADH, el túbulo colector es impermeable: el agua se queda y sale orina diluida, hasta 50 mOsm/kg. Así se excreta el agua sobrante.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,60,8,40,80,"#0b2436","#23405c");pTxt(x,"sin ADH",8,20,TPAL.dim,8);
-   for(let i=0;i<4;i++)eGota(x,74,12+((f*3+i*20)%70),"#7ad1ff");pTxt(x,"Uosm 50",104,70,TPAL.ok,8)}},
+  dib:(x,f)=>{pFondo(x);pAct(x,"hipofisis","",20,14);pTxt(x,"ADH",36,4,TPAL.dim,8);pL(x,36,4,56,14,TPAL.bad);pL(x,56,4,36,14,TPAL.bad);
+   const yL=pTuboH(x,4,30,118,30,{});for(let i=0;i<7;i++)pGota(x,8+((f*2+i*17)%110),yL-1+(i%2)*3);pTxt(x,"COLECTOR",8,22,TPAL.dim,5);
+   pOrina(x,132,36,"#f6f6d0",.85);pFlecha(x,120,yL,130,yL,"#7fd6ea");pTxt(x,"Uosm 50",140,56,TPAL.ok,5,{al:"c"});pRot(x,"sin ADH: orina diluida")}},
  {t:"Con ADH, el receptor V2 activa AMP cíclico y la acuaporina 2 viaja a la membrana apical. El agua se reabsorbe y la orina se concentra.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,20,20,24,56,"#13507a","#23405c");pTxt(x,"V2",8,10,TPAL.amar,8);
-   const p=Math.min(1,(f%30)/20);for(let i=0;i<3;i++){const X=48+p*26;pB(x,X,30+i*16,8,8,TPAL.verde,"#23405c")}
-   pTxt(x,"AQP2",84,16,TPAL.verde,8);pTxt(x,"a la membrana",76,30,TPAL.dim,7);pTxt(x,"Uosm 600+",76,76,TPAL.warn,8)}},
+  dib:(x,f)=>{pFondo(x);pR(x,0,10,30,76,"#f6e8b8");pTxt(x,"LUZ",15,12,PXO,5,{al:"c",ol:false});pR(x,130,10,30,76,"#f6c6c0");pTxt(x,"SANGRE",145,12,PXO,5,{al:"c",ol:false});
+   pPanel(x,32,10,96,76,"#f0a8c0");pMemb(x,30,10,86);pMemb(x,127,10,86);pC(x,80,70,6,"#4a2a7a");
+   pAct(x,"v2r","",128,38);const ay=((f>>1)%14);pAct(x,"adh","",146-Math.min(ay,8),38);pTxt(x,"V2",128,24,PXO,5,{al:"c",ol:false});
+   pA(x,118,46,96,46,"#7a3a5a");pTxt(x,"AMPc",104,50,PXO,5,{al:"c",ol:false});
+   const p=Math.min(1,(f%40)/26);for(let i=0;i<3;i++)pAct(x,"aqp2","",88-p*56,22+i*20);pAct(x,"aqp3","",126,64);
+   if(p>=1)for(let i=0;i<2;i++){const q=((f*3+i*30)%60)/60;pGota(x,14+q*136,28+i*20)}pTxt(x,"AQP2",64,14,PXO,5,{al:"c",ol:false});pRot(x,"ADH sube la AQP2 a la luz")}},
  {t:"En SIADH la ADH está encendida sin razón: la orina queda concentrada (>100 mOsm/kg) mientras el plasma se diluye. Na urinario >30 con euvolemia.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"SIADH",54,8,TPAL.bad,10);pB(x,16,26,56,46,"#13507a","#23405c");pTxt(x,"plasma",22,30,TPAL.txt,7);
-   pTxt(x,"Na 124",22,46,TPAL.bad,9);pB(x,88,26,56,46,"#1c7fb8","#23405c");pTxt(x,"orina",96,30,TPAL.txt,7);pTxt(x,"Uosm 540",92,46,TPAL.warn,8);
-   if((f>>3)%2)pTxt(x,"ADH ON",58,80,TPAL.bad,9)}},
+  dib:(x,f)=>{pFondo(x);pAct(x,"tumor","",16,20);pTxt(x,"tumor",16,30,TPAL.dim,5,{al:"c"});
+   for(let i=0;i<4;i++){const p=((f+i*8)%32)/32;pAct(x,"adh","",26+p*30,18+(i%2)*6)}pTxt(x,"ADH",42,4,TPAL.bad,8,{al:"c"});
+   eComp(x,62,8,48,56,"#1f5a86","PLASMA");for(let i=0;i<6;i++)pGota(x,70+(i%3)*14,26+Math.floor(i/3)*12);eIon(x,"na",96,50);pTxt(x,"Na 124",86,54,TPAL.bad,5,{al:"c"});
+   pOrina(x,124,18,"#d8a020",.8);pTxt(x,"Uosm",130,40,TPAL.txt,5,{al:"c"});pTxt(x,"540",130,48,TPAL.warn,8,{al:"c"});pTxt(x,"UNa >30",130,60,TPAL.txt,5,{al:"c"});
+   pTxt(x,"euvolemia",20,72,TPAL.ok,5,{al:"c"});pRot(x,"SIADH: ADH sin razón")}},
  {t:"Si la causa se quita (líquidos en hipovolemia, cortisol, suspender la tiazida), la ADH se apaga de golpe: aparece diuresis acuosa y el Na se dispara.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"ADH OFF",46,8,TPAL.ok,10);
-   for(let i=0;i<8;i++)eGota(x,12+i*18,24+((f*4+i*11)%60),"#bfe9ff");pTxt(x,"ojo: sobrecorreccion",22,84,TPAL.bad,8)}}];
-
+  dib:(x,f)=>{pFondo(x);pChip(x,"volumen",4,6,40,true,TPAL.ok);pChip(x,"cortisol",4,20,40,true,TPAL.ok);pChip(x,"sin tiazida",4,34,40,true,TPAL.ok);
+   pAct(x,"hipofisis","",24,62);pTxt(x,"ADH OFF",24,74,TPAL.ok,5,{al:"c"});
+   for(let i=0;i<6;i++){const p=((f*3+i*10)%60)/60;pGota(x,54+(i%2)*6,10+p*56)}pOrina(x,50,66,"#f6f6d0",Math.min(1,(f%60)/40));
+   const n=(f%60)/40;eGrafNa(x,76,2,82,82,[{fn:t=>t<.3?3*t:.9+(t-.3)*20,c:TPAL.bad,n:Math.min(1,n)}],{marcas:[[8,TPAL.warn,"+8"]]});pRot(x,"diuresis acuosa: ¡ojo!")}}];
 const ELAM_K=[
  {t:"El 98 % del potasio está dentro de la célula. El plasma lleva solo 50–70 mEq: por eso un desplazamiento pequeño cambia mucho el número.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,10,16,96,64,"#1d5b36","#23405c");pTxt(x,"98 % intra",28,44,TPAL.txt,9);
-   pB(x,114,16,36,64,"#0b2436","#23405c");pTxt(x,"2 %",122,44,TPAL.verde,9);
-   if((f>>2)%2)pTxt(x,"3.5-5.0",112,84,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pCelula(x,50,42,34,"#2a8a5a",false);for(let i=0;i<22;i++){const h=pHash(i,7);eIon(x,"k",28+h%46,18+(h>>>8)%48)}pTxt(x,"CÉLULA",50,2,TPAL.txt,8,{al:"c"});
+   pVasoH(x,96,34,60,16,f);eIon(x,"k",118,42,2);pTxt(x,"PLASMA",126,24,TPAL.txt,8,{al:"c"});
+   pDato(x,96,56,30,"intra","98 %",TPAL.ok);pDato(x,128,56,30,"plasma","2 %",TPAL.amar);pRot(x,"3.5-5.0: solo la punta")}},
  {t:"Insulina y β2 encienden la bomba Na/K-ATPasa: meten K a la célula. Por eso bajan el K en minutos sin sacar ni un mEq del cuerpo.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,76,8,4,80,TPAL.gris);pTxt(x,"insulina",8,12,TPAL.amar,8);pTxt(x,"beta2",8,24,TPAL.amar,8);
-   const p=(f%24)/24;for(let i=0;i<3;i++)pB(x,96-p*30+i*4,34+i*14,6,6,TPAL.verde);
-   pTxt(x,"ATPasa",88,12,TPAL.ok,8);pTxt(x,"K sale del plasma",34,82,TPAL.txt,8)}},
+  dib:(x,f)=>{pFondo(x);pR(x,0,10,74,76,"#173a5a");pR(x,86,10,74,76,"#1d4a36");pMemb(x,77,10,86);pAct(x,"nak","",80,48,2);
+   pTxt(x,"PLASMA",36,12,TPAL.txt,8,{al:"c"});pTxt(x,"CÉLULA",122,12,TPAL.txt,8,{al:"c"});
+   pChip(x,"insulina",4,26,40,true,TPAL.amar);pChip(x,"β2",4,42,24,true,"#9fe8ff");pFlecha(x,46,40,64,46,TPAL.amar);
+   const p=(f%24)/24;eIon(x,"k",50+p*60,62,2);eIon(x,"k",30+p*60,72);eIon(x,"na",120-p*60,30);
+   for(let i=0;i<5;i++)eIon(x,"k",104+(i%3)*14,58+Math.floor(i/3)*12);pTxt(x,"Na/K-ATPasa",80,22,TPAL.ok,5,{al:"c"});pRot(x,"mete K: no lo saca")}},
  {t:"La acidosis mineral y la hipertonicidad lo sacan: el K sube sin que haya más K en el cuerpo. La acidosis orgánica (láctica, cetósica) casi no lo mueve.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"H+ entra",10,14,TPAL.bad,8);pTxt(x,"K sale",108,14,TPAL.bad,8);pB(x,76,22,4,56,TPAL.gris);
-   const p=(f%20)/20;pB(x,60+p*10,36,6,6,TPAL.rojo);pB(x,88+p*18,52,6,6,TPAL.verde);
-   pTxt(x,"solo acidosis mineral",18,82,TPAL.dim,8)}},
+  dib:(x,f)=>{pFondo(x);pR(x,0,10,74,76,"#173a5a");pR(x,86,10,74,76,"#1d4a36");pMemb(x,77,10,86);
+   pTxt(x,"PLASMA",36,12,TPAL.txt,8,{al:"c"});pTxt(x,"CÉLULA",122,12,TPAL.txt,8,{al:"c"});const p=(f%24)/24;
+   pTxt(x,"HCl",10,26,TPAL.bad,8);eIon(x,"h",40+p*70,34,2);eIon(x,"cl",20,40);eIon(x,"k",120-p*70,46,2);pTxt(x,"K sale",40,48,"#c8a0f0",5,{al:"c"});
+   pR(x,4,58,70,1,"#2a3a5a");pTxt(x,"lactato",8,62,TPAL.dim,5);eIon(x,"h",40+p*70,72);eIon(x,"k",120,72);pTxt(x,"✓ K quieto",116,78,TPAL.ok,5,{al:"c"});
+   pRot(x,"solo la acidosis mineral")}},
  {t:"En hiperpotasemia grave, calcio e insulina ganan tiempo. El K corporal solo baja con quelante, orina o diálisis: si no lo sacas, rebota.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);const et=["Ca","INS","b2","BIND","HD"];
-   et.forEach((s,i)=>{const on=(f>>3)%et.length>=i;pB(x,10+i*29,40,24,16,on?TPAL.ok:"#13314a","#23405c");pTxt(x,s,14+i*29,44,on?TPAL.ink:TPAL.dim,8)});
-   pTxt(x,"protege  mueve  saca",14,66,TPAL.txt,8)}}];
-
+  dib:(x,f)=>{pFondo(x);const k=(f>>4)%3;
+   const fila=(i,t,c)=>{const on=k===i;pPanel(x,4,6+i*26,152,24,on?"#22406a":"#14243c");pTxt(x,t,10,13+i*26,on?c:TPAL.dim,8)};
+   fila(0,"PROTEGE",TPAL.amar);pCorazon(x,82,19);pChip(x,"Ca IV",100,12,30,k===0,TPAL.amar);
+   fila(1,"MUEVE",TPAL.ok);pCelula(x,82,44,7,"#2a8a5a",false);eIon(x,"k",82,44);pChip(x,"insulina",100,38,40,k===1,TPAL.ok);
+   fila(2,"SACA",TPAL.bad);pRinon(x,76,70,.5);pChip(x,"quelante",86,64,32,k===2,TPAL.bad);pChip(x,"HD",122,64,18,k===2,TPAL.bad);
+   pRot(x,"si no lo sacas, rebota")}}];
 const ELAM_ODS=[
  {t:"En 48 h el cerebro saca osmoles (K, mioinositol, taurina) para no hincharse con la hiponatremia. Así tolera un Na bajo sin síntomas.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,40,20,80,56,"#2a3350","#23405c");pTxt(x,"cerebro",64,24,TPAL.txt,8);
-   for(let i=0;i<4;i++)if(((f>>3)%5)>i)pB(x,52+i*16,46,8,8,TPAL.morado);pTxt(x,"saca osmoles",48,80,TPAL.dim,8)}},
+  dib:(x,f)=>{pFondo(x);pO(x,60,44,34,30,"#d8d0c0");pO(x,60,44,32,28,"#2a2438");pCerebro(x,60,44);pR(x,48,58,24,4,"#c87890");
+   const p=(f%30)/30;const sal=[["k",0],["mol",1],["mol",2],["k",3]];sal.forEach(([s,i])=>{const a=-1.2+i*.8;pAct(x,s==="k"?"ion":"mol",s==="k"?"k":"#7ad8c8",60+Math.cos(a)*(14+p*26),44+Math.sin(a)*(10+p*22))});
+   pReloj(x,128,20,(f>>2)%12);pTxt(x,"48 h",140,18,TPAL.txt,8);pTxt(x,"K, mioinositol",126,40,TPAL.txt,5,{al:"c"});pTxt(x,"taurina",126,48,TPAL.txt,5,{al:"c"});
+   pTxt(x,"Na 118",126,62,TPAL.bad,8,{al:"c"});pRot(x,"el cerebro se adapta")}},
  {t:"Si subes el Na rápido, el agua sale del cerebro antes de que recupere esos osmoles: la mielina del puente se daña. Aparece a los 2–6 días.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,40,20,80,56,"#2a3350","#23405c");
-   const w=Math.max(20,80-(f%30)*2);pB(x,40+(80-w)/2,20+(56-Math.max(16,w*0.7))/2,w,Math.max(16,w*0.7),"#394672","#23405c");
-   pTxt(x,"se encoge",56,80,TPAL.bad,8);if((f>>2)%2)pTxt(x,"PUENTE",62,46,TPAL.bad,8)}},
+  dib:(x,f)=>{pFondo(x);const e=Math.min(6,(f%60)/8);pO(x,60,44,34,30,"#d8d0c0");pO(x,60,44,32,28,"#2a2438");pO(x,60,44,13-e*.4+0,9-e*.3,PXO);pCerebro(x,60,44);
+   pO(x,60,60,6,4,PXO);pO(x,60,60,5,3,"#e05a6a");pR(x,58,58,4,1,"#ffa0a8");pTxt(x,"PUENTE",60,68,TPAL.bad,5,{al:"c"});
+   for(let i=0;i<4;i++){const p=((f+i*7)%28)/28;pGota(x,60+Math.cos(i*1.6)*(14+p*18),40+Math.sin(i*1.6)*(10+p*14))}
+   eGrafNa(x,104,4,54,52,[{fn:t=>14*t,c:TPAL.bad}],{max:16,marcas:[[8,TPAL.warn,""]]});pTxt(x,"2-6 días",130,62,TPAL.amar,5,{al:"c"});pRot(x,"el agua sale: daña la mielina")}},
  {t:"Techo: 8–10 mEq/L en 24 h; 4–8 si hay Na ≤105, hipopotasemia, alcoholismo, desnutrición o hepatopatía. Piso útil: 6 mEq/L el primer día.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pB(x,14,22,132,52,"#071a2a","#23405c");
-   x.strokeStyle=TPAL.warn;x.setLineDash([3,2]);x.beginPath();x.moveTo(16,34);x.lineTo(144,34);x.stroke();x.setLineDash([]);
-   x.strokeStyle=TPAL.ok;x.beginPath();x.moveTo(16,70);x.lineTo(16+(f%40)*3.2,70-(f%40)*0.8);x.stroke();
-   pTxt(x,"techo 8-10",96,24,TPAL.warn,7);pTxt(x,"zona segura",20,78,TPAL.ok,8)}},
+  dib:(x,f)=>{pFondo(x);const n=Math.min(1,(f%60)/40);eGrafNa(x,2,2,156,82,[{fn:t=>7*t,c:TPAL.ok,n}],{max:12,banda:[6,8],marcas:[[10,TPAL.bad,"10"],[8,TPAL.warn,"8"],[6,TPAL.ok,"6"]]});
+   pEti(x,"meta 6-8",60,14,TPAL.ok);pEti(x,"alto riesgo: techo 8",60,26,TPAL.warn);pRot(x,"6 a 8 mEq/L en 24 h")}},
  {t:"La urgencia neurológica sí se trata rápido: bolo de 3 % hasta subir 4–6 mEq/L y parar. Rapidez al inicio, lentitud en las 24 h.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"convulsion",12,12,TPAL.bad,9);
-   pB(x,14,30,40,20,TPAL.rojo);pTxt(x,"3 % bolo",16,36,TPAL.blanco,8);
-   x.strokeStyle=TPAL.ok;x.beginPath();x.moveTo(60,74);x.lineTo(84,46);x.lineTo(84+Math.min(60,(f%30)*2),44);x.stroke();
-   pTxt(x,"+5 y frena",92,56,TPAL.ok,8)}},
+  dib:(x,f)=>{pFondo(x);pCerebro(x,22,22);const z=(f>>2)%2;pL(x,36,8,40,14,TPAL.amar);pL(x,40,14,37,16,TPAL.amar);pL(x,37,16,42,24,TPAL.amar);pTxt(x,"convulsión",22,36,TPAL.bad,5,{al:"c"});
+   pBolsa(x,8,48,TPAL.rojo,.8);pTxt(x,"3 %",30,52,TPAL.bad,8);pTxt(x,"bolo",30,62,TPAL.txt,5);
+   const n=Math.min(1,(f%60)/40);eGrafNa(x,48,2,110,82,[{fn:t=>t<.15?t/.15*5:5+(t-.15)*1.5,c:TPAL.ok,n}],{max:12,marcas:[[8,TPAL.warn,"8"]]});pEti(x,"+5 y frena",104,40,TPAL.ok);pRot(x,"rápido al inicio, luego lento")}},
  {t:"Los factores de riesgo pesan más que la cifra: 5 de 7 casos de mielinólisis de una serie de 3274 pacientes ocurrieron corrigiendo ≤8 mEq/L al día.",
-  dib:(x,f)=>{pB(x,0,0,160,96,TPAL.scr);pTxt(x,"5 de 7 con <=8",24,12,TPAL.bad,9);
-   for(let i=0;i<7;i++)pB(x,18+i*18,34,12,12,i<5?TPAL.bad:TPAL.dim,"#23405c");
-   pTxt(x,"alcohol desnutricion",14,58,TPAL.txt,8);pTxt(x,"hipoK hipofosfatemia",14,72,TPAL.txt,8)}}];
+  dib:(x,f)=>{pFondo(x);pTxt(x,"5 de 7 con ≤8 mEq/L",80,4,TPAL.bad,8,{al:"c"});for(let i=0;i<7;i++)pPersona(x,8+i*21,16,{ropa:i<5?"#c83a3a":"#4a5a70"});
+   [["alcohol",4,56,46],["desnutrición",54,56,70],["hipoK",4,70,40],["hipoP",48,70,40],["hígado",92,70,46]].forEach(([s,X,Y,W],i)=>pChip(x,s,X,Y,W,((f>>3)%5)===i,TPAL.warn));pRot(x,"el riesgo pesa más que la cifra")}}];
 
 /* ================= CASOS ================= */
 const eMon=st=>[["Na",tN(st.na,1),st.na<125||st.na>150?"bad":(st.na<132||st.na>145?"warn":"ok")],

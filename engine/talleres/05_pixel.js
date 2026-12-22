@@ -27,7 +27,7 @@ const PXS={};
 function pSpr(s,c,chico,ol){const key=(chico?1:0)+"|"+(ol||"")+"|"+c+"|"+s;let sp=PXS[key];if(sp)return sp;const g=pGlif(s,chico);sp=document.createElement("canvas");sp.width=g.w+2;sp.height=g.h+2;const q=sp.getContext("2d");
  if(ol){q.fillStyle=ol;for(const [x,y] of g.c)q.fillRect(x,y,3,3)}q.fillStyle=c;for(const [x,y] of g.c)q.fillRect(x+1,y+1,1,1);return PXS[key]=sp}
 /* tamaño: px es el tamaño de letra que pediría la fuente monoespaciada en las coordenadas actuales */
-function pEsc(x,px){const m=x.getTransform?x.getTransform():{a:1,d:1,e:0,f:0};const a=Math.abs(m.a)||1,cs=(px||7)*a;return{m,a,chico:cs<11,k:cs>=26?3:2}}
+function pEsc(x,px){const m=x.getTransform?x.getTransform():{a:1,d:1,e:0,f:0};const a=Math.abs(m.a)||1,cs=(px||7)*a;return{m,a,chico:cs<11,k:cs>=26?4:2}}
 function pW(x,s,px,o){s=String(s==null?"":s);const E=pEsc(x,px);const ch=o&&o.f?o.f==="3":E.chico;return pGlif(s,ch).w*E.k/E.a}
 /* texto de píxel. o={al:"c"|"r", ol:false (sin contorno) o color, f:"3"|"4" (forzar fuente), max: ancho lógico máximo (cambia a F3 y recorta con …)} */
 function pTxt(x,s,X,Y,c,px,o){s=String(s==null?"":s);if(!s)return 0;o=o||{};c=c||TPAL.txt;const E=pEsc(x,px);let chico=o.f?o.f==="3":E.chico;
@@ -95,3 +95,24 @@ function pOrina(x,X,Y,c,niv){pPanel(x,X,Y,12,16,"#dfe9f0");pR(x,X+1,Y+15-Math.ro
 function pMed(x,X,Y,W,H,v,c,fondo){pR(x,X-1,Y-1,W+2,H+2,PXO);pR(x,X,Y,W,H,fondo||"#22324a");pR(x,X,Y,Math.round(W*tCl(v,0,1)),H,c);pR(x,X,Y,Math.round(W*tCl(v,0,1)),1,tint(c,.4))}
 /* membrana vertical (bicapa amarilla de las escenas) con poros opcionales */
 function pMemb(x,X,Y0,Y1,poros){for(let y=Y0;y<Y1;y++){pR(x,X,y,1,1,"#c89040");pR(x,X+2,y,1,1,"#c89040");pR(x,X+1,y,1,1,y%2?"#f2d8a0":"#e8c070")}if(poros)for(const y of poros)pR(x,X,y,3,3,"#0c1628")}
+/* línea discontinua */
+function pDash(x,x1,y1,x2,y2,c,on,off){on=on||3;off=off||2;const n=Math.max(1,Math.round(Math.max(Math.abs(x2-x1),Math.abs(y2-y1))));x.fillStyle=c;for(let i=0;i<=n;i++)if(i%(on+off)<on)x.fillRect(Math.round(x1+(x2-x1)*i/n),Math.round(y1+(y2-y1)*i/n),1,1)}
+/* marco de gráfica: fondo, ejes y etiquetas; devuelve {X:(v)=>x, Y:(v)=>y} para valores 0–1 */
+function pGraf(x,X,Y,W,H,o){o=o||{};pPanel(x,X,Y,W,H,o.c||"#0a1a2c");const L=X+(o.izq==null?4:o.izq),B=Y+H-(o.abajo==null?4:o.abajo),R=X+W-4,T=Y+4;pR(x,L,T,1,B-T,"#5a7a98");pR(x,L,B,R-L,1,"#5a7a98");
+ if(o.ylab)pTxt(x,o.ylab,X+3,Y+2,TPAL.dim,5);if(o.xlab)pTxt(x,o.xlab,R,B+1,TPAL.dim,5,{al:"r"});return{X:v=>L+1+(R-L-2)*v,Y:v=>B-1-(B-T-2)*v,L,B,R,T}}
+/* reloj pequeño */
+function pReloj(x,X,Y,h){pC(x,X,Y,6,PXO);pC(x,X,Y,5,"#f4f4f4");pR(x,X,Y-4,1,4,PXO);const a=(h||0)/12*2*Math.PI;pL(x,X,Y,X+Math.round(Math.sin(a)*3),Y-Math.round(Math.cos(a)*3),TPAL.rojo)}
+/* túbulo horizontal en corte: epitelio cúbico arriba y abajo, luz al centro. Devuelve la y de la luz */
+function pTuboH(x,X,Y,W,H,o){o=o||{};const ep=o.ep||"#f0a8c0",lu=o.luz||"#fff4dc",cel=o.cel||8,g=o.grosor||9;
+ pR(x,X,Y-1,W,H+2,PXO);pR(x,X,Y,W,H,ep);pR(x,X,Y+g,W,H-2*g,lu);pR(x,X,Y+g-1,W,1,"#c86a88");pR(x,X,Y+H-g,W,1,"#c86a88");
+ for(let i=X;i<X+W;i+=cel){pR(x,i,Y,1,g,"#d27a98");pR(x,i,Y+H-g,1,g,"#d27a98");pC(x,i+cel/2,Y+g/2,1,"#4a2a7a");pC(x,i+cel/2,Y+H-g/2,1,"#4a2a7a")}
+ for(let i=X;i<X+W;i+=2){pR(x,i,Y+g,1,1,"#f8d8e4");pR(x,i,Y+H-g-1,1,1,"#f8d8e4")}return Y+H/2}
+/* capilar horizontal con eritrocitos que fluyen */
+function pVasoH(x,X,Y,W,H,f,o){o=o||{};pR(x,X,Y-1,W,H+2,PXO);pR(x,X,Y,W,H,"#c86a7a");pR(x,X,Y+2,W,H-4,o.luz||"#f2b8b4");for(let i=0;i<Math.floor(W/14);i++){const xx=X+((i*14+(f||0)*(o.v||1))%W);pG(x,()=>rbc(xx,Y+H/2,Math.max(1,Math.min(3,(H>>1)-2))))}}
+/* tarjeta con valor grande: rótulo chico arriba, valor grande abajo */
+function pDato(x,X,Y,W,lab,val,c,bg){pPanel(x,X,Y,W,22,bg||"#16283f");pTxt(x,lab,X+W/2,Y+2,TPAL.dim,5,{al:"c",max:W-4});pTxt(x,val,X+W/2,Y+10,c||TPAL.txt,8,{al:"c",max:W-4})}
+/* figura humana sentada/de pie con nivel de agua (cuerpo como recipiente) */
+function pCuerpoAgua(x,X,Y,niv,c){c=c||"#3a8ad8";pC(x,X+9,Y+5,6,PXO);pC(x,X+9,Y+5,5,"#e5b48f");pR(x,X+1,Y+11,17,32,PXO);pR(x,X+2,Y+12,15,30,"#e5b48f");pR(x,X-2,Y+13,4,16,PXO);pR(x,X+17,Y+13,4,16,PXO);pR(x,X-1,Y+14,2,14,"#e5b48f");pR(x,X+18,Y+14,2,14,"#e5b48f");
+ const h=Math.round(30*(niv==null?.6:niv));pR(x,X+2,Y+42-h,15,h,c);pR(x,X+2,Y+42-h,15,1,tint(c,.45));pTrama(x,X+2,Y+43-h,15,Math.max(0,h-2),tint(c,-.15));pR(x,X+3,Y+43,5,10,PXO);pR(x,X+11,Y+43,5,10,PXO)}
+/* chip (botón de pixel art) con texto */
+function pChip(x,s,X,Y,W,on,c){pPanel(x,X,Y,W,12,on?(c||TPAL.ok):"#22324a");pTxt(x,s,X+W/2,Y+2,on?PXO:TPAL.dim,8,{al:"c",ol:false,max:W-4})}
