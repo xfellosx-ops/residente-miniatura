@@ -1,14 +1,17 @@
 /* ================= 🧫 TALLER: Recambio plasmático (PLEX/TPE) =================
    Herramienta de guardia (prescribir / revisar una sesión) y aprendizaje con casos.
    Fuentes: Guía ASFA 9.ª ed. (Connelly-Smith, J Clin Apher 2023;38:77-278) y su ficha interina de vasculitis ANCA
-   (Balogun, J Clin Apher 2020;35:493); la 10.ª ed. (Zantek, J Clin Apher 2026;41 Suppl 2:e70141) cambió 9 categorías:
-   verifica la ficha vigente. Cervantes, Bloch & Sperati, "Therapeutic Plasma Exchange: Core Curriculum 2023",
-   Am J Kidney Dis 2023;81:475 (técnica, reposición, citrato, complicaciones, fármacos). Kaplan, J Clin Apher 1990
+   (Balogun, J Clin Apher 2020;35:493). La 10.ª ed. (Zantek, J Clin Apher 2026;41 Suppl 2:e70141; 93 fichas, 183 indicaciones)
+   cambió la categoría de 9 indicaciones; confirmado en fuentes secundarias (Cai, Zhongguo Shuxue Zazhi 2026): falla hepática
+   aguda TPE y TPE de alto volumen → II; cambios en ANCA, NMOSD y subgrupos de sepsis (sentido no confirmado: verifica la ficha). Cervantes, Bloch & Sperati, "Therapeutic Plasma Exchange: Core Curriculum 2023",
+   Am J Kidney Dis 2023;81:475 (técnica, reposición, citrato, complicaciones, fármacos). Kaplan, ASAIO Trans 1990;36:M597
    (VP = 0.065 × peso × [1 − Hto]); Nadler, Surgery 1962 (volemia). KDIGO 2024 ANCA (Kidney Int 2024;105:S71) y PEXIVAS
    (Walsh, NEJM 2020;382:622); KDIGO 2021 GN (anti-MBG); ISTH 2020 PTT (Zheng, J Thromb Haemost 2020;18:2496) y
    HERCULES (Scully, NEJM 2019;380:335); fichas técnicas de eculizumab, ravulizumab y caplacizumab (dosis tras TPE);
    Banff 2022 (Naesens, Am J Transplant 2024;24:338). ACD-A ≈ 113 mmol/L de citrato (21.3 mg/mL); PFC ≈ 15–20 mmol/L.
-   Gluconato de calcio 10 %: 1 g = 10 mL = 93 mg de Ca elemental = 2.3 mmol.
+   Gluconato de calcio 10 %: 1 g = 10 mL = 93 mg de Ca elemental = 2.3 mmol. Calcio profiláctico: Weinstein/Zhao,
+   J Clin Apher 2019;34:656 (infusión 1.6 g/h evitó reacciones en TPE de 1 VP); Kankirawatana, J Clin Apher 2007;22:265.
+   Sanna, Am J Respir Crit Care Med 2026;212:757 (TPE sin menor mortalidad en HAD grave por ANCA, ensayo emulado).
    Las pantallas imitan el ESTILO de un equipo de aféresis (centrífuga o membrana): sin logotipos ni marcas.
    Los modelos de citrato, fibrinógeno y rebote son DIDÁCTICOS: muestran tendencias, no sustituyen la medición. */
 
@@ -22,7 +25,7 @@ const PLX_ENF=[
  ["shua","SHU atípico / MAT por complemento","diaria con PFC hasta iniciar anti-C5","pfc",1,"Puente hasta eculizumab o ravulizumab."],
  ["hvisc","Hiperviscosidad (IgM, Waldenström)","1–3 sesiones","albumina",0,"Una sesión suele aliviar síntomas."],
  ["rma","Rechazo humoral / desensibilización","c/24–48 h · 5–6 + IVIG","albumina",0,"IVIG 100 mg/kg tras cada sesión."],
- ["gefs","GEFS recurrente postrasplante","3 diarias, luego c/48 h según proteinuria","albumina",0,"Junto con rituximab en muchos centros."],
+ ["gefs","GEFS recurrente postrasplante","diaria o c/48 h al inicio; luego según proteinuria","albumina",0,"Ej. de centro: 3 diarias y luego 3/semana. Muchos añaden rituximab."],
  ["crio","Crioglobulinemia grave","c/1–3 días · 3–8","albumina",0,"Calienta la reposición."],
  ["gbs","Guillain-Barré / MG / PDIC","5–6 en 10–14 días","albumina",0,"Igual de eficaz que IVIG en GBS."],
  ["otro","Otra","según la ficha ASFA","albumina",0,""]];
@@ -152,9 +155,10 @@ const PLX_SIM={id:"plx_sim",titulo:"Sesión de recambio plasmático",
   o.push({lab:"Fibrinógeno post (estimado)",val:R.fibPost,u:"mg/dL",d:0,nivel:R.fibPost<100?"bad":R.fibPost<150?"warn":"ok",nota:"Con albúmina cae ≈ 60–70 % y tarda 48–72 h en volver. < 100: PFC parcial o espacia."});
   o.push({lab:"Citrato al paciente",val:R.citMgKgMin,u:"mg/kg/min",d:2,nivel:plxNivCit(R.citMgKgMin),nota:tN(R.cit,0)+" mmol ("+tN(R.citAcd,0)+" del ACD-A"+(R.citPfc?", "+tN(R.citPfc,0)+" del PFC":"")+"). Umbral didáctico: > 1.2 vigila, > 1.8 alto."});
   if(R.anti==="acd")o.push({lab:"ACD-A",val:R.qac,u:"mL/min",d:1,nivel:"ok",nota:"1:"+tN(R.acr,0)+" del flujo de entrada; "+tN((1-R.fRet)*100,0)+" % se va con el plasma."});
-  if(R.anti==="hep")o.push({lab:"Heparina (membrana)",val:"bolo 50 U/kg, luego ≈ 1000 U/h",nivel:R.rsg!=="no"?"warn":"ok",nota:R.rsg!=="no"?"Riesgo de sangrado: dosis baja o citrato.":"Parte de la heparina se va con el plasma."});
-  o.push({lab:"Gluconato de calcio 10 %",val:R.caG+" g",u:"("+R.caG*10+" mL)",nivel:R.fpfc>0||R.citMgKgMin>1.2?"warn":"ok",nota:"Práctica habitual: 1 g por litro de reposición (más con PFC). Guíate por Ca iónico cada 30–60 min."});
+  if(R.anti==="hep")o.push({lab:"Heparina (membrana)",val:"bolo ≈ 50 U/kg, luego ≈ 1000 U/h",nivel:R.rsg!=="no"?"warn":"ok",nota:R.rsg!=="no"?"Riesgo de sangrado: dosis baja o citrato.":"Esquema habitual de centro, no de guía. Parte de la heparina se va con el plasma."});
+  o.push({lab:"Gluconato de calcio 10 %",val:R.caG+" g",u:"("+R.caG*10+" mL)",nivel:R.fpfc>0||R.citMgKgMin>1.2?"warn":"ok",nota:"Práctica de centro: ≈ 1 g/L de albúmina (más con PFC) o infusión 1–1.6 g/h (Zhao 2019). Ca iónico cada 30–60 min."});
   o.push({lab:"Anticuerpo "+(v.ac==="igm"?"IgM":"IgG")+" post / a 48 h",val:tN(R.acPost*100,0)+" % / "+tN(R.ac48*100,0)+" %",nivel:"ok",nota:"Rebote por redistribución desde el espacio extravascular ("+tN(R.fv*100,0)+" % intravascular), sin contar síntesis."});
+  if(R.enf[0]==="anca")o.push({lab:"Volumen PEXIVAS (60 mL/kg)",val:.06*R.peso,u:"L",d:2,nivel:"ok",nota:"= "+tN(.06*R.peso/R.vp,2)+" VP con tus datos. Siete sesiones en 14 días."});
   o.push({lab:"Esquema habitual",val:R.enf[2],nivel:"ok",nota:R.enf[5]||"Revisa la ficha ASFA."});
   if(R.ecaI)o.push({lab:"IECA",val:"suspender 24–48 h antes",nivel:"bad",nota:"Bradicinina: rubor, hipotensión y bradicardia con albúmina y algunas membranas o columnas."});
   o.push({lab:"Fármacos",val:"dalos al terminar",nivel:"ok",nota:"Rituximab, IVIG, eculizumab y otros anticuerpos se retiran: después de la sesión (ver Fármacos)."});return o},
@@ -163,7 +167,7 @@ const PLX_SIM={id:"plx_sim",titulo:"Sesión de recambio plasmático",
   '<b>Qp</b>: centrífuga ≈ Qb·(1 − Hto)·0.8; membrana = Qb·(1 − Hto)·FF. <b>Tiempo</b> = volumen / Qp.<br>'+
   '<b>Citrato</b>: ACD-A 113 mmol/L (21.3 mg/mL); PFC ≈ 15–20 mmol/L; mg/kg/min = mmol × 189 / peso / min. <b>Fibrinógeno</b>: F<sub>post</sub> = F<sub>rep</sub> + (F<sub>0</sub> − F<sub>rep</sub>)·e<sup>−n</sup>.<br>'+
   '<b>Rebote</b> (sin síntesis) = 1 − f·(1 − e<sup>−n</sup>), f = fracción intravascular.<br><small>Citrato, fibrinógeno y rebote: modelos didácticos.</small>',
- ref:"ASFA 9.ª ed., J Clin Apher 2023;38:77 · Cervantes, AJKD 2023;81:475 · Kaplan, J Clin Apher 1990 · Nadler, Surgery 1962;51:224"};
+ ref:"ASFA 9.ª ed., J Clin Apher 2023;38:77 · Cervantes, AJKD 2023;81:475 · Kaplan, ASAIO Trans 1990;36:M597 · Nadler, Surgery 1962;51:224 · Zhao, J Clin Apher 2019;34:656 (calcio)"};
 
 /* ---------- 2. CINÉTICA: anticuerpos, rebote y número de sesiones ---------- */
 function plxCinetica(v){
@@ -206,13 +210,13 @@ const PLX_FARM={id:"plx_farm",titulo:"Fármacos alrededor de la TPE",
   if(f==="rtx")o.push({lab:"Rituximab",val:h<24?"se perdería buena parte":h<48?"aceptable":"bien",nivel:h<24?"bad":h<48?"warn":"ok",nota:"Dalo al terminar la sesión y deja al menos 24 h, idealmente 48–72 h, antes de la siguiente TPE."});
   if(f==="ivig")o.push({lab:"IVIG",val:"al final de la serie",nivel:h<24?"warn":"ok",nota:"La TPE la retira. En rechazo humoral: 100 mg/kg tras cada sesión; la dosis alta, al terminar la serie."});
   if(f==="ecu")o.push({lab:"Eculizumab suplementario",val:(u>=600?600:300)+" mg",nivel:"warn",nota:"Dentro de los 60 min después de cada TPE (300 mg si la última dosis fue 300; 600 mg si fue ≥ 600). Vacuna meningococo."});
-  if(f==="rav"){const s=u>=3600?1800:u>=3000?1500:u>=2400?1200:null;o.push({lab:"Ravulizumab suplementario",val:s?s+" mg":"según ficha técnica",nivel:"warn",nota:"Dentro de las 4 h tras cada TPE: 1200 mg si la última fue 2400; 1500 si 3000; 1800 si 3600."})}
+  if(f==="rav"){const s=u>=3300?1800:u>=2700?1500:u>=2400?1200:null;o.push({lab:"Ravulizumab suplementario",val:s?s+" mg":"según ficha técnica",nivel:"warn",nota:"Dentro de las 4 h tras cada TPE según la última dosis: 2400 → 1200 mg; 2700 o 3000 → 1500; 3300 o 3600 → 1800."})}
   if(f==="cap")o.push({lab:"Caplacizumab",val:"10–11 mg IV antes de la 1.ª TPE",nivel:"ok",nota:"Después, 10–11 mg SC diario tras cada sesión y 30 días después de la última; prolonga según ADAMTS13."});
   if(f==="atg")o.push({lab:"Globulina antitimocito",val:"después de la sesión",nivel:"ok",nota:"Es IgG policlonal: la TPE la retira. Dala al terminar y vigila linfocitos CD3."});
   if(f==="cfm")o.push({lab:"Ciclofosfamida",val:"poco afectada",nivel:"ok",nota:"Vd mayor y poca unión a proteínas: remoción menor. Aun así, se acostumbra darla después de la sesión."});
   o.push({lab:"Regla general",val:"Vd < 0.2 L/kg + unión > 80 %",nivel:"ok",nota:"Esos se retiran. Si la TPE coincide con una dosis, dala al terminar."});
   o.push({lab:"Dosis de anticuerpos en plasma",val:tN(100*(1-Math.exp(-1)),0)+" % por 1 VP",nivel:"warn",nota:"Un anticuerpo recién infundido está casi todo intravascular: una sesión de 1 VP retira ≈ 63 %."});return o},
- formula:'Remoción ≈ 1 − e<sup>−n</sup> de la fracción intravascular. Eculizumab y ravulizumab: dosis suplementarias de su ficha técnica. Caplacizumab: HERCULES (10 mg UE; 11 mg EUA).',
+ formula:'Remoción ≈ 1 − e<sup>−n</sup> de la fracción intravascular. Eculizumab (ficha UE/EUA): 300 mg si la última fue 300; 600 mg si fue ≥ 600, en los 60 min tras la TPE. Ravulizumab: según la última dosis, en las 4 h tras la TPE. Caplacizumab: HERCULES (10 mg UE; 11 mg EUA).',
  ref:"Cervantes, AJKD 2023;81:475 · HERCULES, NEJM 2019;380:335 · Fichas técnicas de eculizumab y ravulizumab · ISTH PTT 2020"};
 
 /* ---------- 4. CITRATO Y CALCIO (unidades de México: mg/dL; gasometría en mmol/L) ---------- */
@@ -239,13 +243,13 @@ const PLX_ASFA=[
  ["Anti-MBG (Goodpasture)","Hemorragia alveolar","TPE","I","1C","Diaria 1–1.5 VP; 10–20 sesiones o hasta anti-MBG negativo. PFC si hay HAD."],
  ["Anti-MBG (Goodpasture)","Sin diálisis","TPE","I","1B","Con CFM y glucocorticoides (KDIGO 2021)."],
  ["Anti-MBG (Goodpasture)","En diálisis, sin HAD","TPE","III","2B","100 % de semilunas y diálisis: poca recuperación renal."],
- ["Vasculitis ANCA (MPA/GPA/limitada al riñón)","Cr ≥ 5.7 mg/dL o diálisis","TPE","II","1B*","Ficha interina 2020 tras PEXIVAS. KDIGO 2024: considerar si Cr > 5.7."],
- ["Vasculitis ANCA (MPA/GPA/limitada al riñón)","Hemorragia alveolar","TPE","III","2C*","Bajó de I en 2023. KDIGO 2024: considerar si hay hipoxemia."],
+ ["Vasculitis ANCA (MPA/GPA/limitada al riñón)","Cr ≥ 5.7 mg/dL o diálisis","TPE","II","1B","Ficha interina 2020 (bajó de I 1A tras PEXIVAS). KDIGO 2024: considerar si Cr > 5.7. La 10.ª ed. cambió la ficha ANCA: verifica."],
+ ["Vasculitis ANCA (MPA/GPA/limitada al riñón)","Hemorragia alveolar","TPE","III","2C*","Interina 2020: aún I (1C); bajó en 2023. Sanna 2026: sin menos mortalidad en HAD grave. KDIGO 2024: considerar si hay hipoxemia."],
  ["PTT inmune","ADAMTS13 < 10 %","TPE","I","1A","Diaria con PFC + esteroides + caplacizumab ± rituximab."],
  ["MAT por complemento (SHU atípico)","Autoanticuerpos anti-factor H","TPE","I","2C","Con inmunosupresión; anti-C5 según caso."],
  ["MAT por complemento (SHU atípico)","Variantes genéticas del complemento","TPE","III","2C","Puente hasta eculizumab o ravulizumab."],
  ["SHU por E. coli productora de Shiga","Grave (neurológico)","TPE","III","2C","No de rutina."],
- ["MAT por fármacos","Ticlopidina","TPE","I","2B","Clopidogrel: III; gemcitabina y quinina: IV."],
+ ["MAT por fármacos","Ticlopidina","TPE","I","2B*","Clopidogrel: III; gemcitabina y quinina: IV (por confirmar)."],
  ["MAT asociada a trasplante de células hematopoyéticas","—","TPE","III","2C","Considera anti-C5."],
  ["Hiperviscosidad por gammapatía","Sintomática","TPE","I","1B","1–3 sesiones de 1–1.5 VP; no transfundir antes."],
  ["Hiperviscosidad por gammapatía","Profilaxis antes de rituximab (IgM alta)","TPE","I","1C","Evita el brote de IgM."],
@@ -264,23 +268,24 @@ const PLX_ASFA=[
  ["Polineuropatía desmielinizante inflamatoria crónica","—","TPE","I","1B","Mantenimiento según respuesta."],
  ["Miastenia gravis","Aguda / corto plazo","TPE","I","1B","Crisis o antes de timectomía; largo plazo: II (1B)."],
  ["Lambert-Eaton","—","TPE","II","2C",""],
- ["Neuromielitis óptica (NMOSD)","Brote agudo","TPE","II","1B","La 10.ª ed. (2026) la sube a I: verifica."],
+ ["Neuromielitis óptica (NMOSD)","Brote agudo","TPE","II","1B","9.ª ed. La 10.ª ed. (2026) cambió esta ficha; sentido no confirmado: verifica."],
  ["Esclerosis múltiple","Brote agudo sin respuesta a esteroides","TPE","II","1B",""],
  ["Encefalitis anti-receptor NMDA","—","TPE","I","1C",""],
- ["Falla hepática aguda","—","TPE de alto volumen","I","1A","8–12 L o 15 % del peso ideal por sesión."],
+ ["Falla hepática aguda","—","TPE de alto volumen","II","—*","10.ª ed. 2026: bajó de I (1A). 8–12 L o 15 % del peso ideal por sesión."],
+ ["Falla hepática aguda","—","TPE de volumen estándar","II","—*","10.ª ed. 2026: subió de III. Puente a trasplante."],
  ["Enfermedad de Wilson","Fulminante","TPE","I","1C","Puente a trasplante."],
  ["Pancreatitis por hipertrigliceridemia","Grave","TPE","III","1C",""],
  ["Tormenta tiroidea","—","TPE","II","2C","Si falla el tratamiento médico."],
  ["Intoxicación por Amanita","—","TPE","II","2C",""],
  ["Anemia hemolítica por crioaglutininas","Grave","TPE","II","2C","Mantén al paciente tibio."],
- ["Sepsis con falla orgánica múltiple","—","TPE","III","—","Sin beneficio demostrado; grado: verifica."],
+ ["Sepsis con falla orgánica múltiple","—","TPE","III","2A*","9.ª ed. La 10.ª ed. separó subgrupos de sepsis: verifica. Sin beneficio demostrado en ECA."],
  ["Hipercolesterolemia familiar homocigota","—","Aféresis de LDL","I","1A","No es TPE: columna selectiva."]];
 const PLX_CATTX={I:"1.ª línea",II:"2.ª línea",III:"individualizar",IV:"ineficaz o dañino"};
 function plxTabla(back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="📋 Indicaciones ASFA";OVER=drawTitle;let q="",cat="";
- pn.innerHTML='<div class="who" data-mj>📋 INDICACIONES ASFA</div><div class="box small">Categoría I: primera línea · II: segunda línea · III: individualizar · IV: ineficaz o dañino. Grado 1–2 (fuerza) y A–C (calidad). ASFA 9.ª ed. 2023; la 10.ª ed. (sep 2026) cambió 9 categorías.</div>'+
+ pn.innerHTML='<div class="who" data-mj>📋 INDICACIONES ASFA</div><div class="box small">Categoría I: primera línea · II: segunda línea · III: individualizar · IV: ineficaz o dañino. Grado 1–2 (fuerza) y A–C (calidad). Base: ASFA 9.ª ed. 2023. ⚠ La 10.ª ed. (sep 2026) cambió 9 categorías; las filas marcadas 10.ª ya lo reflejan, el resto: verifica.</div>'+
   '<input class="tin" type="search" id="plq" placeholder="Busca: anti-MBG, PTT, rechazo…" autocomplete="off">'+
   '<div class="row">'+["","I","II","III"].map(c=>'<button class="btn alt" data-cat="'+c+'">'+(c||"Todas")+'</button>').join("")+'</div><div id="tres"></div>'+
-  '<div class="small">📖 Connelly-Smith, J Clin Apher 2023;38:77 · Balogun, J Clin Apher 2020;35:493 · Zantek, J Clin Apher 2026;41 Suppl 2:e70141 · * grado por confirmar en la ficha.</div><div class="row"><button class="btn alt" id="tcb">ATRÁS</button></div>';
+  '<div class="small">📖 Connelly-Smith, J Clin Apher 2023;38:77 · Balogun, J Clin Apher 2020;35:493 · Zantek, J Clin Apher 2026;41 Suppl 2:e70141 · Cai, Zhongguo Shuxue Zazhi 2026 (cambios de la 10.ª) · * por confirmar en la ficha original.</div><div class="row"><button class="btn alt" id="tcb">ATRÁS</button></div>';
  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const pinta=()=>{const Q=norm(q),L=PLX_ASFA.filter(r=>(!cat||r[3]===cat)&&(!Q||norm(r.join(" ")).includes(Q)));
   $("#tres").innerHTML=(L.length?L:[]).map(r=>'<div class="tres '+(r[3]==="I"?"ok":r[3]==="II"?"warn":"bad")+'"><span><b>'+esc(r[0])+'</b> · '+esc(r[1])+'</span><b>Cat. '+r[3]+' · '+esc(r[4])+'</b><div class="small">'+esc(r[2])+' · '+esc(PLX_CATTX[r[3]])+(r[5]?' · '+esc(r[5]):'')+'</div></div>').join("")||'<div class="tres warn"><span>Sin coincidencias en 0 filas</span><b>prueba otra palabra</b></div>'};
@@ -301,6 +306,18 @@ const PLX_LT=[
   dib:plxLista("COMPLICACIONES",TPAL.bad,["hipocalcemia (citrato)","hipotensión · vasovagal","PFC: alergia, TRALI","coagulopatía · infección"])},
  {t:"<b>IECA</b>: la albúmina (activador de precalicreína) y algunas membranas o columnas liberan bradicinina; el IECA impide degradarla: rubor, hipotensión. Suspende el IECA 24–48 h antes.",
   dib:plxLista("IECA Y BRADICININA",TPAL.naranja,["albúmina, columnas","bradicinina ↑","IECA: no se degrada","suspende 24–48 h antes"])}];
+/* Hoja de guardia: antes, durante y después de la sesión */
+const PLX_GUARDIA=[
+ {t:"<b>Antes de conectar</b>: indicación y categoría ASFA, consentimiento, acceso, Hb, plaquetas, fibrinógeno, Ca iónico, K y Mg. Suspende el IECA 24–48 h. Anticuerpos y fármacos: al terminar.",
+  dib:plxLista("ANTES",TPAL.azul,["indicación · consentimiento","Hb, plaq., fibrinógeno, Ca","IECA fuera 24–48 h","fármacos: después"])},
+ {t:"<b>Reposición</b>: albúmina 5 % de base. PFC si es el tratamiento (PTT, SHUa como puente) o al final si hay HAD, biopsia o cirugía < 72 h o fibrinógeno < 100 mg/dL.",
+  dib:plxLista("¿CON QUÉ REPONGO?",PLX_C.pfc,["albúmina 5 %: base","PTT / SHUa: PFC","HAD, biopsia: PFC al final","fibrinógeno < 100: PFC"])},
+ {t:"<b>Durante</b>: TA y FC cada 15 min; Ca iónico cada 30–60 min. Hipotensión: pausa, volumen y busca la causa: vasovagal, IECA, sangrado, anafilaxia o TRALI.",
+  dib:plxLista("DURANTE",TPAL.warn,["TA y FC c/15 min","Ca iónico c/30–60 min","parestesias: citrato","hipotensión: pausa"])},
+ {t:"<b>Reacción grave</b> (estridor, hipotensión, urticaria extensa): detén la bomba, adrenalina IM 0.5 mg, O₂ y cristaloide. Urticaria aislada: pausa y antihistamínico.",
+  dib:plxLista("REACCIÓN",TPAL.bad,["detén la bomba","adrenalina IM 0.5 mg","O₂ · cristaloide","urticaria sola: pausa"])},
+ {t:"<b>Después</b>: fibrinógeno antes de la siguiente sesión; si < 100 mg/dL, espacia o usa PFC parcial. Anota volumen, reposición, eventos y el blanco (anticuerpo, plaquetas).",
+  dib:plxLista("DESPUÉS",TPAL.ok,["fibrinógeno pre-sesión","< 100: espacia o PFC","anota eventos","mide el blanco"])}];
 
 /* ---------- 7. CASOS ---------- */
 function plxMon(st){const r=[];
@@ -395,7 +412,7 @@ const PLX_CASOS=[
  fin:st=>"IgM "+st.ac+" % del basal. Hiperviscosidad: TPE primero, no transfundir antes, y tratar el clon.",
  ref:"ASFA 9.ª ed. 2023 (hiperviscosidad I 1B; profilaxis antes de rituximab I 1C) · Cervantes, AJKD 2023"},
 {id:"plx_c6",titulo:"Rechazo humoral agudo del injerto",
- intro:'Receptor de trasplante renal de donante vivo, 4 meses. Cr 1.2 → 2.5 mg/dL. DSA clase II MFI 11 000, biopsia con glomerulitis y capilaritis, C4d+.',
+ intro:'Receptora de trasplante renal de donante vivo, 4 meses. Cr 1.2 → 2.5 mg/dL. DSA clase II MFI 11 000, biopsia con glomerulitis y capilaritis, C4d+.',
  st:plxSt({tas:138,fib:330,cr:2.5,ac:100,acl:"DSA",sx:"Cr en ascenso"}),monitor:plxMon,canvas:plxCv,
  nodos:{n1:{t:"Banff 2022: rechazo humoral activo. ¿Qué indicas?",
   op:[{t:"Solo subir el tacrolimus y repetir la biopsia en un mes",pts:0,sig:"n2",ef:st=>{st.cr=3.3;st.ac=110;st.sx="Cr sigue subiendo"},fb:"El rechazo humoral activo necesita retirar anticuerpos y frenar su producción."},
@@ -446,6 +463,23 @@ const PLX_CASOS=[
    {t:"No: soporte, capacidad vital y rehabilitación",pts:2,sig:"fin",ef:st=>{st.sx="recupera en semanas"},fb:"Correcto. La combinación secuencial no mostró beneficio; la recuperación puede tardar."}]}},
  fin:st=>"Guillain-Barré: TPE o IVIG, no ambas en serie. Inicia dentro de 2–4 semanas del inicio.",
  ref:"ASFA 9.ª ed. 2023 (GBS I 1A) · Walgaard, Lancet Neurol 2021;20:275 (SID-GBS)"},
+{id:"plx_c11",titulo:"Reacción al plasma durante la TPE",
+ intro:'Mujer de 41 años con PTT inmune, 3.ª TPE con PFC por centrífuga. A los 25 min: urticaria y prurito; TA 124/78, SpO₂ 97 %, sin estridor.',
+ st:plxSt({tas:124,spo2:97,cai:1.05,plt:64,rep:"pfc",sx:"urticaria, prurito"}),monitor:plxMon,canvas:plxCv,
+ nodos:{n1:{t:"¿Qué haces?",
+  op:[{t:"Pausar, antihistamínico IV y reanudar lento si cede",pts:2,sig:"n2",ef:st=>{st.sx="urticaria cede"},fb:"Correcto. La urticaria aislada es la reacción más común al PFC: pausa, antihistamínico y reanuda si se resuelve."},
+   {t:"Suspender la serie y reponer con albúmina desde hoy",pts:0,sig:"n2",ef:st=>{st.rep="alb";st.plt=48;st.sx="urticaria cede"},fb:"En PTT el plasma es el tratamiento: la albúmina no aporta ADAMTS13. Una urticaria leve no obliga a suspender."},
+   {t:"Seguir al mismo flujo; la urticaria sola no importa",pts:0,sig:"n2",ef:st=>{st.tas=104;st.sx="angioedema labial"},fb:"Sin pausa ni tratamiento la reacción puede progresar. Pausa y trata antes de seguir."}]},
+  n2:{t:"A los 10 min de reanudar: estridor, SpO₂ 84 %, TA 82/50. ¿Qué haces?",pre:st=>{st.spo2=84;st.tas=82;st.sx="estridor, hipotensión"},
+  op:[{t:"Antihistamínico y esteroide IV, y seguir con el PFC lento",pts:0,sig:"n3",ef:st=>{st.tas=70;st.spo2=80;st.sx="choque"},fb:"En anafilaxia la adrenalina es el primer fármaco; antihistamínico y esteroide no revierten el choque ni el edema laríngeo."},
+   {t:"Detener la bomba, adrenalina IM 0.5 mg, O₂ y volumen",pts:2,sig:"n3",ef:st=>{st.tas=112;st.spo2=95;st.sx="estable"},fb:"Correcto. Anafilaxia: detén la infusión, adrenalina IM 0.5 mg (repite en 5–15 min si hace falta), oxígeno y cristaloide."},
+   {t:"Gluconato de calcio IV: es toxicidad por citrato",pts:0,sig:"n3",ef:st=>{st.cai=1.15;st.tas=76;st.sx="estridor persiste"},fb:"El citrato da parestesias y calambres, no estridor ni urticaria. Esto es anafilaxia: adrenalina."}]},
+  n3:{t:"Ya estable. Mañana necesita otra TPE por la PTT. ¿Cómo sigues?",
+  op:[{t:"Seguir con el mismo PFC: no suele repetirse",pts:0,sig:"fin",ef:st=>{st.tas=88;st.sx="nueva reacción"},fb:"Puede repetirse con el siguiente lote. Premedica, cambia el tipo de plasma y ten adrenalina a la mano."},
+   {t:"Premedicar, plasma S/D si lo hay y medir IgA",pts:2,sig:"fin",ef:st=>{st.plt=120;st.sx="sesión sin reacción"},fb:"Correcto. El plasma tratado con solvente/detergente da menos reacciones. Si hay déficit de IgA con anti-IgA, pide plasma sin IgA."},
+   {t:"Solo caplacizumab e inmunosupresión, sin plasma",pts:1,sig:"fin",ef:st=>{st.plt=95;st.sx="mejoría lenta"},fb:"Hay series sin TPE en centros expertos, pero la evidencia es limitada: el estándar sigue siendo el plasma."}]}},
+ fin:st=>"TA "+st.tas+" mmHg. Urticaria: pausa y antihistamínico. Anafilaxia: adrenalina IM. En PTT el plasma sigue siendo el tratamiento.",
+ ref:"Cervantes, AJKD 2023;81:475 · WAO anafilaxia, World Allergy Organ J 2020;13:100472 · ISTH PTT, J Thromb Haemost 2020;18:2496"},
 {id:"plx_c10",titulo:"Hipocalcemia sintomática durante la sesión",
  intro:'Mujer de 52 años, 50 kg, en TPE por centrífuga con ACD-A y PFC (PTT). A los 40 min: parestesias peribucales, calambres; Ca iónico 0.82 mmol/L.',
  st:plxSt({tas:108,cai:.82,fib:280,plt:60,rep:"pfc",sx:"parestesias, calambres"}),monitor:plxMon,canvas:plxCv,
@@ -498,7 +532,7 @@ const PLX_L3=[
    tBox(x,10+p,34,5,5,PLX_C.acd);tBox(x,10+((p+(cerca?4:20))%140),cerca?34:52,4,4,"#ffffff")}tTxt(x,"citrato",10,22,PLX_C.acd,7);tTxt(x,"Ca²⁺ libre",10,62,"#ffffff",7);tTxt(x,"quelado = no coagula",70,72,TPAL.ok,7)}},
  {t:"El hígado convierte cada citrato en bicarbonato. Con <b>falla hepática</b> o muchas sesiones con PFC, el citrato se acumula: hipocalcemia y alcalosis metabólica.",
   dib:plxLista("HÍGADO Y CITRATO",PLX_C.acd,["citrato → HCO₃⁻ (hígado)","↑ PFC = ↑ citrato","falla hepática: acumula","alcalosis · ↓ K · ↓ Mg"])},
- {t:"Prevención: gluconato de calcio en infusión (≈ 1 g por litro de reposición, más con PFC), flujo moderado y Ca iónico seriado. Síntomas: baja el flujo y da 1–2 g IV.",
+ {t:"Prevención: gluconato de calcio en infusión (≈ 1 g por litro de albúmina o 1–1.6 g/h; más con PFC), flujo moderado y Ca iónico seriado. Síntomas: baja el flujo y da 1–2 g IV.",
   dib:(x,f)=>{tTxt(x,"Ca IÓNICO EN LA SESIÓN",4,3,TPAL.txt,8);tBox(x,10,14,140,64,"#0e1c2c","#2b4a6b");tBox(x,10,14+64*(1-.9/1.3),140,1,TPAL.bad);tTxt(x,"0.9",12,14+64*(1-.9/1.3)+2,TPAL.bad,7);
    const k=Math.min(1,f/50);plxCurva(x,12,78,136*k,64,u=>(1.15-.38*(1-Math.exp(-4*u*k)))/1.3,TPAL.warn);plxCurva(x,12,78,136*k,64,u=>(1.15-.1*(1-Math.exp(-4*u*k)))/1.3,TPAL.ok);
    tTxt(x,"sin calcio",100,52,TPAL.warn,7);tTxt(x,"con infusión",96,22,TPAL.ok,7)}}];
@@ -525,13 +559,14 @@ taller({id:"plex",icon:"🧫",titulo:"Recambio plasmático (PLEX/TPE)",
  desc:"Calculadora de sesión con equipo animado, cinética y rebote, citrato y calcio, fármacos, indicaciones ASFA, casos y láminas.",grupo:"2 · Terapias extracorpóreas",orden:60,
  abrir:back=>tMenu("🧫 RECAMBIO PLASMÁTICO",
   'Para prescribir en la guardia y estudiar. <b>1 VP retira ≈ 63 %</b>; albúmina 5 % de base; <b>PFC</b> en PTT, SHU atípico y riesgo de sangrado. Pantallas estilo equipo de aféresis, sin marcas.',
-  [{icon:"🖥️",t:"Sesión de TPE (simulador)",d:"VP (Kaplan/Nadler), volumen, tiempo, reposición, citrato, fibrinógeno y rebote.",fn:b=>tCalc(PLX_SIM,b)},
+  [{icon:"🚨",t:"Hoja de guardia",d:"Antes, reposición, durante, reacción grave y después: en 5 láminas.",fn:b=>tLamina("Hoja de guardia de TPE",PLX_GUARDIA,b)},
+   {icon:"🖥️",t:"Sesión de TPE (simulador)",d:"VP (Kaplan/Nadler), volumen, tiempo, reposición, citrato, fibrinógeno y rebote.",fn:b=>tCalc(PLX_SIM,b)},
    {icon:"📉",t:"Cinética y número de sesiones",d:"IgG vs IgM, rebote a 48 h, síntesis e inmunosupresión.",fn:b=>tCalc(PLX_CIN,b)},
    {icon:"🧂",t:"Citrato y calcio",d:"Ca corregido (mg/dL), iónico (mmol/L) y dilución del gluconato.",fn:b=>tCalc(PLX_CA,b)},
    {icon:"💊",t:"Fármacos y TPE",d:"Rituximab, IVIG, eculizumab, ravulizumab, caplacizumab.",fn:b=>tCalc(PLX_FARM,b)},
    {icon:"📋",t:"Indicaciones ASFA",d:"Busca por enfermedad: categoría, grado y esquema.",fn:b=>plxTabla(b)},
    {icon:"🔧",t:"Técnica, accesos y complicaciones",d:"Centrífuga vs membrana, catéter, anticoagulación, IECA.",fn:b=>tLamina("Técnica y complicaciones",PLX_LT,b)},
-   {icon:"🩺",t:"Casos",d:"10 casos: anti-MBG, ANCA, PTT, SHUa, Waldenström, rechazo, GEFS, crio, GBS, hipocalcemia.",fn:b=>tCasos("Casos de recambio plasmático",PLX_CASOS,b)},
+   {icon:"🩺",t:"Casos",d:"11 casos: anti-MBG, ANCA, PTT, SHUa, Waldenström, rechazo, GEFS, crio, GBS, citrato y reacción al PFC.",fn:b=>tCasos("Casos de recambio plasmático",PLX_CASOS,b)},
    {icon:"📖",t:"Láminas",d:"Centrífuga vs membrana, cinética y rebote, citrato y calcio, cuándo usar plasma, fármacos.",fn:b=>tMenu("📖 Láminas de TPE","",
     [{icon:"🌀",t:"Centrífuga vs membrana",fn:c=>tLamina("Centrífuga vs membrana",PLX_L1,c)},
      {icon:"📉",t:"Cinética de remoción y rebote",fn:c=>tLamina("Remoción y rebote",PLX_L2,c)},
