@@ -763,7 +763,7 @@ const TOX_L2=[
 const TOX_L3=[
  {t:"El tóxico vive en dos lugares: la sangre (que sí puedes limpiar) y el tejido (que no). La diálisis vacía el compartimento central muy rápido.",
   dib:(x,f)=>{pFondo(x);pTit(x,"DOS COMPARTIMENTOS");const k=(f%80)/80;
-   toxTinaco(x,14,20,34,50,.9-.75*k,"#2f7de1","SANGRE");toxTinaco(x,104,14,46,56,.92-.1*k,"#6a3a8a","TEJIDO");
+   toxTinaco(x,14,20,34,50,.9-.75*k,"#2f7de1","");pTxt(x,"SANGRE",31,13,TPAL.txt,5,{al:"c"});toxTinaco(x,104,14,46,56,.92-.1*k,"#6a3a8a","TEJIDO");
    pFlecha(x,100,44,54,44,"#c8a0f0");pTxt(x,"sale lento",77,34,"#c8a0f0",5,{al:"c"});pPanel(x,16,74,30,8,"#d9dee4");pTxt(x,"filtro",31,74,PXO,5,{al:"c",ol:false});
    for(let i=0;i<2;i++){const p=((f*2+i*10)%20)/20;toxDroga(x,31,70+p*4)}pRot(x,"el filtro solo vacía la sangre")}},
  {t:"Al terminar la sesión el tejido sigue soltando tóxico y el nivel <b>rebota</b>. Por eso litio, metformina, carbamazepina y talio se miden otra vez horas después.",

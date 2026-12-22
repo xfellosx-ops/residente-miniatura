@@ -95,7 +95,7 @@ function sonda(x,pr,t){const a=pr.a*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),X=
 function brazo(x,pr,org,t){R(x,0,0,63,96,"#0b1220");
  x.fillStyle="#e8b896";x.beginPath();x.moveTo(0,30);x.lineTo(46,34);x.lineTo(62,30);x.lineTo(62,58);x.lineTo(46,56);x.lineTo(0,62);x.closePath();x.fill();
  ln(x,[[2,52],[40,49],[52,46]],"#c0392b",2);ln(x,[[2,40],[30,40],[44,44],[52,46]],"#2f7de1",3.5);
- el(x,52,46,2,2,"#f5d33a");tx(x,"anastomosis",30,60,"#f5d33a",5);tx(x,"vena arterializada",2,24,"#8cc4ea",5);tx(x,"arteria radial",2,66,"#ff9d9d",5);
+ el(x,52,46,2,2,"#f5d33a");tx(x,"anastomosis",8,60,"#f5d33a",5);tx(x,"vena",2,17,"#8cc4ea",5);tx(x,"arterializada",2,23,"#8cc4ea",5);tx(x,"arteria radial",2,52,"#ff9d9d",5);
  if(pr)sonda(x,pr,t)}
 function cuello(x,pr,org,t){R(x,0,0,63,96,"#0b1220");el(x,31,16,13,14,"#e8b896");R(x,20,26,22,50,"#e8b896");
  x.fillStyle="#e8b896";x.beginPath();x.moveTo(2,76);x.lineTo(60,76);x.lineTo(62,96);x.lineTo(0,96);x.closePath();x.fill();

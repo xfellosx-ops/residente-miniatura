@@ -519,7 +519,7 @@ const TABLAS=[
   pTxt(x,"osteoclasto frenado",24,20,TPAL.dim,5);
   for(let i=0;i<4;i++){const Y=44+((f+i*7)%26);x.fillStyle=i<=t?TPAL.bad:TPAL.dim;x.fillRect(30+i*28,Y,3,3)}
   pTxt(x,"Ca serico",6,74,TPAL.txt,6);barra(x,56,74,96,3-t*0.6,3,t>=2?TPAL.bad:TPAL.ok);
-  pTxt(x,t>=2?"hipocalcemia: mas riesgo en G4-G5D":"repone Ca y vit D antes y vigila 7-14 dias",6,86,t>=2?TPAL.bad:TPAL.ok,5)}},
+  pTxt(x,t>=2?"hipocalcemia: más riesgo en G4-G5D":"repone Ca y vit D; vigila 7–14 días",6,86,t>=2?TPAL.bad:TPAL.ok,5)}},
 
 {titulo:"Fármacos: presentaciones en México",
  intro:'Lo que de verdad vas a encontrar en la unidad y en la receta.',
@@ -1097,7 +1097,7 @@ const LAM_EPO={t:"Eritropoyesis: EPO y HIF",pasos:[
   dib:(x,f)=>{pFondo(x);ttl(x,"LA VÍA DEL HIF");pR(x,79,11,2,75,"#2a3a5a");
    pTxt(x,"O2 normal",40,13,TPAL.txt,8,{al:"c"});phd(x,18,34,true);pAct(x,"ion","",18,24);pAct(x,"hif","",40,34,2);pA(x,26,34,32,34,TPAL.ok);
    pPanel(x,54,52,20,18,"#5a5a6a");pR(x,57,49,14,3,"#7a7a8a");for(let i=0;i<3;i++)pR(x,58+i*4,56,2,10,"#3a3a4a");pTxt(x,"proteasoma",40,74,TXC2,5,{al:"c"});
-   const p=(f%30)/30;pAct(x,"hif","",44+p*18,42+p*14);pTxt(x,"HIF-α se destruye",40,60,TPAL.dim,5,{al:"r"});
+   const p=(f%30)/30;pAct(x,"hif","",44+p*18,42+p*14);pTxt(x,"HIF-α se destruye",40,81,"#a8c4dc",5,{al:"c"});
    pTxt(x,"hipoxia",120,13,TPAL.amar,8,{al:"c"});phd(x,96,30,false);pL(x,90,24,102,36,TPAL.bad);for(let i=0;i<3;i++)pAct(x,"hif","",112+i*8,30-((f+i*4)%8>4?1:0));
    nucleoP(x,98,44,44,28,true);pAct(x,"arnm","",146,50);pAct(x,"epo","",150,64);pTxt(x,"gen EPO",120,74,TPAL.ok,5,{al:"c"});pRot(x,"los HIF-PHI imitan la hipoxia")}},
  {t:"Los HIF-PHI bloquean esa enzima: suben la EPO endógena, bajan la hepcidina y movilizan hierro. Son orales, pero no son de primera línea.",
