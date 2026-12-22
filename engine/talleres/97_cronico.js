@@ -13,7 +13,14 @@
    · Sprague SM y cols. Tenapanor (OPTIMIZE). Kidney360 2024;5:732-742 (doi 10.34067/KID.0000000000000387).
    · Ikizler TA y cols. KDOQI nutrición en ERC, actualización 2020. Am J Kidney Dis 2020;76(3 Supl 1):S1-S107 (doi 10.1053/j.ajkd.2020.05.006).
    · Fouque D y cols. Nomenclatura del desgaste proteico energético (ISRNM). Kidney Int 2008;73:391-398 (parteaguas).
-   · KDIGO 2024 ERC. Kidney Int 2024;105(4S) (bicarbonato y potasio). Comprehensive Clinical Nephrology, 7.ª ed. */
+   · Sinha S y cols. CALCIPHYX: hexasodio fitato en calcifilaxis. EClinicalMedicine 2024;75:102784 (doi 10.1016/j.eclinm.2024.102784).
+   · Huish S y cols. Calcifilaxis, actualización del grupo ERC-EMO de la ERA. Clin Kidney J 2025;18:sfaf338 (doi 10.1093/ckj/sfaf338).
+   · Depner TA, Daugirdas JT. Ecuaciones de nPCR. J Am Soc Nephrol 1996;7:780-785 (doi 10.1681/ASN.V75780).
+   · KDIGO 2024 ERC. Kidney Int 2024;105(4S) (bicarbonato: punto de práctica 3.10.1, ejemplo <18 mmol/L; potasio).
+     Comprehensive Clinical Nephrology, 7.ª ed.
+   Sin confirmar (revisión de dic 2026, marcado también en el taller): el grado GRADE de la meta de Hb de KDIGO 2026;
+   la tabla de conversión a CERA y la equivalencia didáctica de 50 UI/sem por µg/mes; a qué día de la semana corresponde
+   cada juego de coeficientes de la nPCR; y el registro sanitario de los HIF-PHI en México (COFEPRIS). */
 (()=>{
 const CR={};
 const N=x=>x!=null&&x!==""&&isFinite(x);
@@ -62,6 +69,7 @@ function inicia(V){
  const E={mes:0,hb:+V.hb,fer:+V.fer,tsat:+V.tsat,pth:+V.pth,ca:+V.ca,p:+V.p,fa:+V.fa,vd:+V.vd,alb:+V.alb,bic:+V.bic,k:+V.k,peso:+V.peso,
   hist:[],notas:[],tx:0,dhb:0};
  ["hb","fer","tsat","pth","ca","p","fa","vd","alb","bic","k","peso"].forEach(k=>{if(!N(E[k]))E[k]=0});
+ E.peso0=E.peso;                                             /* peso de partida: sirve para ver si recupera lo perdido */
  E.base=m;E.hist.push(foto(E));return E}
 const foto=E=>({mes:E.mes,hb:E.hb,fer:E.fer,tsat:E.tsat,pth:E.pth,ca:E.ca,p:E.p,fa:E.fa,vd:E.vd,alb:E.alb,bic:E.bic,k:E.k,peso:E.peso});
 
@@ -71,7 +79,8 @@ function frenos(V,E){
  F.hierro=E.tsat<15?0.30:E.tsat<20?0.50:E.tsat<25?0.75:E.tsat<30?0.90:1;
  if(E.fer<100&&E.tsat<25)F.hierro=Math.min(F.hierro,0.35);
  if(E.fer<50)F.hierro=Math.min(F.hierro,0.18);
- F.inflam=V.oculto==="inflam"?0.55:1;
+ /* el HIF-PHI depende menos de la hepcidina: con inflamación rinde algo más que el AEE */
+ F.inflam=V.oculto==="inflam"?(esHif(V.aee)?0.75:0.55):1;
  F.sangra=V.oculto==="sangra"?0.70:1;
  F.alum=V.oculto==="alum"?0.60:1;
  F.aplasia=V.oculto==="aplasia"?0.05:1;
@@ -102,13 +111,18 @@ function unMes(V,E){
  E.fer=cl(E.fer+dstore/8+(V.oculto==="inflam"?25:0),8,2500);
  const infl=V.oculto==="inflam";                             /* con hepcidina alta el depósito no se traduce en TSAT */
  let tsq=12+0.028*E.fer*(infl?0.3:1)+(feIV+absVO+feQuel*8)/45*(infl?0.4:1)-(infl?6:0)-(V.oculto==="sangra"?4:0);
+ if(esHif(V.aee)&&eeq0>0)tsq+=4;                             /* el HIF-PHI baja la hepcidina y moviliza hierro */
  E.tsat=cl(E.tsat+(cl(tsq,4,58)-E.tsat)*0.6,4,60);
  /* --- hemoglobina --- */
  const F2=frenos(V,E),eef=eeq0*F2.total;
  let hbEq=m.hb+4.4*eef/(eef+5200)*(eef>0?1:0);
+ /* la ferropenia no solo frena al AEE: por sí sola baja la Hb por debajo del punto de partida */
+ const defFe=E.tsat<15?1:E.tsat<20?0.6:E.tsat<25?0.3:0;
+ hbEq-=1.2*defFe+(E.fer<30?0.6:E.fer<100?0.3:0);
  if(V.oculto==="sangra")hbEq-=1.3;if(V.oculto==="alum")hbEq-=0.6;if(V.oculto==="inflam")hbEq-=0.7;
  if(V.oculto==="aplasia")hbEq=Math.min(hbEq,6.2);
  if(+V.dm)hbEq-=0.1;
+ if(+V.raasi)hbEq-=0.3;                                      /* IECA/ARA: baja algo la eritropoyesis */
  if(E.bic<20)hbEq-=0.2;
  const dhb=cl((hbEq-E.hb)*0.5,-1.8,1.8);
  E.dhb=r2(dhb);E.hb=cl(E.hb+dhb,4,18);
@@ -120,10 +134,16 @@ function unMes(V,E){
  E.p=cl(E.p+(pEq-E.p)*0.6,1.5,12);
  const chole=cl(+V.chole||0,0,10000);
  E.vd=cl(E.vd+(cl(18+chole/180,10,70)-E.vd)*0.35,4,100);
- let caEq=8.75+vda.ca*vdu+tomas*q.ca-camu*0.55+(E.vd>30?0.15:0)-(E.pth>900?0.25:0)+(E.pth<110?0.2:0);
+ /* con la PTH suprimida el hueso ya no suelta calcio: el calcimimético hipocalcemiza más */
+ const camCa=camu*0.55*(E.pth<2*PTHU?1.6:1);
+ const cab=dial?cl(+V.cabano||2.5,2,4):2.5;                  /* calcio del baño o del líquido de DP (mEq/L) */
+ let caEq=8.75+vda.ca*vdu+tomas*q.ca-camCa+(E.vd>30?0.15:0)-(E.pth>900?0.25:0)+(E.pth<110?0.2:0)+(dial?(cab-2.5)*0.45:0);
  E.ca=cl(E.ca+(caEq-E.ca)*0.6,5.5,14);
- const kr=0.6*(0.07*(E.p-5.0)+0.20*(8.6-E.ca)+0.004*(30-E.vd)+(E.bic<20?0.03:0))-0.20*vda.pth*vdu-0.40*camu;
- E.pth=cl(E.pth*(1+cl(kr,-0.45,0.18)),8,3000);
+ /* la glándula suprimida responde cada vez menos: la caída de la PTH se amortigua, no llega a cero */
+ const sup=cl((E.pth-60)/300,0,1);
+ const kr=0.6*(0.07*(E.p-5.0)+0.20*(8.6-E.ca)+0.004*(30-E.vd)+(E.bic<20?0.03:0))
+  -(0.20*vda.pth*vdu+0.40*camu)*(0.25+0.75*sup);
+ E.pth=cl(E.pth*(1+cl(kr,-0.45,0.18)),15,3000);
  const faEq=E.pth<100?48:70+0.14*Math.max(0,E.pth-250);
  E.fa=cl(E.fa+(cl(faEq,30,600)-E.fa)*0.4,25,900);
  /* --- nutrición y ácido-base --- */
@@ -132,10 +152,12 @@ function unMes(V,E){
  const defe=Math.max(0,(25-kcal)/25);
  let albEq=4.25-1.3*defp-1.0*defe-(V.oculto==="inflam"?0.55:0)-(E.bic<22?0.2:0)-(F2.ktv<1?0.25:0)-(+V.dm?0.1:0);
  E.alb=cl(E.alb+(cl(albEq,2.2,4.6)-E.alb)*0.4,1.8,5);
- E.peso=cl(E.peso-(defe>0?defe*1.4:0)+(defe===0&&E.alb<3.5&&prot>=need?0.2:0),25,200);
+ /* con energía y proteína suficientes el peso perdido se recupera poco a poco, hasta el de partida */
+ const recup=(defe===0&&defp===0&&E.peso<(E.peso0||E.peso))?0.4:(defe===0&&E.alb<3.5&&prot>=need?0.2:0);
+ E.peso=cl(Math.min(E.peso-(defe>0?defe*1.4:0)+recup,recup>0?Math.max(E.peso,E.peso0||E.peso):1e9),25,200);
  const bicEq=m.bic+1.6*cl(+V.bicar||0,0,6)-1.0*Math.max(0,prot-1.0)+(dial?cl(ktv-(mod==="hd"?1.2:1.7),-0.5,0.9)*1.2:0);
  E.bic=cl(E.bic+(cl(bicEq,12,32)-E.bic)*0.6,10,36);
- const kEq=m.k+0.45*((+V.kdieta||1)-1)-(+V.lig?0.7:0)+(E.bic<20?0.25:0)-(dial?cl(ktv-(mod==="hd"?1.2:1.7),-0.5,0.9)*0.4:0)+(+V.dm?0.15:0);
+ const kEq=m.k+0.45*((+V.kdieta||1)-1)-(+V.lig?0.7:0)+(E.bic<20?0.25:0)-(dial?cl(ktv-(mod==="hd"?1.2:1.7),-0.5,0.9)*0.4:0)+(+V.dm?0.15:0)+(+V.raasi?0.35:0);
  E.k=cl(E.k+(cl(kEq,3,7.5)-E.k)*0.65,2.8,8);
  E.mes++;E.hist.push(foto(E));if(E.hist.length>40)E.hist.shift();
  return E}
@@ -195,7 +217,9 @@ function consejos(V,E){
  if(E.hb>11.5)add("bad","<b>Hb >11.5 g/dL.</b> KDIGO 2026: no rebases 11.5 con AEE. Baja 25 % o espacia la dosis.");
  if(E.dhb>1)add("bad","<b>Sube más de 1 g/dL al mes.</b> Reduce la dosis 25 %: subir rápido se asoció a EVC y pérdida del acceso.");
  if(E.hb<9&&V.aee==="no")add("warn","<b>Anemia sin tratar.</b> Antes del AEE: corrige hierro, B12/folato, revisa sangrado y pérdidas.");
- if(eeq>=9000&&E.hb<10){
+ if(E.tx>=1)add("warn","<b>Transfusión:</b> sensibiliza (anti-HLA) y aporta ≈200 mg de hierro por unidad. Justifícala por síntomas, no por una cifra.");
+ if(eeq/Math.max(30,E.peso||70)>300)add("warn","<b>Dosis de AEE muy alta</b> ("+r0(eeq/Math.max(30,E.peso||70))+" UI/kg/semana; inicio habitual 80–120). Busca la causa antes de subir más.");
+ if((eeq>=9000||eeq/Math.max(30,E.peso||70)>200)&&E.hb<10){
   const c=[];if(F.hierro<0.9)c.push("hierro funcional bajo (TSAT "+r0(E.tsat)+" %)");if(F.inflam<1)c.push("inflamación o infección");
   if(F.pth<1)c.push("hiperparatiroidismo (PTH "+r0(E.pth)+")");if(F.ktv<1)c.push("dosis de diálisis baja");
   if(F.alum<1)c.push("aluminio");if(F.aplasia<1)c.push("aplasia pura de serie roja");if(F.sangra<1)c.push("sangrado oculto");
@@ -203,14 +227,17 @@ function consejos(V,E){
  if(V.oculto==="aplasia"&&eeq>0)add("bad","<b>Aplasia pura:</b> reticulocitos casi en cero. Suspende todo AEE, no cambies de AEE, mide anticuerpos anti-EPO.");
  if(E.fer>700||E.tsat>=40)add("warn","<b>Suspende el hierro de rutina</b> (ferritina >700 ng/mL o TSAT ≥40 %), como en PIVOTAL.");
  else if(E.fer>500&&E.tsat<20)add("warn","<b>Ferritina alta con TSAT baja:</b> hierro secuestrado por inflamación. Busca el foco; más hierro IV rinde poco.");
- else if(E.tsat<20||E.fer<(m.dial?200:100))add("warn","<b>Falta hierro.</b> "+(m.dial?"En HD prefiere hierro IV; VO casi no se absorbe.":"Prueba VO y pasa a IV si no responde o no lo tolera."));
+ else if(E.tsat<20||E.fer<(m.dial?200:100))add("warn","<b>Falta hierro.</b> "+(m.dial?"En HD prefiere hierro IV; VO casi no se absorbe (KDIGO 2026, 2D).":"Prueba VO y pasa a IV si no responde o no lo tolera."));
+ if(E.tsat<15&&E.fer<100&&+V.feiv<=400&&m.dial)add("warn","<b>Ferropenia franca:</b> el mantenimiento solo no alcanza. Calcula el déficit (Ganzoni) y repón en carga antes de pasar a 400 mg/mes.");
  if(m.dial&&V.mod==="hd"&&+V.feiv===0&&eeq>0)add("warn","Sin hierro IV de mantenimiento: en HD el esquema proactivo (400 mg/mes) bajó eventos y ahorró AEE (PIVOTAL).");
  if(esHif(V.aee)&&E.mes>=4&&E.hb<10)add("warn","<b>HIF-PHI sin respuesta a 3–4 meses:</b> KDIGO 2026 sugiere suspenderlo.");
  /* mineral y óseo */
  if(E.p>5.5)add("bad","<b>Fósforo alto.</b> Orden: fósforo oculto (aditivos, refrescos de cola), quelante con los alimentos, "+(m.dial?"más diálisis o más frecuente":"dieta")+".");
  else if(E.p>4.5)add("warn","Fósforo arriba de lo normal: baja los aditivos y revisa la toma del quelante <i>con</i> el alimento, no después.");
- if(E.ca>10.2)add("bad","<b>Hipercalcemia.</b> Suspende el análogo de vitamina D y el quelante con calcio; el calcimimético baja Ca.");
- if(E.ca<8.0)add("warn","Hipocalcemia: revisa calcimimético y 25-OH D. En diálisis puedes subir el calcio del baño.");
+ if(E.ca>10.2){add("bad","<b>Hipercalcemia.</b> Suspende el análogo de vitamina D y el quelante con calcio; el calcimimético baja Ca.");
+  if(m.dial&&+V.cabano>2.5)add("bad","El calcio del baño en "+tN(+V.cabano,1)+" mEq/L está cargando calcio: bájalo a 2.5.");}
+ if(E.ca<8.0)add("warn","Hipocalcemia: revisa calcimimético y 25-OH D."+(m.dial?" En diálisis puedes subir el calcio del baño a 3.0 mEq/L.":""));
+ if(m.dial&&+V.cabano>=3&&E.pth<2*PTHU)add("warn","Baño con calcio alto y PTH suprimida: favorece hueso adinámico y calcificación. Baja el calcio del baño.");
  if(E.pth>9*PTHU)add("bad","<b>PTH >9× el límite (>"+r0(9*PTHU)+").</b> Trata P y Ca primero; añade calcimimético, calcitriol o paricalcitol.");
  if(E.pth>800&&E.ca>10.2&&E.p>5.5)add("bad","PTH muy alta con Ca y P altos pese a tratamiento: valora <b>paratiroidectomía</b>.");
  if(E.pth<2*PTHU)add(E.fa<70?"bad":"warn","<b>PTH sobresuprimida</b> (&lt;2× el límite). Riesgo de <b>enfermedad ósea adinámica</b>: baja o suspende el análogo de vitamina D y el calcimimético.");
@@ -218,8 +245,10 @@ function consejos(V,E){
  if(E.fa>150&&E.pth>600)add("warn","Fosfatasa alcalina y PTH altas: recambio óseo alto. Vigila fracturas y dolor óseo.");
  /* nutrición */
  if(E.alb<3.8)add("bad","<b>Albúmina baja.</b> Valora desgaste proteico energético: SGA/MIS, suplemento oral y, en HD, nutrición intradialítica.");
- if(E.bic<22)add("warn","Bicarbonato &lt;22: la acidosis acelera el catabolismo muscular y el daño óseo. Repón álcali (KDIGO 2024).");
+ if(E.bic<18)add("bad","<b>Bicarbonato &lt;18:</b> KDIGO 2024 pone aquí el ejemplo para tratar con álcali. La acidosis gasta músculo y hueso.");
+ else if(E.bic<22)add("warn","Bicarbonato 18–22: KDOQI 2020 busca 24–26; KDIGO 2024 ya no manda tratar a todos arriba de 18. Decide por catabolismo, hueso, potasio y progresión.");
  if(E.k>5.5)add("bad","<b>Potasio alto.</b> Antes de prohibir frutas y verduras: revisa IECA/ARA, acidosis, estreñimiento y ligantes nuevos.");
+ if(E.k>5.5&&+V.raasi&&!+V.lig)add("warn","Con IECA/ARA: añade un ligante (patirómero o ciclosilicato) y corrige la acidosis antes de suspender el bloqueo del eje.");
  if(E.k<3.5)add("warn","Potasio bajo (frecuente en DP y con restricciones rígidas): la dieta muy restringida también daña.");
  if(+V.kcal<25)add("warn","Energía &lt;25 kcal/kg: con eso ni la mejor dieta proteica evita el catabolismo.");
  if(!m.dial&&+V.prot>0.8)add("warn","ERC sin diálisis con proteína >0.8 g/kg: KDOQI 2020 sugiere 0.55–0.60 g/kg (o 0.28–0.43 con cetoanálogos).");
@@ -230,12 +259,14 @@ function consejos(V,E){
  if(E.p>5.5&&V.quel!=="no"&&+V.queld<3)mas.push("subir las tomas del quelante a cada alimento");
  if(E.p>5.5&&m.dial&&V.quel!=="ten")mas.push("añadir tenapanor (inhibe la absorción paracelular; diarrea en ~40 %)");
  if(E.hb<10&&E.tsat<25)mas.push("corregir el hierro antes de subir el AEE");
- if(E.hb<10&&eeq>0&&E.tsat>=30&&F.inflam===1&&!esHif(V.aee))mas.push("valorar HIF-PHI si hay hiporrespuesta o intolerancia al AEE");
+ if(E.hb<10&&eeq>0&&E.tsat>=30&&F.inflam===1&&!esHif(V.aee)&&V.oculto!=="aplasia")mas.push("valorar HIF-PHI si hay hiporrespuesta o intolerancia al AEE");
  if(E.alb<3.9)mas.push("consulta con nutrición: SGA de 7 puntos y MIS cada 3 meses");
  if(E.fer>700&&E.hb<10)mas.push("buscar sangrado digestivo o pérdidas en el circuito");
  /* primero lo grave; como máximo 6 avisos para que la pantalla siga siendo legible, y al final "qué más" */
  const ord={bad:0,warn:1,ok:2};
- const L=A.map((a,i)=>[a,i]).sort((x,y)=>(ord[x[0][0]]-ord[y[0][0]])||(x[1]-y[1])).map(x=>x[0]).slice(0,6);
+ const T=A.map((a,i)=>[a,i]).sort((x,y)=>(ord[x[0][0]]-ord[y[0][0]])||(x[1]-y[1])).map(x=>x[0]);
+ const L=T.slice(0,6);
+ if(T.length>6)L.push(["ok","Hay "+(T.length-6)+(T.length-6===1?" aviso más":" avisos más")+" de menor prioridad: resuelve estos y vuelve a avanzar un mes."]);
  if(mas.length)L.push(["ok","<b>Qué más podrías hacer:</b> "+mas.join("; ")+"."]);
  return L}
 
@@ -268,6 +299,7 @@ function PACIENTE(back){
   {k:"vdad",lab:"Dosis",u:"µg por toma o sesión",v:0,step:0.25},
   {k:"cam",lab:"Calcimimético",v:"no",opts:Object.keys(CAM).map(k=>[k,CAM[k].n])},
   {k:"camd",lab:"Dosis",u:"mg (día o sesión)",v:0,step:5},
+  {k:"cabano",lab:"Calcio del baño",u:"solo en diálisis",v:2.5,opts:[[2,"2.0 mEq/L"],[2.5,"2.5 mEq/L"],[3,"3.0 mEq/L"],[3.5,"3.5 mEq/L"]]},
   {k:"chole",lab:"Colecalciferol",u:"UI/día",v:0,step:400},
   {k:"bicar",lab:"Bicarbonato de sodio",u:"g/día",v:0,step:0.5},
   {k:"prot",lab:"Proteína de la dieta",u:"g/kg/día",v:0.9,step:0.05},
@@ -275,19 +307,20 @@ function PACIENTE(back){
   {k:"kcal",lab:"Energía",u:"kcal/kg/día",v:28,step:1},
   {k:"kdieta",lab:"Potasio de la dieta",v:1,opts:[[0,"bajo"],[1,"habitual"],[2,"alto"]]},
   {k:"lig",lab:"Ligante de potasio",v:0,opts:[[0,"no"],[1,"patirómero o ciclosilicato"]]},
+  {k:"raasi",lab:"IECA o ARA",v:0,opts:[[0,"no"],[1,"sí"]]},
   {k:"ktv",lab:"Kt/V",u:"HD por sesión · DP semanal",v:1.4,step:0.05},
   {k:"graf",lab:"Qué grafica el monitor",v:"hb",opts:Object.keys(META).map(k=>[k,META[k][3]])}];
  tSim({id:"cronico_sim",titulo:"🧪 PACIENTE VIRTUAL",
   intro:'<b>Modelo didáctico</b>, no una predicción clínica: sirve para ver hacia dónde empuja cada decisión. Captura el perfil, elige el tratamiento y avanza meses.',
   grupos:[{t:"🧍 Perfil del paciente (cambiarlo reinicia)",campos:camposPerfil},{t:"💊 Tratamiento (cambia el futuro)",vivo:true,campos:camposTx}],
   acciones:[{t:"▶ 1 MES",fn:(V,E)=>avanza(V,E,1)},{t:"▶▶ 3 MESES",fn:(V,E)=>avanza(V,E,3)},
-   {t:"🩸 TRANSFUNDIR",alt:true,fn:(V,E)=>{E.hb=cl(E.hb+1,4,18);E.tx++;E.hist.push(foto(E))}},
+   {t:"🩸 TRANSFUNDIR",alt:true,fn:(V,E)=>{E.hb=cl(E.hb+1,4,18);E.fer=cl(E.fer+25,8,2500);E.tx++;E.hist.push(foto(E))}},
    {t:"↻ REINICIAR",alt:true,fn:(V,E)=>inicia(V)}],
   init:V=>inicia(V),
   res:(V,E)=>{const o=[{lab:"Mes",val:E.mes,d:0}];
    ["hb","p","ca","pth","tsat","fer","alb","bic","k","fa","vd","peso"].forEach(k=>{
     o.push({lab:META[k][3],val:E[k],u:META[k][2],d:k==="pth"||k==="fer"||k==="fa"||k==="peso"?0:(k==="hb"||k==="ca"||k==="p"||k==="alb")?1:0,nivel:nivM(k,E[k])})});
-   if((MOD[V.mod]||MOD.hd).dial)o.push({lab:"nPCR estimada",val:+V.prot||0,u:"g/kg/día",d:2,nivel:(+V.prot>=1&&+V.prot<=1.2)?"ok":"warn"});
+   if((MOD[V.mod]||MOD.hd).dial)o.push({lab:"Proteína que come",val:+V.prot||0,u:"g/kg/día",d:2,nivel:(+V.prot>=1&&+V.prot<=1.2)?"ok":"warn",nota:"Es lo que capturaste, no una nPCR medida: para eso usa la calculadora de nPCR"});
    o.push({lab:"Cambio de Hb el último mes",val:E.dhb,u:"g/dL",d:2,nivel:Math.abs(E.dhb)>1?"bad":"ok"});
    if(E.tx)o.push({lab:"Transfusiones",val:E.tx,d:0,nivel:"warn"});
    const ag=AEE[V.aee]||AEE.no;
@@ -298,8 +331,8 @@ function PACIENTE(back){
   pantalla:(ctx,V,E)=>monitor(ctx,V,E),
   formula:'Cada mes el modelo mueve cada variable hacia su "equilibrio" con el tratamiento actual (≈50–60 % del camino por mes).<br>'+
    '• <b>Hierro:</b> depósitos = hierro IV + lo absorbido VO + el del quelante férrico − consumo de la médula − pérdidas (HD ≈125 mg/mes). 8 mg ≈ 1 ng/mL de ferritina.<br>'+
-   '• <b>Hb:</b> depende del estímulo eritropoyético equivalente (epoetina 1 UI/sem = 1; darbepoetina ×200; CERA ×50; HIF-PHI por dosis inicial) multiplicado por los frenos: hierro, inflamación, PTH, Kt/V, aluminio, aplasia.<br>'+
-   '• <b>Fósforo:</b> proteína de la dieta − quelante (por toma) − aclaramiento. <b>PTH:</b> sube con P alto, Ca y 25-OH D bajos; baja con análogos de vitamina D y calcimiméticos.<br>'+
+   '• <b>Hb:</b> depende del estímulo eritropoyético equivalente (epoetina 1 UI/sem = 1; darbepoetina ×200; CERA ×50 aproximado; HIF-PHI por dosis inicial) multiplicado por los frenos: hierro, inflamación, PTH, Kt/V, aluminio, aplasia. La ferropenia además baja la Hb por sí sola, y el IECA/ARA le resta ≈0.3 g/dL. El HIF-PHI baja la hepcidina: sube algo la TSAT y rinde más con inflamación.<br>'+
+   '• <b>Fósforo:</b> proteína de la dieta − quelante (por toma) − aclaramiento. <b>Calcio:</b> análogo activo + quelante cálcico + calcio del baño − calcimimético (que hipocalcemiza más si la PTH ya está baja). <b>PTH:</b> sube con P alto, Ca y 25-OH D bajos; baja con análogos y calcimiméticos, con efecto cada vez menor conforme se suprime (no llega a cero).<br>'+
    '• <b>Albúmina y peso:</b> déficit de proteína o de energía, inflamación, acidosis y diálisis insuficiente.',
   ref:"Modelo didáctico propio con metas de KDIGO 2026 (anemia), KDIGO 2017 ERC-EMO y KDOQI nutrición 2020"},back)}
 CR.PACIENTE=PACIENTE;
@@ -320,11 +353,12 @@ const TABLAS=[
  intro:'Cambio grande frente a 2012: techo de Hb <b>&lt;11.5 g/dL</b> y umbrales de hierro <b>más proactivos</b> en hemodiálisis.',
  cols:["","KDIGO 2026","Nota"],
  filas:[["Definición de anemia","Hb &lt;13 g/dL en hombres, &lt;12 g/dL en mujeres","Umbrales de la OMS; sin graduar"],
-  ["Meta con AEE","por debajo de 11.5 g/dL; habitualmente 10–11.5","Recomendación fuerte (1D)"],
+  ["Meta con AEE","por debajo de 11.5 g/dL; habitualmente 10–11.5","No uses el AEE para mantener la Hb en 11.5 o más"],
   ["Inicio del AEE","Hb 8.5–10.0 g/dL en la mayoría; en diálisis 9.0–10.0","Individualiza por síntomas, riesgo CV y trasplante"],
-  ["Hierro: iniciar en HD","ferritina ≤500 ng/mL <i>y</i> TSAT ≤30 %","IV mejor que VO en hemodiálisis"],
+  ["Hierro: iniciar en HD","ferritina ≤500 ng/mL <i>y</i> TSAT ≤30 %","IV mejor que VO en hemodiálisis (2D)"],
   ["Hierro: iniciar sin HD o en DP","ferritina &lt;100 con TSAT &lt;40 %, o ferritina 100–300 con TSAT &lt;25 %","VO primero; IV si no responde o no lo tolera"],
   ["Hierro: suspender","ferritina &gt;700 ng/mL o TSAT ≥40 %","Punto de práctica 2.2 (techo de PIVOTAL); también en infección activa"],
+  ["Primera línea","AEE antes que HIF-PHI, una vez corregidas las causas reversibles","El hierro y la causa van primero: el AEE no sustituye nada de eso"],
   ["HIF-PHI","solo si hay hiporrespuesta o intolerancia al AEE, o si inyectar no es práctico","No combinar AEE + HIF-PHI; suspender si no responde a 3–4 meses"],
   ["Transfusión","decide por síntomas, no por una cifra fija","Cuida la sensibilización si es candidato a trasplante"],
   ["Hiporrespuesta","no alcanza la meta pese a subir mucho la dosis, o necesita dosis altas para mantenerla","2026 quitó la definición por tiempo fijo de 2012"]],
@@ -362,13 +396,14 @@ const TABLAS=[
 {titulo:"HIF-PHI: dónde están y qué cuidar",
  intro:'Estabilizan el HIF: suben EPO endógena y mueven el hierro. <b>Orales</b>, pero no de primera línea.',
  cols:["","Dosis habitual","Dónde / seguridad"],
- filas:[["Daprodustat","1–24 mg/día VO","EUA: aprobado solo en diálisis ≥4 meses. Retirado del trámite europeo por el fabricante"],
+ filas:[["Daprodustat","1–24 mg/día VO","EUA (feb 2023): solo en diálisis ≥4 meses. Retirado del trámite europeo por el fabricante"],
   ["Roxadustat","20–50 mg (≈0.7–1 mg/kg) 3×/semana, hasta 400 mg/semana","Europa, Japón, China, Chile, Corea. EUA rechazó la solicitud en 2021"],
-  ["Vadadustat","300 mg/día, 150–600 mg","EUA y Europa: solo en diálisis. Falló la no inferioridad CV en prediálisis"],
+  ["Vadadustat","300 mg/día, rango 150–600 mg","EUA (27 mar 2024) y Europa: solo en diálisis ≥3 meses. Falló la no inferioridad CV en prediálisis"],
   ["Riesgos de clase","—","Trombosis (acceso, TVP), eventos CV, hipertensión, riesgo teórico de progresión tumoral y retinopatía"],
   ["No usar","—","Cáncer activo, evento CV o trombótico reciente; no combinar con AEE"],
-  ["Suspender","—","Si no hay respuesta eritropoyética a los 3–4 meses"]],
- nota:'Los ensayos fueron de <b>no inferioridad</b> frente al AEE: muestran que no son peores, no que sean mejores.',
+  ["Suspender","—","Si no hay respuesta eritropoyética a los 3–4 meses"],
+  ["En México","—","No los vas a encontrar en la unidad: no hay registro vigente confirmado. <b>Verifícalo en el visor de registros sanitarios de COFEPRIS</b>"]],
+ nota:'Los ensayos fueron de <b>no inferioridad</b> frente al AEE: muestran que no son peores, no que sean mejores. Por eso KDIGO 2026 deja el AEE como primera línea y reserva el HIF-PHI para hiporrespuesta, intolerancia o cuando inyectar no es práctico.',
  ref:"KDIGO 2026 anemia; comentario ERBP, Nephrol Dial Transplant 2026;41:1554-1572",
  dib:(x,f,sel)=>{ttl(x,"VÍA DEL HIF");
   const ox=(f/16|0)%2===0;
@@ -391,7 +426,7 @@ const TABLAS=[
   ["Carbonato de lantano","500–1000 mg masticable con cada alimento","Masticarlo bien; se deposita en hueso (sin daño demostrado)"],
   ["Oxihidróxido sucroférrico","500 mg masticable, 1–3 al día","Pocas pastillas; heces negras y diarrea; aporta algo de hierro"],
   ["Citrato férrico","1–2 g con cada alimento","Sube ferritina y TSAT y ahorra AEE; el citrato aumenta la absorción de aluminio"],
-  ["Tenapanor","30 mg 2 veces al día, antes del alimento","No es quelante: inhibe el NHE3 y la absorción paracelular. Diarrea en ~40 %"]],
+  ["Tenapanor","30 mg 2 veces al día, antes del alimento","No es quelante: inhibe el NHE3 y la absorción paracelular. En OPTIMIZE 34–38 % llegó a P ≤5.5 y bajó la carga de pastillas; diarrea en 40 %"]],
  nota:'KDIGO 2017: <b>restringe</b> los quelantes con calcio en ERC G3a–G5D (recomendación 2B). Baja el fósforo "hacia lo normal" y trátalo cuando sube de forma progresiva o persistente, no por una cifra aislada.',
  ref:"KDIGO 2017 ERC-EMO; Sprague SM y cols. Kidney360 2024;5:732-742 (tenapanor)",
  dib:(x,f,sel)=>{ttl(x,"DÓNDE ACTÚAN");
@@ -436,7 +471,7 @@ const TABLAS=[
   ["Enfermedad aguda o cirugía","hasta 1.2–1.3 g/kg/día","Evita la restricción mientras hay catabolismo"],
   ["Sodio","&lt;2.3 g/día (≈100 mmol o 5.8 g de sal)","Baja TA, edema y sed"],
   ["Potasio","ajusta al potasio sérico, no por reglas rígidas","Frutas, verduras y fibra protegen; revisa fármacos, acidosis y estreñimiento"],
-  ["Bicarbonato","mantener 22–26 mEq/L","La acidosis acelera el catabolismo muscular y la pérdida ósea"],
+  ["Bicarbonato","KDOQI 2020: mantener 24–26 mEq/L","KDIGO 2024 pone el ejemplo para tratar en &lt;18 (antes &lt;22); no pases del límite alto ni empeores TA, K o volumen"],
   ["Suplementos","oral primero, 3 meses","Si no basta: intradialítico (NPID) o enteral"]],
  nota:'Mide con <b>SGA de 7 puntos</b> o <b>MIS</b> cada 3–6 meses y con nPCR en diálisis. El peso solo no basta: en diálisis esconde el líquido.',
  ref:"Ikizler TA y cols. KDOQI nutrición en ERC 2020, Am J Kidney Dis 2020;76(3 Supl 1):S1-S107",
@@ -453,11 +488,11 @@ const TABLAS=[
   ["Biopsia ósea","ya no es obligatoria antes de antirresortivos","Útil si sospechas aluminio, dolor atípico o respuesta rara"],
   ["Bifosfonatos con TFG ≥30","igual que en población general","Alendronato, risedronato, ácido zoledrónico"],
   ["Bifosfonatos con TFG &lt;30","fuera de ficha técnica; valora caso por caso","Primero descarta PTH muy alta o muy baja y aluminio"],
-  ["Denosumab","no se acumula en ERC, pero causa hipocalcemia grave","En diálisis el riesgo de hipocalcemia tratada en urgencias fue ~3 % contra 0 % con bifosfonato VO"],
-  ["Antes de denosumab","corrige 25-OH D y calcio; da calcio y vitamina D y vigila a los 7–14 días","El riesgo sube con ERC-EMO y es mayor en G4–G5 y diálisis"],
-  ["Calcifilaxis","suspende calcio, calcitriol y warfarina; cuida la herida y el dolor","Hexasodio fitato (CALCIPHYX, 2024) no cumplió sus desenlaces primarios; el tiosulfato de sodio no tiene ensayos concluyentes"]],
+  ["Denosumab","no se acumula en ERC, pero causa hipocalcemia grave","En mujeres ≥65 años de Medicare, en diálisis la hipocalcemia tratada en urgencias fue 3.0 % contra 0 % con bifosfonato VO (12 semanas)"],
+  ["Antes de denosumab","corrige 25-OH D y calcio; da calcio y vitamina D y vigila a los 7–14 días","Con ERC-EMO en G4–G5 el riesgo fue 1.5 % contra 0.02 %; sin ERC-EMO, 0.2 %"],
+  ["Calcifilaxis","suspende calcio, calcitriol y warfarina; cuida la herida y el dolor","Hexasodio fitato (CALCIPHYX, 2024): herida y dolor igual que con placebo, aunque con menos muertes y hospitalizaciones. El tiosulfato sigue usándose sin ensayos que lo respalden"]],
  nota:'Nunca suspendas denosumab sin relevo: al retirarlo hay pérdida rápida de masa ósea y fracturas vertebrales múltiples.',
- ref:"KDIGO 2017 ERC-EMO; Bird ST y cols. Ann Intern Med 2025;178:29-38",
+ ref:"KDIGO 2017 ERC-EMO; Bird ST y cols. Ann Intern Med 2025;178:29-38; Sinha S y cols. EClinicalMedicine 2024;75:102784",
  dib:(x,f,sel)=>{ttl(x,"DENOSUMAB Y CALCIO");
   const t=(f/14|0)%4;
   hueso(x,20,30,110,"#e8e0c8");
@@ -507,7 +542,7 @@ const CALCS=[
   const o=[{lab:"Equivalente de epoetina",val:r0(ui),u:"UI/semana",d:0},
    {lab:"Por kilo",val:r1(ui/p),u:"UI/kg/semana",d:1,nivel:ui/p>300?"bad":ui/p>150?"warn":"ok",nota:ui/p>300?"Dosis muy alta: busca causas de hiporrespuesta antes de subir más":"Inicio habitual 80–120 UI/kg/semana"},
    {lab:"Darbepoetina equivalente",val:r1(ui/200),u:"µg/semana",d:1},
-   {lab:"CERA mensual equivalente",val:ceraTier(ui),u:"µg/mes",d:0,nota:"Tabla de conversión de la ficha técnica; después se titula"},
+   {lab:"CERA mensual equivalente",val:ceraTier(ui),u:"µg/mes",d:0,nota:"Escalones de la ficha técnica (sin confirmar en esta revisión): comprueba la tabla vigente; después se titula"},
    {lab:"Inicio sugerido si empezara hoy",val:r0(100*p),u:"UI de epoetina/semana",d:0,nota:"≈0.45 µg/kg/semana de darbepoetina = "+r1(0.45*p)+" µg"}];
   const hb=+v.hb,dhb=+v.dhb;
   if(N(hb)&&N(dhb)){let ac="mantén la dosis";let nv="ok";
@@ -698,7 +733,7 @@ const CALCS=[
     nota:"Meta sin diálisis: 0.55–0.60 g/kg/día (0.28–0.43 con cetoanálogos)"});
    o.push({lab:"Condición",val:"solo es válido en estado estable, sin catabolismo agudo"})}
   return o},
- formula:'<b>Hemodiálisis (Depner y Daugirdas, JASN 1996;7:780-785):</b> nPNA = BUN prediálisis / (a + b × spKt/V + c / spKt/V) + 0.168. Juegos de coeficientes: 25.8 / 1.15 / 56.4; 16.3 / 4.3 / 56.6; 36.3 / 5.48 / 53.5. <i>Las fuentes difieren en a qué día corresponde cada juego: usa el que indique tu unidad.</i><br><b>Sin diálisis (Maroni):</b> proteína (g/día) = 6.25 × (nitrógeno ureico urinario + 0.031 × peso).',
+ formula:'<b>Hemodiálisis (Depner y Daugirdas, JASN 1996;7:780-785):</b> nPNA = BUN prediálisis / (a + b × spKt/V + c / spKt/V) + 0.168. Juegos de coeficientes: 25.8 / 1.15 / 56.4; 16.3 / 4.3 / 56.6; 36.3 / 5.48 / 53.5. <i>No pudimos confirmar a qué día corresponde cada juego: las fuentes se contradicen. Usa el que indique tu unidad y comprueba en Depner y Daugirdas, JASN 1996;7:780-785.</i><br><b>Sin diálisis (Maroni):</b> proteína (g/día) = 6.25 × (nitrógeno ureico urinario + 0.031 × peso).',
  ref:"KDOQI nutrición 2020; Depner T, Daugirdas J. J Am Soc Nephrol 1996;7:780-785",
  pantalla:(x,v,R)=>{x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
   ttl(x,"LO QUE ENTRA Y LO QUE SALE");
@@ -880,16 +915,16 @@ caso("calcif","Calcifilaxis",
   {t:"Vasculitis de vaso pequeño: inicia metilprednisolona en pulsos y ciclofosfamida",pts:0,sig:"n2",fb:"Los inmunosupresores aquí aumentan el riesgo de sepsis, que es la primera causa de muerte en calcifilaxis."},
   {t:"Celulitis necrosante: desbridamiento amplio inmediato y antibiótico de amplio espectro",pts:0,sig:"n2",fb:"El desbridamiento amplio sin control del proceso suele ampliar la úlcera; se desbrida solo lo necrótico e infectado."},
   {t:"Úlcera arterial diabética: estudia el eje vascular y programa revascularización",pts:1,sig:"n2",fb:"Hay que descartar isquemia, pero el dolor desproporcionado con livedo y la escara central orientan a calcifilaxis."}]},
- n2:{t:"¿Qué más incluyes en el tratamiento?",op:[{t:"Tiosulfato de sodio IV como tratamiento de eficacia ya demostrada",pts:1,sig:"n3",fb:"Se usa mucho, pero sus ensayos se suspendieron sin resultados y los metanálisis no muestran beneficio claro."},
+ n2:{t:"¿Qué más incluyes en el tratamiento?",op:[{t:"Tiosulfato de sodio IV como tratamiento de eficacia ya demostrada",pts:1,sig:"n3",fb:D("Se usa mucho, pero ningún ensayo lo respalda (revisión del grupo ERC-EMO de la ERA, 2025).","Vigila náusea, acidosis metabólica y carga de sodio. La plataforma BEAT-Calci evalúa varios tratamientos a la vez.")},
   {t:"Dolor, nutrición, quelante sin calcio, calcimimético y más diálisis",pts:2,sig:"n3",fb:D("Sí: es un cuadro multimodal. El calcimimético baja PTH, Ca y P a la vez, y mejoró la calcifilaxis en análisis del EVOLVE.","Aumenta la frecuencia o la duración de la sesión y baja el calcio del baño a 2.5 mEq/L."),ef:s=>mv(s,{p:4.9,pth:280,est:"tratamiento multimodal",lv:"warn"})},
-  {t:"Hexasodio fitato, que demostró cerrar las úlceras en el ensayo CALCIPHYX",pts:0,sig:"n3",fb:"CALCIPHYX (2024) no cumplió sus desenlaces primarios: la herida y el dolor mejoraron igual que con placebo."},
+  {t:"Hexasodio fitato, que demostró cerrar las úlceras en el ensayo CALCIPHYX",pts:0,sig:"n3",fb:D("No lo demostró: en CALCIPHYX la herida y el dolor mejoraron igual que con placebo.","Sí hubo menos muertes (2/38 contra 7/33) y menos hospitalizaciones por calcifilaxis, pero fueron desenlaces secundarios. No está disponible en México.")},
   {t:"Oxígeno hiperbárico como única medida mientras cicatriza la lesión",pts:0,sig:"n3",fb:"Puede ayudar en casos seleccionados, pero como medida única no trata la causa."}]},
  n3:{t:"La paciente pregunta por el pronóstico. ¿Qué le dices?",op:[{t:"Con el tratamiento actual la mayoría cicatriza por completo en un mes",pts:0,fb:"Dar esa expectativa rompe la confianza cuando la evolución sea tórpida."},
   {t:"Depende solo de que el fósforo baje de 5.5 mg/dL en las próximas semanas",pts:0,fb:"El fósforo importa, pero el pronóstico no se reduce a una cifra de laboratorio."},
   {t:"Es grave: la mortalidad al año supera el 50 %, casi siempre por sepsis",pts:2,fb:D("Honestidad útil: la sepsis de la úlcera es la causa principal de muerte, por eso el cuidado de la herida y el dolor son centrales.","Suma cuidados paliativos desde temprano: el dolor suele requerir opioides y apoyo especializado."),ef:s=>mv(s,{est:"plan y paliativos",lv:"warn"})},
   {t:"El pronóstico mejora si se suspende la diálisis y se pasa a tratamiento conservador",pts:0,fb:"Suspender la diálisis no es una medida terapéutica para la calcifilaxis."}]}},
  s=>D("Calcifilaxis: dolor desproporcionado, livedo y escara. Quita warfarina, calcio y vitamina D activa; cuida herida y dolor.","Factores: obesidad, diabetes, mujer, warfarina, albúmina baja, hiperparatiroidismo, carga de calcio e inyecciones subcutáneas repetidas."),
- "KDIGO 2017 ERC-EMO; CALCIPHYX (hexasodio fitato), 2024"),
+ "KDIGO 2017 ERC-EMO; Sinha S y cols. EClinicalMedicine 2024;75:102784 (CALCIPHYX); Huish S y cols. Clin Kidney J 2025;18:sfaf338"),
 
 caso("dpnut","Desnutrición en diálisis peritoneal",
  "Mujer de 68 años, 2 años en DP con 4 recambios de glucosa al 2.5 %. Perdió 6 kg en 6 meses. Albúmina 2.9, IMC 18.6, nPCR 0.72.",
@@ -962,15 +997,15 @@ caso("g4","ERC G4: proteína, acidosis y cetoanálogos",
   {t:"Mantener 1.3 g/kg porque la restricción siempre causa desnutrición",pts:0,sig:"n2",fb:"Con vigilancia la restricción es segura y mejora síntomas urémicos y acidosis."},
   {t:"Bajar a 0.28 g/kg con cetoanálogos desde hoy, que es lo más renoprotector",pts:1,sig:"n2",fb:"Esa opción existe, pero exige seguimiento estrecho y mucho apego; no es el primer paso."},
   {t:"Dejar la proteína libre y controlar solo el fósforo y el potasio de la dieta",pts:0,sig:"n2",fb:"La carga proteica arrastra fósforo, ácido y urea: no se separan así."}]},
- n2:{t:"¿Y con el bicarbonato de 19 mEq/L?",op:[{t:"No tratarlo: la acidosis leve no tiene consecuencias clínicas relevantes",pts:0,sig:"n3",fb:"Sí las tiene: músculo, hueso, potasio y progresión renal."},
-  {t:"Dar bicarbonato de sodio oral y llevarlo a un rango de 22 a 26 mEq/L",pts:2,sig:"n3",fb:D("Sí: la acidosis acelera el catabolismo muscular, la pérdida ósea y la progresión de la ERC.","Empieza con 650 mg dos o tres veces al día y titula; vigila sodio, volumen e hipertensión."),ef:s=>mv(s,{bic:24,k:4.6,est:"con álcali",lv:"ok"})},
+ n2:{t:"¿Y con el bicarbonato de 19 mEq/L?",op:[{t:"No tratarlo: la acidosis leve no tiene consecuencias clínicas relevantes",pts:1,sig:"n3",fb:D("La frase es falsa, pero no tratar un HCO₃ de 19 es defendible: KDIGO 2024 pone el ejemplo para tratar en menos de 18.","Aquí pesa que come 1.3 g/kg de proteína, con K de 5.0: bajar la carga ácida y dar álcali ayuda a las dos cosas.")},
+  {t:"Dar bicarbonato de sodio oral y llevarlo a un rango de 22 a 26 mEq/L",pts:2,sig:"n3",fb:D("Sí: la acidosis acelera el catabolismo muscular, la pérdida ósea y la progresión, y aquí además sube el potasio.","650 mg dos o tres veces al día y titula. KDOQI 2020 busca 24–26; KDIGO 2024 subió el listón para tratar (ejemplo: &lt;18). Vigila sodio, volumen y TA."),ef:s=>mv(s,{bic:24,k:4.6,est:"con álcali",lv:"ok"})},
   {t:"Dar citrato de potasio, que corrige la acidosis sin aportar sodio",pts:0,sig:"n3",fb:"El citrato aumenta la absorción de aluminio y aquí además aporta potasio, que ya está en 5.0."},
   {t:"Aumentar frutas y verduras como única fuente de álcali de la dieta",pts:1,sig:"n3",fb:"Los vegetales aportan álcali y es buena medida, pero con HCO₃ de 19 suele hacer falta la sal."}]},
  n3:{t:"Un año después la TFG es de 16 y pregunta cuándo se dializa. ¿Qué respondes?",op:[{t:"Cuando la TFG baje de 15 mL/min, que es el límite del estadio 5",pts:0,fb:"Empezar solo por la cifra no mejoró desenlaces; IDEAL mostró que esperar con vigilancia es seguro."},
   {t:"Cuando la creatinina pase de 8 mg/dL en dos mediciones seguidas",pts:0,fb:"La creatinina depende de la masa muscular: un desnutrido llega tarde a esa cifra."},
   {t:"Después de iniciar diálisis peritoneal de urgencia si aparece cualquier edema",pts:0,fb:"El edema se trata primero con diurético y sal; no indica diálisis por sí solo."},
   {t:"Por síntomas urémicos y control, no por una cifra fija de filtrado glomerular",pts:2,fb:D("Correcto: la decisión es por síntomas, nutrición, volumen, potasio y ácido-base, no por el número.","Es momento de educar sobre modalidades, crear el acceso y valorar trasplante anticipado."),ef:s=>mv(s,{est:"plan y acceso",lv:"ok"})}]}},
- s=>D("ERC G4: proteína ajustada con vigilancia, energía suficiente, álcali hasta 22–26 y decisión de diálisis por síntomas.","Educa temprano sobre modalidades, acceso vascular y trasplante anticipado: eso cambia la vida más que cualquier ajuste fino."),
+ s=>D("ERC G4: proteína ajustada con vigilancia, energía suficiente, álcali según el caso y decisión de diálisis por síntomas.","Ley anterior: KDIGO 2012 mandaba álcali para todos con HCO₃ &lt;22; KDIGO 2024 pone el ejemplo en &lt;18 y pide no pasarse del límite alto. KDOQI 2020 sigue en 24–26. Educa temprano sobre modalidades, acceso y trasplante anticipado."),
  "KDOQI nutrición 2020; KDIGO 2024 ERC"),
 
 caso("osteo","Osteoporosis en ERC G4",
