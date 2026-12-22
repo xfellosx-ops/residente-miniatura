@@ -528,7 +528,7 @@ function otrCamino(x,pts,c,cp,f,vel){x.strokeStyle=c;x.lineWidth=2;x.beginPath()
 const otrE=(o)=>otrBase(Object.assign({vol:"eu",quf:75,qecmo:4},o));
 const OTR_L1=[
  {t:"<b>VA</b> drena una vena y regresa a una <b>arteria</b>: sustituye corazón y pulmón. <b>VV</b> drena y regresa a venas: solo oxigena; el corazón del paciente bombea.",
-  dib:(x,f)=>{pTxt(x,"VA vs VV",4,3,TPAL.txt,8);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{pB(x,X,16,68,62,"#0e1c2c","#2b4a6b");pTxt(x,s,X+20,33,c,8);pTxt(x,"paciente",X+42,60,TPAL.dim,6);
+  dib:(x,f)=>{pFondo(x);pTit(x,"VA vs VV",TPAL.txt);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{pB(x,X,16,68,62,"#0e1c2c","#2b4a6b");pTxt(x,s,X+20,33,c,8);pTxt(x,"paciente",X+42,60,TPAL.dim,6);
    pB(x,X+46,34,16,24,"#2b4a6b");otrCamino(x,[[X+48,56],[X+10,56],[X+10,40]],"#8a2433","#d07080",f);pB(x,X+5,30,10,10,"#132b40","#9fe8ff");
    otrCamino(x,[[X+10,30],[X+10,24],[X+54,24],[X+54,34]],c,"#ffd0d0",f);pTxt(x,"→ "+r,X+8,69,c,7)})}},
  {t:"El circuito: el <b>drenaje</b> tiene presión negativa (succión), la <b>bomba centrífuga</b> la vuelve positiva y el <b>oxigenador</b> agrega O₂ y quita CO₂ con el gas de barrido.",
@@ -545,16 +545,16 @@ const OTR_L1=[
 function otrAlbumina(x,X,Y,carg){x.fillStyle="#f4f4f4";x.beginPath();x.arc(X,Y,2.5,0,7);x.fill();if(carg){x.fillStyle="#f5d33a";x.fillRect(X-1,Y-1,2,2)}}
 const OTR_L2=[
  {t:"<b>MARS</b>: la sangre pasa por una membrana que la albúmina no cruza. Del otro lado circula <b>albúmina al 20 %</b> (600 mL) que 'jala' las toxinas unidas a proteína.",
-  dib:(x,f)=>{pTxt(x,"MARS · LADO SANGRE",4,3,TPAL.txt,8);pB(x,20,30,120,30,"#132b40","#2b4a6b");pB(x,20,44,120,2,"#9fe8ff");
+  dib:(x,f)=>{pFondo(x);pTit(x,"MARS · LADO SANGRE",TPAL.txt);pB(x,20,30,120,30,"#132b40","#2b4a6b");pB(x,20,44,120,2,"#9fe8ff");
    for(let i=0;i<6;i++){const p=(f*1.3+i*20)%120;pB(x,20+p,34,3,3,"#c42a2c");const q=(f*1.3+i*20+10)%120;otrAlbumina(x,140-q,53,(q/120)>.3)}
    pTxt(x,"sangre →",24,22,TPAL.rojo,7);pTxt(x,"← albúmina 20 %",80,64,TPAL.blanco,7);pTxt(x,"toxinas pasan a la albúmina",22,76,TPAL.amar,7)}},
  {t:"La albúmina cargada pasa por un <b>dializador</b> (se van amonio y urea al dializante) y luego por <b>carbón activado</b> y <b>resina</b>, que le quitan las toxinas.",
-  dib:(x,f)=>{pTxt(x,"CIRCUITO DE ALBÚMINA",4,3,TPAL.txt,8);const pts=[[20,70],[20,20],[140,20],[140,70],[20,70]];otrCamino(x,pts,"#5f7d99","#f4f4f4",f,1.5);
+  dib:(x,f)=>{pFondo(x);pTit(x,"CIRCUITO DE ALBÚMINA",TPAL.txt);const pts=[[20,70],[20,20],[140,20],[140,70],[20,70]];otrCamino(x,pts,"#5f7d99","#f4f4f4",f,1.5);
    pB(x,32,14,24,12,"#0e1c2c",TPAL.verde);pTxt(x,"DIAL",36,17,TPAL.verde,7);pB(x,72,14,24,12,"#0e1c2c",TPAL.gris);pTxt(x,"CARB",75,17,TPAL.gris,7);
    pB(x,110,14,24,12,"#0e1c2c",TPAL.naranja);pTxt(x,"RES",115,17,TPAL.naranja,7);pB(x,60,62,40,14,"#132b40",TPAL.rojo);pTxt(x,"MARSflux",62,66,TPAL.rojo,7);
    pTxt(x,"albúmina regenerada ↺",40,40,TPAL.blanco,7)}},
  {t:"<b>Prometheus (FPSA)</b>: la membrana sí deja pasar la albúmina del paciente (corte ≈ 250 kDa), que se limpia directamente en dos columnas antes de una hemodiálisis.",
-  dib:(x,f)=>{pTxt(x,"PROMETHEUS",4,3,TPAL.txt,8);pB(x,16,26,40,40,"#132b40","#2b4a6b");pTxt(x,"FPSA",26,42,TPAL.txt,7);
+  dib:(x,f)=>{pFondo(x);pTit(x,"PROMETHEUS",TPAL.txt);pB(x,16,26,40,40,"#132b40","#2b4a6b");pTxt(x,"FPSA",26,42,TPAL.txt,7);
    pB(x,70,22,18,20,"#0e1c2c",TPAL.gris);pB(x,70,50,18,20,"#0e1c2c",TPAL.naranja);pB(x,110,30,30,30,"#132b40",TPAL.azul);pTxt(x,"HD",118,42,TPAL.azul,7);
    otrCamino(x,[[56,40],[64,40],[64,32],[70,32]],"#c9d6e3","#f4f4f4",f);otrCamino(x,[[88,32],[96,32],[96,60],[88,60]],"#c9d6e3","#f4f4f4",f);pTxt(x,"plasma con albúmina",18,72,TPAL.blanco,7)}},
  {t:"<b>Evidencia</b>: bajan bilirrubina y amonio y mejora la encefalopatía, pero RELIEF, FULMAR y HELIOS <b>no</b> mostraron más supervivencia. Hoy el recambio plasmático tiene mejor respaldo.",
@@ -562,32 +562,32 @@ const OTR_L2=[
 
 const OTR_L3=[
  {t:"<b>Adsorción</b>: la sangre atraviesa una columna con superficie enorme que 'pega' moléculas. Quita lo que se adhiere, no lo que filtra la membrana.",
-  dib:(x,f)=>{pTxt(x,"COLUMNA DE ADSORCIÓN",4,3,TPAL.txt,8);pB(x,60,14,40,70,"#132b40","#2b4a6b");
+  dib:(x,f)=>{pFondo(x);pTit(x,"COLUMNA DE ADSORCIÓN",TPAL.txt);pB(x,60,14,40,70,"#132b40","#2b4a6b");
    for(let i=0;i<24;i++){x.fillStyle="#6f8aa3";x.beginPath();x.arc(66+(i%5)*7,20+Math.floor(i/5)*12,3,0,7);x.fill()}
    for(let i=0;i<8;i++){const y=(f*1.5+i*10)%80,cap=y>30&&i%2===0;pB(x,cap?66+(i%5)*7:64+i*4,cap?20+Math.floor(i/2)*12:14+y,3,3,cap?"#f08a24":"#f5d33a")}
    pTxt(x,"entra",20,16,TPAL.rojo,7);pTxt(x,"sale limpia",108,76,TPAL.azul,7)}},
  {t:"Cada columna atrapa algo distinto: <b>CytoSorb</b> moléculas medianas (citocinas, mioglobina, fármacos); <b>polimixina B</b> endotoxina; <b>Seraph</b> patógenos; <b>oXiris</b> es un filtro de TRRC que además adsorbe.",
-  dib:(x,f)=>{pTxt(x,"¿QUÉ ATRAPA?",4,3,TPAL.txt,8);[["CytoSorb","5–60 kDa",TPAL.naranja],["Polimixina B","endotoxina",TPAL.verde],["Seraph 100","bacterias/virus",TPAL.morado],["oXiris","endotoxina + TRRC",TPAL.azul]].forEach((r,i)=>{
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿QUÉ ATRAPA?",TPAL.txt);[["CytoSorb","5–60 kDa",TPAL.naranja],["Polimixina B","endotoxina",TPAL.verde],["Seraph 100","bacterias/virus",TPAL.morado],["oXiris","endotoxina + TRRC",TPAL.azul]].forEach((r,i)=>{
    const on=Math.floor(f/14)%4===i;pB(x,8,16+i*18,144,14,on?"#17283a":"#0e1c2c",r[2]);pTxt(x,r[0],12,19+i*18,r[2],8);pTxt(x,r[1],80,20+i*18,TPAL.dim,7)})}},
  {t:"La columna <b>se satura</b> en horas y también atrapa <b>antibióticos</b>. Sin plan de cambio ni ajuste de dosis, puedes quitar más fármaco que citocina.",
-  dib:(x,f)=>{pTxt(x,"SATURACIÓN",4,3,TPAL.txt,8);const s=Math.min(1,(f%120)/90);pB(x,20,30,120,14,"#0e1c2c","#2b4a6b");pB(x,20,30,Math.round(120*s),14,s>.8?TPAL.bad:TPAL.naranja);
+  dib:(x,f)=>{pFondo(x);pTit(x,"SATURACIÓN",TPAL.txt);const s=Math.min(1,(f%120)/90);pB(x,20,30,120,14,"#0e1c2c","#2b4a6b");pB(x,20,30,Math.round(120*s),14,s>.8?TPAL.bad:TPAL.naranja);
    pTxt(x,Math.round(s*100)+" % saturada",54,33,TPAL.txt,7);pTxt(x,"antibiótico también se adsorbe",14,56,TPAL.warn,7);pTxt(x,"CytoSorb: máx. 24 h/cartucho",24,68,TPAL.dim,7)}},
  {t:"<b>Quizá</b>: polimixina B con EAA 0.60–0.89 y MODS alto (Tigris; SSC 2026 aún en contra); retiro de ticagrelor en cirugía urgente. <b>No</b>: sepsis 'de rutina' o fuente sin controlar.",
   dib:(x,f)=>trrcLista(x,f,"DECISIÓN",["fuente y antibiótico primero","perfil definido (EAA, fármaco)","objetivo medible","plan de cambio y dosis","suspende si no cambia"],TPAL.ok)}];
 
 const OTR_L4=[
  {t:"<b>Aquaféresis</b>: ultrafiltración aislada de bajo flujo (Qb 10–40 mL/min) por venas periféricas. Quita agua y sodio isotónico, sin dializante ni reposición.",
-  dib:(x,f)=>{pTxt(x,"AQUAFÉRESIS",4,3,TPAL.txt,8);pB(x,120,26,30,50,"#132b40","#2b4a6b");pTxt(x,"brazo",124,30,TPAL.txt,7);
+  dib:(x,f)=>{pFondo(x);pTit(x,"AQUAFÉRESIS",TPAL.txt);pB(x,120,26,30,50,"#132b40","#2b4a6b");pTxt(x,"brazo",124,30,TPAL.txt,7);
    otrCamino(x,[[124,50],[80,50],[80,36]],TPAL.rojo,"#ffb3b3",f,.7);pB(x,74,22,12,14,"#132b40",TPAL.rojo);otrCamino(x,[[80,22],[80,14],[100,14],[100,62],[124,62]],TPAL.azul,"#bcd8f0",f,.7);
    otrCamino(x,[[74,29],[50,29],[50,48]],TPAL.amar,"#fff4a8",f,.4);pB(x,42,48,16,22,"#0e1c2c",TPAL.amar);pTxt(x,"UF",45,58,TPAL.amar,7)}},
  {t:"El agua sale del <b>plasma</b>; el intersticio la repone (<b>rellenado</b>). Si quitas más rápido de lo que se rellena, sube el hematocrito y cae la presión.",
-  dib:(x,f)=>{pTxt(x,"RELLENADO PLASMÁTICO",4,3,TPAL.txt,8);pB(x,10,24,60,46,"#0e2a3a","#2b4a6b");pTxt(x,"intersticio",14,27,"#9fe8ff",7);
+  dib:(x,f)=>{pFondo(x);pTit(x,"RELLENADO PLASMÁTICO",TPAL.txt);pB(x,10,24,60,46,"#0e2a3a","#2b4a6b");pTxt(x,"intersticio",14,27,"#9fe8ff",7);
    pB(x,90,24,60,46,"#2a0e14","#5a1a22");pTxt(x,"plasma",96,27,"#ffb3b3",7);for(let i=0;i<3;i++){const p=(f*1.2+i*15)%30;pB(x,70+p*.6,40+i*8,3,2,"#9fe8ff")}
    const h=33+Math.min(8,Math.floor(f/12));pTxt(x,"Hto "+h+" %",104,58,h>37?TPAL.bad:TPAL.txt,8)}},
  {t:"<b>Ensayos</b>: UNLOAD (más peso perdido, menos reingresos), CARRESS-HF (en cardiorrenal, peor creatinina y más eventos), AVOID-HF (UF ajustable, detenido antes, sin diferencia clara).",
   dib:(x,f)=>trrcLista(x,f,"ENSAYOS",["UNLOAD 2007: favorable","CARRESS-HF 2012: desfavorable","AVOID-HF 2016: incierto","ESC: UF IIb en refractario"],TPAL.amar)},
  {t:"Usa la UF como <b>rescate</b> tras diuréticos escalonados guiados por natriuresis. Ajusta la velocidad a presión, hematocrito y creatinina; no a los kilos que faltan.",
-  dib:(x,f)=>{pTxt(x,"UF AJUSTABLE",4,3,TPAL.txt,8);const pts=[];for(let i=0;i<=28;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);pts.push([10+i*5,80-v/5])}
+  dib:(x,f)=>{pFondo(x);pTit(x,"UF AJUSTABLE",TPAL.txt);const pts=[];for(let i=0;i<=28;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);pts.push([10+i*5,80-v/5])}
    x.strokeStyle=TPAL.amar;x.lineWidth=1.5;x.beginPath();pts.slice(0,Math.min(pts.length,1+Math.floor(f/3)%pts.length)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
    pTxt(x,"mL/h según tolerancia",40,80,TPAL.dim,7)}}];
 

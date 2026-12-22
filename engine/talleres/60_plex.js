@@ -293,8 +293,8 @@ function plxTabla(back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl")
  $("#tcb").onclick=back;KEYA=back}
 
 /* ---------- 6. TÉCNICA, ACCESOS Y COMPLICACIONES (láminas de lista) ---------- */
-const plxLista=(tit,c,items)=>(x,f)=>{pTxt(x,tit,4,3,c,8);items.forEach((s,i)=>{const on=Math.floor(f/14)%items.length===i;
- pB(x,6,16+i*16,148,13,on?"#17283a":"#0e1c2c",on?c:"#2b4a6b");pTxt(x,s,10,19+i*16,on?c:TPAL.txt,7)})};
+const plxLista=(tit,c,items)=>(x,f)=>{pFondo(x);pTit(x,tit,c);items.forEach((s,i)=>{const on=Math.floor(f/14)%items.length===i,Y=15+i*17;
+ pPanel(x,4,Y,152,15,on?"#22406a":"#16283f");pPanel(x,7,Y+2,11,11,on?c:"#2a3a52");pTxt(x,String(i+1),12.5,Y+4,on?PXO:TPAL.dim,7,{al:"c",ol:false});pTxt(x,s,22,Y+4,on?"#ffffff":"#c8d8e8",7,{max:132})})};
 const PLX_LT=[
  {t:"<b>Centrífuga</b>: separa por densidad; saca ≈ 80 % del plasma que pasa, funciona con Qb bajo y venas periféricas. Usa citrato ACD-A. Baja un poco las plaquetas.",
   dib:plxLista("CENTRÍFUGA",PLX_C.plasma,["separa por densidad","Qb 50–120 mL/min","venas periféricas posibles","anticoagulante: ACD-A"])},
@@ -502,46 +502,46 @@ function plxRotor(x,cx,cy,r,f){x.fillStyle="#17283a";x.beginPath();x.arc(cx,cy,r
  for(let k=0;k<8;k++){const a=f/5+k*Math.PI/4;pB(x,cx+Math.cos(a)*r*.8-1,cy+Math.sin(a)*r*.8-1,2,2,"#7a1418");pB(x,cx+Math.cos(-a)*r*.35-1,cy+Math.sin(-a)*r*.35-1,2,2,"#fff7c0")}}
 const PLX_L1=[
  {t:"La <b>centrífuga</b> gira y separa por densidad: glóbulos rojos afuera, capa leucoplaquetaria en medio y plasma adentro. Se aspira el plasma y regresan las células con la reposición.",
-  dib:(x,f)=>{pTxt(x,"CENTRÍFUGA: POR DENSIDAD",4,3,TPAL.txt,8);plxRotor(x,50,52,30,f);
+  dib:(x,f)=>{pFondo(x);pTit(x,"CENTRÍFUGA: POR DENSIDAD",TPAL.txt);plxRotor(x,50,52,30,f);
    pTxt(x,"GR",86,24,PLX_C.sangre,7);pTxt(x,"leucos/plaq",86,36,"#f0e6d8",7);pTxt(x,"plasma →",86,48,PLX_C.plasma,7);
    for(let i=0;i<4;i++){const p=(f*1.5+i*12)%48;pB(x,104+p*.6,60,2,2,PLX_C.plasma)}pTxt(x,"a desecho",104,66,PLX_C.plasma,7)}},
  {t:"La <b>membrana</b> filtra: el plasma cruza poros de ≈ 0.3 µm y las células se quedan en la fibra. Si la fracción de filtración pasa de 30 %, la sangre se concentra: hemólisis y coagulación.",
-  dib:(x,f)=>{pTxt(x,"MEMBRANA: POR TAMAÑO",4,3,TPAL.txt,8);pB(x,10,30,140,30,"#132b40","#2b4a6b");pB(x,10,44,140,2,"#9fe8ff");
+  dib:(x,f)=>{pFondo(x);pTit(x,"MEMBRANA: POR TAMAÑO",TPAL.txt);pB(x,10,30,140,30,"#132b40","#2b4a6b");pB(x,10,44,140,2,"#9fe8ff");
    for(let i=0;i<10;i++){const p=(f*1.4+i*14)%136;pB(x,12+p,34,4,4,PLX_C.sangre)}
    for(let i=0;i<8;i++){const p=(f*1.2+i*17)%130,y=46+((f+i*5)%12);pB(x,14+p,y,2,2,PLX_C.plasma)}
    plxFl(x,12,22,60,PLX_C.sangre);pTxt(x,"sangre",64,18,PLX_C.sangre,7);pTxt(x,"plasma cruza ↓",50,64,PLX_C.plasma,7);pTxt(x,"FF ≤ 30 %",110,74,TPAL.warn,7)}},
  {t:"Comparación: la centrífuga saca más plasma por minuto y no depende del tamaño de la molécula; la membrana usa la máquina de diálisis que ya tienes, pero necesita catéter.",
-  dib:(x,f)=>{pTxt(x,"¿CUÁL USO?",4,3,TPAL.txt,8);const L=[["eficiencia",.8,.3],["Qb bajo/periférico",.9,.2],["sin citrato",.3,.8],["en la unidad de HD",.3,.95]];
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿CUÁL USO?",TPAL.txt);const L=[["eficiencia",.8,.3],["Qb bajo/periférico",.9,.2],["sin citrato",.3,.8],["en la unidad de HD",.3,.95]];
    pTxt(x,"centr.",84,14,PLX_C.plasma,7);pTxt(x,"membr.",118,14,PLX_C.hep,7);
    L.forEach((e,i)=>{const y=24+i*16,k=Math.min(1,f/25);pTxt(x,e[0],4,y,TPAL.txt,7);pB(x,84,y,30*e[1]*k,7,PLX_C.plasma);pB(x,118,y,30*e[2]*k,7,PLX_C.hep)})}}];
 const PLX_L2=[
  {t:"Al recambiar, el plasma nuevo diluye al viejo: no sale todo. Tras 1 volumen plasmático queda 37 % (sale 63 %); tras 1.5 queda 22 %; tras 2, 14 %. Rinde cada vez menos.",
-  dib:(x,f)=>{pTxt(x,"1 − e^−n",4,3,TPAL.txt,8);pB(x,14,14,136,66,"#0e1c2c","#2b4a6b");const k=Math.min(1,f/40);
+  dib:(x,f)=>{pFondo(x);pTit(x,"1 − e^−n",TPAL.txt);pB(x,14,14,136,66,"#0e1c2c","#2b4a6b");const k=Math.min(1,f/40);
    plxCurva(x,16,78,130*k,60,u=>Math.exp(-u*2*k),"#d9b3ff");[[.5,"1 VP: 37 %"],[.75,"1.5: 22 %"],[1,"2: 14 %"]].forEach((m,i)=>{if(k>=m[0]){const X=16+130*m[0]*1;pB(x,X,78-60*Math.exp(-2*m[0])-1,2,2,TPAL.warn);pTxt(x,m[1],X-36+i*4,20+i*9,TPAL.warn,7)}});pTxt(x,"volúmenes →",90,82,TPAL.dim,7)}},
  {t:"El <b>rebote</b>: la IgG está 45 % en vasos y 55 % fuera. Tras la sesión, el anticuerpo regresa del intersticio en 24–48 h. La IgM (75 % en vasos) rebota poco.",
-  dib:(x,f)=>{pTxt(x,"REBOTE POR REDISTRIBUCIÓN",4,3,TPAL.txt,8);const c=(f%90)/90;pB(x,10,20,60,50,"#13253a","#2b4a6b");pB(x,90,20,60,50,"#0e1c2c","#2b4a6b");
+  dib:(x,f)=>{pFondo(x);pTit(x,"REBOTE POR REDISTRIBUCIÓN",TPAL.txt);const c=(f%90)/90;pB(x,10,20,60,50,"#13253a","#2b4a6b");pB(x,90,20,60,50,"#0e1c2c","#2b4a6b");
    pTxt(x,"vascular",14,22,TPAL.txt,7);pTxt(x,"intersticio",94,22,TPAL.txt,7);const nv=c<.3?Math.round(9*(1-c/.3*0.63)):Math.round(3.3+5.7*.55*Math.min(1,(c-.3)/.6)),ne=c<.3?11:Math.round(11-5.7*.55*Math.min(1,(c-.3)/.6));
    for(let i=0;i<nv;i++)pB(x,16+(i%5)*10,34+Math.floor(i/5)*10,5,5,"#d9b3ff");for(let i=0;i<ne;i++)pB(x,96+(i%5)*10,34+Math.floor(i/5)*10,5,5,"#a07ad0");
    if(c>.3)plxFl(x,88,58,72,"#d9b3ff");pTxt(x,c<.3?"sesión: sale 63 %":"24–48 h: regresa",30,76,TPAL.warn,7)}},
  {t:"Por eso la IgG necesita <b>5 o más sesiones</b> cada 24–48 h, y siempre inmunosupresión: si no, la síntesis repone el anticuerpo. Mide el blanco (anti-MBG, DSA) para decidir cuándo parar.",
-  dib:(x,f)=>{pTxt(x,"SERIE DE SESIONES",4,3,TPAL.txt,8);pB(x,10,14,140,66,"#0e1c2c","#2b4a6b");x.strokeStyle="#d9b3ff";x.lineWidth=1;x.beginPath();let y=1;const k=Math.min(1,f/50);
+  dib:(x,f)=>{pFondo(x);pTit(x,"SERIE DE SESIONES",TPAL.txt);pB(x,10,14,140,66,"#0e1c2c","#2b4a6b");x.strokeStyle="#d9b3ff";x.lineWidth=1;x.beginPath();let y=1;const k=Math.min(1,f/50);
    for(let s=0;s<5;s++){const X=12+s*27;if(X>12+136*k)break;x.lineTo(X,78-60*y);y*=.37;x.lineTo(X,78-60*y);y=1-(1-y)*.45;y=Math.min(1,y);x.lineTo(X+26,78-60*(y-.04))}x.stroke();pTxt(x,"con inmunosupresión baja",34,70,TPAL.ok,7)}}];
 const PLX_L3=[
  {t:"El <b>citrato</b> (ACD-A y PFC) atrapa el calcio iónico y así evita la coagulación en el circuito. En el paciente baja el Ca iónico: parestesias, calambres, arritmia.",
-  dib:(x,f)=>{pTxt(x,"CITRATO + Ca²⁺",4,3,TPAL.txt,8);for(let i=0;i<6;i++){const p=(f*1.6+i*24)%140,cerca=Math.abs(((f*1.6+i*24)%140)-70)<20;
+  dib:(x,f)=>{pFondo(x);pTit(x,"CITRATO + Ca²⁺",TPAL.txt);for(let i=0;i<6;i++){const p=(f*1.6+i*24)%140,cerca=Math.abs(((f*1.6+i*24)%140)-70)<20;
    pB(x,10+p,34,5,5,PLX_C.acd);pB(x,10+((p+(cerca?4:20))%140),cerca?34:52,4,4,"#ffffff")}pTxt(x,"citrato",10,22,PLX_C.acd,7);pTxt(x,"Ca²⁺ libre",10,62,"#ffffff",7);pTxt(x,"quelado = no coagula",70,72,TPAL.ok,7)}},
  {t:"El hígado convierte cada citrato en bicarbonato. Con <b>falla hepática</b> o muchas sesiones con PFC, el citrato se acumula: hipocalcemia y alcalosis metabólica.",
   dib:plxLista("HÍGADO Y CITRATO",PLX_C.acd,["citrato → HCO₃⁻ (hígado)","↑ PFC = ↑ citrato","falla hepática: acumula","alcalosis · ↓ K · ↓ Mg"])},
  {t:"Prevención: gluconato de calcio en infusión (≈ 1 g por litro de albúmina o 1–1.6 g/h; más con PFC), flujo moderado y Ca iónico seriado. Síntomas: baja el flujo y da 1–2 g IV.",
-  dib:(x,f)=>{pTxt(x,"Ca IÓNICO EN LA SESIÓN",4,3,TPAL.txt,8);pB(x,10,14,140,64,"#0e1c2c","#2b4a6b");pB(x,10,14+64*(1-.9/1.3),140,1,TPAL.bad);pTxt(x,"0.9",12,14+64*(1-.9/1.3)+2,TPAL.bad,7);
+  dib:(x,f)=>{pFondo(x);pTit(x,"Ca IÓNICO EN LA SESIÓN",TPAL.txt);pB(x,10,14,140,64,"#0e1c2c","#2b4a6b");pB(x,10,14+64*(1-.9/1.3),140,1,TPAL.bad);pTxt(x,"0.9",12,14+64*(1-.9/1.3)+2,TPAL.bad,7);
    const k=Math.min(1,f/50);plxCurva(x,12,78,136*k,64,u=>(1.15-.38*(1-Math.exp(-4*u*k)))/1.3,TPAL.warn);plxCurva(x,12,78,136*k,64,u=>(1.15-.1*(1-Math.exp(-4*u*k)))/1.3,TPAL.ok);
    pTxt(x,"sin calcio",100,52,TPAL.warn,7);pTxt(x,"con infusión",96,22,TPAL.ok,7)}}];
 const PLX_L4=[
  {t:"La <b>albúmina 5 %</b> es la reposición estándar: sin riesgo de infección ni TRALI y casi sin citrato. Pero no trae factores de coagulación ni inmunoglobulinas.",
-  dib:(x,f)=>{pTxt(x,"ALBÚMINA 5 %: ESTÁNDAR",4,3,TPAL.txt,8);plxBolsa(x,14,22,24,40,PLX_C.alb,.8-.2*((f%60)/60),"");
+  dib:(x,f)=>{pFondo(x);pTit(x,"ALBÚMINA 5 %: ESTÁNDAR",TPAL.txt);plxBolsa(x,14,22,24,40,PLX_C.alb,.8-.2*((f%60)/60),"");
    ["sin TRALI","sin infección","casi sin citrato","sin factores ni IgG"].forEach((s,i)=>pTxt(x,(i<3?"✓ ":"✗ ")+s,52,22+i*12,i<3?TPAL.ok:TPAL.bad,7))}},
  {t:"<b>PFC obligatorio</b> cuando el plasma ES el tratamiento: PTT (aporta ADAMTS13) y SHU atípico mientras llega el anti-C5.",
-  dib:(x,f)=>{pTxt(x,"PFC: EL TRATAMIENTO",4,3,TPAL.txt,8);plxBolsa(x,14,22,24,40,PLX_C.pfc,.8,"");for(let i=0;i<4;i++){const p=(f*1.2+i*15)%60;pB(x,48+p,40,3,3,"#fff2a8")}
+  dib:(x,f)=>{pFondo(x);pTit(x,"PFC: EL TRATAMIENTO",TPAL.txt);plxBolsa(x,14,22,24,40,PLX_C.pfc,.8,"");for(let i=0;i<4;i++){const p=(f*1.2+i*15)%60;pB(x,48+p,40,3,3,"#fff2a8")}
    pTxt(x,"PTT → ADAMTS13",50,24,PLX_C.pfc,7);pTxt(x,"SHUa → puente",50,56,PLX_C.pfc,7)}},
  {t:"<b>PFC al final</b> de la sesión cuando hay riesgo de sangrado: hemorragia alveolar, biopsia o cirugía en las últimas 72 h, o fibrinógeno < 100 mg/dL tras sesiones diarias.",
   dib:plxLista("PFC AL FINAL SI…",PLX_C.pfc,["hemorragia alveolar","biopsia/cirugía < 72 h","fibrinógeno < 100 mg/dL","sangrado o coagulopatía"])},
@@ -549,7 +549,7 @@ const PLX_L4=[
   dib:plxLista("RIESGOS DEL PFC",TPAL.bad,["urticaria · anafilaxia","TRALI · sobrecarga","más citrato: ↓ Ca","infección (rara)"])}];
 const PLX_L5=[
  {t:"Se retiran los fármacos con <b>volumen de distribución pequeño</b> y <b>alta unión a proteínas</b>: sobre todo anticuerpos monoclonales e IVIG, que están casi todos en el plasma.",
-  dib:(x,f)=>{pTxt(x,"¿QUÉ SE RETIRA?",4,3,TPAL.txt,8);const L=[["rituximab",.63,TPAL.bad],["eculizumab",.63,TPAL.bad],["IVIG",.6,TPAL.bad],["ciclofosfamida",.1,TPAL.ok],["tacrolimus",.05,TPAL.ok]];
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿QUÉ SE RETIRA?",TPAL.txt);const L=[["rituximab",.63,TPAL.bad],["eculizumab",.63,TPAL.bad],["IVIG",.6,TPAL.bad],["ciclofosfamida",.1,TPAL.ok],["tacrolimus",.05,TPAL.ok]];
    L.forEach((e,i)=>{pTxt(x,e[0],6,18+i*14,TPAL.txt,7);pB(x,78,18+i*14,72,8,"#0e1c2c","#2b4a6b");pB(x,78,18+i*14,Math.round(72*e[1]*Math.min(1,f/30)),8,e[2])})}},
  {t:"Regla: <b>dalos al terminar</b> la sesión. Rituximab: espera 24–48 h o más a la siguiente. Eculizumab: dosis suplementaria tras cada TPE. IVIG: al final de la serie.",
   dib:plxLista("DESPUÉS DE LA SESIÓN",TPAL.ok,["rituximab: ≥ 24–48 h","eculizumab: suplemento","caplacizumab: SC diario","IVIG: al final"])}];
