@@ -60,14 +60,14 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
    pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · resultado</div>'+vis(caso.monitor)+'<div class="box">'+(caso.fin?caso.fin(st):"")+'</div><div class="box small"><b>Tus decisiones ('+pc+' %):</b><br>'+log.map(l=>'• '+esc(l)).join("<br>")+'</div>'+(caso.ref?'<div class="small">📖 '+esc(caso.ref)+'</div>':'')+
     '<div class="row"><button class="btn" id="tcr">↻ REPETIR</button><button class="btn alt" id="tcb">ATRÁS</button></div>';pc>=70?sfx.win():sfx.small();
    $("#tcr").onclick=()=>tCaso(caso,back);$("#tcb").onclick=back;KEYA=back;return}
-  const n=caso.nodos[id];paso++;if(n.pre)n.pre(st);const m=n.monitor||caso.monitor,ops=typeof n.op==="function"?n.op(st):n.op,cd=n.canvas||caso.canvas,P=o=>+(typeof o.pts==="function"?o.pts(st):(o.pts||0));
+  const n=caso.nodos[id];paso++;if(n.pre)n.pre(st);const m=n.monitor||caso.monitor,ops=typeof n.op==="function"?n.op(st):n.op,cd=n.canvas||caso.canvas,P=o=>+(typeof o.pts==="function"?o.pts(st):(o.pts||0));const ord=ops.map((_,i)=>i);if(!n.fijo&&!caso.fijo)for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
   pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · paso '+paso+'</div>'+(paso===1&&caso.intro?'<div class="box small case">'+caso.intro+'</div>':'')+vis(m)+
    (cd?'<canvas class="tscr" width="320" height="192"></canvas>':'')+'<div class="q">'+(typeof n.t==="function"?n.t(st):n.t)+'</div>'+
-   ops.map((o,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[i]+'</b>'+esc(o.t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
+   ord.map((i,k)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[k]+'</b>'+esc(ops[i].t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
   const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st,Date.now())}catch(e){}}};dc();
   if(cv&&(n.anima||caso.anima)){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dc()},120);T.iv.add(iv)}
   $("#tcb").onclick=back;KEYA=back;
-  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg=typeof o.sig==="function"?o.sig(st):o.sig;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
+  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg0=o.sig!==undefined?o.sig:n.sig,sg=typeof sg0==="function"?sg0(st):sg0;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
    pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
    pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');

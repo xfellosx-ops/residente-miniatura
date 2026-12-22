@@ -178,6 +178,10 @@ function trrcCalc(v){
  if(ff>25)al.push("FF ALTA");
  if(pbpSinCit)al.push("PBP SIN CITRATO");
  if(caBolsa)al.push("BOLSA CON CALCIO");
+ // una solución prefiltro (con citrato o hipertónica) no sirve como dializante ni como reposición post
+ const malUso=b=>b&&(b.c[7]>0||b.c[0]>150||/^PBP/.test(b.uso||""));
+ if(qd>0&&malUso(bD))al.push("DIALIZANTE NO APTO");
+ if(qpost>0&&malUso(bP))al.push("REPOSICIÓN POST NO APTA");
  if(cit&&icap>.5)al.push("iCa POSTFILTRO ALTO");
  if(cit&&ratio>=2.5)al.push("ACUMULACIÓN DE CITRATO");
  if(mod!=="scuf"&&dosis<15)al.push("DOSIS BAJA");

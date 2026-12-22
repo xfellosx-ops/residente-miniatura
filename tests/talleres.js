@@ -18,6 +18,7 @@ const path=require('path');const {chromium}=require('playwright');
     let k=0;for(;k<40&&!(await p.$('#tcr'));k++){if(await p.$('#tcn')){await p.click('#tcn');continue}const os=await p.$$('[data-o]:not([disabled])');if(!os.length)break;
      const j=ruta==='u'?os.length-1:Math.min(ruta,os.length-1);await os[j].click();await p.waitForTimeout(20)}
     if(!(await p.$('#tcr')))fail(lab+' caso '+c+' ruta '+ruta+': no llegó al final ('+k+' pasos)');
+    if(/reto/i.test(lab)&&k<3)fail(lab+' caso '+c+': el reto terminó tras '+k+' paso(s)');
     const tx=await p.textContent('#pn');if(/undefined|NaN/.test(tx))fail(lab+' caso '+c+': texto con undefined/NaN')}return}
   if(await p.$('.tscr')){nLam++;for(let k=0;k<40&&await p.$('#tln');k++)await p.click('#tln');return}
   if(await p.$('[data-s]')){const n2=(await p.$$('[data-s]')).length;for(let j=0;j<n2;j++){await reabrir();if(!(await p.$('[data-s="'+j+'"]')))break;await p.click('[data-s="'+j+'"]');await p.waitForTimeout(60);
