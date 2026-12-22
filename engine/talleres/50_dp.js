@@ -77,7 +77,7 @@ const dpSig=x=>(x>=0?"+":"")+tN(x,0);
 /* ---------- dibujo (coordenadas lógicas 160×96; la lámina ya escala ×2, la pantalla usa dpEsc) ---------- */
 function dpEsc(x){x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false}
 function dpR(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X,Y,W,H)}
-function dpT(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||4.5)+"px monospace";x.textBaseline="top";x.fillText(s,X,Y)}
+function dpT(x,s,X,Y,c,px){return pTxt(x,s,X,Y,c,px||4.5)}
 function dpL(x,pts,c,w){x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()}
 // bolsa de DPCA: cuerpo transparente, franja de color de la concentración y puerto
 let dpLinAct="bax";

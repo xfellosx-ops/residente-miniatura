@@ -27,7 +27,7 @@ const el=(x,cx,cy,rx,ry,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,Math.ma
 const els=(x,cx,cy,rx,ry,c,w)=>{x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();x.ellipse(cx,cy,Math.max(.3,rx),Math.max(.3,ry),0,0,7);x.stroke()};
 const ln=(x,pts,c,w)=>{x.strokeStyle=c;x.lineWidth=w||1;x.lineCap="round";x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
 const lnd=(x,a,b,c)=>{x.setLineDash([2,2]);ln(x,[a,b],c||"#ffe680",1);x.setLineDash([])};
-const tx=(x,s,X,Y,c,px)=>tTxt(x,s,X,Y,c||P.txt,px||6);
+const tx=(x,s,X,Y,c,px)=>pTxt(x,s,X,Y,c||P.txt,px||6);
 const lab=(x,s,X,Y,c)=>{tx(x,s,X+.6,Y+.6,"#000",5);tx(x,s,X,Y,c||"#ffe680",5)};
 const lp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
 const g=(p,c,w)=>{let d=p-c;if(d>.5)d-=1;if(d<-.5)d+=1;return Math.exp(-(d*d)/(w*w))};

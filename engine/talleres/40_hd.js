@@ -83,7 +83,7 @@ const hdNivNa=d=>Math.abs(d)>8?"bad":Math.abs(d)>6?"warn":"ok";
 
 /* ---------- pantalla "estilo" monitor de HD (320×192; 160×96 lógicos ×2) ---------- */
 function hdPx(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X*2,Y*2,W*2,H*2)}
-function hdTx(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||9)+"px monospace";x.textBaseline="top";x.fillText(s,X*2,Y*2)}
+function hdTx(x,s,X,Y,c,px){return pTxt(x,s,X*2,Y*2,c,px||9)}
 function hdLn(x,pts,c,w){x.strokeStyle=c;x.lineWidth=(w||2)*2;x.lineJoin="miter";x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*2,p[1]*2):x.moveTo(p[0]*2,p[1]*2));x.stroke()}
 function hdGotas(x,pts,c,t,vel){ // puntos que viajan por la línea (flujo)
  let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
@@ -384,100 +384,100 @@ const HD_RECI={id:"hd_reci",titulo:"Recirculación del acceso",
 
 /* ---------- 5. LÁMINAS ANIMADAS ---------- */
 function hdFl(x,x0,y0,x1,c){x.strokeStyle=c;x.lineWidth=1;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y0);x.stroke();const s=x1>x0?-3:3;x.beginPath();x.moveTo(x1,y0);x.lineTo(x1+s,y0-2);x.lineTo(x1+s,y0+2);x.closePath();x.fillStyle=c;x.fill()}
-function hdFibra(x,X,Y,W,H){tBox(x,X,Y,W,H,"#132b40","#2b4a6b");tBox(x,X,Y+H/2-1,W,2,"#9fe8ff")}
+function hdFibra(x,X,Y,W,H){pB(x,X,Y,W,H,"#132b40","#2b4a6b");pB(x,X,Y+H/2-1,W,2,"#9fe8ff")}
 function hdGraf(x,X0,Y0,W,H,f,c,n){x.strokeStyle=c;x.lineWidth=1;x.beginPath();for(let i=0;i<=(n||60);i++){const u=i/(n||60),y=f(u);i?x.lineTo(X0+u*W,Y0-y*H):x.moveTo(X0+u*W,Y0-y*H)}x.stroke()}
 const HD_L1=[
  {t:"La sangre corre en un sentido y el dializado en el <b>contrario</b>. Así, en cada punto de la fibra hay gradiente de urea y la difusión no se detiene.",
-  dib:(x,f)=>{tTxt(x,"CONTRACORRIENTE",4,3,TPAL.txt,8);hdFibra(x,10,24,140,40);
-   for(let i=0;i<8;i++){const p=(f*1.6+i*17)%136;tBox(x,12+p,30,3,3,TPAL.rojo);if(i%2===0)tBox(x,12+p,36,2,2,p<70?TPAL.amar:"#8a7a20")}
-   for(let i=0;i<8;i++){const p=(f*1.3+i*17)%136;tBox(x,146-p,54,3,3,TPAL.verde);if(i%2)tBox(x,146-p,50,2,2,p>70?TPAL.amar:"#4a5a20")}
-   hdFl(x,12,20,60,TPAL.rojo);tTxt(x,"sangre",64,16,TPAL.rojo,7);hdFl(x,148,72,100,TPAL.verde);tTxt(x,"dializado",56,70,TPAL.verde,7)}},
+  dib:(x,f)=>{pTxt(x,"CONTRACORRIENTE",4,3,TPAL.txt,8);hdFibra(x,10,24,140,40);
+   for(let i=0;i<8;i++){const p=(f*1.6+i*17)%136;pB(x,12+p,30,3,3,TPAL.rojo);if(i%2===0)pB(x,12+p,36,2,2,p<70?TPAL.amar:"#8a7a20")}
+   for(let i=0;i<8;i++){const p=(f*1.3+i*17)%136;pB(x,146-p,54,3,3,TPAL.verde);if(i%2)pB(x,146-p,50,2,2,p>70?TPAL.amar:"#4a5a20")}
+   hdFl(x,12,20,60,TPAL.rojo);pTxt(x,"sangre",64,16,TPAL.rojo,7);hdFl(x,148,72,100,TPAL.verde);pTxt(x,"dializado",56,70,TPAL.verde,7)}},
  {t:"Si los dos flujos fueran en el mismo sentido, las concentraciones se igualarían a la mitad de la fibra. A contracorriente el gradiente se mantiene: más depuración con el mismo filtro.",
-  dib:(x,f)=>{tTxt(x,"GRADIENTE A LO LARGO DE LA FIBRA",4,3,TPAL.txt,7);tBox(x,10,16,140,64,"#0e1c2c","#2b4a6b");
-   const co=Math.floor(f/30)%2;tTxt(x,co?"contracorriente":"mismo sentido",14,20,co?TPAL.ok:TPAL.warn,8);
+  dib:(x,f)=>{pTxt(x,"GRADIENTE A LO LARGO DE LA FIBRA",4,3,TPAL.txt,7);pB(x,10,16,140,64,"#0e1c2c","#2b4a6b");
+   const co=Math.floor(f/30)%2;pTxt(x,co?"contracorriente":"mismo sentido",14,20,co?TPAL.ok:TPAL.warn,8);
    hdGraf(x,12,76,136,50,u=>co?.9-.6*u:.45+.45*Math.exp(-4*u),TPAL.rojo);hdGraf(x,12,76,136,50,u=>co?.6-.6*u:.45-.45*Math.exp(-4*u),TPAL.verde);
-   tTxt(x,"sangre",112,26,TPAL.rojo,7);tTxt(x,"dializado",104,66,TPAL.verde,7)}},
+   pTxt(x,"sangre",112,26,TPAL.rojo,7);pTxt(x,"dializado",104,66,TPAL.verde,7)}},
  {t:"Pasan bien las moléculas pequeñas: urea, K, creatinina. El fosfato sale más lento (difunde despacio desde las células). La β2-microglobulina casi no pasa por difusión.",
-  dib:(x,f)=>{tTxt(x,"QUÉ CRUZA POR DIFUSIÓN",4,3,TPAL.txt,8);const L=[["urea 60 Da",1,TPAL.ok],["K⁺",1,TPAL.ok],["creatinina",.85,TPAL.ok],["fosfato",.55,TPAL.warn],["β2M 11.8 kDa",.12,TPAL.bad]];
-   L.forEach((e,i)=>{tTxt(x,e[0],6,18+i*14,TPAL.txt,7);tBox(x,70,18+i*14,80,8,"#0e1c2c","#2b4a6b");tBox(x,70,18+i*14,Math.round(80*e[1]*Math.min(1,f/30)),8,e[2])})}},
+  dib:(x,f)=>{pTxt(x,"QUÉ CRUZA POR DIFUSIÓN",4,3,TPAL.txt,8);const L=[["urea 60 Da",1,TPAL.ok],["K⁺",1,TPAL.ok],["creatinina",.85,TPAL.ok],["fosfato",.55,TPAL.warn],["β2M 11.8 kDa",.12,TPAL.bad]];
+   L.forEach((e,i)=>{pTxt(x,e[0],6,18+i*14,TPAL.txt,7);pB(x,70,18+i*14,80,8,"#0e1c2c","#2b4a6b");pB(x,70,18+i*14,Math.round(80*e[1]*Math.min(1,f/30)),8,e[2])})}},
  {t:"La difusión va en los dos sentidos: el <b>bicarbonato</b> y, según el baño, el <b>calcio</b> pasan del dializado a la sangre. Por eso el baño es una receta, no un detalle.",
-  dib:(x,f)=>{tTxt(x,"EL BAÑO TAMBIÉN ENTRA",4,3,TPAL.txt,8);hdFibra(x,10,26,140,36);
-   for(let i=0;i<5;i++){const p=(f*1.4+i*26)%30;tBox(x,22+i*26,58-p,3,3,TPAL.azul)}for(let i=0;i<5;i++){const p=(f*1.4+i*26)%30;tBox(x,34+i*26,30+p,3,3,TPAL.amar)}
-   tTxt(x,"HCO₃⁻ y Ca²⁺ ↑ a la sangre",16,68,TPAL.azul,7);tTxt(x,"urea y K⁺ ↓ al dializado",16,78,TPAL.amar,7)}}];
+  dib:(x,f)=>{pTxt(x,"EL BAÑO TAMBIÉN ENTRA",4,3,TPAL.txt,8);hdFibra(x,10,26,140,36);
+   for(let i=0;i<5;i++){const p=(f*1.4+i*26)%30;pB(x,22+i*26,58-p,3,3,TPAL.azul)}for(let i=0;i<5;i++){const p=(f*1.4+i*26)%30;pB(x,34+i*26,30+p,3,3,TPAL.amar)}
+   pTxt(x,"HCO₃⁻ y Ca²⁺ ↑ a la sangre",16,68,TPAL.azul,7);pTxt(x,"urea y K⁺ ↓ al dializado",16,78,TPAL.amar,7)}}];
 const HD_L2=[
  {t:"El <b>KoA</b> es la capacidad del filtro para la urea: la depuración que tendría con flujos infinitos. Depende de la superficie y de la permeabilidad de la membrana.",
-  dib:(x,f)=>{tTxt(x,"KoA = K₀ × A",4,3,TPAL.txt,8);tBox(x,20,22,30,56,"#132b40","#2b4a6b");tBox(x,90,16,50,68,"#132b40","#2b4a6b");
-   for(let i=0;i<4;i++)tBox(x,24+i*7,24,2,52,"#c42a2c");for(let i=0;i<8;i++)tBox(x,94+i*6,18,2,64,"#c42a2c");
-   tTxt(x,"1.0 m²",20,82,TPAL.dim,7);tTxt(x,"2.0 m²",98,86,TPAL.dim,7);tTxt(x,Math.floor(f/14)%2?"KoA ~700":"",18,12,TPAL.gris,7);tTxt(x,Math.floor(f/14)%2?"KoA ~1500":"",96,8,TPAL.amar,7)}},
+  dib:(x,f)=>{pTxt(x,"KoA = K₀ × A",4,3,TPAL.txt,8);pB(x,20,22,30,56,"#132b40","#2b4a6b");pB(x,90,16,50,68,"#132b40","#2b4a6b");
+   for(let i=0;i<4;i++)pB(x,24+i*7,24,2,52,"#c42a2c");for(let i=0;i<8;i++)pB(x,94+i*6,18,2,64,"#c42a2c");
+   pTxt(x,"1.0 m²",20,82,TPAL.dim,7);pTxt(x,"2.0 m²",98,86,TPAL.dim,7);pTxt(x,Math.floor(f/14)%2?"KoA ~700":"",18,12,TPAL.gris,7);pTxt(x,Math.floor(f/14)%2?"KoA ~1500":"",96,8,TPAL.amar,7)}},
  {t:"Con <b>Michaels</b>, la depuración sube con el Qb pero se aplana: cerca del KoA cada 50 mL/min extra rinden poco. Con KoA alto, subir Qb rinde más.",
-  dib:(x,f)=>{tTxt(x,"K vs Qb",4,3,TPAL.txt,8);tBox(x,14,12,140,72,"#0e1c2c","#2b4a6b");
+  dib:(x,f)=>{pTxt(x,"K vs Qb",4,3,TPAL.txt,8);pB(x,14,12,140,72,"#0e1c2c","#2b4a6b");
    [[600,TPAL.gris],[1000,TPAL.azul],[1600,TPAL.morado]].forEach(c=>hdGraf(x,16,82,136,66,u=>hdMichaels(u*600*.86,500,c[0]*.85)/400,c[1]));
-   const u=(f%60)/60;tBox(x,16+u*136-1,82-66*hdMichaels(u*600*.86,500,1600*.85)/400-1,3,3,TPAL.amar);tTxt(x,"Qb "+Math.round(u*600),110,16,TPAL.amar,7);
-   tTxt(x,"KoA 600",120,60,TPAL.gris,6);tTxt(x,"1600",130,30,TPAL.morado,6)}},
+   const u=(f%60)/60;pB(x,16+u*136-1,82-66*hdMichaels(u*600*.86,500,1600*.85)/400-1,3,3,TPAL.amar);pTxt(x,"Qb "+Math.round(u*600),110,16,TPAL.amar,7);
+   pTxt(x,"KoA 600",120,60,TPAL.gris,6);pTxt(x,"1600",130,30,TPAL.morado,6)}},
  {t:"Subir el <b>Qd</b> de 500 a 800 da pocos mL/min con los filtros actuales. Antes de subirlo, revisa tiempo, Qb y superficie.",
-  dib:(x,f)=>{tTxt(x,"Qd 500 vs 800 (Qb 400, KoA 1400)",4,3,TPAL.txt,7);const a=hdMichaels(344,500,1190),b=hdMichaels(344,800,1190*1.1);
-   tBox(x,20,30,Math.round(a/3),14,TPAL.azul);tTxt(x,"Qd 500 → "+Math.round(a),24,33,"#ffffff",7);
-   tBox(x,20,52,Math.round(b/3*Math.min(1,f/20)),14,TPAL.verde);tTxt(x,"Qd 800 → "+Math.round(b),24,55,"#ffffff",7);tTxt(x,"(+ "+Math.round(b-a)+" mL/min)",60,74,TPAL.warn,8)}},
+  dib:(x,f)=>{pTxt(x,"Qd 500 vs 800 (Qb 400, KoA 1400)",4,3,TPAL.txt,7);const a=hdMichaels(344,500,1190),b=hdMichaels(344,800,1190*1.1);
+   pB(x,20,30,Math.round(a/3),14,TPAL.azul);pTxt(x,"Qd 500 → "+Math.round(a),24,33,"#ffffff",7);
+   pB(x,20,52,Math.round(b/3*Math.min(1,f/20)),14,TPAL.verde);pTxt(x,"Qd 800 → "+Math.round(b),24,55,"#ffffff",7);pTxt(x,"(+ "+Math.round(b-a)+" mL/min)",60,74,TPAL.warn,8)}},
  {t:"El KoA real cae con <b>coágulos</b>, fibras tapadas o reúso: el Kt/V baja sin que cambie la prescripción. Si cae el Kt/V, revisa filtro, acceso y tiempo efectivo.",
-  dib:(x,f)=>{tTxt(x,"KoA QUE SE PIERDE",4,3,TPAL.bad,8);tBox(x,50,16,40,64,"#132b40","#2b4a6b");const n=Math.floor(f/12)%7;
-   for(let i=0;i<7;i++)tBox(x,53+i*5,18,2,60,i<n?"#4a1118":"#c42a2c");tTxt(x,"fibras útiles "+(7-n)+"/7",48,84,n>3?TPAL.bad:TPAL.txt,7)}}];
+  dib:(x,f)=>{pTxt(x,"KoA QUE SE PIERDE",4,3,TPAL.bad,8);pB(x,50,16,40,64,"#132b40","#2b4a6b");const n=Math.floor(f/12)%7;
+   for(let i=0;i<7;i++)pB(x,53+i*5,18,2,60,i<n?"#4a1118":"#c42a2c");pTxt(x,"fibras útiles "+(7-n)+"/7",48,84,n>3?TPAL.bad:TPAL.txt,7)}}];
 const HD_L3=[
  {t:"En <b>convección</b>, el agua plasmática cruza la membrana y arrastra solutos medianos como la β2-microglobulina, que la difusión casi no mueve.",
-  dib:(x,f)=>{tTxt(x,"CONVECCIÓN",4,3,TPAL.txt,8);hdFibra(x,10,22,140,30);for(let i=0;i<8;i++){const p=(f*2+i*16)%120;tBox(x,14+p,26+(i*5)%10,3,3,"#9fe8ff");tBox(x,14+((p+30)%120),54+((f+i*7)%16),3,3,"#9fe8ff")}
-   for(let i=0;i<4;i++){tBox(x,28+i*30,56,4,10,TPAL.morado)}tTxt(x,"agua + β2M ↓",50,74,"#9fe8ff",7)}},
+  dib:(x,f)=>{pTxt(x,"CONVECCIÓN",4,3,TPAL.txt,8);hdFibra(x,10,22,140,30);for(let i=0;i<8;i++){const p=(f*2+i*16)%120;pB(x,14+p,26+(i*5)%10,3,3,"#9fe8ff");pB(x,14+((p+30)%120),54+((f+i*7)%16),3,3,"#9fe8ff")}
+   for(let i=0;i<4;i++){pB(x,28+i*30,56,4,10,TPAL.morado)}pTxt(x,"agua + β2M ↓",50,74,"#9fe8ff",7)}},
  {t:"En <b>postdilución</b> la sustitución entra después del filtro: cada litro depura al máximo, pero la sangre se concentra dentro. Mantén el filtrado ≈ 25–30 % del Qb.",
-  dib:(x,f)=>{tTxt(x,"POSTDILUCIÓN",4,3,TPAL.txt,8);tBox(x,40,22,50,40,"#132b40","#2b4a6b");const ff=[20,25,30,35][Math.floor(f/16)%4];
-   tBox(x,82,22,8,40,ff>30?"#5a0d12":ff>25?"#7a1418":"#c42a2c");hdFl(x,10,42,38,TPAL.rojo);hdFl(x,92,42,140,TPAL.azul);tBox(x,110,24,3,12,TPAL.morado);
-   tTxt(x,"sust",104,14,TPAL.morado,7);tTxt(x,"FF "+ff+" %",48,68,ff>30?TPAL.bad:ff>25?TPAL.warn:TPAL.ok,9)}},
+  dib:(x,f)=>{pTxt(x,"POSTDILUCIÓN",4,3,TPAL.txt,8);pB(x,40,22,50,40,"#132b40","#2b4a6b");const ff=[20,25,30,35][Math.floor(f/16)%4];
+   pB(x,82,22,8,40,ff>30?"#5a0d12":ff>25?"#7a1418":"#c42a2c");hdFl(x,10,42,38,TPAL.rojo);hdFl(x,92,42,140,TPAL.azul);pB(x,110,24,3,12,TPAL.morado);
+   pTxt(x,"sust",104,14,TPAL.morado,7);pTxt(x,"FF "+ff+" %",48,68,ff>30?TPAL.bad:ff>25?TPAL.warn:TPAL.ok,9)}},
  {t:"<b>CONVINCE</b> (2023): HDF de alto volumen (≥ 23 L) frente a HD de alto flujo redujo la mortalidad por cualquier causa (HR 0.77). El volumen convectivo es la dosis.",
-  dib:(x,f)=>{tTxt(x,"CONVINCE · NEJM 2023",4,3,TPAL.txt,8);tBox(x,20,22,50,50,"#0e1c2c",TPAL.gris);tBox(x,90,22,50,50,"#0e1c2c",TPAL.ok);
-   tTxt(x,"HD alto",26,28,TPAL.gris,7);tTxt(x,"flujo",30,36,TPAL.gris,7);tTxt(x,"HDF",106,28,TPAL.ok,8);tTxt(x,"≥ 23 L",102,38,TPAL.ok,8);
-   tTxt(x,"muerte: HR 0.77",44,78,Math.floor(f/12)%2?TPAL.ok:TPAL.txt,8)}},
+  dib:(x,f)=>{pTxt(x,"CONVINCE · NEJM 2023",4,3,TPAL.txt,8);pB(x,20,22,50,50,"#0e1c2c",TPAL.gris);pB(x,90,22,50,50,"#0e1c2c",TPAL.ok);
+   pTxt(x,"HD alto",26,28,TPAL.gris,7);pTxt(x,"flujo",30,36,TPAL.gris,7);pTxt(x,"HDF",106,28,TPAL.ok,8);pTxt(x,"≥ 23 L",102,38,TPAL.ok,8);
+   pTxt(x,"muerte: HR 0.77",44,78,Math.floor(f/12)%2?TPAL.ok:TPAL.txt,8)}},
  {t:"Para llegar a 23 L: Qb ≥ 350–400 (agujas 15G), 4 h sin acortar, dializador de 1.6–1.9 m² muy permeable y sustitución que sube 25 mL/min por semana.",
-  dib:(x,f)=>{tTxt(x,"CÓMO LLEGAR A 23 L",4,3,TPAL.txt,8);["Qb 350–400 mL/min","4 h (no acortar)","1.6–1.9 m², Kuf > 50","sust 50 → 125 mL/min"].forEach((s,i)=>{const on=Math.floor(f/14)%4===i;
-   tBox(x,10,18+i*18,140,14,on?"#17283a":"#0e1c2c",on?TPAL.morado:"#2b4a6b");tTxt(x,s,16,21+i*18,on?"#d9b3ff":TPAL.txt,8)})}}];
+  dib:(x,f)=>{pTxt(x,"CÓMO LLEGAR A 23 L",4,3,TPAL.txt,8);["Qb 350–400 mL/min","4 h (no acortar)","1.6–1.9 m², Kuf > 50","sust 50 → 125 mL/min"].forEach((s,i)=>{const on=Math.floor(f/14)%4===i;
+   pB(x,10,18+i*18,140,14,on?"#17283a":"#0e1c2c",on?TPAL.morado:"#2b4a6b");pTxt(x,s,16,21+i*18,on?"#d9b3ff":TPAL.txt,8)})}}];
 const HD_L4=[
  {t:"Durante la sesión el Na sérico se acerca al del <b>baño</b> de forma exponencial: rápido al principio y luego más lento. Qb, KoA y tiempo deciden cuánto llega.",
-  dib:(x,f)=>{tTxt(x,"Na SÉRICO EN LA SESIÓN",4,3,TPAL.txt,8);tBox(x,14,14,140,70,"#0e1c2c","#2b4a6b");
+  dib:(x,f)=>{pTxt(x,"Na SÉRICO EN LA SESIÓN",4,3,TPAL.txt,8);pB(x,14,14,140,70,"#0e1c2c","#2b4a6b");
    hdGraf(x,16,80,136,60,u=>.1+.75*(1-Math.exp(-3*u)),TPAL.amar);hdGraf(x,16,80,136,60,u=>.1+.75*(1-Math.exp(-.8*u)),TPAL.ok);
    x.strokeStyle=TPAL.dim;x.setLineDash([2,2]);x.beginPath();x.moveTo(16,35);x.lineTo(152,35);x.stroke();x.setLineDash([]);
-   tTxt(x,"Na del baño",100,28,TPAL.dim,7);tTxt(x,"Qb alto",110,46,TPAL.amar,7);tTxt(x,"Qb bajo",110,66,TPAL.ok,7)}},
+   pTxt(x,"Na del baño",100,28,TPAL.dim,7);pTxt(x,"Qb alto",110,46,TPAL.amar,7);pTxt(x,"Qb bajo",110,66,TPAL.ok,7)}},
  {t:"<b>Gibbs-Donnan</b>: las proteínas aniónicas retienen Na (factor ≈ 0.95–0.97), pero el plasma solo es 93 % agua. Los dos efectos casi se cancelan: el Na sérico tiende al del baño ± 2.",
-  dib:(x,f)=>{tTxt(x,"GIBBS-DONNAN",4,3,TPAL.txt,8);tBox(x,10,18,64,60,"#1d3550","#2b4a6b");tBox(x,86,18,64,60,"#16402a","#2b4a6b");tBox(x,78,18,2,60,"#9fe8ff");
-   for(let i=0;i<4;i++)tTxt(x,"−",18+i*14,30+(i%2)*20,TPAL.bad,9);for(let i=0;i<7;i++)tBox(x,16+((i*9+f)%50),24+(i*13)%48,2,2,TPAL.amar);
-   for(let i=0;i<6;i++)tBox(x,90+((i*9+f)%50),24+(i*13)%48,2,2,TPAL.amar);tTxt(x,"plasma",20,80,TPAL.txt,7);tTxt(x,"baño",104,80,TPAL.txt,7)}},
+  dib:(x,f)=>{pTxt(x,"GIBBS-DONNAN",4,3,TPAL.txt,8);pB(x,10,18,64,60,"#1d3550","#2b4a6b");pB(x,86,18,64,60,"#16402a","#2b4a6b");pB(x,78,18,2,60,"#9fe8ff");
+   for(let i=0;i<4;i++)pTxt(x,"−",18+i*14,30+(i%2)*20,TPAL.bad,9);for(let i=0;i<7;i++)pB(x,16+((i*9+f)%50),24+(i*13)%48,2,2,TPAL.amar);
+   for(let i=0;i<6;i++)pB(x,90+((i*9+f)%50),24+(i*13)%48,2,2,TPAL.amar);pTxt(x,"plasma",20,80,TPAL.txt,7);pTxt(x,"baño",104,80,TPAL.txt,7)}},
  {t:"Baño <b>más alto</b> que el sérico: carga de Na, sed, más ganancia de peso e hipertensión. <b>Más bajo</b>: calambres e hipotensión. Alinéalo, ±2–3 mmol/L.",
-  dib:(x,f)=>{tTxt(x,"GRADIENTE DE SODIO",4,3,TPAL.txt,8);const s=Math.floor(f/24)%2;tBox(x,10,20,140,26,"#0e1c2c",s?TPAL.warn:TPAL.azul);
-   tTxt(x,s?"baño > sérico":"baño < sérico",16,24,s?TPAL.warn:TPAL.azul,8);tTxt(x,s?"sed · peso ↑ · TA ↑":"calambres · hipotensión",16,34,TPAL.txt,7);
-   tBox(x,10,52,140,24,"#0e1c2c",TPAL.ok);tTxt(x,"alinea con el Na del paciente",16,60,TPAL.ok,7)}},
+  dib:(x,f)=>{pTxt(x,"GRADIENTE DE SODIO",4,3,TPAL.txt,8);const s=Math.floor(f/24)%2;pB(x,10,20,140,26,"#0e1c2c",s?TPAL.warn:TPAL.azul);
+   pTxt(x,s?"baño > sérico":"baño < sérico",16,24,s?TPAL.warn:TPAL.azul,8);pTxt(x,s?"sed · peso ↑ · TA ↑":"calambres · hipotensión",16,34,TPAL.txt,7);
+   pB(x,10,52,140,24,"#0e1c2c",TPAL.ok);pTxt(x,"alinea con el Na del paciente",16,60,TPAL.ok,7)}},
  {t:"Na 112 que necesita diálisis: <b>frena</b>. Qb 50–150, dializador pequeño, 1–2 h, baño mínimo y glucosada 5 % en la línea venosa. Mide Na cada hora.",
-  dib:(x,f)=>{tTxt(x,"HIPONATREMIA GRAVE",4,3,TPAL.bad,8);["Qb 50–150","dializador pequeño","1–2 h","baño 130 + D5 % venoso"].forEach((s,i)=>{const on=Math.floor(f/14)%4===i;
-   tBox(x,10,18+i*18,140,14,on?"#17283a":"#0e1c2c",on?TPAL.ok:"#2b4a6b");tTxt(x,s,16,21+i*18,on?TPAL.ok:TPAL.txt,8)})}}];
+  dib:(x,f)=>{pTxt(x,"HIPONATREMIA GRAVE",4,3,TPAL.bad,8);["Qb 50–150","dializador pequeño","1–2 h","baño 130 + D5 % venoso"].forEach((s,i)=>{const on=Math.floor(f/14)%4===i;
+   pB(x,10,18+i*18,140,14,on?"#17283a":"#0e1c2c",on?TPAL.ok:"#2b4a6b");pTxt(x,s,16,21+i*18,on?TPAL.ok:TPAL.txt,8)})}}];
 const HD_L5=[
  {t:"La urea vive en dos pozas: la sangre, que la diálisis limpia rápido, y las células y el músculo, que la sueltan despacio.",
-  dib:(x,f)=>{tTxt(x,"DOS POZAS",4,3,TPAL.txt,8);tBox(x,10,22,60,50,"#1d3550","#2b4a6b");tBox(x,90,30,50,34,"#3a1018","#2b4a6b");
-   tTxt(x,"células",22,74,TPAL.txt,7);tTxt(x,"sangre",100,66,TPAL.txt,7);const n=Math.max(1,12-Math.floor(f/5)%12);
-   for(let i=0;i<14;i++)tBox(x,14+(i*7)%52,26+(i*11)%42,2,2,TPAL.amar);for(let i=0;i<n/2;i++)tBox(x,94+(i*9)%42,34+(i*7)%26,2,2,TPAL.amar);hdFl(x,72,46,88,TPAL.amar)}},
+  dib:(x,f)=>{pTxt(x,"DOS POZAS",4,3,TPAL.txt,8);pB(x,10,22,60,50,"#1d3550","#2b4a6b");pB(x,90,30,50,34,"#3a1018","#2b4a6b");
+   pTxt(x,"células",22,74,TPAL.txt,7);pTxt(x,"sangre",100,66,TPAL.txt,7);const n=Math.max(1,12-Math.floor(f/5)%12);
+   for(let i=0;i<14;i++)pB(x,14+(i*7)%52,26+(i*11)%42,2,2,TPAL.amar);for(let i=0;i<n/2;i++)pB(x,94+(i*9)%42,34+(i*7)%26,2,2,TPAL.amar);hdFl(x,72,46,88,TPAL.amar)}},
  {t:"Al terminar, la urea de las células vuelve a la sangre: el <b>rebote</b> dura 30–60 min. La muestra post inmediata subestima la urea real.",
-  dib:(x,f)=>{tTxt(x,"REBOTE",4,3,TPAL.txt,8);tBox(x,14,14,140,70,"#0e1c2c","#2b4a6b");
+  dib:(x,f)=>{pTxt(x,"REBOTE",4,3,TPAL.txt,8);pB(x,14,14,140,70,"#0e1c2c","#2b4a6b");
    hdGraf(x,16,80,90,60,u=>1-.7*(1-Math.exp(-1.6*u))/(1-Math.exp(-1.6)),TPAL.amar);hdGraf(x,106,80,46,60,u=>.3+.1*(1-Math.exp(-4*u)),TPAL.bad);
-   tTxt(x,"sesión",40,16,TPAL.dim,7);tTxt(x,"+30–60 min",106,16,TPAL.bad,7)}},
+   pTxt(x,"sesión",40,16,TPAL.dim,7);pTxt(x,"+30–60 min",106,16,TPAL.bad,7)}},
  {t:"Por eso el spKt/V <b>sobrestima</b> la dosis. El eKt/V corrige el rebote: sp − 0.6·sp/t + 0.03 con FAV. Diferencia típica 0.15–0.25.",
-  dib:(x,f)=>{tTxt(x,"spKt/V vs eKt/V",4,3,TPAL.txt,8);const sp=1.5,ek=sp-.6*sp/4+.03;tBox(x,20,30,Math.round(sp*70),14,TPAL.amar);tTxt(x,"sp 1.50",24,33,"#17283a",8);
-   tBox(x,20,52,Math.round(ek*70*Math.min(1,f/20)),14,TPAL.ok);tTxt(x,"e "+tN(ek,2),24,55,"#17283a",8);tTxt(x,"4 h, FAV",60,74,TPAL.dim,7)}},
+  dib:(x,f)=>{pTxt(x,"spKt/V vs eKt/V",4,3,TPAL.txt,8);const sp=1.5,ek=sp-.6*sp/4+.03;pB(x,20,30,Math.round(sp*70),14,TPAL.amar);pTxt(x,"sp 1.50",24,33,"#17283a",8);
+   pB(x,20,52,Math.round(ek*70*Math.min(1,f/20)),14,TPAL.ok);pTxt(x,"e "+tN(ek,2),24,55,"#17283a",8);pTxt(x,"4 h, FAV",60,74,TPAL.dim,7)}},
  {t:"Sesiones <b>cortas e intensas</b> tienen más rebote: un Qb altísimo en 2.5 h aparenta un Kt/V que no se entrega. El tiempo vale más que la velocidad.",
-  dib:(x,f)=>{tTxt(x,"TIEMPO vs INTENSIDAD",4,3,TPAL.txt,8);[[2.5,1.5],[4,1.5]].forEach((c,i)=>{const ek=c[1]-.6*c[1]/c[0]+.03;tBox(x,10,22+i*30,140,24,"#0e1c2c",i?TPAL.ok:TPAL.warn);
-   tTxt(x,c[0]+" h · sp "+c[1],16,26+i*30,TPAL.txt,8);tTxt(x,"eKt/V "+tN(ek,2),16,36+i*30,i?TPAL.ok:TPAL.warn,8)})}}];
+  dib:(x,f)=>{pTxt(x,"TIEMPO vs INTENSIDAD",4,3,TPAL.txt,8);[[2.5,1.5],[4,1.5]].forEach((c,i)=>{const ek=c[1]-.6*c[1]/c[0]+.03;pB(x,10,22+i*30,140,24,"#0e1c2c",i?TPAL.ok:TPAL.warn);
+   pTxt(x,c[0]+" h · sp "+c[1],16,26+i*30,TPAL.txt,8);pTxt(x,"eKt/V "+tN(ek,2),16,36+i*30,i?TPAL.ok:TPAL.warn,8)})}}];
 const HD_L6=[
  {t:"<b>Presión arterial</b> (antes de la bomba, negativa): refleja cuánto le cuesta al acceso dar el Qb. Muy negativa: aguja mal puesta, estenosis de entrada o catéter pegado.",
-  dib:(x,f)=>{tTxt(x,"PRESIÓN ARTERIAL",4,3,TPAL.txt,8);tBox(x,10,20,140,14,"#0e1c2c","#2b4a6b");const v=80+((f*4)%200);tBox(x,10,20,Math.round(140*v/280),14,v>250?TPAL.bad:v>200?TPAL.warn:TPAL.rojo);
-   tTxt(x,"−"+v+" mmHg",56,40,v>250?TPAL.bad:TPAL.txt,8);tTxt(x,"rango −80 a −250",36,56,TPAL.dim,7)}},
+  dib:(x,f)=>{pTxt(x,"PRESIÓN ARTERIAL",4,3,TPAL.txt,8);pB(x,10,20,140,14,"#0e1c2c","#2b4a6b");const v=80+((f*4)%200);pB(x,10,20,Math.round(140*v/280),14,v>250?TPAL.bad:v>200?TPAL.warn:TPAL.rojo);
+   pTxt(x,"−"+v+" mmHg",56,40,v>250?TPAL.bad:TPAL.txt,8);pTxt(x,"rango −80 a −250",36,56,TPAL.dim,7)}},
  {t:"<b>Presión venosa</b> alta: aguja infiltrada o cámara coagulada si es súbita; estenosis de salida si sube sesión tras sesión y sangra más al retirar las agujas.",
-  dib:(x,f)=>{tTxt(x,"PRESIÓN VENOSA",4,3,TPAL.txt,8);tBox(x,14,14,140,60,"#0e1c2c","#2b4a6b");x.strokeStyle=TPAL.azul;x.beginPath();
-   for(let i=0;i<10;i++){const y=66-i*5-(i>6?(i-6)*4:0);i?x.lineTo(18+i*14,y):x.moveTo(18,y)}x.stroke();tTxt(x,"sesiones →",60,76,TPAL.dim,7);tTxt(x,"estenosis",100,18,TPAL.bad,7)}},
+  dib:(x,f)=>{pTxt(x,"PRESIÓN VENOSA",4,3,TPAL.txt,8);pB(x,14,14,140,60,"#0e1c2c","#2b4a6b");x.strokeStyle=TPAL.azul;x.beginPath();
+   for(let i=0;i<10;i++){const y=66-i*5-(i>6?(i-6)*4:0);i?x.lineTo(18+i*14,y):x.moveTo(18,y)}x.stroke();pTxt(x,"sesiones →",60,76,TPAL.dim,7);pTxt(x,"estenosis",100,18,TPAL.bad,7)}},
  {t:"<b>Recirculación</b>: sangre ya dializada vuelve a entrar. Ocurre con agujas invertidas o muy juntas, o si el flujo del acceso es menor que el Qb. Baja el Kt/V real.",
-  dib:(x,f)=>{tTxt(x,"RECIRCULACIÓN",4,3,TPAL.txt,8);tBox(x,10,40,140,14,"#3a1a2a","#8a3a5a");tBox(x,40,30,4,12,TPAL.rojo);tBox(x,60,30,4,12,TPAL.azul);
-   const p=(f*2)%20;tBox(x,62-p,46,3,3,"#bcd8f0");hdFl(x,64,62,40,TPAL.warn);tTxt(x,"agujas juntas o Qa < Qb",22,68,TPAL.warn,7);tTxt(x,"R = (S−A)/(S−V)",34,80,TPAL.txt,7)}}];
+  dib:(x,f)=>{pTxt(x,"RECIRCULACIÓN",4,3,TPAL.txt,8);pB(x,10,40,140,14,"#3a1a2a","#8a3a5a");pB(x,40,30,4,12,TPAL.rojo);pB(x,60,30,4,12,TPAL.azul);
+   const p=(f*2)%20;pB(x,62-p,46,3,3,"#bcd8f0");hdFl(x,64,62,40,TPAL.warn);pTxt(x,"agujas juntas o Qa < Qb",22,68,TPAL.warn,7);pTxt(x,"R = (S−A)/(S−V)",34,80,TPAL.txt,7)}}];
 
 /* ---------- 6. CASOS ---------- */
 const hdBase=o=>Object.assign({mod:"hd",acc:"fav",qb:350,qd:500,tmin:240,uf:2.5,dz:"af19",qsub:0,anti:"hnf",nad:138,kd:2,hco3d:32,cad:1.25,temp:36.5,
@@ -715,8 +715,8 @@ const HD_FARM={id:"hd_farm",titulo:"Antibióticos alrededor de la HD",
  formula:'Dosis de la guía IDSA de bacteriemia por catéter (2009, vigente sin actualización), en pacientes en HD: vancomicina 20 mg/kg de carga y 500 mg al final de cada sesión; cefazolina 20 mg/kg; ceftazidima 1 g; gentamicina 1 mg/kg (máx 100 mg); todas después de la HD.',
  ref:"Mermel, Clin Infect Dis 2009;49:1 (IDSA, bacteriemia por catéter) · Rybak, Am J Health Syst Pharm 2020;77:835 (vancomicina) · KDOQI acceso vascular 2019"};
 
-const hdLista=(tit,c,items)=>(x,f)=>{tTxt(x,tit,4,3,c,8);items.forEach((s,i)=>{const on=Math.floor(f/14)%items.length===i;
- tBox(x,6,16+i*16,148,13,on?"#17283a":"#0e1c2c",on?c:"#2b4a6b");tTxt(x,s,10,19+i*16,on?c:TPAL.txt,7)})};
+const hdLista=(tit,c,items)=>(x,f)=>{pTxt(x,tit,4,3,c,8);items.forEach((s,i)=>{const on=Math.floor(f/14)%items.length===i;
+ pB(x,6,16+i*16,148,13,on?"#17283a":"#0e1c2c",on?c:"#2b4a6b");pTxt(x,s,10,19+i*16,on?c:TPAL.txt,7)})};
 const HD_L7=[
  {t:"<b>Embolia aérea</b>: pinza la línea venosa, para la bomba, decúbito lateral izquierdo con la cabeza abajo y O₂ al 100 %. Cámara hiperbárica si hay déficit neurológico.",
   dib:hdLista("EMBOLIA AÉREA",TPAL.bad,["pinza venosa · para bomba","decúbito lateral izquierdo","cabeza abajo","O₂ 100 % · hiperbárica"])},

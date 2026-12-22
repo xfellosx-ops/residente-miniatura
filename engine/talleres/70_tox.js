@@ -35,7 +35,7 @@
 let TOXK=2;
 const toxLam=dib=>(x,f)=>{TOXK=1;try{dib(x,f)}finally{TOXK=2}};
 function toxPx(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X*TOXK,Y*TOXK,W*TOXK,H*TOXK)}
-function toxTx(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=((px||9)*(TOXK===1?.8:1))+"px monospace";x.textBaseline="top";x.fillText(s,X*TOXK,Y*TOXK)}
+function toxTx(x,s,X,Y,c,px){return pTxt(x,s,X*TOXK,Y*TOXK,c,(px||9)*(TOXK===1?.8:1))}
 function toxLn(x,pts,c,w){x.strokeStyle=c;x.lineWidth=(w||2)*TOXK;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*TOXK,p[1]*TOXK):x.moveTo(p[0]*TOXK,p[1]*TOXK));x.stroke()}
 function toxGotas(x,pts,c,t,vel){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
  if(L<=0)return;for(let k=0;k<4;k++){let s=((t*vel/1000)+k*L/4)%L;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const f=seg[i]?s/seg[i]:0;toxPx(x,pts[i][0]+(pts[i+1][0]-pts[i][0])*f-1,pts[i][1]+(pts[i+1][1]-pts[i][1])*f-1,2,2,c);break}s-=seg[i]}}}
