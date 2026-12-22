@@ -11,9 +11,10 @@
      HELIOS (Gastroenterology 2012;142:782); APACHE (resumen EASL 2026, J Hepatol 2026;84:S8); EASL FHA 2017 (J Hepatol 2017;66:1047);
      Cardoso, Hepatology 2018 (TRRC y amonio); King's College (O'Grady 1989; lactato: Bernal, Lancet 2002);
      MELD (Kamath 2001; Wiesner 2003), MELD-Na (Kim, NEJM 2008), MELD 3.0 (Kim, Gastroenterology 2021).
-   Sepsis: EUPHRATES (JAMA 2018;320:1455); TIGRIS (Lancet Respir Med 2026); CytoSorb: Becker, Crit Care 2023; Heymann, Crit Care Med 2023;
-     SSC 2021. IC: UNLOAD (JACC 2007), CARRESS-HF (NEJM 2012), AVOID-HF (JACC HF 2016), ADVOR (NEJM 2022), CLOROTIC (Eur Heart J 2023),
-     ROSE-AHF (JAMA 2013), ESC IC 2021/2023. LVAD: ISHLT MCS 2023. ECCO2R: REST (JAMA 2021;326:1013). EXTRIP valproato (Clin Toxicol 2015).
+   Sepsis: EUPHRATES (JAMA 2018;320:1455); Tigris (Lancet Respir Med 2026; artículo primario no abierto, cifras de resumen y revisiones de 2026);
+     CytoSorb: Becker, Crit Care 2023;27:215; Heymann, Crit Care Med 2023;51:1659; SSC 2026 (sugiere no usar purificación sanguínea, incluida polimixina B). IC: UNLOAD (JACC 2007;49:675), CARRESS-HF (NEJM 2012;367:2296), AVOID-HF (JACC HF 2016;4:95), ADVOR (NEJM 2022;387:1185), CLOROTIC (Eur Heart J 2023;44:411),
+     ROSE-AHF (JAMA 2013;310:2533), ESC IC 2021/2023. LVAD: ISHLT MCS 2023 (J Heart Lung Transplant 2023;42:e1; meta de PAM no verificada en el texto).
+   Revisión dic 2026: cifras de Larsen, RELIEF, HELIOS, FULMAR, REST, EUPHRATES, Becker, Heymann, Bernal, Wiesner y EXTRIP cotejadas con PubMed. ECCO2R: REST (JAMA 2021;326:1013). EXTRIP valproato (Clin Toxicol 2015).
    Las pantallas imitan el ESTILO de un monitor, sin logotipos. Presiones y riesgos son modelos didácticos, no predicciones. */
 
 /* ---------- modelo ECMO + TRRC (una sola fuente de verdad) ---------- */
@@ -196,7 +197,7 @@ const OTR_HEP={id:"otr_hep",titulo:"Heparina y anti-Xa en ECMO",
   const ni=Math.max(0,inf+d),dia=ni*peso*24,caida=100*(1-otrNum(v.plq,150)/Math.max(1,otrNum(v.plq0,220)));
   return [{lab:"Anti-Xa vs meta",val:tN(a,2)+" (meta "+tN(lo,1)+"–"+tN(hi,1)+")",nivel:a<lo||a>hi?"warn":"ok"},
    {lab:"Nueva infusión",val:tN(ni,0)+" UI/kg/h = "+tN(ni*peso,0)+" UI/h",nivel:v.sang==="mayor"?"bad":d?"warn":"ok",nota:(bolo?"Bolo "+bolo+" UI/kg = "+tN(bolo*peso,0)+" UI. ":"")+(pausa?"Pausa "+pausa+" min. ":"")+"Nuevo anti-Xa en 6 h."+(v.sang==="mayor"?" Sangrado mayor: detén la heparina y decide con el equipo ECMO.":"")},
-   {lab:"Dosis diaria",val:dia,u:"UI/día",d:0,nivel:dia>35000?"warn":"ok",nota:dia>35000?"> 35,000 UI/día sin meta: resistencia a heparina. Antitrombina NO de rutina (ISTH 2026); revisa el laboratorio.":"Bolo al canular: 50–100 UI/kg (ELSO)."},
+   {lab:"Dosis diaria",val:dia,u:"UI/día",d:0,nivel:dia>35000?"warn":"ok",nota:dia>35000?"> 35,000 UI/día sin meta: resistencia a heparina. Antitrombina NO de rutina (ISTH 2026); revisa el laboratorio.":"Bolo al canular: 50–100 UI/kg (ELSO; menos si hay sangrado o cirugía reciente)."},
    {lab:"Caída de plaquetas",val:caida,u:"%",d:0,nivel:caida>50?"bad":caida>30?"warn":"ok",nota:caida>50?"> 50 % entre el día 5 y 10: calcula 4T y piensa en TIH; el ECMO también consume plaquetas.":"El circuito consume plaquetas; sigue la tendencia."},
    {lab:"TRRC integrada",val:"sin anticoagulante extra",nivel:"ok",nota:"La heparina del ECMO protege el filtro. Citrato regional si el filtro dura poco o hay sangrado (datos escasos en VA)."}]},
  formula:'Nomograma didáctico: anti-Xa < meta −0.2 → +3 UI/kg/h (± bolo 25 UI/kg); −0.1 a −0.2 → +2; < meta → +1; en meta → igual; hasta +0.1 sobre la meta → −1; +0.1 a +0.3 → pausa 30 min y −2; más → pausa 60 min y −3. '+
@@ -227,7 +228,7 @@ const OTR_HVP={id:"otr_hvp",titulo:"Plasmaféresis de alto volumen (FHA)",
   return [{lab:"Peso ideal (Devine)",val:pi,u:"kg",d:1,nivel:"ok"},{lab:"Recambio por sesión (15 % del peso ideal)",val:rec,u:"L",d:1,nivel:rec>12?"warn":"ok",nota:"Larsen: 8–12 L por sesión, 3 días seguidos."},
    {lab:"Volúmenes plasmáticos por sesión",val:rec/vp,d:1,nivel:"ok",nota:"Volumen plasmático ≈ "+tN(vp,1)+" L (70 mL/kg × (1 − Hto))."},
    {lab:"Unidades de PFC por sesión",val:uds,d:0,nivel:"warn",nota:"Mucho citrato: mide Ca iónico cada hora y repón calcio; vigila sodio y alcalosis."},
-   {lab:"Resultado del ensayo",val:"58.7 vs 47.8 %",nivel:"ok",nota:"Supervivencia libre de trasplante con recambio vs estándar (HR 0.56). Beneficio también en quienes no se trasplantaron."}]},
+   {lab:"Resultado del ensayo",val:"58.7 vs 47.8 %",nivel:"ok",nota:"Supervivencia hospitalaria con recambio vs estándar (HR 0.56). El beneficio fue en quienes no se trasplantaron; antes del trasplante no cambió la supervivencia."}]},
  formula:'Peso ideal: mujer 45.5 + 0.91 × (talla − 152.4); hombre 50 + 0.91 × (talla − 152.4). Recambio = 0.15 × peso ideal (L).',
  ref:"Larsen et al., J Hepatol 2016;64:69 · EASL FHA 2017 · ASFA 2023"};
 
@@ -275,7 +276,7 @@ const OTR_KCC={id:"otr_kcc",titulo:"Criterios del King's College",
   {k:"dias",lab:"Ictericia → encefalopatía",u:"días",v:2,step:1},{k:"bili",lab:"Bilirrubina",u:"mg/dL",v:4,step:.1}],
  calc:v=>{const ph=otrNum(v.ph,7.4),lac=otrNum(v.lac,1),inr=otrNum(v.inr,1),cr=otrNum(v.cr,1),eh=+v.eh||0,ed=otrNum(v.edad,40);
   if(v.et==="apap"){const a=ph<7.3,b=inr>6.5&&cr>3.4&&eh>=3,c=lac>3;const si=a||b;
-   return [{lab:"Paracetamol",val:si?"CUMPLE":"no cumple",nivel:si?"bad":"ok",nota:si?"Refiere hoy a un centro de trasplante.":"Repite cada 6–12 h: la evolución manda."},
+   return [{lab:"Paracetamol",val:si?"CUMPLE":c?"CUMPLE (lactato)":"no cumple",nivel:si||c?"bad":"ok",nota:si?"Refiere hoy a un centro de trasplante.":c?"Solo por el criterio modificado de lactato (Bernal): también justifica referir hoy.":"Repite cada 6–12 h: la evolución manda."},
     {lab:"pH < 7.30 tras reanimar (solo)",val:a?"sí":"no",nivel:a?"bad":"ok",nota:"pH "+tN(ph,2)+"."},
     {lab:"INR > 6.5 + Cr > 3.4 + EH III–IV",val:(inr>6.5?1:0)+(cr>3.4?1:0)+(eh>=3?1:0)+"/3",nivel:b?"bad":"ok"},
     {lab:"Lactato > 3.0 tras reanimar (Bernal)",val:c?"sí":"no",nivel:c?"bad":"ok",nota:"Añade sensibilidad: > 3.5 a las 4 h o > 3.0 tras reanimar."}]}
@@ -294,13 +295,13 @@ const OTR_ADS={id:"otr_ads",titulo:"¿Hemoadsorción? Guía rápida",
  calc:v=>{const D={
   cyto:[["Qué quita","Moléculas de 5–60 kDa: citocinas, mioglobina, bilirrubina… y fármacos","warn","Adsorbe antibióticos y anticoagulantes (ticagrelor, rivaroxabán): ajusta dosis."],
    ["Evidencia","RR mortalidad 1.07 (0.88–1.31)","bad","34 estudios (Becker 2023). En ECA, más mortalidad: RR 1.22 (Heymann 2023)."],
-   ["Cuándo pensarlo","Retiro de ticagrelor/rivaroxabán en cirugía cardiaca urgente; ensayos","warn","No en sepsis de rutina. Se satura: cambio cada 12–24 h."]],
+   ["Cuándo pensarlo","Retiro de ticagrelor/rivaroxabán en cirugía cardiaca urgente; ensayos","warn","No en sepsis de rutina. Se satura: máximo 24 h por cartucho; 8–12 h el primer día si se usa en choque."]],
   oxiris:[["Qué quita","Endotoxina y citocinas, además de hacer TRRC","ok","Membrana AN69 con polietilenimina y heparina, 1.5 m²."],
    ["Evidencia","ensayos pequeños, sin beneficio en mortalidad","warn","Baja marcadores; resultados clínicos inciertos."],
    ["Cuándo pensarlo","Si ya necesita TRRC y el equipo lo tiene","ok","No suma circuito; no sustituye la fuente ni el antibiótico."]],
   pmx:[["Qué quita","Endotoxina (fibras con polimixina B)","ok","2 sesiones de 2 h, separadas ≈ 24 h."],
-   ["Evidencia","TIGRIS 2026: probable beneficio a 90 días","ok","Con EAA 0.60–0.89 y MODS > 9: ≈ 15–17 % menos mortalidad. EUPHRATES (todos con EAA ≥ 0.6): 37.7 vs 34.5 %, sin diferencia."],
-   ["Cuándo pensarlo","Choque séptico por gramnegativos con EAA intermedia y disfunción alta","warn","Ley anterior: SSC 2021 la desaconsejaba. Disponibilidad y costo limitan."]],
+   ["Evidencia","Tigris 2026: señal favorable, por confirmar","warn","EAA 0.60–0.89 y MODS > 9: mortalidad a 28 d 39 vs 45 % (bayesiano, ≈ 150 pacientes). EUPHRATES (EAA ≥ 0.6): 37.7 vs 34.5 %, sin diferencia."],
+   ["Cuándo pensarlo","Choque séptico con EAA 0.60–0.89 y MODS alto, en protocolo","warn","SSC 2026 aún sugiere no usarla (condicional, certeza baja). Disponibilidad y costo limitan."]],
   seraph:[["Qué quita","Bacterias, virus y algunas citocinas (heparina unida)","warn","Volumen de cebado bajo; se monta en TRRC o bomba única."],
    ["Evidencia","series y uso de emergencia en COVID-19 (2020)","bad","Sin ECA de mortalidad."],
    ["Cuándo pensarlo","Solo en protocolos de investigación","warn","No sustituye antibiótico ni control de la fuente."]],
@@ -311,7 +312,7 @@ const OTR_ADS={id:"otr_ads",titulo:"¿Hemoadsorción? Guía rápida",
   if(v.fuente==="no")o.unshift({lab:"⚠ Primero lo primero",val:"fuente y antibiótico",nivel:"bad",nota:"Ningún adsorbente compensa una fuente sin controlar ni un antibiótico tardío."});
   o.push({lab:"Regla de oro",val:"0 adsorbentes sin indicación clara",nivel:"warn",nota:"Evidencia limitada: úsalos en protocolo, mide un objetivo (EAA, vasopresor, nivel del fármaco) y suspende si no cambia."});
   return o},
- ref:"Becker, Crit Care 2023 · Heymann, Crit Care Med 2023 · EUPHRATES, JAMA 2018;320:1455 · TIGRIS, Lancet Respir Med 2026 · SSC 2021 · ADQI–ELSO 2026 · ASFA 2023"};
+ ref:"Becker, Crit Care 2023;27:215 · Heymann, Crit Care Med 2023;51:1659 · EUPHRATES, JAMA 2018;320:1455 · Tigris, Lancet Respir Med 2026 · SSC 2026 · ADQI–ELSO 2026 · ASFA 2023"};
 
 /* ---------- 3. CASOS ---------- */
 const otrBase=o=>Object.assign({tipo:"va",qecmo:4,pam:70,vol:"sobre",coag:0,conn:"ninguna",reg:"no",qb:150,peso:75,hto:30,qd:1000,qpost:500,quf:0,antixa:.4,anticrrt:"sistemica"},o||{});
@@ -391,7 +392,7 @@ const OTR_CASOS=[
   op:[{t:"MARS diario para retirar toxinas unidas a la albúmina",pts:1,sig:"fin",ef:st=>{st.nh3=Math.max(80,st.nh3-20)},
     fb:"Seguro, pero FULMAR no mostró más supervivencia (muchos se trasplantaron antes de tratarse). Opción si no hay recambio plasmático."},
    {t:"Recambio plasmático de alto volumen por 3 días",pts:2,sig:"fin",ef:st=>{st.hvp=1;st.inr=1.8;st.edema=Math.max(0,st.edema-1)},
-    fb:"Larsen 2016: 15 % del peso ideal al día por 3 días mejoró la supervivencia libre de trasplante (58.7 vs 47.8 %). Repón con plasma y vigila el calcio."},
+    fb:"Larsen 2016: 15 % del peso ideal al día por 3 días; supervivencia hospitalaria 58.7 vs 47.8 %, a expensas de quienes no se trasplantaron. Repón con plasma y vigila el calcio."},
    {t:"Nada más: soporte estándar y esperar el injerto",pts:0,sig:"fin",ef:st=>{},
     fb:"El soporte estándar es la base, pero con criterios de mal pronóstico el recambio de alto volumen tiene el mejor respaldo como puente."}]}},
  fin:st=>"Amonio "+st.nh3+" µmol/L, Na "+st.na+", edema "+["ausente","incipiente","franco"][st.edema]+(st.hvp?", con recambio de alto volumen":"")+". En FHA: lista temprana, TRRC por amonio y recambio como puente; MARS sin beneficio en supervivencia.",
@@ -413,7 +414,7 @@ const OTR_CASOS=[
   op:[{t:"La suspendo: ya demostró que no responde a terlipresina",pts:0,sig:"n3",ef:st=>{st.terli=0;st.cr=3.4},
     fb:"Aún no llega a la dosis máxima tolerada. Se suspende tras 48 h a dosis máxima sin mejoría, no antes."},
    {t:"Subo terlipresina, p. ej. a 4 mg/día, y reviso en 24 h",pts:2,sig:"n3",ef:st=>{st.terli=4},
-    fb:"ADQI-ICA 2024: si la Cr no baja 25 % en 24 h, aumenta la dosis hasta 12 mg/día. Vigila isquemia, saturación y volumen."},
+    fb:"En infusión se sube cada 24–48 h si la Cr no baja ≥ 25 %, hasta 12 mg/día (EASL, ADQI-ICA). Vigila isquemia, saturación y volumen."},
    {t:"Agrego MARS para tratar el síndrome hepatorrenal",pts:0,sig:"n3",ef:st=>{},
     fb:"ADQI-ICA 2024: evidencia insuficiente para soporte hepático extracorpóreo en la LRA de la cirrosis. HELIOS solo vio señal en subgrupos."}]},
   n3:{t:"Día 6 a 12 mg/día: Cr 3.9, oliguria, SpO₂ 89 % con estertores. Está en lista de trasplante.",pre:st=>{st.cr=3.9;st.spo2=89;st.edema=1;st.terli=12},
@@ -439,14 +440,14 @@ const OTR_CASOS=[
    {t:"Cambio el filtro por oXiris para adsorber endotoxina",pts:1,sig:"n2",ef:st=>{st.disp="oXiris"},
     fb:"Aceptable si ya está en TRRC, sin circuito extra, pero su beneficio clínico no está probado y no sustituye el control de la fuente."}]},
   n2:{t:"Operado y con meropenem. A las 12 h: norepinefrina 0.5, EAA 0.72 y MODS 12. ¿Y ahora?",pre:st=>{st.fuente=1;st.abx="meropenem"},
-  op:[{t:"Sin adsorción: solo el manejo estándar optimizado",pts:1,sig:"fin",ef:st=>{st.nor=.4},
-    fb:"Defendible si no hay polimixina ni EAA: TIGRIS es un ECA pequeño y abierto. Pero este paciente es justo el perfil que se benefició."},
+  op:[{t:"Sin adsorción: solo el manejo estándar optimizado",pts:2,sig:"fin",ef:st=>{st.nor=.4},
+    fb:"Lo que sugiere SSC 2026: no purificación sanguínea de rutina. Tigris dio una señal en este perfil, pero con muestra pequeña y prior informativo; falta confirmarla."},
    {t:"CytoSorb cambiado cada 24 h hasta retirar la norepinefrina",pts:0,sig:"fin",ef:st=>{st.disp="CytoSorb";st.nor=.45},
     fb:"Sin beneficio en mortalidad y con riesgo de bajar el antibiótico. Su perfil es de endotoxemia, no de 'tormenta de citocinas'."},
-   {t:"Polimixina B, 2 sesiones de 2 h, por el perfil de TIGRIS",pts:2,sig:"fin",ef:st=>{st.disp="polimixina B";st.nor=.25;st.lac=2.4},
-    fb:"TIGRIS 2026: con EAA 0.60–0.89 y MODS > 9, alta probabilidad de menos mortalidad a 90 días. Ley anterior: SSC 2021 la desaconsejaba (EUPHRATES neutro)."}]}},
- fin:st=>"Norepinefrina "+tN(st.nor,2)+", lactato "+tN(st.lac,1)+", adsorbente: "+st.disp+". La adsorción se considera DESPUÉS de fuente y antibiótico, en un perfil definido y con un objetivo medible.",
- ref:"Becker, Crit Care 2023 · Heymann, Crit Care Med 2023 · EUPHRATES, JAMA 2018 · TIGRIS, Lancet Respir Med 2026 · SSC 2021"},
+   {t:"Polimixina B, 2 sesiones de 2 h, por el perfil de Tigris",pts:2,sig:"fin",ef:st=>{st.disp="polimixina B";st.nor=.3;st.lac=2.8},
+    fb:"Defendible solo en este perfil (EAA 0.60–0.89, MODS > 9), en protocolo y si tu centro la tiene: Tigris, probable beneficio a 90 días. SSC 2026 aún sugiere no usarla."}]}},
+ fin:st=>"Norepinefrina "+tN(st.nor,2)+", lactato "+tN(st.lac,1)+", adsorbente: "+st.disp+". La adsorción va DESPUÉS de fuente y antibiótico, en un perfil definido, con objetivo medible; SSC 2026 no la recomienda de rutina.",
+ ref:"Becker, Crit Care 2023 · Heymann, Crit Care Med 2023 · EUPHRATES, JAMA 2018 · Tigris, Lancet Respir Med 2026 · SSC 2026 (Crit Care Med 2026)"},
 
 {id:"otr_c6",titulo:"IC con resistencia a diuréticos",
  intro:'Mujer de 71 años con ICFEr (FEVI 25 %), +10 kg y Cr 1.6 → 1.9 mg/dL. Furosemida 80 mg IV c/12 h: a las 2 h, sodio urinario 35 mmol/L y 600 mL en 6 h.',
@@ -455,7 +456,7 @@ const OTR_CASOS=[
   ["Diuresis",tN(st.diu,1)+" L/día",st.diu<2?"warn":"ok"],["UF",st.uf?st.uf+" mL/h":"no","ok"],["Hto",st.hto+" %",st.hto>37?"warn":"ok"]],
  nodos:{n1:{t:"La respuesta diurética es insuficiente. ¿Qué sigue?",
   op:[{t:"Duplico el asa y agrego acetazolamida o tiazida",pts:2,sig:"n2",ef:st=>{st.una=95;st.diu=2.4;st.peso=89.5},
-    fb:"Natriuresis < 50–70 mmol/L a las 2 h es mala respuesta: se duplica el asa y se bloquea en secuencia (ADVOR, CLOROTIC). Es el algoritmo de CARRESS-HF."},
+    fb:"Natriuresis < 50–70 mmol/L a las 2 h es mala respuesta: se duplica el asa y se bloquea en secuencia (ADVOR, CLOROTIC; la tiazida sube más la Cr). Algoritmo de CARRESS-HF."},
    {t:"Ultrafiltración periférica fija a 200 mL/h desde hoy",pts:0,sig:"n2",ef:st=>{st.uf=200;st.cr=2.3;st.peso=89},
     fb:"CARRESS-HF: en síndrome cardiorrenal, la UF a 200 mL/h igualó el peso perdido pero empeoró la creatinina y tuvo más eventos adversos que el escalonamiento."},
    {t:"Suspendo el diurético porque subió la creatinina",pts:0,sig:"n2",ef:st=>{st.peso=93;st.cr=2.1},
@@ -500,7 +501,7 @@ const OTR_CASOS=[
   op:[{t:"HD de 4 h con UF de 3 L, guiada por la presión automática",pts:0,sig:"n2",ef:st=>{st.k=4.5;st.uf=750},
     fb:"Con flujo continuo el baumanómetro automático no es confiable, y 3 L en 4 h vacían el VI: succión, arritmias y caída del flujo."},
    {t:"PAM por Doppler o línea arterial, y TRRC con UF lenta",pts:2,sig:"n2",ef:st=>{st.k=5.2;st.uf=100},
-    fb:"Sin pulso, la PAM se mide con Doppler o línea arterial (meta habitual 70–90). La TRRC evita la hipovolemia brusca que provoca succión."},
+    fb:"Sin pulso, la PAM se mide con Doppler o línea arterial (meta habitual 70–80, evita > 90). La TRRC evita la hipovolemia brusca que provoca succión."},
    {t:"Diálisis peritoneal aguda para no puncionar con el INR alto",pts:1,sig:"n2",ef:st=>{st.k=5.8;st.uf=60},
     fb:"La DP se ha usado con LVAD y evita accesos, pero con K 6.4 y +6 kg necesitas un control rápido y predecible."}]},
   n2:{t:"Suena la alarma del LVAD: flujo 3.1 L/min, pulsatilidad baja y extrasístoles ventriculares.",pre:st=>{st.flujo=3.1;st.pi=1.8;st.suc=1},
@@ -557,7 +558,7 @@ const OTR_L2=[
    tBox(x,70,22,18,20,"#0e1c2c",TPAL.gris);tBox(x,70,50,18,20,"#0e1c2c",TPAL.naranja);tBox(x,110,30,30,30,"#132b40",TPAL.azul);tTxt(x,"HD",118,42,TPAL.azul,7);
    otrCamino(x,[[56,40],[64,40],[64,32],[70,32]],"#c9d6e3","#f4f4f4",f);otrCamino(x,[[88,32],[96,32],[96,60],[88,60]],"#c9d6e3","#f4f4f4",f);tTxt(x,"plasma con albúmina",18,72,TPAL.blanco,7)}},
  {t:"<b>Evidencia</b>: bajan bilirrubina y amonio y mejora la encefalopatía, pero RELIEF, FULMAR y HELIOS <b>no</b> mostraron más supervivencia. Hoy el recambio plasmático tiene mejor respaldo.",
-  dib:(x,f)=>trrcLista(x,f,"QUÉ DICEN LOS ENSAYOS",["RELIEF (MARS, ACLF): neutro","FULMAR (MARS, FHA): neutro","HELIOS (Prometheus): neutro","Larsen (recambio, FHA): benéfico","APACHE (recambio, ACLF): resumen +"],TPAL.amar)}];
+  dib:(x,f)=>trrcLista(x,f,"QUÉ DICEN LOS ENSAYOS",["RELIEF (MARS, ACLF): neutro","FULMAR (MARS, FHA): neutro","HELIOS (Prometheus): neutro","Larsen (recambio, FHA): benéfico","APACHE (recambio, ACLF): +"],TPAL.amar)}];
 
 const OTR_L3=[
  {t:"<b>Adsorción</b>: la sangre atraviesa una columna con superficie enorme que 'pega' moléculas. Quita lo que se adhiere, no lo que filtra la membrana.",
@@ -570,8 +571,8 @@ const OTR_L3=[
    const on=Math.floor(f/14)%4===i;tBox(x,8,16+i*18,144,14,on?"#17283a":"#0e1c2c",r[2]);tTxt(x,r[0],12,19+i*18,r[2],8);tTxt(x,r[1],80,20+i*18,TPAL.dim,7)})}},
  {t:"La columna <b>se satura</b> en horas y también atrapa <b>antibióticos</b>. Sin plan de cambio ni ajuste de dosis, puedes quitar más fármaco que citocina.",
   dib:(x,f)=>{tTxt(x,"SATURACIÓN",4,3,TPAL.txt,8);const s=Math.min(1,(f%120)/90);tBox(x,20,30,120,14,"#0e1c2c","#2b4a6b");tBox(x,20,30,Math.round(120*s),14,s>.8?TPAL.bad:TPAL.naranja);
-   tTxt(x,Math.round(s*100)+" % saturada",54,33,TPAL.txt,7);tTxt(x,"antibiótico también se adsorbe",14,56,TPAL.warn,7);tTxt(x,"cambio CytoSorb c/12–24 h",24,68,TPAL.dim,7)}},
- {t:"<b>Cuándo sí</b>: polimixina B en choque séptico con EAA 0.60–0.89 y MODS alto (TIGRIS); retiro de ticagrelor en cirugía urgente. <b>Cuándo no</b>: sepsis 'de rutina' o fuente sin controlar.",
+   tTxt(x,Math.round(s*100)+" % saturada",54,33,TPAL.txt,7);tTxt(x,"antibiótico también se adsorbe",14,56,TPAL.warn,7);tTxt(x,"CytoSorb: máx. 24 h/cartucho",24,68,TPAL.dim,7)}},
+ {t:"<b>Quizá</b>: polimixina B con EAA 0.60–0.89 y MODS alto (Tigris; SSC 2026 aún en contra); retiro de ticagrelor en cirugía urgente. <b>No</b>: sepsis 'de rutina' o fuente sin controlar.",
   dib:(x,f)=>trrcLista(x,f,"DECISIÓN",["fuente y antibiótico primero","perfil definido (EAA, fármaco)","objetivo medible","plan de cambio y dosis","suspende si no cambia"],TPAL.ok)}];
 
 const OTR_L4=[
@@ -593,26 +594,26 @@ const OTR_L4=[
 /* fichas de guardia (láminas de lista) */
 const OTR_F1=[
  {t:"<b>Falla hepática aguda</b>: amonio > 150 µmol/L sostenido o edema cerebral → TRRC temprana (no intermitente), dosis alta y Na 145–150. Refiere temprano a trasplante.",
-  dib:(x,f)=>trrcLista(x,f,"FHA: RIÑÓN Y CEREBRO",["King's College al ingreso y c/12 h","TRRC si amonio > 150","Na 145–150 (salina hipertónica)","nada de HD intermitente con edema","normotermia, cabecera 30°"],TPAL.ok)},
- {t:"<b>Recambio plasmático de alto volumen</b> (15 % del peso ideal/día × 3) es el único soporte con beneficio en supervivencia en FHA. En ACLF, APACHE (2026) sugiere beneficio; falta el artículo completo.",
-  dib:(x,f)=>trrcLista(x,f,"PUENTE AL TRASPLANTE",["recambio de alto volumen (Larsen)","MARS/Prometheus: sin beneficio","TRRC para amonio y líquidos","calcio iónico cada hora"],TPAL.amar)},
+  dib:(x,f)=>trrcLista(x,f,"FHA: RIÑÓN Y CEREBRO",["King's College al ingreso y c/12h","TRRC si amonio > 150","Na 145–150 (salina hipertónica)","edema: no HD intermitente","normotermia, cabecera 30°"],TPAL.ok)},
+ {t:"<b>Recambio plasmático de alto volumen</b> (15 % del peso ideal/día × 3) es el único soporte con beneficio en supervivencia sin trasplante en FHA. En ACLF, APACHE (2026) sugiere beneficio; falta el artículo completo.",
+  dib:(x,f)=>trrcLista(x,f,"PUENTE AL TRASPLANTE",["recambio alto volumen (Larsen)","MARS/Prometheus: sin beneficio","TRRC para amonio y líquidos","calcio iónico cada hora"],TPAL.amar)},
  {t:"<b>SHR-AKI (ADQI-ICA 2024)</b>: cirrosis con ascitis, LRA KDIGO o diuresis ≤ 0.5 mL/kg/h por 6 h, sin mejoría 24 h tras volumen (si estaba indicado) y sin otra causa evidente.",
   dib:(x,f)=>trrcLista(x,f,"SHR-AKI 2024",["cirrosis con ascitis","LRA por Cr o diuresis","sin mejoría 24 h tras volumen","sin otra causa clara","ya no se exigen 48 h de albúmina"],TPAL.azul)},
- {t:"<b>Tratamiento</b>: terlipresina 2–12 mg/día en infusión (o 1–2 mg c/6 h) + albúmina 20–40 g/día. Sube cada 24 h si la Cr no baja 25 %. Suspende con edema pulmonar o isquemia.",
-  dib:(x,f)=>trrcLista(x,f,"TERLIPRESINA",["infusión: menos efectos adversos","↑ dosis si Cr no baja 25 %/24 h","SpO₂ y volumen cada turno","alto: 48 h a dosis máx. sin efecto","máximo 14 días"],TPAL.morado)},
+ {t:"<b>Tratamiento</b>: terlipresina 2–12 mg/día en infusión (o 1–2 mg c/6 h) + albúmina 20–40 g/día. Sube cada 24–48 h si la Cr no baja ≥ 25 %. Suspende con edema pulmonar o isquemia.",
+  dib:(x,f)=>trrcLista(x,f,"TERLIPRESINA",["infusión: menos efectos adversos","↑ c/24–48 h si Cr no baja 25 %","SpO₂ y volumen cada turno","alto: dosis máx. 48 h sin efecto","máximo 14 días"],TPAL.morado)},
  {t:"<b>TRR en cirrosis</b>: individualiza; en el candidato a trasplante es puente. En quien no es candidato, habla de metas: la supervivencia sin trasplante es muy baja.",
-  dib:(x,f)=>trrcLista(x,f,"¿TRR EN CIRROSIS?",["candidato: puente al trasplante","no candidato: metas de cuidado","TRRC si inestable o con EH","citrato posible con vigilancia","MELD alto: mal pronóstico"],TPAL.warn)}];
+  dib:(x,f)=>trrcLista(x,f,"¿TRR EN CIRROSIS?",["candidato: puente al trasplante","no candidato: metas de cuidado","TRRC si inestable o con EH","citrato: Ca total/iónico ≤ 2.5","MELD alto: mal pronóstico"],TPAL.warn)}];
 const OTR_F2=[
  {t:"<b>SCUF</b>: solo ultrafiltración por TRRC, sin depuración. Útil en sobrecarga con electrolitos aceptables. En IC, primero diuréticos escalonados guiados por natriuresis.",
-  dib:(x,f)=>trrcLista(x,f,"SCUF Y CARDIORRENAL",["Na urinario a las 2 h < 50–70 = mala respuesta","duplica asa + bloqueo secuencial","UF ajustable si refractario","Hto y Cr para ajustar la UF"],TPAL.ok)},
- {t:"<b>LVAD</b>: PAM por Doppler (meta 70–90), UF lenta mirando flujo y pulsatilidad (succión = falta de precarga). Ya anticoagulado con warfarina; evita catéteres permanentes.",
+  dib:(x,f)=>trrcLista(x,f,"SCUF Y CARDIORRENAL",["NaU 2 h < 50–70: mala respuesta","duplica asa + bloqueo secuencial","UF ajustable si refractario","Hto y Cr para ajustar la UF"],TPAL.ok)},
+ {t:"<b>LVAD</b>: PAM por Doppler (meta 70–80, evita > 90), UF lenta mirando flujo y pulsatilidad (succión = falta de precarga). Ya anticoagulado con warfarina; evita catéteres permanentes.",
   dib:(x,f)=>trrcLista(x,f,"TRR CON LVAD",["PAM por Doppler o línea arterial","TRRC si inestable","succión: para la UF y repón","FAV o DP para crónico","decide con el equipo de falla"],TPAL.azul)},
  {t:"<b>ECCO₂R</b> acoplado a TRRC: un pulmón de membrana en el circuito de bajo flujo quita parte del CO₂. REST (2021): sin beneficio en mortalidad y más sangrado.",
-  dib:(x,f)=>trrcLista(x,f,"ECCO₂R + TRRC",["bajo flujo: quita CO₂, no oxigena","REST 2021: neutro, más sangrado","solo en protocolo o ensayo","misma anticoagulación del circuito"],TPAL.morado)},
+  dib:(x,f)=>trrcLista(x,f,"ECCO₂R + TRRC",["quita CO₂, no oxigena","REST 2021: neutro, más sangrado","solo en protocolo o ensayo","anticoagula el circuito"],TPAL.morado)},
  {t:"<b>Temperatura</b>: la TRRC enfría (pierde calor y oculta la fiebre). Puede ayudar a recalentar en hipotermia si no hay ECMO VA, que es lo indicado en paro hipotérmico.",
-  dib:(x,f)=>trrcLista(x,f,"TEMPERATURA",["calentador siempre encendido","la TRRC oculta la fiebre","hipotermia con paro: ECMO VA","TRRC/HD: alternativa para recalentar"],TPAL.warn)},
- {t:"<b>Aféresis especiales</b> (ASFA 2023): LDL-aféresis en hipercolesterolemia familiar homocigota; leucocitaféresis en hiperleucocitosis (evidencia baja); fotoféresis en EICH, linfoma cutáneo y rechazo. Pediatría: centros especializados.",
-  dib:(x,f)=>trrcLista(x,f,"AFÉRESIS ESPECIALES",["LDL-aféresis: HF homocigota","leucocitaféresis: no retrasa quimio","fotoféresis: EICH, LCCT, rechazo","inmunoadsorción: ABOi, rechazo","pediatría: centro especializado"],TPAL.amar)}];
+  dib:(x,f)=>trrcLista(x,f,"TEMPERATURA",["calentador siempre encendido","la TRRC oculta la fiebre","hipotermia con paro: ECMO VA","TRRC/HD: opción para recalentar"],TPAL.warn)},
+ {t:"<b>Aféresis especiales</b> (ASFA 2023): LDL-aféresis en HF homocigota (cat. I); leucocitaféresis en hiperleucocitosis (evidencia baja); fotoféresis en EICH (II), linfoma cutáneo eritrodérmico (I) y rechazo (II).",
+  dib:(x,f)=>trrcLista(x,f,"AFÉRESIS ESPECIALES",["LDL-aféresis: HF homocigota (I)","leucoaféresis: sin retrasar QT","fotoféresis: LCCT (I), EICH (II)","inmunoadsorción: ABOi, rechazo","pediatría: centro especializado"],TPAL.amar)}];
 
 /* ---------- registro ---------- */
 taller({id:"otras",icon:"🫁",titulo:"Otras terapias extracorpóreas",
