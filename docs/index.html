@@ -241,7 +241,7 @@ const gsIds=()=>Object.keys(GS).filter(id=>id!=="_m");
 const hoyF=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 /* meta dinámica: nuevas por día para ver todo el banco antes del 3 de enero (luego solo Torre y repaso) + vencidas; se fija al empezar el día */
 const JAN3=new Date(2027,0,3).getTime();
-function ritmo(){const un=Object.values(TB).filter(q=>!GS[q.id]).length;const d=Math.max(1,Math.ceil((JAN3-Date.now())/DAY));return{un,d,per:Math.min(70,Math.ceil(un/d))}}
+function ritmo(){const un=Object.values(TB).filter(q=>!GS[q.id]).length;const d=Math.max(1,Math.ceil((JAN3-Date.now())/DAY));return{un,d,need:Math.ceil(un/d),per:Math.min(70,Math.ceil(un/d))}}
 function metaDia(){const D=G.dia;if(D&&D.f===hoyF()&&D.meta)return D.meta;return Math.max(30,Math.min(90,ritmo().per+dueCount()))}
 function diaHoy(){const h=hoyF();if(!G.dia||G.dia.f!==h){if(G.rachaF&&G.rachaF===hoyF(Date.now()-2*DAY)&&(G.relevo||0)>0){G.relevo--;G.rachaF=hoyF(Date.now()-DAY);setTimeout(()=>toast("🩺 Un residente de relevo cubrió tu guardia de ayer: la racha sigue"),1500)}const m=metaDia(),r=ritmo();G.dia={f:h,n:0,ok:0,nw:0,meta:m,per:r.per,dv:myDev()}}normDia(G.dia);if(!G.dia.meta)G.dia.meta=metaDia();if(G.dia.per==null)G.dia.per=ritmo().per;return G.dia}
 function racha(){return G.rachaF===hoyF()||G.rachaF===hoyF(Date.now()-DAY)?(G.racha||0):0}
@@ -3463,7 +3463,7 @@ function ampliaImg(u,x){const d=document.createElement("div");d.id="imgfull";d.s
  d.querySelector("button").onclick=cerrar;addEventListener("keydown",k,true)}
 async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name.replace(/_https_t_me_\w*?(\.\w+)$/,"$1"),f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}
 function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 438 · 22/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 441 · 22/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row icos"><button class="btn alt" id="t13">🎮 MINIJUEGOS</button><button class="btn alt" id="t14">🧪 TALLERES</button><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
@@ -3785,14 +3785,14 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
    pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · resultado</div>'+vis(caso.monitor)+'<div class="box">'+(caso.fin?caso.fin(st):"")+'</div><div class="box small"><b>Tus decisiones ('+pc+' %):</b><br>'+log.map(l=>'• '+esc(l)).join("<br>")+'</div>'+(caso.ref?'<div class="small">📖 '+esc(caso.ref)+'</div>':'')+
     '<div class="row"><button class="btn" id="tcr">↻ REPETIR</button><button class="btn alt" id="tcb">ATRÁS</button></div>';pc>=70?sfx.win():sfx.small();
    $("#tcr").onclick=()=>tCaso(caso,back);$("#tcb").onclick=back;KEYA=back;return}
-  const n=caso.nodos[id];paso++;if(n.pre)n.pre(st);const m=n.monitor||caso.monitor,ops=typeof n.op==="function"?n.op(st):n.op,cd=n.canvas||caso.canvas,P=o=>+(typeof o.pts==="function"?o.pts(st):(o.pts||0));
+  const n=caso.nodos[id];paso++;if(n.pre)n.pre(st);const m=n.monitor||caso.monitor,ops=typeof n.op==="function"?n.op(st):n.op,cd=n.canvas||caso.canvas,P=o=>+(typeof o.pts==="function"?o.pts(st):(o.pts||0));const ord=ops.map((_,i)=>i);if(!n.fijo&&!caso.fijo)for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
   pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · paso '+paso+'</div>'+(paso===1&&caso.intro?'<div class="box small case">'+caso.intro+'</div>':'')+vis(m)+
    (cd?'<canvas class="tscr" width="320" height="192"></canvas>':'')+'<div class="q">'+(typeof n.t==="function"?n.t(st):n.t)+'</div>'+
-   ops.map((o,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[i]+'</b>'+esc(o.t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
+   ord.map((i,k)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[k]+'</b>'+esc(ops[i].t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
   const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st,Date.now())}catch(e){}}};dc();
   if(cv&&(n.anima||caso.anima)){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dc()},120);T.iv.add(iv)}
   $("#tcb").onclick=back;KEYA=back;
-  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg=typeof o.sig==="function"?o.sig(st):o.sig;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
+  pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg0=o.sig!==undefined?o.sig:n.sig,sg=typeof sg0==="function"?sg0(st):sg0;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
    pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
    pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');
@@ -4799,15 +4799,15 @@ const ECALC_K={id:"kdx",titulo:"TTKG, K/Cr y déficit",
   {k:"uosm",lab:"Osm urinaria",u:"mOsm/kg",v:600},{k:"posm",lab:"Osm plasmática",u:"mOsm/kg",v:290},
   {k:"ucr",lab:"Creatinina urinaria",u:"mg/dL",v:60},{k:"peso",lab:"Peso",u:"kg",v:70}],
  calc:v=>{const ttkg=((+v.uk||0)/(+v.pk||1))/((+v.uosm||0)/(+v.posm||1));
-  const kcrG=(+v.uk||0)/((+v.ucr||1)/1000);          // mEq de K por gramo de creatinina
-  const kcrM=(+v.uk||0)/((+v.ucr||1)*88.4/1000/1000);// mEq/mmol aprox.
+  const kcrG=(+v.uk||0)/((+v.ucr||1)/100);           // mEq de K por gramo de creatinina (mg/dL ÷ 100 = g/L)
+  const kcrM=(+v.uk||0)/((+v.ucr||1)*88.4/1000);// mEq/mmol (mg/dL × 88.4 / 1000 = mmol/L)
   const hipo=(+v.pk||0)<3.5;const defi=hipo?((4-(+v.pk||0))*(+v.peso||70)*4.5):0;
   const clas=hipo?((3.5-(+v.pk||0))/0.3)*100:0;
   return[{lab:"TTKG",val:ttkg,d:1,nivel:hipo?(ttkg>3?"bad":"ok"):(ttkg<7?"bad":"ok"),
     nota:hipo?(ttkg>3?"Pérdida renal de K (>3 con hipopotasemia)":"Respuesta renal adecuada: pérdida extrarrenal"):
       (ttkg<7?"Respuesta aldosterónica insuficiente (hipoaldosteronismo, fármacos)":"Respuesta renal conservada")},
    {lab:"Válido solo si",val:((+v.uosm>+v.posm)&&(+v.uk>0))?"Osm orina > plasma ✔":"Osm orina ≤ plasma ✘",
-    nivel:(+v.uosm>+v.posm)?"ok":"warn",nota:"Limitación: supone que no se reabsorbe agua en el túbulo colector medular; Kamel y Halperin lo retiraron de su propia enseñanza"},
+    nivel:(+v.uosm>+v.posm)?"ok":"warn",nota:"Limitación: supone que no se reabsorben osmoles (urea) en el colector medular; Kamel y Halperin lo retiraron de su propia enseñanza"},
    {lab:"K/Cr urinaria",val:kcrG,u:"mEq/g",d:0,nivel:hipo?(kcrG>13?"bad":"ok"):"",
     nota:hipo?(kcrG>13?"Pérdida renal (>13 mEq/g o >1.5 mEq/mmol)":"Pérdida extrarrenal o baja ingesta"):"Interpreta con el contexto clínico"},
    {lab:"K/Cr (unidades SI)",val:kcrM,u:"mEq/mmol",d:1},
@@ -4874,8 +4874,8 @@ const ECALC_CA={id:"ca",titulo:"Calcio corregido",
    nota:"Normal 1.15–1.30 mmol/L. Es el que decide tratamiento en ERC, pancreatitis, transfusión masiva y UCI"});
   else R.push({lab:"Calcio ionizado",val:"pídelo",nivel:"warn",nota:"En ERC, cirrosis, mieloma o paciente grave el corregido por albúmina no basta"});
   const dph=(7.40-(+v.ph||7.4));
-  R.push({lab:"Efecto del pH",val:dph*0.12,u:"mmol/L de ionizado",d:2,
-   nota:"La alcalosis aumenta la unión a albúmina y baja el ionizado (≈0.12 mmol/L por 0.1 de pH): tetania con calcio total normal"});
+  R.push({lab:"Efecto del pH",val:dph*0.5,u:"mmol/L de ionizado",d:2,
+   nota:"La alcalosis aumenta la unión a albúmina y baja el ionizado (≈0.05 mmol/L por cada 0.1 de pH): tetania con calcio total normal"});
   return R},
  formula:"Ca corregido = Ca total + 0.8 × (4 − albúmina en g/dL)<br>"+
   "<details><summary>Por qué falla</summary>Supone una albúmina de referencia de 4 g/dL y una afinidad constante. En ERC, hipoalbuminemia grave, acidosis o paraproteínas la estimación se desvía; varios estudios muestran mala concordancia con el ionizado. Si la decisión depende del calcio, mide el ionizado.</details>",
@@ -5674,6 +5674,10 @@ function trrcCalc(v){
  if(ff>25)al.push("FF ALTA");
  if(pbpSinCit)al.push("PBP SIN CITRATO");
  if(caBolsa)al.push("BOLSA CON CALCIO");
+ // una solución prefiltro (con citrato o hipertónica) no sirve como dializante ni como reposición post
+ const malUso=b=>b&&(b.c[7]>0||b.c[0]>150||/^PBP/.test(b.uso||""));
+ if(qd>0&&malUso(bD))al.push("DIALIZANTE NO APTO");
+ if(qpost>0&&malUso(bP))al.push("REPOSICIÓN POST NO APTA");
  if(cit&&icap>.5)al.push("iCa POSTFILTRO ALTO");
  if(cit&&ratio>=2.5)al.push("ACUMULACIÓN DE CITRATO");
  if(mod!=="scuf"&&dosis<15)al.push("DOSIS BAJA");
@@ -13503,7 +13507,7 @@ function hoyBox(){const D=diaHoy();const due=dueCount();const pct=Math.min(100,M
  const SI=simInfo(),SM=semTxt(),ppm=Math.min(3,G.ppm||1),falta=Math.max(0,D.meta-D.n),simu=0;
  return '<div class="box small hoy">📅 Faltan <b>'+daysLeft()+' días</b> para el Consejo (16 ene) · 🔥 racha '+racha()+(G.relevo?' · 🩺 '+G.relevo+' relevo'+(G.relevo>1?'s':''):'')+(G.fichas?' · 🎫 '+G.fichas+' ficha'+(G.fichas>1?'s':''):'')+'<div class="bar"><i style="width:'+pct+'%"></i></div>Hoy: <b>'+D.n+'/'+D.meta+'</b> preguntas'+(D.n?' ('+Math.round(100*D.ok/D.n)+' %)':'')+' · vencidas: '+due+(falta?' · faltan '+falta+' ≈ <b>'+Math.round(falta/ppm)+' min</b> (a '+ppm.toFixed(1)+'/min)':'')+
   '<br>'+fcastTxt()+'<br>'+SI.txt+(lowA()?'<br>🟠 <b>Alerta baja hasta las '+hhmm(G.lowUntil)+'</b>: solo vencidas y no se califica.':'')+
-  '<details><summary class="small">▸ plan, ritmo y semana</summary>'+planTxt()+'<br>🆕 Nuevas hoy '+(D.nw||0)+'/'+D.per+' · ritmo necesario <b>'+R.per+'/día</b> ('+R.un+' sin ver; meta: todo antes del 3 ene)'+(SM?'<br>'+SM:'')+
+  '<details><summary class="small">▸ plan, ritmo y semana</summary>'+planTxt()+'<br>🆕 Nuevas hoy '+(D.nw||0)+'/'+D.per+' · ritmo de nuevas <b>'+R.per+'/día</b> ('+R.un+' sin ver)'+(R.need>R.per?'<br>⚠️ Verlas todas antes del 3 ene pediría <b>'+R.need+'/día</b>; a '+R.per+'/día cubres ≈'+(R.per*R.d)+'. Por eso entran primero las recordadas de examen, las de peso alto y tus temas débiles; el resto queda para la Torre y los simulacros.':' · alcanza para verlas todas antes del 3 ene')+(SM?'<br>'+SM:'')+
   (pk.length?'<br>💤 Siesta sugerida a las '+pk.map(h=>((h+23)%24)+':30').join(" y ")+' (antes de tus horas de más sueño)':'')+
   (simu?'<br>🏛 <b>Hoy toca simulacro</b>: examen de la Torre (cada 3 días, del 3 al 14 de enero).':'')+
   (bk===null||bk>=7?'<br>💾 '+(bk===null?'Aún no respaldas tu partida':'Último respaldo hace '+bk+' días')+': PARTIDA → COPIAR CÓDIGO.':'')+'</details></div>'}
