@@ -652,7 +652,7 @@ const LAMINAS=[
 ];
 function barras(x,ba,h){const k=2.2,Y=v=>Math.round(86-v*k);pB(x,14,86,140,1,TPAL.dim);pB(x,24,Y(ba),20,86-Y(ba),TPAL.morado);pTxt(x,"BA "+ba,48-24,Math.max(11,Y(ba)-8),TPAL.morado,6);
  pB(x,56,Y(h),20,86-Y(h),TPAL.naranja);pTxt(x,"HCO₃ "+h,52,Math.max(11,Y(h)-8),TPAL.naranja,6);x.fillStyle=TPAL.blanco;x.fillRect(22,Y(12),24,1);x.fillRect(54,Y(24),24,1)}
-function tubulo(x,f,t){titulo(x,t);pB(x,0,10,160,24,"#13263d");pTxt(x,"luz",140,12,TPAL.dim,5);pB(x,0,34,160,30,"#c98a6a");for(let i=0;i<160;i+=20){x.fillStyle="#a96b4e";x.fillRect(i,34,1,30)}
+function tubulo(x,f,t){titulo(x,t);pB(x,0,10,160,24,"#13263d");pTxt(x,"luz",157,27,TPAL.dim,5,{al:"r"});pB(x,0,34,160,30,"#c98a6a");for(let i=0;i<160;i+=20){x.fillStyle="#a96b4e";x.fillRect(i,34,1,30)}
  x.fillStyle="#e8b896";for(let i=0;i<160;i+=4)x.fillRect(i,33,2,1);pB(x,0,64,160,32,"#3a1220");pTxt(x,"sangre",128,86,TPAL.dim,5)}
 function gasometroMini(x,f){const P=[[7.32,14,"simple"],[7.40,14,"¡mixto!"],[7.48,30,"simple"],[7.40,30,"¡mixto!"]][(f/18|0)%4];
  pTxt(x,"pH "+P[0].toFixed(2)+"  HCO₃ "+P[1],8,20,TPAL.txt,7);pTxt(x,P[2],8,36,P[2]==="simple"?TPAL.ok:TPAL.bad,9);

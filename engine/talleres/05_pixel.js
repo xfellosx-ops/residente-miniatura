@@ -33,7 +33,13 @@ function pW(x,s,px,o){s=String(s==null?"":s);const E=pEsc(x,px);const ch=o&&o.f?
 function pTxt(x,s,X,Y,c,px,o){s=String(s==null?"":s);if(!s)return 0;o=o||{};c=c||TPAL.txt;const E=pEsc(x,px);let chico=o.f?o.f==="3":E.chico;
  if(o.max){if(pGlif(s,chico).w*E.k/E.a>o.max)chico=true;if(pGlif(s,chico).w*E.k/E.a>o.max){while(s.length>1&&pGlif(s+"…",chico).w*E.k/E.a>o.max)s=s.slice(0,-1).trimEnd();s+="…"}}
  const ol=o.ol===false?null:(typeof o.ol==="string"?o.ol:(pLum(c)<.38?null:PXO));
- const sp=pSpr(s,c,chico,ol),g=pGlif(s,chico),k=E.k,m=E.m,W=g.w*k;let cx0=m.a*X+m.e,cy0=m.d*Y+m.f;
+ const k=E.k,m=E.m;let cx0=m.a*X+m.e,cy0=m.d*Y+m.f;
+ /* red de seguridad: si no cabe en el lienzo, pasa a la fuente chica; si aún no cabe, se recorre a la izquierda o se recorta con … (la prueba de rótulos lo reporta) */
+ const CW=x.canvas&&x.canvas.width||1e4,anc=()=>pGlif(s,chico).w*k,ini=()=>o.al==="c"?cx0-anc()/2:o.al==="r"?cx0-anc():cx0;
+ if(ini()+anc()>CW-1||ini()<0){if(!chico&&!o.f)chico=true;if(ini()+anc()>CW-1&&!o.al&&anc()<=CW-4)cx0=CW-2-anc();
+  if(ini()+anc()>CW-1||ini()<0){const lim=o.al==="c"?Math.min(cx0,CW-cx0)*2-4:o.al==="r"?cx0-2:CW-2-cx0;while(s.length>1&&pGlif(s+"…",chico).w*k>lim)s=s.slice(0,-1).trimEnd();s+="…";
+   if(typeof window!=="undefined"&&window.__RTRUNC)try{window.__RTRUNC(x.canvas,s)}catch(e){}}}
+ const sp=pSpr(s,c,chico,ol),g=pGlif(s,chico),W=g.w*k;
  if(o.al==="c")cx0-=W/2;else if(o.al==="r")cx0-=W;cx0=Math.round(cx0/2)*2;cy0=Math.round(cy0/2)*2;if(chico)cy0-=k;
  x.save();x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;try{x.drawImage(sp,cx0-k,cy0-k,sp.width*k,sp.height*k)}catch(e){}x.restore();
  if(typeof window!=="undefined"&&window.__ROTH)try{window.__ROTH(x.canvas,s,cx0,cy0+(chico?2*k:k),W,(chico?5:6)*k)}catch(e){}

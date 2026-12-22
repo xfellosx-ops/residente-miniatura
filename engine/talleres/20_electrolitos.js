@@ -229,7 +229,7 @@ function eRescate(back){tLamina("RESCATE DE SOBRECORRECCIÓN",[
    pPanel(x,104,10,52,34,"#16283f");pTxt(x,"Na",130,14,TPAL.dim,5,{al:"c"});const v=134-2*Math.min(1,(f%40)/30);pTxt(x,tN(v,0),130,24,v<133?TPAL.ok:TPAL.bad,8,{al:"c"});
    pChip(x,"+ dDAVP 2 µg",96,50,60,((f>>4)%2)===1,TPAL.amar);pRot(x,"D5 6 mL/kg: -2 mEq/L")}},
  {t:"Proactiva: en alto riesgo das desmopresina al detectar diuresis acuosa (>100 mL/h con orina diluida) y frenas la subida antes de pasarte.",
-  dib:(x,f)=>{pFondo(x);pOrina(x,10,20,"#f6f6d0",.3+((f%40)/40)*.6);pTxt(x,">100 mL/h",16,42,TPAL.warn,5,{al:"c"});pTxt(x,"Uosm <100",16,50,TPAL.warn,5,{al:"c"});
+  dib:(x,f)=>{pFondo(x);pOrina(x,14,18,"#f6f6d0",.3+((f%40)/40)*.6);pTxt(x,">100 mL/h",4,38,TPAL.warn,5);pTxt(x,"Uosm <100",4,45,TPAL.warn,5);
    pFlecha(x,34,28,56,28,TPAL.txt);pAct(x,"adh","",70,28,2);pTxt(x,"dDAVP",70,40,TPAL.amar,5,{al:"c"});pFlecha(x,84,28,100,28,TPAL.txt);
    pAct(x,"aqp2","",112,28,2);pTxt(x,"orina ↓",112,42,TPAL.ok,5,{al:"c"});eGrafNa(x,4,56,152,28,[{fn:t=>t<.5?14*t:7,c:TPAL.ok}],{max:12});pRot(x,"frena antes de pasarte")}},
  {t:"Clamp: desmopresina c/6–8 h desde el inicio + salina 3 % calculada. Controlas tú la velocidad porque apagas la diuresis acuosa. Vigila: el agua libre que des sí retiene.",

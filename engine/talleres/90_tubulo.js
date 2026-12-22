@@ -71,7 +71,7 @@ function celula(x,X0,W,tit,col){
 function trp(x,X,Y,lab,c){pR(x,X-5,Y-6,10,13,PXO);pR(x,X-4,Y-5,8,11,c);pR(x,X-4,Y-5,3,11,tint(c,.35));pR(x,X+2,Y-5,2,11,tint(c,-.25));pR(x,X-1,Y-5,2,11,tint(c,-.45));
  if(lab)pTxt(x,lab,X,Y<45?Y+8:Y-15,"#3a1a10",5,{al:"c",ol:false})}
 // ion que cruza: de Y0 a Y1, fase por cuadro
-function ion(x,X,Y0,Y1,f,c,lab,ph){const t=(((f||0)+(ph||0))%24)/24,Y=Math.round(Y0+(Y1-Y0)*t);pBola(x,X,Y,2,c);if(lab)pTxt(x,lab,X+4,Y-4,c,5)}
+function ion(x,X,Y0,Y1,f,c,lab,ph){const t=(((f||0)+(ph||0))%24)/24,Y=Math.round(Y0+(Y1-Y0)*t);pBola(x,X,Y,2,c);if(lab&&(Y<27||Y>66))pTxt(x,lab,X+4,Y-4,c,5)}
 TB.celula=celula;TB.trp=trp;TB.ion=ion;
 
 /* ---------- Transportadores: función, tubulopatía, gen, herencia y qué fármaco lo imita ---------- */
@@ -281,7 +281,7 @@ const TABLAS=[
    ["Meta","K ≈3.0 mEq/L; no buscar la normalidad","K 3.0 mEq/L y Mg 0.6 mmol/L (1.46 mg/dL)"]],
   nota:"Ambos: K bajo, alcalosis, renina y aldosterona altas, TA normal o baja, Cl urinario alto. Diuréticos ocultos y vómito (Cl urinario <20) son los grandes imitadores.",
   ref:"Konrad M, Kidney Int 2021;99:324 (ERKNet Bartter) · Blanchard A, Kidney Int 2017;91:24 (KDIGO Gitelman) · CCN 7.ª ed.",
-  dib:(x,f,s)=>{ttl(x,"ASA vs TCD");nefrona(x,(f/30|0)%2?"tcd":"asa",f);const k=(f/30|0)%2;dibTrp(x,k?TRS.tcd[0]:TRS.asa[0],f)}},
+  dib:(x,f,s)=>{pFondo(x);nefrona(x,(f/30|0)%2?"tcd":"asa",f);const k=(f/30|0)%2;dibTrp(x,k?TRS.tcd[0]:TRS.asa[0],f)}},
  {titulo:"ATR tipos 1, 2 y 4",intro:"Primero confirma acidosis con brecha aniónica normal. Luego K, pH urinario y NH₄⁺ urinario (mejor que la BAU) separan los tipos.",
   cols:["","Tipo 1 (distal)","Tipo 2 (proximal)","Tipo 4"],
   filas:[["Defecto","Secreción de H⁺ (intercalada α)","Reabsorción de HCO₃⁻ (TCP)","Hipoaldosteronismo o resistencia"],["K sérico","Bajo","Bajo (empeora con álcali)","Alto"],
@@ -301,7 +301,7 @@ const TABLAS=[
    ["Aldosteronismo primario","Baja","Alta","KCNJ5 y otros (somáticos)","Cirugía o antagonista MR"],["PHA1 (contraste)","Alta","Alta","NR3C2 AD / SCNN1 AR","NaCl; K alto, TA baja"]],
   nota:"Liddle no responde a espironolactona porque el defecto está en ENaC, no en el MR. AME: cociente (THF + alo-THF)/THE urinario alto. GRA: 18-oxo y 18-hidroxicortisol altos; la supresión con dexametasona ya cedió el paso a la prueba genética.",
   ref:"CCN 7.ª ed. · KDIGO/ERKNet: consensos de tubulopatías",
-  dib:(x,f)=>{ttl(x,"CÉLULA PRINCIPAL");nefrona(x,"col",f);dibTrp(x,(f/40|0)%2?TRS.col[1]:TRS.col[0],f)}},
+  dib:(x,f)=>{pFondo(x);nefrona(x,"col",f);dibTrp(x,(f/40|0)%2?TRS.col[1]:TRS.col[0],f)}},
  {titulo:"Fanconi, Dent, cistinosis y Lowe",intro:"Todas dañan el TCP. Distingue por edad, sexo, ojos y calciuria.",
   cols:["","Cistinosis","Dent","Lowe","Tóxico (TDF, ifosfamida)"],
   filas:[["Gen · herencia","CTNS · AR","CLCN5 / OCRL · ligada al X","OCRL · ligada al X","Adquirido"],["Inicio","6–12 meses","Infancia, varones","Al nacer","Exposición"],
@@ -309,7 +309,7 @@ const TABLAS=[
    ["Tratamiento","Cisteamina oral y en gotas de por vida","Agua, citrato; tiazida e IECA no de rutina; vitamina D nativa si falta, nunca calcitriol","Sintomático","Retirar o cambiar (TDF → TAF)"]],
   nota:"Otras causas de Fanconi: mieloma (cadenas ligeras κ), Wilson, galactosemia, tirosinemia, intolerancia a la fructosa, Fanconi-Bickel (GLUT2), HNF4A, plomo y cadmio, aminoglucósidos, valproato, deferasirox.",
   ref:"Bökenkamp A, NDT 2025;40:852 (Dent) · Levtchenko E, Clin Kidney J 2022 (cistinosis) · CCN 7.ª ed.",
-  dib:(x,f)=>{ttl(x,"TCP: TODO SE PIERDE");nefrona(x,"tcp",f);celula(x,72,88,"Fanconi",COL.tcp);[["glu","#ffe08a"],["aa","#9ad0a0"],["PO₄",TPAL.morado],["HCO₃",C_AG],["β2M","#e8e08a"]].forEach(([l,c],i)=>{
+  dib:(x,f)=>{pFondo(x);nefrona(x,"tcp",f);celula(x,72,88,"Fanconi",COL.tcp);[["glu","#ffe08a"],["aa","#9ad0a0"],["PO₄",TPAL.morado],["HCO₃",C_AG],["β2M","#e8e08a"]].forEach(([l,c],i)=>{
    const t=((f+i*5)%30)/30;const X=80+i*16,Y=Math.round(16+t*0);x.fillStyle=c;x.fillRect(X,14+Math.round(Math.sin((f+i*7)/4)*3),3,3);pTxt(x,l,X-2,22,c,5)});pTxt(x,"no se reabsorben",80,40,TPAL.ink,6)}}];
 TB.TABLAS=TABLAS;
 
@@ -394,12 +394,14 @@ function caso(id,titulo,intro,st,claves,nodos,fin,ref){st.pierde=st.pierde||[];
  return{id:"tub_"+id,titulo,intro,st,nodos,inicio:"n1",ref,
   monitor:s=>claves.concat(["est"]).filter(k=>s[k]!=null).map(k=>[MON[k][0],String(MON[k][1](s)),MON[k][2](s)]),
   canvas:(x,s)=>{const f=Date.now()/110|0;x.save();x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);nefrona(x,s.seg,f);
-   pB(x,72,0,88,96,TPAL.scr,"#23405c");pTxt(x,"SE PIERDE EN ORINA",75,3,TPAL.amar,5);
-   const L=s.pierde||[];if(!L.length)pTxt(x,"nada de más",80,30,TPAL.ok,6);
-   L.forEach((p,i)=>{const c=PIERDE[p]||TPAL.txt,X=80+(i%3)*26,Y=14+(i/3|0)*14;pB(x,X-1,Y-1,24,11,"#0d2238");x.fillStyle=c;x.fillRect(X+1,Y+2,4,4);pTxt(x,p,X+7,Y+1,c,6)});
-   // vaso de orina
-   pB(x,100,50,32,40,"#1c2a3a",TPAL.dim);const h=Math.min(34,6+L.length*5);pB(x,101,89-h,30,h,L.length?"#d8c040":"#e8e0a0");
-   pTxt(x,s.tag||"",76,82,TPAL.txt,5);x.restore()},
+   pR(x,71,0,89,96,PXO);pR(x,72,0,88,96,"#14243a");pR(x,72,0,88,10,"#0a1424");pTxt(x,"SE PIERDE EN ORINA",116,2,TPAL.amar,5,{al:"c"});
+   const L=s.pierde||[];if(!L.length)pTxt(x,"nada de más",116,16,TPAL.ok,6,{al:"c"});
+   L.forEach((p,i)=>{const c=PIERDE[p]||TPAL.txt,X=75+(i%2)*42,Y=12+(i/2|0)*11;pPanel(x,X,Y,40,10,"#1c3450");pBola(x,X+5,Y+5,2,c);pTxt(x,p,X+9,Y+2,c,5,{max:30})});
+   /* frasco de orina: más turbia y llena cuanto más se pierde */
+   const Y0=12+Math.ceil(Math.max(1,L.length)/2)*11+3,H=Math.max(18,82-Y0),h=Math.min(H-4,6+L.length*5);pR(x,99,Y0,34,H,PXO);pR(x,100,Y0+1,32,H-2,"#2a3a4a");pR(x,98,Y0-2,38,4,"#c0c8d0");pR(x,98,Y0-2,38,1,"#e8f0f8");
+   pR(x,100,Y0+H-1-h,32,h,L.length?"#d8c040":"#e8e0a0");pR(x,100,Y0+H-1-h,32,1,"#fff4a0");pR(x,102,Y0+2,2,H-4,"#5a6a7a");
+   for(let i=0;i<L.length*2;i++){const hh=pHash(i,7);pR(x,102+hh%28,Y0+H-h+((hh>>>5)%Math.max(1,h-3)),1,1,"#8a7a20")}
+   pTxt(x,s.tag||"",116,86,TPAL.txt,5,{al:"c",max:84});x.restore()},
   fin:s=>fin(s)}}
 const CASOS=[
 caso("bartter","Lactante con poliuria e hipopotasemia",
@@ -642,7 +644,7 @@ TB.CASOS=CASOS;
 const cel=(x,t,c)=>celula(x,0,160,t,c);
 const mas=(x,X,Y,c,s)=>{pTxt(x,s||"+",X,Y,c||TPAL.amar,7)};
 const cruza=(x,X,f,c,lab,de,a,ph)=>ion(x,X,YM[de],YM[a],f,c,lab,ph||0);
-const orina=(x,f,L)=>{L.forEach(([l,c],i)=>{const X=8+i*30,Y=12+((f+i*4)%10);x.fillStyle=c;x.fillRect(X,Y,3,3);pTxt(x,l,X+5,Y-2,c,5)});pTxt(x,"→ ORINA",120,20,TPAL.bad,6)};
+const orina=(x,f,L)=>{L.forEach(([l,c],i)=>{const X=8+i*30,Y=12+((f+i*4)%10);x.fillStyle=c;x.fillRect(X,Y,3,3);pTxt(x,l,X+5,Y-2,c,5)});pTxt(x,"→ ORINA",108,20,TPAL.bad,6)};
 const lista=(x,f,L,y0)=>L.forEach(([a,b,c],i)=>{const on=(f/12|0)%L.length===i,Y=(y0||12)+i*15;pPanel(x,2,Y,156,14,on?"#22406a":"#16283f");pTxt(x,a,6,Y+3,c||TPAL.amar,8,{max:40});pTxt(x,b,48,Y+4,on?TPAL.blanco:"#a8c4dc",5,{max:108})});
 const LAMINAS=[
  {t:"TCP y síndrome de Fanconi",pasos:[
@@ -671,7 +673,7 @@ const LAMINAS=[
   {t:"El TCD reabsorbe 5–10 % del Na con el NCC (sensible a tiazidas). TRPM6 hace el ajuste fino del Mg. Sin NCC: Gitelman, igual que una tiazida crónica.",dib:(x,f)=>{cel(x,"TCD",COL.tcd);
    trp(x,45,29,"NCC","#4f9de8");cruza(x,42,f,C_NA,"Na⁺","l","c",0);cruza(x,49,f,C_CL,"Cl⁻","l","c",6);trp(x,110,29,"TRPM6","#f08a24");cruza(x,110,f,C_MG,"Mg²⁺","l","c",3)}},
   {t:"Gitelman: K bajo, alcalosis, Mg bajo (menos TRPM6) e hipocalciuria (más reabsorción de Ca en TCP y TCD). Metas KDIGO: K 3.0 mEq/L y Mg 0.6 mmol/L.",dib:(x,f)=>{cel(x,"GITELMAN",TPAL.bad);trp(x,45,29,"NCC","#5a4a4a");pTxt(x,"✕",43,26,TPAL.bad,7);
-   orina(x,f,[["Na⁺",C_NA],["K⁺",C_K],["Mg²⁺",C_MG]]);cruza(x,120,f,C_CA,"Ca²⁺ se queda","l","s",0)}},
+   orina(x,f,[["Na⁺",C_NA],["K⁺",C_K],["Mg²⁺",C_MG]]);cruza(x,124,f,C_CA,"","l","s",0);pTxt(x,"Ca²⁺ se queda",150,67,C_CA,5,{al:"r"})}},
   {t:"Gordon (PHA2): WNK activa SPAK y este al NCC; KLHL3–CUL3 degradan WNK. Si fallan, NCC hiperactivo: HTA, K alto, acidosis. La tiazida lo corrige.",dib:(x,f)=>{ttl(x,"VÍA WNK → NCC");
    const B=[["KLHL3-CUL3",8,TPAL.morado],["WNK1/4",48,"#e07ad0"],["SPAK",88,TPAL.naranja],["NCC",124,"#4f9de8"]];B.forEach(([l,X,c],i)=>{pB(x,X,40,30,14,c,TPAL.ink);pTxt(x,l.slice(0,9),X+2,44,TPAL.ink,5);if(i)flechaT(x,X-8,47,X-1)});
    if((f/10|0)%2){pTxt(x,"✕",20,30,TPAL.bad,7);pTxt(x,"NCC ↑↑ = Gordon",40,70,TPAL.bad,7)}else pTxt(x,"degrada WNK",8,30,TPAL.dim,5)}}]},

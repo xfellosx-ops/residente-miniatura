@@ -13,7 +13,7 @@ const path=require('path');const {chromium}=require('playwright');
    for(const o of S.L){if(o.s===s&&Math.abs(o.x-x)<=3&&Math.abs(o.y-y)<=3)continue;const ix=Math.min(x+w,o.x+o.w)-Math.max(x,o.x),iy=Math.min(y+h,o.y+o.h)-Math.max(y,o.y);
     if(ix>0&&iy>0){const k=ix*iy/Math.min(w*h,o.w*o.h);if(k>.3)BAD.push({k:'encima',lab:window.__ROTLAB,s,s2:o.s,pc:Math.round(k*100)})}}
    S.L.push({s,x,y,w,h})};
-  window.__ROTH=reg;
+  window.__ROTH=reg;window.__RTRUNC=(cv,s)=>{if(cv&&cv.classList&&cv.classList.contains('tscr'))BAD.push({k:'recorte',lab:window.__ROTLAB,s})};
   const P=CanvasRenderingContext2D.prototype,ft=P.fillText,fr2=P.fillRect;
   P.fillText=function(s,x,y){try{const m=this.getTransform(),w=this.measureText(String(s)).width,fs=parseFloat(this.font)||10;const X=m.a*x+m.e,Y=m.d*y+m.f;
    reg(this.canvas,s,X,this.textBaseline==='top'?Y:Y-fs*m.d*.8,w*m.a,fs*m.d*.8)}catch(e){}return ft.apply(this,arguments)};
@@ -35,7 +35,7 @@ const path=require('path');const {chromium}=require('playwright');
   for(let s=0;s<ns;s++){const re=async()=>{await abre(id);await p.click('[data-s="'+s+'"]');await p.waitForTimeout(60)};await re();await recorre(id+'#'+s,re)}}
  const R=await p.evaluate(()=>({bad:window.__ROTBAD,n:window.__ROTN}));const vis=new Set(),U=[];
  for(const r of R.bad){const k=r.k+'|'+r.lab.replace(/ (paso|decisión) \d+/,'')+'|'+r.s+'|'+(r.s2||'');if(vis.has(k))continue;vis.add(k);U.push(r)}
- U.slice(0,verb?1e4:60).forEach(r=>console.log('ROTULOS: '+r.lab+': '+(r.k==='fuera'?'«'+r.s+'» se sale del lienzo '+JSON.stringify(r.b):'«'+r.s+'» encima de «'+r.s2+'» ('+r.pc+' %)')));
+ U.slice(0,verb?1e4:60).forEach(r=>console.log('ROTULOS: '+r.lab+': '+(r.k==='fuera'?'«'+r.s+'» se sale del lienzo '+JSON.stringify(r.b):r.k==='recorte'?'«'+r.s+'» no cabe y se recortó':'«'+r.s+'» encima de «'+r.s2+'» ('+r.pc+' %)')));
  if(U.length>60&&!verb)console.log('… y '+(U.length-60)+' más (usa -v)');
  if(errs.length)console.log('ROTULOS: errores de página: '+errs.slice(0,3).join(' | '));
  console.log('vistas',nv,'textos',R.n,'problemas',U.length);

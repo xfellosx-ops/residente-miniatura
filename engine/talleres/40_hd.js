@@ -323,8 +323,8 @@ const HD_MICH={id:"hd_mich",titulo:"Depuración del dializador (Michaels)",
  ref:"Michaels, ASAIO Trans 1966 · CCN 7.ª ed. cap. 99 · Daugirdas, Handbook of Dialysis 6.ª ed. 2025"};
 function hdCurvaK(x,v){x.fillStyle=TPAL.scr;x.fillRect(0,0,320,192);hdTx(x,"K vs Qb · KoA:",4,2,"#9fe8ff",9);
  const X0=18,Y0=84,W=136,H=68,qd=Math.max(100,hdNum(v.qd,500));hdLn(x,[[X0,Y0-H],[X0,Y0],[X0+W,Y0]],"#2b4a6b",1);
- [[600,TPAL.gris],[1000,TPAL.azul],[1600,TPAL.morado],[Math.max(100,hdNum(v.koa,1400)),TPAL.amar]].forEach((c,j)=>{const pts=[];for(let q=50;q<=600;q+=25)pts.push([X0+W*q/600,Y0-H*hdMichaels(q*.86,qd,c[0]*.85)/400]);hdLn(x,pts,c[1],j===3?1.5:1);
-  hdTx(x,(j===3?"tuyo ":"")+c[0],70+j*22-(j===3?8:0),3,c[1],8)});
+ let LX=62;[[600,TPAL.gris],[1000,TPAL.azul],[1600,TPAL.morado],[Math.max(100,hdNum(v.koa,1400)),TPAL.amar]].forEach((c,j)=>{const pts=[];for(let q=50;q<=600;q+=25)pts.push([X0+W*q/600,Y0-H*hdMichaels(q*.86,qd,c[0]*.85)/400]);hdLn(x,pts,c[1],j===3?1.5:1);
+  const ls=(j===3?"tuyo ":"")+c[0];hdTx(x,ls,LX,3,c[1],8);LX+=pW(x,ls,8)/2+5});
  hdLn(x,[[X0,Y0],[X0+W*400/600,Y0-H]],"#3a4a5c",.5);hdTx(x,"K = Qb",X0+W*400/600-14,Y0-H+2,"#6f8aa3",8);hdTx(x,"400",X0-16,Y0-H,"#6f8aa3",8);
  const qb=Math.max(50,hdNum(v.qb,350));hdPx(x,X0+W*Math.min(600,qb)/600-1,Y0-H*hdMichaels(qb*.86,qd,Math.max(100,hdNum(v.koa,1400))*.85)/400-1,3,3,TPAL.bad);
  hdTx(x,"Qb 0–600 · Qd "+qd,X0+20,Y0+2,"#6f8aa3",8)}

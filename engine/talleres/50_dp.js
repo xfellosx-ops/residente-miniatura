@@ -212,7 +212,7 @@ function dpProdDib(x,v){dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);const P=DP_PROD[v.pr
  const L=[["Na",P.na],["Ca",P.ca],["Mg",P.mg],["Cl",P.cl]];dpT(x,P.n.slice(0,30),58,4,"#9fe8ff",4.5);
  L.forEach((z,k)=>{dpT(x,z[0],58,14+k*8,TPAL.dim,4.5);dpR(x,70,15+k*8,Math.max(1,z[1]/(z[0]==="Na"||z[0]==="Cl"?140:2)*60),4,z[0]==="Ca"?(z[1]<1.5?TPAL.ok:TPAL.warn):"#2f7de1");dpT(x,tN(z[1],2),134,14+k*8,"#d8f3ff",4.5)});
  dpT(x,"buffer: "+P.buf,58,48,"#d8f3ff",4);dpT(x,"pH "+P.ph,58,55,"#d8f3ff",4);dpT(x,"osm "+P.osm[Math.min(i,P.osm.length-1)]+" mOsm/L",58,62,"#d8f3ff",4);
- dpT(x,"mmol/L · etiqueta de texto, sin logotipos",4,88,TPAL.dim,4);x.setTransform(1,0,0,1,0,0)}
+ dpT(x,"mmol/L · etiquetas sin marca",4,88,TPAL.dim,4);x.setTransform(1,0,0,1,0,0)}
 const DP_SOLS={id:"dp_sols",titulo:"Soluciones y sistemas",
  intro:'Composición de las bolsas más usadas (Baxter/Vantive y Fresenius) para recetar con nombre comercial. Las presentaciones cambian por país: confirma con tu farmacia y el inserto.',
  campos:[{k:"prod",lab:"Solución",v:"pd2",opts:DP_PRODOP},{k:"conc",lab:"Concentración (solo glucosa)",v:0,opts:[[0,"Baja (1.5 %)"],[1,"Media (2.5 / 2.3 %)"],[2,"Alta (4.25 %)"]]},

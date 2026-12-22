@@ -945,8 +945,8 @@ const TRRC_L4=[
   dib:(x,f)=>{pTxt(x,"Ca POSTFILTRO",4,3,TPAL.txt,8);pB(x,16,30,128,12,"#0e1c2c","#2b4a6b");
    pB(x,16+Math.round(128*.25/1.2),30,Math.round(128*.15/1.2),12,TPAL.ok);
    const v=.1+((f/30)%1)*.9,px0=16+Math.round(128*v/1.2);pB(x,px0,26,2,20,TPAL.amar);
-   pTxt(x,tN(v,2)+" mmol/L",px0-14,48,v>=.25&&v<=.4?TPAL.ok:TPAL.warn,8);
-   pTxt(x,"0",14,44,TPAL.dim,7);pTxt(x,"1.2",136,44,TPAL.dim,7);pTxt(x,"zona verde 0.25–0.35",28,72,TPAL.ok,7)}},
+   pTxt(x,tN(v,2)+" mmol/L",Math.max(4,Math.min(110,px0-14)),50,v>=.25&&v<=.4?TPAL.ok:TPAL.warn,8);
+   pTxt(x,"0",16,20,TPAL.dim,7,{al:"c"});pTxt(x,"1.2",144,20,TPAL.dim,7,{al:"c"});pTxt(x,"zona verde 0.25–0.35",28,72,TPAL.ok,7)}},
  {t:"A la salida se repone calcio por una vena aparte. Meta en el paciente: <b>1.0–1.3 mmol/L</b>. El citrato que vuelve se metaboliza en hígado, músculo y riñón a bicarbonato.",
   dib:(x,f)=>{pTxt(x,"REPOSICIÓN Y METABOLISMO",4,3,TPAL.txt,8);trrcFibra(x,20,22,70,28);
    trrcFlecha(x,92,36,132,TPAL.azul);pB(x,110,24,4,10,"#f4f4f4");trrcFlecha(x,112,30,112,"#f4f4f4");
@@ -1000,18 +1000,18 @@ const TRRC_L0=[
    const L=["amonio","hipertermia","rabdomiólisis","intoxicación","metformina","lisis tumoral"];
    L.forEach((s,i)=>{const on=Math.floor(f/10)%6===i;pB(x,8+(i%2)*74,18+Math.floor(i/2)*20,68,16,on?"#17283a":"#0e1c2c",on?TPAL.naranja:"#2b4a6b");
     pTxt(x,s,12+(i%2)*74,22+Math.floor(i/2)*20,on?TPAL.naranja:TPAL.txt,8)});
-   pTxt(x,"sepsis: adsorción sin beneficio en mortalidad",6,82,TPAL.warn,7)}},
+   pTxt(x,"sepsis: la adsorción no baja",80,78,TPAL.warn,5,{al:"c"});pTxt(x,"la mortalidad",80,85,TPAL.warn,5,{al:"c"})}},
  {t:"<b>Cuándo iniciar</b>: STARRT-AKI no encontró ventaja en empezar acelerado y hubo más dependencia de diálisis a 90 días. Sin urgencia, se puede esperar y vigilar.",
   dib:(x,f)=>{pTxt(x,"MOMENTO DE INICIO",4,3,TPAL.txt,8);
    pB(x,10,20,64,30,"#0e1c2c",TPAL.warn);pTxt(x,"acelerado",14,26,TPAL.warn,8);pTxt(x,"más dependencia",14,38,TPAL.dim,7);
    pB(x,86,20,64,30,"#0e1c2c",TPAL.ok);pTxt(x,"estándar",90,26,TPAL.ok,8);pTxt(x,"igual mortalidad",90,38,TPAL.dim,7);
    const b=Math.floor(f/14)%2;pTxt(x,b?"pero no lo pospongas de más":"AKIKI 2: esperar aún más dañó",10,62,TPAL.bad,8);
-   pTxt(x,"urea muy alta u oliguria > 72 h: inicia",8,76,TPAL.txt,7)}},
+   pTxt(x,"urea muy alta u oliguria >72 h:",80,74,TPAL.txt,5,{al:"c"});pTxt(x,"inicia",80,82,TPAL.ok,7,{al:"c"})}},
  {t:"<b>Destete</b>: diuresis espontánea > 400–500 mL/día (mucho más si lleva furosemida) y hemodinamia estable. La prueba de estrés con furosemida ayuda a decidir.",
   dib:(x,f)=>{pTxt(x,"DESTETE",4,3,TPAL.txt,8);pB(x,16,24,120,20,"#0e1c2c",TPAL.ok);
    const v=Math.round(((f/30)%1)*900);pB(x,16,24,Math.round(120*Math.min(1,v/900)),20,v>450?"#16402a":"#3a1018");
-   pTxt(x,v+" mL/24 h",48,30,v>450?TPAL.ok:TPAL.bad,8);pTxt(x,"umbral 400–500 sin diurético",20,50,TPAL.dim,7);
-   pTxt(x,"prueba de furosemida: < 200 mL/2 h = malo",6,70,TPAL.warn,7);pTxt(x,"al suspender, recalcula antibióticos",10,82,TPAL.txt,7)}}];
+   pTxt(x,v+" mL/24 h",48,30,v>450?TPAL.ok:TPAL.bad,8);pTxt(x,"umbral 400–500 sin diurético",80,50,"#a8c4dc",5,{al:"c"});
+   pTxt(x,"furosemida: <200 mL en 2 h = malo",80,66,TPAL.warn,5,{al:"c"});pTxt(x,"al suspender, recalcula antibióticos",80,80,TPAL.txt,5,{al:"c"})}}];
 
 /* ---------- 5. CASOS ---------- */
 function trrcMon(st){const R=trrcCalc(st);return [["Dosis",tN(R.dosis,1)+" mL/kg/h",trrcNivDosis(R.dosis)],["FF",tN(R.ff,0)+" %",trrcNivFF(R.ff)],
