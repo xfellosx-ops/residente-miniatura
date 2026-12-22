@@ -46,14 +46,14 @@ const esHif=a=>a==="dapro"||a==="roxa"||a==="vada";
 CR.AEE=AEE;
 
 const QUEL={no:{n:"ninguno",e:0,ca:0,fe:0,u:""},
- caco3:{n:"carbonato de calcio 500 mg",e:0.34,ca:0.13,fe:0,u:"tomas/día"},
+ caco3:{n:"carbonato de calcio 500 mg",e:0.34,ca:0.16,fe:0,u:"tomas/día"},
  sev:{n:"sevelámero 800 mg",e:0.40,ca:0,fe:0,u:"tomas/día"},
  lan:{n:"carbonato de lantano 500 mg",e:0.46,ca:0,fe:0,u:"tomas/día"},
  suc:{n:"oxihidróxido sucroférrico 500 mg",e:0.48,ca:0,fe:11,u:"tomas/día"},
  cit:{n:"citrato férrico 1 g",e:0.36,ca:0,fe:17,u:"tomas/día"},
  ten:{n:"tenapanor 30 mg",e:0.45,ca:0,fe:0,u:"tomas/día (máx 2)"}};
 CR.QUEL=QUEL;
-const VDA={no:{n:"ninguno",pth:0,ca:0,p:0},cal:{n:"calcitriol",pth:1,ca:0.42,p:0.22},par:{n:"paricalcitol",pth:0.34,ca:0.11,p:0.07}};
+const VDA={no:{n:"ninguno",pth:0,ca:0,p:0},cal:{n:"calcitriol",pth:1,ca:0.55,p:0.22},par:{n:"paricalcitol",pth:0.34,ca:0.11,p:0.07}};
 const CAM={no:{n:"ninguno",f:0},cina:{n:"cinacalcet VO",f:1/60},etel:{n:"etelcalcetida IV",f:1/5}};
 
 /* ---------- Motor del paciente virtual (modelo didáctico) ---------- */
@@ -68,8 +68,9 @@ const foto=E=>({mes:E.mes,hb:E.hb,fer:E.fer,tsat:E.tsat,pth:E.pth,ca:E.ca,p:E.p,
 /* Factores que frenan la respuesta al AEE (0–1) */
 function frenos(V,E){
  const F={};
- F.hierro=E.tsat<15?0.40:E.tsat<20?0.55:E.tsat<25?0.78:E.tsat<30?0.92:1;
- if(E.fer<100&&E.tsat<20)F.hierro=Math.min(F.hierro,0.40);
+ F.hierro=E.tsat<15?0.30:E.tsat<20?0.50:E.tsat<25?0.75:E.tsat<30?0.90:1;
+ if(E.fer<100&&E.tsat<25)F.hierro=Math.min(F.hierro,0.35);
+ if(E.fer<50)F.hierro=Math.min(F.hierro,0.18);
  F.inflam=V.oculto==="inflam"?0.55:1;
  F.sangra=V.oculto==="sangra"?0.70:1;
  F.alum=V.oculto==="alum"?0.60:1;
@@ -99,7 +100,8 @@ function unMes(V,E){
  const demanda=150*Math.max(0,eeq0/6000)*(F.aplasia<0.5?0:1); /* mg de hierro al mes que consume la médula */
  const dstore=feIV+absVO+feQuel*8-demanda-m.perd-(V.oculto==="sangra"?120:0);
  E.fer=cl(E.fer+dstore/8+(V.oculto==="inflam"?25:0),8,2500);
- let tsq=12+0.028*E.fer+(feIV+absVO+feQuel*8)/45-(V.oculto==="inflam"?11:0)-(V.oculto==="sangra"?4:0);
+ const infl=V.oculto==="inflam";                             /* con hepcidina alta el depósito no se traduce en TSAT */
+ let tsq=12+0.028*E.fer*(infl?0.3:1)+(feIV+absVO+feQuel*8)/45*(infl?0.4:1)-(infl?6:0)-(V.oculto==="sangra"?4:0);
  E.tsat=cl(E.tsat+(cl(tsq,4,58)-E.tsat)*0.6,4,60);
  /* --- hemoglobina --- */
  const F2=frenos(V,E),eef=eeq0*F2.total;
@@ -120,8 +122,8 @@ function unMes(V,E){
  E.vd=cl(E.vd+(cl(18+chole/180,10,70)-E.vd)*0.35,4,100);
  let caEq=8.75+vda.ca*vdu+tomas*q.ca-camu*0.55+(E.vd>30?0.15:0)-(E.pth>900?0.25:0)+(E.pth<110?0.2:0);
  E.ca=cl(E.ca+(caEq-E.ca)*0.6,5.5,14);
- const kr=0.13*(E.p-4.5)+0.30*(8.8-E.ca)+0.02*(30-E.vd)/3-0.26*vda.pth*vdu-0.40*camu-(E.bic<20?-0.05:0);
- E.pth=cl(E.pth*(1+cl(kr,-0.55,0.45)),8,3000);
+ const kr=0.6*(0.07*(E.p-5.0)+0.20*(8.6-E.ca)+0.004*(30-E.vd)+(E.bic<20?0.03:0))-0.20*vda.pth*vdu-0.40*camu;
+ E.pth=cl(E.pth*(1+cl(kr,-0.45,0.18)),8,3000);
  const faEq=E.pth<100?48:70+0.14*Math.max(0,E.pth-250);
  E.fa=cl(E.fa+(cl(faEq,30,600)-E.fa)*0.4,25,900);
  /* --- nutrición y ácido-base --- */
@@ -137,7 +139,7 @@ function unMes(V,E){
  E.k=cl(E.k+(cl(kEq,3,7.5)-E.k)*0.65,2.8,8);
  E.mes++;E.hist.push(foto(E));if(E.hist.length>40)E.hist.shift();
  return E}
-CR.unMes=unMes;
+CR.unMes=unMes;CR.inicia=inicia;CR.consejos=consejos;
 
 /* ---------- Metas del modelo (para el monitor y el semáforo) ---------- */
 const META={hb:[10,11.5,"g/dL","Hb"],fer:[100,700,"ng/mL","Ferritina"],tsat:[20,40,"%","TSAT"],
@@ -211,15 +213,15 @@ function consejos(V,E){
  if(E.ca<8.0)add("warn","Hipocalcemia: revisa calcimimético y 25-OH D. En diálisis puedes subir el calcio del baño.");
  if(E.pth>9*PTHU)add("bad","<b>PTH >9× el límite (>"+r0(9*PTHU)+").</b> Trata P y Ca primero; añade calcimimético, calcitriol o paricalcitol.");
  if(E.pth>800&&E.ca>10.2&&E.p>5.5)add("bad","PTH muy alta con Ca y P altos pese a tratamiento: valora <b>paratiroidectomía</b>.");
- if(E.pth<2*PTHU)add(E.fa<70?"bad":"warn","<b>PTH sobresuprimida</b> (<2× el límite). Riesgo de <b>enfermedad ósea adinámica</b>: baja o suspende el análogo de vitamina D y el calcimimético.");
- if(E.vd<20)add("warn","25-OH D <20 ng/mL: repone colecalciferol como en población general antes de usar análogos activos.");
+ if(E.pth<2*PTHU)add(E.fa<70?"bad":"warn","<b>PTH sobresuprimida</b> (&lt;2× el límite). Riesgo de <b>enfermedad ósea adinámica</b>: baja o suspende el análogo de vitamina D y el calcimimético.");
+ if(E.vd<20)add("warn","25-OH D &lt;20 ng/mL: repone colecalciferol como en población general antes de usar análogos activos.");
  if(E.fa>150&&E.pth>600)add("warn","Fosfatasa alcalina y PTH altas: recambio óseo alto. Vigila fracturas y dolor óseo.");
  /* nutrición */
  if(E.alb<3.8)add("bad","<b>Albúmina baja.</b> Valora desgaste proteico energético: SGA/MIS, suplemento oral y, en HD, nutrición intradialítica.");
- if(E.bic<22)add("warn","Bicarbonato <22: la acidosis acelera el catabolismo muscular y el daño óseo. Repón álcali (KDIGO 2024).");
+ if(E.bic<22)add("warn","Bicarbonato &lt;22: la acidosis acelera el catabolismo muscular y el daño óseo. Repón álcali (KDIGO 2024).");
  if(E.k>5.5)add("bad","<b>Potasio alto.</b> Antes de prohibir frutas y verduras: revisa IECA/ARA, acidosis, estreñimiento y ligantes nuevos.");
  if(E.k<3.5)add("warn","Potasio bajo (frecuente en DP y con restricciones rígidas): la dieta muy restringida también daña.");
- if(+V.kcal<25)add("warn","Energía <25 kcal/kg: con eso ni la mejor dieta proteica evita el catabolismo.");
+ if(+V.kcal<25)add("warn","Energía &lt;25 kcal/kg: con eso ni la mejor dieta proteica evita el catabolismo.");
  if(!m.dial&&+V.prot>0.8)add("warn","ERC sin diálisis con proteína >0.8 g/kg: KDOQI 2020 sugiere 0.55–0.60 g/kg (o 0.28–0.43 con cetoanálogos).");
  if(m.dial&&+V.prot<1.0)add("warn","En diálisis la meta es 1.0–1.2 g/kg/día: por debajo pierdes masa magra.");
  if(m.dial&&+V.ktv>0&&+V.ktv<(V.mod==="hd"?1.2:1.7))add("warn","Dosis de diálisis baja: frena la respuesta al AEE, sube el fósforo y empeora la nutrición.");
@@ -231,8 +233,11 @@ function consejos(V,E){
  if(E.hb<10&&eeq>0&&E.tsat>=30&&F.inflam===1&&!esHif(V.aee))mas.push("valorar HIF-PHI si hay hiporrespuesta o intolerancia al AEE");
  if(E.alb<3.9)mas.push("consulta con nutrición: SGA de 7 puntos y MIS cada 3 meses");
  if(E.fer>700&&E.hb<10)mas.push("buscar sangrado digestivo o pérdidas en el circuito");
- if(mas.length)add("ok","<b>Qué más podrías hacer:</b> "+mas.join("; ")+".");
- return A}
+ /* primero lo grave; como máximo 6 avisos para que la pantalla siga siendo legible, y al final "qué más" */
+ const ord={bad:0,warn:1,ok:2};
+ const L=A.map((a,i)=>[a,i]).sort((x,y)=>(ord[x[0][0]]-ord[y[0][0]])||(x[1]-y[1])).map(x=>x[0]).slice(0,6);
+ if(mas.length)L.push(["ok","<b>Qué más podrías hacer:</b> "+mas.join("; ")+"."]);
+ return L}
 
 /* ---------- Pantalla del paciente virtual ---------- */
 function PACIENTE(back){
@@ -285,6 +290,9 @@ function PACIENTE(back){
    if((MOD[V.mod]||MOD.hd).dial)o.push({lab:"nPCR estimada",val:+V.prot||0,u:"g/kg/día",d:2,nivel:(+V.prot>=1&&+V.prot<=1.2)?"ok":"warn"});
    o.push({lab:"Cambio de Hb el último mes",val:E.dhb,u:"g/dL",d:2,nivel:Math.abs(E.dhb)>1?"bad":"ok"});
    if(E.tx)o.push({lab:"Transfusiones",val:E.tx,d:0,nivel:"warn"});
+   const ag=AEE[V.aee]||AEE.no;
+   o.push({lab:"Tratamiento eritropoyético",val:V.aee==="no"?"ninguno":ag.n+" "+tN(+V.dosis||0,0)+" "+ag.u,
+    nota:V.aee==="no"?"":"Equivale a "+tN((+V.dosis||0)*ag.f,0)+" UI de epoetina por semana"});
    return o},
   consejos:(V,E)=>consejos(V,E),
   pantalla:(ctx,V,E)=>monitor(ctx,V,E),
@@ -537,7 +545,7 @@ const CALCS=[
   const def=N(hb)&&N(m)?Math.max(0,p*(m-hb)*2.4+dep):0;
   const o=[{lab:"Déficit total de hierro",val:r0(def),u:"mg",d:0,nota:"Ganzoni: peso × (Hb meta − Hb) × 2.4 + depósito (≈500 mg en el adulto)"},
    {lab:"Sesiones con hierro sacarosa 100 mg",val:Math.ceil(def/100),d:0,nota:"100 mg por sesión; máximo habitual 200 mg por aplicación"},
-   {lab:"Con carboximaltosa férrica",val:Math.ceil(def/1000),u:"infusiones de hasta 1000 mg",d:0,nota:"Hasta 20 mg/kg por infusión = "+r0(Math.min(1000,20*p))+" mg"}];
+   {lab:"Con carboximaltosa férrica",val:Math.ceil(def/1000),u:Math.ceil(def/1000)===1?"infusión de hasta 1000 mg":"infusiones de hasta 1000 mg",d:0,nota:"Hasta 20 mg/kg por infusión = "+r0(Math.min(1000,20*p))+" mg"}];
   const fer=+v.fer,ts=+v.tsat;
   let dx="",nv="ok";
   if(N(fer)&&N(ts)){
@@ -765,7 +773,9 @@ function fichaCv(x,s,claves,extra){
  x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
  tBox(x,0,0,160,11,"#101a2b");tTxt(x,"FICHA DEL PACIENTE",3,2,TPAL.amar,7);
  persona(x,8,24,s.col||"#4f9de8",(s.lv||"")==="bad");
- tTxt(x,(s.est||"").slice(0,13),4,66,s.lv==="bad"?TPAL.bad:s.lv==="warn"?TPAL.warn:TPAL.ok,5);
+ {const e=String(s.est||""),c=s.lv==="bad"?TPAL.bad:s.lv==="warn"?TPAL.warn:TPAL.ok,w=e.split(" ");let l1="",l2="";
+  w.forEach(p=>{if((l1+" "+p).trim().length<=11&&!l2)l1=(l1+" "+p).trim();else l2=(l2+" "+p).trim()});
+  tTxt(x,l1,3,66,c,5);tTxt(x,l2.slice(0,11),3,73,c,5)}
  tBox(x,40,14,116,78,TPAL.scr,"#23405c");
  claves.slice(0,5).forEach((k,i)=>{const M=MONC[k];if(!M)return;const Y=18+i*15;
   tTxt(x,M[0],44,Y,TPAL.dim,5);const nv=M[2](s),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:nv==="bad"?TPAL.bad:TPAL.txt;
