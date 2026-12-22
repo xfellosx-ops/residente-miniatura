@@ -1253,7 +1253,7 @@ CR.LAMINAS=LAMINAS;
 
 /* ---------- Registro del taller ---------- */
 taller({id:"cronico",icon:"🍎",titulo:"Nutrición, anemia y enfermedad mineral ósea",
- desc:"paciente virtual por meses, guía de tratamiento, 8 calculadoras, 13 casos y 6 láminas",
+ desc:"paciente virtual por meses, 9 tablas de guía, 8 calculadoras, 13 casos y 6 láminas",
  grupo:"3 · Clínica",orden:97,
  abrir:back=>tMenu("🍎 NUTRICIÓN, ANEMIA Y EMO",
   "Para ajustar un tratamiento real empieza por el <b>paciente virtual</b>. Para el examen: las tablas, las calculadoras y los casos.",[
