@@ -35,7 +35,7 @@
 let TOXK=2;
 const toxLam=dib=>(x,f)=>{TOXK=1;try{dib(x,f)}finally{TOXK=2}};
 function toxPx(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X*TOXK,Y*TOXK,W*TOXK,H*TOXK)}
-function toxTx(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=((px||9)*(TOXK===1?.8:1))+"px monospace";x.textBaseline="top";x.fillText(s,X*TOXK,Y*TOXK)}
+function toxTx(x,s,X,Y,c,px){return pTxt(x,s,X*TOXK,Y*TOXK,c,(px||9)*(TOXK===1?.8:1))}
 function toxLn(x,pts,c,w){x.strokeStyle=c;x.lineWidth=(w||2)*TOXK;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*TOXK,p[1]*TOXK):x.moveTo(p[0]*TOXK,p[1]*TOXK));x.stroke()}
 function toxGotas(x,pts,c,t,vel){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
  if(L<=0)return;for(let k=0;k<4;k++){let s=((t*vel/1000)+k*L/4)%L;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const f=seg[i]?s/seg[i]:0;toxPx(x,pts[i][0]+(pts[i+1][0]-pts[i][0])*f-1,pts[i][1]+(pts[i+1][1]-pts[i][1])*f-1,2,2,c);break}s-=seg[i]}}}
@@ -702,110 +702,108 @@ function toxGraf(x,X,Y,W,H,fn,c,dash){const pts=[];for(let i=0;i<=W;i++)pts.push
  if(dash){x.setLineDash([5,4]);toxLn(x,pts,c,1.5);x.setLineDash([])}else toxLn(x,pts,c,1.5)}
 function toxMol(x,X,Y,r,c,prot){toxPx(x,X,Y,r,r,c);if(prot){toxPx(x,X-3,Y-2,3,r+4,"#8a7a52");toxPx(x,X+r,Y-2,3,r+4,"#8a7a52")}}
 
+/* --- piezas de pixel art de las láminas --- */
+const TXC="#a8c4dc";
+function toxDroga(x,X,Y,c){pBola(x,X,Y,2,c||TPAL.rojo)}
+function toxUnida(x,X,Y,c){pAct(x,"alb","",X,Y);toxDroga(x,X+4,Y-3,c)}
+/* fibra del dializador en corte: sangre arriba, membrana con poros, dializado abajo; devuelve la y de la membrana */
+function toxFibra(x,Y,o){o=o||{};pR(x,0,Y,160,22,"#5a1f2a");pR(x,0,Y+1,160,20,"#8a2f3a");for(let i=0;i<160;i+=3)pR(x,i,Y+21,2,3,"#e8c070");pR(x,0,Y+21,160,1,"#c89040");pR(x,0,Y+24,160,1,"#c89040");
+ pR(x,0,Y+25,160,20,o.dz||"#1f5a6a");return Y+22}
+function toxTinaco(x,X,Y,W,H,niv,c,et){pPanel(x,X,Y,W,H,"#22324a");const h=Math.round((H-4)*niv);pR(x,X+2,Y+H-2-h,W-4,h,c);pR(x,X+2,Y+H-2-h,W-4,1,tint(c,.4));pTrama(x,X+2,Y+H-1-h,W-4,Math.max(0,h-2),tint(c,-.2));if(et)pTxt(x,et,X+W/2,Y+H+2,TPAL.txt,5,{al:"c"})}
 const TOX_L1=[
  {t:"Tres propiedades deciden si un tóxico se dializa: <b>peso molecular</b> pequeño, <b>poca unión a proteínas</b> y <b>volumen de distribución</b> chico. Las tres a la vez.",
-  dib:(x,f)=>{toxTx(x,"¿QUÉ SE DIALIZA?",4,3,TPAL.txt,9);
-   const L=[["PM pequeño","litio 7 Da",.95],["Libre en plasma","sin proteína",.9],["Vd < 1 L/kg","queda en el agua",.85]];
-   L.forEach((e,i)=>{toxTx(x,e[0],6,18+i*22,TPAL.txt,8);toxTx(x,e[1],6,27+i*22,TPAL.dim,7);
-    toxPx(x,76,19+i*22,74,9,"#0e1c2c");toxPx(x,76,19+i*22,Math.round(74*e[2]*Math.min(1,f/25)),9,TPAL.ok)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿QUÉ SE DIALIZA?");
+   const L=[["PM pequeño","litio 7 Da"],["Libre en plasma","sin proteína"],["Vd < 1 L/kg","queda en el agua"]];
+   L.forEach((e,i)=>{const Y=13+i*24,on=Math.min(1,Math.max(0,(f-i*6)/10));pPanel(x,2,Y,156,22,"#16283f");
+    if(i===0){pAct(x,"ion","li",14,Y+11,2);pAct(x,"igg","",30,Y+11)}else if(i===1){toxDroga(x,13,Y+11,TPAL.ok);toxUnida(x,30,Y+12)}else{toxTinaco(x,8,Y+4,10,14,.7,"#2f7de1");toxTinaco(x,22,Y+3,16,16,.9,"#6a3a8a")}
+    pL(x,36,Y+4,40,Y+18,TPAL.bad);pTxt(x,e[0],46,Y+3,TPAL.txt,8);pTxt(x,e[1],46,Y+13,TXC,5);pMed(x,118,Y+8,34,6,.9*on,TPAL.ok)});
+   pRot(x,"se necesitan las tres")}},
  {t:"La membrana solo deja pasar lo pequeño y libre. Lo unido a albúmina viaja demasiado grande; el fármaco escondido en el tejido ni siquiera pasa por el filtro.",
-  dib:(x,f)=>{toxTx(x,"LA MEMBRANA ELIGE",4,3,TPAL.txt,9);toxPx(x,76,14,3,70,"#5d7f9e");
-   for(let i=0;i<5;i++){const p=(f*1.5+i*20)%66;toxMol(x,12+p,24,4,TPAL.ok);if(12+p>70)toxMol(x,82+(p-58)*.6,24,4,TPAL.ok)}
-   for(let i=0;i<4;i++){const p=Math.min(58,(f*1.2+i*20)%80);toxMol(x,12+p,46,5,TPAL.warn,true)}
-   toxTx(x,"libre pasa",6,16,TPAL.ok,7);toxTx(x,"unido no pasa",6,58,TPAL.warn,7);toxTx(x,"dializado",92,16,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);const m=toxFibra(x,14);pTxt(x,"SANGRE",4,16,"#ffc0c0",5);pTxt(x,"DIALIZADO",4,m+5,"#9fe8ff",5);
+   for(let i=0;i<5;i++){const p=(f*1.5+i*32)%160;const baja=p>60&&i%2===0;toxDroga(x,p,baja?Math.min(m+12,26+(p-60)*.5):26,TPAL.ok)}
+   for(let i=0;i<3;i++)toxUnida(x,((f*1.1+i*55)%170)-6,28);
+   pCelula(x,138,72,10,"#6a3a8a");for(let i=0;i<4;i++)toxDroga(x,133+(i%2)*9,68+Math.floor(i/2)*8,TPAL.rojo);
+   pEti(x,"libre: pasa",30,62,TPAL.ok);pEti(x,"unido: no",86,4,TPAL.warn);pTxt(x,"en tejido",138,50,TXC,5,{al:"c"});pRot(x,"pasa lo pequeño y libre")}},
  {t:"Un Vd grande significa que casi todo el tóxico está fuera del plasma. Por mucho que limpies la sangre, limpias un vaso de un tinaco: así son los tricíclicos y la digoxina.",
-  dib:(x,f)=>{toxTx(x,"VOLUMEN DE DISTRIBUCIÓN",4,3,TPAL.txt,8);
-   toxPx(x,8,20,42,60,"#0e1c2c","#2b4a6b");toxPx(x,8,62,42,18,"#2f7de1");toxTx(x,"Vd 0.6",14,84,TPAL.ok,8);toxTx(x,"litio",16,14,TPAL.dim,7);
-   toxPx(x,92,20,52,60,"#0e1c2c","#2b4a6b");toxPx(x,92,24,52,56,"#3a2b50");toxPx(x,92,76,52,4,"#2f7de1");toxTx(x,"Vd 15",104,84,TPAL.bad,8);toxTx(x,"tricíclico",98,14,TPAL.dim,7);
-   const b=Math.floor(f/14)%2;toxTx(x,b?"el filtro solo toca la parte azul":"",8,94,TPAL.warn,7)}},
+  dib:(x,f)=>{pFondo(x);const k=(f%60)/60;
+   toxTinaco(x,8,30,26,40,.85-.5*k,"#2f7de1","litio 0.8");pTxt(x,"vaso",21,20,TPAL.txt,8,{al:"c"});
+   toxTinaco(x,82,8,70,62,.9-.04*k,"#6a3a8a","tricíclico 15");pR(x,84,58,66,10,"#2f7de1");pTxt(x,"plasma",117,60,TPAL.txt,5,{al:"c"});pTxt(x,"tinaco",117,12,TPAL.txt,8,{al:"c"});
+   pPanel(x,46,40,22,16,"#d9dee4");pR(x,49,43,16,3,"#2f7de1");pR(x,49,49,16,3,"#2f7de1");pTxt(x,"filtro",57,58,TXC,5,{al:"c"});pPoli(x,[[34,50],[46,50]],TPAL.rojo,2);pPoli(x,[[68,50],[84,62]],TPAL.rojo,2);
+   pRot(x,"un vaso de un tinaco")}},
  {t:"Por eso EXTRIP mide la dializabilidad como <b>porcentaje del tóxico del cuerpo removido en 6 h</b>: más de 30 % dializable, 10–30 % moderada, 3–10 % ligera, menos de 3 % nula.",
-  dib:(x,f)=>{toxTx(x,"GRADOS DE DIALIZABILIDAD",4,3,TPAL.txt,8);
-   const L=[["Dializable","> 30 %",TPAL.ok,.95],["Moderada","10–30 %",TPAL.warn,.5],["Ligera","3–10 %",TPAL.naranja,.22],["Nula","< 3 %",TPAL.bad,.08]];
-   L.forEach((e,i)=>{toxTx(x,e[0],6,18+i*18,e[2],8);toxTx(x,e[1],56,18+i*18,TPAL.dim,7);
-    toxPx(x,86,18+i*18,64,8,"#0e1c2c");toxPx(x,86,18+i*18,Math.max(2,Math.round(64*e[3]*Math.min(1,f/20))),8,e[2])});
-   toxTx(x,"litio · valproato · talio · tricíclicos",6,88,TPAL.dim,7)}}];
-
+  dib:(x,f)=>{pFondo(x);pTit(x,"% DEL CUERPO EN 6 h");pReloj(x,148,4,6);
+   const L=[["Dializable","> 30 %",TPAL.ok,.95,"litio"],["Moderada","10-30 %",TPAL.warn,.5,"valproato"],["Ligera","3-10 %",TPAL.naranja,.22,"talio"],["Nula","< 3 %",TPAL.bad,.06,"TCA"]];
+   L.forEach((e,i)=>{const Y=14+i*18;toxTinaco(x,4,Y,12,15,1-e[3]*Math.min(1,f/20),"#6a3a8a");pTxt(x,e[0],20,Y+1,e[2],8);pTxt(x,e[1],20,Y+10,TXC,5);pMed(x,80,Y+5,40,6,e[3]*Math.min(1,f/20),e[2]);pTxt(x,e[4],124,Y+4,TXC,5)});
+   pRot(x,"EXTRIP: removido en 6 h")}}];
 const TOX_L2=[
  {t:"<b>Difusión</b>: el tóxico libre cruza la membrana hacia el dializado a favor de gradiente. Es lo que hace la hemodiálisis, y por eso le estorba la unión a proteínas.",
-  dib:(x,f)=>{toxTx(x,"DIFUSIÓN · HEMODIÁLISIS",4,3,TPAL.txt,8);toxPx(x,10,26,140,34,"#132b40","#2b4a6b");toxPx(x,10,42,140,2,"#5d7f9e");
-   for(let i=0;i<7;i++){const p=(f*1.7+i*20)%136;toxMol(x,12+p,32,4,TPAL.rojo)}
-   for(let i=0;i<5;i++){const p=(f*1.1+i*28)%40;toxMol(x,30+i*28,44+p*.3,3,TPAL.amar)}
-   toxFl(x,14,22,80,TPAL.rojo);toxFl(x,146,66,70,TPAL.verde);toxTx(x,"sangre",84,18,TPAL.rojo,7);toxTx(x,"dializado",10,64,TPAL.verde,7);
-   toxTx(x,"solo pasa lo libre y pequeño",10,80,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"DIFUSIÓN · HD");const m=toxFibra(x,14);for(let i=0;i<4;i++)pG(x,()=>rbc((f*2+i*40)%160,24,3));
+   for(let i=0;i<7;i++){const p=(f*1.7+i*23)%160;toxDroga(x,p,30)}for(let i=0;i<4;i++){const p=(f*1.1+i*17)%22;toxDroga(x,20+i*36,m+2+p,TPAL.amar)}
+   toxUnida(x,(f*1.7+70)%160,20);pFlecha(x,100,66,40,66,"#9fe8ff");pTxt(x,"dializado ←",70,70,"#9fe8ff",5,{al:"c"});pFlecha(x,40,8+3,100,8+3,TPAL.rojo);
+   pEti(x,"gradiente",4,76,TPAL.amar);pRot(x,"pasa lo libre, de más a menos")}},
  {t:"<b>Adsorción</b>: el tóxico se pega al carbón o a la resina. Quita también lo unido a proteínas y lo mediano, pero el cartucho se <b>satura</b> en dos a cuatro horas.",
-  dib:(x,f)=>{toxTx(x,"ADSORCIÓN · HEMOPERFUSIÓN",4,3,TPAL.txt,8);toxPx(x,40,18,60,62,"#132b40","#2b4a6b");
-   const sat=Math.min(1,(f%90)/70);
-   for(let i=0;i<30;i++){const gx=42+(i*11)%56,gy=20+((i*17)%56);toxPx(x,gx,gy,3,3,(i/30)<sat?"#9a6a3a":"#3a4652")}
-   for(let i=0;i<4;i++){const p=(f*1.6+i*22)%34;toxMol(x,6+p,30,4,TPAL.morado,true)}
-   toxTx(x,"se pega aquí",102,30,TPAL.naranja,7);toxTx(x,sat>.9?"CARTUCHO SATURADO":"adsorbiendo…",40,84,sat>.9?TPAL.bad:TPAL.ok,8);
-   toxTx(x,"cuesta plaquetas, Ca y glucosa",6,70,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"ADSORCIÓN · CARTUCHO");const sat=Math.min(1,(f%90)/70);pPanel(x,46,14,56,66,"#2a2a2a");
+   for(let i=0;i<60;i++){const h=pHash(i,5),gx=49+h%50,gy=17+(h>>>8)%60;pR(x,gx,gy,3,2,(i/60)<sat?"#9a5a3a":"#5a5a5a");pR(x,gx,gy,1,1,"#8a8a8a")}
+   pR(x,70,10,8,4,"#9aa3ad");pR(x,70,80,8,4,"#9aa3ad");for(let i=0;i<3;i++){const p=(f*1.6+i*22)%40;toxUnida(x,6+p,34+i*14)}
+   pFlecha(x,8,22,40,22,TPAL.rojo);pMed(x,108,30,46,6,sat,sat>.9?TPAL.bad:TPAL.warn);pTxt(x,sat>.9?"SATURADO":"saturación",131,20,sat>.9?TPAL.bad:TPAL.txt,5,{al:"c"});
+   pAct(x,"plaq","",112,52);pTxt(x,"plaquetas",120,50,TXC,5);pTxt(x,"Ca, glucosa",108,60,TXC,5);pRot(x,"se pega, pero se satura")}},
  {t:"<b>Convección</b> (TRRC): arrastra el tóxico con el ultrafiltrado. Depura menos por hora, pero sin parar: sirve si la presión no aguanta la hemodiálisis.",
-  dib:(x,f)=>{toxTx(x,"CONVECCIÓN · TRRC",4,3,TPAL.txt,8);toxPx(x,16,22,128,30,"#132b40","#2b4a6b");
-   for(let i=0;i<6;i++){const p=(f*.9+i*22)%124;toxMol(x,18+p,28,4,TPAL.rojo);toxPx(x,18+p,40,2,6,"rgba(80,160,220,.6)")}
-   toxFl(x,20,18,70,TPAL.rojo);toxTx(x,"25–45 mL/min",18,58,TPAL.warn,8);toxTx(x,"pero 24 h al día",18,70,TPAL.dim,7);
-   toxPx(x,16,52,128,2,"#2f7de1")}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"CONVECCIÓN · TRRC");const m=toxFibra(x,14,{dz:"#2a4a3a"});
+   for(let i=0;i<8;i++){const p=(f*1+i*20)%160,q=((f*1.4+i*9)%30)/30;pGota(x,p,22+q*30);if(i%2)toxDroga(x,p+4,22+q*30,TPAL.rojo)}
+   pTxt(x,"ultrafiltrado arrastra",80,m+8,"#c8f0c8",5,{al:"c"});pDato(x,4,62,70,"por hora","25-45 mL/min",TPAL.warn);pReloj(x,92,72,(f>>2)%12);pTxt(x,"24 h al día",104,68,TPAL.ok,5);pRot(x,"lento, pero sin parar")}},
  {t:"<b>Recambio plasmático</b> (TPE): cambia el plasma completo. Solo tiene sentido si el tóxico casi no sale del plasma: unión mayor de 90 % y Vd pequeño.",
-  dib:(x,f)=>{toxTx(x,"RECAMBIO · PLASMAFÉRESIS",4,3,TPAL.txt,8);
-   toxPx(x,14,24,58,52,"#0e1c2c","#2b4a6b");const h=Math.min(44,(f%80)*.7);toxPx(x,16,70-h,54,h,"#8a7a52");toxTx(x,"plasma del paciente",12,80,TPAL.dim,7);
-   toxFl(x,76,44,104,TPAL.txt);toxPx(x,108,24,40,52,"#0e1c2c","#2b4a6b");toxPx(x,110,70-h*.9,36,h*.9,"#d8c58a");toxTx(x,"albúmina/plasma",100,80,TPAL.dim,7);
-   toxTx(x,"si el Vd es grande, no sirve",14,14,TPAL.warn,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"RECAMBIO PLASMÁTICO");pPanel(x,58,16,40,40,"#d9dee4");pC(x,78,36,14,"#9aa3ad");pC(x,78,36,11,"#c8d0d8");const a=f*.3;for(let i=0;i<3;i++)pR(x,78+Math.cos(a+i*2.1)*7,36+Math.sin(a+i*2.1)*7,3,3,i?TPAL.rojo:"#e8d070");
+   pTxt(x,"separador",78,58,TXC,5,{al:"c"});pPoli(x,[[4,36],[58,36]],TPAL.rojo,2);for(let i=0;i<2;i++)toxUnida(x,(f*1.2+i*28)%50+4,28);
+   pPoli(x,[[98,30],[120,30],[120,50]],"#e8d070",2);pBolsa(x,114,50,"#e8d070",.8);pTxt(x,"plasma +",120,74,"#e8d070",5,{al:"c"});pTxt(x,"tóxico",120,80,"#e8d070",5,{al:"c"});
+   pBolsa(x,136,14,"#f4f4f4",.8);pTxt(x,"albúmina",142,38,TXC,5,{al:"c"});pChip(x,"Vd grande: no",4,60,56,((f>>4)%2)===1,TPAL.bad);pRot(x,"unión >90 % y Vd chico")}},
  {t:"<b>Albúmina (MARS)</b>: dializado con albúmina que capta lo muy unido. Mueve el tóxico, pero sin evidencia de mejores desenlaces: rescate en centros con experiencia.",
-  dib:(x,f)=>{toxTx(x,"DIÁLISIS CON ALBÚMINA",4,3,TPAL.txt,8);toxPx(x,10,24,140,36,"#132b40","#2b4a6b");toxPx(x,10,42,140,2,"#5d7f9e");
-   for(let i=0;i<4;i++){const p=(f*1.3+i*34)%132;toxMol(x,12+p,30,4,TPAL.morado,true)}
-   for(let i=0;i<4;i++)toxMol(x,24+i*32,48,5,"#d8c58a",false);
-   toxTx(x,"albúmina en el dializado",10,64,"#d8c58a",7);toxTx(x,"el tóxico cambia de transportador",8,76,TPAL.dim,7);
-   toxTx(x,"sin beneficio demostrado",8,88,TPAL.warn,7)}}];
-
+  dib:(x,f)=>{pFondo(x);pTit(x,"DIÁLISIS CON ALBÚMINA");const m=toxFibra(x,14,{dz:"#5a5a2a"});
+   for(let i=0;i<3;i++)toxUnida(x,(f*1.3+i*55)%170-6,28);for(let i=0;i<4;i++){pAct(x,"alb","",20+i*36,m+12);if(((f>>3)+i)%2)toxDroga(x,24+i*36,m+9,TPAL.rojo)}
+   pTxt(x,"albúmina en el dializado",80,m+21,"#f0e0a0",5,{al:"c"});pChip(x,"sin beneficio claro",30,72,100,true,TPAL.warn);pRot(x,"mueve el tóxico, sin desenlaces")}}];
 const TOX_L3=[
  {t:"El tóxico vive en dos lugares: la sangre (que sí puedes limpiar) y el tejido (que no). La diálisis vacía el compartimento central muy rápido.",
-  dib:(x,f)=>{toxTx(x,"DOS COMPARTIMENTOS",4,3,TPAL.txt,8);
-   toxPx(x,14,26,44,48,"#0e1c2c","#2b4a6b");const h=Math.max(4,44-Math.min(40,(f%80)/2));toxPx(x,16,72-h,40,h,"#2f7de1");toxTx(x,"sangre",22,78,TPAL.azul,7);
-   toxPx(x,100,26,46,48,"#0e1c2c","#2b4a6b");toxPx(x,102,30,42,42,"#3a2b50");toxTx(x,"tejido",114,78,TPAL.morado,7);
-   toxFl(x,96,46,64,TPAL.morado);toxTx(x,"sale lento",66,32,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"DOS COMPARTIMENTOS");const k=(f%80)/80;
+   toxTinaco(x,14,20,34,50,.9-.75*k,"#2f7de1","");pTxt(x,"SANGRE",31,13,TPAL.txt,5,{al:"c"});toxTinaco(x,104,14,46,56,.92-.1*k,"#6a3a8a","TEJIDO");
+   pFlecha(x,100,44,54,44,"#c8a0f0");pTxt(x,"sale lento",77,34,"#c8a0f0",5,{al:"c"});pPanel(x,16,74,30,8,"#d9dee4");pTxt(x,"filtro",31,74,PXO,5,{al:"c",ol:false});
+   for(let i=0;i<2;i++){const p=((f*2+i*10)%20)/20;toxDroga(x,31,70+p*4)}pRot(x,"el filtro solo vacía la sangre")}},
  {t:"Al terminar la sesión el tejido sigue soltando tóxico y el nivel <b>rebota</b>. Por eso litio, metformina, carbamazepina y talio se miden otra vez horas después.",
-  dib:(x,f)=>{toxTx(x,"REBOTE",4,3,TPAL.txt,8);toxPx(x,12,16,136,62,"#0a1a2a","#2b4a6b");
-   toxGraf(x,12,78,136,58,u=>u<.45?1-1.6*u:.28+.42*(1-Math.exp(-(u-.45)*7)),TPAL.ok);
-   toxGraf(x,12,78,136,58,u=>Math.exp(-1.1*u),TPAL.dim,true);
-   toxPx(x,12+136*.45,16,1,62,"#2f7de1");toxTx(x,"fin de la sesión",12+136*.45-30,84,TPAL.azul,7);
-   toxTx(x,"rebote",112,22,TPAL.warn,7);toxTx(x,"sin diálisis",96,66,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"REBOTE");const G=pGraf(x,2,12,156,72,{ylab:"nivel",xlab:"horas",izq:6,abajo:8});
+   const fn=u=>u<.45?1-1.6*u:.28+.42*(1-Math.exp(-(u-.45)*7)),g=u=>Math.exp(-1.1*u);const P=[],Q=[];for(let i=0;i<=50;i++){P.push([G.X(i/50),G.Y(fn(i/50)*.95)]);Q.push([G.X(i/50),G.Y(g(i/50)*.95)])}
+   for(let i=0;i<Q.length;i+=2)pR(x,Q[i][0],Q[i][1],1,1,TPAL.dim);pPoli(x,P,PXO,3);pPoli(x,P,TPAL.ok,1);const e=P[Math.floor(((f%50)/50)*50)];pBola(x,e[0],e[1],2,TPAL.ok);
+   const xf=G.X(.45);pDash(x,xf,G.T,xf,G.B,"#5ab4e8");pEti(x,"fin",xf,G.B-12,"#5ab4e8","#1c2a44",{al:"c"});pEti(x,"rebote",120,30,TPAL.warn);pTxt(x,"sin HD",130,52,TPAL.dim,5);pRot(x,"mide otra vez 4-12 h después")}},
  {t:"Mientras mayor es el Vd, mayor el rebote. Con litio y talio hace falta otra sesión o seguir con TRRC; con metanol el rebote casi no existe.",
-  dib:(x,f)=>{toxTx(x,"CUÁNTO REBOTA",4,3,TPAL.txt,8);
-   const L=[["Talio (Vd 4)",.9,TPAL.bad],["Litio (0.8, lento)",.7,TPAL.warn],["Metformina (3)",.6,TPAL.warn],["CBZ (Vd 1.4)",.45,TPAL.naranja],["Metanol (0.6)",.1,TPAL.ok]];
-   L.forEach((e,i)=>{toxTx(x,e[0],6,18+i*15,TPAL.txt,7);toxPx(x,88,18+i*15,60,7,"#0e1c2c");toxPx(x,88,18+i*15,Math.max(2,Math.round(60*e[1]*Math.min(1,f/22))),7,e[2])})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"CUÁNTO REBOTA");
+   const L=[["Talio","Vd 4",.9,TPAL.bad],["Litio","lento",.7,TPAL.warn],["Metformina","Vd 3",.6,TPAL.warn],["CBZ","Vd 1.4",.45,TPAL.naranja],["Metanol","Vd 0.6",.1,TPAL.ok]];
+   L.forEach((e,i)=>{const Y=13+i*14;toxTinaco(x,4,Y,8+Math.round(e[2]*8),12,.8,"#6a3a8a");pTxt(x,e[0],24,Y+2,TPAL.txt,8);pTxt(x,e[1],80,Y+4,TXC,5);pMed(x,108,Y+4,46,6,e[2]*Math.min(1,f/22),e[3])});pRot(x,"más Vd, más rebote")}},
  {t:"Truco de guardia: la diálisis baja el <b>nivel plasmático</b>, no el contenido del cuerpo. Mide siempre al terminar y 4 a 12 h después antes de dar de alta.",
-  dib:(x,f)=>{toxTx(x,"ANTES DE DAR DE ALTA",4,3,TPAL.txt,8);
-   const P=[["Nivel al terminar",26],["Nivel 4–12 h después",44],["Clínica neurológica",62],["¿Hace falta otra sesión?",80]];
-   P.forEach((e,i)=>{const on=(Math.floor(f/16)%5)>i;toxPx(x,8,e[1]-2,8,8,on?TPAL.ok:"#1e2a3a");if(on)toxTx(x,"✓",9,e[1]-2,"#06121f",8);
-    toxTx(x,e[0],22,e[1]-2,on?TPAL.txt:TPAL.dim,8)})}}];
-
+  dib:(x,f)=>{pFondo(x);pTit(x,"ANTES DE DAR DE ALTA");
+   const P=["Nivel al terminar","Nivel 4-12 h después","Clínica neurológica","¿Otra sesión?"];
+   P.forEach((e,i)=>{const on=(Math.floor(f/16)%5)>i,Y=14+i*17;pPanel(x,4,Y,14,14,on?"#1b4a32":"#22324a");if(on)pTxt(x,"✓",11,Y+3,TPAL.ok,8,{al:"c"});pTxt(x,e,24,Y+3,on?TPAL.txt:TXC,8)});
+   pR(x,138,20,8,30,PXO);pR(x,139,21,6,28,"#f4f4f4");pR(x,139,36,6,13,TPAL.morado);pR(x,137,18,10,4,TPAL.rojo);pReloj(x,142,62,4);pRot(x,"nivel, no contenido")}}];
 const TOX_L4=[
  {t:"Antes de conectar, cuatro preguntas: ¿el tóxico hace daño irreversible?, ¿se dializa?, ¿hay antídoto mejor?, ¿el circuito suma al menos 30 % a la depuración total?",
-  dib:(x,f)=>{toxTx(x,"¿CONECTO O NO?",4,3,TPAL.txt,9);
-   const Q=[["¿Daño irreversible?",22],["¿Es dializable?",38],["¿Hay antídoto mejor?",54],["¿Suma > 30 %?",70]];
-   Q.forEach((e,i)=>{const on=(Math.floor(f/18)%5)>i;toxPx(x,8,e[1],10,10,on?"#1b4a32":"#1e2a3a");toxTx(x,on?"✓":"?",10,e[1]+1,on?TPAL.ok:TPAL.dim,8);
-    toxTx(x,e[0],24,e[1]+1,on?TPAL.txt:TPAL.dim,8)});
-   toxTx(x,"si alguna falla, no pongas el catéter",6,86,TPAL.warn,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿CONECTO O NO?");
+   const Q=["¿Daño irreversible?","¿Es dializable?","¿Hay antídoto mejor?","¿Suma > 30 %?"];
+   Q.forEach((e,i)=>{const on=(Math.floor(f/18)%5)>i,Y=14+i*17;pPanel(x,4,Y,14,14,on?"#1b4a32":"#22324a");pTxt(x,on?"✓":"?",11,Y+3,on?TPAL.ok:TXC,8,{al:"c"});pTxt(x,e,24,Y+3,on?TPAL.txt:TXC,8)});
+   pR(x,136,24,4,40,"#d9dee4");pR(x,134,22,8,4,"#9aa3ad");pR(x,137,64,2,8,TPAL.rojo);pRot(x,"si una falla, sin catéter")}},
  {t:"La <b>hemodiálisis intermitente de alto flujo</b> es la primera opción en casi toda la lista de EXTRIP: Qb y Qd altos, filtro grande y sin saturación.",
-  dib:(x,f)=>{toxTx(x,"PRIMERA OPCIÓN: HD",4,3,TPAL.txt,8);
-   const L=[["Litio","HD",TPAL.ok],["Salicilatos","HD",TPAL.ok],["Metformina","HD",TPAL.ok],["Valproato","HD",TPAL.ok],["Teofilina","HD",TPAL.ok],["Metanol / EG","HD",TPAL.ok]];
-   L.forEach((e,i)=>{const on=Math.min(1,Math.max(0,(f-i*8)/10));toxTx(x,e[0],8,18+i*12,TPAL.txt,8);
-    toxPx(x,92,18+i*12,Math.round(40*on),8,e[2]);toxTx(x,e[1],134,18+i*12,on>.8?e[2]:TPAL.dim,8)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"PRIMERA OPCIÓN: HD");
+   const L=["Litio","Salicilatos","Metformina","Valproato","Teofilina","Metanol / EG"];
+   L.forEach((e,i)=>{const on=Math.min(1,Math.max(0,(f-i*8)/10)),Y=13+i*12;pTxt(x,e,6,Y,TPAL.txt,8);pMed(x,72,Y+3,30,5,on,TPAL.ok);pTxt(x,"HD",106,Y,on>.8?TPAL.ok:TXC,8)});
+   pPanel(x,124,16,32,52,"#d9dee4");pR(x,128,20,24,12,"#0b2a3a");pTxt(x,"HD",140,22,"#9fe8ff",5,{al:"c"});pC(x,134,44,5,"#5a6a7a");pC(x,134,44,3,"#9aa3ad");pR(x,146,38,4,22,"#f4f4f4");pR(x,146,46,4,6,"#2f7de1");pRot(x,"Qb y Qd altos, filtro grande")}},
  {t:"Cambia la técnica cuando la presión no aguanta (TRRC o SLED), cuando no hay máquina (hemoperfusión) o cuando el tóxico va pegado a la albúmina con Vd chico (TPE).",
-  dib:(x,f)=>{toxTx(x,"CUÁNDO CAMBIAR",4,3,TPAL.txt,8);
-   const L=[["TA < 85 o aminas","TRRC / SLED",TPAL.warn],["No hay HD","carbón (HP)",TPAL.naranja],["Unión > 90 %, Vd < 0.3","TPE",TPAL.morado],["Falla hepática","albúmina",TPAL.azul]];
-   L.forEach((e,i)=>{toxTx(x,e[0],6,20+i*18,TPAL.txt,7);toxFl(x,88,24+i*18,106,e[2]);toxTx(x,e[1],110,20+i*18,e[2],7)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"CUÁNDO CAMBIAR");
+   const L=[["TA < 85 o aminas","TRRC/SLED",TPAL.warn],["No hay HD","carbón",TPAL.naranja],["Unión >90 %","TPE",TPAL.morado],["Falla hepática","albúmina",TPAL.azul]];
+   L.forEach((e,i)=>{const Y=14+i*17,on=((f>>4)%4)===i;pPanel(x,2,Y,156,15,on?"#22406a":"#16283f");pTxt(x,e[0],6,Y+4,TPAL.txt,5);pFlecha(x,84,Y+7,98,Y+7,e[2]);pTxt(x,e[1],102,Y+3,e[2],8)});pRot(x,"la técnica sigue al paciente")}},
  {t:"Y recuerda a quién <b>no</b> se dializa: tricíclicos, calcioantagonistas, propranolol, digoxina, cloroquina y organofosforados. El plan es antídoto, bicarbonato, insulina o ECMO.",
-  dib:(x,f)=>{toxTx(x,"NO SE DIALIZAN",4,3,TPAL.bad,9);
-   const L=[["Tricíclicos","bicarbonato"],["Calcioantagonistas","insulina + ECMO"],["Propranolol","soporte + ECMO"],["Digoxina","Fab"],["Cloroquina","diazepam, aminas"],["Organofosforados","atropina titulada"]];
-   L.forEach((e,i)=>{const p=Math.floor(f/12)%6===i;toxTx(x,"✗ "+e[0],6,18+i*13,p?TPAL.bad:TPAL.txt,7);toxTx(x,e[1],96,18+i*13,p?TPAL.ok:TPAL.dim,7)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"NO SE DIALIZAN",TPAL.bad);
+   const L=[["Tricíclicos","bicarbonato"],["Calcioantag.","insulina+ECMO"],["Propranolol","soporte+ECMO"],["Digoxina","Fab"],["Cloroquina","diazepam"],["Organofosf.","atropina"]];
+   L.forEach((e,i)=>{const p=Math.floor(f/12)%6===i,Y=13+i*12;pTxt(x,"✗",6,Y,TPAL.bad,8);pTxt(x,e[0],16,Y,p?TPAL.bad:TPAL.txt,8);pTxt(x,e[1],156,Y+2,p?TPAL.ok:TXC,5,{al:"r"})});pRot(x,"antídoto o soporte, no filtro")}},
  {t:"El <b>ECMO venoarterial</b> no depura: sostiene la circulación mientras el hígado y el riñón hacen su trabajo. Es el rescate del choque por cardiotóxicos.",
-  dib:(x,f)=>{toxTx(x,"ECMO: GANAR TIEMPO",4,3,TPAL.txt,8);
-   toxPx(x,16,40,26,26,"#3a1b22");x.strokeStyle=TPAL.rojo;x.lineWidth=2;x.beginPath();x.arc(58,53,7,0,7);x.stroke();
-   const a=(f/6)%(Math.PI*2);for(let k=0;k<2;k++){x.fillStyle=TPAL.rojo;x.beginPath();x.arc(58+Math.cos(a+k*Math.PI)*5,53+Math.sin(a+k*Math.PI)*5,2,0,7);x.fill()}
-   toxLn(x,[[42,46],[29,46],[29,53]],TPAL.azul,2);toxLn(x,[[36,60],[80,60],[80,46]],TPAL.rojo,2);
-   toxPx(x,84,36,22,22,"#17283a");for(let i=0;i<4;i++)toxPx(x,86,38+i*5,18,3,i%2?"#6f8aa3":"#9fe8ff");toxTx(x,"oxigenador",84,60,TPAL.dim,7);
-   toxLn(x,[[106,46],[130,46],[130,54]],TPAL.rojo,2);toxTx(x,"corazón aturdido",6,30,TPAL.rojo,7);
-   toxTx(x,"63 % de supervivencia en la serie alemana",4,84,TPAL.ok,7)}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"ECMO: GANAR TIEMPO");pPersona(x,8,22,{ropa:"#5a6a7a"});pCorazon(x,17,38,(f>>3)%2?"#e0393e":"#a02a2e");pTxt(x,"aturdido",40,40,TPAL.bad,5);
+   pPoli(x,[[24,50],[24,76],[60,76]],"#3a6ad8",2);pC(x,70,74,8,PXO);pC(x,70,74,7,"#9aa3ad");const a=f*.4;pL(x,70,74,70+Math.cos(a)*5,74+Math.sin(a)*5,PXO,2);pTxt(x,"bomba",70,62,TXC,5,{al:"c"});
+   pPoli(x,[[78,74],[100,74]],"#3a6ad8",2);pPanel(x,100,56,28,30,"#17283a");for(let i=0;i<5;i++)pR(x,103,59+i*5,22,3,i%2?"#6f8aa3":"#9fe8ff");pTxt(x,"O2",114,48,"#9fe8ff",8,{al:"c"});
+   pPoli(x,[[128,64],[146,64],[146,16],[24,16],[24,30]],TPAL.rojo,2);for(let i=0;i<3;i++){const p=((f*2+i*20)%60)/60;pR(x,146-1,64-p*48,3,3,"#ff8080")}pRot(x,"63 % sobrevive (serie)")}}];
 
 /* Las láminas usan el mismo juego de dibujo, pero en escala 1 (tLamina ya escala ×2) */
 [TOX_L1,TOX_L2,TOX_L3,TOX_L4].forEach(L=>L.forEach(p=>{p.dib=toxLam(p.dib)}));

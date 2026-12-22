@@ -41,30 +41,37 @@ function linea(x,pts,c,g){x.fillStyle=c;for(let i=1;i<pts.length;i++){const[a,b]
 function puntoEn(pts,t){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
  let r=(t%1)*L;for(let i=0;i<seg.length;i++){if(r<=seg[i]){const k=r/seg[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]}r-=seg[i]}return pts[pts.length-1]}
 function nefrona(x,hl,f){
- tBox(x,0,0,70,96,"#0a1a2c");x.fillStyle="#13263d";x.fillRect(0,0,70,40);tTxt(x,"corteza",2,1,TPAL.dim,5);tTxt(x,"médula",2,42,TPAL.dim,5);
- // vasos
- x.fillStyle="#5a1a28";x.fillRect(4,22,10,2);x.fillRect(4,10,10,2);
- // glomérulo
- x.fillStyle="#3a2a3a";x.fillRect(8,9,14,14);x.fillStyle=COL.glom;[[11,12],[14,11],[17,13],[12,16],[16,17],[13,19],[18,19]].forEach(([a,b])=>{x.fillRect(a,b,3,2)});
- x.fillStyle="#f4c4c4";x.fillRect(7,8,16,1);x.fillRect(7,23,16,1);x.fillRect(7,8,1,16);
- const on=id=>hl===id,blink=((f||0)>>2)%2===0;
- linea(x,TRZ.fina,COL.fina,1);
- [["tcp",3],["asa",3],["tcd",3],["col",4]].forEach(([id,g])=>{const s=SEGS.find(z=>z.id===id);if(on(id)){linea(x,TRZ[id],blink?TPAL.blanco:TPAL.amar,g+2)}linea(x,TRZ[id],s.col,g)});
- // flujo: gotitas que recorren la nefrona
+ pR(x,0,0,70,96,"#2a1a2e");pR(x,0,0,70,40,"#3a2434");for(let i=0;i<14;i++){const h=pHash(i,9);pR(x,h%70,(h>>>8)%96,2,1,i%2?"#46303e":"#22141e")}pR(x,0,40,70,1,"#5a3a4a");
+ pTxt(x,"corteza",2,1,"#d8b8c8",5);pTxt(x,"médula",2,42,"#d8b8c8",5);
+ /* arteriolas aferente y eferente */pR(x,0,20,10,3,PXO);pR(x,0,21,10,1,"#e05060");pR(x,0,12,10,3,PXO);pR(x,0,13,10,1,"#c04050");
+ /* glomérulo: cápsula de Bowman con ovillo de asas */pC(x,15,16,9,PXO);pC(x,15,16,8,"#f4dcd4");pC(x,15,16,6,"#fff4ec");
+ for(const [a,b] of [[12,13],[16,12],[19,15],[12,18],[16,19],[19,19],[15,16]]){pC(x,a,b,2,"#b8303e");pR(x,a-1,b-1,1,1,"#f08a8a")}
+ const on=id=>hl===id,blink=((f||0)>>3)%2===0;
+ const tubo=(id,g,c)=>{const P=TRZ[id];linea(x,P,PXO,g+2);if(on(id))linea(x,P,blink?"#ffffff":TPAL.amar,g+2);linea(x,P,c,g);if(g>=4)linea(x,P,tint(c,.55),Math.max(1,g-4));};
+ tubo("fina",2,COL.fina);tubo("tcp",5,COL.tcp);tubo("asa",4,COL.asa);tubo("tcd",4,COL.tcd);tubo("col",6,COL.col);
+ /* núcleos del epitelio a lo largo de cada segmento */
+ ["tcp","asa","tcd","col"].forEach(id=>{for(let k=0;k<1;k+=.12){const[p,q]=puntoEn(TRZ[id],k);pR(x,Math.round(p)-1,Math.round(q)-1,1,1,"#4a2a7a")}});
  const todo=TRZ.tcp.concat(TRZ.fina.slice(1),TRZ.asa.slice(1),TRZ.tcd.slice(1),TRZ.col.slice(1));
- for(let k=0;k<3;k++){const[p,q]=puntoEn(todo,((f||0)/90+k/3));x.fillStyle="#d8f3ff";x.fillRect(Math.round(p),Math.round(q),1,1)}
- SEGS.forEach(s=>{const[bx,by]=s.box;const L={tcp:[26,27],asa:[44,60],tcd:[44,1],col:[63,40]}[s.id];tTxt(x,s.c,L[0],L[1],on(s.id)?TPAL.amar:s.col,5)});
- tTxt(x,"orina",50,89,TPAL.dim,5)}
+ for(let k=0;k<3;k++){const[p,q]=puntoEn(todo,((f||0)/90+k/3));pR(x,Math.round(p),Math.round(q),2,2,"#ffffff")}
+ SEGS.forEach(s=>{const L={tcp:[30,29],asa:[44,60],tcd:[44,1],col:[52,40]}[s.id];pTxt(x,s.c,L[0],L[1],on(s.id)?TPAL.amar:tint(s.col,.4),5)});
+ pTxt(x,"orina",58,88,"#f2d24a",5,{al:"r"});pR(x,60,93,3,3,"#f2d24a")}
 TB.nefrona=nefrona;
 // célula ampliada: luz arriba, célula al centro, sangre abajo (zona X0..X0+W)
-function celula(x,X0,W,tit,col){tBox(x,X0,0,W,9,"#16243a");tTxt(x,tit.slice(0,Math.floor(W/4)),X0+2,1,col||TPAL.amar,6);
- tBox(x,X0,9,W,20,"#13263d");tTxt(x,"luz (orina)",X0+2,11,TPAL.dim,5);
- tBox(x,X0,29,W,34,"#c98a6a");x.fillStyle="#e8b896";for(let i=X0;i<X0+W;i+=3)x.fillRect(i,28,2,1);x.fillStyle="#a96b4e";x.fillRect(X0,62,W,1);
- tBox(x,X0,63,W,33,"#3a1220");tTxt(x,"intersticio/sangre",X0+2,89,TPAL.dim,5)}
+function celula(x,X0,W,tit,col){
+ /* luz con orina y borde en cepillo */pR(x,X0,0,W,96,"#0c1628");pR(x,X0,10,W,18,"#f6e8b8");for(let i=X0;i<X0+W;i+=6)pR(x,i+((i/6)%2?2:0),14,3,1,"#e8d898");
+ /* células epiteliales: bordes laterales, unión estrecha, núcleo y mitocondrias basales */
+ pR(x,X0,28,W,35,"#e0a080");pR(x,X0,29,W,2,"#f0c0a0");for(let i=0;i<W;i+=2)pR(x,X0+i,27,1,2,"#e0a080");
+ const n=Math.max(1,Math.round(W/40));for(let k=0;k<n;k++){const cx=X0+Math.round((k+.5)*W/n);if(k)pR(x,X0+Math.round(k*W/n),29,1,33,"#b87058");if(k)pR(x,X0+Math.round(k*W/n)-1,29,3,2,"#8a4a3a");
+  pO(x,cx-Math.round(W/n/4),46,4,3,"#6a3a8a");pR(x,cx-Math.round(W/n/4)-1,45,1,1,"#a07ac0");for(let m=0;m<3;m++)pO(x,cx+4+m*6-Math.round(W/n/4),57,2,1,"#c86848")}
+ pG(x,()=>{hmemb(X0,X0+W,27);hmemb(X0,X0+W,62)});
+ /* intersticio y capilar peritubular */pR(x,X0,65,W,31,"#f4d4cc");pR(x,X0,74,W,14,PXO);pR(x,X0,75,W,12,"#c04050");for(let i=0;i<W;i+=18)pG(x,()=>rbc(X0+i+((Date.now()/60|0)%18),81,3));
+ pR(x,X0,0,W,10,"#0a1424");pR(x,X0,10,W,1,PXO);pTxt(x,tit,X0+2,1,col||TPAL.amar,8,{max:W-4});
+ pTxt(x,"LUZ",X0+W-2,18,"#7a6a30",5,{al:"r",ol:false});pTxt(x,"SANGRE",X0+W-2,89,"#ffd0d8",5,{al:"r"})}
 // transportador en membrana: Y=29 apical, Y=62 basolateral
-function trp(x,X,Y,lab,c){tBox(x,X-6,Y-3,12,7,c,TPAL.ink);if(lab)tTxt(x,lab,X-Math.round(lab.length*1.9),Y<45?Y+6:Y-12,TPAL.ink,5)}
+function trp(x,X,Y,lab,c){pR(x,X-5,Y-6,10,13,PXO);pR(x,X-4,Y-5,8,11,c);pR(x,X-4,Y-5,3,11,tint(c,.35));pR(x,X+2,Y-5,2,11,tint(c,-.25));pR(x,X-1,Y-5,2,11,tint(c,-.45));
+ if(lab)pTxt(x,lab,X,Y<45?Y+8:Y-15,"#3a1a10",5,{al:"c",ol:false})}
 // ion que cruza: de Y0 a Y1, fase por cuadro
-function ion(x,X,Y0,Y1,f,c,lab,ph){const t=(((f||0)+(ph||0))%24)/24,Y=Math.round(Y0+(Y1-Y0)*t);x.fillStyle=c;x.fillRect(X-1,Y-1,3,3);x.fillStyle=TPAL.ink;x.fillRect(X,Y,1,1);if(lab)tTxt(x,lab,X+3,Y-3,c,5)}
+function ion(x,X,Y0,Y1,f,c,lab,ph){const t=(((f||0)+(ph||0))%24)/24,Y=Math.round(Y0+(Y1-Y0)*t);pBola(x,X,Y,2,c);if(lab&&(Y<27||Y>66))pTxt(x,lab,X+4,Y-4,c,5)}
 TB.celula=celula;TB.trp=trp;TB.ion=ion;
 
 /* ---------- Transportadores: función, tubulopatía, gen, herencia y qué fármaco lo imita ---------- */
@@ -103,7 +110,7 @@ function dibTrp(x,t,f,X0,W){X0=X0||72;W=W||88;celula(x,X0,W,t.n,t.col);const cx=
  const usaA=t.mv.some(m=>m[4]==="a"),usaB=t.mv.some(m=>m[4]==="b"),para=t.mv.some(m=>m[4]==="p");
  if(usaA)trp(x,cx,29,"",t.col);if(usaB)trp(x,cx,62,"",t.col);
  // bomba Na/K basolateral siempre presente
- tBox(x,X0+6,59,9,7,"#f5d33a",TPAL.ink);tTxt(x,"ATPasa",X0+2,66,TPAL.dim,5);
+ pAct(x,"nak","",X0+10,62);pTxt(x,"Na/K",X0+19,66,"#5a2a2a",5,{ol:false});
  if(para){x.fillStyle="#3a1220";x.fillRect(X0+W-8,29,3,34);x.fillStyle=t.col;x.fillRect(X0+W-8,29,1,34)}
  t.mv.forEach((m,i)=>{const[lab,c,a,b,mem]=m;const X=mem==="p"?X0+W-7:cx-10+i*10;ion(x,X,YM[a],YM[b],f,c,i<2||mem==="p"?lab:"",i*8)})}
 TB.dibTrp=dibTrp;
@@ -257,14 +264,14 @@ const defPatron={id:"tub_patron",titulo:"Diagnóstico por patrón",
   const mx=o.L.length?o.L[0].s:1;o.L.slice(0,7).forEach((z,i)=>R.push({lab:(i+1)+". "+z.n,val:Math.round(100*z.s/mx)+" %",nivel:i===0?"bad":z.s>=mx*0.6?"warn":"",nota:(z.por.filter(Boolean).join("; ")||"")+(z.sig?" → "+z.sig:"")}));
   return R},
  pantalla:(x,v,R)=>{const o=patron(v),s=(o.L[0]||{}).seg||"";x.save();x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);nefrona(x,s,0);
-  tBox(x,72,0,88,96,TPAL.scr,"#23405c");tTxt(x,"DIFERENCIAL",76,3,TPAL.amar,6);
-  o.L.slice(0,5).forEach((z,i)=>{const w=Math.round(80*z.s/(o.L[0].s||1));tBox(x,76,14+i*16,w,5,i?"#2d5a80":TPAL.rojo);tTxt(x,z.n.split(" (")[0].split(" /")[0].slice(0,21),76,20+i*16,i?TPAL.txt:TPAL.amar,5)});
-  if(!o.L.length)tTxt(x,"sin patrón",80,40,TPAL.dim,6);x.restore()},
+  pB(x,72,0,88,96,TPAL.scr,"#23405c");pTxt(x,"DIFERENCIAL",76,3,TPAL.amar,6);
+  o.L.slice(0,5).forEach((z,i)=>{const w=Math.round(80*z.s/(o.L[0].s||1));pB(x,76,14+i*16,w,5,i?"#2d5a80":TPAL.rojo);pTxt(x,z.n.split(" (")[0].split(" /")[0].slice(0,21),76,20+i*16,i?TPAL.txt:TPAL.amar,5)});
+  if(!o.L.length)pTxt(x,"sin patrón",80,40,TPAL.dim,6);x.restore()},
  formula:"Reglas (CCN 7.ª ed. y consensos): <b>K bajo + alcalosis</b> → TA y renina; con renina alta, Cl urinario (<20 vómito; ≥20 Bartter/Gitelman/diuréticos) y Ca urinario (bajo = Gitelman, alto = Bartter). <b>K alto</b>: HTA + renina baja = Gordon; renina y aldo altas = PHA1. <b>Acidosis sin brecha</b>: K, pH urinario y NH₄⁺ urinario separan ATR 1, 2 y 4 (el Core Curriculum AJKD 2025 prefiere NH₄⁺ en orina de 24 h o brecha osmolal a la BAU; aquí la BAU se usa como aproximación). Fanconi = ≥2 datos de TCP. Hipercalciuria (Ca/Cr mg/mg, límite superior aproximado): <7 meses 0.8; 7–18 meses 0.6; 19 meses–6 años 0.42; 7–17 años 0.25; adulto 0.2. Hipocalciuria: <0.07 mg/mg (= 0.2 mmol/mmol, KDIGO Gitelman).",
  ref:"CCN 7.ª ed.; Konrad, Kidney Int 2021 (Bartter); Blanchard, Kidney Int 2017 (Gitelman); Trepiccione, NDT 2021 (ATRd); Bonner y Hladik, AJKD 2025;85:501 (ATR, Core Curriculum); Bökenkamp, NDT 2025 (Dent); Haffner, Nat Rev Nephrol 2025 (XLH); Sargent, J Pediatr 1993 (Ca/Cr por edad)."};
 
 /* ---------- 3. Tablas rápidas para el examen ---------- */
-const ttl=(x,s,c)=>{tBox(x,0,0,160,9,"#16243a");tTxt(x,s,3,1,c||TPAL.amar,6)};
+const ttl=(x,s,c)=>{pFondo(x);pTit(x,s,c||TPAL.amar)};
 const TABLAS=[
  {titulo:"Bartter frente a Gitelman",intro:"Toca una fila para resaltarla. Truco: asa = Bartter = calciuria alta; tiazida = Gitelman = calciuria baja y Mg bajo.",
   cols:["","Bartter","Gitelman"],
@@ -274,7 +281,7 @@ const TABLAS=[
    ["Meta","K ≈3.0 mEq/L; no buscar la normalidad","K 3.0 mEq/L y Mg 0.6 mmol/L (1.46 mg/dL)"]],
   nota:"Ambos: K bajo, alcalosis, renina y aldosterona altas, TA normal o baja, Cl urinario alto. Diuréticos ocultos y vómito (Cl urinario <20) son los grandes imitadores.",
   ref:"Konrad M, Kidney Int 2021;99:324 (ERKNet Bartter) · Blanchard A, Kidney Int 2017;91:24 (KDIGO Gitelman) · CCN 7.ª ed.",
-  dib:(x,f,s)=>{ttl(x,"ASA vs TCD");nefrona(x,(f/30|0)%2?"tcd":"asa",f);const k=(f/30|0)%2;dibTrp(x,k?TRS.tcd[0]:TRS.asa[0],f)}},
+  dib:(x,f,s)=>{pFondo(x);nefrona(x,(f/30|0)%2?"tcd":"asa",f);const k=(f/30|0)%2;dibTrp(x,k?TRS.tcd[0]:TRS.asa[0],f)}},
  {titulo:"ATR tipos 1, 2 y 4",intro:"Primero confirma acidosis con brecha aniónica normal. Luego K, pH urinario y NH₄⁺ urinario (mejor que la BAU) separan los tipos.",
   cols:["","Tipo 1 (distal)","Tipo 2 (proximal)","Tipo 4"],
   filas:[["Defecto","Secreción de H⁺ (intercalada α)","Reabsorción de HCO₃⁻ (TCP)","Hipoaldosteronismo o resistencia"],["K sérico","Bajo","Bajo (empeora con álcali)","Alto"],
@@ -283,9 +290,9 @@ const TABLAS=[
    ["Otros","Raquitismo, sordera (ATP6V1B1, ATP6V0A4, FOXI1)","Fanconi, raquitismo, osteomalacia","Diabetes, ERC, fármacos"],["Álcali","≈1–2 mEq/kg/d adulto, más en niños pequeños; sales de K; 3–4 tomas o liberación prolongada (ADV7103) cada 12 h","Hasta 20 mEq/kg/d + K (corrige el K antes); tiazida ayuda","Poco; corrige el K (dieta, diurético, quelante, fludrocortisona)"]],
   nota:"Tipo 3 = mixta por déficit de anhidrasa carbónica II (osteopetrosis, calcificación cerebral). ATR distal hiperpotasémica (de voltaje): pH urinario >6 con K alto (obstrucción, drepanocitosis, amilorida). Si hay duda (ATR distal incompleta): furosemida + fludrocortisona o NH₄Cl; el pH no baja de 5.3.",
   ref:"Trepiccione F, NDT 2021;36:1585 (ERKNet/ESPN ATRd) · Bonner R, Hladik G, AJKD 2025;85:501 (Core Curriculum ATR) · Giglio S, J Nephrol 2021;34:2073 (ADV7103) · CCN 7.ª ed.",
-  dib:(x,f)=>{ttl(x,"pH URINARIO EN ACIDOSIS");[["T1",6.6,TPAL.rojo],["T2",5.2,TPAL.azul],["T4",5.1,TPAL.verde]].forEach(([l,u,c],i)=>{const y=20+i*24;tTxt(x,l,4,y,c,7);tBox(x,22,y+2,130,6,"#16243a");
+  dib:(x,f)=>{ttl(x,"pH URINARIO EN ACIDOSIS");[["T1",6.6,TPAL.rojo],["T2",5.2,TPAL.azul],["T4",5.1,TPAL.verde]].forEach(([l,u,c],i)=>{const y=20+i*24;pTxt(x,l,4,y,c,7);pB(x,22,y+2,130,6,"#16243a");
    const X=22+Math.round((u-4.5)/3*130);x.fillStyle=c;x.fillRect(22,y+2,Math.max(2,Math.round((X-22)*Math.min(1,(f%40)/20))),6)});
-   const X55=22+Math.round((5.5-4.5)/3*130);x.fillStyle=TPAL.blanco;x.fillRect(X55,14,1,70);tTxt(x,"5.5",X55-6,86,TPAL.blanco,6)}},
+   const X55=22+Math.round((5.5-4.5)/3*130);x.fillStyle=TPAL.blanco;x.fillRect(X55,14,1,70);pTxt(x,"5.5",X55-6,86,TPAL.blanco,6)}},
  {titulo:"Seudohiperaldosteronismos y afines",intro:"Con HTA y K bajo, mira renina y aldosterona. Con HTA y K ALTO piensa en Gordon.",
   cols:["","Renina","Aldo","Gen · herencia","Tratamiento"],
   filas:[["Liddle","Baja","Baja","SCNN1B/G (raro SCNN1A) · AD","Amilorida o triamtereno + poca sal"],["AME / regaliz","Baja","Baja","HSD11B2 · AR","Espironolactona/eplerenona, poca sal, K; ± dexametasona; dejar regaliz"],
@@ -294,7 +301,7 @@ const TABLAS=[
    ["Aldosteronismo primario","Baja","Alta","KCNJ5 y otros (somáticos)","Cirugía o antagonista MR"],["PHA1 (contraste)","Alta","Alta","NR3C2 AD / SCNN1 AR","NaCl; K alto, TA baja"]],
   nota:"Liddle no responde a espironolactona porque el defecto está en ENaC, no en el MR. AME: cociente (THF + alo-THF)/THE urinario alto. GRA: 18-oxo y 18-hidroxicortisol altos; la supresión con dexametasona ya cedió el paso a la prueba genética.",
   ref:"CCN 7.ª ed. · KDIGO/ERKNet: consensos de tubulopatías",
-  dib:(x,f)=>{ttl(x,"CÉLULA PRINCIPAL");nefrona(x,"col",f);dibTrp(x,(f/40|0)%2?TRS.col[1]:TRS.col[0],f)}},
+  dib:(x,f)=>{pFondo(x);nefrona(x,"col",f);dibTrp(x,(f/40|0)%2?TRS.col[1]:TRS.col[0],f)}},
  {titulo:"Fanconi, Dent, cistinosis y Lowe",intro:"Todas dañan el TCP. Distingue por edad, sexo, ojos y calciuria.",
   cols:["","Cistinosis","Dent","Lowe","Tóxico (TDF, ifosfamida)"],
   filas:[["Gen · herencia","CTNS · AR","CLCN5 / OCRL · ligada al X","OCRL · ligada al X","Adquirido"],["Inicio","6–12 meses","Infancia, varones","Al nacer","Exposición"],
@@ -302,8 +309,8 @@ const TABLAS=[
    ["Tratamiento","Cisteamina oral y en gotas de por vida","Agua, citrato; tiazida e IECA no de rutina; vitamina D nativa si falta, nunca calcitriol","Sintomático","Retirar o cambiar (TDF → TAF)"]],
   nota:"Otras causas de Fanconi: mieloma (cadenas ligeras κ), Wilson, galactosemia, tirosinemia, intolerancia a la fructosa, Fanconi-Bickel (GLUT2), HNF4A, plomo y cadmio, aminoglucósidos, valproato, deferasirox.",
   ref:"Bökenkamp A, NDT 2025;40:852 (Dent) · Levtchenko E, Clin Kidney J 2022 (cistinosis) · CCN 7.ª ed.",
-  dib:(x,f)=>{ttl(x,"TCP: TODO SE PIERDE");nefrona(x,"tcp",f);celula(x,72,88,"Fanconi",COL.tcp);[["glu","#ffe08a"],["aa","#9ad0a0"],["PO₄",TPAL.morado],["HCO₃",C_AG],["β2M","#e8e08a"]].forEach(([l,c],i)=>{
-   const t=((f+i*5)%30)/30;const X=80+i*16,Y=Math.round(16+t*0);x.fillStyle=c;x.fillRect(X,14+Math.round(Math.sin((f+i*7)/4)*3),3,3);tTxt(x,l,X-2,22,c,5)});tTxt(x,"no se reabsorben",80,40,TPAL.ink,6)}}];
+  dib:(x,f)=>{pFondo(x);nefrona(x,"tcp",f);celula(x,72,88,"Fanconi",COL.tcp);[["glu","#ffe08a"],["aa","#9ad0a0"],["PO₄",TPAL.morado],["HCO₃",C_AG],["β2M","#e8e08a"]].forEach(([l,c],i)=>{
+   const t=((f+i*5)%30)/30;const X=80+i*16,Y=Math.round(16+t*0);x.fillStyle=c;x.fillRect(X,14+Math.round(Math.sin((f+i*7)/4)*3),3,3);pTxt(x,l,X-2,22,c,5)});pTxt(x,"no se reabsorben",80,40,TPAL.ink,6)}}];
 TB.TABLAS=TABLAS;
 
 /* ---------- 4. Calculadoras tubulares ---------- */
@@ -317,13 +324,13 @@ const defTmP={id:"tub_tmp",titulo:"TRP y TmP/TFG",intro:"Orina y sangre en ayuno
    {lab:"TmP/TFG (Kenny-Glen)",val:tmp,u:"mg/dL",d:2,nivel:nv(bajo&&hp,bajo),nota:"= "+tN(tmp/3.1,2)+" mmol/L. Límite inferior usado: "+tN(lo,1)+" mg/dL. Referencia (Payne 1998): adulto 0.80–1.35 mmol/L (2.5–4.2 mg/dL); <3 meses 1.43–3.43; 3–6 meses 1.48–3.30; 6 meses–2 años 1.15–2.60; 2–15 años 1.15–2.44 mmol/L."},
    {lab:"TmP/TFG simplificada",val:sim,u:"mg/dL",d:2,nivel:"",nota:"P − (Up × Crs / Cru). Igual a la anterior si TRP ≤86 %."},
    {lab:"Interpretación",val:bajo&&hp?"pérdida renal de fosfato":hp?"hipofosfatemia de causa no renal":"sin pérdida renal",nivel:nv(bajo&&hp,hp),nota:bajo&&hp?"Mide FGF23: alto (XLH, ADHR, TIO) frente a bajo (HHRH, Fanconi).":hp?"Ingesta baja, redistribución, déficit de vitamina D.":""}]},
- pantalla:(x,v,R)=>{x.save();x.setTransform(2,0,0,2,0,0);tBox(x,0,0,160,96,TPAL.scr,"#23405c");tTxt(x,"Nomograma (Walton-Bijvoet)",4,2,TPAL.amar,6);
-  const X=p=>18+p/8*136,Y=t=>84-(t-0.5)/0.5*70;tBox(x,18,14,136,70,"#07182a","#23405c");
-  [1,2,3,4,5,6,7].forEach(p=>{x.fillStyle="#1a3550";x.fillRect(Math.round(X(p)),14,1,70);tTxt(x,String(p),Math.round(X(p))-2,86,TPAL.dim,5)});
-  [0.6,0.8,1].forEach(t=>tTxt(x,t.toFixed(1),2,Math.round(Y(t))-2,TPAL.dim,5));
+ pantalla:(x,v,R)=>{x.save();x.setTransform(2,0,0,2,0,0);pB(x,0,0,160,96,TPAL.scr,"#23405c");pTxt(x,"Nomograma (Walton-Bijvoet)",4,2,TPAL.amar,6);
+  const X=p=>18+p/8*136,Y=t=>84-(t-0.5)/0.5*70;pB(x,18,14,136,70,"#07182a","#23405c");
+  [1,2,3,4,5,6,7].forEach(p=>{x.fillStyle="#1a3550";x.fillRect(Math.round(X(p)),14,1,70);pTxt(x,String(p),Math.round(X(p))-2,86,TPAL.dim,5)});
+  [0.6,0.8,1].forEach(t=>pTxt(x,t.toFixed(1),2,Math.round(Y(t))-2,TPAL.dim,5));
   [2.5,4.2].forEach(tm=>{for(let p=0.5;p<8;p+=0.05){const t=tm/p<=0.86?tm/p:null;let tt=t;if(t==null){const a=tm/p/0.3;tt=a/(1+0.8*a)}if(tt>0.5&&tt<=1){x.fillStyle=TPAL.ok;x.fillRect(Math.round(X(p)),Math.round(Y(tt)),1,1)}}});
   const trp=1-(v.up*v.scr)/(v.pp*v.ucr);if(isFinite(trp)){const px=Math.round(X(tCl(v.pp,0,8))),py=Math.round(Y(tCl(trp,0.5,1)));x.fillStyle=TPAL.amar;x.fillRect(px-1,py-1,3,3)}
-  tTxt(x,"P sérico mg/dL →",90,8,TPAL.dim,5);tTxt(x,"verde: TmP 2.5 y 4.2",22,16,TPAL.ok,5);x.restore()},
+  pTxt(x,"P sérico mg/dL →",90,8,TPAL.dim,5);pTxt(x,"verde: TmP 2.5 y 4.2",22,16,TPAL.ok,5);x.restore()},
  formula:"Hipofosfatemia por edad (mg/dL, límite inferior aproximado): <6 meses 4.5; 1–11 años 3.7; 12–15 años 2.9; adulto 2.5. Los rangos pediátricos de TmP/TFG son previos a la creatinina estandarizada (IDMS); con IDMS son más fiables los percentiles de Pott 2023 (calculadora de la ESPN).<br>TRP = 1 − (Up × Crs)/(Ps × Cru).<br>Si TRP ≤0.86: TmP/TFG = TRP × Ps. Si TRP >0.86: TmP/TFG = [0.3 × TRP / (1 − 0.8 × TRP)] × Ps (Kenny-Glen, equivalente al nomograma de Walton-Bijvoet; Barth, Jones y Payne, Ann Clin Biochem 2000).",
  ref:"Walton RJ, Bijvoet OL. Lancet 1975 · Barth JH y cols. Ann Clin Biochem 2000 · Payne RB, Ann Clin Biochem 1998 (rangos pediátricos) · Haffner D, Nat Rev Nephrol 2025 (XLH)"};
 const defFEMg={id:"tub_femg",titulo:"Fracción excretada de Mg",intro:"Solo tiene sentido con hipomagnesemia. Usa Mg en las mismas unidades en orina y suero.",
@@ -387,12 +394,14 @@ function caso(id,titulo,intro,st,claves,nodos,fin,ref){st.pierde=st.pierde||[];
  return{id:"tub_"+id,titulo,intro,st,nodos,inicio:"n1",ref,
   monitor:s=>claves.concat(["est"]).filter(k=>s[k]!=null).map(k=>[MON[k][0],String(MON[k][1](s)),MON[k][2](s)]),
   canvas:(x,s)=>{const f=Date.now()/110|0;x.save();x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);nefrona(x,s.seg,f);
-   tBox(x,72,0,88,96,TPAL.scr,"#23405c");tTxt(x,"SE PIERDE EN ORINA",75,3,TPAL.amar,5);
-   const L=s.pierde||[];if(!L.length)tTxt(x,"nada de más",80,30,TPAL.ok,6);
-   L.forEach((p,i)=>{const c=PIERDE[p]||TPAL.txt,X=80+(i%3)*26,Y=14+(i/3|0)*14;tBox(x,X-1,Y-1,24,11,"#0d2238");x.fillStyle=c;x.fillRect(X+1,Y+2,4,4);tTxt(x,p,X+7,Y+1,c,6)});
-   // vaso de orina
-   tBox(x,100,50,32,40,"#1c2a3a",TPAL.dim);const h=Math.min(34,6+L.length*5);tBox(x,101,89-h,30,h,L.length?"#d8c040":"#e8e0a0");
-   tTxt(x,s.tag||"",76,82,TPAL.txt,5);x.restore()},
+   pR(x,71,0,89,96,PXO);pR(x,72,0,88,96,"#14243a");pR(x,72,0,88,10,"#0a1424");pTxt(x,"SE PIERDE EN ORINA",116,2,TPAL.amar,5,{al:"c"});
+   const L=s.pierde||[];if(!L.length)pTxt(x,"nada de más",116,16,TPAL.ok,6,{al:"c"});
+   L.forEach((p,i)=>{const c=PIERDE[p]||TPAL.txt,X=75+(i%2)*42,Y=12+(i/2|0)*11;pPanel(x,X,Y,40,10,"#1c3450");pBola(x,X+5,Y+5,2,c);pTxt(x,p,X+9,Y+2,c,5,{max:30})});
+   /* frasco de orina: más turbia y llena cuanto más se pierde */
+   const Y0=12+Math.ceil(Math.max(1,L.length)/2)*11+3,H=Math.max(18,82-Y0),h=Math.min(H-4,6+L.length*5);pR(x,99,Y0,34,H,PXO);pR(x,100,Y0+1,32,H-2,"#2a3a4a");pR(x,98,Y0-2,38,4,"#c0c8d0");pR(x,98,Y0-2,38,1,"#e8f0f8");
+   pR(x,100,Y0+H-1-h,32,h,L.length?"#d8c040":"#e8e0a0");pR(x,100,Y0+H-1-h,32,1,"#fff4a0");pR(x,102,Y0+2,2,H-4,"#5a6a7a");
+   for(let i=0;i<L.length*2;i++){const hh=pHash(i,7);pR(x,102+hh%28,Y0+H-h+((hh>>>5)%Math.max(1,h-3)),1,1,"#8a7a20")}
+   pTxt(x,s.tag||"",116,86,TPAL.txt,5,{al:"c",max:84});x.restore()},
   fin:s=>fin(s)}}
 const CASOS=[
 caso("bartter","Lactante con poliuria e hipopotasemia",
@@ -633,68 +642,68 @@ TB.CASOS=CASOS;
 
 /* ---------- 6. Láminas animadas (160×96) ---------- */
 const cel=(x,t,c)=>celula(x,0,160,t,c);
-const mas=(x,X,Y,c,s)=>{tTxt(x,s||"+",X,Y,c||TPAL.amar,7)};
+const mas=(x,X,Y,c,s)=>{pTxt(x,s||"+",X,Y,c||TPAL.amar,7)};
 const cruza=(x,X,f,c,lab,de,a,ph)=>ion(x,X,YM[de],YM[a],f,c,lab,ph||0);
-const orina=(x,f,L)=>{L.forEach(([l,c],i)=>{const X=8+i*30,Y=12+((f+i*4)%10);x.fillStyle=c;x.fillRect(X,Y,3,3);tTxt(x,l,X+5,Y-2,c,5)});tTxt(x,"→ ORINA",120,20,TPAL.bad,6)};
-const lista=(x,f,L,y0)=>L.forEach(([a,b,c],i)=>{const on=(f/12|0)%L.length===i;tBox(x,4,(y0||12)+i*14,152,12,on?"#2d5a80":"#16243a");tTxt(x,a,8,(y0||12)+2+i*14,c||TPAL.amar,6);tTxt(x,b,44,(y0||12)+2+i*14,on?TPAL.blanco:TPAL.txt,6)});
+const orina=(x,f,L)=>{L.forEach(([l,c],i)=>{const X=8+i*30,Y=12+((f+i*4)%10);x.fillStyle=c;x.fillRect(X,Y,3,3);pTxt(x,l,X+5,Y-2,c,5)});pTxt(x,"→ ORINA",108,20,TPAL.bad,6)};
+const lista=(x,f,L,y0)=>L.forEach(([a,b,c],i)=>{const on=(f/12|0)%L.length===i,Y=(y0||12)+i*15;pPanel(x,2,Y,156,14,on?"#22406a":"#16283f");pTxt(x,a,6,Y+3,c||TPAL.amar,8,{max:40});pTxt(x,b,48,Y+4,on?TPAL.blanco:"#a8c4dc",5,{max:108})});
 const LAMINAS=[
  {t:"TCP y síndrome de Fanconi",pasos:[
   {t:"El TCP reabsorbe ≈65 % del Na y del agua, casi toda la glucosa, los aminoácidos y el fosfato, y ≈80 % del HCO₃⁻. La bomba Na/K basolateral pone la energía.",dib:(x,f)=>{cel(x,"TCP NORMAL",COL.tcp);
    [[30,"SGLT2","#e8c15a",[["Na⁺",C_NA],["glu","#ffe08a"]]],[70,"NaPi","#c2a0e8",[["PO₄",TPAL.morado]]],[110,"NHE3","#e07a5a",[["H⁺",C_H]]]].forEach(([X,l,c,io])=>{trp(x,X,29,l,c);io.forEach(([n,cc],i)=>cruza(x,X-4+i*8,f,cc,i?"":n,n==="H⁺"?"c":"l",n==="H⁺"?"l":"c",i*6))});
-   tBox(x,140,59,9,7,C_NA,TPAL.ink);cruza(x,144,f,C_NA,"","c","s",3)}},
+   pB(x,140,59,9,7,C_NA,TPAL.ink);cruza(x,144,f,C_NA,"","c","s",3)}},
   {t:"Fanconi: falla todo el TCP a la vez. Se pierden glucosa con glucemia normal, aminoácidos, fosfato, HCO₃⁻, ácido úrico y proteínas pequeñas como la β2-microglobulina.",dib:(x,f)=>{cel(x,"FANCONI",TPAL.bad);
-   [[30,"SGLT2"],[70,"NaPi"],[110,"NHE3"]].forEach(([X,l])=>{trp(x,X,29,l,"#5a4a4a");tTxt(x,"✕",X-2,26,TPAL.bad,7)});orina(x,f,[["glu","#ffe08a"],["aa","#9ad0a0"],["PO₄",TPAL.morado],["HCO₃",C_AG]])}},
+   [[30,"SGLT2"],[70,"NaPi"],[110,"NHE3"]].forEach(([X,l])=>{trp(x,X,29,l,"#5a4a4a");pTxt(x,"✕",X-2,26,TPAL.bad,7)});orina(x,f,[["glu","#ffe08a"],["aa","#9ad0a0"],["PO₄",TPAL.morado],["HCO₃",C_AG]])}},
   {t:"Resultado: ATR proximal, hipopotasemia, poliuria y raquitismo u osteomalacia. Causas: cistinosis (lactante), Dent y Lowe (varones), tenofovir, ifosfamida, aminoglucósidos y mieloma.",dib:(x,f)=>{ttl(x,"CAUSAS DE FANCONI");
    lista(x,f,[["Niño","cistinosis (CTNS), Lowe (OCRL)"],["Varón","Dent (CLCN5, OCRL)"],["Fármaco","TDF, ifosfamida, aminoglucósido"],["Adulto","mieloma: cadenas ligeras κ"],["Otros","Wilson, tirosinemia, plomo"]])}},
-  {t:"Cistinosis: la cistina queda atrapada en el lisosoma y cristaliza (córnea, riñón, músculo). La cisteamina la convierte en un complejo que sí sale del lisosoma.",dib:(x,f)=>{ttl(x,"CISTINOSIS");tBox(x,20,20,120,64,"#c98a6a",TPAL.ink);
-   tBox(x,50,34,60,36,"#7a3a6a",TPAL.ink);for(let i=0;i<7;i++){x.fillStyle="#e8e8ff";const X=56+(i*13)%48,Y=40+(i*7)%22;x.fillRect(X,Y,4,2);x.fillRect(X+1,Y-1,2,4)}tTxt(x,"lisosoma",56,72,TPAL.txt,5);
-   const t=(f%30)/30;x.fillStyle=TPAL.ok;x.fillRect(Math.round(30+t*30),50,3,3);x.fillRect(Math.round(110+t*20),46,3,3);tTxt(x,"cisteamina",24,24,TPAL.ok,5);tTxt(x,"sale →",114,38,TPAL.ok,5)}}]},
+  {t:"Cistinosis: la cistina queda atrapada en el lisosoma y cristaliza (córnea, riñón, músculo). La cisteamina la convierte en un complejo que sí sale del lisosoma.",dib:(x,f)=>{ttl(x,"CISTINOSIS");pB(x,20,20,120,64,"#c98a6a",TPAL.ink);
+   pB(x,50,34,60,36,"#7a3a6a",TPAL.ink);for(let i=0;i<7;i++){x.fillStyle="#e8e8ff";const X=56+(i*13)%48,Y=40+(i*7)%22;x.fillRect(X,Y,4,2);x.fillRect(X+1,Y-1,2,4)}pTxt(x,"lisosoma",56,72,TPAL.txt,5);
+   const t=(f%30)/30;x.fillStyle=TPAL.ok;x.fillRect(Math.round(30+t*30),50,3,3);x.fillRect(Math.round(110+t*20),46,3,3);pTxt(x,"cisteamina",24,24,TPAL.ok,5);pTxt(x,"sale →",114,38,TPAL.ok,5)}}]},
  {t:"Asa de Henle y Bartter",pasos:[
   {t:"Rama ascendente gruesa: NKCC2 mete Na⁺, K⁺ y 2 Cl⁻; ROMK recicla K⁺ a la luz; ClC-Kb con barttina saca el Cl⁻. Resultado: luz con voltaje positivo.",dib:(x,f)=>{cel(x,"RAMA ASCENDENTE GRUESA",COL.asa);
    trp(x,40,29,"NKCC2","#f2a65a");[["Na⁺",C_NA],["K⁺",C_K],["Cl⁻",C_CL]].forEach(([n,c],i)=>cruza(x,34+i*6,f,c,i===0?n:"","l","c",i*5));
    trp(x,85,29,"ROMK","#7ad08a");cruza(x,85,f,C_K,"K⁺","c","l",4);trp(x,120,62,"ClC-Kb","#7fb2ff");cruza(x,120,f,C_CL,"Cl⁻","c","s",8);
    [10,60,110,140].forEach((X,i)=>mas(x,X,18+((f+i*3)%4>1?1:0),TPAL.amar))}},
   {t:"El voltaje positivo empuja Ca²⁺ y Mg²⁺ entre las células por las claudinas 16 y 19. Sin NKCC2 (Bartter o furosemida) se pierden Na, K, Ca y Mg.",dib:(x,f)=>{cel(x,"VÍA PARACELULAR",COL.asa);x.fillStyle="#3a1220";x.fillRect(78,29,4,34);x.fillStyle=TPAL.naranja;x.fillRect(79,29,1,34);
-   cruza(x,80,f,C_MG,"Mg²⁺","l","s",0);cruza(x,80,f,C_CA,"Ca²⁺","l","s",12);tTxt(x,"claudina 16/19",86,46,TPAL.ink,5);[20,40,120,140].forEach(X=>mas(x,X,18))}},
+   cruza(x,80,f,C_MG,"Mg²⁺","l","s",0);cruza(x,80,f,C_CA,"Ca²⁺","l","s",12);pTxt(x,"claudina 16/19",86,46,TPAL.ink,5);[20,40,120,140].forEach(X=>mas(x,X,18))}},
   {t:"Bartter 1 (NKCC2) y 2 (ROMK): antenatales, con hipercalciuria y nefrocalcinosis. 3 (ClC-Kb): clásico. 4: barttina, con sordera. 5 (MAGED2): transitorio, ligado al X.",dib:(x,f)=>{ttl(x,"TIPOS DE BARTTER");
    lista(x,f,[["1 NKCC2","antenatal, nefrocalcinosis"],["2 ROMK","K alto neonatal transitorio"],["3 ClC-Kb","clásico, variable"],["4 BSND","con sordera"],["5 MAGED2","transitorio, ligado al X"]])}},
   {t:"El CaSR basolateral frena el asa cuando sube el Ca: se pierde más Ca. Pérdida de función: HHF (Ca alto, calciuria baja). Ganancia: HAD1, a veces con patrón Bartter.",dib:(x,f)=>{cel(x,"CaSR",TPAL.blanco);trp(x,80,62,"CaSR",TPAL.blanco);cruza(x,80,f,C_CA,"Ca²⁺","s","c",0);
-   trp(x,40,29,"NKCC2","#f2a65a");if((f/8|0)%2)tTxt(x,"✕",38,26,TPAL.bad,7);tTxt(x,"Ca alto → frena",96,40,TPAL.ink,5)}}]},
+   trp(x,40,29,"NKCC2","#f2a65a");if((f/8|0)%2)pTxt(x,"✕",38,26,TPAL.bad,7);pTxt(x,"Ca alto → frena",96,40,TPAL.ink,5)}}]},
  {t:"TCD y Gitelman",pasos:[
   {t:"El TCD reabsorbe 5–10 % del Na con el NCC (sensible a tiazidas). TRPM6 hace el ajuste fino del Mg. Sin NCC: Gitelman, igual que una tiazida crónica.",dib:(x,f)=>{cel(x,"TCD",COL.tcd);
    trp(x,45,29,"NCC","#4f9de8");cruza(x,42,f,C_NA,"Na⁺","l","c",0);cruza(x,49,f,C_CL,"Cl⁻","l","c",6);trp(x,110,29,"TRPM6","#f08a24");cruza(x,110,f,C_MG,"Mg²⁺","l","c",3)}},
-  {t:"Gitelman: K bajo, alcalosis, Mg bajo (menos TRPM6) e hipocalciuria (más reabsorción de Ca en TCP y TCD). Metas KDIGO: K 3.0 mEq/L y Mg 0.6 mmol/L.",dib:(x,f)=>{cel(x,"GITELMAN",TPAL.bad);trp(x,45,29,"NCC","#5a4a4a");tTxt(x,"✕",43,26,TPAL.bad,7);
-   orina(x,f,[["Na⁺",C_NA],["K⁺",C_K],["Mg²⁺",C_MG]]);cruza(x,120,f,C_CA,"Ca²⁺ se queda","l","s",0)}},
+  {t:"Gitelman: K bajo, alcalosis, Mg bajo (menos TRPM6) e hipocalciuria (más reabsorción de Ca en TCP y TCD). Metas KDIGO: K 3.0 mEq/L y Mg 0.6 mmol/L.",dib:(x,f)=>{cel(x,"GITELMAN",TPAL.bad);trp(x,45,29,"NCC","#5a4a4a");pTxt(x,"✕",43,26,TPAL.bad,7);
+   orina(x,f,[["Na⁺",C_NA],["K⁺",C_K],["Mg²⁺",C_MG]]);cruza(x,124,f,C_CA,"","l","s",0);pTxt(x,"Ca²⁺ se queda",150,67,C_CA,5,{al:"r"})}},
   {t:"Gordon (PHA2): WNK activa SPAK y este al NCC; KLHL3–CUL3 degradan WNK. Si fallan, NCC hiperactivo: HTA, K alto, acidosis. La tiazida lo corrige.",dib:(x,f)=>{ttl(x,"VÍA WNK → NCC");
-   const B=[["KLHL3-CUL3",8,TPAL.morado],["WNK1/4",48,"#e07ad0"],["SPAK",88,TPAL.naranja],["NCC",124,"#4f9de8"]];B.forEach(([l,X,c],i)=>{tBox(x,X,40,30,14,c,TPAL.ink);tTxt(x,l.slice(0,9),X+2,44,TPAL.ink,5);if(i)flechaT(x,X-8,47,X-1)});
-   if((f/10|0)%2){tTxt(x,"✕",20,30,TPAL.bad,7);tTxt(x,"NCC ↑↑ = Gordon",40,70,TPAL.bad,7)}else tTxt(x,"degrada WNK",8,30,TPAL.dim,5)}}]},
+   const B=[["KLHL3-CUL3",8,TPAL.morado],["WNK1/4",48,"#e07ad0"],["SPAK",88,TPAL.naranja],["NCC",124,"#4f9de8"]];B.forEach(([l,X,c],i)=>{pB(x,X,40,30,14,c,TPAL.ink);pTxt(x,l.slice(0,9),X+2,44,TPAL.ink,5);if(i)flechaT(x,X-8,47,X-1)});
+   if((f/10|0)%2){pTxt(x,"✕",20,30,TPAL.bad,7);pTxt(x,"NCC ↑↑ = Gordon",40,70,TPAL.bad,7)}else pTxt(x,"degrada WNK",8,30,TPAL.dim,5)}}]},
  {t:"Colector: ENaC, Liddle, PHA1 y amilorida",pasos:[
   {t:"Célula principal: la aldosterona activa el MR; ENaC mete Na⁺ y deja la luz negativa; eso saca K⁺ por ROMK y ayuda a secretar H⁺ en la intercalada.",dib:(x,f)=>{cel(x,"CÉLULA PRINCIPAL",COL.col);
-   trp(x,40,29,"ENaC","#f5d33a");cruza(x,40,f,C_NA,"Na⁺","l","c",0);trp(x,90,29,"ROMK","#7ad08a");cruza(x,90,f,C_K,"K⁺","c","l",5);tBox(x,120,40,18,10,TPAL.rojo,TPAL.ink);tTxt(x,"MR",123,42,TPAL.ink,6);
-   [14,64,130].forEach(X=>tTxt(x,"−",X,18,TPAL.azul,8))}},
+   trp(x,40,29,"ENaC","#f5d33a");cruza(x,40,f,C_NA,"Na⁺","l","c",0);trp(x,90,29,"ROMK","#7ad08a");cruza(x,90,f,C_K,"K⁺","c","l",5);pB(x,120,40,18,10,TPAL.rojo,TPAL.ink);pTxt(x,"MR",123,42,TPAL.ink,6);
+   [14,64,130].forEach(X=>pTxt(x,"−",X,18,TPAL.azul,8))}},
   {t:"Liddle: ENaC no se retira de la membrana (falla Nedd4-2) y entra Na de más: HTA, K bajo, renina y aldosterona bajas. La amilorida lo tapa; la espironolactona no.",dib:(x,f)=>{cel(x,"LIDDLE",TPAL.bad);[30,50,70].forEach((X,i)=>{trp(x,X,29,"","#f5d33a");cruza(x,X,f,C_NA,i?"":"Na⁺↑","l","c",i*5)});
-   trp(x,110,29,"ROMK","#7ad08a");cruza(x,110,f,C_K,"K⁺","c","l",3);if((f/10|0)%2)tTxt(x,"amilorida ⊣",86,48,TPAL.ok,6)}},
-  {t:"PHA1: falla el MR (renal, AD, leve) o el ENaC (sistémico, AR, grave): pierde sal, K alto, renina y aldosterona altas. Amilorida y trimetoprim lo imitan.",dib:(x,f)=>{cel(x,"PHA1",TPAL.bad);trp(x,40,29,"ENaC","#5a4a4a");tTxt(x,"✕",38,26,TPAL.bad,7);orina(x,f,[["Na⁺",C_NA],["Cl⁻",C_CL]]);
-   tTxt(x,"K⁺ se queda",90,44,TPAL.bad,6);tTxt(x,"aldo ↑↑",90,70,TPAL.amar,6)}},
+   trp(x,110,29,"ROMK","#7ad08a");cruza(x,110,f,C_K,"K⁺","c","l",3);if((f/10|0)%2)pTxt(x,"amilorida ⊣",86,48,TPAL.ok,6)}},
+  {t:"PHA1: falla el MR (renal, AD, leve) o el ENaC (sistémico, AR, grave): pierde sal, K alto, renina y aldosterona altas. Amilorida y trimetoprim lo imitan.",dib:(x,f)=>{cel(x,"PHA1",TPAL.bad);trp(x,40,29,"ENaC","#5a4a4a");pTxt(x,"✕",38,26,TPAL.bad,7);orina(x,f,[["Na⁺",C_NA],["Cl⁻",C_CL]]);
+   pTxt(x,"K⁺ se queda",90,44,TPAL.bad,6);pTxt(x,"aldo ↑↑",90,70,TPAL.amar,6)}},
   {t:"AME y regaliz: sin 11β-HSD2 el cortisol activa el MR. Renina y aldosterona bajas con HTA. Trata con espironolactona o eplerenona.",dib:(x,f)=>{ttl(x,"11β-HSD2 PROTEGE AL MR");
-   tBox(x,10,40,40,14,"#c2a0e8",TPAL.ink);tTxt(x,"cortisol",13,44,TPAL.ink,5);tBox(x,62,40,36,14,(f/10|0)%2?"#5a4a4a":TPAL.ok,TPAL.ink);tTxt(x,"11βHSD2",64,44,TPAL.ink,5);
-   tBox(x,112,40,36,14,TPAL.rojo,TPAL.ink);tTxt(x,"MR",124,44,TPAL.ink,6);flechaT(x,52,47,60);flechaT(x,100,47,110);tTxt(x,(f/10|0)%2?"bloqueada: AME/regaliz":"cortisol → cortisona",30,70,(f/10|0)%2?TPAL.bad:TPAL.ok,6)}}]},
+   pB(x,10,40,40,14,"#c2a0e8",TPAL.ink);pTxt(x,"cortisol",13,44,TPAL.ink,5);pB(x,62,40,36,14,(f/10|0)%2?"#5a4a4a":TPAL.ok,TPAL.ink);pTxt(x,"11βHSD2",64,44,TPAL.ink,5);
+   pB(x,112,40,36,14,TPAL.rojo,TPAL.ink);pTxt(x,"MR",124,44,TPAL.ink,6);flechaT(x,52,47,60);flechaT(x,100,47,110);pTxt(x,(f/10|0)%2?"bloqueada: AME/regaliz":"cortisol → cortisona",30,70,(f/10|0)%2?TPAL.bad:TPAL.ok,6)}}]},
  {t:"ATR 1, 2 y 4: mecanismos",pasos:[
-  {t:"ATR 1 (distal): la intercalada α no secreta H⁺ (H⁺-ATPasa o AE1). El pH urinario nunca baja de 5.5, el NH₄⁺ es bajo y hay hipocitraturia y nefrocalcinosis.",dib:(x,f)=>{cel(x,"INTERCALADA α · ATR 1",TPAL.bad);trp(x,50,29,"H⁺-ATP","#5a4a4a");tTxt(x,"✕",48,26,TPAL.bad,7);
-   trp(x,110,62,"AE1","#2f7de1");cruza(x,110,f,C_AG,"HCO₃⁻","c","s",0);tTxt(x,"pH orina >5.5",90,14,TPAL.bad,6)}},
-  {t:"ATR 2 (proximal): el TCP no recupera el HCO₃⁻ hasta que el sérico cae bajo el umbral (≈15–18). Entonces la orina se acidifica bien (pH <5.5).",dib:(x,f)=>{ttl(x,"UMBRAL PROXIMAL");const h=24-((f/3|0)%12);tTxt(x,"HCO₃ sérico "+h,10,16,TPAL.txt,7);tBox(x,10,30,140,8,"#16243a");x.fillStyle=TPAL.azul;x.fillRect(10,30,Math.round(h/24*140),8);
-   const um=Math.round(16/24*140)+10;x.fillStyle=TPAL.amar;x.fillRect(um,26,1,16);tTxt(x,"umbral",um-12,44,TPAL.amar,5);tTxt(x,h>16?"bicarbonaturia: pH orina >6":"orina ácida: pH <5.5",10,60,h>16?TPAL.bad:TPAL.ok,7)}},
-  {t:"ATR 4: falta aldosterona o su acción. El K alto frena la amoniogénesis: poco NH₄⁺, pero la orina puede acidificarse (pH <5.5). Acidosis leve.",dib:(x,f)=>{ttl(x,"ATR 4: K ALTO ⊣ NH₄⁺");tBox(x,10,30,40,16,TPAL.verde,TPAL.ink);tTxt(x,"aldo ↓",14,35,TPAL.ink,6);flechaT(x,52,38,62);
-   tBox(x,64,30,36,16,TPAL.bad,TPAL.ink);tTxt(x,"K⁺ ↑",70,35,TPAL.ink,6);flechaT(x,102,38,112);tBox(x,114,30,40,16,"#5a4a4a",TPAL.ink);tTxt(x,"NH₄⁺ ↓",118,35,TPAL.txt,6);
-   const n=1+((f/6|0)%3);for(let i=0;i<n;i++){x.fillStyle=TPAL.morado;x.fillRect(120+i*10,60,4,4)}tTxt(x,"NH₄⁺ bajo, pH orina <5.5",20,70,TPAL.amar,6)}},
+  {t:"ATR 1 (distal): la intercalada α no secreta H⁺ (H⁺-ATPasa o AE1). El pH urinario nunca baja de 5.5, el NH₄⁺ es bajo y hay hipocitraturia y nefrocalcinosis.",dib:(x,f)=>{cel(x,"INTERCALADA α · ATR 1",TPAL.bad);trp(x,50,29,"H⁺-ATP","#5a4a4a");pTxt(x,"✕",48,26,TPAL.bad,7);
+   trp(x,110,62,"AE1","#2f7de1");cruza(x,110,f,C_AG,"HCO₃⁻","c","s",0);pTxt(x,"pH orina >5.5",90,14,TPAL.bad,6)}},
+  {t:"ATR 2 (proximal): el TCP no recupera el HCO₃⁻ hasta que el sérico cae bajo el umbral (≈15–18). Entonces la orina se acidifica bien (pH <5.5).",dib:(x,f)=>{ttl(x,"UMBRAL PROXIMAL");const h=24-((f/3|0)%12);pTxt(x,"HCO₃ sérico "+h,10,16,TPAL.txt,7);pB(x,10,30,140,8,"#16243a");x.fillStyle=TPAL.azul;x.fillRect(10,30,Math.round(h/24*140),8);
+   const um=Math.round(16/24*140)+10;x.fillStyle=TPAL.amar;x.fillRect(um,26,1,16);pTxt(x,"umbral",um-12,44,TPAL.amar,5);pTxt(x,h>16?"bicarbonaturia: pH orina >6":"orina ácida: pH <5.5",10,60,h>16?TPAL.bad:TPAL.ok,7)}},
+  {t:"ATR 4: falta aldosterona o su acción. El K alto frena la amoniogénesis: poco NH₄⁺, pero la orina puede acidificarse (pH <5.5). Acidosis leve.",dib:(x,f)=>{ttl(x,"ATR 4: K ALTO ⊣ NH₄⁺");pB(x,10,30,40,16,TPAL.verde,TPAL.ink);pTxt(x,"aldo ↓",14,35,TPAL.ink,6);flechaT(x,52,38,62);
+   pB(x,64,30,36,16,TPAL.bad,TPAL.ink);pTxt(x,"K⁺ ↑",70,35,TPAL.ink,6);flechaT(x,102,38,112);pB(x,114,30,40,16,"#5a4a4a",TPAL.ink);pTxt(x,"NH₄⁺ ↓",118,35,TPAL.txt,6);
+   const n=1+((f/6|0)%3);for(let i=0;i<n;i++){x.fillStyle=TPAL.morado;x.fillRect(120+i*10,60,4,4)}pTxt(x,"NH₄⁺ bajo, pH orina <5.5",20,70,TPAL.amar,6)}},
   {t:"Resumen: pH urinario >5.5 con acidosis y NH₄⁺ bajo = distal. NH₄⁺ adecuado = proximal o diarrea. K alto con pH <5.5 = tipo 4. Citrato bajo y nefrocalcinosis = distal.",dib:(x,f)=>{ttl(x,"RESUMEN");lista(x,f,[["T1","K↓ · pH>5.5 · NH₄⁺↓ · cálculos",TPAL.rojo],["T2","K↓ · pH<5.5 · NH₄⁺ ok · Fanconi",TPAL.azul],["T4","K↑ · pH<5.5 · NH₄⁺↓ · leve",TPAL.verde]],18)}}]},
  {t:"Agua: V2, AQP2, resistencia a la AVP y NSIAD",pasos:[
   {t:"La vasopresina se une al V2 basolateral, sube el AMPc e inserta AQP2 en la membrana apical: el agua sale de la luz y la orina se concentra.",dib:(x,f)=>{cel(x,"CÉLULA PRINCIPAL · AGUA",COL.col);trp(x,110,62,"V2","#c2a0e8");cruza(x,110,f,"#c2a0e8","ADH","s","c",0);
    [40,60].forEach((X,i)=>{trp(x,X,29,i?"":"AQP2","#7fdcff");cruza(x,X,f,"#7fdcff",i?"":"H₂O","l","s",i*6)})}},
-  {t:"Resistencia a la AVP (antes DI nefrogénica): falla V2 (ligada al X, ≈90 %) o AQP2. Orina diluida sin respuesta a desmopresina. Litio, hipercalcemia e hipopotasemia la imitan.",dib:(x,f)=>{cel(x,"RESISTENCIA A AVP",TPAL.bad);trp(x,110,62,"V2","#5a4a4a");tTxt(x,"✕",108,59,TPAL.bad,7);orina(x,f,[["H₂O","#7fdcff"],["H₂O","#7fdcff"],["H₂O","#7fdcff"]])}},
-  {t:"SIADH nefrogénico (NSIAD): V2 activado sin ADH. Hiponatremia con orina concentrada y copeptina indetectable, típico en lactantes varones. Restricción hídrica o urea.",dib:(x,f)=>{cel(x,"NSIAD",TPAL.amar);trp(x,110,62,"V2*",TPAL.amar);tTxt(x,"sin ADH",96,70,TPAL.amar,5);
+  {t:"Resistencia a la AVP (antes DI nefrogénica): falla V2 (ligada al X, ≈90 %) o AQP2. Orina diluida sin respuesta a desmopresina. Litio, hipercalcemia e hipopotasemia la imitan.",dib:(x,f)=>{cel(x,"RESISTENCIA A AVP",TPAL.bad);trp(x,110,62,"V2","#5a4a4a");pTxt(x,"✕",108,59,TPAL.bad,7);orina(x,f,[["H₂O","#7fdcff"],["H₂O","#7fdcff"],["H₂O","#7fdcff"]])}},
+  {t:"SIADH nefrogénico (NSIAD): V2 activado sin ADH. Hiponatremia con orina concentrada y copeptina indetectable, típico en lactantes varones. Restricción hídrica o urea.",dib:(x,f)=>{cel(x,"NSIAD",TPAL.amar);trp(x,110,62,"V2*",TPAL.amar);pTxt(x,"sin ADH",96,70,TPAL.amar,5);
    [40,60,80].forEach((X,i)=>{trp(x,X,29,"","#7fdcff");cruza(x,X,f,"#7fdcff",i?"":"H₂O","l","s",i*4)})}}]}];
-function flechaT(x,X1,Y,X2){x.fillStyle=TPAL.blanco;x.fillRect(X1,Y,X2-X1,1);x.fillRect(X2-2,Y-1,1,3);x.fillRect(X2-3,Y-2,1,5)}
+function flechaT(x,X1,Y,X2){pFlecha(x,X1,Y,X2,Y,TPAL.blanco)}
 TB.LAMINAS=LAMINAS;
 
 /* ---------- 7. Reto rápido: perfil al azar → nombra la tubulopatía ---------- */

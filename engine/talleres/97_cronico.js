@@ -175,10 +175,10 @@ CR.META=META;
 /* ---------- Monitor pixel art con zonas meta ---------- */
 function monitor(ctx,V,E){
  const x=ctx;x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;
- tBox(x,0,0,160,96,"#39404f");tBox(x,1,1,158,94,"#2a3142");
+ pB(x,0,0,160,96,"#39404f");pB(x,1,1,158,94,"#2a3142");
  const k=V.graf||"hb",M=META[k]||META.hb,H=E.hist||[],GX=28,GY=12,GW=126,GH=70;
- tBox(x,GX,GY,GW,GH,TPAL.scr,"#23405c");
- tTxt(x,M[3]+" ("+M[2]+")",3,3,TPAL.amar,6);
+ pB(x,GX,GY,GW,GH,TPAL.scr,"#23405c");
+ pTxt(x,M[3]+" ("+M[2]+")",3,3,TPAL.amar,6);
  const vals=H.map(h=>h[k]).filter(v=>N(v));
  let lo=Math.min(M[0],...vals),hi=Math.max(M[1],...vals);
  if(k==="pth"||k==="fer"||k==="fa"){lo=0}
@@ -186,25 +186,24 @@ function monitor(ctx,V,E){
  const pad=(hi-lo)*0.12;lo-=pad;hi+=pad;
  const Y=v=>GY+GH-1-cl((v-lo)/(hi-lo),0,1)*(GH-2);
  /* zona meta */
- const y1=Y(M[1]),y2=Y(M[0]);tBox(x,GX+1,Math.round(Math.min(y1,y2)),GW-2,Math.max(1,Math.round(Math.abs(y2-y1))),"#123a2a");
+ const y1=Y(M[1]),y2=Y(M[0]);pB(x,GX+1,Math.round(Math.min(y1,y2)),GW-2,Math.max(1,Math.round(Math.abs(y2-y1))),"#123a2a");
  x.fillStyle="#1d6b47";for(let X=GX+1;X<GX+GW-1;X+=2){x.fillRect(X,Math.round(y1),1,1);x.fillRect(X,Math.round(y2),1,1)}
  /* ejes */
- tTxt(x,String(r1(hi)),2,GY-1,TPAL.dim,5);tTxt(x,String(r1(lo)),2,GY+GH-6,TPAL.dim,5);
- tTxt(x,"meta "+r1(M[0])+"-"+r1(M[1]),GX+2,GY+GH+1,"#4fd18b",5);
- tTxt(x,"mes "+E.mes,GX+GW-26,GY+GH+1,TPAL.dim,5);
+ pTxt(x,String(r1(hi)),2,GY-1,TPAL.dim,5);pTxt(x,String(r1(lo)),2,GY+GH-6,TPAL.dim,5);
+ pTxt(x,"meta "+r1(M[0])+"-"+r1(M[1]),GX+2,GY+GH+1,"#4fd18b",5);
+ pTxt(x,"mes "+E.mes,GX+GW-26,GY+GH+1,TPAL.dim,5);
  /* serie */
  const n=Math.max(1,vals.length-1);
  for(let i=0;i<vals.length;i++){const X=Math.round(GX+2+(GW-5)*(vals.length>1?i/n:0)),YY=Math.round(Y(vals[i]));
   if(i>0){const X0=Math.round(GX+2+(GW-5)*((i-1)/n)),Y0=Math.round(Y(vals[i-1]));
    const pas=Math.max(Math.abs(X-X0),Math.abs(YY-Y0))||1;x.fillStyle="#3e6e9a";
-   for(let s=1;s<pas;s++)x.fillRect(Math.round(X0+(X-X0)*s/pas),Math.round(Y0+(YY-Y0)*s/pas),1,1)}
+   for(let s=1;s<pas;s++)x.fillRect(Math.round(X0+(X-X0)*s/pas),Math.round(Y0+(YY-Y0)*s/pas),1,2)}
   const nv=nivM(k,vals[i]),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:TPAL.bad;
-  x.fillStyle=c;x.fillRect(X-1,YY-1,i===vals.length-1?3:2,i===vals.length-1?3:2)}
+  pR(x,X-2,YY-2,i===vals.length-1?5:4,i===vals.length-1?5:4,PXO);x.fillStyle=c;x.fillRect(X-1,YY-1,i===vals.length-1?3:2,i===vals.length-1?3:2)}
  /* valor grande */
  const v=vals.length?vals[vals.length-1]:null;
- const nv=nivM(k,v);tTxt(x,N(v)?String(r1(v)):"—",3,GY+18,nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:TPAL.bad,11);
- tTxt(x,(MOD[V.mod]||MOD.hd).n.slice(0,12),3,GY+34,TPAL.txt,5);
- tTxt(x,"MODELO",3,GY+44,TPAL.dim,5);tTxt(x,"DIDÁCTICO",3,GY+51,TPAL.dim,5);
+ const nv=nivM(k,v);pTxt(x,N(v)?String(r1(v)):"—",3,GY+18,nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:TPAL.bad,11);
+ pTxt(x,(MOD[V.mod]||MOD.hd).n,148,3,"#a8c4dc",5,{al:"r",max:60});
  const on=((Date.now()/500)|0)%2===0;x.fillStyle=on?TPAL.ok:"#1d5a3a";x.fillRect(152,4,3,3);
  x.setTransform(1,0,0,1,0,0)}
 
@@ -338,14 +337,14 @@ function PACIENTE(back){
 CR.PACIENTE=PACIENTE;
 
 /* ---------- Arte compartido ---------- */
-function ttl(x,s,c){tBox(x,0,0,160,11,"#101a2b");tTxt(x,s,3,2,c||TPAL.amar,7)}
-function lista(x,f,fil,c){fil.forEach((r,i)=>{const y=14+i*15,on=(f/14|0)%fil.length===i;
- tBox(x,3,y,154,13,on?"#1b3550":"#111d2e",on?TPAL.amar:"#23405c");
- tTxt(x,r[0],6,y+1,c||TPAL.amar,6);tTxt(x,r[1],6,y+7,TPAL.txt,5)})}
-function barra(x,X,Y,W,v,max,c){tBox(x,X,Y,W,6,"#102030","#23405c");tBox(x,X+1,Y+1,Math.max(0,Math.round((W-2)*cl(v/max,0,1))),4,c)}
-function pill(x,X,Y,W,H,c,t){tBox(x,X,Y,W,H,c,TPAL.ink);if(t)tTxt(x,t,X+2,Y+2,TPAL.ink,5)}
-function glob(x,X,Y,c){x.fillStyle=c||TPAL.rojo;x.fillRect(X-2,Y-1,5,3);x.fillRect(X-1,Y-2,3,5);x.fillStyle="#ffb0b0";x.fillRect(X,Y,1,1)}
-function hueso(x,X,Y,W,c){tBox(x,X,Y,W,5,c||"#e8e0c8",TPAL.ink);tBox(x,X-2,Y-1,4,7,c||"#e8e0c8",TPAL.ink);tBox(x,X+W-2,Y-1,4,7,c||"#e8e0c8",TPAL.ink)}
+function ttl(x,s,c){pFondo(x);pR(x,0,0,160,10,"#0a1424");pR(x,0,10,160,1,PXO);pTxt(x,s,3,1,c||TPAL.amar,8,{max:154})}
+function lista(x,f,fil,c){fil.forEach((r,i)=>{const y=12+i*16,on=(f/14|0)%fil.length===i;
+ pPanel(x,2,y,156,16,on?"#22406a":"#16283f");pBola(x,8,y+8,2,on?(c||TPAL.amar):"#5a7a98");
+ pTxt(x,r[0],14,y+1,on?(c||TPAL.amar):TPAL.txt,8,{max:142});pTxt(x,r[1],14,y+10,on?"#ffffff":"#a8c4dc",5,{max:142})})}
+function barra(x,X,Y,W,v,max,c){pB(x,X,Y,W,6,"#102030","#23405c");pB(x,X+1,Y+1,Math.max(0,Math.round((W-2)*cl(v/max,0,1))),4,c)}
+function pill(x,X,Y,W,H,c,t){pB(x,X,Y,W,H,c,TPAL.ink);if(t)pTxt(x,t,X+2,Y+2,TPAL.ink,5)}
+function glob(x,X,Y,c){pAct(x,"eri","",X,Y)}
+function hueso(x,X,Y,W,c){c=c||"#e8e0c8";pR(x,X,Y-1,W,7,PXO);pR(x,X,Y,W,5,c);pR(x,X,Y,W,1,tint(c,.4));for(const xx of[X,X+W])for(const dy of[-3,3]){pC(x,xx,Y+2+dy,3,PXO);pC(x,xx,Y+2+dy,2,c)}}
 
 /* ---------- Tablas de repaso ---------- */
 const TABLAS=[
@@ -365,15 +364,15 @@ const TABLAS=[
  nota:'<b>Ley anterior (2012):</b> meta 10–11.5 con techo &lt;13; hiporrespuesta = sin subir la Hb tras 1 mes de dosis adecuada.',
  ref:"KDIGO 2026 anemia en ERC, Kidney Int 2026;109(1S); resumen ejecutivo 109(1):44-56",
  dib:(x,f,sel)=>{ttl(x,"META DE Hb");const Y=40;
-  tBox(x,10,Y,140,14,"#102030","#23405c");
+  pB(x,10,Y,140,14,"#102030","#23405c");
   const px=h=>10+Math.round((h-6)/(16-6)*140);
-  tBox(x,px(10),Y+1,px(11.5)-px(10),12,"#1d6b47");
-  tTxt(x,"10",px(10)-4,Y+16,TPAL.ok,5);tTxt(x,"11.5",px(11.5)-6,Y+16,TPAL.ok,5);tTxt(x,"13",px(13)-4,Y+16,TPAL.bad,5);
+  pB(x,px(10),Y+1,px(11.5)-px(10),12,"#1d6b47");
+  pTxt(x,"10",px(10)-4,Y+16,TPAL.ok,5);pTxt(x,"11.5",px(11.5)-6,Y+16,TPAL.ok,5);pTxt(x,"13",px(13)-4,Y+16,TPAL.bad,5);
   for(let i=0;i<4;i++){const X=px(13)+i;x.fillStyle=TPAL.bad;x.fillRect(X,Y+1,1,12)}
   const h=10+2.6*Math.abs(Math.sin(f/22));const X=px(h);
   x.fillStyle=h>11.5?TPAL.bad:TPAL.ok;x.fillRect(X-1,Y-3,3,20);
-  tTxt(x,"Hb "+r1(h),X-10,Y-11,h>11.5?TPAL.bad:TPAL.ok,6);
-  tTxt(x,h>11.5?"EVC, trombosis del acceso":"zona habitual con AEE",10,Y+24,h>11.5?TPAL.bad:TPAL.txt,6);
+  pTxt(x,"Hb "+r1(h),X-10,Y-11,h>11.5?TPAL.bad:TPAL.ok,6);
+  pTxt(x,h>11.5?"EVC, trombosis del acceso":"zona habitual con AEE",10,Y+24,h>11.5?TPAL.bad:TPAL.txt,6);
   for(let i=0;i<6;i++)glob(x,20+i*24,24,h>11.5?"#ff7070":TPAL.rojo)}},
 
 {titulo:"AEE: dosis y conversión",
@@ -389,7 +388,7 @@ const TABLAS=[
  ref:"KDIGO 2026 anemia; fichas técnicas de epoetina, darbepoetina y CERA",
  dib:(x,f,sel)=>{ttl(x,"MISMO EFECTO, OTRA DOSIS");
   const fil=[["EPOETINA","6000 UI/sem"],["DARBEPO","30 µg/sem"],["CERA","120 µg/mes"]];
-  fil.forEach((r,i)=>{const Y=18+i*24;tTxt(x,r[0],4,Y,TPAL.amar,6);tTxt(x,r[1],60,Y,TPAL.txt,6);
+  fil.forEach((r,i)=>{const Y=18+i*24;pTxt(x,r[0],4,Y,TPAL.amar,6);pTxt(x,r[1],60,Y,TPAL.txt,6);
    const on=((f+i*9)/9|0)%3===i;barra(x,4,Y+8,120,1,1,on?TPAL.ok:"#2b5a7a");
    for(let j=0;j<3;j++)glob(x,130+j*8,Y+4,on?TPAL.rojo:"#7a3a3a")})}},
 
@@ -407,15 +406,15 @@ const TABLAS=[
  ref:"KDIGO 2026 anemia; comentario ERBP, Nephrol Dial Transplant 2026;41:1554-1572",
  dib:(x,f,sel)=>{ttl(x,"VÍA DEL HIF");
   const ox=(f/16|0)%2===0;
-  tBox(x,8,22,60,40,"#1b3550","#23405c");tTxt(x,ox?"O2 NORMAL":"HIPOXIA / HIF-PHI",10,24,ox?TPAL.txt:TPAL.amar,5);
-  tTxt(x,"PHD",14,36,ox?TPAL.ok:"#5a4a4a",7);if(!ox)tTxt(x,"X",32,34,TPAL.bad,8);
-  tTxt(x,"HIF-α",14,48,ox?TPAL.dim:TPAL.amar,7);
+  pB(x,8,22,60,40,"#1b3550","#23405c");pTxt(x,ox?"O2 NORMAL":"HIPOXIA / HIF-PHI",10,24,ox?TPAL.txt:TPAL.amar,5);
+  pTxt(x,"PHD",14,36,ox?TPAL.ok:"#5a4a4a",7);if(!ox)pTxt(x,"X",32,34,TPAL.bad,8);
+  pTxt(x,"HIF-α",14,48,ox?TPAL.dim:TPAL.amar,7);
   x.fillStyle=ox?TPAL.dim:TPAL.amar;for(let i=0;i<5;i++)x.fillRect(70+i*4,52-(ox?0:i*4),2,2);
-  tBox(x,96,22,56,40,"#102030","#23405c");tTxt(x,"EPO",100,26,ox?TPAL.dim:TPAL.ok,7);
-  tTxt(x,"hepcidina ↓",100,38,ox?TPAL.dim:TPAL.ok,5);tTxt(x,"hierro ↑",100,46,ox?TPAL.dim:TPAL.ok,5);
-  tTxt(x,ox?"sin estímulo":"eritropoyesis",100,54,ox?TPAL.dim:TPAL.ok,5);
-  tTxt(x,"trombosis y cáncer: lo que se vigila",6,74,TPAL.warn,6);
-  tTxt(x,"no combinar con AEE",6,84,TPAL.bad,6)}},
+  pB(x,96,22,56,40,"#102030","#23405c");pTxt(x,"EPO",100,26,ox?TPAL.dim:TPAL.ok,7);
+  pTxt(x,"hepcidina ↓",100,38,ox?TPAL.dim:TPAL.ok,5);pTxt(x,"hierro ↑",100,46,ox?TPAL.dim:TPAL.ok,5);
+  pTxt(x,ox?"sin estímulo":"eritropoyesis",100,54,ox?TPAL.dim:TPAL.ok,5);
+  pTxt(x,"trombosis y cáncer: lo que se vigila",6,74,TPAL.warn,6);
+  pTxt(x,"no combinar con AEE",6,84,TPAL.bad,6)}},
 
 {titulo:"Quelantes de fósforo",
  intro:'Se toman <b>con</b> el alimento. El mejor quelante es el que el paciente sí toma.',
@@ -430,14 +429,14 @@ const TABLAS=[
  nota:'KDIGO 2017: <b>restringe</b> los quelantes con calcio en ERC G3a–G5D (recomendación 2B). Baja el fósforo "hacia lo normal" y trátalo cuando sube de forma progresiva o persistente, no por una cifra aislada.',
  ref:"KDIGO 2017 ERC-EMO; Sprague SM y cols. Kidney360 2024;5:732-742 (tenapanor)",
  dib:(x,f,sel)=>{ttl(x,"DÓNDE ACTÚAN");
-  tBox(x,4,26,152,30,"#c98a6a",TPAL.ink);tTxt(x,"LUZ INTESTINAL",8,18,TPAL.dim,5);
-  for(let i=0;i<6;i++){const X=10+((f*2+i*26)%150);tTxt(x,"P",X,30,TPAL.morado,7)}
-  tBox(x,4,56,152,10,"#8a5a3a",TPAL.ink);tTxt(x,"sangre",8,58,TPAL.txt,5);
+  pB(x,4,26,152,30,"#c98a6a",TPAL.ink);pTxt(x,"LUZ INTESTINAL",8,18,TPAL.dim,5);
+  for(let i=0;i<6;i++){const X=10+((f*2+i*26)%150);pTxt(x,"P",X,30,TPAL.morado,7)}
+  pB(x,4,56,152,10,"#8a5a3a",TPAL.ink);pTxt(x,"sangre",8,58,TPAL.txt,5);
   const on=(f/20|0)%2===0;
-  tTxt(x,on?"quelante: une el P en la luz":"tenapanor: cierra la vía paracelular",6,72,on?TPAL.amar:TPAL.ok,6);
+  pTxt(x,on?"quelante: une el P en la luz":"tenapanor: cierra la vía paracelular",6,72,on?TPAL.amar:TPAL.ok,6);
   if(on){for(let i=0;i<4;i++)pill(x,20+i*32,38,14,8,TPAL.blanco,"Q")}
-  else{tBox(x,74,26,4,30,TPAL.ok);tTxt(x,"NHE3",80,30,TPAL.ok,5);tTxt(x,"X",68,36,TPAL.bad,8)}
-  tTxt(x,"con el alimento, no después",6,84,TPAL.txt,6)}},
+  else{pB(x,74,26,4,30,TPAL.ok);pTxt(x,"NHE3",80,30,TPAL.ok,5);pTxt(x,"X",68,36,TPAL.bad,8)}
+  pTxt(x,"con el alimento, no después",6,84,TPAL.txt,6)}},
 
 {titulo:"Vitamina D, calcimiméticos y paratiroides",
  intro:'Primero P y Ca; después la PTH. Meta en diálisis: <b>2–9×</b> el límite superior del ensayo (≈130–585 pg/mL).',
@@ -453,12 +452,12 @@ const TABLAS=[
  ref:"KDIGO 2017 ERC-EMO; Ketteler M y cols. Kidney Int 2025;107:405-423",
  dib:(x,f,sel)=>{ttl(x,"PTH: 2-9x EL LIMITE");
   const px=p=>8+Math.round(cl(p/1200,0,1)*144);
-  tBox(x,8,40,144,12,"#102030","#23405c");tBox(x,px(130),41,px(585)-px(130),10,"#1d6b47");
-  tTxt(x,"130",px(130)-6,56,TPAL.ok,5);tTxt(x,"585",px(585)-6,56,TPAL.ok,5);
+  pB(x,8,40,144,12,"#102030","#23405c");pB(x,px(130),41,px(585)-px(130),10,"#1d6b47");
+  pTxt(x,"130",px(130)-6,56,TPAL.ok,5);pTxt(x,"585",px(585)-6,56,TPAL.ok,5);
   const p=600+560*Math.sin(f/26);const X=px(p);
   const c=p<130?TPAL.warn:p>585?TPAL.bad:TPAL.ok;
-  x.fillStyle=c;x.fillRect(X-1,36,3,20);tTxt(x,"PTH "+r0(p),X-12,26,c,6);
-  tTxt(x,p<130?"adinamia: baja el analogo":p>585?"alto recambio: osteitis fibrosa":"zona meta en dialisis",8,68,c,6);
+  x.fillStyle=c;x.fillRect(X-1,36,3,20);pTxt(x,"PTH "+r0(p),X-12,26,c,6);
+  pTxt(x,p<130?"adinamia: baja el analogo":p>585?"alto recambio: osteitis fibrosa":"zona meta en dialisis",8,68,c,6);
   hueso(x,20,82,40,p<130?"#bdb8a0":"#e8e0c8");hueso(x,100,82,40,p>585?"#c89a6a":"#e8e0c8")}},
 
 {titulo:"Paratiroidectomía y hueso hambriento",
@@ -475,12 +474,12 @@ const TABLAS=[
  ref:"KDIGO 2017 ERC-EMO; Ketteler M y cols. Kidney Int 2025;107:405-423",
  dib:(x,f,sel)=>{ttl(x,"DESPUES DE LA CIRUGIA");
   const t=(f/18|0)%3;
-  tTxt(x,"PTH",6,16,TPAL.dim,5);barra(x,30,16,120,t===0?1200:60,1200,t===0?TPAL.bad:TPAL.warn);
-  tTxt(x,"Ca",6,30,TPAL.dim,5);barra(x,30,30,120,t===0?10.8:t===1?6.8:9.0,12,t===1?TPAL.bad:t===0?TPAL.warn:TPAL.ok);
-  tTxt(x,"P",6,44,TPAL.dim,5);barra(x,30,44,120,t===0?6.8:t===1?2.0:4.0,9,t===1?TPAL.warn:TPAL.ok);
+  pTxt(x,"PTH",6,16,TPAL.dim,5);barra(x,30,16,120,t===0?1200:60,1200,t===0?TPAL.bad:TPAL.warn);
+  pTxt(x,"Ca",6,30,TPAL.dim,5);barra(x,30,30,120,t===0?10.8:t===1?6.8:9.0,12,t===1?TPAL.bad:t===0?TPAL.warn:TPAL.ok);
+  pTxt(x,"P",6,44,TPAL.dim,5);barra(x,30,44,120,t===0?6.8:t===1?2.0:4.0,9,t===1?TPAL.warn:TPAL.ok);
   hueso(x,40,62,80,t===1?"#d8d0b0":"#e8e0c8");
-  tTxt(x,["antes: PTH muy alta","hueso hambriento: Ca IV","estable: vigila la PTH"][t],6,78,t===1?TPAL.bad:TPAL.ok,6);
-  tTxt(x,"calcio cada 6-12 h las primeras 72 h",6,88,TPAL.txt,5)}},
+  pTxt(x,["antes: PTH muy alta","hueso hambriento: Ca IV","estable: vigila la PTH"][t],6,78,t===1?TPAL.bad:TPAL.ok,6);
+  pTxt(x,"calcio cada 6-12 h las primeras 72 h",6,88,TPAL.txt,5)}},
 
 {titulo:"Nutrición en ERC (KDOQI 2020)",
  intro:'Dos preguntas cada vez: <b>¿cuánta proteína?</b> y <b>¿come lo suficiente?</b>',
@@ -499,7 +498,7 @@ const TABLAS=[
  dib:(x,f,sel)=>{ttl(x,"PROTEINA POR ESCENARIO");
   const fil=[["No dialisis","0.55-0.60 g/kg",0.6],["Cetoanalogos","0.28-0.43",0.35],["Diabetes","0.6-0.8",0.7],["Dialisis","1.0-1.2",1.1]];
   fil.forEach((r,i)=>{const Y=16+i*18,on=(f/16|0)%4===i;
-   tTxt(x,r[0],4,Y,on?TPAL.amar:TPAL.txt,6);tTxt(x,r[1],62,Y,TPAL.dim,5);
+   pTxt(x,r[0],4,Y,on?TPAL.amar:TPAL.txt,6);pTxt(x,r[1],62,Y,TPAL.dim,5);
    barra(x,62,Y+8,90,r[2],1.3,on?TPAL.ok:"#2b5a7a")})}},
 
 {titulo:"Hueso frágil en ERC",
@@ -517,10 +516,10 @@ const TABLAS=[
  dib:(x,f,sel)=>{ttl(x,"DENOSUMAB Y CALCIO");
   const t=(f/14|0)%4;
   hueso(x,20,30,110,"#e8e0c8");
-  tTxt(x,"osteoclasto frenado",24,20,TPAL.dim,5);
+  pTxt(x,"osteoclasto frenado",24,20,TPAL.dim,5);
   for(let i=0;i<4;i++){const Y=44+((f+i*7)%26);x.fillStyle=i<=t?TPAL.bad:TPAL.dim;x.fillRect(30+i*28,Y,3,3)}
-  tTxt(x,"Ca serico",6,74,TPAL.txt,6);barra(x,56,74,96,3-t*0.6,3,t>=2?TPAL.bad:TPAL.ok);
-  tTxt(x,t>=2?"hipocalcemia: mas riesgo en G4-G5D":"repone Ca y vit D antes y vigila 7-14 dias",6,86,t>=2?TPAL.bad:TPAL.ok,5)}},
+  pTxt(x,"Ca serico",6,74,TPAL.txt,6);barra(x,56,74,96,3-t*0.6,3,t>=2?TPAL.bad:TPAL.ok);
+  pTxt(x,t>=2?"hipocalcemia: más riesgo en G4-G5D":"repone Ca y vit D; vigila 7–14 días",6,86,t>=2?TPAL.bad:TPAL.ok,5)}},
 
 {titulo:"Fármacos: presentaciones en México",
  intro:'Lo que de verdad vas a encontrar en la unidad y en la receta.',
@@ -549,8 +548,8 @@ const TABLAS=[
  dib:(x,f,sel)=>{ttl(x,"LA RECETA");
   const fil=[["AEE","Hb baja"],["Hierro","TSAT baja"],["Quelante","P alto"],["Vit D / cinacalcet","PTH alta"],["Bicarbonato","HCO3 bajo"]];
   fil.forEach((r,i)=>{const Y=15+i*15,on=(f/15|0)%5===i;
-   pill(x,4,Y,10,9,on?TPAL.amar:"#8a8f9a","");tTxt(x,r[0],18,Y+1,on?TPAL.amar:TPAL.txt,6);
-   tTxt(x,"← "+r[1],90,Y+1,TPAL.dim,5)})}}
+   pill(x,4,Y,10,9,on?TPAL.amar:"#8a8f9a","");pTxt(x,r[0],18,Y+1,on?TPAL.amar:TPAL.txt,6);
+   pTxt(x,"← "+r[1],90,Y+1,TPAL.dim,5)})}}
 ];
 CR.TABLAS=TABLAS;
 
@@ -585,14 +584,14 @@ const CALCS=[
  pantalla:(x,v,R)=>{x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
   ttl(x,"DOSIS Y META");
   const ui=v.ag==="epo"?(+v.dosis||0):v.ag==="darbe"?(+v.dosis||0)*200:(+v.dosis||0)*50,p=cl(+v.peso||70,20,250);
-  tTxt(x,"UI/kg/sem",4,16,TPAL.dim,5);barra(x,4,24,150,ui/p,400,ui/p>300?TPAL.bad:ui/p>150?TPAL.warn:TPAL.ok);
-  tTxt(x,String(r0(ui/p)),4,32,TPAL.txt,7);
-  const hb=+v.hb;tTxt(x,"Hb",4,46,TPAL.dim,5);
-  tBox(x,4,54,150,12,"#102030","#23405c");
+  pTxt(x,"UI/kg/sem",4,16,TPAL.dim,5);barra(x,4,24,150,ui/p,400,ui/p>300?TPAL.bad:ui/p>150?TPAL.warn:TPAL.ok);
+  pTxt(x,String(r0(ui/p)),4,32,TPAL.txt,7);
+  const hb=+v.hb;pTxt(x,"Hb",4,46,TPAL.dim,5);
+  pB(x,4,54,150,12,"#102030","#23405c");
   const px=h=>4+Math.round(cl((h-6)/10,0,1)*150);
-  tBox(x,px(10),55,px(11.5)-px(10),10,"#1d6b47");
-  if(N(hb)){const X=px(hb);x.fillStyle=hb>11.5?TPAL.bad:hb<10?TPAL.warn:TPAL.ok;x.fillRect(X-1,51,3,18);tTxt(x,r1(hb)+"",X-6,70,TPAL.txt,6)}
-  tTxt(x,"10 - 11.5 g/dL",4,82,TPAL.ok,6);x.setTransform(1,0,0,1,0,0)}},
+  pB(x,px(10),55,px(11.5)-px(10),10,"#1d6b47");
+  if(N(hb)){const X=px(hb);x.fillStyle=hb>11.5?TPAL.bad:hb<10?TPAL.warn:TPAL.ok;x.fillRect(X-1,51,3,18);pTxt(x,r1(hb)+"",X-6,70,TPAL.txt,6)}
+  pTxt(x,"10 - 11.5 g/dL",4,82,TPAL.ok,6);x.setTransform(1,0,0,1,0,0)}},
 
 {id:"cr_fe",titulo:"Hierro: déficit (Ganzoni) y esquemas",
  intro:'Cuánto hierro falta y en cuántas dosis se repone.',
@@ -623,14 +622,14 @@ const CALCS=[
  pantalla:(x,v,R)=>{x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
   ttl(x,"FERRITINA Y TSAT");
   const fer=cl(+v.fer||0,0,1200),ts=cl(+v.tsat||0,0,60);
-  tTxt(x,"Ferritina",4,16,TPAL.dim,5);barra(x,4,24,150,fer,1200,fer>700?TPAL.warn:fer<100?TPAL.bad:TPAL.ok);
-  tTxt(x,r0(fer)+" ng/mL",4,32,TPAL.txt,6);
-  tTxt(x,"TSAT",4,44,TPAL.dim,5);barra(x,4,52,150,ts,60,ts>=40?TPAL.warn:ts<20?TPAL.bad:TPAL.ok);
-  tTxt(x,r0(ts)+" %",4,60,TPAL.txt,6);
+  pTxt(x,"Ferritina",4,16,TPAL.dim,5);barra(x,4,24,150,fer,1200,fer>700?TPAL.warn:fer<100?TPAL.bad:TPAL.ok);
+  pTxt(x,r0(fer)+" ng/mL",4,32,TPAL.txt,6);
+  pTxt(x,"TSAT",4,44,TPAL.dim,5);barra(x,4,52,150,ts,60,ts>=40?TPAL.warn:ts<20?TPAL.bad:TPAL.ok);
+  pTxt(x,r0(ts)+" %",4,60,TPAL.txt,6);
   x.fillStyle="#2b5a7a";[700,500].forEach(q=>x.fillRect(4+Math.round(148*q/1200),24,1,6));
   x.fillStyle="#2b5a7a";[20,40].forEach(q=>x.fillRect(4+Math.round(148*q/60),52,1,6));
   const txt=(fer>700||ts>=40)?"techo: suspende hierro":(fer>500&&ts<20)?"bloqueo por inflamacion":"ventana para reponer";
-  tTxt(x,txt,4,74,(fer>700||ts>=40)?TPAL.warn:(fer>500&&ts<20)?TPAL.bad:TPAL.ok,6);
+  pTxt(x,txt,4,74,(fer>700||ts>=40)?TPAL.warn:(fer>500&&ts<20)?TPAL.bad:TPAL.ok,6);
   for(let i=0;i<6;i++){const on=((i*7+Math.floor(Date.now()/160))%12)<6;x.fillStyle=on?"#c88a3a":"#6a4a20";x.fillRect(4+i*10,84,6,6)}
   x.setTransform(1,0,0,1,0,0)}},
 
@@ -654,13 +653,13 @@ const CALCS=[
   ttl(x,"CALCIO TOTAL vs CORREGIDO");
   const ca=+v.ca||0,alb=+v.alb||4,cc=ca+0.8*(4-alb);
   const px=c=>8+Math.round(cl((c-6)/6,0,1)*144);
-  tBox(x,8,34,144,12,"#102030","#23405c");tBox(x,px(8.5),35,px(10.2)-px(8.5),10,"#1d6b47");
-  x.fillStyle=TPAL.dim;x.fillRect(px(ca)-1,30,3,20);tTxt(x,"total "+r1(ca),px(ca)-14,22,TPAL.dim,5);
+  pB(x,8,34,144,12,"#102030","#23405c");pB(x,px(8.5),35,px(10.2)-px(8.5),10,"#1d6b47");
+  x.fillStyle=TPAL.dim;x.fillRect(px(ca)-1,30,3,20);pTxt(x,"total "+r1(ca),px(ca)-14,22,TPAL.dim,5);
   x.fillStyle=cc>10.2?TPAL.bad:cc<8.5?TPAL.warn:TPAL.ok;x.fillRect(px(cc)-1,30,3,20);
-  tTxt(x,"corr "+r1(cc),px(cc)-14,52,cc>10.2?TPAL.bad:cc<8.5?TPAL.warn:TPAL.ok,6);
-  tTxt(x,"albumina "+r1(alb)+" g/dL",8,66,TPAL.txt,6);
+  pTxt(x,"corr "+r1(cc),px(cc)-14,52,cc>10.2?TPAL.bad:cc<8.5?TPAL.warn:TPAL.ok,6);
+  pTxt(x,"albumina "+r1(alb)+" g/dL",8,66,TPAL.txt,6);
   barra(x,8,74,144,alb,5,alb<3.5?TPAL.bad:TPAL.ok);
-  tTxt(x,alb<3.5?"corrige y mide Ca ionizado":"correccion confiable",8,84,alb<3.5?TPAL.warn:TPAL.ok,6);
+  pTxt(x,alb<3.5?"corrige y mide Ca ionizado":"correccion confiable",8,84,alb<3.5?TPAL.warn:TPAL.ok,6);
   x.setTransform(1,0,0,1,0,0)}},
 
 {id:"cr_pth",titulo:"PTH: múltiplos del límite del ensayo",
@@ -685,13 +684,13 @@ const CALCS=[
   ttl(x,"PTH EN MULTIPLOS");
   const L=cl(+v.lim||65,10,200),p=+v.pth||0,mx=12*L;
   const px=q=>8+Math.round(cl(q/mx,0,1)*144);
-  tBox(x,8,38,144,12,"#102030","#23405c");tBox(x,px(2*L),39,px(9*L)-px(2*L),10,"#1d6b47");
-  tTxt(x,"2x",px(2*L)-3,52,TPAL.ok,5);tTxt(x,"9x",px(9*L)-3,52,TPAL.ok,5);
+  pB(x,8,38,144,12,"#102030","#23405c");pB(x,px(2*L),39,px(9*L)-px(2*L),10,"#1d6b47");
+  pTxt(x,"2x",px(2*L)-3,52,TPAL.ok,5);pTxt(x,"9x",px(9*L)-3,52,TPAL.ok,5);
   const c=p<2*L?TPAL.warn:p>9*L?TPAL.bad:TPAL.ok;
-  x.fillStyle=c;x.fillRect(px(p)-1,34,3,20);tTxt(x,r0(p),px(p)-8,26,c,6);
-  tTxt(x,"limite del ensayo "+r0(L),8,64,TPAL.dim,5);
-  hueso(x,16,80,44,p>9*L?"#c89a6a":"#e8e0c8");tTxt(x,"alto recambio",14,90,p>9*L?TPAL.bad:TPAL.dim,5);
-  hueso(x,100,80,44,p<2*L?"#bdb8a0":"#e8e0c8");tTxt(x,"adinamico",104,90,p<2*L?TPAL.warn:TPAL.dim,5);
+  x.fillStyle=c;x.fillRect(px(p)-1,34,3,20);pTxt(x,r0(p),px(p)-8,26,c,6);
+  pTxt(x,"limite del ensayo "+r0(L),8,64,TPAL.dim,5);
+  hueso(x,16,80,44,p>9*L?"#c89a6a":"#e8e0c8");pTxt(x,"alto recambio",14,90,p>9*L?TPAL.bad:TPAL.dim,5);
+  hueso(x,100,80,44,p<2*L?"#bdb8a0":"#e8e0c8");pTxt(x,"adinamico",104,90,p<2*L?TPAL.warn:TPAL.dim,5);
   x.setTransform(1,0,0,1,0,0)}},
 
 {id:"cr_nut",titulo:"Proteína y energía por peso",
@@ -729,11 +728,11 @@ const CALCS=[
   const pid=(v.sexo==="m"?45.5:50)+2.3*Math.max(0,t/2.54-60),pu=(imc>30||imc<18.5)?pid+0.25*(p-pid):p;
   const R2={nd:0.6,ceto:0.43,dm:0.8,hd:1.2,dp:1.2,agudo:1.3}[v.esc]||1.2;
   const g=R2*pu,kc=cl(+v.kcal||30,15,45)*pu;
-  tBox(x,8,20,66,40,"#1b3550","#23405c");tTxt(x,"PROTEINA",12,22,TPAL.amar,5);tTxt(x,r0(g)+" g",12,34,TPAL.txt,11);
-  tBox(x,86,20,66,40,"#1b3550","#23405c");tTxt(x,"ENERGIA",90,22,TPAL.amar,5);tTxt(x,r0(kc),90,34,TPAL.txt,11);tTxt(x,"kcal",126,42,TPAL.dim,5);
-  tTxt(x,"peso usado "+r1(pu)+" kg  IMC "+r1(imc),8,64,TPAL.dim,5);
+  pB(x,8,20,66,40,"#1b3550","#23405c");pTxt(x,"PROTEINA",12,22,TPAL.amar,5);pTxt(x,r0(g)+" g",12,34,TPAL.txt,11);
+  pB(x,86,20,66,40,"#1b3550","#23405c");pTxt(x,"ENERGIA",90,22,TPAL.amar,5);pTxt(x,r0(kc),90,34,TPAL.txt,11);pTxt(x,"kcal",126,42,TPAL.dim,5);
+  pTxt(x,"peso usado "+r1(pu)+" kg  IMC "+r1(imc),8,64,TPAL.dim,5);
   for(let i=0;i<8;i++){const on=((Date.now()/200|0)+i)%8<4;x.fillStyle=on?"#e8c15a":"#8a7a3a";x.fillRect(8+i*18,76,12,10)}
-  tTxt(x,"mitad de alto valor biologico",8,88,TPAL.ok,5);
+  pTxt(x,"mitad de alto valor biologico",8,88,TPAL.ok,5);
   x.setTransform(1,0,0,1,0,0)}},
 
 {id:"cr_npcr",titulo:"nPCR (aparición de nitrógeno ureico)",
@@ -766,14 +765,14 @@ const CALCS=[
   ttl(x,"LO QUE ENTRA Y LO QUE SALE");
   const n=(R&&R[0]&&typeof R[0].val==="number")?+R[0].val:0;
   const meta=v.modo==="hd"?1.1:0.6;
-  tTxt(x,"nPCR",4,16,TPAL.dim,5);barra(x,4,24,150,n,2,n<meta*0.8?TPAL.bad:n>meta*1.3?TPAL.warn:TPAL.ok);
-  tTxt(x,r2(n)+" g/kg/dia",4,32,TPAL.txt,7);
+  pTxt(x,"nPCR",4,16,TPAL.dim,5);barra(x,4,24,150,n,2,n<meta*0.8?TPAL.bad:n>meta*1.3?TPAL.warn:TPAL.ok);
+  pTxt(x,r2(n)+" g/kg/dia",4,32,TPAL.txt,7);
   x.fillStyle=TPAL.ok;x.fillRect(4+Math.round(148*meta/2),24,1,6);
-  tTxt(x,"meta "+meta,4+Math.round(148*meta/2)-8,42,TPAL.ok,5);
+  pTxt(x,"meta "+meta,4+Math.round(148*meta/2)-8,42,TPAL.ok,5);
   for(let i=0;i<5;i++){const on=((Date.now()/180|0)+i)%5<3;pill(x,8+i*30,56,20,10,on?"#e8c15a":"#6a5a2a","")}
-  tTxt(x,"comida",8,68,TPAL.dim,5);
+  pTxt(x,"comida",8,68,TPAL.dim,5);
   for(let i=0;i<5;i++){const on=((Date.now()/180|0)+i)%5<3;x.fillStyle=on?"#7fdcff":"#2b5a7a";x.fillRect(8+i*30,80,20,6)}
-  tTxt(x,"urea que aparece",8,88,TPAL.dim,5);
+  pTxt(x,"urea que aparece",8,88,TPAL.dim,5);
   x.setTransform(1,0,0,1,0,0)}},
 
 {id:"cr_mis",titulo:"MIS: desnutrición e inflamación",
@@ -804,13 +803,13 @@ const CALCS=[
  pantalla:(x,v,R)=>{x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
   ttl(x,"MIS");
   let s=0;for(let i=1;i<=10;i++)s+=cl(+v["a"+i]||0,0,3);
-  tBox(x,8,20,144,14,"#102030","#23405c");
-  tBox(x,9,21,Math.round(142*cl(s/30,0,1)),12,s>=8?TPAL.bad:s>=5?TPAL.warn:TPAL.ok);
-  tTxt(x,s+" / 30",68,38,TPAL.txt,9);
+  pB(x,8,20,144,14,"#102030","#23405c");
+  pB(x,9,21,Math.round(142*cl(s/30,0,1)),12,s>=8?TPAL.bad:s>=5?TPAL.warn:TPAL.ok);
+  pTxt(x,s+" / 30",68,38,TPAL.txt,9);
   for(let i=1;i<=10;i++){const q=cl(+v["a"+i]||0,0,3),X=6+(i-1)*15;
    for(let j=0;j<3;j++){x.fillStyle=j<q?(q>=2?TPAL.bad:TPAL.warn):"#2b5a7a";x.fillRect(X,62-j*5,10,4)}
-   tTxt(x,String(i),X+2,66,TPAL.dim,5)}
-  tTxt(x,s>=8?"desgaste proteico energetico":s>=5?"en riesgo":"sin datos de desgaste",8,80,s>=8?TPAL.bad:s>=5?TPAL.warn:TPAL.ok,6);
+   pTxt(x,String(i),X+2,66,TPAL.dim,5)}
+  pTxt(x,s>=8?"desgaste proteico energetico":s>=5?"en riesgo":"sin datos de desgaste",8,80,s>=8?TPAL.bad:s>=5?TPAL.warn:TPAL.ok,6);
   x.setTransform(1,0,0,1,0,0)}}
 ];
 CR.CALCS=CALCS;
@@ -828,22 +827,22 @@ const MONC={hb:["Hb",s=>r1(s.hb),s=>lvR(s.hb,8,10,11.5,13)],fer:["Ferritina",s=>
  imc:["IMC",s=>r1(s.imc),s=>lvR(s.imc,16,20,30,35)],npcr:["nPCR",s=>r2(s.npcr),s=>lvR(s.npcr,0.6,1,1.4,1.8)],
  est:["Estado",s=>s.est,s=>s.lv||""]};
 function persona(x,X,Y,c,mal){
- tBox(x,X+3,Y,10,9,"#e8c0a0",TPAL.ink);x.fillStyle=TPAL.ink;x.fillRect(X+5,Y+3,2,2);x.fillRect(X+10,Y+3,2,2);
+ pB(x,X+3,Y,10,9,"#e8c0a0",TPAL.ink);x.fillStyle=TPAL.ink;x.fillRect(X+5,Y+3,2,2);x.fillRect(X+10,Y+3,2,2);
  x.fillStyle=mal?TPAL.bad:TPAL.ink;x.fillRect(X+6,Y+6,5,1);
- tBox(x,X,Y+9,16,18,c||"#4f9de8",TPAL.ink);tBox(x,X+2,Y+27,4,7,"#2a3142",TPAL.ink);tBox(x,X+10,Y+27,4,7,"#2a3142",TPAL.ink)}
+ pB(x,X,Y+9,16,18,c||"#4f9de8",TPAL.ink);pB(x,X+2,Y+27,4,7,"#2a3142",TPAL.ink);pB(x,X+10,Y+27,4,7,"#2a3142",TPAL.ink)}
 function fichaCv(x,s,claves,extra){
  x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
- tBox(x,0,0,160,11,"#101a2b");tTxt(x,"FICHA DEL PACIENTE",3,2,TPAL.amar,7);
+ pB(x,0,0,160,11,"#101a2b");pTxt(x,"FICHA DEL PACIENTE",3,2,TPAL.amar,7);
  persona(x,8,24,s.col||"#4f9de8",(s.lv||"")==="bad");
- {const e=String(s.est||""),c=s.lv==="bad"?TPAL.bad:s.lv==="warn"?TPAL.warn:TPAL.ok,w=e.split(" ");let l1="",l2="";
-  w.forEach(p=>{if((l1+" "+p).trim().length<=11&&!l2)l1=(l1+" "+p).trim();else l2=(l2+" "+p).trim()});
-  tTxt(x,l1,3,66,c,5);tTxt(x,l2.slice(0,11),3,73,c,5)}
- tBox(x,40,14,116,78,TPAL.scr,"#23405c");
+ {const e=String(s.est||""),c=s.lv==="bad"?TPAL.bad:s.lv==="warn"?TPAL.warn:TPAL.ok,L=[""];
+  e.split(" ").forEach(p=>{const k=(L[L.length-1]+" "+p).trim();if(pW(x,k,5)<=42||!L[L.length-1])L[L.length-1]=k;else L.push(p)});
+  L.slice(0,3).forEach((l,i)=>pTxt(x,l,3,64+i*8,c,5,{max:42}))}
+ pPanel(x,46,14,112,80,TPAL.scr);
  claves.slice(0,5).forEach((k,i)=>{const M=MONC[k];if(!M)return;const Y=18+i*15;
-  tTxt(x,M[0],44,Y,TPAL.dim,5);const nv=M[2](s),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:nv==="bad"?TPAL.bad:TPAL.txt;
-  tTxt(x,String(M[1](s)),44,Y+6,c,7);
+  pTxt(x,M[0],50,Y,TPAL.dim,5,{max:54});const nv=M[2](s),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:nv==="bad"?TPAL.bad:TPAL.txt;
+  {const vv=M[1](s);pTxt(x,vv==null||vv===""?"—":String(vv),50,Y+6,c,7,{max:52})}
   const mx={hb:16,fer:1200,tsat:60,pth:1600,ca:14,p:9,fa:300,alb:5,k:8,bic:32,vd:60,crea:12,tfg:60,imc:40,npcr:2}[k]||100;
-  barra(x,100,Y+2,52,+String(M[1](s)).replace(/[^\d.\-]/g,"")||0,mx,c)});
+  barra(x,106,Y+2,48,+String(M[1](s)).replace(/[^\d.\-]/g,"")||0,mx,c)});
  if(extra)extra(x,s);
  x.setTransform(1,0,0,1,0,0)}
 function caso(id,titulo,intro,st,claves,nodos,fin,ref,extra){
@@ -1074,180 +1073,140 @@ caso("mezcla","Consulta de ERC-EMO y anemia a la vez",
 CR.CASOS=CASOS;
 
 /* ---------- Láminas animadas ---------- */
-const rinon=(x,X,Y,c)=>{tBox(x,X,Y,14,20,c||"#8a3a3a",TPAL.ink);tBox(x,X+10,Y+7,6,6,c||"#8a3a3a",TPAL.ink);x.fillStyle="#4a1a1a";x.fillRect(X+3,Y+8,4,4)};
-const medula=(x,X,Y)=>{tBox(x,X,Y,34,22,"#e8e0c8",TPAL.ink);for(let i=0;i<6;i++){x.fillStyle="#c05050";x.fillRect(X+3+(i%3)*11,Y+4+(i/3|0)*9,5,5)}};
-const LAMINAS=[
-{t:"Eritropoyesis: EPO y HIF",pasos:[
+const rinon=(x,X,Y,c)=>pRinon(x,X+8,Y+10,.8,c||"#b8505a");
+const medula=(x,X,Y)=>{pB(x,X,Y,34,22,"#e8e0c8",TPAL.ink);for(let i=0;i<6;i++){x.fillStyle="#c05050";x.fillRect(X+3+(i%3)*11,Y+4+(i/3|0)*9,5,5)}};
+const TXC2="#a8c4dc";
+/* médula ósea en corte: trabéculas y eritroblastos; n = cuántos están activos */
+function medulaP(x,X,Y,n){pPanel(x,X,Y,40,30,"#e8dcc0");pR(x,X+3,Y+3,34,24,"#c86a6a");for(let i=0;i<5;i++)pR(x,X+3+i*8,Y+3,2,24,"#e8dcc0");for(let i=0;i<6;i++){const ax=X+8+(i%3)*12,ay=Y+9+Math.floor(i/3)*12;if(i<n)pAct(x,"eblasto","",ax,ay);else pC(x,ax,ay,2,"#8a5a5a")}}
+/* PHD: enzima con O2 (tijera) */
+function phd(x,X,Y,on){pC(x,X,Y,7,PXO);pC(x,X,Y,6,on?"#3cbf5a":"#4a5a4a");pR(x,X-1,Y-6,3,7,on?"#1c1f2b":"#2a3a2a");pTxt(x,"PHD",X,Y+8,on?TPAL.ok:TPAL.dim,5,{al:"c"})}
+/* núcleo celular grande con el gen */
+function nucleoP(x,X,Y,W,H,on){pO(x,X+W/2,Y+H/2,W/2+1,H/2+1,PXO);pO(x,X+W/2,Y+H/2,W/2,H/2,"#6a4a9a");pO(x,X+W/2-2,Y+H/2-2,W/2-4,H/2-4,"#7a5aaa");pAct(x,"gen",on?"on":"",X+W/2,Y+H/2)}
+const LAM_EPO={t:"Eritropoyesis: EPO y HIF",pasos:[
  {t:"El riñón mide el oxígeno con los fibroblastos del intersticio peritubular. Si baja, producen eritropoyetina y la médula fabrica eritrocitos.",
-  dib:(x,f)=>{ttl(x,"EL SENSOR DE OXIGENO");rinon(x,14,40,"#8a3a3a");medula(x,110,40);
-   tTxt(x,"rinon",14,64,TPAL.dim,5);tTxt(x,"medula",110,64,TPAL.dim,5);
-   for(let i=0;i<4;i++){const X=34+((f*2+i*22)%70);tTxt(x,"EPO",X,44,TPAL.ok,6)}
-   for(let i=0;i<4;i++)glob(x,118+i*8,34,TPAL.rojo);
-   tTxt(x,"fibroblastos peritubulares",14,78,TPAL.txt,5)}},
+  dib:(x,f)=>{pFondo(x);ttl(x,"EL SENSOR DE OXÍGENO");pRinon(x,22,46,1.1);pAro(x,22,46,8,"#ffea33");
+   pPanel(x,40,14,40,30,"#f4dcd4");pVasoH(x,42,16,36,10,f);pCelula(x,60,36,6,"#e8b8a0");pTxt(x,"fibroblasto",60,46,TPAL.txt,5,{al:"c"});pL(x,30,40,40,30,"#ffea33");
+   for(let i=0;i<3;i++){const p=((f*2+i*20)%60)/60;pAct(x,"epo","",44+p*62,60+Math.sin(p*6)*3)}pTxt(x,"EPO",74,66,TPAL.ok,8,{al:"c"});
+   medulaP(x,114,40,6);pTxt(x,"médula",134,72,TPAL.txt,5,{al:"c"});for(let i=0;i<3;i++){const p=((f+i*10)%30)/30;pAct(x,"eri","",120+p*30,26)}pTxt(x,"O2 ↓",22,70,TPAL.amar,8,{al:"c"});pRot(x,"O2 baja → EPO → eritrocitos")}},
  {t:"En la ERC esas células se vuelven miofibroblastos y dejan de producir eritropoyetina. Por eso la anemia aparece desde el estadio 3 y empeora al avanzar.",
-  dib:(x,f)=>{ttl(x,"ERC: SE APAGA LA FABRICA");rinon(x,14,40,"#5a4a4a");medula(x,110,40);
-   tTxt(x,"fibrosis",14,64,TPAL.bad,5);
-   if((f/10|0)%2)tTxt(x,"X",40,44,TPAL.bad,9);
-   tTxt(x,"poca EPO",46,44,TPAL.dim,6);
-   for(let i=0;i<4;i++)glob(x,118+i*8,34,i<2?TPAL.rojo:"#6a3030");
-   tTxt(x,"tambien: vida media corta del eritrocito",4,78,TPAL.txt,5);
-   tTxt(x,"e inhibidores uremicos de la medula",4,86,TPAL.txt,5)}},
+  dib:(x,f)=>{pFondo(x);ttl(x,"ERC: SE APAGA LA FÁBRICA");pRinon(x,22,46,1.1,"#7a6a6a");for(let i=0;i<3;i++)pAct(x,"fibro","",22,38+i*8);
+   pAct(x,"epo","",70,56);pTxt(x,"poca EPO",70,66,TPAL.dim,5,{al:"c"});pL(x,60,48,80,62,TPAL.bad);
+   medulaP(x,114,40,2);pTxt(x,"médula",134,72,TPAL.txt,5,{al:"c"});pAct(x,"eri","",134,26);
+   pChip(x,"miofibroblastos",46,16,64,true,TPAL.warn);pChip(x,"eritrocito vive menos",4,74,90,((f>>4)%2)===0,TPAL.bad);pRot(x,"anemia desde G3")}},
  {t:"Con oxígeno normal, las prolil-hidroxilasas marcan al HIF-α para destruirlo. En hipoxia dejan de hacerlo: el HIF entra al núcleo y enciende el gen de la EPO.",
-  dib:(x,f)=>{ttl(x,"LA VIA DEL HIF");const ox=(f/18|0)%2===0;
-   tTxt(x,ox?"O2 NORMAL":"HIPOXIA",6,14,ox?TPAL.txt:TPAL.amar,7);
-   tBox(x,6,24,66,44,"#1b3550","#23405c");tTxt(x,"PHD",12,30,ox?TPAL.ok:"#5a4a4a",7);
-   if(!ox)tTxt(x,"X",32,28,TPAL.bad,8);
-   tTxt(x,"HIF-a",12,44,ox?TPAL.dim:TPAL.amar,7);
-   tTxt(x,ox?"se destruye":"se acumula",12,56,ox?TPAL.dim:TPAL.amar,5);
-   tBox(x,86,24,68,44,"#102030","#23405c");tTxt(x,"nucleo",90,28,TPAL.dim,5);
-   tTxt(x,"gen EPO",96,44,ox?TPAL.dim:TPAL.ok,7);
-   if(!ox)for(let i=0;i<4;i++)x.fillRect(74+i*3,46,2,2);
-   tTxt(x,"los HIF-PHI imitan la hipoxia",6,78,TPAL.ok,6)}},
+  dib:(x,f)=>{pFondo(x);ttl(x,"LA VÍA DEL HIF");pR(x,79,11,2,75,"#2a3a5a");
+   pTxt(x,"O2 normal",40,13,TPAL.txt,8,{al:"c"});phd(x,18,34,true);pAct(x,"ion","",18,24);pAct(x,"hif","",40,34,2);pA(x,26,34,32,34,TPAL.ok);
+   pPanel(x,54,52,20,18,"#5a5a6a");pR(x,57,49,14,3,"#7a7a8a");for(let i=0;i<3;i++)pR(x,58+i*4,56,2,10,"#3a3a4a");pTxt(x,"proteasoma",40,74,TXC2,5,{al:"c"});
+   const p=(f%30)/30;pAct(x,"hif","",44+p*18,42+p*14);pTxt(x,"HIF-α se destruye",40,81,"#a8c4dc",5,{al:"c"});
+   pTxt(x,"hipoxia",120,13,TPAL.amar,8,{al:"c"});phd(x,96,30,false);pL(x,90,24,102,36,TPAL.bad);for(let i=0;i<3;i++)pAct(x,"hif","",112+i*8,30-((f+i*4)%8>4?1:0));
+   nucleoP(x,98,44,44,28,true);pAct(x,"arnm","",146,50);pAct(x,"epo","",150,64);pTxt(x,"gen EPO",120,74,TPAL.ok,5,{al:"c"});pRot(x,"los HIF-PHI imitan la hipoxia")}},
  {t:"Los HIF-PHI bloquean esa enzima: suben la EPO endógena, bajan la hepcidina y movilizan hierro. Son orales, pero no son de primera línea.",
-  dib:(x,f)=>{ttl(x,"QUE HACE UN HIF-PHI");
-   lista(x,f,[["EPO endogena","sube a niveles casi fisiologicos"],["Hepcidina","baja: sale hierro del macrofago"],["Hierro","mejor absorcion y transporte"],["Riesgos","trombosis, eventos CV, cancer"],["Lugar","hiporrespuesta o intolerancia al AEE"]])}}]},
-
-{t:"Hepcidina y el hierro",pasos:[
+  dib:(x,f)=>{pFondo(x);ttl(x,"QUÉ HACE UN HIF-PHI");phd(x,22,34,false);pAct(x,"hifphi","",22,24,2);pTxt(x,"oral",22,52,TPAL.amar,5,{al:"c"});pFlecha(x,36,34,50,34,TPAL.txt);
+   const R=[["epo","EPO ↑",TPAL.ok],["hepc","hepcidina ↓",TPAL.ok],["ferro","hierro ↑",TPAL.ok]];R.forEach(([a,t,c],i)=>{const Y=18+i*16,on=((f>>3)%3)===i;pPanel(x,54,Y-6,100,14,on?"#22406a":"#16283f");pAct(x,a,"",64,Y);pTxt(x,t,76,Y-3,c,8)});
+   pChip(x,"trombosis",4,64,46,true,TPAL.bad);pChip(x,"cáncer activo",54,64,58,true,TPAL.bad);pChip(x,"CV",116,64,24,true,TPAL.bad);pRot(x,"no es de primera línea")}}]};
+const LAM_FE={t:"Hepcidina y el hierro",pasos:[
  {t:"La hepcidina es la llave del hierro: la fabrica el hígado y cierra la ferroportina, la única puerta de salida del hierro del enterocito y del macrófago.",
-  dib:(x,f)=>{ttl(x,"LA LLAVE DEL HIERRO");
-   tBox(x,8,22,40,24,"#8a5a3a",TPAL.ink);tTxt(x,"higado",12,30,TPAL.txt,6);
-   for(let i=0;i<3;i++){const X=50+((f*2+i*26)%64);tTxt(x,"hepc",X,26,TPAL.warn,5)}
-   tBox(x,108,22,44,24,"#c98a6a",TPAL.ink);tTxt(x,"enterocito",110,24,TPAL.ink,5);
-   tBox(x,128,46,6,8,TPAL.amar,TPAL.ink);tTxt(x,"ferroportina",96,58,TPAL.dim,5);
-   for(let i=0;i<4;i++){x.fillStyle="#c88a3a";x.fillRect(112+i*9,36,5,5)}
-   tTxt(x,"macrofago y enterocito: misma puerta",6,76,TPAL.txt,5)}},
+  dib:(x,f)=>{pFondo(x);ttl(x,"LA LLAVE DEL HIERRO");pAct(x,"hepato","",22,36,2);pTxt(x,"hígado",22,58,TPAL.txt,5,{al:"c"});
+   for(let i=0;i<3;i++){const p=((f*2+i*20)%60)/60;pAct(x,"hepc","",42+p*60,30)}pTxt(x,"hepcidina",72,20,TPAL.warn,5,{al:"c"});
+   pPanel(x,108,18,40,48,"#e8b896");for(let i=0;i<4;i++)pR(x,111+(i%2)*16,22+Math.floor(i/2)*16,12,12,"#f0c8a8");for(let i=0;i<5;i++)pAct(x,"ion","fe",116+(i*7)%24,28+(i*9)%24);
+   pAct(x,"ferro","",128,68);pTxt(x,"ferroportina",128,78,TPAL.txt,5,{al:"c"});pTxt(x,"enterocito",128,12,TPAL.txt,5,{al:"c"});pRot(x,"hepcidina cierra la puerta")}},
  {t:"Inflamación: la interleucina 6 sube la hepcidina. El hierro queda atrapado en el macrófago. Resultado: ferritina alta con saturación de transferrina baja.",
-  dib:(x,f)=>{ttl(x,"HIERRO SECUESTRADO");
-   tBox(x,10,24,48,34,"#5a3a5a",TPAL.ink);tTxt(x,"macrofago",12,26,TPAL.txt,5);
-   for(let i=0;i<6;i++){x.fillStyle="#c88a3a";x.fillRect(16+(i%3)*13,38+(i/3|0)*10,6,6)}
-   tBox(x,64,40,8,10,TPAL.bad,TPAL.ink);tTxt(x,"X",66,42,TPAL.blanco,6);
-   tTxt(x,"ferritina ALTA",80,30,TPAL.warn,6);tTxt(x,"TSAT BAJA",80,42,TPAL.bad,6);
-   tTxt(x,"IL-6 ↑  hepcidina ↑",80,54,TPAL.dim,5);
-   tTxt(x,"mas hierro IV rinde poco: trata el foco",4,78,TPAL.txt,5)}},
+  dib:(x,f)=>{pFondo(x);ttl(x,"HIERRO SECUESTRADO");pAct(x,"macro","",30,40,2);for(let i=0;i<5;i++)pAct(x,"ion","fe",20+(i*9)%26,34+(i*7)%14);
+   pAct(x,"tnf","",70,22);pTxt(x,"IL-6",80,20,TPAL.bad,8);pAct(x,"hepc","",66,46);pAct(x,"hepc","",74,50);pAct(x,"ferro","",56,46);pL(x,52,40,60,52,TPAL.bad);
+   pDato(x,94,26,62,"ferritina","ALTA",TPAL.warn);pDato(x,94,52,62,"TSAT","BAJA",TPAL.bad);pRot(x,"hay hierro, pero encerrado")}},
  {t:"Por eso en hemodiálisis el hierro oral casi no sirve: la hepcidina alta cierra la puerta del intestino. El IV entra directo al macrófago y a la transferrina.",
-  dib:(x,f)=>{ttl(x,"ORAL vs INTRAVENOSO");
-   const on=(f/20|0)%2===0;
-   tTxt(x,"VO",6,20,on?TPAL.amar:TPAL.dim,7);tBox(x,24,18,60,12,"#c98a6a",TPAL.ink);
-   x.fillStyle=on?"#c88a3a":"#6a4a20";for(let i=0;i<4;i++)x.fillRect(28+i*13,21,6,6);
-   tBox(x,86,18,10,12,TPAL.bad,TPAL.ink);tTxt(x,"3-5 %",100,20,TPAL.bad,6);
-   tTxt(x,"IV",6,46,!on?TPAL.amar:TPAL.dim,7);tBox(x,24,44,100,12,"#1b3550","#23405c");
-   x.fillStyle=!on?"#c88a3a":"#2b5a7a";for(let i=0;i<6;i++)x.fillRect(28+i*16,47,6,6);
-   tTxt(x,"100 %",128,46,TPAL.ok,6);
-   tTxt(x,"en HD: 400 mg/mes proactivo (PIVOTAL)",4,70,TPAL.ok,5);
-   tTxt(x,"techo: ferritina 700 o TSAT 40",4,80,TPAL.warn,5)}},
+  dib:(x,f)=>{pFondo(x);ttl(x,"ORAL vs INTRAVENOSO");const p=(f%40)/40;
+   pTxt(x,"VO",4,16,TPAL.amar,8);pTuboH(x,20,14,90,20,{grosor:6});pAct(x,"ferro","",112,24);pL(x,106,18,118,30,TPAL.bad);for(let i=0;i<4;i++)pAct(x,"ion","fe",24+((p*80+i*20)%80),24);pTxt(x,"3-5 %",140,20,TPAL.bad,8,{al:"c"});
+   pTxt(x,"IV",4,48,TPAL.ok,8);pBolsa(x,22,40,"#c0783a",.8);pPoli(x,[[28,62],[28,66],[96,66]],"#9aa3ad");for(let i=0;i<3;i++)pAct(x,"ion","fe",30+((p*66+i*22)%66),66);pAct(x,"macro","",112,60);pTxt(x,"100 %",140,56,TPAL.ok,8,{al:"c"});
+   pRot(x,"HD: hierro IV proactivo")}},
  {t:"Ferritina y TSAT se leen juntas. Ferritina baja: faltan depósitos. TSAT baja con ferritina alta: hay hierro, pero está encerrado.",
-  dib:(x,f)=>{ttl(x,"COMO SE LEEN JUNTAS");
-   lista(x,f,[["Fer baja + TSAT baja","ferropenia absoluta: repon"],["Fer normal + TSAT baja","funcional: repon con cuidado"],["Fer alta + TSAT baja","inflamacion: trata el foco"],["Fer alta + TSAT alta","sobrecarga: suspende hierro"],["Fer >700 o TSAT >=40","techo de KDIGO 2026"]])}}]},
+  dib:(x,f)=>{pFondo(x);ttl(x,"CÓMO SE LEEN JUNTAS");const G=pGraf(x,2,12,104,74,{ylab:"TSAT",xlab:"ferritina",izq:6,abajo:8});
+   const Q=[[0,0,"absoluta",TPAL.bad],[1,0,"inflamación",TPAL.warn],[0,1,"normal",TPAL.ok],[1,1,"sobrecarga",TPAL.morado]];const mx=(G.L+G.R)/2,my=(G.T+G.B)/2;
+   pDash(x,mx,G.T,mx,G.B,"#5a7a98");pDash(x,G.L,my,G.R,my,"#5a7a98");const k=(f>>4)%4;
+   Q.forEach(([a,b,t,c],i)=>{const X=a?mx+(G.R-mx)/2:G.L+(mx-G.L)/2,Y=b?G.T+(my-G.T)/2:my+(G.B-my)/2;pTxt(x,t,X,Y-6,i===k?c:TPAL.dim,5,{al:"c"});if(i===k)pBola(x,X,Y+4,3,c)});
+   const L=[["Fer↓ TSAT↓","repón"],["Fer↑ TSAT↓","trata el foco"],["Fer↑ TSAT↑","suspende"],["techo","700 / 40 %"]];L.forEach(([a,b],i)=>{pTxt(x,a,110,14+i*18,TPAL.txt,5);pTxt(x,b,110,22+i*18,i===3?TPAL.warn:TPAL.ok,5)});pRot(x,"siempre las dos juntas")}}]};
+const LAM_MO1=[
+ {t:"El primer cambio de la ERC no es el fósforo: es el Klotho que baja y el FGF23 que sube, años antes de que el fósforo salga del rango.",
+  dib:(x,f)=>{pFondo(x);ttl(x,"QUIÉN SE MUEVE PRIMERO");const G=pGraf(x,2,12,156,74,{xlab:"G1 → G5",izq:6,abajo:8});
+   const S=[["Klotho",t=>1-t*.8,"#5ac46a",.2],["FGF23",t=>.1+Math.max(0,t-.15)*1.05,"#c070e0",.3],["PTH",t=>.1+Math.max(0,t-.45)*1.4,TPAL.warn,.6],["fósforo",t=>.1+Math.max(0,t-.7)*2.4,TPAL.bad,.85]];
+   const ph=((f%60)/60);S.forEach(([n,fn,c,lx])=>{const P=[];for(let i=0;i<=40;i++)P.push([G.X(i/40),G.Y(tCl(fn(i/40),0,1))]);pPoli(x,P,PXO,3);pPoli(x,P,c,1);const e=P[Math.round(ph*40)];pBola(x,e[0],e[1],2,c);
+    pEti(x,n,G.X(lx),G.Y(tCl(fn(lx),0,1))-12,c,"#1c2a44",{al:"c"})});pRot(x,"Klotho y FGF23, años antes")}},
+ {t:"El FGF23 viene del osteocito. Necesita Klotho como correceptor en el riñón. Allí hace dos cosas: echa fósforo por la orina y apaga la 1-alfa-hidroxilasa.",
+  dib:(x,f)=>{pFondo(x);ttl(x,"QUÉ HACE EL FGF23");pAct(x,"osteo","",20,32,2);pTxt(x,"osteocito",20,48,TPAL.txt,5,{al:"c"});
+   for(let i=0;i<3;i++){const p=((f*2+i*20)%60)/60;pAct(x,"fgf23","",40+p*44,30)}pRinon(x,104,36,.9);pAct(x,"klotho","",120,30);pTxt(x,"+Klotho",134,18,TPAL.ok,5,{al:"c"});
+   pOrina(x,140,56,"#f2d24a",.6);for(let i=0;i<2;i++)pAct(x,"ion","p",146,60+i*8);pTxt(x,"1) fosfaturia",4,60,TPAL.txt,8);pAct(x,"calcitriol","",88,72);pL(x,80,66,96,78,TPAL.bad);pTxt(x,"2) calcitriol ↓",4,72,TPAL.txt,8);pRot(x,"sin Klotho no funciona")}},
+ {t:"Menos calcitriol significa menos calcio absorbido y menos freno sobre la paratiroides. La PTH sube: es hiperparatiroidismo secundario.",
+  dib:(x,f)=>{pFondo(x);ttl(x,"EL CÍRCULO");const N=[["fgf23","FGF23 ↑"],["calcitriol","calcitriol ↓"],["ion","Ca ↓","ca"],["pth","PTH ↑"],["ion","P ↑","p"],["osteo","hueso"]];
+   const cx0=80,cy0=48,k=(f>>3)%6;N.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/3,X=cx0+Math.cos(a)*56,Y=cy0+Math.sin(a)*26,b=-Math.PI/2+(i+1)*Math.PI/3;
+    pA(x,cx0+Math.cos(a+.35)*46,cy0+Math.sin(a+.35)*22,cx0+Math.cos(b-.35)*46,cy0+Math.sin(b-.35)*22,"#5a7a98");
+    pPanel(x,X-24,Y-8,48,16,i===k?"#22406a":"#16283f");pAct(x,n[0],n[2]||"",X-16,Y);pTxt(x,n[1],X-8,Y-4,i===k?TPAL.amar:TPAL.txt,5)});pRot(x,"córtalo en varios puntos")}}];
+const LAMINAS=[
+LAM_EPO,
+
+LAM_FE,
 
 {t:"FGF23, Klotho, PTH y vitamina D",pasos:[
- {t:"El primer cambio de la ERC no es el fósforo: es el Klotho que baja y el FGF23 que sube, años antes de que el fósforo salga del rango.",
-  dib:(x,f)=>{ttl(x,"QUIEN SE MUEVE PRIMERO");
-   const fil=[["Klotho","baja desde G2"],["FGF23","sube desde G2-G3"],["PTH","sube en G3-G4"],["Fosforo","sube en G4-G5"]];
-   fil.forEach((r,i)=>{const Y=16+i*18,on=(f/16|0)%4===i;
-    tTxt(x,r[0],4,Y,on?TPAL.amar:TPAL.txt,6);tTxt(x,r[1],56,Y,TPAL.dim,5);
-    barra(x,56,Y+8,96,i+1,4,on?TPAL.warn:"#2b5a7a")})}},
- {t:"El FGF23 viene del osteocito. Necesita Klotho como correceptor en el riñón. Allí hace dos cosas: echa fósforo por la orina y apaga la 1-alfa-hidroxilasa.",
-  dib:(x,f)=>{ttl(x,"QUE HACE EL FGF23");
-   hueso(x,12,26,36,"#e8e0c8");tTxt(x,"osteocito",10,36,TPAL.dim,5);
-   for(let i=0;i<3;i++){const X=52+((f*2+i*24)%50);tTxt(x,"FGF23",X,26,TPAL.morado,5)}
-   rinon(x,110,24,"#8a3a3a");tTxt(x,"+Klotho",108,46,TPAL.ok,5);
-   tTxt(x,"1) fosfaturia",56,52,TPAL.txt,6);
-   tTxt(x,"2) menos calcitriol",56,62,TPAL.txt,6);
-   tTxt(x,"sin Klotho el FGF23 ya no funciona ahi",4,78,TPAL.warn,5)}},
- {t:"Menos calcitriol significa menos calcio absorbido y menos freno sobre la paratiroides. La PTH sube: es hiperparatiroidismo secundario.",
-  dib:(x,f)=>{ttl(x,"EL CIRCULO");
-   const et=[["FGF23 ↑",6,20],["calcitriol ↓",58,20],["Ca ↓",116,20],["PTH ↑",116,46],["P ↑",58,46],["hueso",6,46]];
-   et.forEach((e,i)=>{const on=(f/8|0)%6===i;tBox(x,e[1],e[2],40,13,on?"#1b3550":"#111d2e",on?TPAL.amar:"#23405c");
-    tTxt(x,e[0],e[1]+3,e[2]+3,on?TPAL.amar:TPAL.txt,6)});
-   tTxt(x,"se retroalimenta: por eso hay que cortarlo",4,70,TPAL.ok,5);
-   tTxt(x,"en varios puntos a la vez",4,80,TPAL.ok,5)}},
+ ...LAM_MO1,
  {t:"El FGF23 alto se asocia a hipertrofia del ventrículo izquierdo y mortalidad. Hoy no es una meta terapéutica: no hay tratamiento que mejore desenlaces bajándolo.",
-  dib:(x,f)=>{ttl(x,"FGF23 Y CORAZON");
-   const b=((f/6|0)%2)?1:0;
-   tBox(x,56,26,48-b*4,40-b*4,"#a03040",TPAL.ink);tTxt(x,"VI",74,42,TPAL.blanco,8);
-   tTxt(x,"hipertrofia",58,70,TPAL.bad,6);
-   tTxt(x,"asociacion fuerte",4,20,TPAL.warn,5);tTxt(x,"pero no es meta",4,30,TPAL.warn,5);
-   tTxt(x,"todavia no hay",4,40,TPAL.dim,5);tTxt(x,"tratamiento que",4,48,TPAL.dim,5);tTxt(x,"lo baje y sirva",4,56,TPAL.dim,5);
-   tTxt(x,"mide P, Ca y PTH, no FGF23",4,84,TPAL.txt,6)}},
+  dib:(x,f)=>{ttl(x,"FGF23 Y CORAZÓN");const b=((f>>3)%2);pAct(x,"fgf23","",22,30,2);for(let i=0;i<3;i++){const p=((f*2+i*16)%48)/48;pAct(x,"fgf23","",34+p*30,36)}
+   pO(x,92,44,22+b,24+b,PXO);pO(x,92,44,21+b,23+b,"#a02a3a");pO(x,94,46,10,13,"#5a1a24");pO(x,94,46,7,10,"#e07080");pTxt(x,"VI",94,42,PXO,8,{al:"c",ol:false});pEti(x,"pared gruesa",92,74,TPAL.bad,"#3a1a24",{al:"c"});
+   pChip(x,"asociación",120,14,38,true,TPAL.warn);pChip(x,"no es meta",120,30,38,true,TPAL.dim);pTxt(x,"no hay",139,48,"#a8c4dc",5,{al:"c"});pTxt(x,"fármaco",139,56,"#a8c4dc",5,{al:"c"});pTxt(x,"que sirva",139,64,"#a8c4dc",5,{al:"c"});pRot(x,"mide P, Ca y PTH, no FGF23")}},
  {t:"En la práctica: mide fósforo, calcio y PTH juntos y en el tiempo. KDIGO 2017 decide por tendencias, no por un valor aislado.",
   dib:(x,f)=>{ttl(x,"LOS TRES JUNTOS");
    lista(x,f,[["Fosforo","bajalo hacia lo normal"],["Calcio","evita la hipercalcemia"],["PTH en dialisis","2-9x el limite del ensayo"],["Decide","por tendencia, no por un dato"],["Primero","dieta, quelante y dialisis"]])}}]},
 
 {t:"Calcificación vascular",pasos:[
  {t:"No es un depósito pasivo de calcio: la célula de músculo liso del vaso cambia de oficio y se comporta como osteoblasto.",
-  dib:(x,f)=>{ttl(x,"LA CELULA CAMBIA DE OFICIO");
-   tBox(x,8,26,144,22,"#8a3a4a",TPAL.ink);tTxt(x,"pared arterial",12,28,TPAL.txt,5);
-   const t=(f/14|0)%3;
-   for(let i=0;i<5;i++){const X=16+i*28;x.fillStyle=i<=t?"#e8e8f0":"#c06070";x.fillRect(X,36,10,8)}
-   tTxt(x,["musculo liso","transicion","fenotipo osteoblastico"][t],8,56,t===2?TPAL.bad:TPAL.warn,6);
-   tTxt(x,"RUNX2, osteocalcina, fosfatasa alcalina",4,70,TPAL.dim,5);
-   tTxt(x,"el fosforo alto es el disparador",4,82,TPAL.txt,6)}},
+  dib:(x,f)=>{ttl(x,"LA CÉLULA CAMBIA DE OFICIO");pR(x,0,14,160,40,"#c86a7a");pR(x,0,14,160,4,"#e898ac");pR(x,0,50,160,4,"#9a4058");pTxt(x,"pared arterial (media)",80,20,"#ffffff",5,{al:"c"});
+   const t=(f/14|0)%3;for(let i=0;i<5;i++){const X=16+i*30;if(i<=t+1&&i>=1&&t>0){pO(x,X,38,9,4,PXO);pO(x,X,38,8,3,i<=t?"#f0f0f8":"#e8b0c0");if(i<=t)for(let k=0;k<3;k++)pR(x,X-5+k*4,36,2,2,"#c8c8d8")}else{pO(x,X,38,9,3,PXO);pO(x,X,38,8,2,"#e07890");pR(x,X-1,38,3,1,"#4a2a7a")}}
+   pAct(x,"ion","p",20+((f*2)%120),62,2);pTxt(x,"P alto dispara",40,58,TPAL.bad,5);pChip(x,["músculo liso","transición","osteoblasto"][t],100,58,56,true,t===2?TPAL.bad:TPAL.warn);
+   pTxt(x,"RUNX2, osteocalcina, FA",80,74,"#a8c4dc",5,{al:"c"});pRot(x,"no es depósito pasivo")}},
  {t:"Hay inhibidores naturales: fetuína A, pirofosfato, proteína Gla de la matriz. La warfarina bloquea esta última, y por eso se asocia a calcifilaxis.",
   dib:(x,f)=>{ttl(x,"LOS FRENOS NATURALES");
    lista(x,f,[["Fetuina A","baja en inflamacion y desnutricion"],["Pirofosfato","baja en dialisis"],["Proteina Gla (MGP)","depende de vitamina K"],["Warfarina","bloquea la MGP: no la uses"],["Magnesio","inhibidor, en estudio"]])}},
  {t:"Dos patrones distintos: la calcificación de la íntima es placa aterosclerosa; la de la media endurece el tubo y sube la presión de pulso.",
-  dib:(x,f)=>{ttl(x,"INTIMA vs MEDIA");
-   tBox(x,8,22,64,30,"#8a3a4a",TPAL.ink);tTxt(x,"INTIMA",10,14,TPAL.amar,6);
-   x.fillStyle="#e8e8f0";x.fillRect(20,34,18,6);tTxt(x,"placa",22,42,TPAL.ink,5);
-   tBox(x,88,22,64,30,"#8a3a4a",TPAL.ink);tTxt(x,"MEDIA",90,14,TPAL.amar,6);
-   x.fillStyle="#e8e8f0";for(let i=0;i<6;i++)x.fillRect(92+i*10,24,6,26);
-   tTxt(x,"isquemia, infarto",8,56,TPAL.txt,5);tTxt(x,"rigidez, HVI",88,56,TPAL.txt,5);
-   const p=((f/8|0)%2)?1:0;tTxt(x,"presion de pulso "+(p?"80":"60")+" mmHg",8,72,TPAL.warn,6);
-   tTxt(x,"la media es la tipica de la ERC",8,84,TPAL.ok,5)}},
+  dib:(x,f)=>{ttl(x,"ÍNTIMA vs MEDIA");const arteria=(X,media)=>{pC(x,X,42,24,PXO);pC(x,X,42,23,"#c86a7a");pC(x,X,42,17,"#e898ac");pC(x,X,42,15,"#f6c6c0");
+     if(media){for(let i=0;i<14;i++){const a=i/14*2*Math.PI;pR(x,X+Math.cos(a)*20-1,42+Math.sin(a)*20-1,3,3,"#f0f0f8")}}else{pO(x,X+6,36,7,5,PXO);pO(x,X+6,36,6,4,"#f4e8a0");pR(x,X+3,34,4,2,"#ffffff")}
+     pG(x,()=>{rbc(X-5,46,3)})};arteria(40,false);arteria(120,true);pTxt(x,"ÍNTIMA",40,12,TPAL.amar,8,{al:"c"});pTxt(x,"MEDIA",120,12,TPAL.amar,8,{al:"c"});
+   pTxt(x,"placa: infarto",40,68,"#a8c4dc",5,{al:"c"});pTxt(x,"rigidez, HVI",120,68,"#a8c4dc",5,{al:"c"});pEti(x,"ERC",120,74,TPAL.ok,"#1c3a2a",{al:"c"});const p=((f/8|0)%2)?"80":"60";pTxt(x,"PP "+p,80,40,TPAL.warn,5,{al:"c"});pRot(x,"la media es la de la ERC")}},
  {t:"Qué se puede hacer: fósforo hacia lo normal, evitar carga de calcio, nada de warfarina si hay alternativa, y diálisis suficiente.",
   dib:(x,f)=>{ttl(x,"QUE SI PUEDES HACER");
    lista(x,f,[["Fosforo","hacia lo normal, con la dieta primero"],["Quelantes","restringe los que llevan calcio"],["Vitamina D activa","la minima que controle la PTH"],["Warfarina","cambiala si hay alternativa"],["Dialisis","suficiente y con Ca del bano 2.5"]])}}]},
 
 {t:"Desgaste proteico energético",pasos:[
  {t:"No es solo comer poco. La uremia, la inflamación, la acidosis y la propia diálisis empujan al catabolismo al mismo tiempo.",
-  dib:(x,f)=>{ttl(x,"VARIOS EMPUJONES A LA VEZ");
-   persona(x,70,40,"#4f9de8",true);
-   const et=[["anorexia",6,20],["inflamacion",6,40],["acidosis",6,60],["dialisis",104,20],["comorbilidad",104,40],["sedentarismo",104,60]];
-   et.forEach((e,i)=>{const on=(f/7|0)%6===i;tTxt(x,e[0],e[1],e[2],on?TPAL.bad:TPAL.dim,6);
-    if(on){x.fillStyle=TPAL.bad;for(let j=0;j<3;j++)x.fillRect(e[1]<60?40+j*6:96-j*6,e[2]+2,3,1)}});
-   tTxt(x,"el musculo se gasta, no solo la grasa",4,84,TPAL.txt,5)}},
+  dib:(x,f)=>{ttl(x,"VARIOS EMPUJONES A LA VEZ");const b=(f>>4)%2;pPersona(x,71,30,{ropa:"#4f9de8"});pR(x,73-b,39,2,17,"#e5b48f");pR(x,85+b,39,2,17,"#e5b48f");
+   const et=[["anorexia",4,16],["inflamación",4,38],["acidosis",4,60],["diálisis",156,16],["comorbilidad",156,38],["sedentarismo",156,60]];
+   et.forEach((e,i)=>{const on=(f/7|0)%6===i,izq=e[1]<80,w=pW(x,e[0],8);pPanel(x,izq?e[1]:e[1]-w-6,e[2],w+6,13,on?"#5a2030":"#16283f");pTxt(x,e[0],izq?e[1]+3:e[1]-w-3,e[2]+2,on?TPAL.blanco:"#a8c4dc",8);if(on)pFlecha(x,izq?e[1]+w+8:e[1]-w-8,e[2]+6,izq?68:94,48,TPAL.bad)});pRot(x,"se gasta el músculo")}},
  {t:"Criterios ISRNM: tres de cuatro categorías. Bioquímica (albúmina baja, colesterol bajo), masa corporal baja, masa muscular reducida e ingesta insuficiente.",
   dib:(x,f)=>{ttl(x,"CRITERIOS ISRNM");
    lista(x,f,[["Bioquimica","albumina <3.8, colesterol <100"],["Masa corporal","IMC <23 o perdida de peso"],["Masa muscular","perdida en 3-6 meses"],["Ingesta","proteina o energia bajas"],["Diagnostico","3 de las 4 categorias"]])}},
  {t:"La albúmina baja no es solo nutrición: también es inflamación y pérdida peritoneal. Úsala con la SGA de 7 puntos o el MIS, nunca sola.",
-  dib:(x,f)=>{ttl(x,"LA ALBUMINA ENGANA");
-   const t=(f/16|0)%3;
-   tTxt(x,"albumina 2.9",6,18,TPAL.bad,7);
-   const cau=[["nutricion","come poco y mal"],["inflamacion","PCR alta, infeccion"],["perdidas","DP, proteinuria"]];
-   cau.forEach((c,i)=>{const Y=32+i*16,on=t===i;tBox(x,6,Y,148,14,on?"#1b3550":"#111d2e",on?TPAL.amar:"#23405c");
-    tTxt(x,c[0],10,Y+1,on?TPAL.amar:TPAL.txt,6);tTxt(x,c[1],70,Y+2,TPAL.dim,5)});
-   tTxt(x,"mide con SGA de 7 puntos o MIS",6,84,TPAL.ok,6)}},
+  dib:(x,f)=>{ttl(x,"LA ALBÚMINA ENGAÑA");const t=(f/16|0)%3;pDato(x,4,14,50,"albúmina","2.9 g/dL",TPAL.bad);pAct(x,"alb","",29,48,2);
+   const cau=[["nutrición","come poco",["mol","#e8c860"]],["inflamación","PCR alta",["tnf",""]],["pérdidas","DP, proteinuria",["alb",""]]];
+   cau.forEach((c,i)=>{const Y=14+i*22,on=t===i;pPanel(x,60,Y,98,20,on?"#22406a":"#16283f");pAct(x,c[2][0],c[2][1],70,Y+10);pTxt(x,c[0],80,Y+2,on?TPAL.amar:TPAL.txt,8);pTxt(x,c[1],80,Y+11,"#a8c4dc",5)});
+   pRot(x,"úsala con SGA o MIS")}},
  {t:"Escalera del tratamiento: comida y consejo, suplemento oral tres meses, nutrición intradialítica y, al final, enteral o parenteral.",
-  dib:(x,f)=>{ttl(x,"LA ESCALERA");
-   const esc=[["Comida y consejo","siempre primero"],["Suplemento oral","3 meses de prueba"],["Intradialitica (NPID)","si lo oral no basta"],["Enteral o parenteral","ultimo escalon"]];
-   esc.forEach((e,i)=>{const Y=68-i*14,on=(f/14|0)%4===i;
-    tBox(x,6+i*6,Y,100,12,on?"#1d6b47":"#111d2e",on?TPAL.ok:"#23405c");
-    tTxt(x,e[0],10+i*6,Y+1,on?TPAL.ok:TPAL.txt,6);
-    if(on)tTxt(x,e[1],10+i*6,Y+7,TPAL.dim,5)});
-   tTxt(x,"corrige acidosis y dialisis insuficiente",4,84,TPAL.warn,5)}}]},
+  dib:(x,f)=>{ttl(x,"LA ESCALERA");const esc=[["comida y consejo","siempre primero"],["suplemento oral","3 meses"],["NPID","intradiálisis"],["enteral o parenteral","último"]];
+   const k=(f/14|0)%4;esc.forEach((e,i)=>{const X=4+i*22,Y=70-i*16,on=k===i;pPanel(x,X,Y,156-X-2,16,on?"#1d6b47":"#16283f");pTxt(x,e[0],X+4,Y+1,on?TPAL.blanco:TPAL.txt,8,{max:150-X-8});pTxt(x,e[1],X+4,Y+9,"#a8c4dc",5)});
+   const i=k;pPersona(x,8+i*22,52-i*16,{ropa:"#4f9de8"});pRot(x,"y corrige acidosis y Kt/V")}}]},
 
 {t:"Las cuatro osteodistrofias (TMV)",pasos:[
  {t:"El sistema TMV clasifica el hueso urémico por recambio, mineralización y volumen. En la práctica te mueves entre recambio alto y recambio bajo.",
   dib:(x,f)=>{ttl(x,"TURNOVER - MINERAL - VOLUMEN");
    lista(x,f,[["T recambio","alto, normal o bajo"],["M mineralizacion","normal o anormal"],["V volumen","alto, normal o bajo"],["Biopsia","ya no obligatoria antes de tratar"],["En la clinica","PTH + fosfatasa alcalina"]])}},
  {t:"Osteítis fibrosa: recambio alto por PTH alta. Fosfatasa alcalina alta, dolor óseo, fracturas y resorción subperióstica en las falanges.",
-  dib:(x,f)=>{ttl(x,"OSTEITIS FIBROSA");hueso(x,20,36,110,"#c89a6a");
-   for(let i=0;i<6;i++){const on=((f+i*4)/6|0)%2===0;x.fillStyle=on?TPAL.bad:"#7a3030";x.fillRect(30+i*18,30,4,4)}
-   tTxt(x,"PTH alta, FA alta",20,56,TPAL.bad,6);tTxt(x,"recambio acelerado",20,66,TPAL.txt,6);
-   tTxt(x,"tratamiento: baja P, luego PTH",10,82,TPAL.ok,6)}},
+  dib:(x,f)=>{ttl(x,"OSTEÍTIS FIBROSA");pPanel(x,4,14,80,54,"#e8dcc0");for(let i=0;i<5;i++)pR(x,8+i*16,18,8,46,"#f4ecd8");
+   for(let i=0;i<4;i++){const X=12+i*18,on=((f+i*4)>>3)%2;pO(x,X+4,40,5,3,"#c87878");if(on)pAct(x,"osteo","",X+4,30)}pAct(x,"macro","",60,56);pTxt(x,"resorción",44,70,TPAL.bad,5,{al:"c"});
+   pAct(x,"pth","",100,24,2);for(let i=0;i<2;i++){const p=((f*2+i*14)%28)/28;pAct(x,"pth","",96-p*16,40+i*8)}pDato(x,112,14,46,"PTH","ALTA",TPAL.bad);pDato(x,112,40,46,"FA","ALTA",TPAL.bad);pRot(x,"recambio alto: baja P y PTH")}},
  {t:"Hueso adinámico: recambio bajo por PTH sobresuprimida. Hipercalcemia fácil, calcificación vascular y fracturas. El tratamiento es dejar de suprimir.",
-  dib:(x,f)=>{ttl(x,"HUESO ADINAMICO");hueso(x,20,36,110,"#bdb8a0");
-   tTxt(x,"PTH baja, FA baja",20,56,TPAL.warn,6);tTxt(x,"casi no se remodela",20,66,TPAL.txt,6);
-   if((f/12|0)%2)tTxt(x,"Ca ↑",130,38,TPAL.bad,7);
-   tTxt(x,"quita calcitriol, calcio y calcimimetico",4,82,TPAL.ok,5)}},
+  dib:(x,f)=>{ttl(x,"HUESO ADINÁMICO");pPanel(x,4,14,80,54,"#d8d4c4");for(let i=0;i<5;i++)pR(x,8+i*16,18,8,46,"#e8e4d8");pTxt(x,"quieto",44,36,"#7a7a6a",8,{al:"c",ol:false});
+   pDato(x,92,14,32,"PTH","BAJA",TPAL.warn);pDato(x,126,14,32,"FA","BAJA",TPAL.warn);if((f/12|0)%2)pEti(x,"Ca ↑",108,42,TPAL.bad);pAct(x,"ion","ca",140,46,2);
+   ["calcitriol","calcio","calcimimético"].forEach((t,i)=>{pTxt(x,t,6+i*52,74,"#a8c4dc",5);pL(x,4+i*52,78,4+i*52+pW(x,t,5)+4,78,TPAL.bad)});pRot(x,"deja de suprimir la PTH")}},
  {t:"Osteomalacia: mineralización anormal, hoy casi siempre por deficiencia de vitamina D; antes, por aluminio. Y la osteoporosis puede coexistir con cualquiera.",
-  dib:(x,f)=>{ttl(x,"OSTEOMALACIA Y OSTEOPOROSIS");
-   hueso(x,14,34,56,"#d8d0b0");tTxt(x,"osteoide sin",14,50,TPAL.warn,5);tTxt(x,"mineralizar",14,58,TPAL.warn,5);
-   tBox(x,88,30,58,20,"#e8e0c8",TPAL.ink);
-   for(let i=0;i<8;i++){const X=90+(i*7)%54,Y=32+(i*5)%14;x.fillStyle=TPAL.bg;x.fillRect(X,Y,4,4)}
-   tTxt(x,"poca masa osea",88,52,TPAL.dim,5);
-   tTxt(x,"antes: aluminio. Hoy: vitamina D",4,70,TPAL.txt,5);
-   tTxt(x,"pueden coexistir: mira PTH y FA",4,82,TPAL.ok,6)}}]}
+  dib:(x,f)=>{ttl(x,"OSTEOMALACIA Y OSTEOPOROSIS");pPanel(x,4,14,70,46,"#e8dcc0");for(let i=0;i<4;i++){pR(x,8+i*16,18,10,38,"#f4ecd8");pR(x,8+i*16,18,3,38,"#f0d070")}pTxt(x,"osteoide",39,62,TPAL.warn,5,{al:"c"});pTxt(x,"sin mineral",39,70,TPAL.warn,5,{al:"c"});
+   pPanel(x,86,14,70,46,"#e8dcc0");for(let i=0;i<14;i++){const h=pHash(i,3);pO(x,92+h%58,20+(h>>>8)%34,3,2,"#2a2438")}pTxt(x,"poca masa",121,62,"#a8c4dc",5,{al:"c"});
+   pAct(x,"calcitriol","",30,78);pTxt(x,"vit D (antes Al)",42,75,TPAL.txt,5);pRot(x,"coexisten: mira PTH y FA")}}]}
 ];
 CR.LAMINAS=LAMINAS;
 

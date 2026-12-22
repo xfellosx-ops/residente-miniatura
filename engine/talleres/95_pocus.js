@@ -27,8 +27,10 @@ const el=(x,cx,cy,rx,ry,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,Math.ma
 const els=(x,cx,cy,rx,ry,c,w)=>{x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();x.ellipse(cx,cy,Math.max(.3,rx),Math.max(.3,ry),0,0,7);x.stroke()};
 const ln=(x,pts,c,w)=>{x.strokeStyle=c;x.lineWidth=w||1;x.lineCap="round";x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
 const lnd=(x,a,b,c)=>{x.setLineDash([2,2]);ln(x,[a,b],c||"#ffe680",1);x.setLineDash([])};
-const tx=(x,s,X,Y,c,px)=>tTxt(x,s,X,Y,c||P.txt,px||6);
-const lab=(x,s,X,Y,c)=>{tx(x,s,X+.6,Y+.6,"#000",5);tx(x,s,X,Y,c||"#ffe680",5)};
+/* rótulos: dentro de una imagen pixelada se encolan y se pintan después, nítidos, a la escala del lienzo */
+let LABQ=null,LABX=null;
+const tx=(x,s,X,Y,c,px)=>{if(LABQ&&x===LABX){LABQ.push([s,X,Y,c||P.txt,px||6]);return}pTxt(x,s,X,Y,c||P.txt,px||6)};
+const lab=(x,s,X,Y,c)=>tx(x,s,X,Y,c||"#ffe680",5);
 const lp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
 const g=(p,c,w)=>{let d=p-c;if(d>.5)d-=1;if(d<-.5)d+=1;return Math.exp(-(d*d)/(w*w))};
 const PER=900,RP=4000;
@@ -47,10 +49,27 @@ function forma(x,f){x.beginPath();
  if(f==="lineal")x.rect(2,6,92,82);
  else if(f==="convexo"){x.arc(48,-46,134,Math.PI/2-.36,Math.PI/2+.36);x.arc(48,-46,56,Math.PI/2+.36,Math.PI/2-.36,true);x.closePath()}
  else{x.moveTo(48,2);x.arc(48,2,90,Math.PI/2-.78,Math.PI/2+.78);x.closePath()}}
-function marco(x,f,t,dib,der){x.save();x.translate(64,4);x.beginPath();x.rect(0,0,96,88);x.clip();forma(x,f);x.fillStyle="#151515";x.fill();x.save();forma(x,f);x.clip();
- try{dib(x)}catch(e){err(e)}
- const k=(t/240|0);x.globalAlpha=.3;for(const s of SP){x.fillStyle=GRIS[((s[2]*4+k*s[3])|0)%4];x.fillRect(s[0]|0,s[1]|0,1,1)}x.globalAlpha=1;
- x.restore();x.restore();R(x,der?153:66,3,3,3,P.naranja)}
+/* dibuja fn en un lienzo de resolución lógica (1 px = 1 píxel de la lámina) y lo estampa sin suavizado; filtro opcional sobre los píxeles */
+const OFF={};
+function pixeliza(x,X,Y,W,H,fn,filtro){const k=W+"x"+H;let c=OFF[k];if(!c){c=document.createElement("canvas");c.width=W;c.height=H;OFF[k]=c}const o=c.getContext("2d");o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W,H);o.globalAlpha=1;
+ const q0=LABQ,x0=LABX;LABQ=[];LABX=o;let Q;try{fn(o)}catch(e){err(e)}finally{Q=LABQ;LABQ=q0;LABX=x0}
+ if(filtro){try{const im=o.getImageData(0,0,W,H);filtro(im.data,W,H);o.putImageData(im,0,0)}catch(e){err(e)}}
+ x.save();x.imageSmoothingEnabled=false;x.drawImage(c,X,Y);x.translate(X,Y);for(const q of Q)pTxt(x,q[0],q[1],q[2],q[3],q[4]);x.restore()}
+/* ecógrafo: moteado (speckle) estable con centelleo leve, ganancia que cae con la profundidad, bordes ecogénicos realzados y 8 tonos de gris.
+   Los píxeles de color (Doppler color, calibradores, compuerta) pasan sin tocar. */
+const GR8=[4,18,36,58,86,118,160,214];
+function ecoFiltro(f,t){const ft=(t/240)|0;return(d,W,H)=>{const L=new Float32Array(W*H);for(let i=0;i<W*H;i++)L[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,j=i*4;if(d[j+3]<20)continue;const r=d[j],g2=d[j+1],b=d[j+2],mx=Math.max(r,g2,b),mn=Math.min(r,g2,b);if(mx-mn>40){d[j+3]=255;continue}
+  const dep=f==="lineal"?y/H:f==="convexo"?Math.max(0,(Math.hypot(x-48,y+46)-56)/80):Math.hypot(x-48,y-2)/88;
+  let v=L[i];const dx=x+1<W?L[i+1]-v:0,dy=y+1<H?L[i+W]-v:0,dyu=y>0?L[i-W]-v:0;
+  const ed=Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dyu));if(ed>.18&&v>.12)v=Math.min(1,v+ed*.9);
+  const n=.7*hsh(x*.73+1,y*1.31+2)+.3*hsh(x+ft*7.1,y-ft*3.3);
+  if(v<.07)v=n>.965?.14:.02+.03*n;else v=Math.min(1,v*(.62+.95*n)*1.3);
+  v*=1.12-.42*Math.min(1,dep);if(dep<.12)v+=.05*(1-dep/.12);
+  const q=GR8[Math.max(0,Math.min(7,Math.round(v*7.4)))];d[j]=q;d[j+1]=q;d[j+2]=Math.min(255,q+4);d[j+3]=255}}}
+function marco(x,f,t,dib,der){pixeliza(x,64,4,96,88,o=>{o.save();o.beginPath();o.rect(0,0,96,88);o.clip();forma(o,f);o.fillStyle="#2c2c2c";o.fill();forma(o,f);o.clip();dib(o);o.restore()},ecoFiltro(f,t));
+ /* escala de profundidad (cm) y foco, como en el ecógrafo */
+ x.save();x.translate(64,4);for(let y=10;y<88;y+=10)R(x,93,y,y%20?1:2,1,"#8a8a8a");R(x,90,40,2,1,"#ffe680");R(x,91,39,1,3,"#ffe680");x.restore()}
 
 /* ---------- esquemas del cuerpo con transductor y marcador ---------- */
 const BODY=[[10,16],[54,16],[57,23],[52,48],[50,66],[53,82],[53,96],[11,96],[11,82],[14,66],[12,48],[7,23]];
@@ -67,21 +86,21 @@ function torso(x,pr,org,t){org=org||"";R(x,0,0,63,96,"#0b1220");cuerpo(x);
  x.globalAlpha=A("vej");el(x,32,86,5,3.5,"#f5d33a");
  if(org.indexOf("inj")>=0){x.globalAlpha=.95;x.save();x.translate(21,76);x.rotate(-.5);el(x,0,0,3.2,5.5,"#b5544e");x.restore()}
  x.globalAlpha=A("cor");const b=1+.1*sis(fase(t));el(x,37,36,6.5*b,5.5*b,"#e0393e");x.globalAlpha=1;
- tx(x,"der",3,17,"#6f8aa3",5);tx(x,"izq",52,17,"#6f8aa3",5);
+ tx(x,"der",2,2,"#9fb8cc",5);tx(x,"izq",48,2,"#9fb8cc",5);
  if(pr)sonda(x,pr,t)}
 function sonda(x,pr,t){const a=pr.a*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),X=pr.x,Y=pr.y;
  ln(x,[[X-dx*5,Y-dy*5],[X+dx*5,Y+dy*5]],"#33475b",4.5);ln(x,[[X-dx*5,Y-dy*5],[X+dx*5,Y+dy*5]],"#e6edf3",2.6);
  if(Math.floor(t/350)%3)el(x,X+dx*7,Y+dy*7,1.8,1.8,P.naranja);
- if(pr.m){const z=pr.m.split(" · "),y0=96-z.length*7;R(x,0,y0-1,63,z.length*7+1,"rgba(6,18,31,.88)");z.forEach((s,i)=>tx(x,s,1,y0+i*7,"#ffd49a",4.6))}}
+ if(pr.m){const z=[];pr.m.split(" · ").forEach(s=>{let cur="";s.split(" ").forEach(w=>{const k=cur?cur+" "+w:w;if(pGlif(k,true).w>60&&cur){z.push(cur);cur=w}else cur=k});if(cur)z.push(cur)});const y0=96-z.length*7;R(x,0,y0-1,63,z.length*7+1,"#06121f");z.forEach((s,i)=>tx(x,s,1,y0+i*7,"#ffd49a",4.6))}}
 function brazo(x,pr,org,t){R(x,0,0,63,96,"#0b1220");
  x.fillStyle="#e8b896";x.beginPath();x.moveTo(0,30);x.lineTo(46,34);x.lineTo(62,30);x.lineTo(62,58);x.lineTo(46,56);x.lineTo(0,62);x.closePath();x.fill();
  ln(x,[[2,52],[40,49],[52,46]],"#c0392b",2);ln(x,[[2,40],[30,40],[44,44],[52,46]],"#2f7de1",3.5);
- el(x,52,46,2,2,"#f5d33a");tx(x,"anastomosis",30,60,"#f5d33a",5);tx(x,"vena arterializada",2,24,"#8cc4ea",5);tx(x,"arteria radial",2,66,"#ff9d9d",5);
+ el(x,52,46,2,2,"#f5d33a");tx(x,"anastomosis",8,60,"#f5d33a",5);tx(x,"vena",2,17,"#8cc4ea",5);tx(x,"arterializada",2,23,"#8cc4ea",5);tx(x,"arteria radial",2,52,"#ff9d9d",5);
  if(pr)sonda(x,pr,t)}
 function cuello(x,pr,org,t){R(x,0,0,63,96,"#0b1220");el(x,31,16,13,14,"#e8b896");R(x,20,26,22,50,"#e8b896");
  x.fillStyle="#e8b896";x.beginPath();x.moveTo(2,76);x.lineTo(60,76);x.lineTo(62,96);x.lineTo(0,96);x.closePath();x.fill();
  ln(x,[[22,30],[30,74]],"#c98a6a",2);ln(x,[[40,30],[33,74]],"#c98a6a",1);tx(x,"ECM",8,46,"#c98a6a",5);
- ln(x,[[26,30],[26,76]],"#2f7de1",2);ln(x,[[30,30],[30,76]],"#e0393e",1.5);tx(x,"der",3,80,"#6f8aa3",5);
+ ln(x,[[26,30],[26,76]],"#2f7de1",2);ln(x,[[30,30],[30,76]],"#e0393e",1.5);tx(x,"der",2,2,"#9fb8cc",5);
  if(pr)sonda(x,pr,t)}
 
 /* ---------- vistas ecográficas (coordenadas de la caja 96×88) ---------- */
@@ -135,15 +154,17 @@ function usVCI(x,C,t){const r=resp(t),ins=Math.max(0,r),dmx=C.dmax||2,dmn=C.dmin
  ln(x,[[34,cy-h/2+1],[56,16]],"#050505",4);
  lnd(x,[24,cy-h/2],[24,cy+h/2]);
  if(C.lab!==false){lab(x,"AD",4,cy-6);lab(x,"VCI",60,cy-2);lab(x,"VH",52,20);lab(x,tN(dcm,1)+" cm",26,cy+h/2+3);lab(x,"cabeza ←",2,8,"#9fe8ff")}}
-function usHIG(x,C,t){R(x,0,0,96,88,"#4c4c4c");for(let i=0;i<50;i++)R(x,(hsh(i,3)*96)|0,(hsh(i,4)*88)|0,2,1,"#5e5e5e");
- ln(x,[[8,70],[52,46],[88,40]],"#cfcfcf",7);ln(x,[[8,70],[52,46],[88,40]],"#050505",4.5);
- ln(x,[[20,10],[50,30]],"#050505",3);ln(x,[[70,8],[52,28]],"#050505",3);
- gate(x,C);if(C.lab!==false){lab(x,"porta",58,48);lab(x,"V. hep.",36,14)}}
+function usHIG(x,C,t){R(x,0,0,96,88,"#5a5a5a");for(let i=0;i<50;i++)R(x,(hsh(i,3)*96)|0,(hsh(i,4)*88)|0,2,1,"#6a6a6a");
+ /* VCI arriba y tres venas hepáticas que convergen (sin pared brillante) */
+ ln(x,[[60,4],[96,10]],"#050505",9);const r=1+.08*resp(t);[[8,34],[30,46],[50,40]].forEach(([X,Y],i)=>{ln(x,[[X,Y],[56+i*6,8]],"#050505",3.2*r);ln(x,[[X+8,Y-4],[X+3,Y+8]],"#050505",1.6)});
+ /* porta: tubo con paredes ecogénicas y sus ramas */
+ ln(x,[[8,72],[52,52],[88,48]],"#e8e8e8",7);ln(x,[[8,72],[52,52],[88,48]],"#050505",4.2);ln(x,[[52,52],[66,66]],"#e8e8e8",5);ln(x,[[52,52],[66,66]],"#050505",2.6);
+ gate(x,C);if(C.lab!==false){lab(x,"porta",62,54);lab(x,"V. hep.",14,24);lab(x,"VCI",76,14)}}
 function usRIN(x,C,t){const L=C.L||11,s=L/11,hn=C.hn||0,eco=C.eco||0,inj=C.inj,cx=48,cy=inj?36:52,rx=30*s,ry=13;
  if(!inj){x.fillStyle="#474747";x.beginPath();x.moveTo(0,8);x.lineTo(76,8);x.quadraticCurveTo(44,32,0,36);x.closePath();x.fill()}
  else R(x,0,8,96,8,"#555");
- el(x,cx,cy,rx+1.5,ry+1.5,"#cfcfcf");el(x,cx,cy,rx,ry,eco?"#9a9a9a":"#3c3c3c");
- for(let i=0;i<6;i++){const a=i/6*2*Math.PI+.3;el(x,cx+Math.cos(a)*rx*.64,cy+Math.sin(a)*ry*.62,3.2,2.4,"#202020")}
+ el(x,cx,cy,rx+1.5,ry+1.5,"#cfcfcf");el(x,cx,cy,rx,ry,eco?"#9a9a9a":"#5c5c5c");el(x,cx,cy,rx-2,ry-2,eco?"#8a8a8a":"#4e4e4e");
+ for(let i=0;i<6;i++){const a=i/6*2*Math.PI+.3;el(x,cx+Math.cos(a)*rx*.62,cy+Math.sin(a)*ry*.6,3.6,2.8,"#141414")}
  el(x,cx,cy,rx*.58,ry*.42,"#c8c8c8");
  if(hn===1)el(x,cx,cy,rx*.4,1.6,"#030303");
  if(hn===2){el(x,cx,cy,rx*.3,3.6,"#030303");[[-.38,-.3],[.38,-.3],[-.38,.3],[.38,.3]].forEach(q=>el(x,cx+q[0]*rx,cy+q[1]*ry*1.2,2.6,2.2,"#030303"))}
@@ -249,13 +270,13 @@ const MM={
 function mini(x,v,C,t){const V=VIS[v];x.save();x.translate(64,4);x.scale(.42,.42);x.translate(-64,-4);marco(x,V.f,t,y=>V.dib(y,Object.assign({lab:false},C),t),V.der);x.restore()}
 function esc(x,C,t){const V=VIS[C.v];let pr=C.pr||V.pr;
  if(C.giro){const k=Math.min(1,((t%3200)/3200)*1.6),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pr=Object.assign({},pr,{a:C.giro[0]+(C.giro[1]-C.giro[0])*e})}
- (V.izq||torso)(x,pr,V.org,t);
+ pixeliza(x,0,0,63,96,o=>(V.izq||torso)(o,pr,V.org,t));
  if(C.m==="dop"){mini(x,C.v,C,t);const T=C.dop;espectro(x,64,44,96,50,C.base==null?BASE[T]:C.base,tc=>ONDA[T](tc,C),t,{ecg:T!=="fav",dt:C.dt||20});
   (C.txt||[]).forEach((s,i)=>tx(x,s,106,5+i*8,i?"#d8f3ff":"#9fe8ff",5));if(C.marca)C.marca(x,t)}
  else if(C.m==="mm"){mini(x,C.v,Object.assign({cur:1},C),t);const dt=C.mm==="vci"?45:C.mm==="pul"?30:14;modoM(x,64,44,96,50,(tc,k)=>MM[C.mm](tc,C,k),t,dt);
   (C.txt||[]).forEach((s,i)=>tx(x,s,106,5+i*8,i?"#d8f3ff":"#9fe8ff",5));if(C.marca)C.marca(x,t)}
- else{marco(x,V.f,t,y=>V.dib(y,C,t),V.der);R(x,64,89,96,7,"rgba(6,18,31,.8)");tx(x,C.tit||V.tit,66,90,"#9fe8ff",5)}
- if(C.nota){R(x,64,0,96,8,"rgba(80,10,10,.8)");tx(x,C.nota,66,1,"#ffd0d0",5)}}
+ else{marco(x,V.f,t,y=>V.dib(y,C,t),V.der);R(x,64,89,96,7,"rgba(6,18,31,.8)");pTxt(x,C.tit||V.tit,66,90,"#9fe8ff",5,{max:92})}
+ if(C.nota){R(x,64,0,96,8,"#501010");pTxt(x,C.nota,66,1,"#ffd0d0",5,{max:92})}}
 const pinta=C=>(x,f)=>{try{esc(x,C,f*110)}catch(e){err(e)}};
 const L=(t,C)=>({t,dib:pinta(C)});
 const marcaTapse=mm=>(x)=>{const y1=44+Math.round(.72*50),y0=44+Math.round((.72-mm/90)*50);lnd(x,[64,y0],[160,y0],"#f5d33a");lnd(x,[64,y1],[160,y1],"#f5d33a");lab(x,"TAPSE "+tN(mm,0)+" mm",120,y0+2)};

@@ -20,6 +20,7 @@
 /* ---------- modelo ECMO + TRRC (una sola fuente de verdad) ---------- */
 const OTR_CONN=[["ninguna","Sin TRRC"],["indep","Catéter aparte (circuitos en paralelo)"],["pox_pre","Integrada: sale post-oxigenador → vuelve pre-oxigenador"],
  ["pbo_dren","Integrada: sale post-bomba → vuelve al drenaje (lado negativo)"],["dren_dren","Integrada: sale y vuelve en el drenaje (lado negativo)"],["linea","Hemofiltro en línea sin máquina"]];
+const OTR_CONN_CORTO={ninguna:"",indep:"catéter aparte",pox_pre:"post→pre-oxi",pbo_dren:"bomba→drenaje",dren_dren:"dren→dren",linea:"en línea"};
 const OTR_CONN_TXT={ninguna:"sin TRRC",indep:"catéter aparte",pox_pre:"post-oxi → pre-oxi",pbo_dren:"post-bomba → drenaje",dren_dren:"drenaje → drenaje",linea:"hemofiltro en línea"};
 const OTR_VOL=[["sobre","Sobrecarga de volumen"],["eu","Euvolemia"],["hipo","Hipovolemia (vaciado)"]];
 const otrNum=(x,d)=>{const n=+x;return isFinite(n)?n:d};
@@ -78,9 +79,10 @@ function otrOxi(x,X,Y,W,H,coag,t){trrcPx(x,X,Y,W,H,"#132b40");x.strokeStyle="#5f
  const o=(t/60)%H;x.globalAlpha=.5;trrcPx(x,X+1,Y+o*.9,W-2,1,"#bff7c8");x.globalAlpha=1}
 function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.floor(t/350)%2===0,has=s=>E.al.some(a=>a.indexOf(s)>=0);
  x.fillStyle=P.scr;x.fillRect(0,0,320,192);
- trrcPx(x,0,0,160,9,"#0b2338");trrcTx(x,"ECMO "+E.tipo.toUpperCase()+" · "+tN(E.Q,1)+" L/min · "+E.rpm+" rpm",2,1,"#9fe8ff",8);
- if(E.al.length){const a=E.al[Math.floor(t/2200)%E.al.length];trrcPx(x,92,0,68,9,blink?"#8a1622":"#3a1018");trrcTx(x,"⚠ "+a.slice(0,17),93,1,blink?"#ffe1e1":"#ff8d8d",8)}
- else trrcTx(x,"● CIRCUITO OK",104,1,"#4fd18b",8);
+ trrcPx(x,0,0,160,9,"#0b2338");
+ /* barra superior: con alarma alterna entre los datos del ECMO y la alarma a todo lo ancho */
+ const fz=Math.floor(t/2200);if(E.al.length&&fz%2===0){const a=E.al[(fz/2|0)%E.al.length];trrcPx(x,0,0,160,9,blink?"#8a1622":"#3a1018");pTxt(x,"⚠ "+a,160,2,blink?"#ffe1e1":"#ff8d8d",8,{al:"c",max:312})}
+ else{trrcTx(x,"ECMO "+E.tipo.toUpperCase()+" · "+tN(E.Q,1)+" L/min · "+E.rpm+" rpm",2,1,"#9fe8ff",8);if(!E.al.length)pTxt(x,"● OK",316,2,"#4fd18b",8,{al:"r"});else pTxt(x,"⚠",316,2,"#ff8d8d",8,{al:"r"})}
  // paciente
  trrcPx(x,128,34,28,48,"#132b40");trrcPx(x,131,52,22,24,"#2b4a6b");x.fillStyle="#f1c9a5";x.beginPath();x.arc(142*2,44*2,9,0,7);x.fill();
  trrcPx(x,139,42,1,1,"#1c1f2b");trrcPx(x,145,42,1,1,"#1c1f2b");trrcPx(x,140,47,4,1,E.al.length?"#8a3030":"#1c1f2b");
@@ -116,17 +118,15 @@ function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.flo
   const accC=E.acc>50?"#ff6a6a":"#c42a2c";trrcFlujo(x,A,has("ACCESO")&&blink?"#ffd0d0":accC,"#ffb3b3",E.qb*60,t,1.5);
   trrcFlujo(x,B,has("RETORNO")&&blink?"#d0e6ff":P.azul,"#bcd8f0",E.qb*60,t,1.5);
   // burbujas hacia la bomba si el retorno va al lado negativo
-  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"← aire",48,80,P.warn,7)}
+  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"← aire",64,80,P.warn,7)}
+  pTxt(x,OTR_CONN_CORTO[E.conn]||"",(mx+mw/2)*2,(my+mh+1)*2,"#a8c4dc",7,{al:"c"});
   if(E.integ&&E.reg){trrcPx(x,mx-4,my+34,3,4,P.amar);trrcTx(x,"REG",mx-14,my+39,P.amar,7)}}
  // riñoncito
  trrcRinon(x,108,17,t,E.al.length>0);
  // HUD inferior
  trrcPx(x,0,89,160,7,"#0b2338");
- const R=E.R;trrcTx(x,R?tN(R.dosis,0)+" mL/kg/h":"sin TRRC",2,89.5,R?(trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"):"#6f8aa3",7);
- trrcTx(x,"UF "+tN(E.quf,0),40,89.5,E.nuf>1.75?"#f2c14e":"#9fe8ff",7);
- trrcTx(x,"aXa "+tN(E.axa,2),66,89.5,E.axa<.2||E.axa>.8?"#f2c14e":"#9fe8ff",7);
- trrcTx(x,"hemól. "+["baja","↑","↑↑","↑↑↑"][E.hem],96,89.5,E.hem>=2?"#ff5d5d":"#9fe8ff",7);
- trrcTx(x,OTR_CONN_TXT[E.conn],124,89.5,"#6f8aa3",6);
+ const R=E.R;pFila(x,[[R?tN(R.dosis,0)+" mL/kg/h":"sin TRRC",R?(trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"):"#6f8aa3"],R?["UF "+tN(E.quf,0),E.nuf>1.75?"#f2c14e":"#9fe8ff"]:null,
+  ["aXa "+tN(E.axa,2),E.axa<.2||E.axa>.8?"#f2c14e":"#9fe8ff"],["hemólisis "+["baja","↑","↑↑","↑↑↑"][E.hem],E.hem>=2?"#ff5d5d":"#9fe8ff"]],4,316,179,7);
  return E}
 
 /* ---------- 1. SIMULADOR ECMO + TRRC ---------- */
@@ -528,9 +528,9 @@ function otrCamino(x,pts,c,cp,f,vel){x.strokeStyle=c;x.lineWidth=2;x.beginPath()
 const otrE=(o)=>otrBase(Object.assign({vol:"eu",quf:75,qecmo:4},o));
 const OTR_L1=[
  {t:"<b>VA</b> drena una vena y regresa a una <b>arteria</b>: sustituye corazón y pulmón. <b>VV</b> drena y regresa a venas: solo oxigena; el corazón del paciente bombea.",
-  dib:(x,f)=>{tTxt(x,"VA vs VV",4,3,TPAL.txt,8);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{tBox(x,X,16,68,62,"#0e1c2c","#2b4a6b");tTxt(x,s,X+20,33,c,8);tTxt(x,"paciente",X+42,60,TPAL.dim,6);
-   tBox(x,X+46,34,16,24,"#2b4a6b");otrCamino(x,[[X+48,56],[X+10,56],[X+10,40]],"#8a2433","#d07080",f);tBox(x,X+5,30,10,10,"#132b40","#9fe8ff");
-   otrCamino(x,[[X+10,30],[X+10,24],[X+54,24],[X+54,34]],c,"#ffd0d0",f);tTxt(x,"→ "+r,X+8,69,c,7)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"VA vs VV",TPAL.txt);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{pB(x,X,16,68,62,"#0e1c2c","#2b4a6b");pTxt(x,s,X+20,33,c,8);pTxt(x,"paciente",X+42,60,TPAL.dim,6);
+   pB(x,X+46,34,16,24,"#2b4a6b");otrCamino(x,[[X+48,56],[X+10,56],[X+10,40]],"#8a2433","#d07080",f);pB(x,X+5,30,10,10,"#132b40","#9fe8ff");
+   otrCamino(x,[[X+10,30],[X+10,24],[X+54,24],[X+54,34]],c,"#ffd0d0",f);pTxt(x,"→ "+r,X+8,69,c,7)})}},
  {t:"El circuito: el <b>drenaje</b> tiene presión negativa (succión), la <b>bomba centrífuga</b> la vuelve positiva y el <b>oxigenador</b> agrega O₂ y quita CO₂ con el gas de barrido.",
   dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"ninguna"}),t))},
  {t:"<b>Opción 1: catéter aparte.</b> La TRRC funciona como en cualquier paciente, sin interferencia de presiones. Cuesta una punción con heparina sistémica.",
@@ -545,51 +545,55 @@ const OTR_L1=[
 function otrAlbumina(x,X,Y,carg){x.fillStyle="#f4f4f4";x.beginPath();x.arc(X,Y,2.5,0,7);x.fill();if(carg){x.fillStyle="#f5d33a";x.fillRect(X-1,Y-1,2,2)}}
 const OTR_L2=[
  {t:"<b>MARS</b>: la sangre pasa por una membrana que la albúmina no cruza. Del otro lado circula <b>albúmina al 20 %</b> (600 mL) que 'jala' las toxinas unidas a proteína.",
-  dib:(x,f)=>{tTxt(x,"MARS · LADO SANGRE",4,3,TPAL.txt,8);tBox(x,20,30,120,30,"#132b40","#2b4a6b");tBox(x,20,44,120,2,"#9fe8ff");
-   for(let i=0;i<6;i++){const p=(f*1.3+i*20)%120;tBox(x,20+p,34,3,3,"#c42a2c");const q=(f*1.3+i*20+10)%120;otrAlbumina(x,140-q,53,(q/120)>.3)}
-   tTxt(x,"sangre →",24,22,TPAL.rojo,7);tTxt(x,"← albúmina 20 %",80,64,TPAL.blanco,7);tTxt(x,"toxinas pasan a la albúmina",22,76,TPAL.amar,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"MARS · LADO SANGRE",TPAL.txt);pB(x,20,30,120,30,"#132b40","#2b4a6b");pB(x,20,44,120,2,"#9fe8ff");
+   for(let i=0;i<6;i++){const p=(f*1.3+i*20)%120;pB(x,20+p,34,3,3,"#c42a2c");const q=(f*1.3+i*20+10)%120;otrAlbumina(x,140-q,53,(q/120)>.3)}
+   pTxt(x,"sangre →",24,22,TPAL.rojo,7);pTxt(x,"← albúmina 20 %",80,64,TPAL.blanco,7);pTxt(x,"toxinas pasan a la albúmina",22,76,TPAL.amar,7)}},
  {t:"La albúmina cargada pasa por un <b>dializador</b> (se van amonio y urea al dializante) y luego por <b>carbón activado</b> y <b>resina</b>, que le quitan las toxinas.",
-  dib:(x,f)=>{tTxt(x,"CIRCUITO DE ALBÚMINA",4,3,TPAL.txt,8);const pts=[[20,70],[20,20],[140,20],[140,70],[20,70]];otrCamino(x,pts,"#5f7d99","#f4f4f4",f,1.5);
-   tBox(x,32,14,24,12,"#0e1c2c",TPAL.verde);tTxt(x,"DIAL",36,17,TPAL.verde,7);tBox(x,72,14,24,12,"#0e1c2c",TPAL.gris);tTxt(x,"CARB",75,17,TPAL.gris,7);
-   tBox(x,110,14,24,12,"#0e1c2c",TPAL.naranja);tTxt(x,"RES",115,17,TPAL.naranja,7);tBox(x,60,62,40,14,"#132b40",TPAL.rojo);tTxt(x,"MARSflux",62,66,TPAL.rojo,7);
-   tTxt(x,"albúmina regenerada ↺",40,40,TPAL.blanco,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"CIRCUITO DE ALBÚMINA",TPAL.txt);const pts=[[20,70],[20,20],[140,20],[140,70],[20,70]];otrCamino(x,pts,"#5f7d99","#f4f4f4",f,1.5);
+   pB(x,32,14,24,12,"#0e1c2c",TPAL.verde);pTxt(x,"DIAL",36,17,TPAL.verde,7);pB(x,72,14,24,12,"#0e1c2c",TPAL.gris);pTxt(x,"CARB",75,17,TPAL.gris,7);
+   pB(x,110,14,24,12,"#0e1c2c",TPAL.naranja);pTxt(x,"RES",115,17,TPAL.naranja,7);pB(x,60,62,40,14,"#132b40",TPAL.rojo);pTxt(x,"MARSflux",62,66,TPAL.rojo,7);
+   pTxt(x,"albúmina regenerada ↺",40,40,TPAL.blanco,7)}},
  {t:"<b>Prometheus (FPSA)</b>: la membrana sí deja pasar la albúmina del paciente (corte ≈ 250 kDa), que se limpia directamente en dos columnas antes de una hemodiálisis.",
-  dib:(x,f)=>{tTxt(x,"PROMETHEUS",4,3,TPAL.txt,8);tBox(x,16,26,40,40,"#132b40","#2b4a6b");tTxt(x,"FPSA",26,42,TPAL.txt,7);
-   tBox(x,70,22,18,20,"#0e1c2c",TPAL.gris);tBox(x,70,50,18,20,"#0e1c2c",TPAL.naranja);tBox(x,110,30,30,30,"#132b40",TPAL.azul);tTxt(x,"HD",118,42,TPAL.azul,7);
-   otrCamino(x,[[56,40],[64,40],[64,32],[70,32]],"#c9d6e3","#f4f4f4",f);otrCamino(x,[[88,32],[96,32],[96,60],[88,60]],"#c9d6e3","#f4f4f4",f);tTxt(x,"plasma con albúmina",18,72,TPAL.blanco,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"PROMETHEUS",TPAL.txt);pB(x,16,26,40,40,"#132b40","#2b4a6b");pTxt(x,"FPSA",26,42,TPAL.txt,7);
+   pB(x,70,22,18,20,"#0e1c2c",TPAL.gris);pB(x,70,50,18,20,"#0e1c2c",TPAL.naranja);pB(x,110,30,30,30,"#132b40",TPAL.azul);pTxt(x,"HD",118,42,TPAL.azul,7);
+   otrCamino(x,[[56,40],[64,40],[64,32],[70,32]],"#c9d6e3","#f4f4f4",f);otrCamino(x,[[88,32],[96,32],[96,60],[88,60]],"#c9d6e3","#f4f4f4",f);pTxt(x,"plasma con albúmina",18,72,TPAL.blanco,7)}},
  {t:"<b>Evidencia</b>: bajan bilirrubina y amonio y mejora la encefalopatía, pero RELIEF, FULMAR y HELIOS <b>no</b> mostraron más supervivencia. Hoy el recambio plasmático tiene mejor respaldo.",
   dib:(x,f)=>trrcLista(x,f,"QUÉ DICEN LOS ENSAYOS",["RELIEF (MARS, ACLF): neutro","FULMAR (MARS, FHA): neutro","HELIOS (Prometheus): neutro","Larsen (recambio, FHA): benéfico","APACHE (recambio, ACLF): +"],TPAL.amar)}];
 
 const OTR_L3=[
  {t:"<b>Adsorción</b>: la sangre atraviesa una columna con superficie enorme que 'pega' moléculas. Quita lo que se adhiere, no lo que filtra la membrana.",
-  dib:(x,f)=>{tTxt(x,"COLUMNA DE ADSORCIÓN",4,3,TPAL.txt,8);tBox(x,60,14,40,70,"#132b40","#2b4a6b");
+  dib:(x,f)=>{pFondo(x);pTit(x,"COLUMNA DE ADSORCIÓN",TPAL.txt);pB(x,60,14,40,70,"#132b40","#2b4a6b");
    for(let i=0;i<24;i++){x.fillStyle="#6f8aa3";x.beginPath();x.arc(66+(i%5)*7,20+Math.floor(i/5)*12,3,0,7);x.fill()}
-   for(let i=0;i<8;i++){const y=(f*1.5+i*10)%80,cap=y>30&&i%2===0;tBox(x,cap?66+(i%5)*7:64+i*4,cap?20+Math.floor(i/2)*12:14+y,3,3,cap?"#f08a24":"#f5d33a")}
-   tTxt(x,"entra",20,16,TPAL.rojo,7);tTxt(x,"sale limpia",108,76,TPAL.azul,7)}},
+   for(let i=0;i<8;i++){const y=(f*1.5+i*10)%80,cap=y>30&&i%2===0;pB(x,cap?66+(i%5)*7:64+i*4,cap?20+Math.floor(i/2)*12:14+y,3,3,cap?"#f08a24":"#f5d33a")}
+   pTxt(x,"entra",20,16,TPAL.rojo,7);pTxt(x,"sale limpia",108,76,TPAL.azul,7)}},
  {t:"Cada columna atrapa algo distinto: <b>CytoSorb</b> moléculas medianas (citocinas, mioglobina, fármacos); <b>polimixina B</b> endotoxina; <b>Seraph</b> patógenos; <b>oXiris</b> es un filtro de TRRC que además adsorbe.",
-  dib:(x,f)=>{tTxt(x,"¿QUÉ ATRAPA?",4,3,TPAL.txt,8);[["CytoSorb","5–60 kDa",TPAL.naranja],["Polimixina B","endotoxina",TPAL.verde],["Seraph 100","bacterias/virus",TPAL.morado],["oXiris","endotoxina + TRRC",TPAL.azul]].forEach((r,i)=>{
-   const on=Math.floor(f/14)%4===i;tBox(x,8,16+i*18,144,14,on?"#17283a":"#0e1c2c",r[2]);tTxt(x,r[0],12,19+i*18,r[2],8);tTxt(x,r[1],80,20+i*18,TPAL.dim,7)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿QUÉ ATRAPA?",TPAL.txt);[["CytoSorb","5–60 kDa",TPAL.naranja],["Polimixina B","endotoxina",TPAL.verde],["Seraph 100","bacterias/virus",TPAL.morado],["oXiris","endotoxina + TRRC",TPAL.azul]].forEach((r,i)=>{
+   const on=Math.floor(f/14)%4===i;pB(x,8,16+i*18,144,14,on?"#17283a":"#0e1c2c",r[2]);pTxt(x,r[0],12,19+i*18,r[2],8);pTxt(x,r[1],80,20+i*18,TPAL.dim,7)})}},
  {t:"La columna <b>se satura</b> en horas y también atrapa <b>antibióticos</b>. Sin plan de cambio ni ajuste de dosis, puedes quitar más fármaco que citocina.",
-  dib:(x,f)=>{tTxt(x,"SATURACIÓN",4,3,TPAL.txt,8);const s=Math.min(1,(f%120)/90);tBox(x,20,30,120,14,"#0e1c2c","#2b4a6b");tBox(x,20,30,Math.round(120*s),14,s>.8?TPAL.bad:TPAL.naranja);
-   tTxt(x,Math.round(s*100)+" % saturada",54,33,TPAL.txt,7);tTxt(x,"antibiótico también se adsorbe",14,56,TPAL.warn,7);tTxt(x,"CytoSorb: máx. 24 h/cartucho",24,68,TPAL.dim,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"SATURACIÓN",TPAL.txt);const s2=Math.min(1,(f%120)/90);
+   pPanel(x,12,16,26,56,"#2a3a4a");for(let r=0;r<10;r++)for(let c=0;c<4;c++){const lleno=(r/10)<s2;pC(x,18+c*5,22+r*5,2,lleno?((r+c)%3?TPAL.naranja:"#7fb2ff"):"#4a5a6a")}pTxt(x,"columna",25,74,TPAL.dim,5,{al:"c"});
+   pMed(x,48,20,104,10,s2,s2>.8?TPAL.bad:TPAL.naranja);pTxt(x,Math.round(s2*100)+" % saturada",100,22,TPAL.txt,5,{al:"c"});
+   pDato(x,48,36,50,"citocinas",s2>.8?"ya no":"se pegan",s2>.8?TPAL.bad:TPAL.ok);pDato(x,102,36,50,"antibiótico","también",TPAL.warn);
+   pReloj(x,56,66,(f/10|0)%12);pTxt(x,"máx. 24 h por cartucho",66,63,"#a8c4dc",5);pRot(x,"cambia el cartucho y ajusta dosis")}},
  {t:"<b>Quizá</b>: polimixina B con EAA 0.60–0.89 y MODS alto (Tigris; SSC 2026 aún en contra); retiro de ticagrelor en cirugía urgente. <b>No</b>: sepsis 'de rutina' o fuente sin controlar.",
   dib:(x,f)=>trrcLista(x,f,"DECISIÓN",["fuente y antibiótico primero","perfil definido (EAA, fármaco)","objetivo medible","plan de cambio y dosis","suspende si no cambia"],TPAL.ok)}];
 
 const OTR_L4=[
  {t:"<b>Aquaféresis</b>: ultrafiltración aislada de bajo flujo (Qb 10–40 mL/min) por venas periféricas. Quita agua y sodio isotónico, sin dializante ni reposición.",
-  dib:(x,f)=>{tTxt(x,"AQUAFÉRESIS",4,3,TPAL.txt,8);tBox(x,120,26,30,50,"#132b40","#2b4a6b");tTxt(x,"brazo",124,30,TPAL.txt,7);
-   otrCamino(x,[[124,50],[80,50],[80,36]],TPAL.rojo,"#ffb3b3",f,.7);tBox(x,74,22,12,14,"#132b40",TPAL.rojo);otrCamino(x,[[80,22],[80,14],[100,14],[100,62],[124,62]],TPAL.azul,"#bcd8f0",f,.7);
-   otrCamino(x,[[74,29],[50,29],[50,48]],TPAL.amar,"#fff4a8",f,.4);tBox(x,42,48,16,22,"#0e1c2c",TPAL.amar);tTxt(x,"UF",45,58,TPAL.amar,7)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"AQUAFÉRESIS",TPAL.txt);pB(x,120,26,30,50,"#132b40","#2b4a6b");pTxt(x,"brazo",124,30,TPAL.txt,7);
+   otrCamino(x,[[124,50],[80,50],[80,36]],TPAL.rojo,"#ffb3b3",f,.7);pB(x,74,22,12,14,"#132b40",TPAL.rojo);otrCamino(x,[[80,22],[80,14],[100,14],[100,62],[124,62]],TPAL.azul,"#bcd8f0",f,.7);
+   otrCamino(x,[[74,29],[50,29],[50,48]],TPAL.amar,"#fff4a8",f,.4);pB(x,42,48,16,22,"#0e1c2c",TPAL.amar);pTxt(x,"UF",45,58,TPAL.amar,7)}},
  {t:"El agua sale del <b>plasma</b>; el intersticio la repone (<b>rellenado</b>). Si quitas más rápido de lo que se rellena, sube el hematocrito y cae la presión.",
-  dib:(x,f)=>{tTxt(x,"RELLENADO PLASMÁTICO",4,3,TPAL.txt,8);tBox(x,10,24,60,46,"#0e2a3a","#2b4a6b");tTxt(x,"intersticio",14,27,"#9fe8ff",7);
-   tBox(x,90,24,60,46,"#2a0e14","#5a1a22");tTxt(x,"plasma",96,27,"#ffb3b3",7);for(let i=0;i<3;i++){const p=(f*1.2+i*15)%30;tBox(x,70+p*.6,40+i*8,3,2,"#9fe8ff")}
-   const h=33+Math.min(8,Math.floor(f/12));tTxt(x,"Hto "+h+" %",104,58,h>37?TPAL.bad:TPAL.txt,8)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"RELLENADO PLASMÁTICO",TPAL.txt);pB(x,10,24,60,46,"#0e2a3a","#2b4a6b");pTxt(x,"intersticio",14,27,"#9fe8ff",7);
+   pB(x,90,24,60,46,"#2a0e14","#5a1a22");pTxt(x,"plasma",96,27,"#ffb3b3",7);for(let i=0;i<3;i++){const p=(f*1.2+i*15)%30;pB(x,70+p*.6,40+i*8,3,2,"#9fe8ff")}
+   const h=33+Math.min(8,Math.floor(f/12));pTxt(x,"Hto "+h+" %",104,58,h>37?TPAL.bad:TPAL.txt,8)}},
  {t:"<b>Ensayos</b>: UNLOAD (más peso perdido, menos reingresos), CARRESS-HF (en cardiorrenal, peor creatinina y más eventos), AVOID-HF (UF ajustable, detenido antes, sin diferencia clara).",
   dib:(x,f)=>trrcLista(x,f,"ENSAYOS",["UNLOAD 2007: favorable","CARRESS-HF 2012: desfavorable","AVOID-HF 2016: incierto","ESC: UF IIb en refractario"],TPAL.amar)},
  {t:"Usa la UF como <b>rescate</b> tras diuréticos escalonados guiados por natriuresis. Ajusta la velocidad a presión, hematocrito y creatinina; no a los kilos que faltan.",
-  dib:(x,f)=>{tTxt(x,"UF AJUSTABLE",4,3,TPAL.txt,8);const pts=[];for(let i=0;i<=28;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);pts.push([10+i*5,80-v/5])}
-   x.strokeStyle=TPAL.amar;x.lineWidth=1.5;x.beginPath();pts.slice(0,Math.min(pts.length,1+Math.floor(f/3)%pts.length)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
-   tTxt(x,"mL/h según tolerancia",40,80,TPAL.dim,7)}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"UF AJUSTABLE",TPAL.txt);const g=pGraf(x,4,14,100,58,{ylab:"mL/h",xlab:"horas"});const n=1+Math.floor(f/3)%29,P=[];
+   for(let i=0;i<n;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);P.push([g.X(i/28),g.Y(v/260)])}pPoli(x,P,TPAL.amar,2);if(P.length){const q=P[P.length-1];pBola(x,q[0],q[1],2,"#ffffff")}
+   const i=n-1,pa=i>18?"baja":"ok";pDato(x,108,14,48,"presión",i>18?"cae":"estable",i>18?TPAL.bad:TPAL.ok);pDato(x,108,38,48,"Hto",i>18?"↑ 38 %":"33 %",i>18?TPAL.warn:TPAL.txt);pDato(x,108,62,48,"creatinina",i>18?"↑":"=",i>18?TPAL.warn:TPAL.txt);
+   pTxt(x,"ajusta a la tolerancia",54,76,"#a8c4dc",5,{al:"c"});pRot(x,i>18?"cae la presión: baja la UF":"no persigas los kilos")}}];
 
 /* fichas de guardia (láminas de lista) */
 const OTR_F1=[

@@ -76,9 +76,9 @@ const dpSig=x=>(x>=0?"+":"")+tN(x,0);
 
 /* ---------- dibujo (coordenadas lógicas 160×96; la lámina ya escala ×2, la pantalla usa dpEsc) ---------- */
 function dpEsc(x){x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false}
-function dpR(x,X,Y,W,H,c){x.fillStyle=c;x.fillRect(X,Y,W,H)}
-function dpT(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||4.5)+"px monospace";x.textBaseline="top";x.fillText(s,X,Y)}
-function dpL(x,pts,c,w){x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()}
+function dpR(x,X,Y,W,H,c){pR(x,X,Y,W,H,c)}
+function dpT(x,s,X,Y,c,px){return pTxt(x,s,X,Y,c,px||4.5)}
+function dpL(x,pts,c,w){pPoli(x,pts,c,Math.max(1,Math.round(w||1)))}
 // bolsa de DPCA: cuerpo transparente, franja de color de la concentración y puerto
 let dpLinAct="bax";
 function dpBolsa(x,X,Y,s,lleno,et){const S=dpS(s,dpLinAct);lleno=lleno==null?1:lleno;
@@ -88,7 +88,7 @@ function dpBolsa(x,X,Y,s,lleno,et){const S=dpS(s,dpLinAct);lleno=lleno==null?1:l
 function dpDren(x,X,Y,niv,turbio){dpR(x,X,Y,13,11,"#cfd9e2");dpR(x,X+1,Y+1,11,9,"#f4f4f4");dpR(x,X+1,Y+1+9*(1-niv),11,9*niv,turbio?"#d9cfa6":"#f6eeb0");
  if(turbio)for(let i=0;i<5;i++)dpR(x,X+2+(i*3)%9,Y+4+(i*5)%5,1,1,"#a89a6a")}
 // paciente: abdomen con nivel de líquido, edema, hidrotórax, catéter
-function dpPersona(x,X,Y,o){o=o||{};const piel="#e5b48f",ropa="#2f7de1";
+function dpPersona(x,X,Y,o){o=o||{};const piel="#e5b48f",ropa="#2f7de1";const e0=tCl(o.edema||0,0,3);pR(x,X+6,Y-1,10,10,PXO);pR(x,X+2,Y+8,18,21,PXO);pR(x,X,Y+9,23,15,PXO);pR(x,X+4-e0/2,Y+27,6+e0,12,PXO);pR(x,X+12-e0/2,Y+27,6+e0,12,PXO);if(o.hernia)pR(x,X+14,Y+25,8,6,PXO);
  dpR(x,X+7,Y,8,8,piel);dpR(x,X+7,Y,8,2,"#3a2a1c");dpR(x,X+9,Y+3,1,1,"#1c1f2b");dpR(x,X+12,Y+3,1,1,"#1c1f2b");
  dpR(x,X+3,Y+9,16,19,ropa);dpR(x,X+1,Y+10,3,13,piel);dpR(x,X+18,Y+10,3,13,piel);
  // pulmones (si hidrotórax, derrame derecho blanco)
@@ -115,7 +115,7 @@ function dpPantalla(x,v,t){dpLinAct=v.lin||"bax";const R=dpSim(v);t=t||0;dpEsc(x
  const fase=fr<.25?"LLENADO":fr<.75?"PERMANENCIA":"DRENAJE",abd=fr<.25?fr/.25:fr<.75?1:1-(fr-.75)/.25;
  if(R.mod==="dpca"){
   R.dw.slice(0,6).forEach((d,i)=>{const X=4+i*15,a=i===k;dpBolsa(x,X,12+(a?0:3),d.sol,a&&fr<.25?1-fr/.25:i<k?0:1);if(a)dpR(x,X,32,12,1,"#9fe8ff");dpT(x,d.f==="noche"?"noche":"día",X,35,a?"#9fe8ff":TPAL.dim,3.6)});
-  dpDren(x,96,40,fr>.75?(fr-.75)/.25:0,v.turbio);dpT(x,"drenaje",93,52,TPAL.dim,3.6);
+  dpDren(x,96,40,fr>.75?(fr-.75)/.25:0,v.turbio);pTxt(x,"drenaje",94,46,TPAL.dim,4.5,{al:"r"});
   if(act){const X=4+k*15+6;dpL(x,[[X,32],[X,44],[118,44],[118,36]],fr<.25?"#9fe8ff":"#4a5664",1);dpL(x,[[118,40],[102,40]],fr>.75?"#f6eeb0":"#4a5664",1)}
  }else{const cic=R.dw.filter(d=>d.f.startsWith("ciclo")).length,l1=act?(act.f.startsWith("ciclo")?"CICLO "+(k+1)+"/"+cic:"DÍA HÚMEDO"):"",l2={LLENADO:"LLENA",PERMANENCIA:"PERM",DRENAJE:"DRENA"}[fase]+" "+tN(act?act.V*1000*(fase==="DRENAJE"?1:abd):0,0);
   dpCicladora(x,6,22,l1,l2,v.sola||"g15",t);
@@ -123,14 +123,14 @@ function dpPantalla(x,v,t){dpLinAct=v.lin||"bax";const R=dpSim(v);t=t||0;dpEsc(x
   if(v.ult&&v.ult!=="no")dpBolsa(x,56+Math.min(3,R.bolsas-1)*13,14,v.ult,1);
   dpL(x,[[52,40],[118,40],[118,36]],fase==="LLENADO"?"#9fe8ff":"#4a5664",1);dpL(x,[[30,52],[30,56],[96,56]],fase==="DRENAJE"?"#f6eeb0":"#4a5664",1);
   dpDren(x,96,50,fase==="DRENAJE"?1-abd:0,v.turbio)}
- dpPersona(x,128,12,{abd,edema:v.edema||0,turbio:v.turbio});dpT(x,fase,122,52,"#d8f3ff",3.6);
+ dpPersona(x,128,12,{abd,edema:v.edema||0,turbio:v.turbio});pTxt(x,fase.toLowerCase(),158,52,"#d8f3ff",4.5,{al:"r"});
  // línea de 24 h: ancho proporcional al tiempo, barra de UF hacia arriba (+) o abajo (−)
  dpR(x,2,59,156,26,"#0a1a2c");dpT(x,"24 h · UF por permanencia",4,59.5,TPAL.dim,3.6);const y0=74;dpL(x,[[4,y0],[156,y0]],"#2b4a6b",.5);
- const tot=R.dw.reduce((a,d)=>a+d.t,0)||1;let X=4;R.dw.forEach((d,i)=>{const w=Math.max(2,152*d.t/(Math.max(1440,tot))),S=DP_SOL[d.sol],h=tCl(d.d.uf/40,-10,10);
+ const tot=R.dw.reduce((a,d)=>a+d.t,0)||1;let X=4;R.dw.forEach((d,i)=>{const w=Math.max(2,152*d.t/(Math.max(1440,tot))),S=DP_SOL[d.sol],h=tCl(d.d.uf/40,-9,9);
   dpR(x,X,y0+.5,w-.5,2,S.c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);if(i===k)dpR(x,X,y0+3,w-.5,.6,"#ffffff");X+=w});
  dpR(x,0,87,160,9,"#0b2338");
- dpT(x,"Kt/V "+tN(R.ktv,2),2,89,R.ktv>=1.7?TPAL.ok:TPAL.warn,4.3);dpT(x,"Glu "+tN(R.glu,0)+" g",42,89,R.glu>=130?TPAL.warn:"#9fe8ff",4.3);
- dpT(x,"Na "+tN(R.na,0)+" mmol",82,89,R.na<70?TPAL.warn:"#9fe8ff",4.3);dpT(x,(R.mod==="dpa"?"⏱"+dpH(R.tc):R.dw.length+" bolsas"),128,89,"#9fe8ff",4.3);
+ {const H=[["Kt/V "+tN(R.ktv,2),R.ktv>=1.7?TPAL.ok:TPAL.warn],["Glu "+tN(R.glu,0)+" g",R.glu>=130?TPAL.warn:"#9fe8ff"],["Na "+tN(R.na,0),R.na<70?TPAL.warn:"#9fe8ff"],[(R.mod==="dpa"?dpH(R.tc)+" h":R.dw.length+" bolsas"),"#9fe8ff"]];
+  const ws=H.map(h=>pW(x,h[0],4.5)),gap=(156-ws.reduce((a,b)=>a+b,0))/3;let X=2;H.forEach((h,i)=>{pTxt(x,h[0],X,88.5,h[1],4.5);X+=ws[i]+gap})}
  x.setTransform(1,0,0,1,0,0)}
 
 /* ---------- 1. SIMULADORES (DPCA con bolsas · DPA con cicladora) ---------- */
@@ -212,7 +212,7 @@ function dpProdDib(x,v){dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);const P=DP_PROD[v.pr
  const L=[["Na",P.na],["Ca",P.ca],["Mg",P.mg],["Cl",P.cl]];dpT(x,P.n.slice(0,30),58,4,"#9fe8ff",4.5);
  L.forEach((z,k)=>{dpT(x,z[0],58,14+k*8,TPAL.dim,4.5);dpR(x,70,15+k*8,Math.max(1,z[1]/(z[0]==="Na"||z[0]==="Cl"?140:2)*60),4,z[0]==="Ca"?(z[1]<1.5?TPAL.ok:TPAL.warn):"#2f7de1");dpT(x,tN(z[1],2),134,14+k*8,"#d8f3ff",4.5)});
  dpT(x,"buffer: "+P.buf,58,48,"#d8f3ff",4);dpT(x,"pH "+P.ph,58,55,"#d8f3ff",4);dpT(x,"osm "+P.osm[Math.min(i,P.osm.length-1)]+" mOsm/L",58,62,"#d8f3ff",4);
- dpT(x,"mmol/L · etiqueta de texto, sin logotipos",4,88,TPAL.dim,4);x.setTransform(1,0,0,1,0,0)}
+ dpT(x,"mmol/L · etiquetas sin marca",4,88,TPAL.dim,4);x.setTransform(1,0,0,1,0,0)}
 const DP_SOLS={id:"dp_sols",titulo:"Soluciones y sistemas",
  intro:'Composición de las bolsas más usadas (Baxter/Vantive y Fresenius) para recetar con nombre comercial. Las presentaciones cambian por país: confirma con tu farmacia y el inserto.',
  campos:[{k:"prod",lab:"Solución",v:"pd2",opts:DP_PRODOP},{k:"conc",lab:"Concentración (solo glucosa)",v:0,opts:[[0,"Baja (1.5 %)"],[1,"Media (2.5 / 2.3 %)"],[2,"Alta (4.25 %)"]]},
@@ -374,198 +374,233 @@ const DP_PERIT={id:"dp_perit",titulo:"Peritonitis: diagnóstico y antibiótico I
 
 /* ---------- 6. LÁMINAS ---------- */
 // capilar peritoneal (arriba sangre, abajo cavidad) con poros
-function dpCapilar(x,f){dpR(x,6,14,148,22,"#5a1a22");dpR(x,6,36,148,4,"#c9a27a");dpR(x,6,40,148,34,"#123049");
- dpT(x,"capilar",8,16,"#ffb3b3",6);dpT(x,"cavidad peritoneal",8,64,"#9fe8ff",6)}
-function dpCurva(x,X,Y,W,H,fn,t0,t1,y0,y1,c,w){x.strokeStyle=c;x.lineWidth=w||1;x.beginPath();for(let i=0;i<=40;i++){const t=t0+(t1-t0)*i/40,v=fn(t);x.lineTo(X+W*i/40,Y+H-(v-y0)/(y1-y0)*H)}x.stroke()}
+/* pared peritoneal en corte: capilar con eritrocitos, endotelio con poros, intersticio, mesotelio y cavidad con dializado.
+   poros: [[x,"p"|"g"|"a"]] (pequeño, grande, acuaporina) */
+function dpPared(x,f,poros,o){o=o||{};if(!o.sinFondo)pFondo(x);pR(x,0,11,160,23,"#6a1a26");pR(x,0,13,160,19,"#8a2a36");for(let i=0;i<6;i++){const X=(i*30+f*2)%180-10;pG(x,()=>rbc(X,22,3))}
+ pR(x,0,34,160,6,"#e898ac");pR(x,0,34,160,1,"#f8c8d4");for(let i=0;i<160;i+=20){pR(x,i,34,1,6,"#c27088");pO(x,i+10,37,4,1,"#6a3a8a")}
+ for(const [X,t] of poros||[]){if(t==="p")pR(x,X-1,34,3,6,"#2a1a1a");else if(t==="g")pR(x,X-3,34,7,6,"#0a0a0a");else{pR(x,X-1,34,3,6,"#1d6a8a");pR(x,X,34,1,6,"#9fe8ff")}}
+ pR(x,0,40,160,9,o.inter||"#f4dcc8");for(let i=0;i<8;i++)pL(x,i*22,42,i*22+14,47,"#e0b8a0");pR(x,0,49,160,2,"#d8a080");pR(x,0,51,160,35,o.cav||"#1f5a7a");for(let i=0;i<160;i+=8)pR(x,(i+f)%160,60+(i*7)%20,3,1,"#3a7a9a")}
+function dpCapilar(x,f){dpPared(x,f,[[14,"p"],[31,"p"],[48,"p"],[65,"p"],[82,"p"],[99,"p"],[116,"p"],[133,"p"]],{sinFondo:1});pTxt(x,"capilar",4,14,"#ffc0c8",5);pTxt(x,"cavidad peritoneal",4,76,"#9fe8ff",5)}
+function dpCurva(x,X,Y,W,H,fn,t0,t1,y0,y1,c,w){const P=[];for(let i=0;i<=40;i++){const t=t0+(t1-t0)*i/40,v=fn(t);P.push([X+W*i/40,Y+H-(v-y0)/(y1-y0)*H])}pPoli(x,P,PXO,3);pPoli(x,P,c,1)}
 const DP_PAV={dp:.65,aq:1,reab:1,na:138};
 const DP_L1=[
  {t:"<b>Modelo de tres poros</b>: el peritoneo funciona como la pared del capilar. Poros pequeños (40–50 Å, >95 %), poros grandes (~250 Å, muy escasos) y acuaporinas-1 (<4 Å, ~2 %).",
-  dib:(x,f)=>{dpT(x,"TRES POROS",4,3,TPAL.txt,7);dpCapilar(x,f);
-   for(let i=0;i<8;i++)dpR(x,14+i*17,36,4,4,"#3a2a1c");dpR(x,120,35,8,6,"#1d1d1d");dpR(x,60,36,1.5,4,"#9fe8ff");dpR(x,94,36,1.5,4,"#9fe8ff");
-   dpT(x,"pequeño",8,44,"#f5d33a",5.5);dpT(x,"grande",112,44,"#f08a24",5.5);dpT(x,"AQP-1",52,44,"#9fe8ff",5.5);
-   const p=(f%30)/30;dpR(x,60,28+p*20,1.5,2,"#9fe8ff");dpR(x,15,26+p*22,2,2,"#f5d33a");dpR(x,122,26+((f+15)%30)/30*20,3,3,"#f08a24")}},
+  dib:(x,f)=>{dpPared(x,f,[[18,"p"],[34,"p"],[50,"p"],[66,"a"],[82,"p"],[98,"a"],[114,"p"],[132,"g"]]);pTit(x,"TRES POROS");const p=(f%30)/30;
+   pAct(x,"ion","urea",18,24+p*36);pAct(x,"ion","agua",66,24+p*36);pAct(x,"ion","agua",98,30+p*30);pAct(x,"alb","",132,22+p*38);
+   pEti(x,"pequeño",18,62,"#f5d33a","#1c2a44",{al:"c"});pEti(x,"AQP-1",82,62,"#9fe8ff","#1c2a44",{al:"c"});pEti(x,"grande",136,62,"#f08a24","#1c2a44",{al:"c"});
+   pTxt(x,">95 %",18,72,TPAL.txt,5,{al:"c"});pTxt(x,"~2 %, solo agua",82,72,TPAL.txt,5,{al:"c"});pTxt(x,"escasos",136,72,TPAL.txt,5,{al:"c"});pRot(x,"el peritoneo = pared capilar")}},
  {t:"<b>Acuaporinas</b>: solo pasa agua libre, sin sodio, empujada por la glucosa (σ ≈ 1 en este poro). Explican cerca de la mitad de la UF con glucosa.",
-  dib:(x,f)=>{dpT(x,"ACUAPORINA-1",4,3,TPAL.txt,7);dpCapilar(x,f);dpR(x,74,36,4,4,"#1d6a8a");
-   for(let i=0;i<4;i++){const p=((f+i*8)%32)/32;dpR(x,75,20+p*34,2,2,"#9fe8ff")}
-   for(let i=0;i<6;i++)dpR(x,20+i*8,24,2,2,"#ffd166");dpT(x,"Na⁺ se queda",14,28,"#ffd166",5.5);
-   for(let i=0;i<7;i++)dpR(x,96+(i*7)%40,48+(i*5)%16,3,3,"#f5f5f5");dpT(x,"glucosa",100,66,"#f5f5f5",5.5)}},
+  dib:(x,f)=>{dpPared(x,f,[[76,"a"]]);pTit(x,"ACUAPORINA-1");for(let i=0;i<4;i++){const p=((f+i*8)%32)/32;pGota(x,76,16+p*44)}
+   for(let i=0;i<5;i++){const b=(f+i*3)%10;pAct(x,"ion","na",22+i*10,26-(b<5?0:1))}pL(x,20,32,64,32,"#ffd166");pEti(x,"Na+ se queda",44,14,"#ffd166","#1c2a44",{al:"c"});
+   for(let i=0;i<7;i++)pAct(x,"ion","glu",100+(i*9)%50,58+(i*5)%16);pEti(x,"glucosa jala",126,50,"#ffffff","#1c2a44",{al:"c"});pRot(x,"agua libre: cribado de Na")}},
  {t:"<b>Poros pequeños</b>: urea, creatinina y glucosa difunden; el agua va con su sodio (convección). Aquí también se <b>reabsorbe</b> líquido cuando se agota el gradiente.",
-  dib:(x,f)=>{dpT(x,"POROS PEQUEÑOS",4,3,TPAL.txt,7);dpCapilar(x,f);for(let i=0;i<8;i++)dpR(x,14+i*17,36,4,4,"#3a2a1c");
-   for(let i=0;i<6;i++){const p=((f+i*6)%30)/30;dpR(x,15+i*17,20+p*34,2,2,"#f5d33a");dpR(x,32+i*17,54-p*34,2,2,"#f5f5f5")}
-   dpT(x,"urea, creat ↓",100,18,"#f5d33a",5.5);dpT(x,"glucosa ↑",100,66,"#f5f5f5",5.5)}},
+  dib:(x,f)=>{dpPared(x,f,[[14, "p"], [31, "p"], [48, "p"], [65, "p"], [82, "p"], [99, "p"], [116, "p"], [133, "p"]]);pTit(x,"POROS PEQUEÑOS");for(let i=0;i<4;i++){const p=((f+i*6)%30)/30;pAct(x,"ion",i%2?"cr":"urea",14+i*34,22+p*40);pAct(x,"ion","glu",31+i*34,62-p*40);pGota(x,48+i*34,22+p*40)}
+   pEti(x,"urea, creat ↓",120,14,"#f5d33a","#1c2a44",{al:"c"});pEti(x,"glucosa ↑",120,64,"#ffffff","#1c2a44",{al:"c"});pTxt(x,"agua con su Na",40,74,"#9fe8ff",5);pRot(x,"difusión y convección")}},
  {t:"<b>Icodextrina</b> no cruza: actúa como coloide en los poros pequeños (σ ≈ 0.5) y sostiene la UF 12–16 h. No usa acuaporinas, por eso <b>no hay cribado de sodio</b>.",
-  dib:(x,f)=>{dpT(x,"ICODEXTRINA",4,3,TPAL.txt,7);dpCapilar(x,f);for(let i=0;i<8;i++)dpR(x,14+i*17,36,4,4,"#3a2a1c");
-   for(let i=0;i<9;i++)dpR(x,12+(i*16)%136,48+(i*7)%18,6,4,"#9b59d0");
-   for(let i=0;i<5;i++){const p=((f+i*6)%30)/30;dpR(x,15+i*34,24+p*22,2,2,"#9fe8ff");dpR(x,18+i*34,26+p*22,2,2,"#ffd166")}
-   dpT(x,"agua + Na",104,18,"#ffd166",5.5)}}];
+  dib:(x,f)=>{dpPared(x,f,[[14, "p"], [31, "p"], [48, "p"], [65, "p"], [82, "p"], [99, "p"], [116, "p"], [133, "p"]]);pTit(x,"ICODEXTRINA");for(let i=0;i<9;i++){const X=12+(i*16)%136,Y=58+(i*7)%18;for(let k=0;k<4;k++)pR(x,X+k*3,Y+(k%2),3,3,k%2?"#b07ae0":"#9b59d0")}
+   for(let i=0;i<4;i++){const p=((f+i*6)%30)/30;pGota(x,14+i*34,22+p*36);pAct(x,"ion","na",20+i*34,24+p*36)}pEti(x,"agua + Na",120,14,"#ffd166","#1c2a44",{al:"c"});pEti(x,"no cruza: coloide",80,76,"#c8a0f0","#2a1c44",{al:"c"});pRot(x,"UF de 12 a 16 h")}}];
 const DP_L2=[
  {t:"<b>PET</b>: 2 L, 4 h. El D/P de creatinina sube conforme difunde; la glucosa del dializado (D/D0) baja porque se absorbe. Las dos curvas son espejo.",
-  dib:(x,f)=>{dpT(x,"PET · 4 HORAS",4,3,TPAL.txt,7);dpR(x,10,14,64,62,"#0a1a2c");dpR(x,86,14,64,62,"#0a1a2c");dpT(x,"D/P creat",12,16,"#f5d33a",5);dpT(x,"D/D0 gluc",88,16,"#f5f5f5",5);
+  dib:(x,f)=>{pFondo(x);pTit(x,"PET · 4 HORAS");dpR(x,10,14,64,62,"#0a1a2c");dpR(x,86,14,64,62,"#0a1a2c");dpT(x,"D/P creat",12,16,"#f5d33a",5);dpT(x,"D/D0 gluc",88,16,"#f5f5f5",5);
    const h=Math.min(4,(f%60)/12);dpCurva(x,10,22,64*h/4,52,t=>1-Math.pow(.35,t/4),0,h,0,1,"#f5d33a",1.2);dpCurva(x,86,22,64*h/4,52,t=>Math.pow(.38,t/4),0,h,0,1,"#f5f5f5",1.2);
    dpT(x,tN(h,1)+" h",68,80,TPAL.dim,6)}},
  {t:"<b>Rápido (alto)</b>: D/P ≥ 0.82. Depura bien pero pierde pronto el gradiente de glucosa y reabsorbe en permanencias largas. Más mortalidad si no se ajusta.",
-  dib:(x,f)=>{dpT(x,"RÁPIDO vs LENTO",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");
+  dib:(x,f)=>{pFondo(x);pTit(x,"RÁPIDO vs LENTO");dpR(x,10,14,140,62,"#0a1a2c");
    dpCurva(x,10,16,140,56,t=>dpDwell("g25",2,t,{dp:.88,aq:1,reab:1,na:138}).uf,0,720,-600,900,TPAL.bad,1.3);
    dpCurva(x,10,16,140,56,t=>dpDwell("g25",2,t,{dp:.42,aq:1,reab:1,na:138}).uf,0,720,-600,900,TPAL.ok,1.3);
    dpL(x,[[10,16+56*900/1500],[150,16+56*900/1500]],"#2b4a6b",.5);dpT(x,"UF con 2.5 %, 0–12 h",14,66,TPAL.dim,5.5);dpT(x,"lento",120,22,TPAL.ok,5.5);dpT(x,"rápido",116,56,TPAL.bad,5.5);
    const k=(f%40)/40;dpR(x,10+140*k,16,.6,56,"#ffffff")}},
  {t:"<b>Lento (bajo)</b>: D/P < 0.50. Mantiene la UF pero depura poco. Necesita permanencias largas y más volumen; si la función residual se va, puede no alcanzar.",
-  dib:(x,f)=>{dpT(x,"LENTO",4,3,TPAL.txt,7);const c=[["rápido",.88,TPAL.bad],["p. alto",.73,TPAL.warn],["p. bajo",.57,TPAL.azul],["lento",.42,TPAL.ok]];
+  dib:(x,f)=>{pFondo(x);pTit(x,"LENTO");const c=[["rápido",.88,TPAL.bad],["p. alto",.73,TPAL.warn],["p. bajo",.57,TPAL.azul],["lento",.42,TPAL.ok]];
    c.forEach((z,i)=>{const on=Math.floor(f/14)%4===i;dpR(x,10,16+i*17,140,13,on?"#17283a":"#0e1c2c");dpT(x,z[0],14,19+i*17,z[2],6);
     dpR(x,60,20+i*17,80*z[1],5,z[2]);dpT(x,"D/P "+z[1],100,19+i*17,on?"#ffffff":TPAL.dim,5.5)})}},
  {t:"<b>Prescribe según el transporte</b>: rápido → ciclos cortos (DPA) e icodextrina en la permanencia larga. Lento → permanencias largas, más volumen. Repite el PET si cambia la UF.",
-  dib:(x,f)=>{dpT(x,"AJUSTE",4,3,TPAL.txt,7);dpBolsa(x,20,22,"ico",1);dpBolsa(x,36,22,"g15",1);dpT(x,"rápido:",14,46,TPAL.bad,6);dpT(x,"DPA + ICO",14,54,"#9fe8ff",6);
+  dib:(x,f)=>{pFondo(x);pTit(x,"AJUSTE");dpBolsa(x,20,22,"ico",1);dpBolsa(x,36,22,"g15",1);dpT(x,"rápido:",14,46,TPAL.bad,6);dpT(x,"DPA + ICO",14,54,"#9fe8ff",6);
    dpBolsa(x,98,22,"g25",1);dpBolsa(x,114,22,"g25",1);dpT(x,"lento:",94,46,TPAL.ok,6);dpT(x,"más tiempo y L",86,54,"#9fe8ff",6);const b=Math.floor(f/8)%2;if(b)dpR(x,78,20,1,40,"#2b4a6b")}}];
 const DP_L3=[
  {t:"<b>UF con glucosa</b>: el pico llega a las 2–4 h y luego se reabsorbe. A mayor concentración, más UF y más glucosa absorbida.",
-  dib:(x,f)=>{dpT(x,"UF · GLUCOSA",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
+  dib:(x,f)=>{pFondo(x);pTit(x,"UF · GLUCOSA");dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
    [["g15","#f5d33a"],["g25","#3cbf5a"],["g425","#e0393e"]].forEach(([s,c])=>dpCurva(x,10,16,140*k,56,t=>dpDwell(s,2,t,DP_PAV).uf,0,720*k,-400,1000,c,1.3));
    dpL(x,[[10,16+56*1000/1400],[150,16+56*1000/1400]],"#2b4a6b",.5);dpT(x,"0",4,52,TPAL.dim,5);dpT(x,"12 h",134,78,TPAL.dim,5);dpT(x,tN(720*k/60,1)+" h",70,78,"#ffffff",5)}},
  {t:"<b>Icodextrina</b>: UF lenta pero sostenida (12–16 h), sin pico ni reabsorción temprana. Por eso va en la permanencia larga: noche en DPCA, día en DPA.",
-  dib:(x,f)=>{dpT(x,"GLUCOSA vs ICODEXTRINA",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
+  dib:(x,f)=>{pFondo(x);pTit(x,"GLUCOSA vs ICODEXTRINA");dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
    dpCurva(x,10,16,140*k,56,t=>dpDwell("g25",2,t,DP_PAV).uf,0,900*k,-400,1000,"#3cbf5a",1.3);dpCurva(x,10,16,140*k,56,t=>dpDwell("ico",2,t,DP_PAV).uf,0,900*k,-400,1000,"#9b59d0",1.5);
    dpL(x,[[10,16+56*1000/1400],[150,16+56*1000/1400]],"#2b4a6b",.5);dpT(x,"ico",126,34,"#9b59d0",6);dpT(x,"2.5 %",122,54,"#3cbf5a",6);dpT(x,"15 h",134,78,TPAL.dim,5)}},
  {t:"<b>Precio de la glucosa</b>: 80–200 g absorbidos al día (300–800 kcal), hiperglucemia, dislipidemia y daño de membrana con bolsas hipertónicas. Ahorra glucosa: icodextrina, sal baja, diuréticos.",
-  dib:(x,f)=>{dpT(x,"CARGA DE GLUCOSA",4,3,TPAL.txt,7);const n=Math.floor(f/10)%5;for(let i=0;i<4;i++)dpBolsa(x,14+i*16,22,i<2?"g15":i<3?"g25":"g425",1);
+  dib:(x,f)=>{pFondo(x);pTit(x,"CARGA DE GLUCOSA");const n=Math.floor(f/10)%5;for(let i=0;i<4;i++)dpBolsa(x,14+i*16,22,i<2?"g15":i<3?"g25":"g425",1);
    for(let i=0;i<n*4;i++)dpR(x,90+(i%8)*7,64-Math.floor(i/8)*6,5,5,"#f5f5f5");dpT(x,"g/día ↑",94,24,TPAL.warn,6);dpT(x,"kcal, lípidos, membrana",14,74,TPAL.dim,5.5)}},
  {t:"<b>Glucómetros</b>: la icodextrina se vuelve maltosa. Los de GDH-PQQ la leen como glucosa y dan cifras falsamente altas: riesgo de hipoglucemia por insulina de más.",
-  dib:(x,f)=>{dpT(x,"MALTOSA ≠ GLUCOSA",4,3,TPAL.txt,7);dpR(x,30,22,40,48,"#2b4a6b");dpR(x,34,26,32,18,"#0f3d52");dpT(x,Math.floor(f/8)%2?"380":"???",38,30,TPAL.bad,9);
+  dib:(x,f)=>{pFondo(x);pTit(x,"MALTOSA ≠ GLUCOSA");dpR(x,30,22,40,48,"#2b4a6b");dpR(x,34,26,32,18,"#0f3d52");dpT(x,Math.floor(f/8)%2?"380":"???",38,30,TPAL.bad,9);
    dpT(x,"GDH-PQQ",34,50,"#d8f3ff",5.5);dpR(x,96,22,40,48,"#2b4a6b");dpR(x,100,26,32,18,"#0f3d52");dpT(x,"142",104,30,TPAL.ok,9);dpT(x,"laboratorio",98,50,"#d8f3ff",5.5)}}];
 const DP_L4=[
  {t:"<b>Cribado de sodio</b>: en la primera hora con 4.25 % entra agua libre por acuaporinas; el sodio del dializado se diluye y cae (de 132 a ≈ 123 mmol/L).",
-  dib:(x,f)=>{dpT(x,"Na DEL DIALIZADO",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
+  dib:(x,f)=>{pFondo(x);pTit(x,"Na DEL DIALIZADO");dpR(x,10,14,140,62,"#0a1a2c");const k=(f%50)/50;
    dpCurva(x,10,16,140*k,56,t=>dpDwell("g425",2,t,DP_PAV).dna,0,360*k,118,140,"#ffd166",1.4);dpL(x,[[10+140/6,16],[10+140/6,72]],"#2b4a6b",.5);
    dpT(x,"1 h",22,72,TPAL.dim,5.5);dpT(x,"6 h",136,72,TPAL.dim,5.5);dpT(x,"dip",30,46,"#ffd166",6)}},
  {t:"Luego el sodio difunde desde la sangre y la curva sube. <b>Dip ≤ 5 mmol/L</b> a 1 h = baja conductancia osmótica: acuaporinas o fibrosis (ISPD 2021).",
-  dib:(x,f)=>{dpT(x,"DIP NORMAL vs BAJO",4,3,TPAL.txt,7);dpR(x,10,14,140,62,"#0a1a2c");
+  dib:(x,f)=>{pFondo(x);pTit(x,"DIP NORMAL vs BAJO");dpR(x,10,14,140,62,"#0a1a2c");
    dpCurva(x,10,16,140,56,t=>dpDwell("g425",2,t,DP_PAV).dna,0,360,118,140,"#ffd166",1.4);dpCurva(x,10,16,140,56,t=>dpDwell("g425",2,t,{dp:.65,aq:.55,reab:1,na:138}).dna,0,360,118,140,TPAL.bad,1.4);
    dpT(x,"normal",44,60,"#ffd166",5.5);dpT(x,"acuaporinas ↓",70,22,TPAL.bad,5.5);if(Math.floor(f/8)%2)dpR(x,10+140/6,16,.8,56,"#ffffff")}},
  {t:"<b>Consecuencia</b>: el agua libre sale sin sodio. Ciclos cortos de DPA quitan agua pero poco sodio: sed, hipertensión y edema. La icodextrina y las permanencias largas quitan más.",
-  dib:(x,f)=>{dpT(x,"Na REMOVIDO POR CICLO",4,3,TPAL.txt,7);const d=[[60,"g15"],[90,"g25"],[240,"g25"],[600,"ico"]];
+  dib:(x,f)=>{pFondo(x);pTit(x,"Na REMOVIDO POR CICLO");const d=[[60,"g15"],[90,"g25"],[240,"g25"],[600,"ico"]];
    d.forEach(([t,s],i)=>{const r=dpDwell(s,2,t,DP_PAV),on=Math.floor(f/12)%4===i;dpR(x,12,16+i*16,136,12,on?"#17283a":"#0e1c2c");
     dpT(x,(s==="ico"?"ICO":DP_SOL[s].t)+" "+t+" min",15,19+i*16,DP_SOL[s].c,5.5);dpR(x,84,19+i*16,Math.max(1,r.na*.6),6,"#ffd166");dpT(x,tN(r.na,0),130,19+i*16,on?"#ffffff":TPAL.dim,5.5)})}}];
 const DP_L5=[
  {t:"<b>Peritonitis</b>: dolor o efluente turbio. Cuenta células tras ≥ 2 h: > 100/µL con > 50 % PMN. Gram y cultivo en frascos de hemocultivo. No esperes el resultado.",
-  dib:(x,f)=>{dpT(x,"EFLUENTE TURBIO",4,3,TPAL.txt,7);dpDren(x,20,22,1,true);dpDren(x,40,22,1,false);dpT(x,"turbio",18,36,TPAL.warn,5.5);dpT(x,"claro",40,36,TPAL.ok,5.5);
+  dib:(x,f)=>{pFondo(x);pTit(x,"EFLUENTE TURBIO");dpDren(x,20,22,1,true);dpDren(x,40,22,1,false);dpT(x,"turbio",18,36,TPAL.warn,5.5);dpT(x,"claro",40,36,TPAL.ok,5.5);
    dpR(x,80,18,64,52,"#e8e2d0");for(let i=0;i<16;i++){const X=84+(i*13+f)%56,Y=22+(i*7)%44;dpR(x,X,Y,3,3,"#7a5ea8");dpR(x,X+1,Y+1,1,1,"#2a1a4a")}dpT(x,"PMN",104,72,"#d8f3ff",6)}},
  {t:"<b>Empírico</b> del centro, cubre gram + (cefazolina o vancomicina) y gram − (ceftazidima o aminoglucósido); cefepima sola es alternativa. Vía <b>intraperitoneal</b>, en la bolsa.",
-  dib:(x,f)=>{dpT(x,"ANTIBIÓTICO EN LA BOLSA",4,3,TPAL.txt,7);dpBolsa(x,30,20,"g15",1);dpR(x,50,26,20,3,"#d8d8d8");dpR(x,50,26,8,3,"#8fa7bd");dpR(x,70,27,6,1,"#d8d8d8");
+  dib:(x,f)=>{pFondo(x);pTit(x,"ANTIBIÓTICO EN LA BOLSA");dpBolsa(x,30,20,"g15",1);dpR(x,50,26,20,3,"#d8d8d8");dpR(x,50,26,8,3,"#8fa7bd");dpR(x,70,27,6,1,"#d8d8d8");
    const p=(f%20)/20;dpR(x,36,38+p*10,2,2,"#4fd18b");dpL(x,[[36,40],[36,58],[110,58],[110,40]],"#9fe8ff",1);dpPersona(x,104,18,{abd:.8,turbio:true})}},
  {t:"<b>Desde la cavidad</b> el antibiótico llega alto al sitio de infección y se absorbe a la sangre (la vancomicina ≈ 90 % con peritoneo inflamado). Intermitente: una permanencia ≥ 6 h al día.",
-  dib:(x,f)=>{dpT(x,"ABSORCIÓN",4,3,TPAL.txt,7);dpCapilar(x,f);for(let i=0;i<8;i++){const p=((f+i*5)%30)/30;dpR(x,14+i*17,54-p*34,2,2,"#4fd18b")}dpT(x,"inflamado = más absorción",40,78,TPAL.dim,5.5)}},
+  dib:(x,f)=>{dpPared(x,f,[[14, "p"], [31, "p"], [48, "p"], [65, "p"], [82, "p"], [99, "p"], [116, "p"], [133, "p"]],{inter:"#f0b8a8"});pTit(x,"ABSORCIÓN");for(let i=0;i<8;i++){const p=((f+i*5)%30)/30;pGota(x,14+i*17,66-p*44,"#4fd18b")}for(let i=0;i<3;i++)pAct(x,"macro","",30+i*50,44);pEti(x,"inflamado = más absorción",80,72,TPAL.warn,"#3a2a1c",{al:"c"});pRot(x,"linfáticos y poros: vuelve")}},
  {t:"<b>Antifúngico</b> siempre que haya antibióticos: nistatina o fluconazol. Si hay hongos en el efluente, <b>retira el catéter</b> de inmediato. Sin mejoría al día 5: refractaria, retiro.",
-  dib:(x,f)=>{dpT(x,"HONGOS Y DÍA 5",4,3,TPAL.txt,7);for(let i=0;i<6;i++){dpR(x,16+i*8,30+(i%2)*6,4,4,"#f5f5f5");dpR(x,19+i*8,28+(i%2)*6,2,2,"#f5f5f5")}dpT(x,"levaduras",14,46,TPAL.warn,6);
+  dib:(x,f)=>{pFondo(x);pTit(x,"HONGOS Y DÍA 5");for(let i=0;i<6;i++){dpR(x,16+i*8,30+(i%2)*6,4,4,"#f5f5f5");dpR(x,19+i*8,28+(i%2)*6,2,2,"#f5f5f5")}dpT(x,"levaduras",14,46,TPAL.warn,6);
    for(let d=1;d<=5;d++){const on=Math.floor(f/8)%5>=d-1;dpR(x,80+(d-1)*14,30,11,11,on?(d===5?TPAL.bad:"#2b4a6b"):"#0e1c2c");dpT(x,"D"+d,82+(d-1)*14,33,"#d8f3ff",5)}dpT(x,"turbio al día 5 → retiro",76,48,TPAL.bad,5.5)}}];
 const DP_L6=[
  {t:"<b>ISPD 2020</b>: prescripción dirigida a metas y decidida en conjunto. Calidad de vida, volumen, nutrición y síntomas pesan más que un Kt/V.",
-  dib:(x,f)=>{dpT(x,"DP DIRIGIDA A METAS",4,3,TPAL.txt,7);["síntomas","volumen","nutrición","vida diaria","Kt/V"].forEach((s,i)=>{const on=Math.floor(f/12)%5===i;dpR(x,14,16+i*14,132,11,on?"#17283a":"#0e1c2c");dpT(x,s,18,18+i*14,i===4?TPAL.dim:"#9fe8ff",6)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"DP DIRIGIDA A METAS");["síntomas","volumen","nutrición","vida diaria","Kt/V"].forEach((s,i)=>{const on=Math.floor(f/12)%5===i;dpR(x,14,16+i*14,132,11,on?"#17283a":"#0e1c2c");dpT(x,s,18,18+i*14,i===4?TPAL.dim:"#9fe8ff",6)})}},
  {t:"<b>Kt/V ≥ 1.7</b> ya no es meta rígida: subir dosis solo para alcanzarlo no mejora supervivencia. Si hay síntomas urémicos, sobrecarga o desnutrición, sí se aumenta.",
-  dib:(x,f)=>{dpT(x,"Kt/V",4,3,TPAL.txt,7);dpR(x,14,40,132,10,"#0e1c2c");dpR(x,14,40,132*Math.min(1,((f%50)/50)*1.3),10,"#2f7de1");dpL(x,[[14+132*1.7/2.6,34],[14+132*1.7/2.6,56]],TPAL.warn,1);
-   dpT(x,"1.7",14+132*1.7/2.6-4,26,TPAL.warn,6);dpT(x,"referencia, no meta",40,62,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"Kt/V");const g=pGraf(x,8,14,92,34,{});pMed(x,14,26,80,8,Math.min(1,((f%50)/50)*1.3),"#2f7de1");const X=14+80*1.7/2.6;pR(x,X,20,1,20,TPAL.warn);pTxt(x,"1.7",X,40,TPAL.warn,4.5,{al:"c"});pTxt(x,"referencia",54,16,TPAL.dim,4.5,{al:"c"});
+   dpPersona(x,120,16,{abd:.6,edema:(f/20|0)%2?2:0});pTxt(x,"¿síntomas?",132,56,TPAL.amar,4.5,{al:"c"});
+   ["uremia","volumen","nutrición"].forEach((t,i)=>pChip(x,t,4+i*38,62,36,(f/14|0)%3===i,TPAL.warn));pRot(x,"trata al paciente, no el número")}},
  {t:"<b>Incremental</b>: con función residual, empieza con menos (1–2 recambios o pocas noches de DPA) y sube cuando baje la orina. Resultados al menos iguales y menos carga.",
-  dib:(x,f)=>{dpT(x,"DP INCREMENTAL",4,3,TPAL.txt,7);const m=Math.floor(f/16)%4;for(let i=0;i<4;i++){dpBolsa(x,20+i*16,24,i<1+m?"g15":"g15",i<1+m?1:0);}
-   dpR(x,100,24,40,6,"#0e1c2c");dpR(x,100,24,40*(1-m/4),6,"#f6eeb0");dpT(x,"orina",104,34,TPAL.dim,6);dpT(x,"meses →",100,48,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"DP INCREMENTAL");const m=Math.floor(f/16)%4;pRinon(x,22,40,1);for(let i=0;i<4;i++){const on=i<1+m;pGota(x,34,58+((f+i*5)%8));}
+   pOrina(x,14,60,"#f2d24a",.9-m*.2);pTxt(x,"orina",20,78,"#f2d24a",4.5,{al:"c"});pFlecha(x,40,46,58,46,TPAL.txt);
+   for(let i=0;i<4;i++){const on=i<1+m;if(on)dpBolsa(x,64+i*16,22,"g15",1);else pR(x,64+i*16,22,12,17,"#22324a")}
+   pTxt(x,(1+m)+" recambio"+(m?"s":"")+"/día",94,46,TPAL.ok,7,{al:"c"});dpCal(x,64,58,4,m,TPAL.azul,i=>"M"+(i*3+1));pTxt(x,"meses",112,72,TPAL.dim,4.5);pRot(x,"menos orina → más bolsas")}},
  {t:"<b>Protege la función residual</b>: evita nefrotóxicos, hipotensión y depleción de volumen; usa diuréticos de asa en dosis altas si orina. Mídela cada 3–6 meses.",
-  dib:(x,f)=>{dpT(x,"FUNCIÓN RESIDUAL",4,3,TPAL.txt,7);dpR(x,60,22,40,40,"#6b2a2a");dpR(x,66,28,28,28,"#a8484a");const b=Math.floor(f/6)%2;dpR(x,78,62,4,10+b*2,"#f6eeb0");
-   dpT(x,"AINE ✗",14,30,TPAL.bad,6);dpT(x,"contraste ✗",14,42,TPAL.bad,6);dpT(x,"furosemida ✓",104,30,TPAL.ok,6);dpT(x,"sin hipoTA",104,42,TPAL.ok,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"FUNCIÓN RESIDUAL");pRinon(x,80,36,1.4);const b=Math.floor(f/4)%6;pGota(x,86,58+b*2);pOrina(x,80,66,"#f2d24a",.6);
+   [["AINE",TPAL.bad],["contraste",TPAL.bad],["hipotensión",TPAL.bad]].forEach(([t,c],i)=>{pEti(x,t,4,18+i*14,c,"#3a1018");pTxt(x,"✗",62,18+i*14,TPAL.bad,8)});
+   pEti(x,"furosemida",104,24,TPAL.ok,"#123a22");pTxt(x,"✓",150,24,TPAL.ok,8);pEti(x,"cada 3–6 m",104,44,"#9fe8ff","#14304a");pReloj(x,150,64,(f/4|0)%12);pRot(x,"protege cada gota de orina")}},
  {t:"<b>Inicio urgente</b> (< 2 semanas tras el catéter): DPA en decúbito con 1–1.5 L, días secos y aumento gradual. Así bajan fugas y desplazamientos del catéter.",
-  dib:(x,f)=>{dpT(x,"INICIO URGENTE",4,3,TPAL.txt,7);dpR(x,14,50,70,8,"#d9dee4");dpPersona(x,30,30,{abd:.35});dpT(x,"decúbito",20,62,"#9fe8ff",6);
-   const v=1+Math.min(1,(f%60)/60);dpT(x,tN(v,1)+" L",100,30,"#9fe8ff",9);dpT(x,"día 1 → 14",96,48,TPAL.dim,6)}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"INICIO URGENTE");dpCama(x,8,52,76);dpAcostado(x,12,52,.25+.1*Math.sin(f/8));dpBolsa(x,92,16,"g15",1-((f%40)/40));pTxt(x,"1–1.5 L",98,36,"#9fe8ff",4.5,{al:"c"});
+   pTxt(x,"decúbito",44,70,"#9fe8ff",4.5,{al:"c"});dpCal(x,110,22,4,(f/12|0)%4,TPAL.ok,i=>""+(1+i*4));pTxt(x,"volumen ↑",130,36,TPAL.ok,4.5,{al:"c"});
+   pChip(x,"días secos",110,48,46,(f/20|0)%2,TPAL.amar);pRot(x,"<2 semanas: poco volumen y acostado")}}];
 const DP_L7=[
  {t:"<b>Catéter que no drena</b>: lo más común es el estreñimiento. Luego fibrina (heparina 500 U/L en la bolsa), migración (radiografía) o atrapamiento por epiplón (laparoscopia).",
-  dib:(x,f)=>{dpT(x,"DISFUNCIÓN DEL CATÉTER",4,3,TPAL.txt,7);dpR(x,40,16,80,60,"#1d3550");dpL(x,[[120,30],[90,40],[70,62],[60,66]],"#f4f4f4",1.5);
+  dib:(x,f)=>{pFondo(x);pTit(x,"DISFUNCIÓN DEL CATÉTER");dpR(x,40,16,80,60,"#1d3550");dpL(x,[[120,30],[90,40],[70,62],[60,66]],"#f4f4f4",1.5);
    for(let i=0;i<6;i++)dpR(x,48+i*10,24+(i%2)*6,7,5,"#6a4a2a");dpT(x,"heces",48,18,"#c9a27a",5.5);if(Math.floor(f/8)%2)dpR(x,58,64,6,4,"#e8e2d0")}},
  {t:"<b>Fugas y hernias</b>: edema de la pared o genital, peso que sube sin UF. Confirma con glucosa en el líquido o TC con contraste IP. Reposo peritoneal, DPA supina o reparación.",
-  dib:(x,f)=>{dpT(x,"FUGA / HERNIA",4,3,TPAL.txt,7);dpPersona(x,60,18,{abd:.9,hernia:true,edema:1});const p=(f%20)/20;dpR(x,80,46+p*6,2,2,"#7fd3f0")}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"FUGA / HERNIA");dpPersona(x,68,20,{abd:.9,hernia:true,edema:1});const p=(f%20)/20;pGota(x,88,50+p*8);
+   pTxt(x,"edema genital",4,24,TPAL.warn,6);pTxt(x,"peso ↑ sin UF",4,40,TPAL.warn,6);pFlecha(x,56,30,66,44,TPAL.warn);
+   pTxt(x,"glucosa en",100,20,"#9fe8ff",5);pTxt(x,"el líquido",100,27,"#9fe8ff",5);pTxt(x,"TC contraste IP",100,40,"#9fe8ff",5);pChip(x,"DPA supina",104,58,52,(f/16|0)%2,TPAL.ok);pRot(x,"confirma, reposa o repara")}},
  {t:"<b>Hidrotórax</b>: derrame, casi siempre derecho, al iniciar DP. Glucosa pleural mayor que la sérica o gammagrama. Suspende o baja volúmenes; repara o pasa a HD.",
-  dib:(x,f)=>{dpT(x,"HIDROTÓRAX",4,3,TPAL.txt,7);dpPersona(x,66,16,{abd:.8,hidro:true});const p=(f%24)/24;dpR(x,73,36-p*8,2,2,"#7fd3f0");dpT(x,"diafragma",98,34,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"HIDROTÓRAX");dpPersona(x,66,16,{abd:.8,hidro:true});const p=(f%24)/24;pGota(x,73,40-p*10);
+   pTxt(x,"derrame derecho",4,22,"#9fe8ff",6);pTxt(x,"glucosa pleural",4,40,TPAL.amar,6);pTxt(x,"> sérica",4,50,TPAL.amar,6);
+   pTxt(x,"diafragma",100,30,TPAL.dim,5);pChip(x,"baja volumen",100,50,56,(f/16|0)%2,TPAL.ok);pChip(x,"repara o HD",100,66,56,!((f/16|0)%2),TPAL.warn);pRot(x,"líquido que sube al tórax")}},
  {t:"<b>Hemoperitoneo</b>: a menudo menstruación u ovulación, benigno. Lavados rápidos y heparina si hay coágulos. Si hay inestabilidad o persiste, busca causa intraabdominal.",
-  dib:(x,f)=>{dpT(x,"HEMOPERITONEO",4,3,TPAL.txt,7);dpR(x,40,24,24,30,"#cfd9e2");dpR(x,41,25+Math.floor(f/6)%4,22,28,"#d86a6a");dpT(x,"rosado",38,58,"#ffb3b3",6);dpT(x,"ciclo menstrual",80,34,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"HEMOPERITONEO");dpDren(x,20,24,.9,false);pR(x,21,27,11,7,"#d86a6a");pTxt(x,"rosado",26,40,"#ffb3b3",4.5,{al:"c"});
+   dpCal(x,50,20,7,(f/6|0)%7,"#d86a6a",i=>""+(i+1));pTxt(x,"menstruación u ovulación",88,34,TPAL.dim,4.5,{al:"c"});
+   pChip(x,"lavados",50,48,48,(f/14|0)%2,TPAL.ok);pChip(x,"heparina IP",102,48,54,!((f/14|0)%2),TPAL.amar);pEti(x,"inestable → busca causa",14,66,TPAL.bad,"#3a1018");pRot(x,"casi siempre benigno")}},
  {t:"<b>Hipopotasemia</b> (10–60 %): poca ingesta y pérdida por el dializado sin potasio. Se asocia a peritonitis y muerte: dieta, potasio oral y revisar nutrición (ISPD 2022).",
-  dib:(x,f)=>{dpT(x,"HIPOPOTASEMIA",4,3,TPAL.txt,7);dpT(x,"K⁺",30,30,"#9fe8ff",12);const k=3.5-.6*((f%40)/40);dpT(x,tN(k,1),60,32,k<3?TPAL.bad:TPAL.warn,10);dpT(x,"plátano, KCl VO",24,60,TPAL.ok,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"HIPOPOTASEMIA");const k=3.5-.6*((f%40)/40);pDato(x,6,16,44,"K⁺ sérico",tN(k,1),k<3?TPAL.bad:TPAL.warn);dpBolsa(x,62,18,"g15",1);pTxt(x,"0 K",68,40,TPAL.bad,4.5,{al:"c"});pFlecha(x,78,26,92,26,TPAL.bad);
+   /* plátano */pO(x,120,26,14,5,PXO);pO(x,120,25,13,4,"#f2d24a");pO(x,120,22,12,3,"#1c2a3a");pR(x,106,23,3,3,"#6a4a20");pTxt(x,"KCl VO",120,36,TPAL.ok,4.5,{al:"c"});
+   pEti(x,"peritonitis ↑",10,50,TPAL.bad,"#3a1018");pEti(x,"mortalidad ↑",86,50,TPAL.bad,"#3a1018");pEti(x,"revisa nutrición",44,66,TPAL.ok,"#123a22");pRot(x,"10–60 % la tienen")}},
  {t:"<b>Turbio sin infección</b>: eosinófilos (catéter nuevo, aire), calcioantagonistas dihidropiridínicos, quilo (linfoma, trauma), muestra de abdomen seco o neoplasia. Igual: cuenta, Gram y cultivo antes de descartarla.",
-  dib:(x,f)=>{dpT(x,"TURBIO ≠ SIEMPRE INFECCIÓN",4,3,TPAL.txt,7);dpDren(x,14,24,1,true);["eosinófilos","calcioantagonista","quilo","abdomen seco"].forEach((z,i)=>{const on=Math.floor(f/10)%4===i;dpR(x,40,16+i*15,112,12,on?"#17283a":"#0e1c2c");dpT(x,z,44,18+i*15,on?"#ffffff":"#9fe8ff",6)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"TURBIO ≠ SIEMPRE INFECCIÓN");dpDren(x,14,24,1,true);["eosinófilos","calcioantagonista","quilo","abdomen seco"].forEach((z,i)=>{const on=Math.floor(f/10)%4===i;dpR(x,40,16+i*15,112,12,on?"#17283a":"#0e1c2c");dpT(x,z,44,18+i*15,on?"#ffffff":"#9fe8ff",6)})}},
  {t:"<b>EPS</b>: el intestino queda envuelto en un capullo fibroso. Riesgo mayor con años en DP (2–3 % a 5 años), peritonitis graves y al suspender DP. Cirugía experta y nutrición.",
-  dib:(x,f)=>{dpT(x,"PERITONITIS ESCLEROSANTE",4,3,TPAL.txt,7);x.strokeStyle="#e8e2d0";x.lineWidth=3;x.beginPath();x.ellipse(80,50,40,22,0,0,7);x.stroke();
+  dib:(x,f)=>{pFondo(x);pTit(x,"PERITONITIS ESCLEROSANTE");x.strokeStyle="#e8e2d0";x.lineWidth=3;x.beginPath();x.ellipse(80,50,40,22,0,0,7);x.stroke();
    for(let i=0;i<5;i++){x.strokeStyle="#d98a8a";x.lineWidth=3;x.beginPath();x.arc(60+i*10,50+((i+Math.floor(f/8))%2)*4,5,0,7);x.stroke()}}}];
 const DP_L8=[
  {t:"<b>Orificio infectado</b> = secreción purulenta (ISPD 2023). Eritema sin pus puede ser infección temprana. Cultiva y da antibiótico oral contra S. aureus (y Pseudomonas si ya la tuvo).",
-  dib:(x,f)=>{dpT(x,"ORIFICIO DE SALIDA",4,3,TPAL.txt,7);dpR(x,20,30,120,30,"#e5b48f");dpR(x,70,40,20,10,"#c96a5a");dpR(x,78,42,4,6,"#f4f4f4");dpL(x,[[80,45],[140,30]],"#f4f4f4",2);
+  dib:(x,f)=>{pFondo(x);pTit(x,"ORIFICIO DE SALIDA");dpR(x,20,30,120,30,"#e5b48f");dpR(x,70,40,20,10,"#c96a5a");dpR(x,78,42,4,6,"#f4f4f4");dpL(x,[[80,45],[140,30]],"#f4f4f4",2);
    if(Math.floor(f/8)%2)dpR(x,74,38,4,3,"#e8d66a");dpT(x,"pus",64,62,TPAL.warn,6)}},
  {t:"<b>Túnel</b>: eritema, dolor o induración sobre el trayecto, con o sin colección por ultrasonido. Con peritonitis por el mismo germen, retira el catéter; reinserción diferida.",
-  dib:(x,f)=>{dpT(x,"TÚNEL Y MANGUITOS",4,3,TPAL.txt,7);dpR(x,10,26,140,34,"#e5b48f");dpL(x,[[20,50],[140,34]],"#f4f4f4",2);dpR(x,56,42,8,5,"#c9a27a");dpR(x,108,36,8,5,"#c9a27a");
+  dib:(x,f)=>{pFondo(x);pTit(x,"TÚNEL Y MANGUITOS");dpR(x,10,26,140,34,"#e5b48f");dpL(x,[[20,50],[140,34]],"#f4f4f4",2);dpR(x,56,42,8,5,"#c9a27a");dpR(x,108,36,8,5,"#c9a27a");
    dpT(x,"manguito superficial",40,62,TPAL.dim,5);const p=(f%30)/30;dpR(x,30+p*70,47-p*9,4,3,"#e05a5a")}},
  {t:"<b>Duración (ISPD 2023)</b>: orificio, 2 semanas; puede acortarse a 7–10 días si a la semana ya resolvió (2D). <b>Pseudomonas ≥ 3 semanas</b> (1C). <b>Túnel ≥ 3 semanas</b> (1D).",
-  dib:(x,f)=>{dpT(x,"¿CUÁNTO TIEMPO?",4,3,TPAL.txt,7);[["orificio","2 sem (7–10 d si resolvió)",14],["Pseudomonas","≥ 3 semanas",21],["túnel","≥ 3 semanas",21]].forEach((z,i)=>{const k=Math.min(1,((f%40)/30));
+  dib:(x,f)=>{pFondo(x);pTit(x,"¿CUÁNTO TIEMPO?");[["orificio","2 sem (7–10 d si resolvió)",14],["Pseudomonas","≥ 3 semanas",21],["túnel","≥ 3 semanas",21]].forEach((z,i)=>{const k=Math.min(1,((f%40)/30));
    dpR(x,10,18+i*22,140,18,"#0e1c2c");dpT(x,z[0],14,20+i*22,"#9fe8ff",6);dpR(x,14,29+i*22,Math.max(1,(z[2]/21)*120*k),4,i?TPAL.warn:TPAL.ok);dpT(x,z[1],70,20+i*22,"#d8f3ff",5.5)})}},
  {t:"<b>Refractaria</b>: sin respuesta tras 2 semanas (3 con Pseudomonas) de antibiótico y curación intensificada. Opciones: rasurar o quitar el manguito externo, reubicar el orificio o retiro con reinserción simultánea.",
-  dib:(x,f)=>{dpT(x,"SI NO CEDE",4,3,TPAL.txt,7);["antibiótico","reevaluar","rasurar manguito","reubicar orificio","retiro"].forEach((s,i)=>{const on=Math.floor(f/12)%5===i;dpR(x,14,16+i*14,132,11,on?"#17283a":"#0e1c2c");dpT(x,(i+1)+". "+s,18,18+i*14,on?"#ffffff":"#9fe8ff",6)})}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"SI NO CEDE");["antibiótico","reevaluar","rasurar manguito","reubicar orificio","retiro"].forEach((s,i)=>{const on=Math.floor(f/12)%5===i;dpR(x,14,16+i*14,132,11,on?"#17283a":"#0e1c2c");dpT(x,(i+1)+". "+s,18,18+i*14,on?"#ffffff":"#9fe8ff",6)})}}];
 const DP_L9=[
  {t:"<b>DPA</b>: la cicladora llena, espera y drena de noche. El <b>último llenado</b> deja líquido de día (día húmedo); sin él, el día queda seco y baja la depuración.",
-  dib:(x,f)=>{dpT(x,"CICLADORA",4,3,TPAL.txt,7);dpCicladora(x,12,34,"CICLO "+(1+Math.floor(f/20)%5)+"/5",["LLENADO","PERMANENCIA","DRENAJE"][Math.floor(f/7)%3],"g15",f*110);
+  dib:(x,f)=>{pFondo(x);pTit(x,"CICLADORA");dpCicladora(x,12,34,"CICLO "+(1+Math.floor(f/20)%5)+"/5",["LLENADO","PERMANENCIA","DRENAJE"][Math.floor(f/7)%3],"g15",f*110);
    dpPersona(x,110,22,{abd:[.3,1,.5][Math.floor(f/7)%3]});dpL(x,[[58,50],[116,50]],"#9fe8ff",1)}},
  {t:"<b>Tidal</b>: deja una reserva y drena solo una parte en cada ciclo. Sirve para el dolor al final del drenaje o alarmas de drenaje lento; no aumenta la depuración.",
-  dib:(x,f)=>{dpT(x,"TIDAL 75 %",4,3,TPAL.txt,7);dpR(x,50,20,60,50,"#1d3550");const p=(f%30)/30,lv=p<.5?.25+.75*p*2:1-.75*(p-.5)*2;dpR(x,52,22+46*(1-lv),56,46*lv,"#7fd3f0");
+  dib:(x,f)=>{pFondo(x);pTit(x,"TIDAL 75 %");dpR(x,50,20,60,50,"#1d3550");const p=(f%30)/30,lv=p<.5?.25+.75*p*2:1-.75*(p-.5)*2;dpR(x,52,22+46*(1-lv),56,46*lv,"#7fd3f0");
    dpL(x,[[50,22+46*.75],[110,22+46*.75]],TPAL.warn,1);dpT(x,"reserva 25 %",116,56,TPAL.warn,5.5)}},
  {t:"<b>Ciclos cortos</b> ganan UF en rápidos, pero ojo: más tiempo muerto de llenado/drenaje y menos sodio removido. Ajusta permanencia, volumen y el día húmedo juntos.",
-  dib:(x,f)=>{dpT(x,"CICLOS: CORTO vs LARGO",4,3,TPAL.txt,7);for(let i=0;i<8;i++)dpR(x,14+i*16,26,12,10,i%2?"#2b4a6b":"#3cbf5a");for(let i=0;i<4;i++)dpR(x,14+i*32,50,28,10,i%2?"#2b4a6b":"#3cbf5a");
+  dib:(x,f)=>{pFondo(x);pTit(x,"CICLOS: CORTO vs LARGO");for(let i=0;i<8;i++)dpR(x,14+i*16,26,12,10,i%2?"#2b4a6b":"#3cbf5a");for(let i=0;i<4;i++)dpR(x,14+i*32,50,28,10,i%2?"#2b4a6b":"#3cbf5a");
    dpT(x,"8 × 45 min: poco Na",14,38,TPAL.warn,5.5);dpT(x,"4 × 100 min",14,62,TPAL.ok,5.5)}}];
 // lista animada de pasos (resalta uno a la vez)
-function dpLista(x,f,tit,items,c){dpT(x,tit,4,3,TPAL.txt,7);const n=items.length,h=Math.min(14,74/n);items.forEach((s,i)=>{const on=Math.floor(f/12)%n===i;dpR(x,8,15+i*h,144,h-2,on?"#17283a":"#0e1c2c");dpT(x,s,12,15+i*h+(h-2)/2-3,on?"#ffffff":(c||"#9fe8ff"),5.5)})}
+/* cama de hospital (vista lateral) */
+function dpCama(x,X,Y,W){pR(x,X,Y,W,6,PXO);pR(x,X+1,Y+1,W-2,4,"#e8eef4");pR(x,X+1,Y+4,W-2,1,"#b8c4d0");pR(x,X+2,Y+6,2,8,PXO);pR(x,X+W-4,Y+6,2,8,PXO);pR(x,X,Y-6,3,6,PXO);pR(x,X+1,Y-5,1,5,"#9aa3ad")}
+/* paciente acostado en la cama, con abdomen y nivel de dializado */
+function dpAcostado(x,X,Y,abd){pR(x,X,Y-6,9,7,PXO);pR(x,X+1,Y-5,7,5,"#e5b48f");pR(x,X+1,Y-5,2,5,"#3a2a1c");pR(x,X+9,Y-7,34,8,PXO);pR(x,X+10,Y-6,32,6,"#2f7de1");
+ pR(x,X+18,Y-11,14,6,PXO);pR(x,X+19,Y-10,12,5,"#1d3550");const h=Math.round(4*tCl(abd==null?.5:abd,0,1));pR(x,X+19,Y-5-h,12,h,"#7fd3f0");pR(x,X+31,Y-8,6,1,"#f4f4f4")}
+/* calendario: n casillas con días; marca hasta "hoy" */
+function dpCal(x,X,Y,n,hoy,c,lab){for(let i=0;i<n;i++){const on=i<=hoy;pPanel(x,X+i*11,Y,10,10,on?(c||TPAL.ok):"#22324a");if(lab)pTxt(x,lab(i),X+i*11+5,Y+2,on?PXO:TPAL.dim,4.5,{al:"c",ol:false})}}
+/* tubo de muestra */
+function dpTubo(x,X,Y,c,lleno){pR(x,X-1,Y-1,6,16,PXO);pR(x,X,Y,4,14,"#e8f0f8");pR(x,X,Y+14-Math.round(10*(lleno==null?1:lleno)),4,Math.round(10*(lleno==null?1:lleno)),c);pR(x,X-1,Y-3,6,3,TPAL.rojo)}
+function dpLista(x,f,tit,items,c){pFondo(x);pTit(x,tit);const n=items.length,h=Math.min(15,74/n);items.forEach((s,i)=>{const on=Math.floor(f/12)%n===i,Y=Math.round(13+i*h);pPanel(x,4,Y,152,Math.round(h)-1,on?"#22406a":"#16283f");pBola(x,10,Y+Math.round(h/2)-1,2,on?TPAL.amar:"#5a7a98");pTxt(x,s,16,Y+Math.round(h/2)-5,on?"#ffffff":(c||"#9fe8ff"),8,{max:136})})}
 const DP_L10=[
  {t:"<b>PET paso a paso (1)</b>: la noche previa, permanencia de 8–12 h con su solución habitual. Drena sentado ≥ 20 min y anota el volumen.",
   dib:(x,f)=>{dpLista(x,f,"PET · PREPARACIÓN",["noche: 8–12 h","drenaje sentado ≥ 20 min","anota volumen","avisa al laboratorio"])}},
  {t:"<b>(2)</b> Infunde 2 L de 4.25 % (o 2.5 %) en decúbito en 10 min, girando de lado cada 2 min. El reloj empieza al terminar la infusión.",
-  dib:(x,f)=>{dpT(x,"INFUSIÓN · 0 MIN",4,3,TPAL.txt,7);dpBolsa(x,24,18,f%40<20?"g425":"g25",1-Math.min(1,(f%40)/40));dpR(x,60,54,70,8,"#d9dee4");dpPersona(x,84,26,{abd:Math.min(1,(f%40)/40)});dpT(x,"2 L en 10 min",20,64,"#9fe8ff",6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"INFUSIÓN · 0 MIN");dpBolsa(x,24,18,f%40<20?"g425":"g25",1-Math.min(1,(f%40)/40));dpR(x,60,54,70,8,"#d9dee4");dpPersona(x,84,26,{abd:Math.min(1,(f%40)/40)});dpT(x,"2 L en 10 min",20,64,"#9fe8ff",6)}},
  {t:"<b>(3)</b> Muestras de dializado a 0, 60 (sodio, si es 4.25 %), 120 y 240 min: drena 200 mL, toma 10 y reinfunde el resto. Sangre a 120 min: creatinina, glucosa, sodio.",
-  dib:(x,f)=>{dpT(x,"MUESTRAS",4,3,TPAL.txt,7);[0,60,120,240].forEach((m,i)=>{const on=Math.floor(f/10)%4===i;dpR(x,10+i*36,22,30,30,on?"#17283a":"#0e1c2c");dpT(x,m+"'",16+i*36,26,on?"#ffffff":"#9fe8ff",7);dpT(x,i===1?"Na":i===2?"+sangre":"D",14+i*36,40,TPAL.dim,5)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"MUESTRAS");const on=Math.floor(f/10)%4;pR(x,10,50,140,2,"#5a7a98");[0,60,120,240].forEach((m,i)=>{const X=16+i*40;pR(x,X+1,46,1,8,"#5a7a98");pTxt(x,m+"'",X+2,56,i===on?"#ffffff":"#9fe8ff",7,{al:"c"});
+    dpTubo(x,X,22,"#f6eeb0",i===on?1:.7);pTxt(x,i===1?"+Na":"D",X+2,40,TPAL.dim,4.5,{al:"c"});if(i===2){dpTubo(x,X+10,22,"#c03040",1);pTxt(x,"sangre",X+12,66,"#ffb3b3",4.5,{al:"c"})}});
+   pReloj(x,148,22,on*3);pRot(x,"drena 200, toma 10, reinfunde")}},
  {t:"<b>(4)</b> A las 4 h drena sentado ≥ 20 min y <b>pesa</b> la bolsa: el sobrellenado de fábrica y el purgado alteran la UF. Si usan Jaffé, el laboratorio corrige la creatinina por glucosa.",
-  dib:(x,f)=>{dpT(x,"DRENAJE · 4 H",4,3,TPAL.txt,7);dpDren(x,30,30,Math.min(1,(f%40)/30),false);dpR(x,26,46,22,4,"#9aa3ad");dpT(x,tN(2000+Math.min(1,(f%40)/30)*450,0)+" g",60,34,"#9fe8ff",9);dpT(x,"báscula",22,54,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"DRENAJE · 4 H");const k=Math.min(1,(f%40)/30);dpPersona(x,14,18,{abd:1-k});pTxt(x,"sentado",26,60,TPAL.dim,4.5,{al:"c"});pFlecha(x,40,44,54,50,"#7fd3f0");
+   dpDren(x,58,42,k,false);pR(x,54,54,22,4,PXO);pR(x,55,55,20,2,"#9aa3ad");pDato(x,86,30,58,"peso de la bolsa",tN(2000+k*450,0)+" g","#9fe8ff");
+   pReloj(x,66,24,(f/3|0)%12);pTxt(x,"≥20 min",80,22,TPAL.amar,4.5);pEti(x,"no confíes en la etiqueta",20,66,TPAL.warn,"#3a2a10");pRot(x,"pesa: la UF real")}},
  {t:"<b>Cuándo</b>: ≥ 4–6 semanas tras el catéter, ≥ 4 semanas lejos de una peritonitis, y de nuevo si cambia la UF o la clínica. Interprétalo en la calculadora «PET y falla de UF».",
   dib:(x,f)=>{dpLista(x,f,"CUÁNDO HACERLO",["basal: 4–6 sem del catéter","lejos de peritonitis","si cae la UF","si cambia la clínica"])}}];
 const DP_L11=[
  {t:"<b>Diabetes en DP</b>: cada bolsa hipertónica sube la glucemia. Ajusta insulina los días con 4.25 % y prefiere icodextrina en la permanencia larga para ahorrar glucosa.",
-  dib:(x,f)=>{dpT(x,"GLUCOSA E INSULINA",4,3,TPAL.txt,7);dpBolsa(x,18,22,"g425",1);dpBolsa(x,34,22,"ico",1);const g=140+80*Math.max(0,Math.sin(f/8));dpT(x,tN(g,0)+" mg/dL",70,26,g>190?TPAL.warn:TPAL.ok,9);dpT(x,"4.25 % ↑   ICO ≈",14,50,"#d8f3ff",6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"GLUCOSA E INSULINA");dpBolsa(x,18,22,"g425",1);dpBolsa(x,34,22,"ico",1);const g=140+80*Math.max(0,Math.sin(f/8));dpT(x,tN(g,0)+" mg/dL",70,26,g>190?TPAL.warn:TPAL.ok,9);dpT(x,"4.25 % ↑   ICO ≈",14,50,"#d8f3ff",6)}},
  {t:"<b>Icodextrina y glucómetros</b>: la maltosa engaña a las tiras GDH-PQQ (cifras falsamente altas) hasta 2 semanas tras suspenderla. Usa glucómetro compatible o laboratorio; avisa en urgencias.",
-  dib:(x,f)=>{dpT(x,"MALTOSA ≠ GLUCOSA",4,3,TPAL.txt,7);dpR(x,24,22,44,46,"#2b4a6b");dpR(x,28,26,36,18,"#0f3d52");dpT(x,Math.floor(f/8)%2?"380":"???",32,30,TPAL.bad,9);dpT(x,"GDH-PQQ",28,50,"#d8f3ff",5.5);
+  dib:(x,f)=>{pFondo(x);pTit(x,"MALTOSA ≠ GLUCOSA");dpR(x,24,22,44,46,"#2b4a6b");dpR(x,28,26,36,18,"#0f3d52");dpT(x,Math.floor(f/8)%2?"380":"???",32,30,TPAL.bad,9);dpT(x,"GDH-PQQ",28,50,"#d8f3ff",5.5);
    dpR(x,96,22,44,46,"#2b4a6b");dpR(x,100,26,36,18,"#0f3d52");dpT(x,"142",106,30,TPAL.ok,9);dpT(x,"laboratorio",98,50,"#d8f3ff",5.5)}},
  {t:"<b>Otros efectos de la icodextrina</b>: amilasa falsamente baja (la pancreatitis se puede pasar por alto), exantema y, rara vez, peritonitis estéril. Contraindicada con alergia al almidón o glucogenosis.",
   dib:(x,f)=>{dpLista(x,f,"ICODEXTRINA: OJO CON",["amilasa falsamente baja","exantema","peritonitis estéril (rara)","alergia al almidón"],"#c9a6ec")}}];
 const DP_L12=[
  {t:"<b>DP en LRA (ISPD 2020)</b>: opción válida en todo entorno, sobre todo donde falta HD. Catéter flexible tunelizado si se puede; el rígido solo como recurso.",
-  dib:(x,f)=>{dpT(x,"DP EN LESIÓN RENAL AGUDA",4,3,TPAL.txt,7);dpR(x,14,50,70,8,"#d9dee4");dpPersona(x,30,26,{abd:.6+.3*Math.sin(f/6)});dpT(x,"UCI",104,26,"#9fe8ff",9);dpT(x,"sin máquina de HD",92,48,TPAL.dim,5.5)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"DP EN LESIÓN RENAL AGUDA");dpCama(x,8,56,80);dpAcostado(x,12,56,.6+.3*Math.sin(f/6));dpBolsa(x,96,16,"g25",1-((f%40)/40));pDash(x,102,36,46,44,"#9fe8ff");
+   pEti(x,"UCI",120,20,"#9fe8ff","#14304a");pEti(x,"sin HD",116,40,TPAL.amar,"#3a2a10");pEti(x,"catéter tunelizado",8,66,TPAL.ok,"#123a22");pRot(x,"válida en todo entorno (ISPD 2020)")}},
  {t:"<b>Dosis</b>: Kt/V semanal de 3.5 equivale a HD diaria en el crítico; más no mejora. En la mayoría basta 2.2, que mostró resultados equivalentes (ISPD 2020, 1B).",
-  dib:(x,f)=>{dpT(x,"Kt/V SEMANAL",4,3,TPAL.txt,7);dpR(x,14,40,132,10,"#0e1c2c");const k=Math.min(1,(f%50)/40);dpR(x,14,40,132*k,10,"#2f7de1");[[2.2,TPAL.ok],[3.5,TPAL.warn]].forEach(([z,c])=>{const X=14+132*z/4.5;dpL(x,[[X,34],[X,56]],c,1);dpT(x,tN(z,1),X-5,26,c,6)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"Kt/V SEMANAL");const k=Math.min(1,(f%50)/40);pMed(x,14,32,132,10,k,"#2f7de1");[[2.2,TPAL.ok,"suficiente"],[3.5,TPAL.warn,"= HD diaria"]].forEach(([z,c,t],i)=>{const X=14+132*z/4.5;pR(x,X,26,1,22,c);pTxt(x,tN(z,1),X,18,c,7,{al:"c"});pTxt(x,t,X,46+i*8,c,5,{al:"c"})});
+   pDato(x,40,60,80,"subir más la dosis","no mejora",TPAL.bad);pRot(x,"en LRA basta 2.2")}},
  {t:"<b>Cómo</b>: ciclos de 1–2 h con 1–2 L (manual o cicladora), ajusta glucosa por UF. Vigila hiperglucemia, hipopotasemia (agrega K a la bolsa), sodio y pérdida de proteínas.",
   dib:(x,f)=>{dpLista(x,f,"VIGILA",["glucosa capilar","K: agrégalo si baja","Na y volumen","proteínas y nutrición"])}}];
 const DP_L13=[
  {t:"<b>Pérdida de proteínas</b>: 5–15 g/día por el dializado (más en peritonitis). Con poca ingesta aparece hipoalbuminemia, que predice muerte y sobrecarga.",
-  dib:(x,f)=>{dpT(x,"PROTEÍNAS AL DIALIZADO",4,3,TPAL.txt,7);dpCapilar(x,f);dpR(x,120,35,8,6,"#1d1d1d");for(let i=0;i<4;i++){const p=((f+i*8)%32)/32;dpR(x,122,22+p*34,3,3,"#f08a24")}dpT(x,"albúmina",100,66,"#f08a24",5.5)}},
+  dib:(x,f)=>{dpPared(x,f,[[40,"p"],[80,"p"],[122,"g"]]);pTit(x,"PROTEÍNAS AL DIALIZADO");for(let i=0;i<3;i++){const p=((f+i*10)%30)/30;pAct(x,"alb","",122,20+p*44)}for(let i=0;i<4;i++)pAct(x,"alb","",20+i*18,22);pEti(x,"poro grande",122,64,"#f08a24","#1c2a44",{al:"r"});pDato(x,4,56,60,"pérdida","5-15 g/día",TPAL.warn);pRot(x,"albúmina por el poro grande")}},
  {t:"<b>Metas (KDOQI 2020)</b>: proteínas 1.0–1.2 g/kg/día y 25–35 kcal/kg contando la glucosa del dializado. Mide nPNA, albúmina y valoración global subjetiva.",
   dib:(x,f)=>{dpLista(x,f,"NUTRICIÓN EN DP",["proteína 1.0–1.2 g/kg/d","25–35 kcal/kg (con glucosa)","nPNA y albúmina","valoración global subjetiva"])}},
  {t:"<b>Si la albúmina cae</b>: descarta inflamación y peritonitis, corrige acidosis, sube proteína oral; una bolsa de aminoácidos al día (Nutrineal) puede ayudar si está disponible.",
-  dib:(x,f)=>{dpT(x,"ALBÚMINA BAJA",4,3,TPAL.txt,7);const a=3.6-.8*((f%40)/40);dpT(x,tN(a,1)+" g/dL",40,30,a<3.2?TPAL.bad:TPAL.warn,10);dpBolsa(x,110,24,"g15",1);dpR(x,111,27,10,4,"#f08a24");dpT(x,"AA",113,33,"#1c1f2b",4)}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"ALBÚMINA BAJA");const a=3.6-.8*((f%40)/40);pDato(x,4,16,48,"albúmina",tN(a,1)+" g/dL",a<3.2?TPAL.bad:TPAL.warn);pAct(x,"alb","",72,28,1);
+   dpBolsa(x,120,16,"g15",1);pR(x,121,19,10,4,"#f08a24");pTxt(x,"aminoácidos",126,38,"#f08a24",4.5,{al:"c"});
+   ["inflamación","peritonitis","acidosis","proteína oral"].forEach((t,i)=>pChip(x,t,4+(i%2)*78,46+(i>>1)*14,74,(f/12|0)%4===i,i<3?TPAL.warn:TPAL.ok));pRot(x,"busca la causa antes de suplementar")}}];
 const DP_L14=[
  {t:"<b>Prevención (ISPD 2022/2023)</b>: entrenamiento y reentrenamiento, lavado de manos y antibiótico tópico diario en el orificio (mupirocina o gentamicina; en 2023 bajó a sugerencia).",
   dib:(x,f)=>{dpLista(x,f,"PREVENIR PERITONITIS",["entrenar y reentrenar","manos y cubrebocas","tópico en el orificio","mascotas fuera del cuarto"])}},
  {t:"<b>Contaminación</b>: seca (sistema cerrado) → cambia la línea; húmeda (se infundió o quedó abierta) → cambia la línea, cultiva y da antibiótico profiláctico (≈2 días).",
-  dib:(x,f)=>{dpT(x,"CONTAMINACIÓN",4,3,TPAL.txt,7);dpBolsa(x,20,20,"g15",1);dpL(x,[[26,40],[26,56],[80,56]],"#9fe8ff",1);if(Math.floor(f/6)%2)dpR(x,50,54,4,4,TPAL.bad);dpT(x,"seca: línea nueva",70,26,TPAL.ok,5.5);dpT(x,"húmeda: + antibiótico",70,40,TPAL.warn,5.5)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"CONTAMINACIÓN");dpBolsa(x,20,20,"g15",1);dpL(x,[[26,40],[26,56],[80,56]],"#9fe8ff",1);if(Math.floor(f/6)%2)dpR(x,50,54,4,4,TPAL.bad);dpT(x,"seca: línea nueva",70,26,TPAL.ok,5.5);dpT(x,"húmeda: + antibiótico",70,40,TPAL.warn,5.5)}},
  {t:"<b>Procedimientos</b>: antes de colonoscopia (2C) o procedimiento ginecológico invasivo (2D), profilaxis antibiótica y abdomen vacío. Evita bloqueadores H2 innecesarios y corrige la hipopotasemia.",
   dib:(x,f)=>{dpLista(x,f,"ANTES DE PROCEDIMIENTOS",["drena el abdomen","colonoscopia: profilaxis","ginecológico invasivo: profilaxis","K normal, sin anti-H2 extra"])}}];
 const DP_L15=[
  {t:"<b>Hernias</b>: repara con malla. Después, DPA en decúbito con volúmenes bajos (o días secos/HD breve) y sube en 2–4 semanas. Evita grandes volúmenes de pie.",
-  dib:(x,f)=>{dpT(x,"HERNIA: REPARAR",4,3,TPAL.txt,7);dpPersona(x,60,18,{abd:.4,hernia:Math.floor(f/16)%2===0});dpT(x,"malla",100,50,TPAL.ok,6);dpT(x,"volumen bajo, decúbito",30,80,"#9fe8ff",5.5)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"HERNIA: REPARAR");const h=Math.floor(f/16)%2===0;dpPersona(x,20,18,{abd:.4,hernia:h});pEti(x,h?"hernia":"malla",54,40,h?TPAL.warn:TPAL.ok,h?"#3a2a10":"#123a22");
+   if(!h)pTrama(x,34,43,8,6,"#e8e8e8");dpCal(x,86,22,4,(f/10|0)%4,TPAL.ok,i=>"S"+(i+1));pTxt(x,"semanas",108,36,TPAL.dim,4.5,{al:"c"});
+   [0,1,2,3].forEach(i=>pR(x,88+i*11,62-(4+i*4),8,4+i*4,"#7fd3f0"));pTxt(x,"volumen",108,64,"#9fe8ff",4.5,{al:"c"});pRot(x,"después: decúbito y volumen bajo")}},
  {t:"<b>Cirugía abdominal</b>: drena antes; tras cirugía mayor o de colon, suele pausarse la DP (HD puente) hasta que cierre la pared. Laparoscopia limpia: reinicio temprano con volúmenes bajos.",
   dib:(x,f)=>{dpLista(x,f,"CIRUGÍA Y DP",["drena antes","mayor/colon: HD puente","laparoscopia: volumen bajo","sube según tolerancia"])}},
  {t:"<b>Trasplante</b>: la DP previa no lo empeora. Drena antes de la cirugía; el catéter suele retirarse cuando el injerto funciona estable (semanas). Si el injerto falla, puede volver a DP.",
-  dib:(x,f)=>{dpT(x,"DP Y TRASPLANTE",4,3,TPAL.txt,7);dpR(x,60,26,40,30,"#6b2a2a");dpR(x,66,32,28,18,"#a8484a");const b=Math.floor(f/6)%2;dpR(x,78,56,4,8+b*2,"#f6eeb0");dpT(x,"injerto",64,68,"#d8f3ff",6);dpT(x,"catéter → retiro",104,30,TPAL.dim,5.5)}}];
+  dib:(x,f)=>{pFondo(x);pTit(x,"DP Y TRASPLANTE");pRinon(x,40,42,1.3,"#c86a6a");pTxt(x,"injerto",40,64,"#d8f3ff",4.5,{al:"c"});const b=Math.floor(f/6)%2;pGota(x,48,62+b*2);
+   pEti(x,"drena antes",76,18,"#9fe8ff","#14304a");pEti(x,"retira en semanas",76,34,TPAL.ok,"#123a22");pEti(x,"si falla: DP otra vez",76,50,TPAL.amar,"#3a2a10");
+   dpBolsa(x,10,18,"g15",(f/30|0)%2?0:1);pRot(x,"la DP previa no lo empeora")}}];
 const DP_FUENTES=[
  {t:"<b>Base</b>: Comprehensive Clinical Nephrology 7.ª ed., caps. 101 (principios, PET, adecuación) y 102 (complicaciones); Applied Peritoneal Dialysis (Rastogi, Lerma, Bargman); Handbook of Dialysis 6.ª ed.",
-  dib:(x,f)=>{dpT(x,"FUENTES",4,3,TPAL.txt,7);for(let i=0;i<3;i++)dpR(x,30+i*36,24,28,40,["#2f7de1","#e0393e","#3cbf5a"][i]);dpT(x,"libros",64,70,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"FUENTES");for(let i=0;i<3;i++)dpR(x,30+i*36,24,28,40,["#2f7de1","#e0393e","#3cbf5a"][i]);dpT(x,"libros",64,70,TPAL.dim,6)}},
  {t:"<b>ISPD</b>: prescripción dirigida a metas 2020 (PDI 40:244) · peritonitis 2022 (PDI 42:110) · infecciones del catéter 2023 (PDI 43:201) · disfunción de membrana 2021 (PDI 41:352).",
-  dib:(x,f)=>{dpT(x,"GUÍAS ISPD",4,3,TPAL.txt,7);["2020 metas","2021 membrana","2022 peritonitis","2023 catéter"].forEach((s,i)=>{dpR(x,14,16+i*15,132,12,"#0e1c2c");dpT(x,s,18,18+i*15,"#9fe8ff",6)})}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"GUÍAS ISPD");["2020 metas","2021 membrana","2022 peritonitis","2023 catéter"].forEach((s,i)=>{dpR(x,14,16+i*15,132,12,"#0e1c2c");dpT(x,s,18,18+i*15,"#9fe8ff",6)})}},
  {t:"<b>También</b>: ISPD acceso peritoneal 2019 (PDI 39:414), DP en LRA 2020 (PDI 41:15), posición sobre EPS 2017 y KDOQI nutrición 2020. El modelo de UF es didáctico; confirma con PET y 24 h.",
-  dib:(x,f)=>{dpT(x,"Y MÁS",4,3,TPAL.txt,7);dpBolsa(x,40,24,"g15",1);dpBolsa(x,56,24,"g25",1);dpBolsa(x,72,24,"g425",1);dpBolsa(x,88,24,"ico",1);dpT(x,"sin logotipos",50,58,TPAL.dim,6)}},
+  dib:(x,f)=>{pFondo(x);pTit(x,"Y MÁS");dpBolsa(x,40,24,"g15",1);dpBolsa(x,56,24,"g25",1);dpBolsa(x,72,24,"g425",1);dpBolsa(x,88,24,"ico",1);dpT(x,"sin logotipos",50,58,TPAL.dim,6)}},
  {t:"<b>Soluciones</b>: insertos FDA de Dianeal PD-2/Low Calcium (2023) y Extraneal; SmPC de Physioneal y Nutrineal (Baxter/HPRA); SmPC de balance y CAPD/DPCA de Fresenius (Medsafe, HPRA, AEMPS).",
   dib:(x,f)=>{dpLista(x,f,"INSERTOS",["Dianeal / Extraneal","Physioneal / Nutrineal","stay•safe / balance"])}}];
 
@@ -585,7 +620,8 @@ function dpCasoCv(x,st){dpLinAct="bax";dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);dpR(x
  dpT(x,(st.hd?"HEMODIÁLISIS PUENTE":st.mod==="dpa"?"DPA · cicladora":"DPCA · bolsas")+(st.etq?" · "+st.etq:""),3,1.6,"#9fe8ff",4.5);
  if(st.rx!==false&&!st.hd){const R=dpSim(st);if(st.mod==="dpa")dpCicladora(x,6,40,"CICLOS "+R.dw.filter(d=>d.f.startsWith("ciclo")).length,dpH(R.tc)+" h",st.sola||"g15",t);
   else R.dw.slice(0,6).forEach((d,i)=>dpBolsa(x,4+i*15,14,d.sol,1));
-  let X=4;const y0=82;dpL(x,[[4,y0],[96,y0]],"#2b4a6b",.5);R.dw.forEach(d=>{const w=Math.max(2,92*d.t/1440),h=tCl(d.d.uf/50,-9,9);dpR(x,X,y0+.5,w-.5,2,DP_SOL[d.sol].c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);X+=w})}
+  {const Y=st.mod==="dpa"?12:40;[["UF/día",dpSig(R.uf),R.uf<0?TPAL.bad:R.uf<400?TPAL.warn:TPAL.ok],["Kt/V",tN(R.ktv,2),R.ktv>=1.7?TPAL.ok:TPAL.warn],["orina",tN(dpNum(st.diu,0),0),dpNum(st.diu,0)<100?TPAL.bad:"#f2d24a"]].forEach(([l,v,c],i)=>pDato(x,4+i*31,Y,30,l,v,c))}
+ let X=4;const y0=82;dpL(x,[[4,y0],[96,y0]],"#2b4a6b",.5);R.dw.forEach(d=>{const w=Math.max(2,92*d.t/1440),h=tCl(d.d.uf/50,-9,9);dpR(x,X,y0+.5,w-.5,2,DP_SOL[d.sol].c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);X+=w})}
  else if(st.hd){dpR(x,10,20,30,46,"#d9dee4");dpR(x,14,24,22,12,"#0f3d52");dpT(x,"HD",20,27,"#9fe8ff",6);dpL(x,[[40,40],[110,40]],TPAL.rojo,1.5)}
  dpPersona(x,116,16,{abd:st.hd||st.cat==="retirado"?0:.8,edema:st.edema||0,turbio:st.efl>100,hidro:st.hidro,hernia:st.hernia,cat:st.cat!=="retirado",orificio:/purul|túnel/.test(st.cat||"")});
  if(st.efl!=null)dpDren(x,100,58,1,st.efl>100);

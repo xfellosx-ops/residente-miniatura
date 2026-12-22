@@ -104,35 +104,35 @@ const CUR=[];
  for(let p=40;p>=10;p-=0.25){ala.push([phDe(24-0.2*(40-p),p),24-0.2*(40-p)]);alc.push([phDe(24-0.4*(40-p),p),24-0.4*(40-p)])}
  CUR.push([am,TPAL.rojo,"AM"],[alm,TPAL.naranja,"AlM"],[ara,"#7fb2ff","ARa"],[arc,TPAL.azul,"ARc"],[ala,"#b5f08a","ALa"],[alc,TPAL.verde,"ALc"])})();
 function mapa(x,P,t){
- tBox(x,MX,MY,MW,MH,"#07182a","#23405c");
+ pB(x,MX,MY,MW,MH,"#07182a","#23405c");
  // isóbaras de pCO₂
  [20,40,60,80].forEach(p=>{x.fillStyle=p===40?"#2d5a80":"#1a3550";for(let ph=6.9;ph<=7.7;ph+=0.004){const X=Math.round(mX(ph)),Y=Math.round(mY(hDe(ph,p)));if(enM(X,Y)&&((X>>1)%2===0))x.fillRect(X,Y,1,1)}});
- const e40=[7.62,hDe(7.62,40)];tTxt(x,"40",Math.round(mX(e40[0]))-2,Math.round(mY(e40[1]))-7,"#2d5a80",5);
+ const e40=[7.62,hDe(7.62,40)];pTxt(x,"40",Math.round(mX(e40[0]))-2,Math.round(mY(e40[1]))-7,"#2d5a80",5);
  // zona normal
  x.strokeStyle=TPAL.ok;x.lineWidth=1;x.strokeRect(Math.round(mX(7.35))+.5,Math.round(mY(26))+.5,Math.round(mX(7.45)-mX(7.35)),Math.round(mY(22)-mY(26)));
  CUR.forEach(([pts,c,lab])=>{curva(x,pts,c);let k=pts.length-1;while(k>0){const X=mX(pts[k][0]),Y=mY(pts[k][1]);if(enM(X,Y))break;k--}
   if(lab==="AM"){k=0;while(k<pts.length-1&&!enM(mX(pts[k][0]),mY(pts[k][1])))k++}
-  const X=Math.round(mX(pts[k][0])),Y=Math.round(mY(pts[k][1]));tTxt(x,lab,tCl(X-(lab==="AM"?-2:6),MX+1,MX+MW-12),tCl(Y+(lab==="ALc"?1:lab==="AM"?-8:-7),MY+1,MY+MH-6),c,5)});
+  const X=Math.round(mX(pts[k][0])),Y=Math.round(mY(pts[k][1]));pTxt(x,lab,tCl(X-(lab==="AM"?-2:6),MX+1,MX+MW-12),tCl(Y+(lab==="ALc"?1:lab==="AM"?-8:-7),MY+1,MY+MH-6),c,5)});
  // ejes
- [7.0,7.2,7.4,7.6].forEach(ph=>{const X=Math.round(mX(ph));x.fillStyle=TPAL.dim;x.fillRect(X,MY+MH,1,2);tTxt(x,ph.toFixed(1),X-5,MY+MH+2,TPAL.dim,5)});
- [10,24,40].forEach(h=>{const Y=Math.round(mY(h));x.fillStyle=TPAL.dim;x.fillRect(MX-2,Y,2,1);tTxt(x,String(h),MX-11,Y-2,TPAL.dim,5)});
- tTxt(x,"HCO₃",MX+2,MY+1,TPAL.dim,5);tTxt(x,"pH",MX+MW-9,MY+MH-7,TPAL.dim,5);
+ [7.0,7.2,7.4,7.6].forEach(ph=>{const X=Math.round(mX(ph));x.fillStyle=TPAL.dim;x.fillRect(X,MY+MH,1,2);pTxt(x,ph.toFixed(1),X-5,MY+MH+2,TPAL.dim,5)});
+ [10,24,40].forEach(h=>{const Y=Math.round(mY(h));x.fillStyle=TPAL.dim;x.fillRect(MX-2,Y,2,1);pTxt(x,String(h),MX-11,Y-2,TPAL.dim,5)});
+ pTxt(x,"HCO₃",MX+2,MY+1,TPAL.dim,5);pTxt(x,"pH",MX+MW-9,MY+MH-7,TPAL.dim,5);
  // trayectoria
  const tr=(P.tr||[]).concat(P.ph!=null?[[P.ph,P.h]]:[]);
  for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];for(let s=0;s<=1;s+=0.06){const X=Math.round(mX(a[0]+(b[0]-a[0])*s)),Y=Math.round(mY(a[1]+(b[1]-a[1])*s));if(enM(X,Y)&&Math.round(s/0.06)%2===0){x.fillStyle=TPAL.gris;x.fillRect(X,Y,1,1)}}}
  tr.slice(0,-1).forEach(([ph,h])=>{const X=Math.round(mX(ph)),Y=Math.round(mY(h));if(enM(X,Y)){x.fillStyle=TPAL.gris;x.fillRect(X-1,Y-1,2,2)}});
  if(P.ph!=null&&isFinite(P.ph)&&isFinite(P.h)){let X=Math.round(mX(P.ph)),Y=Math.round(mY(P.h));const fuera=!enM(X,Y);X=tCl(X,MX+2,MX+MW-3);Y=tCl(Y,MY+2,MY+MH-3);
   const on=((t||0)/400|0)%2===0;x.fillStyle="rgba(244,244,244,.25)";x.fillRect(MX+1,Y,MW-2,1);x.fillRect(X,MY+1,1,MH-2);
-  x.fillStyle=on?TPAL.amar:TPAL.blanco;x.fillRect(X-1,Y-1,3,3);x.fillStyle=TPAL.ink;x.fillRect(X,Y,1,1);if(fuera)tTxt(x,"!",X+3,Y-3,TPAL.bad,6)}}
+  x.fillStyle=on?TPAL.amar:TPAL.blanco;x.fillRect(X-1,Y-1,3,3);x.fillStyle=TPAL.ink;x.fillRect(X,Y,1,1);if(fuera)pTxt(x,"!",X+3,Y-3,TPAL.bad,6)}}
 const nivPH=ph=>!N(ph)?"":ph<7.2||ph>7.55?TPAL.bad:ph<7.35||ph>7.45?TPAL.warn:TPAL.ok;
 function gasometro(x,P,t){x.save();x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;
- tBox(x,0,0,160,96,"#39404f");tBox(x,1,1,158,94,"#2a3142");tBox(x,3,3,52,90,TPAL.scr,"#23405c");
- const fila=(lab,val,c,y)=>{tTxt(x,lab,6,y,TPAL.dim,5);tTxt(x,val,6,y+5,c,9)};
+ pB(x,0,0,160,96,"#39404f");pB(x,1,1,158,94,"#2a3142");pB(x,3,3,52,90,TPAL.scr,"#23405c");
+ const fila=(lab,val,c,y)=>{pTxt(x,lab,6,y,TPAL.dim,5);pTxt(x,val,6,y+5,c,9)};
  fila("pH",N(P.ph)?(+P.ph).toFixed(2):"—",nivPH(P.ph)||TPAL.txt,5);
  fila("pCO₂",N(P.pc)?String(Math.round(P.pc)):"—",!N(P.pc)?TPAL.txt:P.pc<35||P.pc>45?TPAL.warn:TPAL.ok,24);
  fila("HCO₃",N(P.h)?String(Math.round(P.h)):"—",!N(P.h)?TPAL.txt:P.h<22||P.h>26?TPAL.warn:TPAL.ok,43);
  fila(P.l4||"BA",N(P.v4)?(+P.v4).toFixed(P.d4||0):"—",P.c4||TPAL.txt,62);
- tTxt(x,(P.tag||"").slice(0,10),6,82,P.ctag||TPAL.txt,5);
+ pTxt(x,(P.tag||"").slice(0,10),6,82,P.ctag||TPAL.txt,5);
  const on=((t||0)/500|0)%2===0;x.fillStyle=on?TPAL.ok:"#1d5a3a";x.fillRect(50,5,2,2);
  mapa(x,P,t);x.restore()}
 AB.gasometro=gasometro;
@@ -206,11 +206,11 @@ const defHen={id:"ab_hen",titulo:"Henderson y pH ↔ [H⁺]",intro:"Comprueba si
  pantalla:(x,v)=>dibH(x,v,0),anima:(x,v,t)=>dibH(x,v,t),
  formula:"pH 7.40 = 40 nEq/L; 7.30 = 50; 7.20 = 63; 7.10 = 79; 7.00 = 100; 7.50 = 32; 7.60 = 25. Cada 0.3 de pH duplica o divide a la mitad la [H⁺].",
  ref:"CCN 7.ª ed.; Berend NEJM 2014."};
-function dibH(x,v,t){x.save();x.setTransform(2,0,0,2,0,0);tBox(x,0,0,160,96,TPAL.scr,"#23405c");
- tTxt(x,"pH →  [H⁺] nEq/L",6,4,TPAL.dim,6);const tabla=[[7.0,100],[7.1,79],[7.2,63],[7.3,50],[7.4,40],[7.5,32],[7.6,25],[7.7,20]];
- tabla.forEach(([ph,H],i)=>{const y=14+i*9,w=Math.round(H*0.9),act=N(v.ph)&&Math.abs(v.ph-ph)<0.05;tTxt(x,ph.toFixed(1),6,y,act?TPAL.amar:TPAL.txt,6);
-  tBox(x,28,y+1,w,5,act?TPAL.amar:ph===7.4?TPAL.ok:ph<7.4?TPAL.rojo:TPAL.azul);tTxt(x,String(H),30+w,y,TPAL.dim,5)});
- if(N(v.ph)&&v.ph>6){const Hm=Math.pow(10,9-v.ph),w=tCl(Math.round(Hm*0.9),1,120);const on=((t||0)/400|0)%2===0;x.fillStyle=on?TPAL.blanco:TPAL.amar;x.fillRect(28+w,12,1,74);tTxt(x,"tú "+tN(Hm,0),tCl(30+w,30,128),86,TPAL.amar,6)}
+function dibH(x,v,t){x.save();x.setTransform(2,0,0,2,0,0);pB(x,0,0,160,96,TPAL.scr,"#23405c");
+ pTxt(x,"pH →  [H⁺] nEq/L",6,4,TPAL.dim,6);const tabla=[[7.0,100],[7.1,79],[7.2,63],[7.3,50],[7.4,40],[7.5,32],[7.6,25],[7.7,20]];
+ tabla.forEach(([ph,H],i)=>{const y=14+i*9,w=Math.round(H*0.9),act=N(v.ph)&&Math.abs(v.ph-ph)<0.05;pTxt(x,ph.toFixed(1),6,y,act?TPAL.amar:TPAL.txt,6);
+  pB(x,28,y+1,w,5,act?TPAL.amar:ph===7.4?TPAL.ok:ph<7.4?TPAL.rojo:TPAL.azul);pTxt(x,String(H),30+w,y,TPAL.dim,5)});
+ if(N(v.ph)&&v.ph>6){const Hm=Math.pow(10,9-v.ph),w=tCl(Math.round(Hm*0.9),1,120);const on=((t||0)/400|0)%2===0;x.fillStyle=on?TPAL.blanco:TPAL.amar;x.fillRect(28+w,12,1,74);pTxt(x,"tú "+tN(Hm,0),tCl(30+w,30,128),86,TPAL.amar,6)}
  x.restore()}
 
 const defClNa={id:"ab_clna",titulo:"Cloro / sodio",intro:"Lectura rápida del cloro respecto al sodio. Orienta, no diagnostica: confirma con la BA y la gasometría.",
@@ -593,71 +593,75 @@ function reto(nivel,tit){return{id:"ab_reto"+nivel,titulo:tit,intro:"Gasometría
 const RETOS=[reto(1,"🎲 Fácil: un solo trastorno"),reto(2,"🎲 Intermedio: compensación y mixtos"),reto(3,"🎲 Difícil: Δ/Δ, albúmina y triples")];
 
 /* ---------- Láminas animadas (160×96) ---------- */
-const bola=(x,X,Y,c,lab)=>{x.fillStyle=c;x.fillRect(X-2,Y-1,5,3);x.fillRect(X-1,Y-2,3,5);if(lab)tTxt(x,lab,X+4,Y-3,c,5)};
+const bola=(x,X,Y,c,lab)=>{x.fillStyle=c;x.fillRect(X-2,Y-1,5,3);x.fillRect(X-1,Y-2,3,5);if(lab)pTxt(x,lab,X+4,Y-3,c,5)};
 const pulmon=(x,X,Y,f,vel)=>{const r=Math.round(Math.sin(f*vel)*1.5);x.fillStyle="#e88f9c";x.fillRect(X-9-r,Y-8-r,8+r,16+2*r);x.fillRect(X+1,Y-8-r,8+r,16+2*r);x.fillStyle="#b45b6c";x.fillRect(X-1,Y-12,2,6);x.fillRect(X-6,Y-4,5,1);x.fillRect(X+1,Y-4,5,1)};
 const rinon=(x,X,Y)=>{x.fillStyle="#b4515f";x.fillRect(X-6,Y-9,10,18);x.fillRect(X-8,Y-6,2,12);x.fillRect(X+4,Y-7,2,14);x.fillStyle="#7a2f3c";x.fillRect(X+2,Y-2,4,4);x.fillStyle="#f2c531";x.fillRect(X+5,Y+1,1,7)};
 const flecha=(x,X1,Y,X2,c)=>{x.fillStyle=c;const a=Math.min(X1,X2),b=Math.max(X1,X2);x.fillRect(a,Y,b-a,1);const d=X2>X1?-1:1;x.fillRect(X2+d,Y-1,1,3);x.fillRect(X2+2*d,Y-2,1,5)};
-const titulo=(x,s,c)=>{tBox(x,0,0,160,9,"#16243a");tTxt(x,s,3,1,c||TPAL.amar,6)};
+const titulo=(x,s,c)=>{pB(x,0,0,160,9,"#16243a");pTxt(x,s,3,1,c||TPAL.amar,6)};
 const LAMINAS=[
  {t:"Amortiguadores y Henderson",pasos:[
   {t:"CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. La anhidrasa carbónica acelera el paso lento. Es un sistema abierto: el pulmón saca CO₂ y el riñón regula el HCO₃⁻.",dib:(x,f)=>{titulo(x,"SISTEMA ABIERTO");pulmon(x,18,50,f,0.4);rinon(x,142,50);
-   tTxt(x,"CO₂",34,30,TPAL.azul,7);tTxt(x,"⇌ H₂CO₃ ⇌",54,30,TPAL.txt,7);tTxt(x,"HCO₃⁻",110,30,TPAL.naranja,7);tTxt(x,"H⁺",100,48,TPAL.rojo,7);
+   pTxt(x,"CO₂",34,30,TPAL.azul,7);pTxt(x,"⇌ H₂CO₃ ⇌",54,30,TPAL.txt,7);pTxt(x,"HCO₃⁻",110,30,TPAL.naranja,7);pTxt(x,"H⁺",100,48,TPAL.rojo,7);
    for(let i=0;i<4;i++){const p=((f*2+i*20)%70);bola(x,100-p,60+i*5,TPAL.azul)}for(let i=0;i<3;i++){const p=((f*1.5+i*20)%40);bola(x,96+p,72+i*4,TPAL.naranja)}
-   tTxt(x,"pulmón",6,70,TPAL.dim,5);tTxt(x,"riñón",128,70,TPAL.dim,5)}},
+   pTxt(x,"pulmón",6,70,TPAL.dim,5);pTxt(x,"riñón",128,70,TPAL.dim,5)}},
   {t:"pH = 6.1 + log (HCO₃⁻ / 0.03 × pCO₂). Normal: 24 / 1.2 = 20 : 1 → pH 7.40. Importa el cociente, no cada valor por separado.",dib:(x,f)=>{titulo(x,"LA BALANZA 20 : 1");const a=Math.sin(f*0.15)*6;
    x.fillStyle=TPAL.gris;x.fillRect(78,40,4,40);x.fillRect(66,80,28,3);for(let i=-40;i<=40;i++){x.fillRect(80+i,Math.round(40+a*i/40),1,2)}
-   const yl=Math.round(40-a),yr=Math.round(40+a);tBox(x,32,yl+2,24,14,TPAL.naranja);tTxt(x,"HCO₃",34,yl+5,TPAL.ink,6);tBox(x,104,yr+2,24,14,TPAL.azul);tTxt(x,"pCO₂",106,yr+5,TPAL.blanco,6);
-   tTxt(x,"riñón",34,yl+17,TPAL.dim,5);tTxt(x,"pulmón",104,yr+17,TPAL.dim,5);tTxt(x,"pH "+(7.4-a*0.012).toFixed(2),60,14,TPAL.amar,8)}},
+   const yl=Math.round(40-a),yr=Math.round(40+a);pB(x,32,yl+2,24,14,TPAL.naranja);pTxt(x,"HCO₃",34,yl+5,TPAL.ink,6);pB(x,104,yr+2,24,14,TPAL.azul);pTxt(x,"pCO₂",106,yr+5,TPAL.blanco,6);
+   pTxt(x,"riñón",34,yl+17,TPAL.dim,5);pTxt(x,"pulmón",104,yr+17,TPAL.dim,5);pTxt(x,"pH "+(7.4-a*0.012).toFixed(2),60,14,TPAL.amar,8)}},
   {t:"[H⁺] (nEq/L) = 24 × pCO₂ / HCO₃⁻. pH 7.40 = 40 nEq/L. Entre 7.20 y 7.50, [H⁺] ≈ 80 − decimales del pH. Sirve para cazar errores de captura.",dib:(x,f)=>{titulo(x,"pH ↔ [H⁺]");[[7.0,100],[7.1,79],[7.2,63],[7.3,50],[7.4,40],[7.5,32],[7.6,25]].forEach(([p,H],i)=>{const w=Math.min(Math.round(H*0.95),Math.max(0,f*4-i*8));const y=13+i*11;
-   tTxt(x,p.toFixed(1),4,y,TPAL.txt,6);tBox(x,24,y+1,w,6,p===7.4?TPAL.ok:p<7.4?TPAL.rojo:TPAL.azul);if(w>=Math.round(H*0.95))tTxt(x,String(H),27+w,y,TPAL.dim,6)})}},
+   pTxt(x,p.toFixed(1),4,y,TPAL.txt,6);pB(x,24,y+1,w,6,p===7.4?TPAL.ok:p<7.4?TPAL.rojo:TPAL.azul);if(w>=Math.round(H*0.95))pTxt(x,String(H),27+w,y,TPAL.dim,6)})}},
   {t:"Otros amortiguadores: hemoglobina, proteínas, fosfato y hueso (la acidosis crónica desmineraliza). Medimos el HCO₃⁻ porque está en equilibrio con todos.",dib:(x,f)=>{titulo(x,"OTROS AMORTIGUADORES");
-   const b=Math.round(Math.sin(f*0.3)*2);x.fillStyle=TPAL.rojo;x.fillRect(14,30+b,18,10);x.fillRect(12,32+b,22,6);x.fillStyle="#a02a2e";x.fillRect(19,33+b,8,4);tTxt(x,"Hb",16,44,TPAL.txt,6);
-   x.fillStyle="#efe6c8";x.fillRect(58,34,26,4);x.fillRect(55,31,5,10);x.fillRect(82,31,5,10);tTxt(x,"hueso",58,44,TPAL.txt,6);
-   tTxt(x,"HPO₄²⁻",104,32,TPAL.morado,7);tTxt(x,"fosfato",104,44,TPAL.txt,6);
-   for(let i=0;i<5;i++){const p=(f*2+i*30)%150;bola(x,p,66+((i*7)%14),TPAL.rojo,i===0?"H⁺":"")}tBox(x,0,84,160,1,TPAL.dim)}}]},
+   const b=Math.round(Math.sin(f*0.3)*2);x.fillStyle=TPAL.rojo;x.fillRect(14,30+b,18,10);x.fillRect(12,32+b,22,6);x.fillStyle="#a02a2e";x.fillRect(19,33+b,8,4);pTxt(x,"Hb",16,44,TPAL.txt,6);
+   x.fillStyle="#efe6c8";x.fillRect(58,34,26,4);x.fillRect(55,31,5,10);x.fillRect(82,31,5,10);pTxt(x,"hueso",58,44,TPAL.txt,6);
+   pTxt(x,"HPO₄²⁻",104,32,TPAL.morado,7);pTxt(x,"fosfato",104,44,TPAL.txt,6);
+   for(let i=0;i<5;i++){const p=(f*2+i*30)%150;bola(x,p,66+((i*7)%14),TPAL.rojo,i===0?"H⁺":"")}pB(x,0,84,160,1,TPAL.dim)}}]},
  {t:"Compensación renal y respiratoria",pasos:[
   {t:"Acidosis metabólica: el pulmón hiperventila en minutos a horas (Kussmaul). Winter: pCO₂ = 1.5 × HCO₃ + 8 ± 2. Más alta: acidosis respiratoria agregada; más baja: alcalosis respiratoria.",dib:(x,f)=>{titulo(x,"AC. METABÓLICA → PULMÓN");pulmon(x,40,50,f,1.1);
-   for(let i=0;i<5;i++){const p=(f*4+i*14)%60;bola(x,52+p,46+(i%3)*4,TPAL.azul,i===0?"CO₂":"")}tTxt(x,"HCO₃ 10",100,22,TPAL.naranja,7);tTxt(x,"pCO₂ = 23±2",100,34,TPAL.azul,6)}},
+   for(let i=0;i<5;i++){const p=(f*4+i*14)%60;bola(x,52+p,46+(i%3)*4,TPAL.azul,i===0?"CO₂":"")}pTxt(x,"HCO₃ 10",100,22,TPAL.naranja,7);pTxt(x,"pCO₂ = 23±2",100,34,TPAL.azul,6)}},
   {t:"Alcalosis metabólica: hipoventilación; pCO₂ = 40 + 0.7 × ΔHCO₃ (± 2; se acepta ± 5). La hipoxemia la limita: pCO₂ >55 sugiere problema respiratorio agregado.",dib:(x,f)=>{titulo(x,"ALC. METABÓLICA → PULMÓN");pulmon(x,40,50,f,0.18);
-   tTxt(x,"HCO₃ 34",96,22,TPAL.naranja,7);tTxt(x,"pCO₂ ≈ 47",96,34,TPAL.azul,6);tTxt(x,"respira",20,72,TPAL.dim,5);tTxt(x,"lento",20,78,TPAL.dim,5)}},
+   pTxt(x,"HCO₃ 34",96,22,TPAL.naranja,7);pTxt(x,"pCO₂ ≈ 47",96,34,TPAL.azul,6);pTxt(x,"respira",20,72,TPAL.dim,5);pTxt(x,"lento",20,78,TPAL.dim,5)}},
   {t:"Respiratorios agudos: solo amortiguadores celulares. Acidosis: HCO₃ +1 por cada 10 de pCO₂. Alcalosis: HCO₃ −2 por cada 10.",dib:(x,f)=>{titulo(x,"AGUDO: MINUTOS");const c=(f%30)/30;
-   tTxt(x,"pCO₂ +10",8,20,TPAL.azul,7);flecha(x,50,24,70,TPAL.txt);tTxt(x,"HCO₃ +1",76,20,TPAL.naranja,7);
-   tTxt(x,"pCO₂ −10",8,48,TPAL.azul,7);flecha(x,50,52,70,TPAL.txt);tTxt(x,"HCO₃ −2",76,48,TPAL.naranja,7);tBox(x,8,74,Math.round(144*c),4,TPAL.amar);tTxt(x,"reloj",8,80,TPAL.dim,5)}},
+   pTxt(x,"pCO₂ +10",8,20,TPAL.azul,7);flecha(x,50,24,70,TPAL.txt);pTxt(x,"HCO₃ +1",76,20,TPAL.naranja,7);
+   pTxt(x,"pCO₂ −10",8,48,TPAL.azul,7);flecha(x,50,52,70,TPAL.txt);pTxt(x,"HCO₃ −2",76,48,TPAL.naranja,7);pB(x,8,74,Math.round(144*c),4,TPAL.amar);pTxt(x,"reloj",8,80,TPAL.dim,5)}},
   {t:"Crónicos (3–5 días): el riñón ajusta. Acidosis: HCO₃ +3.5 (3.5–4) por 10. Alcalosis: HCO₃ −4 (4–5) por 10. La alcalosis respiratoria crónica es la única que puede llevar el pH a rango normal.",dib:(x,f)=>{titulo(x,"CRÓNICO: DÍAS");rinon(x,20,52);
-   for(let i=0;i<4;i++){const p=(f*1.5+i*16)%60;bola(x,34+p,52+(i%2)*6,TPAL.naranja,i===0?"HCO₃":"")}tTxt(x,"+3.5 / 10",100,30,TPAL.naranja,7);tTxt(x,"−4 a −5 / 10",96,60,TPAL.naranja,6);
-   for(let d=0;d<5;d++)tBox(x,98+d*11,76,9,6,f/8%5>d?TPAL.ok:"#23405c")}},
+   for(let i=0;i<4;i++){const p=(f*1.5+i*16)%60;bola(x,34+p,52+(i%2)*6,TPAL.naranja,i===0?"HCO₃":"")}pTxt(x,"+3.5 / 10",100,30,TPAL.naranja,7);pTxt(x,"−4 a −5 / 10",96,60,TPAL.naranja,6);
+   for(let d=0;d<5;d++)pB(x,98+d*11,76,9,6,f/8%5>d?TPAL.ok:"#23405c")}},
   {t:"La compensación nunca sobrecorrige. Si el pH cruza 7.40 hacia el otro lado o el valor queda fuera del rango esperado, hay un segundo trastorno.",dib:(x,f)=>{titulo(x,"¿SIMPLE O MIXTO?");gasometroMini(x,f)}}]},
  {t:"Cómo leer el delta/delta",pasos:[
   {t:"Cada mEq de ácido no medido (lactato, cetoácido) que entra consume ≈1 de HCO₃⁻ y sube ≈1 la brecha. Compara lo que subió la BA con lo que bajó el HCO₃.",dib:(x,f)=>{titulo(x,"ΔBA vs ΔHCO₃");const k=Math.min(14,f/3|0);barras(x,12+k,24-k)}},
-  {t:"Δ/Δ = (BA − 12) / (24 − HCO₃). Entre 1 y 2: acidosis con brecha pura (láctica ≈1.6; CAD ≈1 por la cetonuria).",dib:(x,f)=>{titulo(x,"Δ/Δ 1–2: PURA");barras(x,28,10);tTxt(x,"16/14 = 1.1",92,70,TPAL.ok,6)}},
-  {t:"Menor de 1: el HCO₃ bajó más de lo que explica la brecha → además acidosis sin brecha (diarrea, ATR, SS 0.9 %, CAD en recuperación). Entre 0.8 y 1, limítrofe.",dib:(x,f)=>{titulo(x,"Δ/Δ < 1: + SIN BRECHA");barras(x,18,8);tTxt(x,"6/16 = 0.4",92,70,TPAL.warn,6)}},
-  {t:"Mayor de 2: el HCO₃ bajó menos → alcalosis metabólica agregada (vómito, diurético) o acidosis respiratoria crónica previa. Igual: HCO₃ corregido (HCO₃ + ΔBA) >28–30.",dib:(x,f)=>{titulo(x,"Δ/Δ > 2: + ALCALOSIS");barras(x,30,18);tTxt(x,"18/6 = 3",92,70,TPAL.warn,6)}},
+  {t:"Δ/Δ = (BA − 12) / (24 − HCO₃). Entre 1 y 2: acidosis con brecha pura (láctica ≈1.6; CAD ≈1 por la cetonuria).",dib:(x,f)=>{titulo(x,"Δ/Δ 1–2: PURA");barras(x,28,10);pTxt(x,"16/14 = 1.1",92,70,TPAL.ok,6)}},
+  {t:"Menor de 1: el HCO₃ bajó más de lo que explica la brecha → además acidosis sin brecha (diarrea, ATR, SS 0.9 %, CAD en recuperación). Entre 0.8 y 1, limítrofe.",dib:(x,f)=>{titulo(x,"Δ/Δ < 1: + SIN BRECHA");barras(x,18,8);pTxt(x,"6/16 = 0.4",92,70,TPAL.warn,6)}},
+  {t:"Mayor de 2: el HCO₃ bajó menos → alcalosis metabólica agregada (vómito, diurético) o acidosis respiratoria crónica previa. Igual: HCO₃ corregido (HCO₃ + ΔBA) >28–30.",dib:(x,f)=>{titulo(x,"Δ/Δ > 2: + ALCALOSIS");barras(x,30,18);pTxt(x,"18/6 = 3",92,70,TPAL.warn,6)}},
   {t:"Antes de interpretar: corrige la BA por albúmina (+2.5 por cada g/dL debajo de 4) y usa la BA normal de tu laboratorio. Es orientador, no dogma.",dib:(x,f)=>{titulo(x,"CORRIGE POR ALBÚMINA");const a=Math.round(Math.abs(Math.sin(f*0.1))*20);
-   tBox(x,20,30,20,40,"#23405c");tBox(x,20,70-(40-a),20,40-a,TPAL.amar);tTxt(x,"alb",22,74,TPAL.txt,6);tTxt(x,"BA medida 12",56,30,TPAL.txt,6);tTxt(x,"alb 2.0 → +5",56,44,TPAL.amar,6);tTxt(x,"BA corr 17",56,58,TPAL.warn,7)}}]},
+   pB(x,20,30,20,40,"#23405c");pB(x,20,70-(40-a),20,40-a,TPAL.amar);pTxt(x,"alb",22,74,TPAL.txt,6);pTxt(x,"BA medida 12",56,30,TPAL.txt,6);pTxt(x,"alb 2.0 → +5",56,44,TPAL.amar,6);pTxt(x,"BA corr 17",56,58,TPAL.warn,7)}}]},
  {t:"Generación de bicarbonato (amoniogénesis)",pasos:[
-  {t:"Túbulo proximal: reabsorbe ≈80 % del HCO₃⁻ filtrado. NHE3 secreta H⁺; la anhidrasa carbónica luminal lo convierte en CO₂, que entra y vuelve a formar HCO₃⁻.",dib:(x,f)=>{tubulo(x,f,"PROXIMAL: RECUPERA");for(let i=0;i<4;i++){const p=(f*2+i*18)%40;bola(x,30+i*30,22+p,TPAL.naranja)}tTxt(x,"NHE3",8,36,TPAL.rojo,5)}},
+  {t:"Túbulo proximal: reabsorbe ≈80 % del HCO₃⁻ filtrado. NHE3 secreta H⁺; la anhidrasa carbónica luminal lo convierte en CO₂, que entra y vuelve a formar HCO₃⁻.",dib:(x,f)=>{tubulo(x,f,"PROXIMAL: RECUPERA");for(let i=0;i<4;i++){const p=(f*2+i*18)%40;bola(x,30+i*30,22+p,TPAL.naranja)}pTxt(x,"NHE3",8,36,TPAL.rojo,5)}},
   {t:"La glutamina se metaboliza en el proximal: 1 glutamina → 2 NH₄⁺ + 2 HCO₃⁻ nuevos. El HCO₃⁻ va a la sangre; el NH₄⁺ debe salir por la orina o se pierde la ganancia.",dib:(x,f)=>{tubulo(x,f,"GLUTAMINA → 2 NH₄⁺ + 2 HCO₃⁻");
-   tBox(x,60,42,26,12,"#f4e3c8",TPAL.ink);tTxt(x,"Gln",64,44,TPAL.ink,8);const p=(f*1.5)%24;bola(x,73,38-p,TPAL.morado);bola(x,73,58+p,TPAL.naranja);
-   tTxt(x,"2 NH₄⁺ → orina",92,13,TPAL.morado,6);tTxt(x,"2 HCO₃⁻ → sangre",92,76,TPAL.naranja,6)}},
-  {t:"Asa gruesa: el NH₄⁺ se reabsorbe por NKCC2 (en lugar de K⁺) y se acumula NH₃ en el intersticio medular, listo para el colector.",dib:(x,f)=>{titulo(x,"ASA GRUESA → MÉDULA");tBox(x,30,12,14,80,"#23405c");tBox(x,46,12,14,80,"#23405c");
+   pB(x,60,42,26,12,"#f4e3c8",TPAL.ink);pTxt(x,"Gln",64,44,TPAL.ink,8);const p=(f*1.5)%24;bola(x,73,38-p,TPAL.morado);bola(x,73,58+p,TPAL.naranja);
+   pTxt(x,"2 NH₄⁺ → orina",92,13,TPAL.morado,6);pTxt(x,"2 HCO₃⁻ → sangre",92,76,TPAL.naranja,6)}},
+  {t:"Asa gruesa: el NH₄⁺ se reabsorbe por NKCC2 (en lugar de K⁺) y se acumula NH₃ en el intersticio medular, listo para el colector.",dib:(x,f)=>{titulo(x,"ASA GRUESA → MÉDULA");pB(x,30,12,14,80,"#23405c");pB(x,46,12,14,80,"#23405c");
    for(let i=0;i<5;i++){const p=(f*1.2+i*16)%80;bola(x,53,12+p,TPAL.morado)}for(let i=0;i<6;i++){const p=(f+i*9)%60;bola(x,64+p,40+(i*7)%40,TPAL.morado,i===0?"NH₃":"")}}},
   {t:"Colector: la célula intercalada α secreta H⁺ (H⁺-ATPasa). NH₃ + H⁺ → NH₄⁺ queda atrapado en la luz. Además, acidez titulable (fosfato). pH urinario mínimo ≈4.5.",dib:(x,f)=>{tubulo(x,f,"COLECTOR: ATRAPA NH₄⁺");
    for(let i=0;i<3;i++){const p=(f*1.5+i*14)%30;bola(x,40+i*36,60-p,TPAL.rojo,i===0?"H⁺":"")}for(let i=0;i<3;i++){const p=(f+i*20)%60;bola(x,30+p,20,TPAL.morado,i===0?"NH₄⁺":"")}}},
   {t:"La acidosis y la hipopotasemia aumentan la amoniogénesis; la hiperpotasemia la suprime (ATR 4). El NH₄⁺ urinario se estima con la BAU o la brecha osmolar urinaria.",dib:(x,f)=>{titulo(x,"QUIÉN MANDA EN EL NH₄⁺");
-   tTxt(x,"acidosis ↑",8,22,TPAL.ok,7);tTxt(x,"K⁺ bajo ↑",8,36,TPAL.ok,7);tTxt(x,"K⁺ alto ↓",8,50,TPAL.bad,7);tTxt(x,"ERC ↓",8,64,TPAL.bad,7);
-   const n=4+Math.round(Math.sin(f*0.2)*3);for(let i=0;i<n;i++)bola(x,100+(i%4)*12,30+(i/4|0)*12,TPAL.morado);tTxt(x,"NH₄⁺",104,70,TPAL.morado,7)}}]},
+   pTxt(x,"acidosis ↑",8,22,TPAL.ok,7);pTxt(x,"K⁺ bajo ↑",8,36,TPAL.ok,7);pTxt(x,"K⁺ alto ↓",8,50,TPAL.bad,7);pTxt(x,"ERC ↓",8,64,TPAL.bad,7);
+   const n=4+Math.round(Math.sin(f*0.2)*3);for(let i=0;i<n;i++)bola(x,100+(i%4)*12,30+(i/4|0)*12,TPAL.morado);pTxt(x,"NH₄⁺",104,70,TPAL.morado,7)}}]},
  {t:"Abordaje en la guardia (6 pasos)",pasos:[
   {t:"1) ¿Cuadra Henderson? 2) ¿Acidemia o alcalemia? 3) ¿Qué valor la explica (primario)? 4) ¿La compensación es la esperada? 5) BA corregida y Δ/Δ. 6) Causa: lactato, cetonas, brecha osmolar, BAU, Cl urinario.",dib:(x,f)=>{titulo(x,"6 PASOS");
-   ["Henderson","pH","Primario","Compensación","BA y Δ/Δ","Causa"].forEach((s,i)=>{const on=(f/10|0)%6===i;tBox(x,6,12+i*13,148,11,on?"#2d5a80":"#16243a");tTxt(x,(i+1)+". "+s,10,14+i*13,on?TPAL.amar:TPAL.txt,7)})}},
+   ["Henderson","pH","Primario","Compensación","BA y Δ/Δ","Causa"].forEach((s,i)=>{const on=(f/10|0)%6===i;pB(x,6,12+i*13,148,11,on?"#2d5a80":"#16243a");pTxt(x,(i+1)+". "+s,10,14+i*13,on?TPAL.amar:TPAL.txt,7)})}},
   {t:"Atajos: pH normal con valores anormales = mixto. BA alta aun con pH normal = acidosis oculta. La clínica manda: busca la causa de cada trastorno que nombres.",dib:(x,f)=>{titulo(x,"ATAJOS");gasometroMini(x,f)}}]}
 ];
-function barras(x,ba,h){const k=2.2,Y=v=>Math.round(86-v*k);tBox(x,14,86,140,1,TPAL.dim);tBox(x,24,Y(ba),20,86-Y(ba),TPAL.morado);tTxt(x,"BA "+ba,48-24,Math.max(11,Y(ba)-8),TPAL.morado,6);
- tBox(x,56,Y(h),20,86-Y(h),TPAL.naranja);tTxt(x,"HCO₃ "+h,52,Math.max(11,Y(h)-8),TPAL.naranja,6);x.fillStyle=TPAL.blanco;x.fillRect(22,Y(12),24,1);x.fillRect(54,Y(24),24,1)}
-function tubulo(x,f,t){titulo(x,t);tBox(x,0,10,160,24,"#13263d");tTxt(x,"luz",140,12,TPAL.dim,5);tBox(x,0,34,160,30,"#c98a6a");for(let i=0;i<160;i+=20){x.fillStyle="#a96b4e";x.fillRect(i,34,1,30)}
- x.fillStyle="#e8b896";for(let i=0;i<160;i+=4)x.fillRect(i,33,2,1);tBox(x,0,64,160,32,"#3a1220");tTxt(x,"sangre",128,86,TPAL.dim,5)}
+function barras(x,ba,h){const k=2.2,Y=v=>Math.round(86-v*k);pB(x,14,86,140,1,TPAL.dim);pB(x,24,Y(ba),20,86-Y(ba),TPAL.morado);pTxt(x,"BA "+ba,48-24,Math.max(11,Y(ba)-8),TPAL.morado,6);
+ pB(x,56,Y(h),20,86-Y(h),TPAL.naranja);pTxt(x,"HCO₃ "+h,52,Math.max(11,Y(h)-8),TPAL.naranja,6);x.fillStyle=TPAL.blanco;x.fillRect(22,Y(12),24,1);x.fillRect(54,Y(24),24,1)}
+function tubulo(x,f,t){titulo(x,t);
+ /* luz con orina, epitelio con borde en cepillo, núcleos y uniones, intersticio y capilar peritubular (mismo estilo que el taller de túbulo) */
+ pR(x,0,10,160,24,"#f6e8b8");for(let i=0;i<160;i+=6)pR(x,i+((i/6)%2?2:0),16,3,1,"#e8d898");pTxt(x,"luz",157,25,"#7a6a30",5,{al:"r",ol:false});
+ pR(x,0,34,160,30,"#e0a080");pR(x,0,35,160,2,"#f0c0a0");for(let i=0;i<160;i+=2)pR(x,i,33,1,2,"#e0a080");pR(x,0,33,160,1,PXO);pR(x,0,63,160,1,PXO);
+ for(let i=0;i<160;i+=20){pR(x,i,35,1,28,"#b87058");pR(x,i-1,35,3,2,"#8a4a3a");pO(x,i+10,50,3,2,"#6a3a8a");for(let m=0;m<2;m++)pO(x,i+6+m*7,59,2,1,"#c86848")}
+ pR(x,0,64,160,32,"#f4d4cc");pR(x,0,74,160,14,PXO);pR(x,0,75,160,12,"#c04050");for(let i=0;i<160;i+=18)pG(x,()=>rbc(i+((f||0)%18),81,3));pTxt(x,"sangre",156,89,"#ffd0d8",5,{al:"r"})}
 function gasometroMini(x,f){const P=[[7.32,14,"simple"],[7.40,14,"¡mixto!"],[7.48,30,"simple"],[7.40,30,"¡mixto!"]][(f/18|0)%4];
- tTxt(x,"pH "+P[0].toFixed(2)+"  HCO₃ "+P[1],8,20,TPAL.txt,7);tTxt(x,P[2],8,36,P[2]==="simple"?TPAL.ok:TPAL.bad,9);
- const X=Math.round(20+(P[0]-7.2)/0.4*120);tBox(x,20,62,120,4,"#23405c");x.fillStyle=TPAL.ok;x.fillRect(Math.round(20+(7.35-7.2)/0.4*120),60,Math.round(0.1/0.4*120),8);x.fillStyle=TPAL.amar;x.fillRect(X-1,58,3,12);tTxt(x,"7.20",14,72,TPAL.dim,5);tTxt(x,"7.60",128,72,TPAL.dim,5)}
+ pTxt(x,"pH "+P[0].toFixed(2)+"  HCO₃ "+P[1],8,20,TPAL.txt,7);pTxt(x,P[2],8,36,P[2]==="simple"?TPAL.ok:TPAL.bad,9);
+ const X=Math.round(20+(P[0]-7.2)/0.4*120);pB(x,20,62,120,4,"#23405c");x.fillStyle=TPAL.ok;x.fillRect(Math.round(20+(7.35-7.2)/0.4*120),60,Math.round(0.1/0.4*120),8);x.fillStyle=TPAL.amar;x.fillRect(X-1,58,3,12);pTxt(x,"7.20",14,72,TPAL.dim,5);pTxt(x,"7.60",128,72,TPAL.dim,5)}
 
 /* ---------- Registro ---------- */
 taller({id:"acidobase",icon:"⚗️",titulo:"Ácido-base",desc:"gasometría completa para la guardia, casos, reto al azar y láminas",grupo:"1 · Para el Consejo",orden:10,
