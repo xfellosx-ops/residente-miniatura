@@ -5,7 +5,7 @@ const path=require('path');const {chromium}=require('playwright');
  await p.goto('file://'+path.join(__dirname,'..','dist','index.html'));await p.waitForTimeout(300);
  const mus=()=>p.evaluate(()=>MUS.name);const AUD_TALL=await p.evaluate(()=>AUD.tall);if(!(AUD_TALL<=.3))fail('AUD.tall > 0.3');
  if(await mus()!=='title')fail('sin música de título');
- await p.click('#bA');await p.waitForTimeout(200);if(!(await p.evaluate(()=>!!AC)))fail('no se creó el audio');
+ await p.click('#cv');await p.waitForTimeout(200);if(!(await p.evaluate(()=>!!AC)))fail('no se creó el audio');
  const s0=await p.textContent('#bSnd');await p.click('#bSnd');const s1=await p.textContent('#bSnd');await p.click('#bSnd');const s2=await p.textContent('#bSnd');await p.click('#bSnd');const s3=await p.textContent('#bSnd');
  if(!(s0==='🔊'&&s1==='🔉'&&s2==='🔇'&&s3==='🔊'))fail('ciclo del botón '+[s0,s1,s2,s3]);
  await p.click('#bSnd');await p.click('#bSnd');await p.reload();await p.waitForTimeout(300);if(await p.textContent('#bSnd')!=='🔇')fail('no recuerda el silencio');
