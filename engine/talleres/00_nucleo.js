@@ -51,7 +51,8 @@ function tCalc(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl"
      fin:(st)=>"resumen", ref:"texto"}
    Opcional: st puede ser función (genera un estado nuevo cada vez, p. ej. retos al azar); op puede ser (st)=>[...];
    pts y sig pueden ser (st)=>valor (se evalúan antes de ef); pre:(st)=>{} corre al entrar al nodo; canvas:(ctx,st) a nivel de caso sirve de pantalla para
-   todos los nodos y se redibuja tras cada decisión. */
+   todos los nodos y se redibuja tras cada decisión. Con anima:true (en el caso o en el nodo) el lienzo se redibuja cada 120 ms
+   y la función recibe un tercer argumento t (ms) para animar: canvas:(ctx,st,t). */
 function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="🩺 "+caso.titulo;OVER=drawTitle;
  const st=JSON.parse(JSON.stringify((typeof caso.st==="function"?caso.st():caso.st)||{}));let pts=0,max=0,paso=0;const log=[];
  const vis=(m)=>{if(!m)return"";const r=typeof m==="function"?m(st):m;if(!Array.isArray(r))return"";return'<div class="tmon">'+r.map(z=>'<div class="'+(z[2]||"")+'"><span>'+esc(z[0])+'</span><b>'+esc(z[1])+'</b></div>').join("")+'</div>'};
@@ -63,7 +64,8 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
   pn.innerHTML='<div class="who" data-mj>🩺 '+esc(caso.titulo)+' · paso '+paso+'</div>'+(paso===1&&caso.intro?'<div class="box small case">'+caso.intro+'</div>':'')+vis(m)+
    (cd?'<canvas class="tscr" width="320" height="192"></canvas>':'')+'<div class="q">'+(typeof n.t==="function"?n.t(st):n.t)+'</div>'+
    ops.map((o,i)=>'<button class="opt" data-o="'+i+'"><b>'+"ABCDEF"[i]+'</b>'+esc(o.t)+'</button>').join("")+'<div class="row"><button class="btn alt" id="tcb">SALIR</button></div>';
-  const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st)}catch(e){}}};dc();
+  const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st,Date.now())}catch(e){}}};dc();
+  if(cv&&(n.anima||caso.anima)){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dc()},120);T.iv.add(iv)}
   $("#tcb").onclick=back;KEYA=back;
   pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg=typeof o.sig==="function"?o.sig(st):o.sig;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
