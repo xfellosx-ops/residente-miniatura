@@ -41,30 +41,37 @@ function linea(x,pts,c,g){x.fillStyle=c;for(let i=1;i<pts.length;i++){const[a,b]
 function puntoEn(pts,t){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
  let r=(t%1)*L;for(let i=0;i<seg.length;i++){if(r<=seg[i]){const k=r/seg[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]}r-=seg[i]}return pts[pts.length-1]}
 function nefrona(x,hl,f){
- pB(x,0,0,70,96,"#0a1a2c");x.fillStyle="#13263d";x.fillRect(0,0,70,40);pTxt(x,"corteza",2,1,TPAL.dim,5);pTxt(x,"médula",2,42,TPAL.dim,5);
- // vasos
- x.fillStyle="#5a1a28";x.fillRect(4,22,10,2);x.fillRect(4,10,10,2);
- // glomérulo
- x.fillStyle="#3a2a3a";x.fillRect(8,9,14,14);x.fillStyle=COL.glom;[[11,12],[14,11],[17,13],[12,16],[16,17],[13,19],[18,19]].forEach(([a,b])=>{x.fillRect(a,b,3,2)});
- x.fillStyle="#f4c4c4";x.fillRect(7,8,16,1);x.fillRect(7,23,16,1);x.fillRect(7,8,1,16);
- const on=id=>hl===id,blink=((f||0)>>2)%2===0;
- linea(x,TRZ.fina,COL.fina,1);
- [["tcp",3],["asa",3],["tcd",3],["col",4]].forEach(([id,g])=>{const s=SEGS.find(z=>z.id===id);if(on(id)){linea(x,TRZ[id],blink?TPAL.blanco:TPAL.amar,g+2)}linea(x,TRZ[id],s.col,g)});
- // flujo: gotitas que recorren la nefrona
+ pR(x,0,0,70,96,"#2a1a2e");pR(x,0,0,70,40,"#3a2434");for(let i=0;i<14;i++){const h=pHash(i,9);pR(x,h%70,(h>>>8)%96,2,1,i%2?"#46303e":"#22141e")}pR(x,0,40,70,1,"#5a3a4a");
+ pTxt(x,"corteza",2,1,"#d8b8c8",5);pTxt(x,"médula",2,42,"#d8b8c8",5);
+ /* arteriolas aferente y eferente */pR(x,0,20,10,3,PXO);pR(x,0,21,10,1,"#e05060");pR(x,0,12,10,3,PXO);pR(x,0,13,10,1,"#c04050");
+ /* glomérulo: cápsula de Bowman con ovillo de asas */pC(x,15,16,9,PXO);pC(x,15,16,8,"#f4dcd4");pC(x,15,16,6,"#fff4ec");
+ for(const [a,b] of [[12,13],[16,12],[19,15],[12,18],[16,19],[19,19],[15,16]]){pC(x,a,b,2,"#b8303e");pR(x,a-1,b-1,1,1,"#f08a8a")}
+ const on=id=>hl===id,blink=((f||0)>>3)%2===0;
+ const tubo=(id,g,c)=>{const P=TRZ[id];linea(x,P,PXO,g+2);if(on(id))linea(x,P,blink?"#ffffff":TPAL.amar,g+2);linea(x,P,c,g);if(g>=4)linea(x,P,tint(c,.55),Math.max(1,g-4));};
+ tubo("fina",2,COL.fina);tubo("tcp",5,COL.tcp);tubo("asa",4,COL.asa);tubo("tcd",4,COL.tcd);tubo("col",6,COL.col);
+ /* núcleos del epitelio a lo largo de cada segmento */
+ ["tcp","asa","tcd","col"].forEach(id=>{for(let k=0;k<1;k+=.12){const[p,q]=puntoEn(TRZ[id],k);pR(x,Math.round(p)-1,Math.round(q)-1,1,1,"#4a2a7a")}});
  const todo=TRZ.tcp.concat(TRZ.fina.slice(1),TRZ.asa.slice(1),TRZ.tcd.slice(1),TRZ.col.slice(1));
- for(let k=0;k<3;k++){const[p,q]=puntoEn(todo,((f||0)/90+k/3));x.fillStyle="#d8f3ff";x.fillRect(Math.round(p),Math.round(q),1,1)}
- SEGS.forEach(s=>{const[bx,by]=s.box;const L={tcp:[26,27],asa:[44,60],tcd:[44,1],col:[63,40]}[s.id];pTxt(x,s.c,L[0],L[1],on(s.id)?TPAL.amar:s.col,5)});
- pTxt(x,"orina",50,89,TPAL.dim,5)}
+ for(let k=0;k<3;k++){const[p,q]=puntoEn(todo,((f||0)/90+k/3));pR(x,Math.round(p),Math.round(q),2,2,"#ffffff")}
+ SEGS.forEach(s=>{const L={tcp:[30,29],asa:[44,60],tcd:[44,1],col:[52,40]}[s.id];pTxt(x,s.c,L[0],L[1],on(s.id)?TPAL.amar:tint(s.col,.4),5)});
+ pTxt(x,"orina",58,88,"#f2d24a",5,{al:"r"});pR(x,60,93,3,3,"#f2d24a")}
 TB.nefrona=nefrona;
 // célula ampliada: luz arriba, célula al centro, sangre abajo (zona X0..X0+W)
-function celula(x,X0,W,tit,col){pB(x,X0,0,W,9,"#16243a");pTxt(x,tit.slice(0,Math.floor(W/4)),X0+2,1,col||TPAL.amar,6);
- pB(x,X0,9,W,20,"#13263d");pTxt(x,"luz (orina)",X0+2,11,TPAL.dim,5);
- pB(x,X0,29,W,34,"#c98a6a");x.fillStyle="#e8b896";for(let i=X0;i<X0+W;i+=3)x.fillRect(i,28,2,1);x.fillStyle="#a96b4e";x.fillRect(X0,62,W,1);
- pB(x,X0,63,W,33,"#3a1220");pTxt(x,"intersticio/sangre",X0+2,89,TPAL.dim,5)}
+function celula(x,X0,W,tit,col){
+ /* luz con orina y borde en cepillo */pR(x,X0,0,W,96,"#0c1628");pR(x,X0,10,W,18,"#f6e8b8");for(let i=X0;i<X0+W;i+=6)pR(x,i+((i/6)%2?2:0),14,3,1,"#e8d898");
+ /* células epiteliales: bordes laterales, unión estrecha, núcleo y mitocondrias basales */
+ pR(x,X0,28,W,35,"#e0a080");pR(x,X0,29,W,2,"#f0c0a0");for(let i=0;i<W;i+=2)pR(x,X0+i,27,1,2,"#e0a080");
+ const n=Math.max(1,Math.round(W/40));for(let k=0;k<n;k++){const cx=X0+Math.round((k+.5)*W/n);if(k)pR(x,X0+Math.round(k*W/n),29,1,33,"#b87058");if(k)pR(x,X0+Math.round(k*W/n)-1,29,3,2,"#8a4a3a");
+  pO(x,cx-Math.round(W/n/4),46,4,3,"#6a3a8a");pR(x,cx-Math.round(W/n/4)-1,45,1,1,"#a07ac0");for(let m=0;m<3;m++)pO(x,cx+4+m*6-Math.round(W/n/4),57,2,1,"#c86848")}
+ pG(x,()=>{hmemb(X0,X0+W,27);hmemb(X0,X0+W,62)});
+ /* intersticio y capilar peritubular */pR(x,X0,65,W,31,"#f4d4cc");pR(x,X0,74,W,14,PXO);pR(x,X0,75,W,12,"#c04050");for(let i=0;i<W;i+=18)pG(x,()=>rbc(X0+i+((Date.now()/60|0)%18),81,3));
+ pR(x,X0,0,W,10,"#0a1424");pR(x,X0,10,W,1,PXO);pTxt(x,tit,X0+2,1,col||TPAL.amar,8,{max:W-4});
+ pTxt(x,"LUZ",X0+W-2,18,"#7a6a30",5,{al:"r",ol:false});pTxt(x,"SANGRE",X0+W-2,89,"#ffd0d8",5,{al:"r"})}
 // transportador en membrana: Y=29 apical, Y=62 basolateral
-function trp(x,X,Y,lab,c){pB(x,X-6,Y-3,12,7,c,TPAL.ink);if(lab)pTxt(x,lab,X-Math.round(lab.length*1.9),Y<45?Y+6:Y-12,TPAL.ink,5)}
+function trp(x,X,Y,lab,c){pR(x,X-5,Y-6,10,13,PXO);pR(x,X-4,Y-5,8,11,c);pR(x,X-4,Y-5,3,11,tint(c,.35));pR(x,X+2,Y-5,2,11,tint(c,-.25));pR(x,X-1,Y-5,2,11,tint(c,-.45));
+ if(lab)pTxt(x,lab,X,Y<45?Y+8:Y-15,"#3a1a10",5,{al:"c",ol:false})}
 // ion que cruza: de Y0 a Y1, fase por cuadro
-function ion(x,X,Y0,Y1,f,c,lab,ph){const t=(((f||0)+(ph||0))%24)/24,Y=Math.round(Y0+(Y1-Y0)*t);x.fillStyle=c;x.fillRect(X-1,Y-1,3,3);x.fillStyle=TPAL.ink;x.fillRect(X,Y,1,1);if(lab)pTxt(x,lab,X+3,Y-3,c,5)}
+function ion(x,X,Y0,Y1,f,c,lab,ph){const t=(((f||0)+(ph||0))%24)/24,Y=Math.round(Y0+(Y1-Y0)*t);pBola(x,X,Y,2,c);if(lab)pTxt(x,lab,X+4,Y-4,c,5)}
 TB.celula=celula;TB.trp=trp;TB.ion=ion;
 
 /* ---------- Transportadores: función, tubulopatía, gen, herencia y qué fármaco lo imita ---------- */
@@ -103,7 +110,7 @@ function dibTrp(x,t,f,X0,W){X0=X0||72;W=W||88;celula(x,X0,W,t.n,t.col);const cx=
  const usaA=t.mv.some(m=>m[4]==="a"),usaB=t.mv.some(m=>m[4]==="b"),para=t.mv.some(m=>m[4]==="p");
  if(usaA)trp(x,cx,29,"",t.col);if(usaB)trp(x,cx,62,"",t.col);
  // bomba Na/K basolateral siempre presente
- pB(x,X0+6,59,9,7,"#f5d33a",TPAL.ink);pTxt(x,"ATPasa",X0+2,66,TPAL.dim,5);
+ pAct(x,"nak","",X0+10,62);pTxt(x,"Na/K",X0+19,66,"#5a2a2a",5,{ol:false});
  if(para){x.fillStyle="#3a1220";x.fillRect(X0+W-8,29,3,34);x.fillStyle=t.col;x.fillRect(X0+W-8,29,1,34)}
  t.mv.forEach((m,i)=>{const[lab,c,a,b,mem]=m;const X=mem==="p"?X0+W-7:cx-10+i*10;ion(x,X,YM[a],YM[b],f,c,i<2||mem==="p"?lab:"",i*8)})}
 TB.dibTrp=dibTrp;
@@ -264,7 +271,7 @@ const defPatron={id:"tub_patron",titulo:"Diagnóstico por patrón",
  ref:"CCN 7.ª ed.; Konrad, Kidney Int 2021 (Bartter); Blanchard, Kidney Int 2017 (Gitelman); Trepiccione, NDT 2021 (ATRd); Bonner y Hladik, AJKD 2025;85:501 (ATR, Core Curriculum); Bökenkamp, NDT 2025 (Dent); Haffner, Nat Rev Nephrol 2025 (XLH); Sargent, J Pediatr 1993 (Ca/Cr por edad)."};
 
 /* ---------- 3. Tablas rápidas para el examen ---------- */
-const ttl=(x,s,c)=>{pB(x,0,0,160,9,"#16243a");pTxt(x,s,3,1,c||TPAL.amar,6)};
+const ttl=(x,s,c)=>{pFondo(x);pTit(x,s,c||TPAL.amar)};
 const TABLAS=[
  {titulo:"Bartter frente a Gitelman",intro:"Toca una fila para resaltarla. Truco: asa = Bartter = calciuria alta; tiazida = Gitelman = calciuria baja y Mg bajo.",
   cols:["","Bartter","Gitelman"],
@@ -636,7 +643,7 @@ const cel=(x,t,c)=>celula(x,0,160,t,c);
 const mas=(x,X,Y,c,s)=>{pTxt(x,s||"+",X,Y,c||TPAL.amar,7)};
 const cruza=(x,X,f,c,lab,de,a,ph)=>ion(x,X,YM[de],YM[a],f,c,lab,ph||0);
 const orina=(x,f,L)=>{L.forEach(([l,c],i)=>{const X=8+i*30,Y=12+((f+i*4)%10);x.fillStyle=c;x.fillRect(X,Y,3,3);pTxt(x,l,X+5,Y-2,c,5)});pTxt(x,"→ ORINA",120,20,TPAL.bad,6)};
-const lista=(x,f,L,y0)=>L.forEach(([a,b,c],i)=>{const on=(f/12|0)%L.length===i;pB(x,4,(y0||12)+i*14,152,12,on?"#2d5a80":"#16243a");pTxt(x,a,8,(y0||12)+2+i*14,c||TPAL.amar,6);pTxt(x,b,44,(y0||12)+2+i*14,on?TPAL.blanco:TPAL.txt,6)});
+const lista=(x,f,L,y0)=>L.forEach(([a,b,c],i)=>{const on=(f/12|0)%L.length===i,Y=(y0||12)+i*15;pPanel(x,2,Y,156,14,on?"#22406a":"#16283f");pTxt(x,a,6,Y+3,c||TPAL.amar,8,{max:40});pTxt(x,b,48,Y+4,on?TPAL.blanco:"#a8c4dc",5,{max:108})});
 const LAMINAS=[
  {t:"TCP y síndrome de Fanconi",pasos:[
   {t:"El TCP reabsorbe ≈65 % del Na y del agua, casi toda la glucosa, los aminoácidos y el fosfato, y ≈80 % del HCO₃⁻. La bomba Na/K basolateral pone la energía.",dib:(x,f)=>{cel(x,"TCP NORMAL",COL.tcp);
@@ -694,7 +701,7 @@ const LAMINAS=[
   {t:"Resistencia a la AVP (antes DI nefrogénica): falla V2 (ligada al X, ≈90 %) o AQP2. Orina diluida sin respuesta a desmopresina. Litio, hipercalcemia e hipopotasemia la imitan.",dib:(x,f)=>{cel(x,"RESISTENCIA A AVP",TPAL.bad);trp(x,110,62,"V2","#5a4a4a");pTxt(x,"✕",108,59,TPAL.bad,7);orina(x,f,[["H₂O","#7fdcff"],["H₂O","#7fdcff"],["H₂O","#7fdcff"]])}},
   {t:"SIADH nefrogénico (NSIAD): V2 activado sin ADH. Hiponatremia con orina concentrada y copeptina indetectable, típico en lactantes varones. Restricción hídrica o urea.",dib:(x,f)=>{cel(x,"NSIAD",TPAL.amar);trp(x,110,62,"V2*",TPAL.amar);pTxt(x,"sin ADH",96,70,TPAL.amar,5);
    [40,60,80].forEach((X,i)=>{trp(x,X,29,"","#7fdcff");cruza(x,X,f,"#7fdcff",i?"":"H₂O","l","s",i*4)})}}]}];
-function flechaT(x,X1,Y,X2){x.fillStyle=TPAL.blanco;x.fillRect(X1,Y,X2-X1,1);x.fillRect(X2-2,Y-1,1,3);x.fillRect(X2-3,Y-2,1,5)}
+function flechaT(x,X1,Y,X2){pFlecha(x,X1,Y,X2,Y,TPAL.blanco)}
 TB.LAMINAS=LAMINAS;
 
 /* ---------- 7. Reto rápido: perfil al azar → nombra la tubulopatía ---------- */
