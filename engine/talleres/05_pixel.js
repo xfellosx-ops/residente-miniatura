@@ -122,3 +122,6 @@ function pCuerpoAgua(x,X,Y,niv,c){c=c||"#3a8ad8";pC(x,X+9,Y+5,6,PXO);pC(x,X+9,Y+
  const h=Math.round(30*(niv==null?.6:niv));pR(x,X+2,Y+42-h,15,h,c);pR(x,X+2,Y+42-h,15,1,tint(c,.45));pTrama(x,X+2,Y+43-h,15,Math.max(0,h-2),tint(c,-.15));pR(x,X+3,Y+43,5,10,PXO);pR(x,X+11,Y+43,5,10,PXO)}
 /* chip (botón de pixel art) con texto */
 function pChip(x,s,X,Y,W,on,c){pPanel(x,X,Y,W,12,on?(c||TPAL.ok):"#22324a");pTxt(x,s,X+W/2,Y+2,on?PXO:TPAL.dim,8,{al:"c",ol:false,max:W-4})}
+/* fila de datos (HUD de monitor): reparte los rótulos [texto,color] entre X0 y X1 con huecos iguales; si no caben, pasa a fuente chica */
+function pFila(x,items,X0,X1,Y,px){items=items.filter(Boolean);let ws=items.map(h=>pW(x,h[0],px)),tot=ws.reduce((a,b)=>a+b,0),f;if(tot>X1-X0){f="3";ws=items.map(h=>pW(x,h[0],px,{f:"3"}));tot=ws.reduce((a,b)=>a+b,0)}
+ const gap=items.length>1?Math.max(0,(X1-X0-tot)/(items.length-1)):0;let X=X0;items.forEach((h,i)=>{pTxt(x,h[0],X,Y,h[1],px,{f});X+=ws[i]+gap})}

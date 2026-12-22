@@ -619,7 +619,8 @@ function dpCasoCv(x,st){dpLinAct="bax";dpEsc(x);dpR(x,0,0,160,96,TPAL.scr);dpR(x
  dpT(x,(st.hd?"HEMODIÁLISIS PUENTE":st.mod==="dpa"?"DPA · cicladora":"DPCA · bolsas")+(st.etq?" · "+st.etq:""),3,1.6,"#9fe8ff",4.5);
  if(st.rx!==false&&!st.hd){const R=dpSim(st);if(st.mod==="dpa")dpCicladora(x,6,40,"CICLOS "+R.dw.filter(d=>d.f.startsWith("ciclo")).length,dpH(R.tc)+" h",st.sola||"g15",t);
   else R.dw.slice(0,6).forEach((d,i)=>dpBolsa(x,4+i*15,14,d.sol,1));
-  let X=4;const y0=82;dpL(x,[[4,y0],[96,y0]],"#2b4a6b",.5);R.dw.forEach(d=>{const w=Math.max(2,92*d.t/1440),h=tCl(d.d.uf/50,-9,9);dpR(x,X,y0+.5,w-.5,2,DP_SOL[d.sol].c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);X+=w})}
+  {const Y=st.mod==="dpa"?12:40;[["UF/día",dpSig(R.uf),R.uf<0?TPAL.bad:R.uf<400?TPAL.warn:TPAL.ok],["Kt/V",tN(R.ktv,2),R.ktv>=1.7?TPAL.ok:TPAL.warn],["orina",tN(dpNum(st.diu,0),0),dpNum(st.diu,0)<100?TPAL.bad:"#f2d24a"]].forEach(([l,v,c],i)=>pDato(x,4+i*31,Y,30,l,v,c))}
+ let X=4;const y0=82;dpL(x,[[4,y0],[96,y0]],"#2b4a6b",.5);R.dw.forEach(d=>{const w=Math.max(2,92*d.t/1440),h=tCl(d.d.uf/50,-9,9);dpR(x,X,y0+.5,w-.5,2,DP_SOL[d.sol].c);dpR(x,X+w*.25,h>=0?y0-h:y0+2.5,Math.max(1,w*.5),Math.abs(h),h>=0?TPAL.ok:TPAL.bad);X+=w})}
  else if(st.hd){dpR(x,10,20,30,46,"#d9dee4");dpR(x,14,24,22,12,"#0f3d52");dpT(x,"HD",20,27,"#9fe8ff",6);dpL(x,[[40,40],[110,40]],TPAL.rojo,1.5)}
  dpPersona(x,116,16,{abd:st.hd||st.cat==="retirado"?0:.8,edema:st.edema||0,turbio:st.efl>100,hidro:st.hidro,hernia:st.hernia,cat:st.cat!=="retirado",orificio:/purul|túnel/.test(st.cat||"")});
  if(st.efl!=null)dpDren(x,100,58,1,st.efl>100);

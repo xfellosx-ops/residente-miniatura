@@ -20,6 +20,7 @@
 /* ---------- modelo ECMO + TRRC (una sola fuente de verdad) ---------- */
 const OTR_CONN=[["ninguna","Sin TRRC"],["indep","Catéter aparte (circuitos en paralelo)"],["pox_pre","Integrada: sale post-oxigenador → vuelve pre-oxigenador"],
  ["pbo_dren","Integrada: sale post-bomba → vuelve al drenaje (lado negativo)"],["dren_dren","Integrada: sale y vuelve en el drenaje (lado negativo)"],["linea","Hemofiltro en línea sin máquina"]];
+const OTR_CONN_CORTO={ninguna:"",indep:"catéter aparte",pox_pre:"post→pre-oxi",pbo_dren:"bomba→drenaje",dren_dren:"dren→dren",linea:"en línea"};
 const OTR_CONN_TXT={ninguna:"sin TRRC",indep:"catéter aparte",pox_pre:"post-oxi → pre-oxi",pbo_dren:"post-bomba → drenaje",dren_dren:"drenaje → drenaje",linea:"hemofiltro en línea"};
 const OTR_VOL=[["sobre","Sobrecarga de volumen"],["eu","Euvolemia"],["hipo","Hipovolemia (vaciado)"]];
 const otrNum=(x,d)=>{const n=+x;return isFinite(n)?n:d};
@@ -78,9 +79,10 @@ function otrOxi(x,X,Y,W,H,coag,t){trrcPx(x,X,Y,W,H,"#132b40");x.strokeStyle="#5f
  const o=(t/60)%H;x.globalAlpha=.5;trrcPx(x,X+1,Y+o*.9,W-2,1,"#bff7c8");x.globalAlpha=1}
 function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.floor(t/350)%2===0,has=s=>E.al.some(a=>a.indexOf(s)>=0);
  x.fillStyle=P.scr;x.fillRect(0,0,320,192);
- trrcPx(x,0,0,160,9,"#0b2338");trrcTx(x,"ECMO "+E.tipo.toUpperCase()+" · "+tN(E.Q,1)+" L/min · "+E.rpm+" rpm",2,1,"#9fe8ff",8);
- if(E.al.length){const a=E.al[Math.floor(t/2200)%E.al.length];trrcPx(x,92,0,68,9,blink?"#8a1622":"#3a1018");trrcTx(x,"⚠ "+a.slice(0,17),93,1,blink?"#ffe1e1":"#ff8d8d",8)}
- else trrcTx(x,"● CIRCUITO OK",104,1,"#4fd18b",8);
+ trrcPx(x,0,0,160,9,"#0b2338");
+ /* barra superior: con alarma alterna entre los datos del ECMO y la alarma a todo lo ancho */
+ const fz=Math.floor(t/2200);if(E.al.length&&fz%2===0){const a=E.al[(fz/2|0)%E.al.length];trrcPx(x,0,0,160,9,blink?"#8a1622":"#3a1018");pTxt(x,"⚠ "+a,160,2,blink?"#ffe1e1":"#ff8d8d",8,{al:"c",max:312})}
+ else{trrcTx(x,"ECMO "+E.tipo.toUpperCase()+" · "+tN(E.Q,1)+" L/min · "+E.rpm+" rpm",2,1,"#9fe8ff",8);if(!E.al.length)pTxt(x,"● OK",316,2,"#4fd18b",8,{al:"r"});else pTxt(x,"⚠",316,2,"#ff8d8d",8,{al:"r"})}
  // paciente
  trrcPx(x,128,34,28,48,"#132b40");trrcPx(x,131,52,22,24,"#2b4a6b");x.fillStyle="#f1c9a5";x.beginPath();x.arc(142*2,44*2,9,0,7);x.fill();
  trrcPx(x,139,42,1,1,"#1c1f2b");trrcPx(x,145,42,1,1,"#1c1f2b");trrcPx(x,140,47,4,1,E.al.length?"#8a3030":"#1c1f2b");
@@ -116,17 +118,15 @@ function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.flo
   const accC=E.acc>50?"#ff6a6a":"#c42a2c";trrcFlujo(x,A,has("ACCESO")&&blink?"#ffd0d0":accC,"#ffb3b3",E.qb*60,t,1.5);
   trrcFlujo(x,B,has("RETORNO")&&blink?"#d0e6ff":P.azul,"#bcd8f0",E.qb*60,t,1.5);
   // burbujas hacia la bomba si el retorno va al lado negativo
-  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"← aire",48,80,P.warn,7)}
+  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"← aire",64,80,P.warn,7)}
+  pTxt(x,OTR_CONN_CORTO[E.conn]||"",(mx+mw/2)*2,(my+mh+1)*2,"#a8c4dc",7,{al:"c"});
   if(E.integ&&E.reg){trrcPx(x,mx-4,my+34,3,4,P.amar);trrcTx(x,"REG",mx-14,my+39,P.amar,7)}}
  // riñoncito
  trrcRinon(x,108,17,t,E.al.length>0);
  // HUD inferior
  trrcPx(x,0,89,160,7,"#0b2338");
- const R=E.R;trrcTx(x,R?tN(R.dosis,0)+" mL/kg/h":"sin TRRC",2,89.5,R?(trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"):"#6f8aa3",7);
- trrcTx(x,"UF "+tN(E.quf,0),40,89.5,E.nuf>1.75?"#f2c14e":"#9fe8ff",7);
- trrcTx(x,"aXa "+tN(E.axa,2),66,89.5,E.axa<.2||E.axa>.8?"#f2c14e":"#9fe8ff",7);
- trrcTx(x,"hemól. "+["baja","↑","↑↑","↑↑↑"][E.hem],96,89.5,E.hem>=2?"#ff5d5d":"#9fe8ff",7);
- trrcTx(x,OTR_CONN_TXT[E.conn],124,89.5,"#6f8aa3",6);
+ const R=E.R;pFila(x,[[R?tN(R.dosis,0)+" mL/kg/h":"sin TRRC",R?(trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"):"#6f8aa3"],R?["UF "+tN(E.quf,0),E.nuf>1.75?"#f2c14e":"#9fe8ff"]:null,
+  ["aXa "+tN(E.axa,2),E.axa<.2||E.axa>.8?"#f2c14e":"#9fe8ff"],["hemólisis "+["baja","↑","↑↑","↑↑↑"][E.hem],E.hem>=2?"#ff5d5d":"#9fe8ff"]],4,316,179,7);
  return E}
 
 /* ---------- 1. SIMULADOR ECMO + TRRC ---------- */

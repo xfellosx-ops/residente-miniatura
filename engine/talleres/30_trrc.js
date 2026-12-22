@@ -244,15 +244,15 @@ function trrcMaq(x,v,t){
  // barra superior: modalidad, anticoagulación y alarma o sugerencia
  trrcPx(x,0,0,160,9,"#0b2338");
  trrcTx(x,({cvvhdf:"CVVHDF",cvvhd:"CVVHD",cvvh:"CVVH",scuf:"SCUF"}[R.mod])+" · "+({citrato:"CITRATO",heparina:"HEPARINA",ninguna:"SIN ANTICOAG."}[R.anti]),2,1,"#9fe8ff",8);
- if(al.length){const a=al[Math.floor(t/2200)%al.length];trrcPx(x,82,0,78,9,blink?"#8a1622":"#3a1018");trrcTx(x,"⚠ "+a.slice(0,19),83,1,blink?"#ffe1e1":"#ff8d8d",8)}
+ if(al.length){const a=al[Math.floor(t/2200)%al.length];trrcPx(x,76,0,84,9,blink?"#8a1622":"#3a1018");pTxt(x,"⚠ "+a,236,2,blink?"#ffe1e1":"#ff8d8d",8,{al:"c",max:164})}
  else{const sg=trrcSugAnti(v),ok=sg.cod===R.anti,alt=Math.floor(t/3000)%2;
   trrcTx(x,alt?(ok?"✓ ANTICOAG. OK":"SUG: "+({citrato:"CITRATO",heparina:"HEPARINA",ninguna:"SIN ANTICOAG."}[sg.cod])):"● EN TERAPIA",96,1,alt&&!ok?"#f2c14e":"#4fd18b",8)}
  // bolsas: PBP/citrato, dializante, reposición post y efluente (se llena)
  const cpbp=R.cit?"#f4f4f4":"#c9d6e3";
- if(R.pre>0)trrcBolsaDib(x,19,50,11,14,cpbp,niv(R.pre),R.cit?"CIT":"PRE");
- if(R.qd>0)trrcBolsaDib(x,66,53,12,17,P.verde,niv(R.qd),"DIAL");
- if(R.qpost>0)trrcBolsaDib(x,108,60,12,15,P.morado,niv(R.qpost),"POST");
- trrcBolsaDib(x,40,53,12,19,P.amar,1-niv(R.qe,5000),"EFL");
+ if(R.pre>0){trrcBolsaDib(x,19,50,11,14,cpbp,niv(R.pre));trrcTx(x,R.cit?"CIT":"PRE",19,45,"#e8e8e8",7)}
+ if(R.qd>0){trrcBolsaDib(x,66,53,12,17,P.verde,niv(R.qd));trrcTx(x,"DIAL",65,71.5,"#9ff0b0",7)}
+ if(R.qpost>0)trrcBolsaDib(x,108,60,12,15,P.morado,niv(R.qpost));
+ trrcBolsaDib(x,40,53,12,19,P.amar,1-niv(R.qe,5000));trrcTx(x,"EFL",41,73.5,P.amar,7);
  // paciente con catéter
  trrcPx(x,136,46,22,38,"#132b40");trrcPx(x,138,62,18,18,"#2b4a6b");trrcPx(x,138,62,18,3,"#3f6a93");
  x.fillStyle=has("iCa")||has("ACUMUL")?"#e7b08a":"#f1c9a5";x.beginPath();x.arc(147*2,54*2,10,0,7);x.fill();
@@ -271,7 +271,7 @@ function trrcMaq(x,v,t){
   const g=xx<62?0:hc;x.fillStyle=cl?"#3a0c12":g>.6?"#7a1418":g>.3?"#9e1f22":"#c42a2c";x.fillRect(xx*2,y*2,4,2)}}
  const fo=(ts*tCl(R.qb/12,3,30))%42;x.globalAlpha=.6;trrcPx(x,40+fo,14,2,7,"#ffd0d0");x.globalAlpha=1;
  trrcPx(x,40,21.5,44,3.5,"#0b2338");x.strokeStyle=fb;x.lineWidth=2;x.strokeRect(80,26,88,24);
- trrcTx(x,(fil&&v.filtro!=="propio"?fil.n.replace(/^Prismaflex |^Ultraflux | \(.*\)$/g,""):"FILTRO")+" · "+tN(R.sup,1)+" m²",42,21.6,"#9fe8ff",7);
+ {const nm=fil&&v.filtro!=="propio"?fil.n.replace(/^Prismaflex |^Ultraflux | \(.*\)$/g,""):"FILTRO";pTxt(x,Math.floor(t/3000)%2?tN(R.sup,1)+" m²":nm,62*2,15.5*2,"#ffffff",7,{al:"c",max:86})}
  // efluente (amarillo): sale del filtro, bomba, bolsa que se llena
  trrcFlujo(x,[[46,25],[46,34]],P.amar,"#fff4a8",R.qe,t);trrcBomba(x,46,40,P.amar,R.qe,t);trrcFlujo(x,[[46,46],[46,53]],P.amar,"#fff4a8",R.qe,t);
  // dializante (verde) a contracorriente
@@ -286,25 +286,23 @@ function trrcMaq(x,v,t){
  // calcio (citrato): jeringa/bomba aparte hacia el paciente
  if(R.cit){const f=(ts*R.caml*TRRC_RELOJ/50)%1;trrcJeringa(x,137,36,18,"#f4f4f4",f,"Ca²⁺");trrcFlujo(x,[[155,38.5],[157,38.5],[157,62]],"#d8d8d8","#ffffff",R.caml*8,t,1)}
  // flujos junto a cada bomba
- trrcTx(x,"Qb",0,28,"#ffb3b3",7);trrcTx(x,""+R.qb,0,32,"#ffb3b3",7);
- if(R.pre>0)trrcTx(x,tN(R.pre,0),31,73,"#e8e8e8",7);
- trrcTx(x,tN(R.qe,0),53,37,P.amar,7);if(R.qd>0)trrcTx(x,tN(R.qd,0),79,37,"#9ff0b0",7);if(R.qpost>0)trrcTx(x,tN(R.qpost,0),108,77,"#d9b8f2",7);
+ trrcTx(x,"Qb",1,23,"#ffb3b3",7);trrcTx(x,""+R.qb,1,29,"#ffb3b3",7);
+ if(R.pre>0)trrcTx(x,tN(R.pre,0),31,78.5,"#e8e8e8",7);
+ pTxt(x,tN(R.qe,0),78,74,P.amar,7,{al:"r"});if(R.qd>0)trrcTx(x,tN(R.qd,0),79,29,"#9ff0b0",7);if(R.qpost>0)trrcTx(x,"POST "+tN(R.qpost,0),104,77,"#d9b8f2",7);
  // presiones junto a cada sensor
  trrcTx(x,"ACC "+R.pacc,56,78.5,R.pacc<-200?P.bad:"#ffb3b3",7);
- trrcTx(x,"PRE "+R.ppre,15,11.5,R.ppre>300?P.bad:"#ffb3b3",7);
- trrcTx(x,"EFL "+R.pefl,48,26.5,"#f5e58a",7);
+ trrcTx(x,"PRE "+R.ppre,2,11,R.ppre>300?P.bad:"#ffb3b3",7);
+ trrcTx(x,"EFL "+R.pefl,19,27.5,"#f5e58a",7);
  trrcTx(x,"RET "+R.pret,106,13.5,R.pret>250?P.bad:"#a8d0ff",7);
  // panel: TMP, caída de presión y vida del filtro
- trrcTx(x,"TMP "+R.tmp,82,27,R.tmp>350?P.bad:R.tmp>250?P.warn:"#9fe8ff",7);
- trrcTx(x,"ΔP  "+R.dpf,82,32,R.dpf>250?P.bad:R.dpf>150?P.warn:"#9fe8ff",7);
+ trrcTx(x,"TMP "+R.tmp,84,57,R.tmp>350?P.bad:R.tmp>250?P.warn:"#9fe8ff",7);
+ trrcTx(x,"dP  "+R.dpf,84,63,R.dpf>250?P.bad:R.dpf>150?P.warn:"#9fe8ff",7);
  // riñoncito
  trrcRinon(x,86,40,t,al.length>0);
  // HUD inferior
  trrcPx(x,0,88,160,8,"#0b2338");
- trrcTx(x,tN(R.dosis,1)+" mL/kg/h",2,89.5,trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e",8);
- trrcTx(x,"FF "+tN(R.ff,0)+"%",50,89.5,R.ff>25?"#ff5d5d":R.ff>20?"#f2c14e":"#4fd18b",8);
- trrcTx(x,"UF "+tN(R.quf,0),80,89.5,R.nuf>1.75?"#f2c14e":"#9fe8ff",8);
- trrcTx(x,"FILTRO ~"+R.vida+" h",112,89.5,R.vida<12?"#ff5d5d":"#9fe8ff",8);
+ pFila(x,[[tN(R.dosis,1)+" mL/kg/h",trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"],["FF "+tN(R.ff,0)+"%",R.ff>25?"#ff5d5d":R.ff>20?"#f2c14e":"#4fd18b"],
+  ["UF "+tN(R.quf,0),R.nuf>1.75?"#f2c14e":"#9fe8ff"],["filtro ~"+R.vida+" h",R.vida<12?"#ff5d5d":"#9fe8ff"]],4,316,179,8);
  return R}
 // Pantalla viva: un ciclo de requestAnimationFrame por lienzo (≈ 30 cuadros/s); suena un pitido corto cuando aparece una alarma nueva.
 function trrcVivo(x,v){const cv=x.canvas;cv.__v=v;if(cv.__loop)return;cv.__loop=1;let ult=0;
