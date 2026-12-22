@@ -3463,7 +3463,7 @@ function ampliaImg(u,x){const d=document.createElement("div");d.id="imgfull";d.s
  d.querySelector("button").onclick=cerrar;addEventListener("keydown",k,true)}
 async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name.replace(/_https_t_me_\w*?(\.\w+)$/,"$1"),f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}
 function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
- pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 410 · 22/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
+ pn.innerHTML='<div class="who">EL RESIDENTE MINIATURA · versión 416 · 22/12</div>'+(G.siesta&&!G.siesta.ok&&Date.now()-G.siesta.t<3*36e5?'<div class="row"><button class="btn big" id="tz">☀ YA DESPERTÉ</button></div>':'')+
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row icos"><button class="btn alt" id="t13">🎮 MINIJUEGOS</button><button class="btn alt" id="t14">🧪 TALLERES</button><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
@@ -9069,6 +9069,12 @@ taller({id:"plex",icon:"🧫",titulo:"Recambio plasmático (PLEX/TPE)",
    gabapentina/pregabalina: Bouchard J y cols. AJKD 2022;79:88 · isoniazida: Mowry JB y cols. Pharmacotherapy 2021;41:463
    β-bloqueadores: Bouchard J y cols. Crit Care 2021;25:201 · calcioantagonistas: Wong A y cols. Clin Toxicol 2021;59:361
    cloroquina/quinina: Berling I y cols. JASN 2020;31:2475.
+   Validación en litio: DiSalvo PC y cols. Br J Clin Pharmacol 2021;87:3871 (EXTRIP supera a los criterios de París
+   cuando discrepan); Buckley NA y cols. Br J Clin Pharmacol 2020;86:999 (aplicados literalmente dializarían al 58 %).
+   Metotrexato sin glucarpidasa: Bielack SS y cols. J Cancer Res Clin Oncol 2024;150:441; Ramsey LB y cols. Oncologist 2018;23:52.
+   Dabigatrán: Pollack CV y cols. N Engl J Med 2017;377:431 (RE-VERSE AD). Organofosforados: Eddleston M, Annu Rev Pharmacol
+   Toxicol 2019;59:341. Paraquat: Gawarammana IB y Buckley NA, Br J Clin Pharmacol 2011;72:745; Li LR y cols.
+   Cochrane Database Syst Rev 2021;6:CD008084 (glucocorticoide con ciclofosfamida, certeza baja).
    Otras: dabigatrán (SIN recomendación EXTRIP) Khadzhynov D y cols. Thromb Haemost 2013;109:596;
    glucarpidasa: Ramsey LB y cols. Oncologist 2018;23:52; SILENT: Adityanjee y cols. Clin Neuropharmacol 2005;28:38;
    hemoadsorción: Kenda S y cols. Antibiotics 2026;15:409 (fármacos adsorbidos por CytoSorb), Supady A y cols.
@@ -9103,16 +9109,17 @@ const TOX_FICHAS=[
   reb:"Rebote marcado: el litio sale despacio del intracelular. Mide a las 6–12 h de terminar; a menudo hace falta otra sesión o TRRC seguida.",
   anti:"No hay antídoto. Suspende el litio y los fármacos que lo retienen (AINE, IECA/ARA, tiazida), hidrata con salina si hay depleción.",
   nota:"Crónica: el nivel engaña (el intracelular es alto) y la neurotoxicidad manda; aguda pura: nivel alto con poca clínica y buena respuesta renal. SILENT = secuela cerebelosa persistente > 2 meses.",
-  ref:"Decker, CJASN 2015;10:875 · Buckley, Br J Clin Pharmacol 2020;86:999"},
+  nota2:"Validación: cuando EXTRIP y los criterios de París discrepan, EXTRIP detecta mejor a quien se deteriora (4/19 no dializados empeoraron, 1 murió; DiSalvo 2021). Pero aplicados al pie de la letra dializarían al 58 % (Buckley 2020, 361 casos, solo 2.5 % se dializó): exige un criterio de nivel Y uno clínico antes de poner el catéter.",
+  ref:"Decker, CJASN 2015;10:875 · DiSalvo, Br J Clin Pharmacol 2021;87:3871 · Buckley, Br J Clin Pharmacol 2020;86:999"},
  {id:"salicil",nom:"Salicilatos (ácido acetilsalicílico)",pm:138,up:85,fut:.5,vd:.2,ke:12,ki:200,u:"mg/dL",c0:110,seg:30,
   grado:"DIALIZABLE por HD y hemoperfusión (evidencia B)",rec:"recomendado",mod:"HD intermitente (HP y TRRC solo si no hay HD; exanguinotransfusión en el neonato)",
   ini:["Intoxicación grave (1D): alteración del estado mental, SDRA con necesidad de oxígeno o falla del tratamiento estándar, sea cual sea el nivel.","Nivel > 100 mg/dL (7.2 mmol/L) (1D) o > 90 mg/dL (2D).","Con función renal alterada: > 90 mg/dL (1D) o > 80 mg/dL (2D).","pH ≤ 7.20 sin otra indicación (2D)."],
   fin:"Mejoría clínica y nivel claramente a la baja; repite gasometría y nivel cada 2–4 h.",
-  reb:"Rebote moderado por redistribución desde el SNC. La acidemia reparte el salicilato al cerebro: nunca intubes y dejes hipoventilar.",
+  reb:"El modelo casi no marca rebote (Vd 0.2 L/kg), pero en la práctica el nivel vuelve a subir por concreciones y absorción prolongada. La acidemia lo reparte al cerebro: nunca intubes y dejes hipoventilar.",
   anti:"Bicarbonato: alcaliniza orina (pH 7.5–8.0) y suero; repón potasio. Glucosa aunque la glucemia sea normal (neuroglucopenia).",
   nota:"Unión a proteínas saturable: en intoxicación la fracción libre sube y se dializa bien. Ver el caso completo en el taller ⚗️ Ácido-base.",
   ref:"Juurlink, Ann Emerg Med 2015;66:165"},
- {id:"metformina",nom:"Metformina (acidosis láctica)",pm:129,up:0,fut:1,vd:3,ke:35,ki:60,u:"mg/L",c0:40,seg:5,
+ {id:"metformina",nom:"Metformina (acidosis láctica)",pm:129,up:0,fut:1,vd:3,ke:35,ki:200,u:"mg/L",c0:40,seg:5,
   grado:"MODERADAMENTE DIALIZABLE (evidencia C)",rec:"recomendado",mod:"HD intermitente primero (baño de bicarbonato); TRRC si no hay HD o no la tolera",
   ini:["Intoxicación grave (1D).","Lactato > 20 mmol/L (1D).","pH ≤ 7.0 (1D).","Choque (1D) o falla de las medidas estándar (1D).","Sugerido: deterioro del estado de alerta (2D)."],
   fin:"Lactato < 3 mmol/L y pH > 7.35 (1D); vigila de cerca, porque suele hacer falta otra sesión.",
@@ -9120,27 +9127,27 @@ const TOX_FICHAS=[
   anti:"No hay antídoto. Bicarbonato solo como puente; trata la causa de la LRA.",
   nota:"La diálisis corrige la acidemia antes que el nivel. El nivel de metformina no se consigue a tiempo: decide con lactato, pH y clínica.",
   ref:"Calello, Crit Care Med 2015;43:1716 · Roberts, Clin Toxicol 2023;61:203"},
- {id:"metanol",nom:"Metanol",pm:32,up:0,fut:1,vd:.6,ke:8,ki:250,u:"mg/L",c0:900,seg:200,
+ {id:"metanol",nom:"Metanol",pm:32,up:0,fut:1,vd:.6,ke:8,ki:450,u:"mg/L",c0:900,seg:200,
   grado:"DIALIZABLE",rec:"recomendado",mod:"HD intermitente de alto flujo; TRRC es alternativa aceptable",
   ini:["Coma, convulsiones o déficit visual nuevo atribuidos al metanol.","pH ≤ 7.15 o acidosis metabólica persistente pese a antídoto y soporte.","Brecha aniónica > 24 mmol/L.","Metanol > 700 mg/L con fomepizol, > 600 con etanol o > 500 sin bloqueador de la alcohol-deshidrogenasa.","Función renal alterada."],
   fin:"Metanol < 200 mg/L con mejoría clínica; mantén fomepizol o etanol y folato durante toda la sesión.",
   reb:"Rebote leve del metanol, pero el formato sigue haciendo daño: repite gasometría y revisa la visión.",
-  anti:"Fomepizol 15 mg/kg y luego 10 mg/kg c/12 h (c/4 h durante la diálisis) o etanol con meta de 100–150 mg/dL; folato/ácido folínico 50 mg c/4–6 h.",
+  anti:"Fomepizol 15 mg/kg; luego 10 mg/kg c/12 h por 4 dosis y después 15 mg/kg c/12 h (c/4 h o infusión 1–1.5 mg/kg/h mientras dializas). Alternativa: etanol con meta de 100–150 mg/dL. Folato o ácido folínico 50 mg c/4–6 h.",
   nota:"Evita la anticoagulación sistémica: hay riesgo de hemorragia intracerebral (ganglios basales). El caso clínico está en el taller ⚗️.",
   ref:"Roberts, Crit Care Med 2015;43:461"},
- {id:"etilen",nom:"Etilenglicol",pm:62,up:0,fut:1,vd:.6,ke:10,ki:250,u:"mmol/L",c0:60,seg:4,
+ {id:"etilen",nom:"Etilenglicol",pm:62,up:0,fut:1,vd:.6,ke:10,ki:440,u:"mmol/L",c0:60,seg:4,
   grado:"DIALIZABLE por HD (evidencia B; glicolato C)",rec:"recomendado / sugerido según el criterio",mod:"HD intermitente; si no hay, TRRC antes que otras técnicas",
   ini:["Glicolato > 12 mmol/L o brecha aniónica > 27 (recomendado).","Glicolato 8–12 mmol/L o brecha aniónica 23–27 (sugerido).","Etilenglicol > 50 mmol/L o brecha osmolar > 50: sugerido con fomepizol, recomendado con etanol.","Clínica grave: coma, convulsiones o LRA (recomendado)."],
   fin:"Brecha aniónica < 18 mmol/L (recomendado) o etilenglicol < 4 mmol/L (sugerido).",
   reb:"Rebote leve. Con fomepizol y riñón sano, muchas intoxicaciones se manejan sin diálisis.",
-  anti:"Fomepizol o etanol (ajusta la dosis durante la diálisis); tiamina 100 mg y piridoxina 50–100 mg.",
+  anti:"Fomepizol 15 mg/kg y luego 10 mg/kg c/12 h (c/4 h durante la diálisis; sube a 15 mg/kg desde la quinta dosis) o etanol; tiamina 100 mg y piridoxina 50–100 mg.",
   nota:"Con glicolato ≤ 12 mmol/L (o BA ≤ 28) la mortalidad fue 3.6 % y la diálisis no mejoró el desenlace: el antídoto basta.",
   ref:"Ghannoum, Crit Care 2023;27:56"},
  {id:"valproato",nom:"Ácido valproico",pm:144,up:90,fut:.3,vd:.2,ke:10,ki:120,u:"mg/L",c0:1400,seg:100,
   grado:"MODERADAMENTE DIALIZABLE (evidencia B)",rec:"recomendado",mod:"HD intermitente; HP o TRRC si no hay HD",
-  ini:["Intoxicación grave (1D).","Nivel > 1300 mg/L (1D), edema cerebral (1D) o choque (1D).","Sugerido: nivel > 900 mg/L, coma o depresión respiratoria con ventilación mecánica, hiperamonemia aguda o pH ≤ 7.10 (2D)."],
-  fin:"Mejoría clínica (1D) o nivel de 50–100 mg/L (2D).",
-  reb:"Rebote por saturación de la unión a proteínas: al bajar el nivel vuelve a unirse y la fracción libre cae; mide nivel y amonio a las 6 h.",
+  ini:["Intoxicación grave (1D).","Nivel > 1300 mg/L (9000 µmol/L) (1D), edema cerebral (1D) o choque (1D).","Sugerido: nivel > 900 mg/L (6250 µmol/L), coma o depresión respiratoria con ventilación mecánica, hiperamonemia aguda o pH ≤ 7.10 (2D)."],
+  fin:"Mejoría clínica (1D) o nivel de 50–100 mg/L (350–700 µmol/L) (2D).",
+  reb:"El modelo no lo calcula (Vd 0.2 L/kg): el rebote real viene de la unión a proteínas, que al bajar el nivel vuelve a captar el fármaco, y de la absorción lenta. Mide nivel y amonio a las 6 h.",
   anti:"L-carnitina IV 100 mg/kg (máximo 6 g) y luego 15 mg/kg c/4 h en la hiperamonemia o la hepatotoxicidad.",
   nota:"Con 90 % de unión parecería no dializable, pero la unión se satura: a niveles tóxicos la fracción libre llega a 30 % o más.",
   ref:"Ghannoum, Clin Toxicol 2015;53:454"},
@@ -9148,7 +9155,7 @@ const TOX_FICHAS=[
   grado:"MODERADAMENTE DIALIZABLE",rec:"sugerido (recomendado con convulsiones o arritmias)",mod:"HD intermitente; HP o TRRC como alternativa; la hemoadsorción se ha usado, con evidencia muy débil",
   ini:["Intoxicación grave (2D).","Convulsiones múltiples refractarias al tratamiento (1D).","Arritmias que amenazan la vida (1D).","Sugerido: coma prolongado o depresión respiratoria con ventilación (2D), o toxicidad persistente con niveles que suben pese al carbón activado multidosis (2D)."],
   fin:"Mejoría clínica (1D) o nivel < 10 mg/L (2D). Continúa el carbón activado multidosis durante la sesión (1D).",
-  reb:"Rebote frecuente: absorción errática (bezoar, liberación prolongada) y salida desde el tejido. Mide a las 4–6 h de terminar.",
+  reb:"El porcentaje solo cuenta la redistribución; el rebote grande de la carbamazepina es por absorción errática (bezoar, liberación prolongada). Mide a las 4–6 h de terminar.",
   anti:"No hay antídoto. Carbón activado multidosis; bicarbonato si el QRS se ensancha.",
   nota:"Hiponatremia y QRS ancho acompañan al cuadro. El carbón multidosis solo no basta cuando el nivel sigue subiendo.",
   ref:"Ghannoum, Clin Toxicol 2014;52:993"},
@@ -9156,19 +9163,19 @@ const TOX_FICHAS=[
   grado:"MODERADAMENTE DIALIZABLE (evidencia C)",rec:"neutral: razonable en casos selectos",mod:"HD intermitente; HP como alternativa",
   ini:["Razonable en casos selectos de intoxicación grave (recomendación neutral, 3D).","Sugerido si hay coma prolongado, presente o esperado (2D).","Razonable si hay ataxia incapacitante prolongada (3D)."],
   fin:"Suspender cuando haya mejoría clínica (1D).",
-  reb:"Rebote moderado; la cinética es de orden cero a niveles altos, así que el nivel baja muy lento por sí solo.",
+  reb:"Rebote leve. Lo que engaña es la cinética de orden cero a niveles altos: el nivel baja lentísimo por sí solo y la ataxia dura días.",
   anti:"No hay antídoto. Soporte; cuida el extravasado y la hipotensión del fosfenitoína IV rápido.",
   nota:"La mortalidad es baja y la depuración extracorpórea aporta poco: casi nunca se dializa. Mide fenitoína libre si tienes.",
   ref:"Anseeuw, AJKD 2016;67:187"},
- {id:"teofilina",nom:"Teofilina",pm:180,up:55,fut:.6,vd:.5,ke:45,ki:150,u:"mg/L",c0:110,seg:15,
+ {id:"teofilina",nom:"Teofilina",pm:180,up:55,fut:.6,vd:.5,ke:45,ki:30,u:"mg/L",c0:110,seg:15,
   grado:"DIALIZABLE (evidencia A)",rec:"recomendado",mod:"HD intermitente (1C); HP si no hay HD; TRRC solo como último recurso",
-  ini:["Intoxicación grave (1C).","Aguda: nivel > 100 mg/L (1C).","Convulsiones, arritmias letales o choque (1D).","Nivel que sube pese al tratamiento óptimo o deterioro clínico (1D).","Crónica: > 60 mg/L, o > 50 mg/L si es menor de 6 meses o mayor de 60 años (2D)."],
-  fin:"Mejoría clínica o nivel < 15 mg/L (1D); vigila de cerca al terminar. Continúa el carbón multidosis (1D).",
-  reb:"Rebote claro. Las convulsiones de la teofilina son refractarias: benzodiacepinas y barbitúrico, no fenitoína.",
+  ini:["Intoxicación grave (1C).","Aguda: nivel > 100 mg/L (555 µmol/L) (1C).","Convulsiones, arritmias letales o choque (1D).","Nivel que sube pese al tratamiento óptimo o deterioro clínico (1D).","Crónica: > 60 mg/L (333 µmol/L), o > 50 mg/L (278 µmol/L) si es menor de 6 meses o mayor de 60 años (2D).","También se sugiere si no puedes dar descontaminación gastrointestinal (2D)."],
+  fin:"Mejoría clínica o nivel < 15 mg/L (83 µmol/L) (1D); vigila de cerca al terminar. Continúa el carbón multidosis (1D).",
+  reb:"Rebote real al terminar: vuelve a medir a las 2–4 h. Las convulsiones de la teofilina son refractarias: benzodiacepinas y barbitúrico, no fenitoína.",
   anti:"No hay antídoto. Carbón activado multidosis; β-bloqueo con esmolol en la taquiarritmia con hipotensión; repón potasio.",
   nota:"Hipopotasemia, hiperglucemia, acidosis láctica y taquicardia: cuadro β-adrenérgico. En la crónica el nivel de corte es mucho menor.",
   ref:"Ghannoum, Clin Toxicol 2015;53:215"},
- {id:"barbit",nom:"Barbitúricos de acción larga (fenobarbital)",pm:232,up:50,fut:.6,vd:.6,ke:8,ki:120,u:"mg/L",c0:120,seg:40,
+ {id:"barbit",nom:"Barbitúricos de acción larga (fenobarbital)",pm:232,up:50,fut:.6,vd:.6,ke:8,ki:200,u:"mg/L",c0:120,seg:40,
   grado:"DIALIZABLE (acción larga); los de acción corta, moderadamente",rec:"recomendado solo en el cuadro grave",mod:"HD intermitente; mantén el carbón activado multidosis durante la sesión",
   ini:["Solo en intoxicación grave por barbitúrico de acción larga.","Coma prolongado.","Depresión respiratoria con ventilación mecánica.","Choque.","Toxicidad persistente o niveles que suben pese al carbón activado multidosis."],
   fin:"Cuando haya mejoría clínica.",
@@ -9178,11 +9185,11 @@ const TOX_FICHAS=[
   ref:"Mactier, AJKD 2014;64:347"},
  {id:"paracet",nom:"Paracetamol (sobredosis masiva)",pm:151,up:20,fut:.85,vd:.9,ke:300,ki:200,u:"mg/L",c0:1000,seg:150,
   grado:"DIALIZABLE",rec:"sugerido solo en la sobredosis masiva con disfunción mitocondrial",mod:"HD intermitente (1D); aumenta la dosis de NAC porque también se dializa",
-  ini:["Nivel > 1000 mg/L si no se administra NAC (1D).","Signos de disfunción mitocondrial (alteración temprana del estado mental y acidosis metabólica grave antes de la falla hepática) con nivel > 700 mg/L sin NAC (1D).","Los mismos signos con nivel > 900 mg/L estando con NAC (1D)."],
+  ini:["Nivel > 1000 mg/L (≈ 6620 µmol/L) si no se administra NAC (1D).","Signos de disfunción mitocondrial (alteración temprana del estado mental y acidosis metabólica grave antes de la falla hepática) con nivel > 700 mg/L (4630 µmol/L) sin NAC (1D).","Los mismos signos con nivel > 900 mg/L (5960 µmol/L) estando con NAC (1D)."],
   fin:"Mejoría de la acidemia y del estado mental con nivel claramente a la baja.",
   reb:"Rebote leve. El riesgo real es hepático: la diálisis no sustituye a la NAC.",
   anti:"NAC es el tratamiento (sube la dosis o la velocidad durante la diálisis). Fomepizol se ha propuesto como adyuvante en la sobredosis masiva.",
-  nota:"Casi nunca se dializa: solo la ingesta enorme con acidemia y coma tempranos, cuadro de disfunción mitocondrial, no de hepatitis.",
+  nota:"Casi nunca se dializa: solo la ingesta enorme con acidemia y coma tempranos, cuadro de disfunción mitocondrial, no de hepatitis. Conversión: mg/L × 6.62 = µmol/L (PM 151); si tu laboratorio reporta µmol/L, divide entre 6.62 para comparar con los cortes.",
   ref:"Gosselin, Clin Toxicol 2014;52:856"},
  {id:"talio",nom:"Talio",pm:204,up:0,fut:1,vd:4,ke:3,ki:30,u:"mg/L",c0:1.5,seg:.1,
   grado:"LIGERAMENTE DIALIZABLE, pero se recomienda igual",rec:"recomendado en el cuadro grave",mod:"HD intermitente de alto flujo prolongada; la depuración extracorpórea supera a la renal pese al Vd grande",
@@ -9205,26 +9212,27 @@ const TOX_FICHAS=[
   ini:["No se recomienda ninguna depuración extracorpórea en la intoxicación grave por tricíclicos (1D)."],
   fin:"No aplica.",
   reb:"No aplica; cualquier descenso del nivel plasmático se repone al instante desde el tejido.",
-  anti:"Bicarbonato de sodio en bolo (1–2 mEq/kg) con QRS > 100 ms o hipotensión; meta de pH 7.45–7.55. Salina hipertónica si no cede; evita antiarrítmicos Ia, Ic y III.",
+  anti:"Bicarbonato de sodio en bolo (1–2 mEq/kg) con QRS > 100 ms o hipotensión; meta de pH 7.45–7.55. Salina hipertónica si no cede; emulsión lipídica al 20 % (1.5 mL/kg y luego 0.25 mL/kg/min) solo en extremis; evita antiarrítmicos Ia, Ic y III.",
   nota:"Vd de 15 L/kg y 95 % de unión: la diálisis no sirve. Si alguien pide diálisis en un tricíclico, la respuesta es bicarbonato y ECMO.",
   ref:"Yates, Semin Dial 2014;27:381"},
  {id:"mtx",nom:"Metotrexato",pm:454,up:50,fut:.5,vd:.6,ke:100,ki:60,u:"µmol/L",c0:30,seg:.1,
   grado:"MODERADAMENTE DIALIZABLE por HD",rec:"EN CONTRA de la diálisis; el tratamiento es la glucarpidasa",mod:"Glucarpidasa 50 U/kg IV; hidratación alcalina y folínico a dosis altas",
-  ini:["Se sugiere NO dializar cuando no hay glucarpidasa (recomendación débil).","Se recomienda NO dializar cuando sí se administra glucarpidasa.","Se recomienda NO dializar en lugar de dar glucarpidasa."],
+  ini:["Se sugiere NO dializar cuando no hay glucarpidasa (recomendación débil, evidencia muy baja).","Se recomienda NO dializar cuando sí se administra glucarpidasa.","Se recomienda NO dializar en lugar de dar glucarpidasa."],
   fin:"No aplica. Sigue el folínico guiado por niveles hasta que el metotrexato baje de 0.05–0.1 µmol/L.",
-  reb:"Rebote muy marcado tras la diálisis: el metotrexato se redistribuye rápido desde las células y desde el tercer espacio.",
+  reb:"Con riñón funcionante el modelo marca poco rebote; con LRA (cámbiala arriba) el nivel vuelve a subir en horas, porque el metotrexato se redistribuye desde las células y el tercer espacio.",
   anti:"Glucarpidasa (hidroliza el metotrexato en minutos). Umbrales de Ramsey 2018 con LRA: > 30 µmol/L a las 36 h, > 10 a las 42 h o > 5 a las 48 h; darla antes de las 48–60 h. El folínico se da 2 h después y no se dializa a propósito.",
   nota:"La diálisis también quita folínico y no reduce la toxicidad: la LRA por metotrexato se trata con glucarpidasa, alcalinización e hidratación, no con el catéter.",
-  ref:"Ghannoum, CJASN 2022;17:602 · Ramsey, Oncologist 2018;23:52"},
- {id:"dabi",nom:"Dabigatrán",pm:472,up:35,fut:.65,vd:1,ke:120,ki:60,u:"ng/mL",c0:600,seg:50,
+  nota2:"SIN GLUCARPIDASA (lo habitual en México): EXTRIP igual sugiere no dializar. El plan es folínico a dosis altas escalado por el nivel (c/6 h, o c/3 h si el nivel dobla lo esperado) hasta que baje de 0.1 µmol/L, hidratación de 2.5–3 L/m²/día con bicarbonato y pH urinario > 7, retirar AINE, IBP, TMP-SMX, penicilinas y otros nefrotóxicos, y soporte de la mucositis y la mielosupresión. Con nivel extremo y anuria, la HD prolongada es un recurso desesperado, no un estándar.",
+  ref:"Ghannoum, CJASN 2022;17:602 · Ramsey, Oncologist 2018;23:52 · Bielack, J Cancer Res Clin Oncol 2024;150:441"},
+ {id:"dabi",nom:"Dabigatrán",pm:472,up:35,fut:.65,vd:1,ke:120,ki:120,u:"ng/mL",c0:600,seg:50,
   grado:"DIALIZABLE (fármaco: 35 % de unión y Vd de 1 L/kg). SIN recomendación EXTRIP publicada",rec:"el antídoto va primero",mod:"Idarucizumab 5 g IV; HD intermitente si no hay antídoto o si hay LRA con nivel alto y sangrado",
-  ini:["Sangrado que amenaza la vida o cirugía urgente: idarucizumab 5 g (dos viales de 2.5 g).","Sin idarucizumab: HD de 4 h, que remueve 49–59 % del compartimento central.","LRA con acumulación: la HD baja el nivel y de paso trata la causa.","Apixabán y rivaroxabán NO se dializan (unión a proteínas alta): su reversión es andexanet o concentrado de complejo protrombínico."],
+  ini:["Sangrado que amenaza la vida o cirugía urgente: idarucizumab 5 g (dos viales de 2.5 g). En RE-VERSE AD revirtió 100 % del efecto y el sangrado cedió en una mediana de 2.5 h.","Sin idarucizumab: HD de 4 h, que remueve 49 % del compartimento central con Qb 200 y 59 % con Qb 400.","LRA con acumulación: la HD baja el nivel y de paso trata la causa.","Apixabán y rivaroxabán NO se dializan (unión a proteínas alta): su reversión es andexanet o concentrado de complejo protrombínico."],
   fin:"Cuando el sangrado cede y las pruebas de coagulación (TTP, tiempo de trombina diluido) se normalizan.",
-  reb:"Rebote del 10–16 % tras la sesión, descrito también después del idarucizumab: vuelve a medir y considera repetir la dosis.",
+  reb:"Redistribución menor del 16 % tras la sesión; después del idarucizumab se ha descrito reelevación a las 12–24 h, sobre todo si no hay riñón. Vuelve a medir y considera repetir la dosis.",
   anti:"Idarucizumab 5 g IV; carbón activado si la ingesta es de menos de 2 h.",
   nota:"La HD necesita catéter en un paciente anticoagulado y que sangra: no la pongas antes del antídoto si lo tienes.",
-  ref:"Khadzhynov, Thromb Haemost 2013;109:596 · Peetermans, Clin Toxicol 2016;54:644"},
- {id:"baclo",nom:"Baclofeno",pm:214,up:30,fut:.7,vd:.7,ke:120,ki:90,u:"mg/L",c0:2,seg:.3,
+  ref:"Khadzhynov, Thromb Haemost 2013;109:596 (fase I en ERCT, no sobredosis) · Pollack, N Engl J Med 2017;377:431 (RE-VERSE AD)"},
+ {id:"baclo",nom:"Baclofeno",pm:214,up:30,fut:.7,vd:.7,ke:120,ki:115,u:"mg/L",c0:2,seg:.3,
   grado:"MODERADAMENTE DIALIZABLE con función renal normal; DIALIZABLE con función renal alterada (evidencia C)",rec:"depende del escenario",mod:"HD intermitente",
   ini:["Se sugiere NO dializar la intoxicación aguda por baclofeno con función renal normal.","Se sugiere SÍ dializar la toxicidad por dosis terapéutica en enfermedad renal, sobre todo con coma y ventilación mecánica."],
   fin:"Cuando despierta; el encefalopático renal mejora en horas tras la sesión.",
@@ -9232,7 +9240,7 @@ const TOX_FICHAS=[
   anti:"No hay antídoto. Soporte respiratorio; no suspendas de golpe el baclofeno intratecal.",
   nota:"Ejemplo claro de que la ficha depende del riñón: el mismo fármaco cambia de 'no dializar' a 'dializar' según la función renal.",
   ref:"Ghannoum, Kidney Int 2021;100:720"},
- {id:"gabapent",nom:"Gabapentina y pregabalina",pm:171,up:0,fut:1,vd:.8,ke:110,ki:100,u:"mg/L",c0:40,seg:8,
+ {id:"gabapent",nom:"Gabapentina y pregabalina",pm:171,up:0,fut:1,vd:.8,ke:110,ki:300,u:"mg/L",c0:40,seg:8,
   grado:"DIALIZABLE con función renal disminuida (evidencia A y B)",rec:"se sugiere no dializar si el riñón funciona",mod:"HD intermitente",
   ini:["Con función renal normal se sugiere NO dializar: el cuadro es leve y se resuelve solo.","Con función renal disminuida y coma que requiere ventilación mecánica, se sugiere dializar."],
   fin:"Cuando despierta.",
@@ -9253,7 +9261,7 @@ const TOX_FICHAS=[
   ini:["Propranolol: se recomienda NO dializar (1D).","Atenolol o sotalol con función renal alterada: se sugiere dializar si hay bradicardia e hipotensión refractarias.","Sotalol con función renal alterada: también si hay torsades de pointes recurrente."],
   fin:"Cuando la hemodinamia se estabiliza sin aminas.",
   reb:"Rebote variable; el sotalol se acumula si no hay riñón.",
-  anti:"Insulina a dosis altas con glucosa (1 U/kg en bolo y 1–10 U/kg/h), catecolaminas, atropina, calcio, glucagón; marcapaso en el sotalol; ECMO venoarterial si nada funciona.",
+  anti:"Insulina a dosis altas con glucosa (1 U/kg en bolo y luego 0.5–1 U/kg/h, titulando hasta 10 U/kg/h), catecolaminas, atropina, calcio, glucagón; marcapaso en el sotalol; ECMO venoarterial si nada funciona.",
   nota:"Hay que separar hidrosolubles de liposolubles: el propranolol atraviesa el SNC, convulsiona y bloquea canales de sodio (bicarbonato), y no se dializa.",
   ref:"Bouchard, Crit Care 2021;25:201 · Rotella, Clin Toxicol 2020;58:943"},
  {id:"bcc",nom:"Calcioantagonistas (amlodipino, verapamilo, diltiazem)",pm:409,up:93,fut:.12,vd:5,ke:80,ki:40,u:"ng/mL",c0:200,seg:50,
@@ -9261,7 +9269,7 @@ const TOX_FICHAS=[
   ini:["Se recomienda NO dializar la intoxicación grave por amlodipino, diltiazem o verapamilo (1D)."],
   fin:"No aplica.",
   reb:"No aplica.",
-  anti:"Insulina a dosis altas con glucosa, calcio, noradrenalina, azul de metileno en la vasoplejía del amlodipino, ECMO venoarterial.",
+  anti:"Insulina a dosis altas con glucosa (1 U/kg en bolo y 0.5–1 U/kg/h, hasta 10 U/kg/h; vigila glucemia y K c/30 min), calcio, noradrenalina, azul de metileno en la vasoplejía del amlodipino, ECMO venoarterial.",
   nota:"Es la intoxicación en la que el ECMO ha dado mejores resultados. La diálisis solo tiene papel si hay LRA que la exija por sí misma.",
   ref:"Wong, Clin Toxicol 2021;59:361 · Friedrichson, Sci Rep 2024;14:21761"},
  {id:"cloroq",nom:"Cloroquina, hidroxicloroquina y quinina",pm:320,up:60,fut:.4,vd:150,ke:60,ki:20,u:"mg/L",c0:8,seg:2,
@@ -9272,6 +9280,22 @@ const TOX_FICHAS=[
   anti:"Intubación temprana, diazepam a dosis altas, adrenalina, bicarbonato con QRS ancho; repón potasio solo con cautela, porque rebota al recuperarse.",
   nota:"La hipopotasemia es por redistribución, no por déficit: corregirla a ciegas provoca hiperpotasemia de rebote.",
   ref:"Berling, JASN 2020;31:2475"},
+ {id:"organof",nom:"Organofosforados y carbamatos",pm:300,up:95,fut:.08,vd:4,ke:60,ki:40,u:"mg/L",c0:1,seg:.1,
+  grado:"NO DIALIZABLES (sin ficha EXTRIP; muy unidos y muy liposolubles)",rec:"EN CONTRA: no pierdas tiempo en el catéter",mod:"Ninguna. Atropina titulada, oxima y benzodiacepinas",
+  ini:["No hay indicación de depuración extracorpórea: el tratamiento que salva es la atropina titulada.","Atropina en dosis que se duplican cada 5 min hasta secar secreciones bronquiales, sin hipoxemia ni sibilancias; luego infusión.","Pralidoxima 30 mg/kg en 30 min y después 8–10 mg/kg/h (su beneficio sigue sin demostrarse en los ensayos).","Benzodiacepinas para las convulsiones; descontaminación con guantes y bata, no con tu piel.","Solo se dializa si hay LRA que lo exija por sí misma."],
+  fin:"No aplica. Vigila 48–96 h por el síndrome intermedio (debilidad proximal y respiratoria) aunque el cuadro colinérgico haya cedido.",
+  reb:"No aplica al circuito. Lo que sí 'rebota' es la toxicidad: los liposolubles (fentión, clorfenvinfós) salen del tejido graso durante días.",
+  anti:"Atropina titulada a secreciones (el dato duro: pulmones limpios), oxima, benzodiacepinas e intubación temprana. El sulfato de magnesio es adyuvante con evidencia débil.",
+  nota:"Es la pregunta de guardia más frecuente en el medio rural mexicano: 'se intoxicó con insecticida, ¿lo dializamos?'. No. Vd grande, unión alta y, sobre todo, un antídoto que funciona. El veneno acompañante (solvente hidrocarburo) explica parte del coma.",
+  ref:"Eddleston, Annu Rev Pharmacol Toxicol 2019;59:341"},
+ {id:"paraquat",nom:"Paraquat (herbicida)",pm:186,up:5,fut:.95,vd:2.3,ke:150,ki:60,u:"mg/L",c0:3,seg:.05,
+  grado:"SE REMUEVE del plasma, pero no cambia el curso clínico (sin ficha EXTRIP)",rec:"en contra como rutina; hemoperfusión muy temprana es opcional y de evidencia muy baja",mod:"Hemoperfusión con carbón solo en las primeras 2–4 h; HD o TRRC por la LRA",
+  ini:["La revisión sistemática concluye que la hemodiálisis y la hemoperfusión difícilmente cambian el curso clínico: no son tratamiento estándar.","Si llega en la primera hora: tierra de Fuller o carbón activado. NO hagas lavado gástrico.","Solo en la ingesta conocida y muy temprana (< 2–4 h) se ha usado hemoperfusión con carbón, con evidencia de muy baja calidad.","Pasadas unas horas el paraquat ya está dentro del neumocito y del túbulo: quitarlo del plasma no cambia el desenlace.","LRA establecida: HD o TRRC por indicación renal. El pronóstico lo marcan la dosis, el nivel plasmático y la prueba de ditionita en orina."],
+  fin:"No hay criterio validado. La hemoperfusión se suspende al saturar el cartucho o al confirmar que la dosis es letal.",
+  reb:"Rebote claro: Vd de 2–3 L/kg y captación activa en el pulmón, que concentra el paraquat 10 veces contra gradiente.",
+  anti:"No hay antídoto. Tierra de Fuller o carbón si llega en la primera hora. NO des oxígeno salvo SpO₂ < 90 %: el oxígeno acelera la fibrosis pulmonar. Glucocorticoide con ciclofosfamida puede reducir algo la mortalidad hospitalaria (certeza baja, Cochrane 2021).",
+  nota:"Caso frecuente en el campo mexicano (Gramoxone). Es el ejemplo de que 'dializable' no significa 'tratable': la molécula sale del plasma, el daño pulmonar y renal ya está hecho. Avisa pronto al centro toxicológico y plantea cuidados paliativos si la dosis es claramente letal.",
+  ref:"Li, Cochrane Database Syst Rev 2021;6:CD008084 · Gawarammana, Br J Clin Pharmacol 2011;72:745"},
  {id:"propio",nom:"Otro tóxico: captura sus propiedades",pm:300,up:50,fut:.5,vd:1,ke:60,ki:80,u:"unidades",c0:100,seg:20,
   grado:"Sin ficha EXTRIP: decide con las propiedades y la clínica",rec:"juicio clínico",mod:"Según el peso molecular, la unión y el Vd",
   ini:["Mide: ¿el tóxico causa daño irreversible?, ¿la depuración extracorpórea aporta al menos 30 % sobre la endógena?, ¿hay alternativa mejor (antídoto)?","Si no está en la lista de EXTRIP, llama al centro toxicológico antes de poner el catéter."],
@@ -9290,8 +9314,8 @@ function toxPmF(pm){return pm<=500?.95:pm<=1500?.7:pm<=5000?.45:pm<=15000?.2:.08
 function toxKec(p){ // depuración extracorpórea (mL/min) por modalidad
  const qb=tCl(p.qb,50,500),qd=tCl(p.qd,0,900),fu=tCl(p.fu,.02,1),pf=toxPmF(p.pm);
  switch(p.mod){
-  case "hd": return Math.min(qb*.9,qd)*pf*fu;
-  case "hdhi":return Math.min(qb*.9,qd)*pf*fu*.85;               // Qb/Qd menores, pero muchas horas
+  case "hd": return .55*Math.min(qb*.9,qd)*pf*fu;                 // 0.55 = dialisancia efectiva medida
+  case "hdhi":return .55*Math.min(qb*.9,qd)*pf*fu*.85;            // Qb/Qd menores, pero muchas horas
   case "hp":  return qb*.8*(p.ads?1:.25);                         // el carbón adsorbe aunque esté unido a proteínas
   case "ha":  return qb*.6*(p.ads?1:.2);
   case "trrc":return Math.min(qb*.25,p.efl||40)*fu*(p.pm<=25000?1:.3);
@@ -9368,7 +9392,7 @@ function toxPant(x,S,f,t,extra){
   // cursor animado
   const cx=gx+(Math.floor(t/60)%gw);toxPx(x,cx,gy,1,gh,"rgba(255,255,255,.10)");
   toxTx(x,"sin",gx+gw-16,gy+2,"#6f8aa3",8);toxTx(x,"con",gx+gw-16,gy+10,"#4fd18b",8);
-  toxTx(x,"seguro "+tN(R.seg,R.seg<1?2:0),gx+1,gy+gh-9,"#4f9a6b",8);
+  toxTx(x,"seguro "+tN(R.seg,R.seg<1?2:R.seg<10?1:0),gx+1,gy+gh-9,"#4f9a6b",8);
   toxTx(x,tN(R.horas,0)+" h",gx+gw-12,gy+gh-9,"#6f8aa3",8)}
  toxTx(x,(f&&f.nom?f.nom:"tóxico").slice(0,18),gx,gy-8,"#9fe8ff",8);
  // ---- panel inferior ----
@@ -9397,9 +9421,9 @@ const TOX_SEM={id:"tox_sem",titulo:"¿Se dializa? Semáforo y ficha",
   const fu=prop?Math.max(.02,1-up/100):(f.fut!=null?f.fut:1-f.up/100);
   const vd=prop?Math.max(.05,toxNum(v.vd,1)):f.vd,ke=prop?Math.max(0,toxNum(v.ke,60)):f.ke;
   const c0=toxNum(v.nivel,0)>0?+v.nivel:f.c0;
-  const ads=/carbamaz|valproato|teofilina|barbit|fenitoina|salicil|paracet|propio/.test(f.id);
+  const ads=/carbamaz|valproato|teofilina|barbit|fenitoina|salicil|paracet|paraquat|propio/.test(f.id);
   return {f,pm,up,fu,vd,ke,ki:f.ki||80,mod:v.modo||"hd",ren:v.ren||"ok",peso:toxNum(v.peso,70),qb:toxNum(v.qb,350),qd:toxNum(v.qd,500),
-   tses:toxNum(v.tses,360),horas:24,c0,seg:f.seg*(c0/f.c0>3?1:1),ads,efl:Math.round(35*toxNum(v.peso,70)/60)}},
+   tses:toxNum(v.tses,360),horas:24,c0,seg:f.seg,ads,efl:Math.round(35*toxNum(v.peso,70)/60)}},
  pantalla:(x,v)=>{const p=TOX_SEM._p(v);toxPant(x,{modo:p.mod},p.f,Date.now(),{R:toxSim(p),sat:.4})},
  anima:(x,v,t)=>{const p=TOX_SEM._p(v);toxPant(x,{modo:p.mod},p.f,t,{R:toxSim(p),sat:.3+.2*Math.sin(t/1200)})},
  calc:v=>{const p=TOX_SEM._p(v),R=toxSim(p),f=p.f,o=[];
@@ -9414,20 +9438,22 @@ const TOX_SEM={id:"tox_sem",titulo:"¿Se dializa? Semáforo y ficha",
    nota:"Compartimento central "+tN(R.Vc,1)+" L; periférico "+tN(R.Vp,1)+" L (Vd "+tN(p.vd,2)+" L/kg)."});
   const hs=t=>t==null?"no lo alcanza en "+tN(R.horas,0)+" h":tN(t/60,1)+" h";
   o.push({lab:"Tiempo hasta nivel seguro",val:hs(R.tsegCon)+" (sin técnica: "+hs(R.tsegSin)+")",nivel:R.tsegCon!=null?"ok":"warn",
-   nota:"Cuenta el rebote: es el momento a partir del cual ya no vuelve a subir del nivel seguro ("+tN(R.seg,R.seg<1?2:0)+" "+f.u+"), partiendo de "+tN(R.c0,R.c0<1?2:0)+" "+f.u+"."});
+   nota:"Cuenta el rebote: es el momento a partir del cual ya no vuelve a subir del nivel seguro ("+tN(R.seg,R.seg<1?2:R.seg<10?1:0)+" "+f.u+"), partiendo de "+tN(R.c0,R.c0<1?2:R.c0<10?1:0)+" "+f.u+"."});
   o.push({lab:"Rebote previsto al terminar",val:tN(R.reb,0),u:"%",nivel:R.reb>30?"bad":R.reb>10?"warn":"ok",nota:f.reb});
-  o.push({lab:"Criterios EXTRIP de inicio",val:f.ini.length+" criterios",nivel:"ok",nota:f.ini.join(" ")});
+  const sinX=/paraquat|organof|dabi|propio/.test(f.id);
+  o.push({lab:sinX?"Cuándo conectar (sin ficha EXTRIP)":"Criterios EXTRIP de inicio",val:f.ini.length+" criterios",nivel:"ok",nota:f.ini.join(" ")});
   o.push({lab:"Cuándo suspender",val:"ver nota",nivel:"ok",nota:f.fin});
   o.push({lab:"Antídoto y tratamiento que manda",val:"ver nota",nivel:"ok",nota:f.anti});
   o.push({lab:"Perla",val:"ver nota",nivel:"warn",nota:f.nota});
+  if(f.nota2)o.push({lab:"Letra chica que cambia la conducta",val:"ver nota",nivel:"warn",nota:f.nota2});
   if(p.mod==="tpe")o.push({lab:"Plasmaféresis",val:"solo con unión > 90 % y Vd < 0.3 L/kg",nivel:"warn",nota:"Recambia plasma, no agua corporal: inútil si el Vd es grande. Opciones reales: tiroxina, amanitina (discutida), algunos inmunosupresores."});
   if(p.mod==="trrc")o.push({lab:"TRRC",val:"más lenta, menos rebote",nivel:"warn",nota:"Depuración de 25–45 mL/min: sirve si no toleras la HD o para seguir después de ella (litio, metformina, talio), no como primera opción en el tóxico grave."});
   return o},
  formula:'<b>Modelo de dos compartimentos</b>: V<sub>c</sub> = mín(Vd, 0.3)·peso; V<sub>p</sub> = (Vd − 0.3)·peso; intercambio K<sub>i</sub>·(C<sub>c</sub> − C<sub>p</sub>).<br>'+
-  '<b>HD</b>: K ≈ mín(0.9·Qb, Qd) × factor de PM × fracción libre. Factor de PM (alto flujo): ≤ 500 Da 0.95; 1 500 Da 0.70; 5 000 Da 0.45; 15 000 Da 0.20.<br>'+
+  '<b>HD</b>: K ≈ 0.55 × mín(0.9·Qb, Qd) × factor de PM × fracción libre. El 0.55 calibra la <i>dialisancia real</i> medida en los estudios de EXTRIP (litio 120–170, teofilina ~100, dabigatrán ~110 mL/min), muy por debajo del aclaramiento teórico de urea. Factor de PM (alto flujo): ≤ 500 Da 0.95; 1 500 Da 0.70; 5 000 Da 0.45; 15 000 Da 0.20.<br>'+
   '<b>Hemoperfusión / hemoadsorción</b>: K ≈ 0.6–0.8·Qb si el tóxico se adsorbe, con saturación del cartucho a las 2–4 h.<br>'+
   '<b>TRRC</b>: K ≈ flujo de efluente × fracción libre. <b>TPE</b>: remueve el plasma, no el agua corporal.<br>'+
-  '<b>Rebote</b> = (pico en las 3 h siguientes − nivel al terminar) / nivel al terminar. El <b>tiempo hasta nivel seguro</b> es el instante tras el cual ya no vuelve a rebasarlo.<br>'+
+  '<b>Rebote</b> = (pico en las 3 h siguientes − nivel al terminar) / nivel al terminar. Solo cuenta la redistribución desde el tejido: el rebote por <b>absorción prolongada</b> (carbamazepina con bezoar, salicilato con concreciones) o por <b>reunión a proteínas</b> (valproato) no aparece en la curva, aunque sea el que te sorprende en la cama. El <b>tiempo hasta nivel seguro</b> es el instante tras el cual ya no vuelve a rebasarlo.<br>'+
   '<b>Dializabilidad</b> (criterio primario de EXTRIP): % del contenido corporal removido en 6 h — > 30 % dializable, 10–30 % moderada, 3–10 % ligera, < 3 % nula.<br>'+
   '<small>La unión a proteínas que usa el cálculo es la fracción libre <b>a concentraciones tóxicas</b> (saturable en valproato, salicilatos, carbamazepina y fenitoína), por eso se dializan mejor de lo que su ficha de farmacología sugiere.</small>',
  ref:"Lavergne, Clin Toxicol 2012;50:403 (metodología) · Ghannoum, Kidney Int 2018;94:682 · fichas EXTRIP por tóxico (ver cada resultado)"};
@@ -9549,7 +9575,7 @@ const TOX_CASOS=[
    {t:"Hemoadsorción porque se une 75 % a proteínas y es lo moderno",pts:0,sig:"n2",ef:s=>{s.modo="ha";s.niv="CBZ 30 mg/L";s.nivn=30;s.est="cartucho, sin evidencia"},fb:"Hay casos publicados, pero la evidencia es muy pobre y EXTRIP prefiere HD. Primero el carbón multidosis."}]},
   n2:{t:"A las 14 h: nivel 52 mg/L, dos crisis convulsivas y QRS 130 ms. ¿Ahora?",
   op:[
-   {t:"Hemodiálisis, bicarbonato y seguir el carbón durante la sesión",pts:2,sig:"n3",ef:s=>{s.modo="hd";s.niv="CBZ 18 mg/L";s.nivn=18;s.est="QRS 102, sin crisis";s.neuro="sedado"},fb:D("Correcto: convulsiones refractarias y arritmias letales son recomendación fuerte (1D), igual que mantener el carbón multidosis.","También se sugiere con coma o ventilación mecánica (2D) y con toxicidad que persiste pese al carbón (2D).")},
+   {t:"Hemodiálisis con bicarbonato y carbón multidosis",pts:2,sig:"n3",ef:s=>{s.modo="hd";s.niv="CBZ 18 mg/L";s.nivn=18;s.est="QRS 102, sin crisis";s.neuro="sedado"},fb:D("Correcto: convulsiones refractarias y arritmias letales son recomendación fuerte (1D), igual que mantener el carbón multidosis.","También se sugiere con coma o ventilación mecánica (2D) y con toxicidad que persiste pese al carbón (2D).")},
    {t:"Doblar la dosis de carbón y añadir levetiracetam, sin diálisis",pts:1,sig:"n3",ef:s=>{s.niv="CBZ 48 mg/L";s.nivn=48;s.est="QRS 128";s.neuro="otra crisis";s.lv="bad"},fb:"El carbón solo ya falló: el nivel sigue subiendo y las crisis se repiten. Ese es justo el criterio para dializar."},
    {t:"Plasmaféresis: la carbamazepina viaja unida a la albúmina",pts:0,sig:"n3",ef:s=>{s.niv="CBZ 44 mg/L";s.nivn=44;s.est="sin cambio";s.lv="bad"},fb:"Con Vd de 1.4 L/kg el recambio de plasma casi no mueve el contenido corporal."}]},
   n3:{t:"Lleva 4 h de HD, nivel 18 mg/L y ya no convulsiona. ¿Terminas?",
@@ -9581,7 +9607,7 @@ const TOX_CASOS=[
  st:toxSt({fid:"dabi",niv:"dabigatrán ≈ 600 ng/mL",nivn:600,neuro:"alerta",k:5.1,pas:94,fc:108,ren:"lra",est:"melena activa",lv:"bad"}),monitor:toxMon,canvas:toxCv,
  nodos:{n1:{t:"Sangrado que amenaza la vida. ¿Primera medida?",
   op:[
-   {t:"Idarucizumab 5 g IV, transfundir y buscar el sitio de sangrado",pts:2,sig:"n2",ef:s=>{s.niv="dabigatrán no detectable";s.nivn=50;s.est="TTP 32 s, sangrado cede";s.pas=108},fb:D("Correcto: el antídoto revierte en minutos y evita puncionar una yugular en alguien que sangra.","El dabigatrán se dializa bien (35 % de unión, Vd 1 L/kg), pero el antídoto va primero cuando existe. Apixabán y rivaroxabán no se dializan.")},
+   {t:"Idarucizumab 5 g IV, transfundir y buscar el sangrado",pts:2,sig:"n2",ef:s=>{s.niv="dabigatrán no detectable";s.nivn=50;s.est="TTP 32 s, sangrado cede";s.pas=108},fb:D("Correcto: el antídoto revierte en minutos y evita puncionar una yugular en alguien que sangra.","El dabigatrán se dializa bien (35 % de unión, Vd 1 L/kg), pero el antídoto va primero cuando existe. Apixabán y rivaroxabán no se dializan.")},
    {t:"Hemodiálisis de 4 h: remueve cerca de la mitad del fármaco",pts:1,sig:"n2",ef:s=>{s.modo="hd";s.niv="dabigatrán ≈ 260 ng/mL";s.nivn=260;s.est="sangrado por el sitio del catéter"},fb:"Es la opción si no hay idarucizumab (remueve 49–59 % en 4 h), pero implica un catéter en un paciente anticoagulado."},
    {t:"Plasma fresco congelado y vitamina K mientras se decide",pts:0,sig:"n2",ef:s=>{s.est="sigue sangrando";s.lv="bad";s.pas=86},fb:"El dabigatrán es inhibidor directo de trombina: ni el plasma ni la vitamina K lo revierten."}]},
   n2:{t:"A las 14 h el TTP vuelve a alargarse y reaparece la melena. ¿Qué piensas?",
@@ -9629,7 +9655,7 @@ const TOX_CASOS=[
  st:toxSt({fid:"talio",niv:"talio 1.8 mg/L",nivn:1.8,neuro:"dolor neuropático",k:3.6,pas:126,fc:102,est:"alopecia, líneas de Mees",lv:"bad"}),monitor:toxMon,canvas:toxCv,
  nodos:{n1:{t:"El talio tiene Vd de 4 L/kg. ¿Vale la pena dializar?",
   op:[
-   {t:"Sí: pese al Vd grande, EXTRIP lo recomienda en el cuadro grave",pts:2,sig:"n2",ef:s=>{s.modo="hd";s.niv="talio 0.9 mg/L";s.nivn=.9;s.est="azul de Prusia iniciado"},fb:D("Correcto: es solo ligeramente dializable, pero la depuración extracorpórea supera a la renal y el daño neurológico es irreversible (1D).","Indicado con exposición muy probable (2D) o talio > 1.0 mg/L (2D). Hay que empezar en las primeras 24–48 h (1D).")},
+   {t:"Sí: pese al Vd grande, EXTRIP lo recomienda si es grave",pts:2,sig:"n2",ef:s=>{s.modo="hd";s.niv="talio 0.9 mg/L";s.nivn=.9;s.est="azul de Prusia iniciado"},fb:D("Correcto: es solo ligeramente dializable, pero la depuración extracorpórea supera a la renal y el daño neurológico es irreversible (1D).","Indicado con exposición muy probable (2D) o talio > 1.0 mg/L (2D). Hay que empezar en las primeras 24–48 h (1D).")},
    {t:"No: con Vd de 4 L/kg la diálisis solo tocaría el plasma",pts:0,sig:"n2",ef:s=>{s.est="neuropatía progresiva";s.neuro="dolor intenso";s.lv="bad"},fb:"El razonamiento cinético es correcto, pero aquí la clínica pesa más: el talio deja secuelas permanentes."},
    {t:"Solo azul de Prusia: la diálisis no cambia nada en el talio",pts:1,sig:"n2",ef:s=>{s.niv="talio 1.5 mg/L";s.nivn=1.5;s.est="mejora lenta";s.lv="warn"},fb:"El azul de Prusia es indispensable, pero EXTRIP recomienda sumar la depuración extracorpórea en el cuadro grave."}]},
   n2:{t:"¿Cuánto tiempo mantienes el tratamiento extracorpóreo?",
@@ -9707,7 +9733,23 @@ const TOX_CASOS=[
    {t:"No, sigo hasta que el nivel esté en rango terapéutico (< 40)",pts:1,sig:"fin",ef:s=>{s.niv="fenobarbital 32 mg/L";s.nivn=32;s.neuro="despierto";s.est="más horas de catéter"},fb:"No hay nivel de corte para suspender; estás alargando el tratamiento sin necesidad."},
    {t:"No, cambio a TRRC por 24 h para evitar cualquier rebote",pts:0,sig:"fin",ef:s=>{s.modo="trrc";s.est="UCI prolongada";s.niv="fenobarbital 30 mg/L";s.nivn=30},fb:"El rebote del fenobarbital es leve: no justifica un día más de circuito."}]}},
  fin:s=>"Fenobarbital: dializable. La indicación no es el nivel sino el coma prolongado con ventilación, el choque o la toxicidad que persiste pese al carbón multidosis.",
- ref:"Mactier, AJKD 2014;64:347 (EXTRIP barbitúricos)"}
+ ref:"Mactier, AJKD 2014;64:347 (EXTRIP barbitúricos)"},
+
+{id:"tox_c14",titulo:"Organofosforado en el hospital rural: no es del nefrólogo",
+ intro:'Campesino de 42 años que fumigó sin equipo. Miosis puntiforme, salivación, broncorrea, fasciculaciones, FC 44. El médico de guardia pide hemodiálisis urgente.',
+ st:toxSt({fid:"organof",niv:"colinesterasa 12 %",nivn:1,neuro:"somnoliento",k:4.2,pas:96,fc:44,est:"broncorrea, miosis",lv:"bad"}),monitor:toxMon,canvas:toxCv,
+ nodos:{n1:{t:"Te llaman del hospital rural. ¿Qué indicas?",
+  op:[
+   {t:"Atropina duplicando la dosis hasta secar los pulmones",pts:2,sig:"n2",ef:s=>{s.est="pulmones limpios, atropina en infusión";s.fc=92;s.pas=112},fb:D("Correcto: la atropina titulada es lo que salva, y la meta es la auscultación seca, no la pupila ni la frecuencia.","Se duplica cada 5 min hasta que no haya secreciones bronquiales ni sibilancias, con buena oxigenación; después, infusión. Añade benzodiacepinas y oxima.")},
+   {t:"Hemodiálisis: el insecticida es pequeño e hidrosoluble",pts:0,sig:"n2",ef:s=>{s.est="traslado de 3 h, sin atropina";s.neuro="paro respiratorio";s.lv="bad"},fb:"No se dializa: Vd grande y unión alta. Peor aún, el traslado retrasa la única medida que funciona."},
+   {t:"Pralidoxima sola y esperar antes de atropinizar al paciente",pts:1,sig:"n2",ef:s=>{s.est="sigue con broncorrea";s.fc=50;s.lv="warn"},fb:"La oxima se da, pero su beneficio no está demostrado y nunca sustituye a la atropina."}]},
+  n2:{t:"A las 72 h, ya sin crisis colinérgica, no puede levantar los brazos y dessatura.",
+  op:[
+   {t:"Síndrome intermedio: intubar y ventilar unos días",pts:2,sig:"fin",ef:s=>{s.est="ventilación 5 días";s.neuro="alerta, débil";s.pas=118},fb:"Correcto: aparece a las 24–96 h, afecta músculos proximales y respiratorios, y solo necesita ventilación hasta que cede."},
+   {t:"Recaída colinérgica: subir mucho la dosis de atropina",pts:0,sig:"fin",ef:s=>{s.est="delirio anticolinérgico, fiebre";s.neuro="agitado";s.lv="bad"},fb:"Sin secreciones ni miosis no es recaída: atropinizar de más da delirio e hipertermia."},
+   {t:"Neuropatía tardía: pide electromiografía y da de alta",pts:1,sig:"fin",ef:s=>{s.est="desatura en piso";s.lv="warn"},fb:"La neuropatía tardía llega a las 2–3 semanas y es distal; esto es debilidad respiratoria y no espera un estudio."}]}},
+ fin:s=>"Organofosforados: no se dializan. Atropina titulada a pulmones secos, oxima, benzodiacepinas y vigilancia 96 h por el síndrome intermedio.",
+ ref:"Eddleston, Annu Rev Pharmacol Toxicol 2019;59:341"}
 ];
 
 /* ---------- 4. LÁMINAS ---------- */
@@ -9808,10 +9850,10 @@ const TOX_L4=[
   dib:(x,f)=>{toxTx(x,"CUÁNDO CAMBIAR",4,3,TPAL.txt,8);
    const L=[["TA < 85 o aminas","TRRC / SLED",TPAL.warn],["No hay HD","carbón (HP)",TPAL.naranja],["Unión > 90 %, Vd < 0.3","TPE",TPAL.morado],["Falla hepática","albúmina",TPAL.azul]];
    L.forEach((e,i)=>{toxTx(x,e[0],6,20+i*18,TPAL.txt,7);toxFl(x,88,24+i*18,106,e[2]);toxTx(x,e[1],110,20+i*18,e[2],7)})}},
- {t:"Y recuerda a quién <b>no</b> se dializa: tricíclicos, calcioantagonistas, propranolol, digoxina, cloroquina. Ahí el plan es antídoto, bicarbonato, insulina o ECMO.",
+ {t:"Y recuerda a quién <b>no</b> se dializa: tricíclicos, calcioantagonistas, propranolol, digoxina, cloroquina y organofosforados. El plan es antídoto, bicarbonato, insulina o ECMO.",
   dib:(x,f)=>{toxTx(x,"NO SE DIALIZAN",4,3,TPAL.bad,9);
-   const L=[["Tricíclicos","bicarbonato"],["Calcioantagonistas","insulina + ECMO"],["Propranolol","soporte + ECMO"],["Digoxina","Fab"],["Cloroquina","diazepam, aminas"]];
-   L.forEach((e,i)=>{const p=Math.floor(f/12)%5===i;toxTx(x,"✗ "+e[0],6,20+i*15,p?TPAL.bad:TPAL.txt,7);toxTx(x,e[1],96,20+i*15,p?TPAL.ok:TPAL.dim,7)})}},
+   const L=[["Tricíclicos","bicarbonato"],["Calcioantagonistas","insulina + ECMO"],["Propranolol","soporte + ECMO"],["Digoxina","Fab"],["Cloroquina","diazepam, aminas"],["Organofosforados","atropina titulada"]];
+   L.forEach((e,i)=>{const p=Math.floor(f/12)%6===i;toxTx(x,"✗ "+e[0],6,18+i*13,p?TPAL.bad:TPAL.txt,7);toxTx(x,e[1],96,18+i*13,p?TPAL.ok:TPAL.dim,7)})}},
  {t:"El <b>ECMO venoarterial</b> no depura: sostiene la circulación mientras el hígado y el riñón hacen su trabajo. Es el rescate del choque por cardiotóxicos.",
   dib:(x,f)=>{toxTx(x,"ECMO: GANAR TIEMPO",4,3,TPAL.txt,8);
    toxPx(x,16,40,26,26,"#3a1b22");x.strokeStyle=TPAL.rojo;x.lineWidth=2;x.beginPath();x.arc(58,53,7,0,7);x.stroke();
@@ -9826,18 +9868,659 @@ const TOX_L4=[
 
 /* ---------- registro ---------- */
 taller({id:"tox",icon:"☠️",titulo:"Intoxicaciones y depuración extracorpórea",
- desc:"¿Se dializa? Semáforo y fichas EXTRIP, cinética con rebote, hemoadsorción, 13 casos y 4 series de láminas.",
+ desc:"¿Se dializa? Semáforo y 25 fichas EXTRIP, cinética con rebote, hemoadsorción, 14 casos y 4 series de láminas.",
  grupo:"2 · Terapias extracorpóreas",orden:70,
  abrir:back=>tMenu("☠️ INTOXICACIONES",
   'Para la llamada de las 3 de la mañana: <b>¿se dializa?</b>, con qué técnica, cuándo parar y cuánto rebota. Criterios del grupo <b>EXTRIP</b> con su grado. Metanol, etilenglicol, salicilatos y metformina tienen además su caso en ⚗️ Ácido-base.',
   [{icon:"🚦",t:"¿Se dializa? Semáforo y ficha",d:"Elige el tóxico: dializabilidad, criterios de inicio y suspensión, antídoto, cinética y rebote.",fn:b=>tCalc(TOX_SEM,b)},
    {icon:"🧽",t:"Qué técnica y hemoadsorción",d:"HD, hemoperfusión, hemoadsorción, TRRC, TPE y albúmina: depuración, evidencia y fármacos que también quitan.",fn:b=>tCalc(TOX_TEC,b)},
-   {icon:"🩺",t:"Casos",d:"13 casos donde tus decisiones mueven el nivel, el pH, el potasio y la neurología.",fn:b=>tCasos("Casos de intoxicación",TOX_CASOS,b)},
+   {icon:"🩺",t:"Casos",d:"14 casos donde tus decisiones mueven el nivel, el pH, el potasio y la neurología.",fn:b=>tCasos("Casos de intoxicación",TOX_CASOS,b)},
    {icon:"📖",t:"Láminas",d:"Qué se dializa, difusión vs adsorción vs recambio, rebote por redistribución y elección de técnica.",fn:b=>tMenu("📖 Láminas de intoxicaciones","",
     [{icon:"⚖️",t:"Qué hace que un tóxico se dialice",fn:c=>tLamina("PM, unión y Vd",TOX_L1,c)},
      {icon:"🔀",t:"Difusión, adsorción, convección y recambio",fn:c=>tLamina("Las técnicas por dentro",TOX_L2,c)},
      {icon:"↩️",t:"Rebote por redistribución",fn:c=>tLamina("Rebote",TOX_L3,c)},
      {icon:"🧭",t:"Cómo elegir la modalidad",fn:c=>tLamina("Elección de modalidad",TOX_L4,c)}],b)}],back)});
+
+/* ================= 🫁 TALLER: Otras terapias extracorpóreas =================
+   ECMO + TRRC, soporte hepático extracorpóreo, hemoadsorción/inmunoadsorción, aquaféresis y otras.
+   Herramienta de guardia y de estudio. Reutiliza el dibujo y el motor de dosis del taller de TRRC (30_trrc.js).
+   Fuentes (verificadas dic 2026):
+   ECMO: ADQI XXXVI–ELSO (Gist, Intensive Care Med 2026;52:1175) y su grupo de "best practices" (Bagshaw, Blood Purif 2026);
+     E-CRRT (Tangjitaree, Intensive Care Med 2026: integrada vs separada, sin diferencias); Tomović, Crit Care 2026 (revisión);
+     Huang, Medicine 2024 (regulador de presión); 2021 ELSO Anticoagulation (McMichael, ASAIO J 2022;68:303);
+     ISTH ECMO (Helms, J Thromb Haemost 2023) y guía ISTH de HNF 2026 (anti-Xa 0.30–0.70; sin antitrombina de rutina);
+     PROTECMO (Martucci, AJRCCM 2024). Hígado: ADQI–ICA 2024 (Nadim, J Hepatol 2024;81:163); CONFIRM (NEJM 2021;384:818);
+     Larsen, J Hepatol 2016;64:69 (recambio de alto volumen); FULMAR (Ann Intern Med 2013;159:522); RELIEF (Hepatology 2013;57:1153);
+     HELIOS (Gastroenterology 2012;142:782); APACHE (resumen EASL 2026, J Hepatol 2026;84:S8); EASL FHA 2017 (J Hepatol 2017;66:1047);
+     Cardoso, Hepatology 2018 (TRRC y amonio); King's College (O'Grady 1989; lactato: Bernal, Lancet 2002);
+     MELD (Kamath 2001; Wiesner 2003), MELD-Na (Kim, NEJM 2008), MELD 3.0 (Kim, Gastroenterology 2021).
+   Sepsis: EUPHRATES (JAMA 2018;320:1455); TIGRIS (Lancet Respir Med 2026); CytoSorb: Becker, Crit Care 2023; Heymann, Crit Care Med 2023;
+     SSC 2021. IC: UNLOAD (JACC 2007), CARRESS-HF (NEJM 2012), AVOID-HF (JACC HF 2016), ADVOR (NEJM 2022), CLOROTIC (Eur Heart J 2023),
+     ROSE-AHF (JAMA 2013), ESC IC 2021/2023. LVAD: ISHLT MCS 2023. ECCO2R: REST (JAMA 2021;326:1013). EXTRIP valproato (Clin Toxicol 2015).
+   Las pantallas imitan el ESTILO de un monitor, sin logotipos. Presiones y riesgos son modelos didácticos, no predicciones. */
+
+/* ---------- modelo ECMO + TRRC (una sola fuente de verdad) ---------- */
+const OTR_CONN=[["ninguna","Sin TRRC"],["indep","Catéter aparte (circuitos en paralelo)"],["pox_pre","Integrada: sale post-oxigenador → vuelve pre-oxigenador"],
+ ["pbo_dren","Integrada: sale post-bomba → vuelve al drenaje (lado negativo)"],["dren_dren","Integrada: sale y vuelve en el drenaje (lado negativo)"],["linea","Hemofiltro en línea sin máquina"]];
+const OTR_CONN_TXT={ninguna:"sin TRRC",indep:"catéter aparte",pox_pre:"post-oxi → pre-oxi",pbo_dren:"post-bomba → drenaje",dren_dren:"drenaje → drenaje",linea:"hemofiltro en línea"};
+const OTR_VOL=[["sobre","Sobrecarga de volumen"],["eu","Euvolemia"],["hipo","Hipovolemia (vaciado)"]];
+const otrNum=(x,d)=>{const n=+x;return isFinite(n)?n:d};
+function otrEcmo(v){
+ const tipo=v.tipo==="vv"?"vv":"va",Q=tCl(otrNum(v.qecmo,4),.5,7),peso=Math.max(1,otrNum(v.peso,75)),pam=tCl(otrNum(v.pam,70),30,130);
+ const vol=v.vol||"eu",conn=v.conn||"ninguna",reg=v.reg==="si",coag=tCl(otrNum(v.coag,0),0,100)/100;
+ const crrt=conn!=="ninguna",qb=crrt?tCl(otrNum(v.qb,150),30,400):0;
+ const kv=vol==="hipo"?2.2:vol==="sobre"?.75:1;
+ const pdren=-Math.round((10+4*Q*Q)*kv);                         // presión de drenaje (antes de la bomba)
+ const dpoxi=Math.round((5+3*Q)*(1+3*coag));                       // caída de presión del oxigenador
+ const ppost=Math.round((tipo==="va"?pam:15)+18*Q+4*Q*Q);          // después del oxigenador (hacia la cánula de retorno)
+ const ppre=ppost+dpoxi;                                           // entre bomba y oxigenador
+ const rpm=Math.round((1100+520*Q-pdren*4)/10)*10;
+ let acc=null,ret=null;
+ if(conn==="indep"){acc=-Math.round(15+.55*qb);ret=Math.round(25+.5*qb)}
+ else if(conn==="pox_pre"){acc=Math.round(ppost-.35*qb);ret=Math.round(ppre+.45*qb)}
+ else if(conn==="pbo_dren"){acc=Math.round(ppre-.35*qb);ret=Math.round(pdren+.45*qb)}
+ else if(conn==="dren_dren"){acc=Math.round(pdren-.35*qb);ret=Math.round(pdren+.45*qb)}
+ else if(conn==="linea"){acc=ppre;ret=pdren}
+ const integ=crrt&&conn!=="indep";
+ if(reg&&integ&&conn!=="linea"){acc=Math.min(acc,-Math.round(30+.3*qb));ret=tCl(ret,Math.round(60+.3*qb),Math.round(120+.45*qb))}
+ const retNeg=integ&&(conn==="pbo_dren"||conn==="dren_dren"||conn==="linea");
+ const aire=retNeg?2:conn==="dren_dren"?2:integ?1:conn==="indep"?1:0;   // 0 bajo · 1 moderado · 2 alto
+ let hem=0;if(pdren<-100)hem++;if(pdren<-150)hem++;if(ppre>350)hem++;if(conn==="dren_dren")hem++;if(coag>.5)hem++;hem=Math.min(3,hem);
+ const qeff=conn==="pbo_dren"||conn==="linea"?Q-qb/1000:Q;          // flujo de ECMO que llega al paciente
+ const recirc=integ&&conn!=="linea"?100*qb/(Q*1000):0;
+ const R=crrt&&conn!=="linea"?trrcCalc({peso,hto:otrNum(v.hto,30),mod:"cvvhdf",anti:"ninguna",qb,qd:otrNum(v.qd,1000),qpre:0,qpost:otrNum(v.qpost,500),quf:otrNum(v.quf,100),aporte:0,diur:0}):null;
+ const quf=crrt?Math.max(0,otrNum(v.quf,100)):0,nuf=quf/peso;
+ const axa=Math.max(0,otrNum(v.antixa,.4)),cit=v.anticrrt==="citrato"&&crrt&&conn!=="linea";
+ const al=[];
+ if(pdren<-150)al.push("DRENAJE: CHATTERING");else if(pdren<-100)al.push("DRENAJE MUY NEGATIVO");
+ if(dpoxi>50)al.push("ΔP OXIGENADOR ALTA");
+ if(crrt&&conn!=="linea"){if(acc>50)al.push("ACCESO TRRC POSITIVO");if(acc<-250)al.push("ACCESO TRRC MUY NEGATIVO");if(ret>250)al.push("RETORNO TRRC ALTO");if(ret<10)al.push("RETORNO TRRC BAJO")}
+ if(retNeg&&conn!=="linea")al.push("RIESGO DE AIRE");
+ if(conn==="linea")al.push("UF SIN CONTROL");
+ if(vol==="hipo"&&quf>0)al.push("UF CON HIPOVOLEMIA");
+ if(crrt&&nuf>1.75)al.push("UF NETA RÁPIDA");
+ if(axa<.2)al.push("ANTI-Xa BAJO");if(axa>.8)al.push("ANTI-Xa ALTO");
+ return {tipo,Q,peso,pam,vol,conn,reg,coag,crrt,integ,qb,pdren,dpoxi,ppost,ppre,rpm,acc,ret,retNeg,aire,hem,qeff,recirc,R,quf,nuf,axa,cit,al}}
+
+/* ---------- pantalla viva genérica (un ciclo rAF por lienzo; pitido corto con alarma nueva) ---------- */
+function otrVivo(x,v,dib){const cv=x.canvas;cv.__v=v;cv.__dib=dib;if(cv.__loop)return;cv.__loop=1;let ult=0;
+ const go=()=>{if(!cv.isConnected){cv.__loop=0;return}const now=Date.now();
+  if(now-ult>=33){ult=now;const c=cv.getContext("2d");c.imageSmoothingEnabled=false;let R=null;try{R=cv.__dib(c,cv.__v,now)}catch(e){}
+   const k=R&&R.al&&R.al.length?R.al.join("|"):"";if(k&&k!==cv.__alk&&now-(cv.__snd||0)>3000){cv.__snd=now;try{sfx.tick()}catch(e){}}cv.__alk=k}
+  (window.requestAnimationFrame||(f=>setTimeout(f,33)))(go)};go()}
+// dentro de una lámina (contexto ya escalado ×2) dibuja con coordenadas de pantalla completa
+function otrEnLamina(x,fn){x.save();x.setTransform(1,0,0,1,0,0);try{fn(x,Date.now())}catch(e){}x.restore()}
+
+/* ---------- dibujo: circuito de ECMO con la TRRC conectada (320×192; 160×96 lógicos ×2) ---------- */
+function otrBombaCentr(x,cx,cy,q,t,c){x.fillStyle="#17283a";x.beginPath();x.arc(cx*2,cy*2,15,0,7);x.fill();x.strokeStyle=c||"#9fe8ff";x.lineWidth=3;x.beginPath();x.arc(cx*2,cy*2,14,0,7);x.stroke();
+ const a=(t/1000)*tCl(q*2.2,.5,16);x.strokeStyle="#e8f4ff";x.lineWidth=2;for(let k=0;k<4;k++){const an=a+k*Math.PI/2;x.beginPath();x.moveTo(cx*2,cy*2);x.lineTo(cx*2+Math.cos(an)*11,cy*2+Math.sin(an)*11);x.stroke()}
+ x.fillStyle="#e8f4ff";x.beginPath();x.arc(cx*2,cy*2,3,0,7);x.fill()}
+function otrOxi(x,X,Y,W,H,coag,t){trrcPx(x,X,Y,W,H,"#132b40");x.strokeStyle="#5f7d99";x.lineWidth=1;x.strokeRect(X*2+.5,Y*2+.5,W*2-1,H*2-1);
+ for(let i=0;i<6;i++){const yy=Y+2+i*((H-4)/6);for(let k=0;k<W-4;k+=2){const cl=coag>.3&&((k*5+i*7)%11)<coag*6;x.fillStyle=cl?"#3a0c12":(k+Math.floor(t/120))%8<4?"#c42a2c":"#e0393e";x.fillRect((X+2+k)*2,yy*2,3,2)}}
+ const o=(t/60)%H;x.globalAlpha=.5;trrcPx(x,X+1,Y+o*.9,W-2,1,"#bff7c8");x.globalAlpha=1}
+function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.floor(t/350)%2===0,has=s=>E.al.some(a=>a.indexOf(s)>=0);
+ x.fillStyle=P.scr;x.fillRect(0,0,320,192);
+ trrcPx(x,0,0,160,9,"#0b2338");trrcTx(x,"ECMO "+E.tipo.toUpperCase()+" · "+tN(E.Q,1)+" L/min · "+E.rpm+" rpm",2,1,"#9fe8ff",8);
+ if(E.al.length){const a=E.al[Math.floor(t/2200)%E.al.length];trrcPx(x,92,0,68,9,blink?"#8a1622":"#3a1018");trrcTx(x,"⚠ "+a.slice(0,17),93,1,blink?"#ffe1e1":"#ff8d8d",8)}
+ else trrcTx(x,"● CIRCUITO OK",104,1,"#4fd18b",8);
+ // paciente
+ trrcPx(x,128,34,28,48,"#132b40");trrcPx(x,131,52,22,24,"#2b4a6b");x.fillStyle="#f1c9a5";x.beginPath();x.arc(142*2,44*2,9,0,7);x.fill();
+ trrcPx(x,139,42,1,1,"#1c1f2b");trrcPx(x,145,42,1,1,"#1c1f2b");trrcPx(x,140,47,4,1,E.al.length?"#8a3030":"#1c1f2b");
+ trrcTx(x,E.tipo==="va"?"arteria":"vena",130,27,"#ffb3b3",7);
+ // ECMO: drenaje (venoso) → bomba centrífuga → oxigenador → retorno
+ const venC=has("DRENAJE")&&blink?"#ff9a9a":"#8a2433",hemC=E.hem>=2?"#e07a9a":"#d07080";
+ const dren=[[128,72],[122,72],[122,86],[20,86],[20,76]];trrcFlujo(x,dren,venC,hemC,E.Q*60000,t,2.5);
+ // sacudida de la línea si hay chattering
+ const sh=has("CHATTERING")?Math.round(Math.sin(t/30)):0;
+ otrBombaCentr(x,20+sh,69,E.Q,t,has("DRENAJE")?P.bad:"#9fe8ff");
+ trrcFlujo(x,[[20,62],[20,46]],P.rojo,"#ffb3b3",E.Q*60000,t,2.5);
+ otrOxi(x,10,24,20,22,E.coag,t);trrcLn(x,[[2,30],[10,30]],P.verde,1);trrcTx(x,"GAS",0,20,P.verde,7);
+ trrcFlujo(x,[[20,24],[20,14],[150,14],[150,34]],P.rojo,"#ffd0d0",E.qeff*60000,t,2.5);
+ // presiones del ECMO
+ trrcTx(x,"Pdren "+E.pdren,24,78.5,E.pdren<-100?P.bad:"#ffb3b3",7);
+ trrcTx(x,"Ppre "+E.ppre,0,52,E.ppre>350?P.bad:"#ffb3b3",7);
+ trrcTx(x,"Ppost "+E.ppost,24,8.5,"#ffd0d0",7);
+ trrcTx(x,"ΔP "+E.dpoxi,0,47,E.dpoxi>50?P.bad:"#9fe8ff",7);
+ // TRRC
+ if(E.conn==="linea"){trrcFlujo(x,[[20,54],[44,54],[44,60]],"#c42a2c","#ffb3b3",E.qb*60,t,1.5);trrcPx(x,40,60,8,14,"#132b40");trrcPx(x,41,61,6,12,"#c42a2c");
+  trrcFlujo(x,[[44,74],[44,86]],P.azul,"#bcd8f0",E.qb*60,t,1.5);trrcLn(x,[[48,67],[56,67]],P.amar,1);trrcBolsaDib(x,56,60,9,13,P.amar,(t/9000)%1,"UF");
+  trrcTx(x,"HF sin máquina",50,48,"#f5e58a",7)}
+ else if(E.crrt){const mx=66,my=26,mw=44,mh=46;trrcPx(x,mx,my,mw,mh,"#0e1c2c");x.strokeStyle=has("TRRC")?(blink?P.bad:"#5a1a22"):"#2b4a6b";x.lineWidth=2;x.strokeRect(mx*2+1,my*2+1,mw*2-2,mh*2-2);
+  trrcTx(x,"TRRC",mx+2,my+1.5,"#9fe8ff",8);trrcPx(x,mx+30,my+6,8,24,"#132b40");trrcPx(x,mx+31,my+7,6,22,"#c42a2c");trrcBomba(x,mx+12,my+16,P.rojo,E.qb*60,t);
+  const cA=E.acc>50||E.acc<-250?P.bad:"#ffb3b3",cR=E.ret>250||E.ret<10?P.bad:"#a8d0ff";
+  trrcTx(x,"ACC "+(E.acc>0?"+":"")+E.acc,mx+2,my+28,cA,7);trrcTx(x,"RET "+(E.ret>0?"+":"")+E.ret,mx+2,my+34,cR,7);
+  trrcTx(x,"Qb "+E.qb,mx+2,my+40,"#e8e8e8",7);
+  let A,B;
+  if(E.conn==="indep"){A=[[128,50],[118,50],[118,40],[mx+mw,40]];B=[[mx+mw,60],[118,60],[118,56],[128,56]]}
+  else if(E.conn==="pox_pre"){A=[[60,14],[60,20],[mx+12,20],[mx+12,my]];B=[[mx,my+36],[30,my+36],[30,54],[20,54]]}
+  else if(E.conn==="pbo_dren"){A=[[20,54],[36,54],[36,36],[mx,36]];B=[[mx+22,my+mh],[mx+22,86]]}
+  else {A=[[100,86],[100,my+mh+6],[mx+36,my+mh+6],[mx+36,my+mh]];B=[[mx+10,my+mh],[mx+10,80],[56,80],[56,86]]}
+  const accC=E.acc>50?"#ff6a6a":"#c42a2c";trrcFlujo(x,A,has("ACCESO")&&blink?"#ffd0d0":accC,"#ffb3b3",E.qb*60,t,1.5);
+  trrcFlujo(x,B,has("RETORNO")&&blink?"#d0e6ff":P.azul,"#bcd8f0",E.qb*60,t,1.5);
+  // burbujas hacia la bomba si el retorno va al lado negativo
+  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"← aire",48,80,P.warn,7)}
+  if(E.integ&&E.reg){trrcPx(x,mx-4,my+34,3,4,P.amar);trrcTx(x,"REG",mx-14,my+39,P.amar,7)}}
+ // riñoncito
+ trrcRinon(x,108,17,t,E.al.length>0);
+ // HUD inferior
+ trrcPx(x,0,89,160,7,"#0b2338");
+ const R=E.R;trrcTx(x,R?tN(R.dosis,0)+" mL/kg/h":"sin TRRC",2,89.5,R?(trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"):"#6f8aa3",7);
+ trrcTx(x,"UF "+tN(E.quf,0),40,89.5,E.nuf>1.75?"#f2c14e":"#9fe8ff",7);
+ trrcTx(x,"aXa "+tN(E.axa,2),66,89.5,E.axa<.2||E.axa>.8?"#f2c14e":"#9fe8ff",7);
+ trrcTx(x,"hemól. "+["baja","↑","↑↑","↑↑↑"][E.hem],96,89.5,E.hem>=2?"#ff5d5d":"#9fe8ff",7);
+ trrcTx(x,OTR_CONN_TXT[E.conn],124,89.5,"#6f8aa3",6);
+ return E}
+
+/* ---------- 1. SIMULADOR ECMO + TRRC ---------- */
+const OTR_SIM={id:"otr_sim",titulo:"Simulador ECMO + TRRC",
+ intro:'Elige el tipo de ECMO, su flujo y <b>dónde conectas la TRRC</b>: mira cómo cambian las presiones que ve la máquina. Modelo didáctico; cualquier cambio en el circuito se hace con el perfusionista.',
+ campos:[{k:"tipo",lab:"Tipo de ECMO",v:"va",opts:[["va","VA (corazón y pulmón)"],["vv","VV (solo pulmón)"]]},
+  {k:"qecmo",lab:"Flujo del ECMO",u:"L/min",v:4,step:.5},{k:"pam",lab:"PAM",u:"mmHg",v:70,step:5},
+  {k:"vol",lab:"Volemia",v:"sobre",opts:OTR_VOL},{k:"coag",lab:"Coágulo en oxigenador",u:"%",v:0,step:10},
+  {k:"conn",lab:"Conexión de la TRRC",v:"pox_pre",opts:OTR_CONN},{k:"reg",lab:"Regulador de presión en líneas",v:"no",opts:[["no","No"],["si","Sí (según protocolo)"]]},
+  {k:"qb",lab:"Qb de la TRRC",u:"mL/min",v:150,step:10},{k:"peso",lab:"Peso",u:"kg",v:75,step:1},{k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},
+  {k:"qd",lab:"Qd dializante",u:"mL/h",v:1000,step:100},{k:"qpost",lab:"Qr POST",u:"mL/h",v:500,step:100},{k:"quf",lab:"Extracción neta",u:"mL/h",v:100,step:25},
+  {k:"antixa",lab:"Anti-Xa",u:"UI/mL",v:.4,step:.05},{k:"anticrrt",lab:"Anticoagulación de la TRRC",v:"sistemica",opts:[["sistemica","Solo la heparina del ECMO"],["citrato","Citrato regional además"]]}],
+ pantalla:(x,v)=>otrVivo(x,v,otrEcmoDib),anima:(x,v)=>otrVivo(x,v,otrEcmoDib),
+ calc:v=>{const E=otrEcmo(v),o=[];
+  const cx={ninguna:["Sin TRRC","Solo ECMO.","ok"],indep:["Catéter aparte","Sin interferencia de presiones; cuesta una punción con heparina sistémica. E-CRRT 2026: igual vida del filtro que la integrada.","ok"],
+   pox_pre:["Post-oxigenador → pre-oxigenador","La más segura según ADQI-ELSO 2026: el oxigenador atrapa aire y coágulos del filtro. Presiones altas: suele requerir regulador o límites ajustados.","ok"],
+   pbo_dren:["Retorno al lado negativo","Baja la presión de retorno pero puede aspirar aire hacia la bomba: solo sin otra opción y con detector de burbujas.","bad"],
+   dren_dren:["Todo en el lado negativo","Presiones cómodas para la máquina, pero dos puntos de entrada de aire antes de la bomba y más hemólisis.","bad"],
+   linea:["Hemofiltro en línea","Barato y simple, pero la UF no se mide con exactitud: errores de balance de cientos de mL.","warn"]}[E.conn];
+  o.push({lab:"Conexión: "+cx[0],val:"aire "+["bajo","moderado","alto"][E.aire],nivel:cx[2],nota:cx[1]});
+  o.push({lab:"Presiones del ECMO (drenaje / pre / post-oxi)",val:E.pdren+" / "+E.ppre+" / "+E.ppost,u:"mmHg",nivel:E.pdren<-100||E.ppre>350?"bad":"ok",nota:"ΔP del oxigenador "+E.dpoxi+" mmHg (sube con coágulo). Drenaje muy negativo = falta de precarga o cánula: baja la UF."});
+  if(E.crrt&&E.conn!=="linea")o.push({lab:"Lo que ve la TRRC (acceso / retorno)",val:(E.acc>0?"+":"")+E.acc+" / "+(E.ret>0?"+":"")+E.ret,u:"mmHg",nivel:E.acc>50||E.ret>250||E.ret<10?"bad":"ok",
+   nota:"La máquina espera acceso negativo y retorno positivo moderado. Umbrales didácticos: acceso > +50 o retorno > 250 detienen la bomba."});
+  o.push({lab:"Hemólisis (riesgo)",val:["baja","moderada","alta","muy alta"][E.hem],nivel:E.hem>=2?"bad":E.hem?"warn":"ok",nota:"Sube con drenaje muy negativo, presión de bomba alta y conexiones en el lado negativo. Vigila hemoglobina libre y LDH."});
+  if(E.integ)o.push({lab:"Flujo de ECMO que llega al paciente",val:E.qeff,u:"L/min",d:2,nivel:E.qeff<E.Q?"warn":"ok",nota:E.conn==="pox_pre"?"La TRRC recircula "+tN(E.recirc,1)+" % del flujo por el oxigenador: casi sin efecto en el intercambio.":"Parte del flujo de la bomba se desvía y no llega al paciente."});
+  if(E.R){o.push({lab:"Dosis prescrita (mismas fórmulas que TRRC)",val:E.R.dosis,u:"mL/kg/h",d:1,nivel:trrcNivDosis(E.R.dosis),nota:"No hay estudios de dosis en ECMO: usa las metas habituales (entregada 20–25)."});
+   o.push({lab:"Fracción de filtración",val:E.R.ff,u:"%",d:1,nivel:trrcNivFF(E.R.ff)})}
+  if(E.crrt)o.push({lab:"UF neta",val:E.nuf,u:"mL/kg/h",d:2,nivel:E.nuf>1.75||(E.vol==="hipo"&&E.quf>0)?"bad":E.nuf>1.3?"warn":"ok",nota:"El ECMO depende de precarga: quitar rápido hace temblar el drenaje y baja el flujo. Acuerda la meta diaria con el equipo ECMO."});
+  o.push({lab:"Anti-Xa",val:E.axa,u:"UI/mL",d:2,nivel:E.axa<.2||E.axa>.8?"bad":E.axa<.3||E.axa>.7?"warn":"ok",nota:"Meta habitual 0.3–0.7 (ISTH); metas menores si sangra, según el equipo. La heparina del ECMO también anticoagula la TRRC integrada."});
+  if(E.cit)o.push({lab:"Citrato regional en ECMO",val:E.tipo==="va"?"datos escasos en VA":"alarga el filtro",nivel:E.tipo==="va"?"warn":"ok",nota:"Vigila calcio total/iónico: el citrato también llega por el circuito integrado (Tomović 2026)."});
+  if(E.al.length)o.push({lab:"Alarmas",val:E.al.join(" · "),nivel:"bad"});
+  return o},
+ formula:'<b>Configuraciones</b> (ADQI-ELSO 2026): paralela con catéter propio, integrada a la máquina de TRRC, o hemofiltro en línea. '+
+  'La propuesta más segura para la integrada: <b>sacar post-oxigenador y regresar pre-oxigenador</b> (el oxigenador atrapa aire y coágulos; recirculación ≈ 2–3 %). '+
+  'Regresar al lado negativo (antes de la bomba) se desaconseja por aire, salvo sin alternativa y con detector de burbujas.<br>'+
+  '<b>Dosis</b>: Qe = Quf + Qr + Qd; dosis = Qe/peso; FF = (Quf + Qr<sub>post</sub>)/Qp (las del taller de TRRC).<br>'+
+  '<small>Presiones: modelo didáctico (drenaje ∝ flujo² × volemia; post-oxigenador ∝ PAM + resistencia de la cánula). Cada plataforma tiene sus límites de alarma.</small>',
+ ref:"ADQI–ELSO, Intensive Care Med 2026;52:1175 · E-CRRT, Intensive Care Med 2026 · Tomović, Crit Care 2026 · Huang, Medicine 2024 · ELSO Anticoagulation 2021 · ISTH 2023"};
+
+/* ---------- 2. CALCULADORAS ---------- */
+const OTR_DOSIS={id:"otr_dosis",titulo:"Dosis de TRRC en ECMO",
+ intro:'Mismas fórmulas que en TRRC. Lo que cambia en ECMO es <b>de dónde sale la sangre</b> y cuánto toleras quitar.',
+ campos:[{k:"peso",lab:"Peso",u:"kg",v:75,step:1},{k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},{k:"qb",lab:"Qb TRRC",u:"mL/min",v:150,step:10},
+  {k:"qd",lab:"Qd dializante",u:"mL/h",v:1000,step:100},{k:"qpost",lab:"Qr POST",u:"mL/h",v:500,step:100},{k:"qpre",lab:"Qr PRE",u:"mL/h",v:0,step:100},
+  {k:"quf",lab:"Extracción neta",u:"mL/h",v:100,step:25},{k:"horas",lab:"Horas efectivas/día",u:"h",v:22,step:1},{k:"qecmo",lab:"Flujo del ECMO",u:"L/min",v:4,step:.5},
+  {k:"conn",lab:"Conexión",v:"pox_pre",opts:OTR_CONN.filter(o=>o[0]!=="ninguna"&&o[0]!=="linea")}],
+ calc:v=>{const R=trrcCalc({peso:v.peso,hto:v.hto,mod:"cvvhdf",anti:"ninguna",qb:v.qb,qd:v.qd,qpre:v.qpre,qpost:v.qpost,quf:v.quf,horas:v.horas,funbun:.9});
+  const Q=tCl(otrNum(v.qecmo,4),.5,7),frac=100*otrNum(v.qb,150)/(Q*1000);
+  return [{lab:"Dosis prescrita",val:R.dosis,u:"mL/kg/h",d:1,nivel:trrcNivDosis(R.dosis),nota:"Qe "+tN(R.qe,0)+" mL/h."},
+   {lab:"Dosis corregida por predilución",val:R.dosisFD,u:"mL/kg/h",d:1,nivel:R.dosisFD<20?"warn":"ok"},
+   {lab:"Dosis entregada estimada",val:R.entregada,u:"mL/kg/h",d:1,nivel:R.entregada<20?"warn":"ok",nota:"Con "+tN(R.hora,0)+" h efectivas y caída de eficiencia del filtro (FUN/BUN 0.9)."},
+   {lab:"Fracción de filtración",val:R.ff,u:"%",d:1,nivel:trrcNivFF(R.ff)},
+   {lab:"Parte del flujo del ECMO que pasa por la TRRC",val:frac,u:"%",d:1,nivel:frac>8?"warn":"ok",nota:v.conn==="pbo_dren"?"Con retorno al drenaje, esa parte no llega al paciente.":v.conn==="indep"?"Circuitos independientes: no resta flujo al ECMO.":"Vuelve antes del oxigenador: se oxigena igual."},
+   {lab:"UF neta",val:R.nuf,u:"mL/kg/h",d:2,nivel:R.nuf>1.75?"bad":R.nuf>1.3?"warn":"ok",nota:"Si la presión de drenaje se hace más negativa o cae el flujo, baja la UF antes de tocar el ECMO."}]},
+ formula:'Qp = Qb × 60 × (1 − Hto) · Qe = Quf + Qr<sub>pre</sub> + Qr<sub>post</sub> + Qd · FF = (Quf + Qr)/(Qp + Qr<sub>pre</sub>) · entregada = dosis × h/24 × FUN/BUN.',
+ ref:"ADQI–ELSO 2026 (no hay estudios de dosis en ECMO; usar práctica local) · Neyra & Tolwani, Semin Dial 2021"};
+
+const OTR_HEP={id:"otr_hep",titulo:"Heparina y anti-Xa en ECMO",
+ intro:'Ajuste de heparina no fraccionada por anti-Xa con un <b>nomograma didáctico</b>. Usa el de tu centro si existe.',
+ campos:[{k:"peso",lab:"Peso",u:"kg",v:75,step:1},{k:"axa",lab:"Anti-Xa medido",u:"UI/mL",v:.22,step:.05},
+  {k:"meta",lab:"Meta",v:"std",opts:[["std","0.3–0.7 (habitual)"],["baja","Baja intensidad (sangrado, decisión del equipo)"]]},
+  {k:"inf",lab:"Infusión actual",u:"UI/kg/h",v:12,step:1},{k:"sang",lab:"Sangrado",v:"no",opts:[["no","No"],["menor","Menor"],["mayor","Mayor"]]},
+  {k:"plq0",lab:"Plaquetas basales",u:"miles/µL",v:220,step:10},{k:"plq",lab:"Plaquetas hoy",u:"miles/µL",v:150,step:10}],
+ calc:v=>{const peso=Math.max(1,otrNum(v.peso,75)),a=Math.max(0,otrNum(v.axa,.3)),inf=Math.max(0,otrNum(v.inf,12)),baja=v.meta==="baja",lo=baja?.2:.3,hi=baja?.3:.7;
+  let d=0,bolo=0,pausa=0;
+  if(a<lo-.2){d=3;bolo=v.sang==="no"?25:0}else if(a<lo-.1)d=2;else if(a<lo)d=1;else if(a<=hi)d=0;else if(a<=hi+.1)d=-1;else if(a<=hi+.3){d=-2;pausa=30}else{d=-3;pausa=60}
+  if(v.sang==="mayor"){d=Math.min(d,-inf);pausa=Math.max(pausa,60);bolo=0}
+  const ni=Math.max(0,inf+d),dia=ni*peso*24,caida=100*(1-otrNum(v.plq,150)/Math.max(1,otrNum(v.plq0,220)));
+  return [{lab:"Anti-Xa vs meta",val:tN(a,2)+" (meta "+tN(lo,1)+"–"+tN(hi,1)+")",nivel:a<lo||a>hi?"warn":"ok"},
+   {lab:"Nueva infusión",val:tN(ni,0)+" UI/kg/h = "+tN(ni*peso,0)+" UI/h",nivel:v.sang==="mayor"?"bad":d?"warn":"ok",nota:(bolo?"Bolo "+bolo+" UI/kg = "+tN(bolo*peso,0)+" UI. ":"")+(pausa?"Pausa "+pausa+" min. ":"")+"Nuevo anti-Xa en 6 h."+(v.sang==="mayor"?" Sangrado mayor: detén la heparina y decide con el equipo ECMO.":"")},
+   {lab:"Dosis diaria",val:dia,u:"UI/día",d:0,nivel:dia>35000?"warn":"ok",nota:dia>35000?"> 35,000 UI/día sin meta: resistencia a heparina. Antitrombina NO de rutina (ISTH 2026); revisa el laboratorio.":"Bolo al canular: 50–100 UI/kg (ELSO)."},
+   {lab:"Caída de plaquetas",val:caida,u:"%",d:0,nivel:caida>50?"bad":caida>30?"warn":"ok",nota:caida>50?"> 50 % entre el día 5 y 10: calcula 4T y piensa en TIH; el ECMO también consume plaquetas.":"El circuito consume plaquetas; sigue la tendencia."},
+   {lab:"TRRC integrada",val:"sin anticoagulante extra",nivel:"ok",nota:"La heparina del ECMO protege el filtro. Citrato regional si el filtro dura poco o hay sangrado (datos escasos en VA)."}]},
+ formula:'Nomograma didáctico: anti-Xa < meta −0.2 → +3 UI/kg/h (± bolo 25 UI/kg); −0.1 a −0.2 → +2; < meta → +1; en meta → igual; hasta +0.1 sobre la meta → −1; +0.1 a +0.3 → pausa 30 min y −2; más → pausa 60 min y −3. '+
+  '<small>No es un protocolo validado. PROTECMO: el TTPa más alto se asoció a más sangrado en VV.</small>',
+ ref:"2021 ELSO Anticoagulation (ASAIO J 2022;68:303) · ISTH ECMO (J Thromb Haemost 2023) · ISTH HNF 2026 · PROTECMO, AJRCCM 2024"};
+
+const OTR_MARS={id:"otr_mars",titulo:"MARS: albúmina y tiempos",
+ intro:'Cuánta albúmina usa una sesión y cuánta sangre procesa. Útil para planear, no para predecir respuesta.',
+ campos:[{k:"peso",lab:"Peso",u:"kg",v:70,step:1},{k:"qb",lab:"Qb",u:"mL/min",v:180,step:10},{k:"qalb",lab:"Flujo del circuito de albúmina",u:"mL/min",v:180,step:10},
+  {k:"valb",lab:"Volumen del circuito de albúmina",u:"mL",v:600,step:50},{k:"calb",lab:"Concentración de albúmina",u:"%",v:20,step:5},
+  {k:"horas",lab:"Duración de la sesión",u:"h",v:8,step:1},{k:"ses",lab:"Sesiones planeadas",v:3,step:1}],
+ calc:v=>{const peso=Math.max(1,otrNum(v.peso,70)),h=Math.max(.5,otrNum(v.horas,8)),qb=Math.max(10,otrNum(v.qb,180)),va=Math.max(50,otrNum(v.valb,600)),ses=Math.max(1,Math.round(otrNum(v.ses,3)));
+  const g=va*otrNum(v.calb,20)/100,sangre=qb*60*h/1000,vol=.07*peso,pasos=otrNum(v.qalb,180)*60*h/va;
+  return [{lab:"Albúmina por sesión",val:g,u:"g",d:0,nivel:"ok",nota:tN(va,0)+" mL al "+tN(otrNum(v.calb,20),0)+" %. Total del plan: "+tN(g*ses,0)+" g."},
+   {lab:"Sangre procesada por sesión",val:sangre,u:"L",d:1,nivel:"ok",nota:"≈ "+tN(sangre/vol,1)+" volemias (volemia ≈ 70 mL/kg = "+tN(vol,1)+" L)."},
+   {lab:"Pasos de la albúmina por las columnas",val:pasos,d:0,nivel:pasos>40?"ok":"warn",nota:"La albúmina se regenera en cada paso por carbón activado y resina; ambas se saturan: sesiones de 6–8 h."},
+   {lab:"Duración",val:h,u:"h",d:0,nivel:h>8?"warn":"ok",nota:h>8?"Más de 8 h: columnas saturadas, poco beneficio extra.":"Anticoagulación del circuito (heparina o citrato) con vigilancia de plaquetas."},
+   {lab:"Qué esperar",val:"puente, no cura",nivel:"warn",nota:"Baja bilirrubina, amonio y ácidos biliares y mejora la encefalopatía, pero RELIEF y FULMAR no mostraron más supervivencia."}]},
+ formula:'Albúmina (g) = volumen del circuito × concentración. Sangre procesada = Qb × 60 × horas. Pasos = Q<sub>albúmina</sub> × 60 × horas / volumen del circuito.',
+ ref:"RELIEF, Hepatology 2013;57:1153 · FULMAR, Ann Intern Med 2013;159:522 · EASL FHA 2017"};
+
+const OTR_HVP={id:"otr_hvp",titulo:"Plasmaféresis de alto volumen (FHA)",
+ intro:'Esquema de Larsen 2016: recambio del <b>15 % del peso ideal</b> al día, 3 días, con plasma fresco congelado.',
+ campos:[{k:"sexo",lab:"Sexo",v:"f",opts:[["f","Mujer"],["m","Hombre"]]},{k:"talla",lab:"Talla",u:"cm",v:162,step:1},{k:"peso",lab:"Peso real",u:"kg",v:60,step:1},
+  {k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},{k:"ud",lab:"Volumen por unidad de PFC",u:"mL",v:250,step:10}],
+ calc:v=>{const tl=Math.max(120,otrNum(v.talla,162)),pi=Math.max(30,(v.sexo==="m"?50:45.5)+.91*(tl-152.4)),rec=.15*pi;
+  const vp=.07*Math.max(1,otrNum(v.peso,60))*(1-tCl(otrNum(v.hto,30),15,65)/100),uds=Math.ceil(rec*1000/Math.max(100,otrNum(v.ud,250)));
+  return [{lab:"Peso ideal (Devine)",val:pi,u:"kg",d:1,nivel:"ok"},{lab:"Recambio por sesión (15 % del peso ideal)",val:rec,u:"L",d:1,nivel:rec>12?"warn":"ok",nota:"Larsen: 8–12 L por sesión, 3 días seguidos."},
+   {lab:"Volúmenes plasmáticos por sesión",val:rec/vp,d:1,nivel:"ok",nota:"Volumen plasmático ≈ "+tN(vp,1)+" L (70 mL/kg × (1 − Hto))."},
+   {lab:"Unidades de PFC por sesión",val:uds,d:0,nivel:"warn",nota:"Mucho citrato: mide Ca iónico cada hora y repón calcio; vigila sodio y alcalosis."},
+   {lab:"Resultado del ensayo",val:"58.7 vs 47.8 %",nivel:"ok",nota:"Supervivencia libre de trasplante con recambio vs estándar (HR 0.56). Beneficio también en quienes no se trasplantaron."}]},
+ formula:'Peso ideal: mujer 45.5 + 0.91 × (talla − 152.4); hombre 50 + 0.91 × (talla − 152.4). Recambio = 0.15 × peso ideal (L).',
+ ref:"Larsen et al., J Hepatol 2016;64:69 · EASL FHA 2017 · ASFA 2023"};
+
+const OTR_AQUA={id:"otr_aqua",titulo:"Aquaféresis: balance y rellenado",
+ intro:'Cuánto quitas al día, cuánto tardas en llegar al peso meta y si el <b>rellenado plasmático</b> alcanza (por hematocrito).',
+ campos:[{k:"peso",lab:"Peso actual",u:"kg",v:92,step:.5},{k:"meta",lab:"Peso meta",u:"kg",v:84,step:.5},{k:"uf",lab:"Velocidad de UF",u:"mL/h",v:150,step:25},
+  {k:"horas",lab:"Horas de UF al día",u:"h",v:24,step:1},{k:"aporte",lab:"Aporte",u:"mL/día",v:1500,step:100},{k:"diur",lab:"Diuresis",u:"mL/día",v:600,step:100},
+  {k:"hto0",lab:"Hto al inicio",u:"%",v:33,step:1},{k:"hto1",lab:"Hto actual",u:"%",v:35,step:1}],
+ calc:v=>{const p=Math.max(1,otrNum(v.peso,92)),uf=Math.max(0,otrNum(v.uf,150)),h=tCl(otrNum(v.horas,24),0,24),ins=12*p;
+  const bal=otrNum(v.aporte,1500)-otrNum(v.diur,600)-uf*h-ins,falta=(p-otrNum(v.meta,84))*1000,dias=bal<0?falta/-bal:null;
+  const h0=Math.max(10,otrNum(v.hto0,33)),h1=Math.max(10,otrNum(v.hto1,35)),vsr=100*h0/h1-100;
+  return [{lab:"Balance neto",val:bal,u:"mL/día",d:0,nivel:bal<0?"ok":"warn",nota:"Aporte − diuresis − UF − insensibles (≈ 12 mL/kg/día)."},
+   {lab:"Días al peso meta",val:dias==null?"no se alcanza":dias,u:dias==null?"":"días",d:1,nivel:dias==null?"bad":"ok"},
+   {lab:"Velocidad de UF",val:uf/p,u:"mL/kg/h",d:1,nivel:uf>500?"bad":uf/p>3?"warn":"ok",nota:uf>500?"Por arriba del máximo habitual del equipo (500 mL/h).":"UF ajustable a la respuesta, como en AVOID-HF; CARRESS-HF usó 200 mL/h fijos."},
+   {lab:"Cambio del volumen sanguíneo (por Hto)",val:vsr,u:"%",d:1,nivel:vsr<-10?"bad":vsr<-6?"warn":"ok",nota:vsr<-10?"El rellenado no alcanza: baja o pausa la UF; riesgo de hipotensión y LRA.":"VS relativo = Hto inicial / Hto actual − 1."}]},
+ formula:'Balance = aporte − diuresis − UF × h − 12 mL/kg/día. Volumen sanguíneo relativo = Hto<sub>0</sub>/Hto<sub>t</sub> − 1 (ignora transfusiones y sangrado).',
+ ref:"UNLOAD, JACC 2007;49:675 · CARRESS-HF, NEJM 2012;367:2296 · AVOID-HF, JACC HF 2016;4:95 · ESC IC 2021"};
+
+const OTR_MELD={id:"otr_meld",titulo:"MELD, MELD-Na y MELD 3.0",
+ intro:'Apoyo a la decisión (pronóstico y prioridad de trasplante), no sustituye la evaluación del equipo de hígado.',
+ campos:[{k:"bili",lab:"Bilirrubina total",u:"mg/dL",v:4.2,step:.1},{k:"inr",lab:"INR",v:1.9,step:.1},{k:"cr",lab:"Creatinina",u:"mg/dL",v:2.1,step:.1},
+  {k:"na",lab:"Sodio",u:"mmol/L",v:129,step:1},{k:"alb",lab:"Albúmina",u:"g/dL",v:2.6,step:.1},{k:"sexo",lab:"Sexo",v:"m",opts:[["m","Hombre"],["f","Mujer"]]},
+  {k:"hd",lab:"Diálisis ≥ 2 veces en 7 días o TRRC 24 h",v:"no",opts:[["no","No"],["si","Sí"]]}],
+ calc:v=>{const L=Math.log,b=Math.max(1,otrNum(v.bili,1)),inr=Math.max(1,otrNum(v.inr,1)),hd=v.hd==="si",na=tCl(otrNum(v.na,137),125,137),al=tCl(otrNum(v.alb,3.5),1.5,3.5);
+  const cr1=hd?4:tCl(otrNum(v.cr,1),1,4),cr3=hd?3:tCl(otrNum(v.cr,1),1,3);
+  let m=Math.round(10*(.957*L(cr1)+.378*L(b)+1.12*L(inr)+.643));m=tCl(m,6,40);
+  const mna=m>11?tCl(Math.round(m+1.32*(137-na)-.033*m*(137-na)),6,40):m;
+  const m3=tCl(Math.round((v.sexo==="f"?1.33:0)+4.56*L(b)+.82*(137-na)-.24*(137-na)*L(b)+9.09*L(inr)+11.14*L(cr3)+1.85*(3.5-al)-1.83*(3.5-al)*L(cr3)+6),6,40);
+  const mort=s=>s<10?"≈ 2 %":s<20?"≈ 6 %":s<30?"≈ 20 %":s<40?"≈ 53 %":"≈ 71 %",niv=s=>s>=30?"bad":s>=20?"warn":"ok";
+  return [{lab:"MELD (UNOS)",val:m,d:0,nivel:niv(m),nota:"Mortalidad a 90 días "+mort(m)+" (cohortes de Wiesner 2003)."},
+   {lab:"MELD-Na",val:mna,d:0,nivel:niv(mna),nota:m>11?"Corrige por sodio (125–137) si MELD > 11.":"Con MELD ≤ 11 no se ajusta por sodio."},
+   {lab:"MELD 3.0",val:m3,d:0,nivel:niv(m3),nota:"Suma sexo femenino y albúmina; creatinina tope 3.0. Es el que usa hoy la asignación en EUA."},
+   {lab:"En LRA de la cirrosis",val:mna>=20?"evaluación de trasplante ya":"vigilancia estrecha",nivel:mna>=20?"warn":"ok",nota:"ADQI-ICA 2024: tras un episodio de LRA, acelera la evaluación de trasplante."}]},
+ formula:'MELD = 10 × [0.957 ln Cr + 0.378 ln bili + 1.120 ln INR + 0.643] (mínimo 1 en cada valor; Cr tope 4; diálisis → 4).<br>'+
+  'MELD-Na = MELD + 1.32 × (137 − Na) − 0.033 × MELD × (137 − Na).<br>'+
+  'MELD 3.0 = 1.33 (mujer) + 4.56 ln bili + 0.82 (137 − Na) − 0.24 (137 − Na) ln bili + 9.09 ln INR + 11.14 ln Cr + 1.85 (3.5 − alb) − 1.83 (3.5 − alb) ln Cr + 6 (Cr tope 3.0; albúmina 1.5–3.5).',
+ ref:"Kamath, Hepatology 2001 · Kim, NEJM 2008;359:1018 · Kim, Gastroenterology 2021;161:1887 · ADQI–ICA 2024"};
+
+const OTR_KCC={id:"otr_kcc",titulo:"Criterios del King's College",
+ intro:'Falla hepática aguda: ¿cumple criterios de mal pronóstico sin trasplante? <b>Especificidad alta, sensibilidad modesta</b>: no cumplirlos no tranquiliza.',
+ campos:[{k:"et",lab:"Causa",v:"apap",opts:[["apap","Paracetamol"],["otra","Otra causa"]]},{k:"ph",lab:"pH arterial tras reanimar",v:7.28,step:.01},
+  {k:"lac",lab:"Lactato tras reanimar",u:"mmol/L",v:3.2,step:.1},{k:"inr",lab:"INR",v:5.8,step:.1},{k:"cr",lab:"Creatinina",u:"mg/dL",v:3.6,step:.1},
+  {k:"eh",lab:"Encefalopatía",v:"3",opts:[["0","Sin"],["1","Grado I"],["2","Grado II"],["3","Grado III"],["4","Grado IV"]]},
+  {k:"edad",lab:"Edad",u:"años",v:23,step:1},{k:"causa",lab:"Causa desfavorable (indeterminada, fármaco idiosincrásico)",v:"no",opts:[["no","No"],["si","Sí"]]},
+  {k:"dias",lab:"Ictericia → encefalopatía",u:"días",v:2,step:1},{k:"bili",lab:"Bilirrubina",u:"mg/dL",v:4,step:.1}],
+ calc:v=>{const ph=otrNum(v.ph,7.4),lac=otrNum(v.lac,1),inr=otrNum(v.inr,1),cr=otrNum(v.cr,1),eh=+v.eh||0,ed=otrNum(v.edad,40);
+  if(v.et==="apap"){const a=ph<7.3,b=inr>6.5&&cr>3.4&&eh>=3,c=lac>3;const si=a||b;
+   return [{lab:"Paracetamol",val:si?"CUMPLE":"no cumple",nivel:si?"bad":"ok",nota:si?"Refiere hoy a un centro de trasplante.":"Repite cada 6–12 h: la evolución manda."},
+    {lab:"pH < 7.30 tras reanimar (solo)",val:a?"sí":"no",nivel:a?"bad":"ok",nota:"pH "+tN(ph,2)+"."},
+    {lab:"INR > 6.5 + Cr > 3.4 + EH III–IV",val:(inr>6.5?1:0)+(cr>3.4?1:0)+(eh>=3?1:0)+"/3",nivel:b?"bad":"ok"},
+    {lab:"Lactato > 3.0 tras reanimar (Bernal)",val:c?"sí":"no",nivel:c?"bad":"ok",nota:"Añade sensibilidad: > 3.5 a las 4 h o > 3.0 tras reanimar."}]}
+  const n=(ed<10||ed>40?1:0)+(v.causa==="si"?1:0)+(otrNum(v.dias,0)>7?1:0)+(inr>3.5?1:0)+(otrNum(v.bili,0)>17.5?1:0),si=inr>6.5||n>=3;
+  return [{lab:"Causa distinta de paracetamol",val:si?"CUMPLE":"no cumple",nivel:si?"bad":"ok",nota:si?"Refiere hoy a un centro de trasplante.":"Reevalúa a diario."},
+   {lab:"INR > 6.5 (solo)",val:inr>6.5?"sí":"no",nivel:inr>6.5?"bad":"ok"},
+   {lab:"Criterios menores (≥ 3 de 5)",val:n+"/5",nivel:n>=3?"bad":"ok",nota:"Edad < 10 o > 40, causa desfavorable, ictericia → EH > 7 días, INR > 3.5, bilirrubina > 17.5 mg/dL."}]},
+ formula:'Paracetamol: pH < 7.30 tras reanimación, o INR > 6.5 + Cr > 3.4 mg/dL + EH III–IV. Lactato (Bernal 2002): > 3.5 a las 4 h o > 3.0 tras reanimar.<br>'+
+  'Otras causas: INR > 6.5, o 3 de: edad < 10 o > 40; causa indeterminada o fármaco; ictericia → EH > 7 días; INR > 3.5; bilirrubina > 17.5 mg/dL.',
+ ref:"O'Grady, Gastroenterology 1989;97:439 · Bernal, Lancet 2002;359:558 · EASL FHA 2017"};
+
+const OTR_ADS_DISP=[["cyto","CytoSorb (perlas de polímero)"],["oxiris","oXiris (membrana AN69 tratada)"],["pmx","Polimixina B (Toraymyxin)"],["seraph","Seraph 100 (perlas con heparina)"],["ia","Inmunoadsorción (proteína A, anti-IgG, ABO)"]];
+const OTR_ADS={id:"otr_ads",titulo:"¿Hemoadsorción? Guía rápida",
+ intro:'Para la tentación de la guardia: qué quita cada dispositivo, qué evidencia hay y cuándo <b>no</b> usarlo.',
+ campos:[{k:"disp",lab:"Dispositivo",v:"cyto",opts:OTR_ADS_DISP},{k:"fuente",lab:"Control de la fuente y antibiótico",v:"si",opts:[["si","Hechos"],["no","Pendientes"]]}],
+ calc:v=>{const D={
+  cyto:[["Qué quita","Moléculas de 5–60 kDa: citocinas, mioglobina, bilirrubina… y fármacos","warn","Adsorbe antibióticos y anticoagulantes (ticagrelor, rivaroxabán): ajusta dosis."],
+   ["Evidencia","RR mortalidad 1.07 (0.88–1.31)","bad","34 estudios (Becker 2023). En ECA, más mortalidad: RR 1.22 (Heymann 2023)."],
+   ["Cuándo pensarlo","Retiro de ticagrelor/rivaroxabán en cirugía cardiaca urgente; ensayos","warn","No en sepsis de rutina. Se satura: cambio cada 12–24 h."]],
+  oxiris:[["Qué quita","Endotoxina y citocinas, además de hacer TRRC","ok","Membrana AN69 con polietilenimina y heparina, 1.5 m²."],
+   ["Evidencia","ensayos pequeños, sin beneficio en mortalidad","warn","Baja marcadores; resultados clínicos inciertos."],
+   ["Cuándo pensarlo","Si ya necesita TRRC y el equipo lo tiene","ok","No suma circuito; no sustituye la fuente ni el antibiótico."]],
+  pmx:[["Qué quita","Endotoxina (fibras con polimixina B)","ok","2 sesiones de 2 h, separadas ≈ 24 h."],
+   ["Evidencia","TIGRIS 2026: probable beneficio a 90 días","ok","Con EAA 0.60–0.89 y MODS > 9: ≈ 15–17 % menos mortalidad. EUPHRATES (todos con EAA ≥ 0.6): 37.7 vs 34.5 %, sin diferencia."],
+   ["Cuándo pensarlo","Choque séptico por gramnegativos con EAA intermedia y disfunción alta","warn","Ley anterior: SSC 2021 la desaconsejaba. Disponibilidad y costo limitan."]],
+  seraph:[["Qué quita","Bacterias, virus y algunas citocinas (heparina unida)","warn","Volumen de cebado bajo; se monta en TRRC o bomba única."],
+   ["Evidencia","series y uso de emergencia en COVID-19 (2020)","bad","Sin ECA de mortalidad."],
+   ["Cuándo pensarlo","Solo en protocolos de investigación","warn","No sustituye antibiótico ni control de la fuente."]],
+  ia:[["Qué quita","IgG (proteína A, anti-IgG) o anti-A/B (columnas ABO)","ok","Más selectiva que el recambio: no repone plasma ni pierde factores."],
+   ["Evidencia","desensibilización ABO-incompatible y rechazo humoral","ok","Experiencia sobre todo europea; resultados parecidos al recambio plasmático."],
+   ["Cuándo pensarlo","Trasplante ABOi de donador vivo, rechazo mediado por anticuerpos","warn","Poco disponible en México; el recambio plasmático es la alternativa habitual (ASFA 2023)."]]}[v.disp]||[];
+  const o=D.map(r=>({lab:r[0],val:r[1],nivel:r[2],nota:r[3]}));
+  if(v.fuente==="no")o.unshift({lab:"⚠ Primero lo primero",val:"fuente y antibiótico",nivel:"bad",nota:"Ningún adsorbente compensa una fuente sin controlar ni un antibiótico tardío."});
+  o.push({lab:"Regla de oro",val:"0 adsorbentes sin indicación clara",nivel:"warn",nota:"Evidencia limitada: úsalos en protocolo, mide un objetivo (EAA, vasopresor, nivel del fármaco) y suspende si no cambia."});
+  return o},
+ ref:"Becker, Crit Care 2023 · Heymann, Crit Care Med 2023 · EUPHRATES, JAMA 2018;320:1455 · TIGRIS, Lancet Respir Med 2026 · SSC 2021 · ADQI–ELSO 2026 · ASFA 2023"};
+
+/* ---------- 3. CASOS ---------- */
+const otrBase=o=>Object.assign({tipo:"va",qecmo:4,pam:70,vol:"sobre",coag:0,conn:"ninguna",reg:"no",qb:150,peso:75,hto:30,qd:1000,qpost:500,quf:0,antixa:.4,anticrrt:"sistemica"},o||{});
+function otrMonEcmo(st){const E=otrEcmo(st);const m=[["Flujo ECMO",tN(E.Q,1)+" L/min","ok"],["Drenaje",E.pdren+" mmHg",E.pdren<-100?"bad":"ok"],["ΔP oxi",E.dpoxi+" mmHg",E.dpoxi>50?"bad":"ok"]];
+ if(E.crrt&&E.conn!=="linea")m.push(["Acceso TRRC",(E.acc>0?"+":"")+E.acc,E.acc>50?"bad":"ok"],["Retorno TRRC",(E.ret>0?"+":"")+E.ret,E.ret>250||E.ret<10?"bad":"ok"]);else m.push(["TRRC","apagada","warn"]);
+ m.push(["UF neta",tN(E.nuf,2)+" mL/kg/h",E.nuf>1.75||(E.vol==="hipo"&&E.quf>0)?"bad":"ok"],["Anti-Xa",tN(E.axa,2),E.axa<.3||E.axa>.7?"warn":"ok"],["Aire",["bajo","moderado","alto"][E.aire],E.aire>=2?"bad":"ok"]);return m}
+const otrNv=(x,a,b)=>x>=b?"bad":x>=a?"warn":"ok";
+
+const OTR_CASOS=[
+{id:"otr_c1",titulo:"ECMO VA con sobrecarga y LRA",
+ intro:'Hombre de 58 años, choque cardiogénico por infarto, ECMO VA día 3. Balance +9 L, oliguria pese a furosemida en infusión, creatinina 3.1 mg/dL.',
+ st:otrBase({vol:"sobre",antixa:.35}),inicio:"n1",monitor:otrMonEcmo,canvas:(x,st)=>otrVivo(x,st,otrEcmoDib),
+ nodos:{n1:{t:"¿Cómo das soporte renal?",
+  op:[{t:"Escalo diuréticos: furosemida 40 mg/h más tiazida, sin TRR",pts:0,sig:"n2",ef:st=>{st.conn="indep";st.quf=0},
+    fb:"Lleva 48 h oligúrico con +9 L: seguir escalando retrasa el control de líquidos, la indicación más común de TRR en ECMO. Terminas iniciándola de todos modos."},
+   {t:"Integro la TRRC: sale post-oxi y regresa pre-oxigenador",pts:2,sig:"n2",ef:st=>{st.conn="pox_pre";st.reg="si"},
+    fb:"La configuración que ADQI-ELSO 2026 considera más segura: el oxigenador atrapa aire y coágulos del filtro. Se monta con el perfusionista y su regulador de presión."},
+   {t:"Pongo un catéter femoral aparte y hago TRRC independiente",pts:2,sig:"n2",ef:st=>{st.conn="indep"},
+    fb:"También válido: E-CRRT 2026 no encontró diferencias en vida del filtro ni eventos graves. El precio es una punción con heparina sistémica."}]},
+  n2:{t:"La TRRC ya corre. ¿A qué ritmo quitas líquido?",
+  op:[{t:"Sin UF neta, solo depuración, hasta que salga del choque",pts:1,sig:"n3",ef:st=>{st.quf=0},
+    fb:"Defendible unas horas con vasopresor alto, pero dejar +9 L sin plan prolonga el edema y la ventilación. Pon una meta en cuanto se estabilice."},
+   {t:"UF neta de 2.5 mL/kg/h para salir rápido del edema",pts:0,sig:"n3",ef:st=>{st.quf=190;st.vol="hipo"},
+    fb:"El ECMO depende de la precarga: el drenaje se vuelve muy negativo, la línea tiembla y sube la hemólisis. RENAL asoció > 1.75 mL/kg/h a peor supervivencia."},
+   {t:"UF neta de 1 mL/kg/h, mirando drenaje y flujo del ECMO",pts:2,sig:"n3",ef:st=>{st.quf=75;st.vol="eu"},
+    fb:"Ritmo prudente y ajustable: si el drenaje se hace más negativo o cae el flujo, bajas la UF. La meta de balance se acuerda con el equipo ECMO."}]},
+  n3:{t:"Día 6: anti-Xa 0.15, el filtro dura 10 h y la ΔP del oxigenador va en ascenso.",pre:st=>{st.antixa=.15;st.coag=45},
+  op:[{t:"Llevo heparina a anti-Xa 0.3–0.7 y vigilo oxigenador",pts:2,sig:"fin",ef:st=>{st.antixa=.45;st.coag=15},
+    fb:"La heparina del ECMO anticoagula también la TRRC integrada. Subanticoagulado se coagulan filtro y oxigenador. Antitrombina solo si hay resistencia clara."},
+   {t:"Cambio el filtro cada 10 h y dejo la heparina como está",pts:0,sig:"fin",ef:st=>{st.coag=65},
+    fb:"Cada cambio pierde sangre y horas de dosis; el problema es la anticoagulación de todo el sistema, que también amenaza al oxigenador."},
+   {t:"Agrego citrato regional a la TRRC sin tocar la heparina",pts:1,sig:"fin",ef:st=>{st.anticrrt="citrato";st.coag=50},
+    fb:"Alarga el filtro, pero el oxigenador sigue con anti-Xa bajo, y en VA los datos del citrato son escasos (Tomović 2026)."}]}},
+ fin:st=>{const E=otrEcmo(st);return "Conexión: "+OTR_CONN_TXT[E.conn]+". UF neta "+tN(E.nuf,2)+" mL/kg/h, drenaje "+E.pdren+" mmHg, anti-Xa "+tN(E.axa,2)+". En ECMO, la TRRC sirve sobre todo para el líquido: quítalo al ritmo que el circuito tolera."},
+ ref:"ADQI–ELSO, Intensive Care Med 2026;52:1175 · E-CRRT, Intensive Care Med 2026 · RENAL (Murugan, JAMA Netw Open 2019) · ISTH 2023"},
+
+{id:"otr_c2",titulo:"Alarma al conectar la TRRC al ECMO",
+ intro:'Mujer de 34 años con SDRA por influenza en ECMO VV a 4.5 L/min. Al conectar la TRRC al circuito, la máquina se detiene: "acceso positivo" y "retorno alto".',
+ st:otrBase({tipo:"vv",qecmo:4.5,vol:"eu",conn:"pox_pre",reg:"no",quf:50}),inicio:"n1",monitor:otrMonEcmo,canvas:(x,st)=>otrVivo(x,st,otrEcmoDib),
+ nodos:{n1:{t:"La TRRC está detenida y la alarma suena cada minuto. ¿Qué haces?",
+  op:[{t:"Silencio la alarma y amplío los límites para que siga",pts:0,sig:"n2",ef:st=>{},
+    fb:"Anular alarmas oculta desconexiones y errores de balance graves ya descritos. Además no resuelve la causa: la presión del ECMO tras la bomba."},
+   {t:"Invierto las líneas: saco pre-oxigenador y regreso post",pts:0,sig:"n2",ef:st=>{},
+    fb:"Regresar post-oxigenador manda a la paciente lo que salga del filtro (aire, coágulos) sin pasar por la trampa del oxigenador. Es la conexión que se evita."},
+   {t:"Detengo, pinzo y llamo al perfusionista antes de tocar",pts:2,sig:"n2",ef:st=>{},
+    fb:"Correcto. Tras la bomba centrífuga hay 200–300 mmHg, más de lo que la máquina tolera. Cualquier cambio en el circuito del ECMO se hace con el perfusionista."}]},
+  n2:{t:"El perfusionista ofrece tres opciones. ¿Cuál eliges?",
+  op:[{t:"Seguir post → pre oxigenador con regulador de presión",pts:2,sig:"fin",ef:st=>{st.reg="si"},
+    fb:"Conserva la trampa del oxigenador y lleva las presiones al rango de la máquina (Huang 2024). Deja dibujado el esquema y las pinzas en la hoja."},
+   {t:"Regresar la sangre al lado negativo, antes de la bomba",pts:0,sig:"fin",ef:st=>{st.conn="pbo_dren"},
+    fb:"Baja el retorno, pero el lado negativo puede aspirar aire hacia la bomba: ADQI-ELSO lo desaconseja salvo sin alternativa y con detector de burbujas."},
+   {t:"Poner un catéter aparte y hacer TRRC independiente",pts:2,sig:"fin",ef:st=>{st.conn="indep"},
+    fb:"Igual de válido (E-CRRT 2026): sin interferencia de presiones, a cambio de una punción con heparina sistémica. Elige según acceso y experiencia local."}]}},
+ fin:st=>{const E=otrEcmo(st);return "Acceso "+(E.acc>0?"+":"")+E.acc+" y retorno "+(E.ret>0?"+":"")+E.ret+" mmHg; aire "+["bajo","moderado","alto"][E.aire]+". Una alarma de presión en TRRC integrada es casi siempre geometría del circuito, no del filtro."},
+ ref:"ADQI–ELSO 2026 (Fig. 3) · Kharrouba, Ann Intensive Care 2026 · Huang, Medicine 2024 · E-CRRT 2026"},
+
+{id:"otr_c3",titulo:"Falla hepática aguda por paracetamol",
+ intro:'Mujer de 23 años, 60 h tras ingerir 30 g de paracetamol; ya recibe NAC. Encefalopatía grado III, amonio 220 µmol/L, Na 136, INR 5.8, Cr 3.6 mg/dL, pH 7.25 tras líquidos.',
+ st:{nh3:220,na:136,ph:7.25,inr:5.8,cr:3.6,edema:1,lista:0,trrc:"no",hvp:0},inicio:"n1",
+ monitor:st=>[["Amonio",st.nh3+" µmol/L",otrNv(st.nh3,100,150)],["Na",st.na+" mmol/L",st.na>=145&&st.na<=150?"ok":"warn"],["pH",tN(st.ph,2),st.ph<7.3?"bad":"ok"],
+  ["INR",tN(st.inr,1),otrNv(st.inr,2,4)],["Edema cerebral",["no","incipiente","franco"][st.edema],["ok","warn","bad"][st.edema]],["Lista de trasplante",st.lista?"sí":"no",st.lista?"ok":"warn"],["TRR",st.trrc,st.trrc==="TRRC"?"ok":"warn"]],
+ nodos:{n1:{t:"¿Cumple criterios del King's College?",
+  op:[{t:"No: le falta el INR mayor de 6.5 de la tríada",pts:0,sig:"n2",ef:st=>{},
+    fb:"Ese INR es parte de la tríada (INR > 6.5 + Cr > 3.4 + EH III–IV). El pH < 7.30 tras reanimar es un criterio independiente que ya cumple."},
+   {t:"Sí: el pH menor de 7.30 tras reanimar basta",pts:2,sig:"n2",ef:st=>{st.lista=1},
+    fb:"Correcto: en paracetamol, pH < 7.30 tras reanimar cumple solo. Refiere hoy al centro de trasplante; los criterios son específicos, no sensibles."},
+   {t:"Aún no: espero 24 h de NAC antes de evaluarla",pts:0,sig:"n2",ef:st=>{st.nh3=260},
+    fb:"La NAC continúa, pero esperar retrasa la lista. Con pH < 7.30 tras reanimar ya cumple; refiere ahora."}]},
+  n2:{t:"La TC muestra edema cerebral incipiente; amonio 220. ¿Qué haces con riñón y sodio?",pre:st=>{st.lista=1},
+  op:[{t:"TRRC temprana a dosis alta y meta de sodio de 145–150",pts:2,sig:"n3",ef:st=>{st.nh3=110;st.na=147;st.trrc="TRRC"},
+    fb:"La TRRC baja el amonio sin mover la osmolalidad de golpe (Cardoso 2018). Sodio 145–150 con salina hipertónica protege del edema. Ajusta el Na de las bolsas."},
+   {t:"Hemodiálisis intermitente de 4 h para bajar el amonio rápido",pts:0,sig:"n3",ef:st=>{st.nh3=120;st.edema=2;st.trrc="HDI"},
+    fb:"Baja el amonio, pero el cambio osmótico brusco y la hipotensión empeoran el edema cerebral. En falla hepática con edema, la continua es la elección."},
+   {t:"Espero a que haya acidosis o hiperpotasemia para dializar",pts:0,sig:"n3",ef:st=>{st.nh3=290;st.edema=2},
+    fb:"En falla hepática aguda, un amonio > 150 µmol/L sostenido indica TRR por sí mismo (EASL). Esperar criterios renales clásicos acerca la herniación."}]},
+  n3:{t:"Aún no hay injerto. ¿Qué agregas como puente?",
+  op:[{t:"MARS diario para retirar toxinas unidas a la albúmina",pts:1,sig:"fin",ef:st=>{st.nh3=Math.max(80,st.nh3-20)},
+    fb:"Seguro, pero FULMAR no mostró más supervivencia (muchos se trasplantaron antes de tratarse). Opción si no hay recambio plasmático."},
+   {t:"Recambio plasmático de alto volumen por 3 días",pts:2,sig:"fin",ef:st=>{st.hvp=1;st.inr=1.8;st.edema=Math.max(0,st.edema-1)},
+    fb:"Larsen 2016: 15 % del peso ideal al día por 3 días mejoró la supervivencia libre de trasplante (58.7 vs 47.8 %). Repón con plasma y vigila el calcio."},
+   {t:"Nada más: soporte estándar y esperar el injerto",pts:0,sig:"fin",ef:st=>{},
+    fb:"El soporte estándar es la base, pero con criterios de mal pronóstico el recambio de alto volumen tiene el mejor respaldo como puente."}]}},
+ fin:st=>"Amonio "+st.nh3+" µmol/L, Na "+st.na+", edema "+["ausente","incipiente","franco"][st.edema]+(st.hvp?", con recambio de alto volumen":"")+". En FHA: lista temprana, TRRC por amonio y recambio como puente; MARS sin beneficio en supervivencia.",
+ ref:"EASL FHA, J Hepatol 2017;66:1047 · Larsen, J Hepatol 2016;64:69 · FULMAR 2013 · Cardoso, Hepatology 2018 · Bernal, Lancet 2002"},
+
+{id:"otr_c4",titulo:"SHR-AKI que no responde a terlipresina",
+ intro:'Hombre de 54 años con cirrosis alcohólica, ascitis y MELD-Na 28. Cr 1.0 → 2.8 mg/dL en 5 días. Sin choque, sin proteinuria, US normal; sin mejoría 24 h tras reto de volumen.',
+ st:{cr:2.8,terli:0,alb:"20–40 g/día",spo2:96,trr:0,edema:0},inicio:"n1",
+ monitor:st=>[["Creatinina",tN(st.cr,1)+" mg/dL",otrNv(st.cr,1.5,3.5)],["Terlipresina",st.terli?st.terli+" mg/día":"no","ok"],["SpO₂",st.spo2+" %",st.spo2<92?"bad":"ok"],
+  ["Edema pulmonar",st.edema?"sí":"no",st.edema?"bad":"ok"],["TRR",st.trr?"TRRC (puente)":"no",st.trr?"ok":"warn"]],
+ nodos:{n1:{t:"¿Es SHR-AKI y cómo inicias el tratamiento?",
+  op:[{t:"Aún no: faltan 48 h de albúmina a 1 g/kg para el diagnóstico",pts:0,sig:"n2",ef:st=>{st.cr=3.2},
+    fb:"Era la regla anterior (ICA 2015). ADQI-ICA 2024 recomienda no exigir 48 h de albúmina: retrasa el vasoconstrictor y sobrecarga."},
+   {t:"Inicio midodrina con octreotida en piso, sin fármaco IV",pts:0,sig:"n2",ef:st=>{st.cr=3.1},
+    fb:"Es el esquema menos eficaz: solo si no hay terlipresina ni UCI para norepinefrina."},
+   {t:"Sí (criterios 2024): terlipresina en infusión y albúmina",pts:2,sig:"n2",ef:st=>{st.terli=2},
+    fb:"Cumple los cuatro criterios de 2024. La infusión continua (2–12 mg/día) da menos efectos adversos que los bolos. Albúmina 20–40 g/día, ajustada al volumen."}]},
+  n2:{t:"48 h después: Cr 2.7 (bajó menos de 25 %) y la PAM subió 6 mmHg. ¿Siguiente paso?",pre:st=>{st.cr=2.7},
+  op:[{t:"La suspendo: ya demostró que no responde a terlipresina",pts:0,sig:"n3",ef:st=>{st.terli=0;st.cr=3.4},
+    fb:"Aún no llega a la dosis máxima tolerada. Se suspende tras 48 h a dosis máxima sin mejoría, no antes."},
+   {t:"Subo terlipresina, p. ej. a 4 mg/día, y reviso en 24 h",pts:2,sig:"n3",ef:st=>{st.terli=4},
+    fb:"ADQI-ICA 2024: si la Cr no baja 25 % en 24 h, aumenta la dosis hasta 12 mg/día. Vigila isquemia, saturación y volumen."},
+   {t:"Agrego MARS para tratar el síndrome hepatorrenal",pts:0,sig:"n3",ef:st=>{},
+    fb:"ADQI-ICA 2024: evidencia insuficiente para soporte hepático extracorpóreo en la LRA de la cirrosis. HELIOS solo vio señal en subgrupos."}]},
+  n3:{t:"Día 6 a 12 mg/día: Cr 3.9, oliguria, SpO₂ 89 % con estertores. Está en lista de trasplante.",pre:st=>{st.cr=3.9;st.spo2=89;st.edema=1;st.terli=12},
+  op:[{t:"Suspendo terlipresina y albúmina; TRRC como puente",pts:2,sig:"fin",ef:st=>{st.terli=0;st.trr=1;st.spo2=94;st.edema=0},
+    fb:"Edema pulmonar es efecto adverso y criterio de suspensión. En el candidato, la TRR optimiza y sirve de puente; el trasplante es el tratamiento definitivo."},
+   {t:"Sigo la terlipresina hasta los 14 días, que es el máximo",pts:0,sig:"fin",ef:st=>{st.spo2=84},
+    fb:"Los 14 días son un tope, no una meta. Sin respuesta a dosis máxima y con edema pulmonar, se suspende. CONFIRM: la insuficiencia respiratoria fue el efecto grave clave."},
+   {t:"Cambio a norepinefrina y continúo la albúmina diaria",pts:0,sig:"fin",ef:st=>{st.terli=0;st.spo2=86},
+    fb:"La norepinefrina es alternativa de inicio, no rescate del que no responde; y la albúmina con edema pulmonar debe suspenderse."}]}},
+ fin:st=>"Cr "+tN(st.cr,1)+" mg/dL, SpO₂ "+st.spo2+" %. "+(st.trr?"En TRRC como puente. ":"")+"Escala cada 24 h si la Cr no baja 25 %; suspende con respuesta, efecto grave, 48 h a dosis máxima sin mejoría, indicación de TRR o 14 días.",
+ ref:"ADQI–ICA, J Hepatol 2024;81:163 · CONFIRM, NEJM 2021;384:818 · HELIOS, Gastroenterology 2012"},
+
+{id:"otr_c5",titulo:"Choque séptico y la tentación de hemoadsorber",
+ intro:'Hombre de 66 años con perforación de colon y 10 h de choque séptico. Norepinefrina 0.6 µg/kg/min y vasopresina, lactato 6, en CVVHDF. Te piden "un filtro que limpie la sangre".',
+ st:{nor:.6,lac:6,fuente:0,disp:"ninguno",abx:"ceftriaxona"},inicio:"n1",
+ monitor:st=>[["Norepinefrina",tN(st.nor,2)+" µg/kg/min",otrNv(st.nor,.2,.5)],["Lactato",tN(st.lac,1)+" mmol/L",otrNv(st.lac,2,4)],["Fuente",st.fuente?"controlada":"pendiente",st.fuente?"ok":"bad"],
+  ["Antibiótico",st.abx,st.fuente?"ok":"warn"],["Adsorbente",st.disp,st.disp==="ninguno"?"ok":"warn"]],
+ nodos:{n1:{t:"¿Qué haces primero?",
+  op:[{t:"Aseguro cirugía, antibiótico amplio y su dosis en TRRC",pts:2,sig:"n2",ef:st=>{st.fuente=1;st.abx="meropenem";st.nor=.5;st.lac=4.5},
+    fb:"Lo que cambia el pronóstico: control de la fuente, antibiótico temprano ajustado a la dosis de TRRC y reanimación. Ningún adsorbente compensa una fuente abierta."},
+   {t:"Coloco CytoSorb en el circuito de TRRC hoy mismo, sin esperar",pts:0,sig:"n2",ef:st=>{st.disp="CytoSorb";st.nor=.6},
+    fb:"Los metaanálisis no muestran menos mortalidad (Becker 2023) y en ECA hubo señal de más (Heymann 2023). Además adsorbe antibióticos."},
+   {t:"Cambio el filtro por oXiris para adsorber endotoxina",pts:1,sig:"n2",ef:st=>{st.disp="oXiris"},
+    fb:"Aceptable si ya está en TRRC, sin circuito extra, pero su beneficio clínico no está probado y no sustituye el control de la fuente."}]},
+  n2:{t:"Operado y con meropenem. A las 12 h: norepinefrina 0.5, EAA 0.72 y MODS 12. ¿Y ahora?",pre:st=>{st.fuente=1;st.abx="meropenem"},
+  op:[{t:"Sin adsorción: solo el manejo estándar optimizado",pts:1,sig:"fin",ef:st=>{st.nor=.4},
+    fb:"Defendible si no hay polimixina ni EAA: TIGRIS es un ECA pequeño y abierto. Pero este paciente es justo el perfil que se benefició."},
+   {t:"CytoSorb cambiado cada 24 h hasta retirar la norepinefrina",pts:0,sig:"fin",ef:st=>{st.disp="CytoSorb";st.nor=.45},
+    fb:"Sin beneficio en mortalidad y con riesgo de bajar el antibiótico. Su perfil es de endotoxemia, no de 'tormenta de citocinas'."},
+   {t:"Polimixina B, 2 sesiones de 2 h, por el perfil de TIGRIS",pts:2,sig:"fin",ef:st=>{st.disp="polimixina B";st.nor=.25;st.lac=2.4},
+    fb:"TIGRIS 2026: con EAA 0.60–0.89 y MODS > 9, alta probabilidad de menos mortalidad a 90 días. Ley anterior: SSC 2021 la desaconsejaba (EUPHRATES neutro)."}]}},
+ fin:st=>"Norepinefrina "+tN(st.nor,2)+", lactato "+tN(st.lac,1)+", adsorbente: "+st.disp+". La adsorción se considera DESPUÉS de fuente y antibiótico, en un perfil definido y con un objetivo medible.",
+ ref:"Becker, Crit Care 2023 · Heymann, Crit Care Med 2023 · EUPHRATES, JAMA 2018 · TIGRIS, Lancet Respir Med 2026 · SSC 2021"},
+
+{id:"otr_c6",titulo:"IC con resistencia a diuréticos",
+ intro:'Mujer de 71 años con ICFEr (FEVI 25 %), +10 kg y Cr 1.6 → 1.9 mg/dL. Furosemida 80 mg IV c/12 h: a las 2 h, sodio urinario 35 mmol/L y 600 mL en 6 h.',
+ st:{peso:92,cr:1.9,una:35,diu:1.2,uf:0,hto:33},inicio:"n1",
+ monitor:st=>[["Peso",tN(st.peso,1)+" kg (meta 82)",st.peso>86?"warn":"ok"],["Creatinina",tN(st.cr,1)+" mg/dL",otrNv(st.cr,2,2.8)],["Na urinario 2 h",st.una+" mmol/L",st.una<50?"bad":"ok"],
+  ["Diuresis",tN(st.diu,1)+" L/día",st.diu<2?"warn":"ok"],["UF",st.uf?st.uf+" mL/h":"no","ok"],["Hto",st.hto+" %",st.hto>37?"warn":"ok"]],
+ nodos:{n1:{t:"La respuesta diurética es insuficiente. ¿Qué sigue?",
+  op:[{t:"Duplico el asa y agrego acetazolamida o tiazida",pts:2,sig:"n2",ef:st=>{st.una=95;st.diu=2.4;st.peso=89.5},
+    fb:"Natriuresis < 50–70 mmol/L a las 2 h es mala respuesta: se duplica el asa y se bloquea en secuencia (ADVOR, CLOROTIC). Es el algoritmo de CARRESS-HF."},
+   {t:"Ultrafiltración periférica fija a 200 mL/h desde hoy",pts:0,sig:"n2",ef:st=>{st.uf=200;st.cr=2.3;st.peso=89},
+    fb:"CARRESS-HF: en síndrome cardiorrenal, la UF a 200 mL/h igualó el peso perdido pero empeoró la creatinina y tuvo más eventos adversos que el escalonamiento."},
+   {t:"Suspendo el diurético porque subió la creatinina",pts:0,sig:"n2",ef:st=>{st.peso=93;st.cr=2.1},
+    fb:"Una subida leve de Cr con descongestión no es daño tubular; suspender el diurético deja la congestión, que daña más al riñón."}]},
+  n2:{t:"Tras 72 h de escalamiento: diuresis 1.2 L/día, sigue +7 kg, Cr 2.1, sin hipotensión.",pre:st=>{st.diu=1.2;st.cr=2.1;st.una=40},
+  op:[{t:"Aquaféresis ajustable de 100–250 mL/h vigilando Hto y Cr",pts:2,sig:"fin",ef:st=>{st.uf=150;st.peso=84.5;st.hto=35;st.cr=2},
+    fb:"Rescate razonable en el refractario (ESC IIb). UF ajustable como en AVOID-HF: si el Hto sube > 10 % relativo, el rellenado no alcanza y bajas la UF."},
+   {t:"Ultrafiltración a 500 mL/h para descongestionar en 24 h",pts:0,sig:"fin",ef:st=>{st.uf=500;st.hto=40;st.cr=2.8},
+    fb:"Supera el rellenado plasmático: hipotensión y LRA. La UF en IC se ajusta a la respuesta y al hematocrito, no al peso que falta."},
+   {t:"Sigo igual y agrego dopamina a dosis renal",pts:0,sig:"fin",ef:st=>{st.peso=88.5},
+    fb:"La dopamina 'renal' no mejoró la descongestión ni la función renal (ROSE-AHF). Toca cambiar de estrategia."}]}},
+ fin:st=>"Peso "+tN(st.peso,1)+" kg, Cr "+tN(st.cr,1)+", Hto "+st.hto+" %. Primero diuréticos escalonados guiados por natriuresis; la UF ajustable es el rescate, no el inicio.",
+ ref:"CARRESS-HF, NEJM 2012 · AVOID-HF, JACC HF 2016 · UNLOAD, JACC 2007 · ADVOR, NEJM 2022 · CLOROTIC, Eur Heart J 2023 · ROSE-AHF, JAMA 2013"},
+
+{id:"otr_c7",titulo:"Fármaco unido a proteínas: ¿MARS?",
+ intro:'Mujer de 29 años, ingesta de 30 g de ácido valproico. GCS 7, intubada. Valproato 1,100 mg/L, amonio 180 µmol/L, pH 7.20, sin choque, función hepática normal.',
+ st:{vpa:1100,nh3:180,gcs:7,tec:"ninguna"},inicio:"n1",
+ monitor:st=>[["Valproato",st.vpa+" mg/L",otrNv(st.vpa,100,900)],["Amonio",st.nh3+" µmol/L",otrNv(st.nh3,60,150)],["GCS",""+st.gcs,st.gcs<9?"bad":"ok"],["Técnica",st.tec,"ok"]],
+ nodos:{n1:{t:"¿Está indicada la depuración extracorpórea?",
+  op:[{t:"Solo L-carnitina y observar la evolución 24 h",pts:1,sig:"n2",ef:st=>{st.nh3=150},
+    fb:"La L-carnitina ayuda con la hiperamonemia, pero no sustituye la depuración cuando hay coma con un nivel > 900 mg/L."},
+   {t:"No: el valproato se une 90 % a proteínas y no dializa",pts:0,sig:"n2",ef:st=>{},
+    fb:"A dosis tóxicas la unión a proteínas se satura y la fracción libre sube mucho: la hemodiálisis sí lo remueve bien."},
+   {t:"Sí: más de 900 mg/L con coma y amonio alto (EXTRIP)",pts:2,sig:"n2",ef:st=>{},
+    fb:"EXTRIP la sugiere con > 900 mg/L, coma con ventilación, hiperamonemia o pH ≤ 7.10, y la recomienda con > 1,300, edema cerebral o choque."}]},
+  n2:{t:"¿Qué técnica eliges?",
+  op:[{t:"MARS, porque es un fármaco unido a la albúmina",pts:0,sig:"fin",ef:st=>{st.tec="MARS";st.vpa=600},
+    fb:"Tentador pero innecesario: con la unión saturada, la HD de alto flujo depura más y es la preferida (EXTRIP 1D). MARS queda para cuando la HD no sirve o hay falla hepática."},
+   {t:"Hemodiálisis intermitente de alto flujo con Qb alto",pts:2,sig:"fin",ef:st=>{st.tec="HDI alto flujo";st.vpa=140;st.nh3=70;st.gcs=11},
+    fb:"La técnica preferida. Repite o prolonga hasta mejoría clínica o nivel de 50–100 mg/L, y vigila el rebote."},
+   {t:"Hemoadsorción con CytoSorb en línea con la TRRC",pts:0,sig:"fin",ef:st=>{st.tec="CytoSorb + TRRC";st.vpa=750},
+    fb:"Sin respaldo para valproato, y la TRRC sola depura menos que la HD intermitente (EXTRIP: alternativa solo si no hay HD)."}]}},
+ fin:st=>"Valproato "+st.vpa+" mg/L con "+st.tec+". 'Unido a proteínas' no significa 'necesita MARS': si la unión se satura, la HD de alto flujo es la mejor herramienta.",
+ ref:"EXTRIP valproato, Clin Toxicol 2015;53:454 · ADQI–ELSO 2026 (hemoadsorción en intoxicaciones: datos escasos)"},
+
+{id:"otr_c8",titulo:"Paciente con LVAD que necesita TRR",
+ intro:'Hombre de 61 años con LVAD de flujo continuo como terapia de destino. LRA por sepsis de la línea motriz: K 6.4, Cr 4.2 mg/dL, +6 kg. INR 2.6 con warfarina.',
+ st:{flujo:4.6,pi:4,k:6.4,suc:0,uf:0,acc:"catéter"},inicio:"n1",
+ monitor:st=>[["Flujo LVAD",tN(st.flujo,1)+" L/min",st.flujo<3.5?"bad":"ok"],["Índice de pulsatilidad",tN(st.pi,1),st.pi<2.5?"bad":"ok"],["K",tN(st.k,1)+" mmol/L",otrNv(st.k,5.5,6)],
+  ["Succión",st.suc?"sí":"no",st.suc?"bad":"ok"],["UF",st.uf?st.uf+" mL/h":"no","ok"],["Acceso",st.acc,"ok"]],
+ nodos:{n1:{t:"¿Cómo mides la presión y qué modalidad eliges?",
+  op:[{t:"HD de 4 h con UF de 3 L, guiada por la presión automática",pts:0,sig:"n2",ef:st=>{st.k=4.5;st.uf=750},
+    fb:"Con flujo continuo el baumanómetro automático no es confiable, y 3 L en 4 h vacían el VI: succión, arritmias y caída del flujo."},
+   {t:"PAM por Doppler o línea arterial, y TRRC con UF lenta",pts:2,sig:"n2",ef:st=>{st.k=5.2;st.uf=100},
+    fb:"Sin pulso, la PAM se mide con Doppler o línea arterial (meta habitual 70–90). La TRRC evita la hipovolemia brusca que provoca succión."},
+   {t:"Diálisis peritoneal aguda para no puncionar con el INR alto",pts:1,sig:"n2",ef:st=>{st.k=5.8;st.uf=60},
+    fb:"La DP se ha usado con LVAD y evita accesos, pero con K 6.4 y +6 kg necesitas un control rápido y predecible."}]},
+  n2:{t:"Suena la alarma del LVAD: flujo 3.1 L/min, pulsatilidad baja y extrasístoles ventriculares.",pre:st=>{st.flujo=3.1;st.pi=1.8;st.suc=1},
+  op:[{t:"Subo las rpm del LVAD para recuperar el flujo",pts:0,sig:"n3",ef:st=>{st.flujo=2.9;st.pi=1.4},
+    fb:"Con el VI vacío, más rpm empeora la succión. Primero precarga; cualquier cambio de rpm lo decide el equipo de falla cardiaca."},
+   {t:"Detengo la UF, doy un bolo pequeño y pido eco del VD",pts:2,sig:"n3",ef:st=>{st.flujo=4.4;st.pi=3.6;st.suc=0;st.uf=50},
+    fb:"Patrón de succión por precarga baja: para la UF, repón con cuidado y busca falla del VD o taponamiento. Reanuda más lento."},
+   {t:"Sigo la UF: la congestión es la prioridad del día",pts:0,sig:"n3",ef:st=>{st.flujo=2.6;st.pi=1.2},
+    fb:"La succión sostenida causa arritmias ventriculares y hemólisis; la UF se ajusta a la tolerancia del dispositivo."}]},
+  n3:{t:"A las 6 semanas no recupera función renal. ¿Qué acceso planeas?",pre:st=>{st.suc=0;st.flujo=Math.max(st.flujo,4.2);st.pi=Math.max(st.pi,3.2)},
+  op:[{t:"FAV o diálisis peritoneal, decidido con el equipo del LVAD",pts:2,sig:"fin",ef:st=>{st.acc="FAV / DP"},
+    fb:"Ambas evitan catéteres en alguien con línea motriz infectada; la FAV funciona con flujo continuo y la DP es opción si el abdomen lo permite."},
+   {t:"Catéter tunelizado yugular permanente, por comodidad",pts:0,sig:"fin",ef:st=>{st.acc="catéter tunelizado"},
+    fb:"Suma riesgo de bacteriemia a un paciente con la línea motriz ya infectada; úsalo solo como puente."},
+   {t:"Esperar: la función renal siempre regresa con el LVAD",pts:0,sig:"fin",ef:st=>{},
+    fb:"Tras 6 semanas en diálisis la recuperación es poco probable; planear el acceso evita meses con catéter."}]}},
+ fin:st=>"Flujo LVAD "+tN(st.flujo,1)+" L/min, acceso: "+st.acc+". En LVAD: PAM por Doppler, UF lenta mirando flujo y pulsatilidad, y nada de catéteres permanentes si hay alternativa.",
+ ref:"ISHLT MCS Guidelines, J Heart Lung Transplant 2023;42:e1 · RENAL, UF neta (Murugan, JAMA Netw Open 2019)"}];
+
+/* ---------- 4. LÁMINAS ---------- */
+// mini circuito en 160×96 (contexto escalado ×2): bolitas que avanzan por un camino
+function otrCamino(x,pts,c,cp,f,vel){x.strokeStyle=c;x.lineWidth=2;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+ const L=trrcLen(pts),sp=7,o=(f*(vel||1.2))%sp;x.fillStyle=cp;for(let d=o;d<L;d+=sp){const p=trrcPt(pts,d);x.fillRect(Math.round(p[0])-1,Math.round(p[1])-1,2,2)}}
+const otrE=(o)=>otrBase(Object.assign({vol:"eu",quf:75,qecmo:4},o));
+const OTR_L1=[
+ {t:"<b>VA</b> drena una vena y regresa a una <b>arteria</b>: sustituye corazón y pulmón. <b>VV</b> drena y regresa a venas: solo oxigena; el corazón del paciente bombea.",
+  dib:(x,f)=>{tTxt(x,"VA vs VV",4,3,TPAL.txt,8);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{tBox(x,X,16,68,62,"#0e1c2c","#2b4a6b");tTxt(x,s,X+20,33,c,8);tTxt(x,"paciente",X+42,60,TPAL.dim,6);
+   tBox(x,X+46,34,16,24,"#2b4a6b");otrCamino(x,[[X+48,56],[X+10,56],[X+10,40]],"#8a2433","#d07080",f);tBox(x,X+5,30,10,10,"#132b40","#9fe8ff");
+   otrCamino(x,[[X+10,30],[X+10,24],[X+54,24],[X+54,34]],c,"#ffd0d0",f);tTxt(x,"→ "+r,X+8,69,c,7)})}},
+ {t:"El circuito: el <b>drenaje</b> tiene presión negativa (succión), la <b>bomba centrífuga</b> la vuelve positiva y el <b>oxigenador</b> agrega O₂ y quita CO₂ con el gas de barrido.",
+  dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"ninguna"}),t))},
+ {t:"<b>Opción 1: catéter aparte.</b> La TRRC funciona como en cualquier paciente, sin interferencia de presiones. Cuesta una punción con heparina sistémica.",
+  dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"indep"}),t))},
+ {t:"<b>Opción 2: integrada post-oxigenador → pre-oxigenador.</b> Lo que venga del filtro (aire, coágulos) cae en el oxigenador. Presiones altas: regulador o límites ajustados.",
+  dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"pox_pre",reg:"si"}),t))},
+ {t:"<b>Evita</b> regresar al lado negativo (antes de la bomba): puede <b>aspirar aire</b> hacia la bomba y al paciente. Solo sin alternativa, con detector de burbujas.",
+  dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"pbo_dren"}),t))},
+ {t:"La <b>heparina del ECMO</b> (anti-Xa 0.3–0.7) protege también la TRRC integrada. Quita líquido despacio: el drenaje se vuelve más negativo si vacías al paciente.",
+  dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"pox_pre",reg:"si",vol:"hipo",quf:150}),t))}];
+
+function otrAlbumina(x,X,Y,carg){x.fillStyle="#f4f4f4";x.beginPath();x.arc(X,Y,2.5,0,7);x.fill();if(carg){x.fillStyle="#f5d33a";x.fillRect(X-1,Y-1,2,2)}}
+const OTR_L2=[
+ {t:"<b>MARS</b>: la sangre pasa por una membrana que la albúmina no cruza. Del otro lado circula <b>albúmina al 20 %</b> (600 mL) que 'jala' las toxinas unidas a proteína.",
+  dib:(x,f)=>{tTxt(x,"MARS · LADO SANGRE",4,3,TPAL.txt,8);tBox(x,20,30,120,30,"#132b40","#2b4a6b");tBox(x,20,44,120,2,"#9fe8ff");
+   for(let i=0;i<6;i++){const p=(f*1.3+i*20)%120;tBox(x,20+p,34,3,3,"#c42a2c");const q=(f*1.3+i*20+10)%120;otrAlbumina(x,140-q,53,(q/120)>.3)}
+   tTxt(x,"sangre →",24,22,TPAL.rojo,7);tTxt(x,"← albúmina 20 %",80,64,TPAL.blanco,7);tTxt(x,"toxinas pasan a la albúmina",22,76,TPAL.amar,7)}},
+ {t:"La albúmina cargada pasa por un <b>dializador</b> (se van amonio y urea al dializante) y luego por <b>carbón activado</b> y <b>resina</b>, que le quitan las toxinas.",
+  dib:(x,f)=>{tTxt(x,"CIRCUITO DE ALBÚMINA",4,3,TPAL.txt,8);const pts=[[20,70],[20,20],[140,20],[140,70],[20,70]];otrCamino(x,pts,"#5f7d99","#f4f4f4",f,1.5);
+   tBox(x,32,14,24,12,"#0e1c2c",TPAL.verde);tTxt(x,"DIAL",36,17,TPAL.verde,7);tBox(x,72,14,24,12,"#0e1c2c",TPAL.gris);tTxt(x,"CARB",75,17,TPAL.gris,7);
+   tBox(x,110,14,24,12,"#0e1c2c",TPAL.naranja);tTxt(x,"RES",115,17,TPAL.naranja,7);tBox(x,60,62,40,14,"#132b40",TPAL.rojo);tTxt(x,"MARSflux",62,66,TPAL.rojo,7);
+   tTxt(x,"albúmina regenerada ↺",40,40,TPAL.blanco,7)}},
+ {t:"<b>Prometheus (FPSA)</b>: la membrana sí deja pasar la albúmina del paciente (corte ≈ 250 kDa), que se limpia directamente en dos columnas antes de una hemodiálisis.",
+  dib:(x,f)=>{tTxt(x,"PROMETHEUS",4,3,TPAL.txt,8);tBox(x,16,26,40,40,"#132b40","#2b4a6b");tTxt(x,"FPSA",26,42,TPAL.txt,7);
+   tBox(x,70,22,18,20,"#0e1c2c",TPAL.gris);tBox(x,70,50,18,20,"#0e1c2c",TPAL.naranja);tBox(x,110,30,30,30,"#132b40",TPAL.azul);tTxt(x,"HD",118,42,TPAL.azul,7);
+   otrCamino(x,[[56,40],[64,40],[64,32],[70,32]],"#c9d6e3","#f4f4f4",f);otrCamino(x,[[88,32],[96,32],[96,60],[88,60]],"#c9d6e3","#f4f4f4",f);tTxt(x,"plasma con albúmina",18,72,TPAL.blanco,7)}},
+ {t:"<b>Evidencia</b>: bajan bilirrubina y amonio y mejora la encefalopatía, pero RELIEF, FULMAR y HELIOS <b>no</b> mostraron más supervivencia. Hoy el recambio plasmático tiene mejor respaldo.",
+  dib:(x,f)=>trrcLista(x,f,"QUÉ DICEN LOS ENSAYOS",["RELIEF (MARS, ACLF): neutro","FULMAR (MARS, FHA): neutro","HELIOS (Prometheus): neutro","Larsen (recambio, FHA): benéfico","APACHE (recambio, ACLF): resumen +"],TPAL.amar)}];
+
+const OTR_L3=[
+ {t:"<b>Adsorción</b>: la sangre atraviesa una columna con superficie enorme que 'pega' moléculas. Quita lo que se adhiere, no lo que filtra la membrana.",
+  dib:(x,f)=>{tTxt(x,"COLUMNA DE ADSORCIÓN",4,3,TPAL.txt,8);tBox(x,60,14,40,70,"#132b40","#2b4a6b");
+   for(let i=0;i<24;i++){x.fillStyle="#6f8aa3";x.beginPath();x.arc(66+(i%5)*7,20+Math.floor(i/5)*12,3,0,7);x.fill()}
+   for(let i=0;i<8;i++){const y=(f*1.5+i*10)%80,cap=y>30&&i%2===0;tBox(x,cap?66+(i%5)*7:64+i*4,cap?20+Math.floor(i/2)*12:14+y,3,3,cap?"#f08a24":"#f5d33a")}
+   tTxt(x,"entra",20,16,TPAL.rojo,7);tTxt(x,"sale limpia",108,76,TPAL.azul,7)}},
+ {t:"Cada columna atrapa algo distinto: <b>CytoSorb</b> moléculas medianas (citocinas, mioglobina, fármacos); <b>polimixina B</b> endotoxina; <b>Seraph</b> patógenos; <b>oXiris</b> es un filtro de TRRC que además adsorbe.",
+  dib:(x,f)=>{tTxt(x,"¿QUÉ ATRAPA?",4,3,TPAL.txt,8);[["CytoSorb","5–60 kDa",TPAL.naranja],["Polimixina B","endotoxina",TPAL.verde],["Seraph 100","bacterias/virus",TPAL.morado],["oXiris","endotoxina + TRRC",TPAL.azul]].forEach((r,i)=>{
+   const on=Math.floor(f/14)%4===i;tBox(x,8,16+i*18,144,14,on?"#17283a":"#0e1c2c",r[2]);tTxt(x,r[0],12,19+i*18,r[2],8);tTxt(x,r[1],80,20+i*18,TPAL.dim,7)})}},
+ {t:"La columna <b>se satura</b> en horas y también atrapa <b>antibióticos</b>. Sin plan de cambio ni ajuste de dosis, puedes quitar más fármaco que citocina.",
+  dib:(x,f)=>{tTxt(x,"SATURACIÓN",4,3,TPAL.txt,8);const s=Math.min(1,(f%120)/90);tBox(x,20,30,120,14,"#0e1c2c","#2b4a6b");tBox(x,20,30,Math.round(120*s),14,s>.8?TPAL.bad:TPAL.naranja);
+   tTxt(x,Math.round(s*100)+" % saturada",54,33,TPAL.txt,7);tTxt(x,"antibiótico también se adsorbe",14,56,TPAL.warn,7);tTxt(x,"cambio CytoSorb c/12–24 h",24,68,TPAL.dim,7)}},
+ {t:"<b>Cuándo sí</b>: polimixina B en choque séptico con EAA 0.60–0.89 y MODS alto (TIGRIS); retiro de ticagrelor en cirugía urgente. <b>Cuándo no</b>: sepsis 'de rutina' o fuente sin controlar.",
+  dib:(x,f)=>trrcLista(x,f,"DECISIÓN",["fuente y antibiótico primero","perfil definido (EAA, fármaco)","objetivo medible","plan de cambio y dosis","suspende si no cambia"],TPAL.ok)}];
+
+const OTR_L4=[
+ {t:"<b>Aquaféresis</b>: ultrafiltración aislada de bajo flujo (Qb 10–40 mL/min) por venas periféricas. Quita agua y sodio isotónico, sin dializante ni reposición.",
+  dib:(x,f)=>{tTxt(x,"AQUAFÉRESIS",4,3,TPAL.txt,8);tBox(x,120,26,30,50,"#132b40","#2b4a6b");tTxt(x,"brazo",124,30,TPAL.txt,7);
+   otrCamino(x,[[124,50],[80,50],[80,36]],TPAL.rojo,"#ffb3b3",f,.7);tBox(x,74,22,12,14,"#132b40",TPAL.rojo);otrCamino(x,[[80,22],[80,14],[100,14],[100,62],[124,62]],TPAL.azul,"#bcd8f0",f,.7);
+   otrCamino(x,[[74,29],[50,29],[50,48]],TPAL.amar,"#fff4a8",f,.4);tBox(x,42,48,16,22,"#0e1c2c",TPAL.amar);tTxt(x,"UF",45,58,TPAL.amar,7)}},
+ {t:"El agua sale del <b>plasma</b>; el intersticio la repone (<b>rellenado</b>). Si quitas más rápido de lo que se rellena, sube el hematocrito y cae la presión.",
+  dib:(x,f)=>{tTxt(x,"RELLENADO PLASMÁTICO",4,3,TPAL.txt,8);tBox(x,10,24,60,46,"#0e2a3a","#2b4a6b");tTxt(x,"intersticio",14,27,"#9fe8ff",7);
+   tBox(x,90,24,60,46,"#2a0e14","#5a1a22");tTxt(x,"plasma",96,27,"#ffb3b3",7);for(let i=0;i<3;i++){const p=(f*1.2+i*15)%30;tBox(x,70+p*.6,40+i*8,3,2,"#9fe8ff")}
+   const h=33+Math.min(8,Math.floor(f/12));tTxt(x,"Hto "+h+" %",104,58,h>37?TPAL.bad:TPAL.txt,8)}},
+ {t:"<b>Ensayos</b>: UNLOAD (más peso perdido, menos reingresos), CARRESS-HF (en cardiorrenal, peor creatinina y más eventos), AVOID-HF (UF ajustable, detenido antes, sin diferencia clara).",
+  dib:(x,f)=>trrcLista(x,f,"ENSAYOS",["UNLOAD 2007: favorable","CARRESS-HF 2012: desfavorable","AVOID-HF 2016: incierto","ESC: UF IIb en refractario"],TPAL.amar)},
+ {t:"Usa la UF como <b>rescate</b> tras diuréticos escalonados guiados por natriuresis. Ajusta la velocidad a presión, hematocrito y creatinina; no a los kilos que faltan.",
+  dib:(x,f)=>{tTxt(x,"UF AJUSTABLE",4,3,TPAL.txt,8);const pts=[];for(let i=0;i<=28;i++){const v=150+60*Math.sin(i/4)-(i>18?50:0);pts.push([10+i*5,80-v/5])}
+   x.strokeStyle=TPAL.amar;x.lineWidth=1.5;x.beginPath();pts.slice(0,Math.min(pts.length,1+Math.floor(f/3)%pts.length)).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+   tTxt(x,"mL/h según tolerancia",40,80,TPAL.dim,7)}}];
+
+/* fichas de guardia (láminas de lista) */
+const OTR_F1=[
+ {t:"<b>Falla hepática aguda</b>: amonio > 150 µmol/L sostenido o edema cerebral → TRRC temprana (no intermitente), dosis alta y Na 145–150. Refiere temprano a trasplante.",
+  dib:(x,f)=>trrcLista(x,f,"FHA: RIÑÓN Y CEREBRO",["King's College al ingreso y c/12 h","TRRC si amonio > 150","Na 145–150 (salina hipertónica)","nada de HD intermitente con edema","normotermia, cabecera 30°"],TPAL.ok)},
+ {t:"<b>Recambio plasmático de alto volumen</b> (15 % del peso ideal/día × 3) es el único soporte con beneficio en supervivencia en FHA. En ACLF, APACHE (2026) sugiere beneficio; falta el artículo completo.",
+  dib:(x,f)=>trrcLista(x,f,"PUENTE AL TRASPLANTE",["recambio de alto volumen (Larsen)","MARS/Prometheus: sin beneficio","TRRC para amonio y líquidos","calcio iónico cada hora"],TPAL.amar)},
+ {t:"<b>SHR-AKI (ADQI-ICA 2024)</b>: cirrosis con ascitis, LRA KDIGO o diuresis ≤ 0.5 mL/kg/h por 6 h, sin mejoría 24 h tras volumen (si estaba indicado) y sin otra causa evidente.",
+  dib:(x,f)=>trrcLista(x,f,"SHR-AKI 2024",["cirrosis con ascitis","LRA por Cr o diuresis","sin mejoría 24 h tras volumen","sin otra causa clara","ya no se exigen 48 h de albúmina"],TPAL.azul)},
+ {t:"<b>Tratamiento</b>: terlipresina 2–12 mg/día en infusión (o 1–2 mg c/6 h) + albúmina 20–40 g/día. Sube cada 24 h si la Cr no baja 25 %. Suspende con edema pulmonar o isquemia.",
+  dib:(x,f)=>trrcLista(x,f,"TERLIPRESINA",["infusión: menos efectos adversos","↑ dosis si Cr no baja 25 %/24 h","SpO₂ y volumen cada turno","alto: 48 h a dosis máx. sin efecto","máximo 14 días"],TPAL.morado)},
+ {t:"<b>TRR en cirrosis</b>: individualiza; en el candidato a trasplante es puente. En quien no es candidato, habla de metas: la supervivencia sin trasplante es muy baja.",
+  dib:(x,f)=>trrcLista(x,f,"¿TRR EN CIRROSIS?",["candidato: puente al trasplante","no candidato: metas de cuidado","TRRC si inestable o con EH","citrato posible con vigilancia","MELD alto: mal pronóstico"],TPAL.warn)}];
+const OTR_F2=[
+ {t:"<b>SCUF</b>: solo ultrafiltración por TRRC, sin depuración. Útil en sobrecarga con electrolitos aceptables. En IC, primero diuréticos escalonados guiados por natriuresis.",
+  dib:(x,f)=>trrcLista(x,f,"SCUF Y CARDIORRENAL",["Na urinario a las 2 h < 50–70 = mala respuesta","duplica asa + bloqueo secuencial","UF ajustable si refractario","Hto y Cr para ajustar la UF"],TPAL.ok)},
+ {t:"<b>LVAD</b>: PAM por Doppler (meta 70–90), UF lenta mirando flujo y pulsatilidad (succión = falta de precarga). Ya anticoagulado con warfarina; evita catéteres permanentes.",
+  dib:(x,f)=>trrcLista(x,f,"TRR CON LVAD",["PAM por Doppler o línea arterial","TRRC si inestable","succión: para la UF y repón","FAV o DP para crónico","decide con el equipo de falla"],TPAL.azul)},
+ {t:"<b>ECCO₂R</b> acoplado a TRRC: un pulmón de membrana en el circuito de bajo flujo quita parte del CO₂. REST (2021): sin beneficio en mortalidad y más sangrado.",
+  dib:(x,f)=>trrcLista(x,f,"ECCO₂R + TRRC",["bajo flujo: quita CO₂, no oxigena","REST 2021: neutro, más sangrado","solo en protocolo o ensayo","misma anticoagulación del circuito"],TPAL.morado)},
+ {t:"<b>Temperatura</b>: la TRRC enfría (pierde calor y oculta la fiebre). Puede ayudar a recalentar en hipotermia si no hay ECMO VA, que es lo indicado en paro hipotérmico.",
+  dib:(x,f)=>trrcLista(x,f,"TEMPERATURA",["calentador siempre encendido","la TRRC oculta la fiebre","hipotermia con paro: ECMO VA","TRRC/HD: alternativa para recalentar"],TPAL.warn)},
+ {t:"<b>Aféresis especiales</b> (ASFA 2023): LDL-aféresis en hipercolesterolemia familiar homocigota; leucocitaféresis en hiperleucocitosis (evidencia baja); fotoféresis en EICH, linfoma cutáneo y rechazo. Pediatría: centros especializados.",
+  dib:(x,f)=>trrcLista(x,f,"AFÉRESIS ESPECIALES",["LDL-aféresis: HF homocigota","leucocitaféresis: no retrasa quimio","fotoféresis: EICH, LCCT, rechazo","inmunoadsorción: ABOi, rechazo","pediatría: centro especializado"],TPAL.amar)}];
+
+/* ---------- registro ---------- */
+taller({id:"otras",icon:"🫁",titulo:"Otras terapias extracorpóreas",
+ desc:"ECMO + TRRC, hígado (MARS, recambio, SHR), hemoadsorción, aquaféresis y LVAD.",grupo:"2 · Terapias extracorpóreas",orden:80,
+ abrir:back=>tMenu("🫁 OTRAS TERAPIAS",
+  'Para la guardia en terapia intensiva y para estudiar terapias menos usadas. La evidencia de muchas es <b>limitada</b>: aquí verás qué sirve, qué no y por qué. Pantallas estilo monitor, sin marcas.',
+  [{icon:"🖥️",t:"Simulador ECMO + TRRC",d:"Dónde conectar la TRRC y qué presiones verá la máquina.",fn:b=>tCalc(OTR_SIM,b)},
+   {icon:"🧮",t:"Calculadoras",d:"Dosis en ECMO, heparina/anti-Xa, MARS, recambio de alto volumen, aquaféresis, MELD y King's College.",fn:b=>tMenu("🧮 Calculadoras","",
+    [{icon:"📐",t:"Dosis de TRRC en ECMO",fn:c=>tCalc(OTR_DOSIS,c)},
+     {icon:"💉",t:"Heparina y anti-Xa en ECMO",fn:c=>tCalc(OTR_HEP,c)},
+     {icon:"🟡",t:"MARS: albúmina y tiempos",fn:c=>tCalc(OTR_MARS,c)},
+     {icon:"🔁",t:"Recambio de alto volumen (FHA)",fn:c=>tCalc(OTR_HVP,c)},
+     {icon:"💧",t:"Aquaféresis: balance y rellenado",fn:c=>tCalc(OTR_AQUA,c)},
+     {icon:"📊",t:"MELD, MELD-Na y MELD 3.0",fn:c=>tCalc(OTR_MELD,c)},
+     {icon:"👑",t:"Criterios del King's College",fn:c=>tCalc(OTR_KCC,c)},
+     {icon:"🧲",t:"¿Hemoadsorción? Guía rápida",fn:c=>tCalc(OTR_ADS,c)}],b)},
+   {icon:"🩺",t:"Casos",d:"8 casos: ECMO, alarmas, hígado, sepsis, IC, intoxicación y LVAD.",fn:b=>tCasos("Casos: otras terapias",OTR_CASOS,b)},
+   {icon:"📖",t:"Láminas",d:"Circuito de ECMO, MARS, adsorción y aquaféresis.",fn:b=>tMenu("📖 Láminas","",
+    [{icon:"🫁",t:"ECMO y dónde conectar la TRRC",fn:c=>tLamina("ECMO + TRRC",OTR_L1,c)},
+     {icon:"🟡",t:"MARS: diálisis con albúmina",fn:c=>tLamina("MARS y Prometheus",OTR_L2,c)},
+     {icon:"🧲",t:"Adsorción en columnas",fn:c=>tLamina("Adsorción",OTR_L3,c)},
+     {icon:"💧",t:"Aquaféresis",fn:c=>tLamina("Aquaféresis",OTR_L4,c)}],b)},
+   {icon:"📋",t:"Fichas de guardia",d:"Hígado y riñón; SCUF, LVAD, ECCO₂R, temperatura y aféresis especiales.",fn:b=>tMenu("📋 Fichas de guardia","",
+    [{icon:"🍂",t:"Hígado: FHA, SHR-AKI y puente",fn:c=>tLamina("Hígado y riñón",OTR_F1,c)},
+     {icon:"🫀",t:"SCUF, LVAD, ECCO₂R y más",fn:c=>tLamina("Otras situaciones",OTR_F2,c)}],b)}],back)});
 
 /* ================= DOMINIO: qué temas sé, qué tan calibrado estoy y cuáles pesan más ================= */
 const shortT=n=>n.replace(/^(Enfermedad(es)?|Alteraciones del?|Bases) /,"").replace(/^(equilibrio|riñón|renal) /,"").split(" ").slice(0,3).join(" ");
