@@ -109,7 +109,7 @@ function dibTrp(x,t,f,X0,W){X0=X0||72;W=W||88;celula(x,X0,W,t.n,t.col);const cx=
 TB.dibTrp=dibTrp;
 
 /* ---------- 1. Mapa interactivo de la nefrona ---------- */
-function mapaNef(back,seg0,tr0){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="🧬 MAPA DE LA NEFRONA";OVER=drawTitle;
+function mapaNef(back,seg0,tr0){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent="🧬 MAPA DE LA NEFRONA";OVER=drawTitle;
  let seg=seg0||"tcp",ti=tr0||0,f=0;
  const show=()=>{const S=SEGS.find(s=>s.id===seg),L=TRS[seg],t=L[Math.min(ti,L.length-1)];
   pn.innerHTML='<div class="who" data-mj>🧬 Mapa de la nefrona</div><canvas class="tscr" width="320" height="192"></canvas>'+

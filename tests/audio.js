@@ -3,7 +3,7 @@ const path=require('path');const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:400,height:800}});const errs=[];p.on('pageerror',e=>errs.push(e.message));let bad=0;const fail=m=>{console.log('AUDIO: '+m);bad++};
  await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
  await p.goto('file://'+path.join(__dirname,'..','dist','index.html'));await p.waitForTimeout(300);
- const mus=()=>p.evaluate(()=>MUS.name);
+ const mus=()=>p.evaluate(()=>MUS.name);const AUD_TALL=await p.evaluate(()=>AUD.tall);if(!(AUD_TALL<=.3))fail('AUD.tall > 0.3');
  if(await mus()!=='title')fail('sin música de título');
  await p.click('#bA');await p.waitForTimeout(200);if(!(await p.evaluate(()=>!!AC)))fail('no se creó el audio');
  const s0=await p.textContent('#bSnd');await p.click('#bSnd');const s1=await p.textContent('#bSnd');await p.click('#bSnd');const s2=await p.textContent('#bSnd');await p.click('#bSnd');const s3=await p.textContent('#bSnd');
@@ -28,8 +28,23 @@ const path=require('path');const {chromium}=require('playwright');
  await p.evaluate(()=>partida(title));if(!(await p.$('#pvr'))||!(await p.$('#pvo')))fail('sin ajustes de voz en PARTIDA');
  {const n=await p.evaluate(()=>{if(!document.querySelector('#palp'))return -1;$("#palp").click();return almPrueba()});const tx=await p.evaluate(()=>pn.innerText);if(!(n>10))fail('PROBAR ALARMA no programa las fases: '+n);if(!/iPhone/.test(tx))fail('falta la advertencia de iPhone en SEGUNDO PLANO');if(await p.evaluate(()=>!VOZ)&&!/no tiene voz en español/.test(tx))fail('PARTIDA no avisa que falta la voz en español')}
  await p.click('#pvr');if(!(await p.evaluate(()=>Math.abs(vozCfg().r-1.1)<.01)))fail('la velocidad de voz no se guarda: '+await p.evaluate(()=>vozCfg().r));
+ /* r7: volumen de la voz (3 niveles) con PROBAR */
+ {if(!(await p.$('#pvv'))||!(await p.$('#pvp')))fail('sin volumen de voz o PROBAR en PARTIDA');else{const v=[];for(let i=0;i<3;i++){await p.click('#pvv');v.push(await p.evaluate(()=>vozCfg().v))}if(JSON.stringify(v)!=='[0.7,0.45,1]')fail('volumen de voz no rota en 3 niveles: '+v)}}
  /* duck y botón de sonido no chocan: con pregunta en pantalla la música queda baja aunque se toque 🔊 */
  const dk=await p.evaluate(()=>{SND=2;duck(1);sndApply();const a=musLevel();duck(0);return [a,musLevel()]});if(!(dk[0]<dk[1]*.5))fail('sndApply ignora el duck '+dk);
+ /* r7: dentro de cualquier taller la música queda a 0.3 (sin sumarse con el duck de pregunta) y vuelve a su nivel al salir */
+ {const r=await p.evaluate(()=>{SND=2;duck(0);title();const n0=musLevel();talleres(title);const hub=musLevel(),mn=MUS.name;tCalc({titulo:'P',campos:[{k:'a',lab:'a',v:1}],calc:v=>[]},title);const calc=musLevel();duck(1);const dq=musLevel();duck(0);title();return{n0,hub,mn,calc,dq,fuera:musLevel()}});
+  const k=r.n0*AUD_TALL;if(!(Math.abs(r.hub-k)<1e-6&&Math.abs(r.calc-k)<1e-6&&Math.abs(r.dq-k)<1e-6&&r.fuera===r.n0&&r.n0>0))fail('música en talleres no queda en 0.3 o no vuelve: '+JSON.stringify(r))}
+ /* r7: silencio en un toque: mantener 🔊 ≥500 ms lleva a 🔇; el toque corto sigue rotando */
+ {await p.evaluate(()=>{SND=2;sndApply()});const bx=await p.$eval('#bSnd',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});
+  await p.mouse.move(bx.x,bx.y);await p.mouse.down();await p.waitForTimeout(650);await p.mouse.up();await p.waitForTimeout(50);const largo=await p.textContent('#bSnd'),gl=await p.evaluate(()=>localStorage.getItem('rm_snd'));
+  await p.evaluate(()=>{SND=2;sndApply()});await p.mouse.down();await p.waitForTimeout(150);await p.mouse.up();await p.waitForTimeout(50);const corto=await p.textContent('#bSnd');
+  if(largo!=='🔇'||gl!=='0'||corto!=='🔉')fail('pulsación larga en 🔊: '+JSON.stringify({largo,gl,corto}));await p.evaluate(()=>{SND=2;localStorage.setItem('rm_snd','2');sndApply()})}
+ /* r7: programador de música: ~1 s adelante; tras un bloqueo no salta notas y sigue en la rejilla de pasos */
+ {const r=await p.evaluate(async()=>{try{await AC.resume()}catch(e){}SND=2;RESP=0;HIDE=0;MUS.key='';music('walk');await new Promise(r=>setTimeout(r,300));const ade=MUS.next-AC.currentTime;
+   const sp=60/MUS.bpm/4,s0=MUS.step,n0=MUS.next-3.37;MUS.next=n0;const pl=playN;let primero=null;playN=(c,n,d,w,o)=>{if(primero==null)primero=w;return pl(c,n,d,w,o)};musTick();playN=pl;
+   const pasos=(MUS.next-n0)/sp;return{ade:+ade.toFixed(2),s0,step:MUS.step,primero:primero-AC.currentTime,rej:Math.abs(pasos-Math.round(pasos))}});
+  if(!(r.ade>=.8&&r.primero>=0&&r.rej<1e-6&&r.step>r.s0))fail('programador de música: '+JSON.stringify(r))}
  /* pestaña oculta con alarma en segundo plano: no se suspende el audio */
  const vis=await p.evaluate(async()=>{localStorage.setItem('rm_almodo','fondo');Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,150));const st=AC.state,ml=musLevel();delete document.hidden;Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));localStorage.removeItem('rm_almodo');return{st,ml}});
  if(vis.st==='suspended'||vis.ml!==0)fail('con la pestaña oculta y modo narcolepsia el audio se suspendió o la música siguió: '+JSON.stringify(vis));
@@ -100,7 +115,7 @@ const path=require('path');const {chromium}=require('playwright');
  for(const k of Object.keys(M.mus).filter(k=>/^walk\d*$/.test(k)))T(Math.abs(M.mus[k].rms+20.5)<=1.5,'caminata fuera de −20.5 ±1.5 dBFS: '+k+' '+M.mus[k].rms);
  /* r5: pistas que eran graves, con ≥65 % de energía sobre 300 Hz */
  for(const k of ['puzzle','walk6','walk9'])T(M.mus[k].hi>=.65,'pista grave para la bocina: '+k+' hi '+M.mus[k].hi);
- T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3&&M.alarma.f3<M.alarma.f4,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3,M.alarma.f4]);T(!M.alarma.clics,'clics en la alarma');
+ T(M.alarma.pico>=-8,'alarma floja: pico '+M.alarma.pico+' dBFS');T(M.alarma.hi>=.5,'alarma sin agudos: '+M.alarma.hi);T(M.alarma.f1<M.alarma.f2&&M.alarma.f2<M.alarma.f3&&M.alarma.f3<M.alarma.f4,'la alarma no escala: '+[M.alarma.f1,M.alarma.f2,M.alarma.f3,M.alarma.f4]);T(!M.alarma.clics,'clics en la alarma');T(M.alarma.f2-M.alarma.f1>=3,'fase 2 de la alarma no queda +3 dB RMS sobre la fase 1: '+M.alarma.f1+' → '+M.alarma.f2);
  /* peso en teléfono: combates con >35 % de energía sobre 300 Hz; jefe 2–3 dB por encima de la caminata tras un pasaaltos de 300 Hz */
  const hb=k=>M.mus[k].rms+10*Math.log10(Math.max(M.mus[k].hi,1e-6));
  for(const k of ['wild','trainer','boss','boss3'])T(M.mus[k].hi>.35,'combate sin presencia en teléfono: '+k+' hi '+M.mus[k].hi);
@@ -116,6 +131,8 @@ const path=require('path');const {chromium}=require('playwright');
  T(M.timbre.env>=5&&M.timbre.leads>=3&&M.timbre.pan&&M.timbre.iv&&M.timbre.vv,'timbre/armonía sin variedad: '+JSON.stringify(M.timbre));
  /* bocina: en las pistas que se repiten, menos del 60 % de la energía bajo 500 Hz */
  for(const [k,v] of Object.entries(M.mus))if(!v.once)T(v.lo<.6,'demasiado grave para la bocina: '+k+' '+v.lo);
+ /* r7: las dos pistas más graves, ≤45 % bajo 500 Hz; pasos y choques con presencia en la bocina (>500 Hz) */
+ for(const k of ['walk5','map'])T(M.mus[k].lo<=.45,'pista grave (r7): '+k+' '+M.mus[k].lo);for(const k of ['step','bump'])T(M.fx[k].h500>=.5,'sfx.'+k+' sin agudos para la bocina: '+M.fx[k].h500);
  T(JSON.stringify(M.pad.son)==='[false,true,false,false]'&&M.pad.redobles&&M.pad.largo===256,'pad o redobles por región mal: '+JSON.stringify(M.pad));
  T(M.mezcla.pico<=-0.5,'caminata+alarma satura: '+M.mezcla.pico+' dBFS');M.mezcla.ventaja.forEach((v,i)=>T(v>=6,'la alarma (fase '+(i+1)+') no queda +6 dB sobre la música: '+v));
  T(M.alarmaManda.mus===0&&Math.abs(M.alarmaManda.fx-M.alarmaManda.fx0*.25)<.01,'con la alarma la música no se apaga o los efectos no bajan: '+JSON.stringify(M.alarmaManda));
@@ -164,4 +181,10 @@ const path=require('path');const {chromium}=require('playwright');
  if(errs.length)fail(errs.join(' | '));/* seguro de la voz: si speechSynthesis nunca dispara onend, la alarma recupera su volumen sola */
  {const g=await p.evaluate(async()=>{try{if(AC.state!=='running')await AC.resume()}catch(e){}alarmStart();await new Promise(r=>setTimeout(r,300));if(!ALM.dk)return null;almDuck(1);await new Promise(r=>setTimeout(r,800));const lo=ALM.dk.gain.value;await new Promise(r=>setTimeout(r,3200));const hi=ALM.dk.gain.value;try{alarmStop()}catch(e){}return[lo,hi]});
   if(!g)fail('sin nodo de baja de la alarma');else if(!(g[0]<.6&&g[1]>.9))fail('la alarma no recupera el volumen sin onend: '+g.map(x=>x.toFixed(2)))}
+ /* r7: app aparte de talleres: preferencia propia rm_snd_t, empieza en 🔉 y no toca rm_snd del juego */
+ {require('child_process').execSync('python3 build.py --talleres',{cwd:path.join(__dirname,'..'),stdio:'ignore'});const q=await b.newPage({viewport:{width:400,height:800}});await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  await q.goto('file://'+path.join(__dirname,'..','dist','talleres.html'));await q.evaluate(()=>{localStorage.clear();localStorage.setItem('rm_snd','2')});await q.reload();await q.waitForTimeout(300);const s0=await q.textContent('#bSnd'),ml=await q.evaluate(()=>{unlockAudio();return musLevel()});
+  await q.click('#bSnd');const s1=await q.textContent('#bSnd'),k=await q.evaluate(()=>[localStorage.getItem('rm_snd_t'),localStorage.getItem('rm_snd')]);
+  await q.reload();await q.waitForTimeout(300);const s2=await q.textContent('#bSnd');
+  if(s0!=='🔉'||ml!==0||s1!=='🔇'||k[0]!=='0'||k[1]!=='2'||s2!=='🔇')fail('sonido de la app de talleres: '+JSON.stringify({s0,ml,s1,k,s2}));await q.close()}
  console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();

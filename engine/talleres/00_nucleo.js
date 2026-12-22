@@ -9,8 +9,9 @@ const TPAL={ink:"#1c1f2b",bg:"#0d1526",scr:"#06121f",txt:"#d8f3ff",dim:"#6f8aa3"
 const tN=(x,d=1)=>(x==null||!isFinite(x))?"—":(+x).toLocaleString("es-MX",{maximumFractionDigits:d,minimumFractionDigits:0});
 const tCl=(x,a,b)=>Math.max(a,Math.min(b,x));
 
-/* Hub */
-function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();KEYNAV=null;music("puzzle",{bpm:100});$("#ttl").textContent="🧪 TALLERES";OVER=drawTitle;
+/* Hub. Dentro de cualquier taller la música queda baja (tallSet) y vuelve a su nivel al salir;
+   en calculadoras, simuladores, tablas y láminas ("herr") la alarma es DISCRETA y no escala; en los casos, normal. */
+function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;music("puzzle",{bpm:100});$("#ttl").textContent="🧪 TALLERES";OVER=drawTitle;
  const me=()=>talleres(back),S=tS(),grupos=[];TALLERES.forEach(t=>{const g=t.grupo||"Otros";if(!grupos.includes(g))grupos.push(g)});
  pn.innerHTML='<div class="who" data-mj>🧪 TALLERES CLÍNICOS</div><div class="box small">Calculadoras para la guardia, casos donde tus decisiones cambian al paciente y explicaciones visuales. Para estudiar el Consejo, empieza por ácido-base y agua/sodio.</div>'+
   (TALLERES.length?grupos.map(g=>'<div class="small" style="margin:8px 0 2px"><b>'+esc(g)+'</b></div>'+TALLERES.filter(t=>(t.grupo||"Otros")===g).map(t=>'<button class="opt" data-t="'+t.id+'"><b>'+t.icon+' '+esc(t.titulo)+'</b> '+esc(t.desc||"")+(S.uso[t.id]?'<span class="small"> · abierto '+S.uso[t.id]+'×</span>':'')+'</button>').join("")).join(""):'<div class="box small">En preparación.</div>')+
@@ -18,14 +19,14 @@ function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();KEYN
  pn.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{unlockAudio();const t=TALLERES.find(x=>x.id===b.dataset.t);S.uso[t.id]=(S.uso[t.id]||0)+1;save();t.abrir(me)});$("#tlb").onclick=back;KEYA=back}
 
 /* Menú de un taller: secciones [{icon,t,d,fn(back)}] */
-function tMenu(tit,intro,secs,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=tit;OVER=drawTitle;const me=()=>tMenu(tit,intro,secs,back);
+function tMenu(tit,intro,secs,back){held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;$("#ttl").textContent=tit;OVER=drawTitle;const me=()=>tMenu(tit,intro,secs,back);
  pn.innerHTML='<div class="who" data-mj>'+esc(tit)+'</div>'+(intro?'<div class="box small">'+intro+'</div>':'')+secs.map((s,i)=>'<button class="opt" data-s="'+i+'"><b>'+s.icon+' '+esc(s.t)+'</b> '+esc(s.d||"")+'</button>').join("")+'<div class="row"><button class="btn alt" id="tmb">ATRÁS</button></div>';
  pn.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{clearAll();secs[+b.dataset.s].fn(me)});$("#tmb").onclick=back;KEYA=back}
 
 /* Calculadora genérica.
    def={titulo, intro, campos:[{k,lab,u,v,step,min,max,opts:[[valor,texto]]}], calc(v)->[{lab,val,u,d,nivel:"ok"|"warn"|"bad",nota}],
         formula:"texto", ref:"texto", pantalla:(cv,v,res)=>dibujo opcional (canvas 160×96 escalado)} */
-function tCalc(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;
+function tCalc(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;
  const V={};def.campos.forEach(c=>V[c.k]=c.v);const S=tS();const mem=(S.calc||{})[def.id||def.titulo];if(mem)Object.assign(V,mem);
  pn.innerHTML='<div class="who" data-mj>🧮 '+esc(def.titulo)+'</div>'+(def.intro?'<div class="box small">'+def.intro+'</div>':'')+
   (def.pantalla?'<canvas class="tscr" width="320" height="192"></canvas>':'')+
@@ -53,7 +54,7 @@ function tCalc(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl"
    pts y sig pueden ser (st)=>valor (se evalúan antes de ef); pre:(st)=>{} corre al entrar al nodo; canvas:(ctx,st) a nivel de caso sirve de pantalla para
    todos los nodos y se redibuja tras cada decisión. Con anima:true (en el caso o en el nodo) el lienzo se redibuja cada 120 ms
    y la función recibe un tercer argumento t (ms) para animar: canvas:(ctx,st,t). */
-function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="🩺 "+caso.titulo;OVER=drawTitle;
+function tCaso(caso,back){held=null;MODE="dialog";clearAll();tallSet("caso");KEYNAV=null;$("#ttl").textContent="🩺 "+caso.titulo;OVER=drawTitle;
  const st=JSON.parse(JSON.stringify((typeof caso.st==="function"?caso.st():caso.st)||{}));let pts=0,max=0,paso=0;const log=[];
  const vis=(m)=>{if(!m)return"";const r=typeof m==="function"?m(st):m;if(!Array.isArray(r))return"";return'<div class="tmon">'+r.map(z=>'<div class="'+(z[2]||"")+'"><span>'+esc(z[0])+'</span><b>'+esc(z[1])+'</b></div>').join("")+'</div>'};
  const show=(id)=>{if(id==="fin"||!caso.nodos[id]){const S=tS(),C=S.casos[caso.id]=S.casos[caso.id]||{n:0,mejor:0};C.n++;const pc=max?Math.round(100*pts/max):100;C.mejor=Math.max(C.mejor,pc);save();
@@ -75,12 +76,12 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
  show(caso.inicio||Object.keys(caso.nodos)[0])}
 
 /* Lista de casos de un taller */
-function tCasos(tit,casos,back){held=null;MODE="dialog";clearAll();KEYNAV=null;const S=tS(),me=()=>tCasos(tit,casos,back);
+function tCasos(tit,casos,back){held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;const S=tS(),me=()=>tCasos(tit,casos,back);
  pn.innerHTML='<div class="who" data-mj>🩺 '+esc(tit)+'</div>'+casos.map((c,i)=>{const r=S.casos[c.id];return'<button class="opt" data-c="'+i+'"><b>'+esc(c.titulo)+'</b>'+(r?'<span class="small"> · mejor '+r.mejor+' %</span>':'')+'</button>'}).join("")+'<div class="row"><button class="btn alt" id="tlb">ATRÁS</button></div>';
  pn.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>tCaso(casos[+b.dataset.c],me));$("#tlb").onclick=back;KEYA=back}
 
 /* Lámina explicativa animada: pasos [{t:"texto ≤40 palabras", dib:(ctx,f)=>{...}}] sobre canvas 160×96 (escala 2) */
-function tLamina(tit,pasos,back){held=null;MODE="dialog";clearAll();KEYNAV=null;let i=0,f=0;
+function tLamina(tit,pasos,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;let i=0,f=0;
  const show=()=>{const p=pasos[i];pn.innerHTML='<div class="who" data-mj>📖 '+esc(tit)+' · '+(i+1)+'/'+pasos.length+'</div><canvas class="tscr" width="320" height="192"></canvas><div class="box small">'+p.t+'</div><div class="row">'+(i?'<button class="btn alt" id="tlp">◀</button>':'')+(i<pasos.length-1?'<button class="btn" id="tln">▶ SIGUE</button>':'')+'<button class="btn alt" id="tlb">ATRÁS</button></div>';
   const cv=pn.querySelector(".tscr"),x=cv.getContext("2d");x.imageSmoothingEnabled=false;f=0;const dr=()=>{x.save();x.scale(2,2);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);try{p.dib(x,f++)}catch(e){}x.restore()};dr();
   const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dr()},110);T.iv.add(iv);
@@ -94,7 +95,7 @@ function tBox(x,X,Y,W,H,c,borde){x.fillStyle=c;x.fillRect(X,Y,W,H);if(borde){x.s
    def={titulo, intro, cols:["", "A", "B"], filas:[["rasgo","a","b"]], nota:"html", ref:"texto",
         dib:(ctx,f)=>dibujo animado 160×96 (opcional; escala 2), clave:índice de fila a resaltar al inicio}
    Toca una fila para resaltarla. En pantallas angostas la tabla se desplaza a lo ancho. */
-function tTabla(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;let sel=def.clave==null?-1:def.clave,f=0;
+function tTabla(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;let sel=def.clave==null?-1:def.clave,f=0;
  const td='padding:3px 4px;border:1px solid #c8c2ac;vertical-align:top';
  const fila=(r,i)=>'<tr data-f="'+i+'" style="cursor:pointer;background:'+(i===sel?'#fff3b0':(i%2?'#f1efe4':'#fbfaf2'))+'">'+r.map((c,j)=>(j?'<td style="'+td+'">':'<th style="'+td+';text-align:left;background:#e6e1cc">')+c+(j?'</td>':'</th>')).join("")+'</tr>';
  pn.innerHTML='<div class="who" data-mj>📋 '+esc(def.titulo)+'</div>'+(def.intro?'<div class="box small">'+def.intro+'</div>':'')+(def.dib?'<canvas class="tscr" width="320" height="192"></canvas>':'')+
@@ -112,7 +113,7 @@ function tTabla(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
         res:(V,E)=>[{lab,val,u,d,nivel,nota}], consejos:(V,E)=>[["ok|warn|bad","texto html"]],
         pantalla:(ctx,V,E)=>dibujo (canvas 320×192, pon tú setTransform(2,...) si quieres 160×96), formula, ref}
    Los campos de un grupo con vivo:true solo cambian el futuro; cambiar cualquier otro reinicia la simulación. */
-function tSim(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;
+function tSim(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;
  const V={};def.grupos.forEach(g=>g.campos.forEach(c=>V[c.k]=c.v));const S=tS();const mem=(S.sim||{})[def.id];if(mem)Object.keys(V).forEach(k=>{if(mem[k]!=null)V[k]=mem[k]});
  let E=def.init(V);
  const campo=c=>'<label class="tlab">'+esc(c.lab)+(c.u?' <span class="small">('+esc(c.u)+')</span>':'')+
