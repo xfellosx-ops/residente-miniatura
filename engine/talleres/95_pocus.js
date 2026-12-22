@@ -3,17 +3,22 @@
    riñón/vejiga/injerto, accesos, calculadoras, casos con estado y reto rápido. Todo dibujado en canvas (pixel art), sin imágenes reales.
    Fuentes (dic 2026):
    · ASE 2025 corazón derecho: Mukherjee et al., J Am Soc Echocardiogr 2025;38:141-186 (TAPSE <17 mm, S′ <9.5 cm/s, PAD por VCI).
-   · ASE 2025 función diastólica: Nagueh et al., J Am Soc Echocardiogr 2025;38:537-569 (algoritmo en 2 pasos; validación Lababidi,
-     Circulation 2025). Ley anterior: ASE/EACVI 2016 (Nagueh, JASE 2016;29:277).
+   · ASE 2025 función diastólica: Nagueh et al., J Am Soc Echocardiogr 2025;38:537-569 (algoritmo en 2 pasos; validación Lababidi et al.,
+     Circulation 2025;152:424: paso 2 con ≥1 marcador anormal = presión alta). Ley anterior: ASE/EACVI 2016 (Nagueh, JASE 2016;29:277).
+   · EPSS >7 mm: S 100 %, E 52 % para FEVI ≤30 % (McKaigney, Am J Emerg Med 2014;32:493).
+   · Pericardio: ESC 2025 miocarditis y pericarditis (Schulz-Menger, Eur Heart J 2025;46:3952); ASE 2013 (E mitral >25 %, tricuspídeo >60 %).
+   · Injerto: IR ≥0.80 (Radermacher, N Engl J Med 2003;349:115). VExUS en LRA de UCI: Beaubien-Souligny, Kidney Int Rep 2024;9:694 (mortalidad, no MAKE30).
+   · Choque: Surviving Sepsis 2026 (ley anterior SSC 2021). TEP: ESC 2019 y AHA/ACC 2026 (categorías A–E).
    · Pulmón: consenso internacional 2012 (Volpicelli, Intensive Care Med 2012;38:577) y su actualización (Demi et al., J Ultrasound Med
      2023;42:309-344); BLUE (Lichtenstein, Chest 2008;134:117, parteaguas); LUST (Zoccali, Kidney Int 2021;100:1325).
    · VExUS: Beaubien-Souligny et al., Ultrasound J 2020;12:16; Beaubien-Souligny, Kidney Int Rep 2024;9:694; Abu-Naeima, BMC Nephrol 2025;26:157.
    · POCUS nefrológico: Argaiz, Koratala, Reisinger, Kidney360 2021;2:1326; Argaiz et al., Cardiorenal Med 2023;13:372;
      Galindo et al., World J Crit Care Med 2021;10:310; Koratala et al. (IAPN), Clin Kidney J 2024;17:sfae245;
      Gómez-Johnson et al., Diagnostics 2025;15:297; Aguirre-Villarreal et al., World J Crit Care Med 2024;13:91212.
-   · Respuesta a volumen: Monnet et al., Intensive Care Med 2016;42:1935 (EPP); Mercadal et al., Ultrasound J 2022;14:36 (VTI);
+   · Respuesta a volumen: Monnet et al., Intensive Care Med 2016;42:1935 (EPP); Mercadal et al., Ultrasound J 2022;14:36 (algoritmo por VTI; el corte <18 cm es de protocolos);
      Barbier y Feissel, Intensive Care Med 2004;30:1740 y 1834 (VCI en VM, parteaguas). Manual PoCUS de residentes (Drive de Alfredo).
-   · Accesos: KDOQI 2019 accesos vasculares (Lok et al., Am J Kidney Dis 2020;75(4 Suppl 2):S1); ASA 2020 acceso venoso central.
+   · Accesos: KDOQI 2019 accesos vasculares (Lok et al., Am J Kidney Dis 2020;75(4 Suppl 2):S1): maduración con vena ≥4–5 mm y Qa ≥400–500
+     mL/min a las 4–6 semanas; alto flujo 1–1.5 L/min o Qa/GC >20 % (no validado). Regla de los 6 = KDOQI 2006. ASA 2020 acceso venoso central.
    · Comprehensive Clinical Nephrology 7.ª ed. (riñón, hidronefrosis, injerto). */
 (()=>{
 const P=TPAL;
@@ -60,6 +65,7 @@ function torso(x,pr,org,t){org=org||"";R(x,0,0,63,96,"#0b1220");cuerpo(x);
  x.globalAlpha=A("rin");el(x,19,60,3,5,"#b5544e");el(x,45,58,3,5,"#b5544e");
  x.globalAlpha=A("vci");R(x,28,38,2,28,"#2f7de1");R(x,34,38,2,28,"#e0393e");
  x.globalAlpha=A("vej");el(x,32,86,5,3.5,"#f5d33a");
+ if(org.indexOf("inj")>=0){x.globalAlpha=.95;x.save();x.translate(21,76);x.rotate(-.5);el(x,0,0,3.2,5.5,"#b5544e");x.restore()}
  x.globalAlpha=A("cor");const b=1+.1*sis(fase(t));el(x,37,36,6.5*b,5.5*b,"#e0393e");x.globalAlpha=1;
  tx(x,"der",3,17,"#6f8aa3",5);tx(x,"izq",52,17,"#6f8aa3",5);
  if(pr)sonda(x,pr,t)}
@@ -70,7 +76,7 @@ function sonda(x,pr,t){const a=pr.a*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),X=
 function brazo(x,pr,org,t){R(x,0,0,63,96,"#0b1220");
  x.fillStyle="#e8b896";x.beginPath();x.moveTo(0,30);x.lineTo(46,34);x.lineTo(62,30);x.lineTo(62,58);x.lineTo(46,56);x.lineTo(0,62);x.closePath();x.fill();
  ln(x,[[2,52],[40,49],[52,46]],"#c0392b",2);ln(x,[[2,40],[30,40],[44,44],[52,46]],"#2f7de1",3.5);
- el(x,52,46,2,2,"#f5d33a");tx(x,"anastomosis",36,60,"#f5d33a",5);tx(x,"vena arterializada",2,24,"#8cc4ea",5);tx(x,"arteria radial",2,66,"#ff9d9d",5);
+ el(x,52,46,2,2,"#f5d33a");tx(x,"anastomosis",30,60,"#f5d33a",5);tx(x,"vena arterializada",2,24,"#8cc4ea",5);tx(x,"arteria radial",2,66,"#ff9d9d",5);
  if(pr)sonda(x,pr,t)}
 function cuello(x,pr,org,t){R(x,0,0,63,96,"#0b1220");el(x,31,16,13,14,"#e8b896");R(x,20,26,22,50,"#e8b896");
  x.fillStyle="#e8b896";x.beginPath();x.moveTo(2,76);x.lineTo(60,76);x.lineTo(62,96);x.lineTo(0,96);x.closePath();x.fill();
@@ -144,7 +150,7 @@ function usRIN(x,C,t){const L=C.L||11,s=L/11,hn=C.hn||0,eco=C.eco||0,inj=C.inj,c
  if(hn===3){el(x,cx,cy,rx*.64,ry*.62,"#030303");[[-.66,-.35],[.66,-.35],[-.66,.4],[.66,.4],[0,-.66],[0,.66]].forEach(q=>el(x,cx+q[0]*rx,cy+q[1]*ry,4.4,3.6,"#030303"))}
  if(C.col){const p=fase(t),k=.4+.6*g(p,.15,.08);for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.6;R(x,(cx+Math.cos(a)*rx*.45)|0,(cy+Math.sin(a)*ry*.5)|0,2,3,`rgba(224,57,62,${k})`);R(x,(cx+Math.cos(a)*rx*.45+3)|0,(cy+Math.sin(a)*ry*.5)|0,2,3,"rgba(47,125,225,.8)")}}
  if(C.col2){ln(x,[[cx,cy+ry],[cx+6,cy+ry+20]],"rgba(224,57,62,.8)",2);ln(x,[[cx-3,cy+ry],[cx-4,cy+ry+20]],"rgba(47,125,225,.8)",2)}
- if(C.lin){el(x,78,72,14,9,"#050505");lab(x,"colección",66,82,"#ff9d9d")}
+ if(C.lin){el(x,76,66,12,8,"#050505");lab(x,"colección",58,76,"#ff9d9d")}
  gate(x,C);
  if(C.cal!==false){lnd(x,[cx-rx,cy+ry+4],[cx+rx,cy+ry+4]);lab(x,tN(L,1)+" cm",cx-8,cy+ry+6)}
  if(C.lab!==false){lab(x,inj?"injerto":"hígado",6,inj?9:12);lab(x,"seno",cx-6,cy-2,"#202020")}}
@@ -152,7 +158,7 @@ function usVEJ(x,C,t){const v=C.vol||300,k=Math.cbrt(v/300),w=26*k,h=16*k,cx=48,
  R(x,cx-w,cy+h-2,2*w,14,"#5a5a5a");el(x,cx,cy,w,h,"#050505");R(x,cx-w+4,cy-h+2,2*w-8,2*h-4,"#050505");
  el(x,cx,cy+h+9,12,6,"#626262");
  lnd(x,[cx-w,cy],[cx+w,cy]);lnd(x,[cx,cy-h],[cx,cy+h]);
- if(C.lab!==false){lab(x,"vejiga",cx-10,cy-6);lab(x,C.sag?"sagital":"transversal",4,10,"#9fe8ff");lab(x,"realce posterior",cx-20,cy+h+1,"#bdbdbd")}}
+ if(C.lab!==false){lab(x,"vejiga",cx-10,cy-6);lab(x,C.sag?"sagital":"transversal",36,11,"#9fe8ff");lab(x,"realce posterior",cx-20,cy+h+1,"#bdbdbd")}}
 function usPUL(x,C,t){const r=resp(t),b=C.b||0,ds=C.desl!==false,sh=ds?r*1.6:0,yp=24;
  R(x,2,6,92,17,"#3a3a3a");[10,14,18].forEach(y=>R(x,2,y,92,1,"#4e4e4e"));
  [12,84].forEach(cx=>{el(x,cx,22,8,3,"#d8d8d8");R(x,cx-8,24,16,64,"#060606")});
@@ -167,15 +173,16 @@ function usDER(x,C,t){const r=resp(t);x.fillStyle="#4a4a4a";x.beginPath();x.move
  x.strokeStyle="#e6e6e6";x.lineWidth=2;x.beginPath();x.moveTo(96,28);x.quadraticCurveTo(48,38,28,88);x.stroke();
  if(C.derr!==false){x.fillStyle="#040404";x.beginPath();x.moveTo(94,27);x.quadraticCurveTo(46,36,26,86);x.lineTo(6,86);x.lineTo(30,30);x.closePath();x.fill();
   x.fillStyle="#6a6a6a";x.beginPath();x.moveTo(18,40);x.quadraticCurveTo(34+r*4,46,44+r*5,60);x.quadraticCurveTo(26,56,14,52);x.closePath();x.fill();
-  for(let y=46;y<86;y+=7)R(x,8+(86-y)*.02|0,y,4,3,"#dcdcdc");lab(x,"derrame",40,36,"#9fe8ff");lab(x,"signo de la columna",2,80)}
+  for(let y=46;y<86;y+=7)R(x,8+(86-y)*.02|0,y,4,3,"#dcdcdc");lab(x,"derrame",40,36,"#9fe8ff");lab(x,"signo de la columna",14,80)}
  else{x.fillStyle="#3a3a3a";x.beginPath();x.moveTo(94,27);x.quadraticCurveTo(46,36,26,86);x.lineTo(6,86);x.lineTo(30,30);x.closePath();x.fill();lab(x,"sin derrame: pulmón (cortina)",4,40)}
- if(C.lab!==false){lab(x,"hígado",66,60);lab(x,"diafragma",60,24)}}
+ if(C.lab!==false){lab(x,"hígado",66,60);lab(x,"diafragma",44,25)}}
 function usFAV(x,C,t){const p=fase(t),q=C.qa||900;R(x,2,6,92,2,"#e0e0e0");R(x,2,8,92,12,"#3a3a3a");
- const d=Math.min(18,(C.d||6)*1.6);R(x,2,22,92,d,"#050505");R(x,2,21,92,1,"#bdbdbd");R(x,2,22+d,92,1,"#bdbdbd");
- const sp=t/(1600-Math.min(1200,q/2));for(let X=2;X<94;X+=3){const ph=(X/30-sp)%1;const al=X<20?(hsh(X,(t/120|0))>.5):false;
+ const d=Math.min(18,(C.d||6)*1.6);R(x,2,22,84,d,"#050505");R(x,2,21,84,1,"#bdbdbd");R(x,2,22+d,84,1,"#bdbdbd");
+ R(x,80,22,8,36-22+2,"#050505");R(x,50,56,44,6,"#050505");
+ const sp=t/(1600-Math.min(1200,q/2));for(let X=2;X<86;X+=3){const ph=(X/30+sp)%1;const al=X>66&&hsh(X,(t/120|0))>.5;
   R(x,X,23,3,d-2,al?(hsh(X,1+(t/100|0))>.5?"rgba(245,211,58,.75)":"rgba(47,125,225,.75)"):`rgba(224,57,62,${.35+.45*Math.abs(Math.sin(ph*6.28))*(.6+.4*g(p,.15,.1))})`)}
- R(x,2,52,40,6,"#050505");R(x,2,52,40,6,`rgba(224,57,62,${.4+.5*g(p,.15,.07)})`);ln(x,[[40,55],[50,40]],"#050505",3);
- gate(x,C);if(C.lab!==false){lab(x,"vena de salida",50,12+d+12);lab(x,"aliasing",4,14,"#f5d33a");lab(x,"arteria",4,60);lab(x,tN(C.d||6,1)+" mm",70,24)}}
+ R(x,81,22+d,6,56-22-d,`rgba(245,211,58,${.4+.4*g(p,.15,.07)})`);R(x,50,56,44,6,`rgba(224,57,62,${.4+.5*g(p,.15,.07)})`);
+ gate(x,C);if(C.lab!==false){lab(x,"vena de salida",4,24+d+4);lab(x,"aliasing",62,14,"#f5d33a");lab(x,"arteria",52,64);lab(x,"anastomosis",40,46,"#f5d33a");lab(x,tN(C.d||6,1)+" mm",30,24);lab(x,"← proximal",4,10,"#9fe8ff")}}
 function usYUG(x,C,t){const p=fase(t),pr=C.comp?Math.max(0,Math.sin(t/700)):0,tr=C.tromb;
  R(x,2,6,92,2,"#e0e0e0");R(x,2,10,92,12,"#555");
  const ry=Math.max(1,9*(1-(tr?0:pr*.9)));el(x,36,38,13,ry,tr?"#3e3e3e":"#050505");els(x,36,38,13,ry,"#8a8a8a",.8);
@@ -188,9 +195,9 @@ function usYUG(x,C,t){const p=fase(t),pr=C.comp?Math.max(0,Math.sin(t/700)):0,tr
 const PR={pel:{x:37,y:31,a:-146,m:"paraesternal izq. · marca → hombro der."},pec:{x:37,y:31,a:-50,m:"paraesternal izq. · marca → hombro izq."},
  a4c:{x:45,y:43,a:0,m:"ápex · marca → izq. paciente"},sub:{x:32,y:46,a:0,m:"subxifoideo · marca → izq. paciente"},
  vci:{x:30,y:48,a:-90,m:"subxifoideo · marca → cabeza"},hig:{x:13,y:49,a:-80,m:"intercostal der. · marca → cabeza"},
- rin:{x:13,y:59,a:-90,m:"flanco der. · marca → cabeza"},inj:{x:44,y:76,a:-120,m:"fosa ilíaca der. · injerto"},vej:{x:32,y:84,a:180,m:"suprapúbico · marca → der. paciente"},
+ rin:{x:13,y:59,a:-90,m:"flanco der. · marca → cabeza"},inj:{x:21,y:76,a:-120,m:"fosa ilíaca der. · eje mayor"},vej:{x:32,y:84,a:180,m:"suprapúbico · marca → der. paciente"},
  pul:{x:22,y:28,a:-90,m:"anterior · marca → cabeza"},der:{x:11,y:44,a:-90,m:"base lateral · marca → cabeza"},
- fav:{x:30,y:40,a:-90,m:"lineal transversal · sobre la vena"},yug:{x:31,y:50,a:180,m:"lineal transversal · marca → der. paciente"}};
+ fav:{x:30,y:40,a:180,m:"lineal longitudinal · marca → proximal"},yug:{x:31,y:50,a:180,m:"lineal transversal · marca → der. paciente"}};
 const VIS={pel:{f:"sector",der:1,org:"cor",tit:"PARAESTERNAL EJE LARGO",dib:usPEL,pr:PR.pel},
  pec:{f:"sector",der:1,org:"cor",tit:"PARAESTERNAL EJE CORTO",dib:usPEC,pr:PR.pec},
  a4c:{f:"sector",der:1,org:"cor",tit:"APICAL 4 CÁMARAS",dib:usA4C,pr:PR.a4c},
@@ -198,7 +205,7 @@ const VIS={pel:{f:"sector",der:1,org:"cor",tit:"PARAESTERNAL EJE LARGO",dib:usPE
  vci:{f:"sector",der:0,org:"vci hig",tit:"VCI EJE LARGO",dib:usVCI,pr:PR.vci},
  hig:{f:"convexo",der:0,org:"hig",tit:"HÍGADO: PORTA Y HEPÁTICAS",dib:usHIG,pr:PR.hig},
  rin:{f:"convexo",der:0,org:"rin hig",tit:"RIÑÓN DERECHO (CORONAL)",dib:usRIN,pr:PR.rin},
- inj:{f:"convexo",der:0,org:"vej",tit:"INJERTO RENAL",dib:(x,C,t)=>usRIN(x,Object.assign({inj:1},C),t),pr:PR.inj},
+ inj:{f:"convexo",der:0,org:"inj vej",tit:"INJERTO RENAL",dib:(x,C,t)=>usRIN(x,Object.assign({inj:1},C),t),pr:PR.inj},
  vej:{f:"convexo",der:0,org:"vej",tit:"VEJIGA",dib:usVEJ,pr:PR.vej},
  pul:{f:"lineal",der:0,org:"pul",tit:"PULMÓN ANTERIOR",dib:usPUL,pr:PR.pul},
  der:{f:"convexo",der:0,org:"pul hig",tit:"BASE PULMONAR DERECHA",dib:usDER,pr:PR.der},
@@ -210,7 +217,7 @@ const ecg=p=>p<.02?p/.02:p<.04?1-(p-.02)/.02*1.3:p<.06?-.3+(p-.04)/.02*.3:.3*g(p
 const ONDA={
  hep:(tc,C)=>{const p=fase(tc),k=C.g||0,r=1+.1*resp(tc);const S=[-.85,-.4,.45][k],D=[-.5,-.8,-.8][k],A=[.28,.3,.4][k];return(A*g(p,.9,.035)+S*g(p,.22,.08)+.12*g(p,.43,.03)+D*g(p,.6,.07))*r},
  porta:(tc,C)=>{const p=fase(tc),pul=C.pul==null?.15:C.pul;return .62*(1-pul*g(p,.32,.13))},
- renal:(tc,C)=>{const p=fase(tc),k=C.g||0,art=.12+.55*g(p,.14,.05)+.14*Math.max(0,1-((p+1-.14)%1)/.86);
+ renal:(tc,C)=>{const p=fase(tc),k=C.g||0,art=.24+.48*g(p,.14,.05)+.12*Math.max(0,1-((p+1-.14)%1)/.86);
   const ven=k===0?-(.3+.05*Math.sin(2*Math.PI*p)):k===1?-(.42*g(p,.3,.08)+.42*g(p,.65,.08)):-.55*g(p,.66,.09);return[art,ven]},
  mitral:(tc,C)=>{const p=fase(tc),E=(C.E||80)/120,A=(C.A||60)/120,w=C.rest?.034:C.rel?.075:.06,rv=C.tap?1-.32*Math.max(0,resp(tc)):1;return E*rv*g(p,.53,w)+A*g(p,.88,.04)},
  tdi:(tc,C)=>{const p=fase(tc),e=(C.e||10)/18,a=(C.a||8)/18,s=(C.s||8)/18;return s*g(p,.2,.06)-e*g(p,.53,.05)-a*g(p,.88,.04)},
@@ -231,8 +238,8 @@ function modoM(x,X,Y,W,H,fn,t,dt){R(x,X,Y,W,H,"#000");const sw=Math.floor(t/dt)%
 const smo=p=>p<.36?(1-Math.cos(Math.PI*p/.36))/2:p<.6?(1+Math.cos(Math.PI*(p-.36)/.24))/2:0;
 const MM={
  tapse:(tc,C)=>{const y=.72-(C.tapse||20)/90*smo(fase(tc));return[[0,.07,"#8a8a8a"],[.07,.1,"#4a4a4a"],[y-.035,y+.035,"#e6e6e6"],[y+.035,y+.14,"#4e4e4e"],[.9,.93,"#6a6a6a"]]},
- epss:(tc,C)=>{const p=fase(tc),s=sis(p),ys=.3+.03*s,o=Math.min(1,g(p,.53,.06)+.65*g(p,.87,.04)),lim=ys+.07+(C.epss||5)/70,y=.62-o*(.62-lim);
-  return[[.04,.08,"#8a8a8a"],[ys,ys+.07,"#9a9a9a"],[y-.015,y+.015,"#f0f0f0"],[.66+o*.06,.68+o*.06,"#bdbdbd"],[.86-.04*s,.94,"#8a8a8a"]]},
+ epss:(tc,C)=>{const p=fase(tc),s=sis(p),ys=.3+.03*s,o=Math.min(1,g(p,.53,.06)+.65*g(p,.87,.04)),lim=.37+(C.epss||5)/70,y=.74-o*(.74-lim);
+  return[[.04,.08,"#8a8a8a"],[ys,ys+.07,"#9a9a9a"],[y-.02,y+.02,"#f0f0f0"],[.78+o*.06,.8+o*.06,"#bdbdbd"],[.88-.04*s,.96,"#8a8a8a"]]},
  vci:(tc,C)=>{const ins=Math.max(0,resp(tc)),dmx=C.dmax||2,dmn=C.dmin==null?dmx*.5:C.dmin,d=(C.vm?dmn+(dmx-dmn)*ins:dmx-(dmx-dmn)*ins)*.11;
   return[[0,.5-d/2-.02,"#4a4a4a"],[.5-d/2-.02,.5-d/2,"#a0a0a0"],[.5+d/2,.5+d/2+.02,"#a0a0a0"],[.5+d/2+.02,1,"#4a4a4a"]]},
  pul:(tc,C,k)=>{const L=[[0,.04,"#555"],[.1,.12,"#666"],[.2,.22,"#666"],[.3,.32,"#f0f0f0"]];
@@ -252,7 +259,7 @@ function esc(x,C,t){const V=VIS[C.v];let pr=C.pr||V.pr;
 const pinta=C=>(x,f)=>{try{esc(x,C,f*110)}catch(e){err(e)}};
 const L=(t,C)=>({t,dib:pinta(C)});
 const marcaTapse=mm=>(x)=>{const y1=44+Math.round(.72*50),y0=44+Math.round((.72-mm/90)*50);lnd(x,[64,y0],[160,y0],"#f5d33a");lnd(x,[64,y1],[160,y1],"#f5d33a");lab(x,"TAPSE "+tN(mm,0)+" mm",120,y0+2)};
-const marcaEpss=mm=>(x)=>{const ys=44+Math.round(.37*50),ym=44+Math.round((.37+mm/70)*50);lnd(x,[130,ys],[130,ym],"#f5d33a");lab(x,"EPSS "+tN(mm,0)+" mm",96,ym+2)};
+const marcaEpss=mm=>(x)=>{const ys=44+Math.round(.37*50),ym=44+Math.round((.37+mm/70)*50);lnd(x,[64,ys],[160,ys],"#f5d33a");lnd(x,[64,ym],[160,ym],"#f5d33a");lab(x,"EPSS "+tN(mm,0)+" mm",112,ym+3)};
 
 /* =============== LÁMINAS =============== */
 const LV_PEL=[
@@ -277,13 +284,13 @@ const LV_VCI=[
  L("Errores: confundir la aorta (pared gruesa, pulsátil, no recibe hepáticas) y medir un corte tangencial: el desplazamiento lateral simula colapso. Confirma en eje corto.",{v:"vci",dmax:2.2,dmin:.6,nota:"¿colapso o salió del plano?"})];
 const LM_TAPSE=[
  L("TAPSE: apical 4 cámaras centrado en el VD. Cursor de modo M sobre el anillo tricuspídeo lateral, alineado con su movimiento hacia el ápex.",{v:"a4c",cur:1,tapse:22}),
- L("El VD se contrae sobre todo a lo largo: el anillo baja hacia la punta. La excursión entre valle y pico es el TAPSE. Normal ≥17 mm; menor sugiere disfunción del VD.",{v:"a4c",m:"mm",mm:"tapse",tapse:22,txt:["MODO M","anillo","tricuspídeo"],marca:marcaTapse(22)}),
+ L("El VD se contrae sobre todo a lo largo: el anillo baja hacia la punta. La excursión entre valle y pico es el TAPSE. ASE 2025: <17 mm es anormal (13–17 leve, menos es moderada o grave).",{v:"a4c",m:"mm",mm:"tapse",tapse:22,txt:["MODO M","anillo","tricuspídeo"],marca:marcaTapse(22)}),
  L("TAPSE bajo (12 mm): VD que no se acorta. Depende del ángulo y de la carga y mide un solo segmento; tras cirugía cardiaca baja aunque la función global esté bien.",{v:"a4c",m:"mm",mm:"tapse",tapse:12,txt:["TAPSE BAJO","12 mm"],marca:marcaTapse(12)}),
  L("S′ tricuspídeo: Doppler tisular pulsado en el anillo lateral. La onda S′ (sistólica, arriba) es la velocidad de acortamiento. Normal ≥9.5 cm/s.",{v:"a4c",m:"dop",dop:"tdi",gate:[24,60],s:12,e:12,a:10,txt:["DOPPLER TISULAR","anillo tric.","S′ 12 cm/s"]})];
 const LM_FEVI=[
  L("FEVI visual: mira cómo se engrosan las paredes y se cierra la cavidad en varias vistas. Clasifica: hiperdinámica, normal, reducida o muy reducida.",{v:"pec",ef:.65}),
  L("FEVI muy reducida: la dona casi no cambia de tamaño y las paredes no se engrosan. Compara siempre en dos vistas antes de concluir.",{v:"pec",ef:.15,nota:"FEVI muy reducida"}),
- L("EPSS: modo M en eje largo a la punta de la mitral. Distancia mínima entre la valva anterior (onda E) y el septum. Normal ≤7 mm; >7 mm sugiere FEVI baja.",{v:"pel",m:"mm",mm:"epss",epss:4,txt:["EPSS","normal","4 mm"],marca:marcaEpss(4)}),
+ L("EPSS: modo M en eje largo a la punta de la mitral; distancia mínima entre la valva anterior (punto E) y el septum. >7 mm: sensible para FEVI ≤30 %, pero poco específico.",{v:"pel",m:"mm",mm:"epss",epss:4,txt:["EPSS","normal","4 mm"],marca:marcaEpss(4)}),
  L("Con buen gasto, el llenado abre la mitral hasta casi tocar el septum. Si el VI está dilatado y débil, la valva se queda lejos (EPSS 16 mm). Falla en insuficiencia aórtica y estenosis mitral.",{v:"pel",m:"mm",mm:"epss",epss:16,ef:.2,txt:["EPSS","alto","16 mm"],marca:marcaEpss(16)})];
 const LM_VCI=[
  L("Respiración espontánea: colapsabilidad = (máx − mín)/máx. VCI ≤2.1 cm que colapsa >50% → PAD ≈3 mmHg; >2.1 cm con colapso <50% → ≈15; intermedio → 8 (ASE).",{v:"vci",m:"mm",mm:"vci",dmax:1.8,dmin:.7,txt:["MODO M VCI","espontánea","colapsa 61 %"]}),
@@ -294,20 +301,20 @@ const LM_DIAS=[
  L("Relajación alterada (grado I): E pequeña y A grande, E/A ≤0.8, desaceleración lenta. Común con edad, HTA, diabetes y ERC. La presión de la AI suele ser normal.",{v:"a4c",m:"dop",dop:"mitral",gate:[61,56],E:50,A:85,rel:1,txt:["RELAJACIÓN","ALTERADA","E/A 0.6"]}),
  L("Restrictivo (grado III): E alta y picuda, A pequeña, E/A ≥2, desaceleración corta. Presión de llenado alta. El pseudonormal se parece al normal: lo desenmascaran e′ y E/e′.",{v:"a4c",m:"dop",dop:"mitral",gate:[61,56],E:110,A:40,rest:1,txt:["RESTRICTIVO","E/A 2.8"]}),
  L("e′ con Doppler tisular en el anillo mitral (septal y lateral): velocidad de relajación. Si es baja, el VI se relaja mal. E/e′ promedio >14 sugiere presión de llenado elevada.",{v:"a4c",m:"dop",dop:"tdi",gate:[71,60],s:8,e:6,a:9,txt:["TDI MITRAL","lateral","e′ 6 cm/s"]}),
- L("ASE 2016 (FEVI normal): e′ septal <7 o lateral <10, E/e′ >14, IT >2.8 m/s y AI >34 mL/m². Más de la mitad positivos = disfunción; la mitad = indeterminado.",{v:"a4c",m:"dop",dop:"it",gate:[36,64],vtr:3.1,txt:["IT (CONTINUO)","3.1 m/s"]}),
- L("ASE 2025: paso 1 con e′, E/e′ e IT o PSAP. Si discrepan, paso 2: strain de reservorio de AI ≤18%, AI >34 mL/m², cociente S/D venoso pulmonar bajo. Casi sin indeterminados.",{v:"a4c",m:"dop",dop:"mitral",gate:[61,56],E:90,A:60,txt:["ASE 2025","2 pasos"]})];
+ L("Ley anterior, ASE 2016 (FEVI normal): e′ septal <7 o lateral <10, E/e′ >14, IT >2.8 m/s y AI >34 mL/m². Más de la mitad = disfunción; la mitad = indeterminado.",{v:"a4c",m:"dop",dop:"it",gate:[36,64],vtr:3.1,txt:["IT (CONTINUO)","3.1 m/s"]}),
+ L("ASE 2025, paso 1: e′ (septal ≤6, lateral ≤7), E/e′ >14 e IT ≥2.8 m/s. 3/3 concordantes deciden. Si discrepan, paso 2: strain de AI ≤18 %, S/D ≤0.67 o AI >34 mL/m²; uno anormal = presión alta.",{v:"a4c",m:"dop",dop:"mitral",gate:[61,56],E:90,A:60,txt:["ASE 2025","2 pasos"]})];
 const LM_VTI=[
  L("Diámetro del TSVI en eje largo, en mesosístole, 0.5–1 cm antes de la válvula aórtica. Área = π × (d/2)². Un error de 1 mm cambia el área ≈10%.",{v:"pel",nota:"TSVI: junto a la v. aórtica"}),
  L("Apical 5 cámaras: Doppler pulsado en el TSVI bajo la válvula. Traza la envolvente: el VTI es la distancia que recorre la sangre en un latido. Normal ≈18–22 cm.",{v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:20,txt:["VTI TSVI","20 cm","normal"]}),
- L("VTI <16 cm sugiere gasto bajo (Mercadal 2022). GC = área × VTI × FC. El área del TSVI no cambia: el VTI solo ya sigue al volumen sistólico.",{v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:11,txt:["VTI TSVI","11 cm","gasto bajo"]}),
- L("Elevación pasiva de piernas: de semifowler a piernas a 45° y tronco plano; moviliza ≈300 mL. Mide el VTI antes y a los 60–90 s. Aumento ≥10–15% = respondedor.",{v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:19,txt:["EPP","VTI 16 → 19","+19 %"]}),
+ L("VTI <18 cm sugiere volumen sistólico bajo; muy bajo si <14. GC = área × VTI × FC. El área del TSVI no cambia: el VTI solo ya sigue al volumen sistólico.",{v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:11,txt:["VTI TSVI","11 cm","gasto bajo"]}),
+ L("Elevación pasiva de piernas: de semifowler a tronco plano y piernas a 45°; moviliza 150–300 mL. Mide el VTI antes y al minuto. Aumento ≥10 % = respondedor (Monnet 2016).",{v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:19,txt:["EPP","VTI 16 → 19","+19 %"]}),
  L("Responder no obliga a dar líquido: pregúntate también si lo tolera (líneas B, VExUS, oxigenación). Muchos sanos responden a volumen sin necesitarlo.",{v:"pul",b:1})];
 const LM_DERR=[
  L("Derrame: espacio anecoico entre las hojas del pericardio. Pequeño <1 cm, moderado 1–2 cm, grande >2 cm (en diástole). Lo que mata es la velocidad de acumulación.",{v:"sub",derr:2}),
  L("Taponamiento: la presión pericárdica vence a las cavidades derechas. Colapso sistólico de la AD (>1/3 del ciclo) y diastólico del VD; VCI plétora sin colapso.",{v:"sub",derr:3,tap:1,nota:"colapso diastólico del VD"}),
- L("Interdependencia: en inspiración entra más sangre a la derecha y el septum invade al VI. Variación respiratoria del E mitral >25% (tricuspídeo >40%) apoya taponamiento.",{v:"a4c",m:"dop",dop:"mitral",gate:[61,56],E:90,A:50,tap:1,dt:40,txt:["E MITRAL","varía >25 %","con la respiración"]})];
+ L("Interdependencia: en inspiración entra más sangre a la derecha y el septum invade al VI. E mitral que cae >25 % (tricuspídeo >60 %) apoya taponamiento, pero no basta solo.",{v:"a4c",m:"dop",dop:"mitral",gate:[61,56],E:90,A:50,tap:1,dt:40,txt:["E MITRAL","varía >25 %","con la respiración"]})];
 const LM_VD=[
- L("Apical 4: VD/VI basal normal <1 (VD ≤2/3 del VI). Mayor de 1 = dilatación importante. En TEP agudo el VD se dilata sin hipertrofiarse.",{v:"a4c",vd:1.8,tapse:11,nota:"VD/VI > 1"}),
+ L("Apical 4: el VD normal mide ≤2/3 del VI. VD/VI ≥1 = dilatación importante y, en TEP, criterio de disfunción del VD. En TEP agudo el VD se dilata sin hipertrofiarse.",{v:"a4c",vd:1.8,tapse:11,nota:"VD/VI > 1"}),
  L("Signo de McConnell: pared libre del VD acinética y ápex que se mueve. Sugiere TEP agudo, pero también aparece en infarto del VD: no confirma ni descarta solo.",{v:"a4c",vd:1.7,mc:1,tapse:10,nota:"McConnell: pared libre quieta"}),
  L("Septum en D (eje corto): aplanado solo en diástole = sobrecarga de volumen del VD; en sístole y diástole = sobrecarga de presión. Estima la PSAP con la IT.",{v:"pec",vd:1.7,dsig:2,ef:.55}),
  L("PSAP = 4 × V² de la insuficiencia tricuspídea + PAD estimada por la VCI. IT >2.8 m/s hace probable la hipertensión pulmonar; >3.4 la hace muy probable.",{v:"a4c",m:"dop",dop:"it",gate:[36,64],vtr:3.6,txt:["IT 3.6 m/s","4V² = 52","+PAD 15 → 67"]})];
@@ -318,12 +325,12 @@ const LP=[
  L("Líneas A: reverberaciones horizontales de la pleura a distancias iguales. Con deslizamiento = pulmón aireado. Perfil A en disnea: EPOC, asma o TEP.",{v:"pul",b:0}),
  L("Líneas B: artefactos verticales desde la pleura hasta el fondo; borran las A y se mueven con el deslizamiento. ≥3 por espacio = zona positiva (síndrome intersticial).",{v:"pul",b:1}),
  L("B confluentes (pantalla blanca): edema más grave. Puntuación por zona: 0 líneas A, 1 ≥3 B separadas, 2 B confluentes, 3 consolidación.",{v:"pul",b:2}),
- L("8 zonas (Volpicelli): anterior y lateral, superior e inferior, de cada lado. ≥2 zonas positivas por lado = síndrome intersticial difuso: edema si la clínica cuadra.",{v:"pul",b:1,pr:{x:44,y:40,a:-90,m:"zona lateral izq. inferior"}}),
- L("LUS de 12 zonas: anterior, lateral y posterior, superior e inferior, de cada lado. Cada una de 0 a 3; total 0–36. Útil para seguir la congestión día a día.",{v:"pul",b:2,pr:{x:12,y:36,a:-90,m:"zona posterior/lateral der."}}),
+ L("8 zonas (Volpicelli): anterior y lateral, superior e inferior, de cada lado. ≥2 zonas positivas por lado = síndrome intersticial difuso: edema si la clínica cuadra.",{v:"pul",b:1,pr:{x:53,y:42,a:-90,m:"lateral izq. inferior"}}),
+ L("LUS de 12 zonas: anterior, lateral y posterior, superior e inferior, de cada lado. Cada una de 0 a 3; total 0–36. Útil para seguir la congestión día a día.",{v:"pul",b:2,pr:{x:10,y:38,a:-90,m:"posterolateral der."}}),
  L("Derrame pleural: espacio anecoico sobre el diafragma; el signo de la columna (vértebras visibles por encima del diafragma) lo confirma. Pulmón colapsado flota dentro.",{v:"der"}),
  L("Consolidación: pulmón con aspecto de hígado y broncograma aéreo. Si los puntos brillantes se mueven con la respiración (dinámico), favorece neumonía sobre atelectasia.",{v:"pul",b:3}),
- L("BLUE simplificado: sin deslizamiento → busca punto pulmonar. B bilaterales → edema. Perfil A + TVP → TEP. Perfil A sin TVP → EPOC/asma. B asimétricas o consolidación → neumonía.",{v:"pul",b:0}),
- L("En hemodiálisis las líneas B aparecen antes que el edema periférico. LUST (2021): guiar la UF con ellas alivió la congestión, pero no redujo muerte, infarto ni IC descompensada.",{v:"pul",b:1})];
+ L("BLUE: sin deslizamiento → busca punto pulmonar. B bilaterales → edema. Perfil A + TVP → TEP. Perfil A sin TVP: con consolidación posterolateral, neumonía; sin ella, EPOC o asma.",{v:"pul",b:0}),
+ L("En hemodiálisis las B aparecen antes que el edema. LUST (2021): con >15 B en 28 sitios se intensificaba la UF; alivió la congestión, pero no redujo muerte, infarto ni IC descompensada.",{v:"pul",b:1})];
 const LX=[
  L("Paso 1: VCI. Si mide <2 cm, VExUS 0: sin congestión venosa significativa por este método. Si mide ≥2 cm, sigue con el Doppler de tres venas.",{v:"vci",dmax:2.5,dmin:2.3}),
  L("Venas hepáticas, a 2–3 cm de la VCI, con ECG. Normal: S mayor que D, ambas bajo la línea (hacia el corazón), con pequeñas ondas retrógradas A y V.",{v:"hig",m:"dop",dop:"hep",g:0,gate:[38,20],txt:["V. HEPÁTICA","normal","S > D"]}),
@@ -336,21 +343,21 @@ const LX=[
  L("Leve: flujo venoso discontinuo con componentes S y D (bifásico). La congestión del intersticio renal comprime las venas en sístole.",{v:"rin",m:"dop",dop:"renal",g:1,col:1,gate:[40,46],txt:["INTRARRENAL","bifásico"]}),
  L("Grave: solo queda la D (monofásico). Se asocia a LRA y a menor respuesta al diurético (índice de estasis venosa renal).",{v:"rin",m:"dop",dop:"renal",g:2,col:1,gate:[40,46],txt:["INTRARRENAL","monofásico"]}),
  L("Grados: 0 = VCI <2 cm. 1 = VCI ≥2 cm con patrones normales o leves. 2 = un patrón grave. 3 = dos o más graves. El grado 3 predijo LRA tras cirugía cardiaca.",{v:"hig",m:"dop",dop:"porta",pul:.7,gate:[52,46],txt:["VExUS 3","congestión","grave"]}),
- L("VExUS mide congestión, no volumen total ni respuesta a líquidos. Úsalo para decidir cuándo frenar el líquido y descongestionar, y repítelo para ver si funciona.",{v:"rin",m:"dop",dop:"renal",g:1,col:1,gate:[40,46],txt:["repite tras","descongestionar"]})];
+ L("VExUS mide congestión, no respuesta a líquidos. En LRA grave de UCI no predijo MAKE30 pero sí mortalidad (2024). Úsalo para frenar líquido y descongestionar, y repítelo.",{v:"rin",m:"dop",dop:"renal",g:1,col:1,gate:[40,46],txt:["repite tras","descongestionar"]})];
 const LR=[
  L("Riñón: convexo en el flanco, línea axilar media o posterior, marcador a la cabeza (coronal). Ventana: hígado a la derecha, bazo a la izquierda; pide inspiración profunda.",{v:"rin",L:11}),
  L("Eje mayor normal 10–12 cm. <9 cm con corteza delgada sugiere daño crónico. Riñones grandes con ERC: diabetes, amiloidosis, VIH o poliquistosis.",{v:"rin",L:8.4,eco:1,nota:"pequeño y ecogénico"}),
- L("Corteza normal: menos ecogénica que el hígado. Más brillante que el hígado = enfermedad del parénquima (inespecífica). El seno central brilla por la grasa.",{v:"rin",L:10.5,eco:1}),
+ L("Corteza normal: igual o menos ecogénica que el hígado. Más brillante que el hígado = enfermedad del parénquima (inespecífica). El seno central brilla por la grasa.",{v:"rin",L:10.5,eco:1}),
  L("Hidronefrosis grado I (leve): pelvis dilatada, cálices normales. Puede verse con vejiga llena o diuresis alta: repite tras vaciar.",{v:"rin",hn:1}),
  L("Grado II (moderada): pelvis y cálices dilatados, papilas y corteza conservadas.",{v:"rin",hn:2}),
  L("Grado III (grave): cálices en balón y corteza adelgazada. La obstrucción aguda puede no dilatar en las primeras horas ni con hipovolemia.",{v:"rin",hn:3}),
  L("Vejiga: suprapúbica, transversal (ancho y AP) y sagital (largo). Volumen = 0.52 × L × A × AP. Residuo >100–150 mL sugiere retención: una sonda puede resolver la LRA.",{v:"vej",vol:420}),
  L("Índice de resistencia = (VSM − VDF)/VSM en arterias interlobares. Normal <0.70. Sube con la edad, la rigidez arterial, la obstrucción y la congestión: es inespecífico.",{v:"rin",col:1,m:"dop",dop:"renal",g:0,gate:[40,46],txt:["IR","(45 − 13)/45","0.71"]}),
- L("Injerto: fosa ilíaca, superficial, imágenes nítidas. Busca hidronefrosis, colecciones (linfocele, urinoma, hematoma) y flujo arterial y venoso. Un IR alto es inespecífico.",{v:"inj",hn:2,lin:1,L:11.5})];
+ L("Injerto: fosa ilíaca, superficial y nítido. Busca hidronefrosis, colecciones y flujo arterial y venoso. IR ≥0.80 tardío predice peor evolución, más por el receptor que por rechazo.",{v:"inj",hn:2,lin:1,L:11.5})];
 const LA=[
  L("FAV: transductor lineal, mucho gel y poca presión para no colapsar la vena. Recorre arteria, anastomosis y vena de salida buscando estenosis (aliasing, salto de velocidad).",{v:"fav",d:6,qa:900}),
- L("Flujo del acceso en la arteria braquial: Qa = VMPT × área × 60. Regla de los 6: ≥600 mL/min, ≥6 mm de diámetro, ≤6 mm de profundidad, a las 6 semanas.",{v:"fav",m:"dop",dop:"fav",gate:[20,55],qa:900,txt:["ARTERIA","diástole alta","baja resistencia"]}),
- L("Alto flujo: Qa >1.5–2 L/min o Qa/GC >30% sugiere riesgo de IC de alto gasto. Si al ocluir la FAV baja la FC (Nicoladoni-Branham), la fístula pesa en la hemodinamia.",{v:"fav",d:9,qa:2400,nota:"Qa 2.4 L/min: alto flujo"}),
+ L("Qa en la arteria braquial = VMPT × área × 60. KDOQI 2019: a las 4–6 semanas, vena ≥4–5 mm y flujo ≥400–500 mL/min. Ley anterior: regla de los 6.",{v:"fav",m:"dop",dop:"fav",gate:[62,58],qa:900,txt:["ARTERIA","diástole alta","baja resistencia"]}),
+ L("Alto flujo (KDOQI 2019, umbral no validado): Qa 1–1.5 L/min o Qa/GC >20 %; >2 L/min o >30 % pesa más. Si al ocluir la FAV baja la FC (Nicoladoni-Branham), la fístula pesa en la hemodinamia.",{v:"fav",d:9,qa:2400,nota:"Qa 2.4 L/min: alto flujo"}),
  L("Catéter yugular: lineal transversal en el triángulo de Sedillot. Carótida: redonda, pulsátil, no colapsa. Yugular: lateral, ovalada, colapsa al comprimir.",{v:"yug",comp:1}),
  L("Eje corto con la punta de la aguja siempre a la vista. Confirma la guía dentro de la vena en eje largo antes de dilatar.",{v:"yug",aguja:1}),
  L("Antes de puncionar busca trombosis: la vena no colapsa y tiene material ecogénico. Cambia de sitio. La yugular distendida que no colapsa también sugiere PAD alta.",{v:"yug",tromb:1,comp:1,nota:"no colapsa: trombosis"})];
@@ -366,39 +373,42 @@ const C_GC=Object.assign({id:"pocus_gc",titulo:"Gasto cardiaco por VTI",
   return[{lab:"Área del TSVI",val:a,u:"cm²",d:2},{lab:"Volumen sistólico",val:vs,u:"mL",d:0,nivel:ok(vs>=50&&vs<=110,"ok","warn")},
    {lab:"Gasto cardiaco",val:gc,u:"L/min",d:1,nivel:ok(gc>=4&&gc<=8,"ok",gc<4?"bad":"warn")},
    {lab:"Índice cardiaco",val:ic,u:"L/min/m²",d:1,nivel:ic<2.2?"bad":ic<=4?"ok":"warn"},
-   {lab:"VTI",val:v.vti<16?"bajo: gasto bajo probable":v.vti<18?"limítrofe":v.vti<=22?"normal":"alto: hiperdinámico",nivel:v.vti<16?"bad":v.vti<18||v.vti>22?"warn":"ok",nota:"Normal ≈18–22 cm; <16 cm sugiere bajo gasto (Mercadal 2022)."}]},
+   {lab:"VTI",val:v.vti<14?"muy bajo: gasto bajo":v.vti<18?"bajo":v.vti<=22?"normal":"alto: hiperdinámico",nivel:v.vti<14?"bad":v.vti<18||v.vti>22?"warn":"ok",nota:"Normal ≈18–22 cm; <18 cm sugiere volumen sistólico bajo. Corte de protocolos, no de guía."}]},
  formula:"Área = π × (d/2)²<br>VS = área × VTI<br>GC = VS × FC / 1000<br>IC = GC / SC (Mosteller)",
- ref:"ASE; Mercadal et al., Ultrasound J 2022;14:36; Argaiz et al., Kidney360 2021;2:1326"},
+ ref:"Mercadal et al., Ultrasound J 2022;14:36 (algoritmo por VTI); Argaiz et al., Kidney360 2021;2:1326"},
  pant((x,v,t)=>esc(x,{v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:v.vti||20,txt:["VTI "+tN(v.vti,0)+" cm","GC "+tN(Math.PI*Math.pow((v.d||2)/2,2)*(v.vti||0)*(v.fc||0)/1000,1)+" L/min"]},t)));
 const C_EPP=Object.assign({id:"pocus_epp",titulo:"Elevación pasiva de piernas (ΔVTI)",
  intro:"VTI basal en semifowler; luego tronco plano y piernas a 45°. Mide a los 60–90 s, en el mismo sitio y ángulo.",
  campos:[{k:"v0",lab:"VTI basal",u:"cm",v:16},{k:"v1",lab:"VTI tras EPP",u:"cm",v:19},{k:"f0",lab:"FC basal",u:"lpm",v:100},{k:"f1",lab:"FC tras EPP",u:"lpm",v:98}],
  calc:v=>{const d=(v.v1-v.v0)/v.v0*100,dg=(v.v1*v.f1-v.v0*v.f0)/(v.v0*v.f0)*100;
-  return[{lab:"ΔVTI",val:d,u:"%",d:0,nivel:d>=15?"ok":d>=10?"warn":"bad",nota:d>=15?"Respondedor a volumen.":d>=10?"Zona gris (10–15 %): integra con la clínica.":"No respondedor: más líquido no subirá el gasto."},
+  return[{lab:"ΔVTI",val:d,u:"%",d:0,nivel:d>=12?"ok":d>=8?"warn":"bad",nota:d>=12?"Respondedor a volumen.":d>=8?"Zona gris (8–12 %): cerca del error de medición.":"No respondedor: más líquido no subirá el gasto."},
    {lab:"ΔGC estimado",val:dg,u:"%",d:0},{lab:"Antes de dar líquido",val:"¿lo tolera?",nivel:"warn",nota:"Revisa líneas B, VExUS y oxigenación: responder no es necesitar."}]},
- formula:"ΔVTI = (VTI tras EPP − VTI basal) / VTI basal × 100<br>Respondedor: ≥10–15 %",
+ formula:"ΔVTI = (VTI tras EPP − VTI basal) / VTI basal × 100<br>Respondedor: ≥10 % (Monnet 2016: umbral 10 ± 2 %, S 85 %, E 91 %)",
  ref:"Monnet et al., Intensive Care Med 2016;42:1935 (EPP); Mercadal 2022"},
  pant((x,v,t)=>{R(x,0,0,63,96,"#0b1220");const k=(t%4000)/4000,a=k<.5?k*2:1,ang=a*45*Math.PI/180;R(x,4,70,56,4,"#6f8aa3");
   el(x,10,60,4,4,"#e8b896");R(x,12,60,22,6,"#2f7de1");const hx=34,hy=63;ln(x,[[hx,hy],[hx+Math.cos(-ang)*22,hy+Math.sin(-ang)*22]],"#e8b896",4);
   tx(x,a<1?"elevando…":"60–90 s",8,80,"#ffd49a",5);tx(x,"EPP 45°",8,6,"#9fe8ff",6);
   espectro(x,64,4,46,44,.12,tc=>ONDA.tsvi(tc,{vti:v.v0||16}),t,{dt:30});espectro(x,112,4,48,44,.12,tc=>ONDA.tsvi(tc,{vti:v.v1||19}),t,{dt:30});
   tx(x,"basal "+tN(v.v0,0),66,50,"#d8f3ff",5);tx(x,"EPP "+tN(v.v1,0),114,50,"#d8f3ff",5);const d=(v.v1-v.v0)/v.v0*100;
-  tx(x,"ΔVTI "+tN(d,0)+" %",76,64,d>=15?P.ok:d>=10?P.warn:P.bad,9)}));
+  tx(x,"ΔVTI "+tN(d,0)+" %",76,64,d>=12?P.ok:d>=8?P.warn:P.bad,9)}));
 const C_EE=Object.assign({id:"pocus_ee",titulo:"E/e′ y función diastólica",
- intro:"Ritmo sinusal, adulto. Captura E y A (flujo mitral), e′ septal y lateral, IT y, si los tienes, AI indexada y strain de reservorio de la AI (0 = no medido).",
+ intro:"Ritmo sinusal, adulto. Captura E y A, e′ septal y lateral, IT y, si los tienes, AI indexada, strain de reservorio de la AI y S/D de venas pulmonares (0 = no medido).",
  campos:[{k:"E",lab:"E mitral",u:"cm/s",v:90},{k:"A",lab:"A mitral",u:"cm/s",v:70},{k:"es",lab:"e′ septal",u:"cm/s",v:6},{k:"el",lab:"e′ lateral",u:"cm/s",v:8},
-  {k:"tr",lab:"Velocidad IT",u:"m/s",v:2.9},{k:"lavi",lab:"AI indexada",u:"mL/m²",v:38},{k:"lars",lab:"Strain reservorio AI",u:"%",v:0}],
+  {k:"tr",lab:"Velocidad IT",u:"m/s",v:2.9},{k:"lavi",lab:"AI indexada",u:"mL/m²",v:38},{k:"lars",lab:"Strain reservorio AI",u:"%",v:0},{k:"sd",lab:"S/D venas pulmonares",v:0,step:.01}],
  calc:v=>{const em=(v.es+v.el)/2,ee=v.E/em,ea=v.E/v.A,ees=v.E/v.es,eel=v.E/v.el;
   const c16=[v.es<7||v.el<10,ee>14,v.tr>2.8,v.lavi>34],n16=c16.filter(Boolean).length;
-  const ep=v.es<=6||v.el<=7||em<=6.5,eep=ee>=14||ees>=15||eel>=13,trp=v.tr>=2.8,n1=[ep,eep,trp].filter(Boolean).length;
+  const ep=v.es<=6||v.el<=7||em<=6.5,eep=ee>14,trp=v.tr>=2.8,n1=[ep,eep,trp].filter(Boolean).length;
   let pai,paso;if(n1===3){pai=true;paso="paso 1: 3/3 anormales"}else if(n1===0){pai=false;paso="paso 1: 3/3 normales"}
-  else{const s2=[v.lavi>34,v.lars>0&&v.lars<=18].filter(Boolean).length;pai=s2>0;paso="paso 2: "+(s2?"AI o strain anormal":"AI y strain normales")}
+  else if(n1===1&&ep&&ea<=.8){pai=false;paso="paso 1: solo e′ baja con E/A ≤0.8"}
+  else if(n1===1&&ep&&ea>=2){pai=true;paso="paso 1: e′ baja con E/A ≥2"}
+  else{const m2=[v.lavi>0,v.lars>0,v.sd>0].filter(Boolean).length,s2=[v.lavi>34,v.lars>0&&v.lars<=18,v.sd>0&&v.sd<=.67].filter(Boolean).length;pai=s2>0;
+   paso="paso 2: "+(s2?s2+" marcador(es) anormal(es)":m2?"marcadores normales":"sin datos: mide strain, S/D o AI")}
   const gr=!pai?(ep?"grado I (relajación alterada)":"función normal"):ea>=2?"grado III (restrictivo)":"grado II";
   return[{lab:"E/e′ promedio",val:ee,d:1,nivel:ee>14?"bad":ee>=9?"warn":"ok"},{lab:"E/A",val:ea,d:2},{lab:"e′ promedio",val:em,u:"cm/s",d:1,nivel:ep?"warn":"ok"},
-   {lab:"ASE 2025 · presión de AI",val:pai?"elevada":"normal",nivel:pai?"bad":"ok",nota:paso+" · "+gr+". Versión simplificada para estudio."},
+   {lab:"ASE 2025 · presión de AI",val:pai?"elevada":"normal",nivel:pai?"bad":"ok",nota:paso+" · "+gr+". Versión simplificada para estudio (Lababidi 2025)."},
    {lab:"Ley anterior ASE 2016",val:n16+"/4 criterios",nivel:n16>2?"bad":n16===2?"warn":"ok",nota:n16>2?"Disfunción diastólica.":n16===2?"Indeterminado.":"Normal."}]},
- formula:"E/e′ promedio = E / ((e′ septal + e′ lateral)/2)<br>ASE 2025 paso 1: e′ baja (septal ≤6, lateral ≤7), E/e′ alta (promedio ≥14, septal ≥15 o lateral ≥13), IT ≥2.8 m/s.<br>3 normales → presión normal; 3 anormales → elevada; si discrepan, paso 2: AI >34 mL/m² o strain de reservorio ≤18 % → elevada.<br>Grado: normal, I (presión normal con e′ baja), II (elevada), III (elevada con E/A ≥2).<br>ASE 2016: e′ septal <7 o lateral <10, E/e′ >14, IT >2.8, AI >34; >2 de 4 = disfunción.",
- ref:"Nagueh et al., J Am Soc Echocardiogr 2025;38:537 (ley anterior: JASE 2016;29:277); Lababidi et al., Circulation 2025"},
+ formula:"E/e′ promedio = E / ((e′ septal + e′ lateral)/2)<br>ASE 2025 paso 1: e′ baja (septal ≤6, lateral ≤7 o promedio ≤6.5), E/e′ promedio >14 (septal >15, lateral >13), IT ≥2.8 m/s o PSAP ≥35.<br>3 normales → presión normal; 3 anormales → elevada. Solo e′ baja: E/A ≤0.8 → normal (grado I); E/A ≥2 → elevada.<br>Si no, paso 2: strain de AI ≤18 %, S/D venoso pulmonar ≤0.67 o AI >34 mL/m²; ≥1 anormal → elevada.<br>Grado: normal, I (presión normal con e′ baja), II (elevada), III (elevada con E/A ≥2).<br>ASE 2016: e′ septal <7 o lateral <10, E/e′ >14, IT >2.8, AI >34; >2 de 4 = disfunción.",
+ ref:"Nagueh et al., J Am Soc Echocardiogr 2025;38:537 (ley anterior: JASE 2016;29:277); Lababidi et al., Circulation 2025;152:424"},
  pant((x,v,t)=>{const C={E:v.E,A:v.A,rest:v.E/v.A>=2,rel:v.E/v.A<=.8};torso(x,PR.a4c,"cor",t);
   espectro(x,64,4,96,44,.86,tc=>ONDA.mitral(tc,C),t,{ecg:true});tx(x,"E "+tN(v.E,0)+" · A "+tN(v.A,0),66,6,"#9fe8ff",5);
   espectro(x,64,50,96,44,.35,tc=>ONDA.tdi(tc,{e:(v.es+v.el)/2,a:8,s:8}),t,{ecg:true});tx(x,"e′ prom "+tN((v.es+v.el)/2,1)+" · E/e′ "+tN(v.E/((v.es+v.el)/2),1),66,84,"#9fe8ff",5)}));
@@ -454,9 +464,9 @@ const C_VCI=Object.assign({id:"pocus_vci",titulo:"VCI: colapsabilidad y distensi
   if(+v.modo===0){const pad=v.mx<=2.1&&ic>50?3:v.mx>2.1&&ic<50?15:8;
    R0.push({lab:"Colapsabilidad",val:ic,u:"%",d:0,nivel:ic>50?"ok":"warn"},{lab:"PAD estimada (ASE)",val:pad,u:"mmHg",d:0,nivel:pad===3?"ok":pad===8?"warn":"bad",nota:pad===3?"VCI ≤2.1 cm con colapso >50 %.":pad===15?"VCI >2.1 cm con colapso <50 %.":"Intermedio: usa otros datos (hepáticas, VYI)."})}
   else R0.push({lab:"Distensibilidad (Barbier)",val:id,u:"%",d:0,nivel:id>18?"ok":"warn",nota:id>18?">18 %: probable respondedor a volumen.":"≤18 %: respuesta poco probable."},{lab:"ΔD (Feissel)",val:dd,u:"%",d:0,nivel:dd>12?"ok":"warn",nota:dd>12?">12 %: respondedor probable.":"≤12 %."});
-  R0.push({lab:"Limitaciones",val:"revísalas",nivel:"warn",nota:"Presión intraabdominal alta, VD dilatado, IT grave, PEEP alta, esfuerzo inspiratorio, arritmia o VT <8 mL/kg invalidan el índice."});return R0},
+  R0.push({lab:"Limitaciones",val:"revísalas",nivel:"warn",nota:"Presión intraabdominal alta, VD dilatado, IT grave, PEEP alta, esfuerzo inspiratorio, arritmia o VT <8 mL/kg lo invalidan. Estudios posteriores, más grandes, dieron menor exactitud."});return R0},
  formula:"Colapsabilidad = (máx − mín)/máx<br>Distensibilidad (Barbier) = (máx − mín)/mín; >18 %<br>ΔD (Feissel) = (máx − mín)/media; >12 %",
- ref:"Mukherjee et al. (ASE corazón derecho), JASE 2025;38:141; Barbier y Feissel, Intensive Care Med 2004"},
+ ref:"Mukherjee et al. (ASE corazón derecho), JASE 2025;38:141; Barbier, Intensive Care Med 2004;30:1740; Feissel, Intensive Care Med 2004;30:1834"},
  pant((x,v,t)=>esc(x,{v:"vci",m:"mm",mm:"vci",dmax:v.mx||2,dmin:v.mn||1,vm:+v.modo===1,txt:["MODO M VCI",+v.modo?"ventilación":"espontánea","máx "+tN(v.mx,1)+" · mín "+tN(v.mn,1)]},t)));
 const C_PSAP=Object.assign({id:"pocus_psap",titulo:"PSAP por insuficiencia tricuspídea",
  intro:"Doppler continuo alineado con el chorro de IT (apical 4 o eje corto). Suma la PAD estimada por la VCI.",
@@ -470,19 +480,20 @@ const C_PSAP=Object.assign({id:"pocus_psap",titulo:"PSAP por insuficiencia tricu
 const C_IR=Object.assign({id:"pocus_ir",titulo:"Índice de resistencia renal",
  intro:"Doppler pulsado en arterias interlobares de polos y tercio medio; promedia 3 mediciones.",
  campos:[{k:"vs",lab:"Velocidad sistólica máx.",u:"cm/s",v:45},{k:"vd",lab:"Velocidad diastólica final",u:"cm/s",v:13}],
- calc:v=>{const ir=(v.vs-v.vd)/v.vs;return[{lab:"Índice de resistencia",val:ir,d:2,nivel:ir<.7?"ok":ir<.8?"warn":"bad",nota:"Normal <0.70. Sube con edad, rigidez arterial, obstrucción, congestión venosa y rechazo: inespecífico."}]},
- formula:"IR = (VSM − VDF) / VSM",ref:"Comprehensive Clinical Nephrology 7.ª ed.; Gómez-Johnson et al., Diagnostics 2025;15:297"},
+ calc:v=>{const ir=(v.vs-v.vd)/v.vs;return[{lab:"Índice de resistencia",val:ir,d:2,nivel:ir<.7?"ok":ir<.8?"warn":"bad",nota:"Normal <0.70. Sube con edad, rigidez arterial, obstrucción y congestión: inespecífico. En injerto (≥3 meses), ≥0.80 predice peor evolución (Radermacher 2003)."}]},
+ formula:"IR = (VSM − VDF) / VSM",ref:"Comprehensive Clinical Nephrology 7.ª ed.; Gómez-Johnson et al., Diagnostics 2025;15:297; Radermacher, N Engl J Med 2003;349:115"},
  pant((x,v,t)=>esc(x,{v:"rin",m:"dop",dop:"renal",g:0,col:1,gate:[40,46],txt:["IR "+tN((v.vs-v.vd)/v.vs,2),"VSM "+tN(v.vs,0),"VDF "+tN(v.vd,0)]},t)));
 const C_FAV=Object.assign({id:"pocus_fav",titulo:"Flujo de la FAV",
  intro:"Mide en la arteria braquial (flujo laminar), con ángulo ≤60°. VMPT = velocidad media promediada en el tiempo.",
  campos:[{k:"d",lab:"Diámetro de la arteria",u:"mm",v:5},{k:"vm",lab:"VMPT",u:"cm/s",v:60},{k:"dv",lab:"Diámetro de la vena",u:"mm",v:6},{k:"pr",lab:"Profundidad de la vena",u:"mm",v:4},{k:"gc",lab:"Gasto cardiaco",u:"L/min",v:6}],
  calc:v=>{const qa=v.vm*Math.PI*Math.pow(v.d/20,2)*60,rel=qa/(v.gc*1000)*100;
-  return[{lab:"Flujo del acceso (Qa)",val:qa,u:"mL/min",d:0,nivel:qa<500?"bad":qa<600?"warn":qa<=1500?"ok":qa<=2000?"warn":"bad"},
-   {lab:"Maduración (regla de los 6)",val:qa>=600&&v.dv>=6&&v.pr<=6?"cumple":"no cumple",nivel:qa>=600&&v.dv>=6&&v.pr<=6?"ok":"warn",nota:"≥600 mL/min, vena ≥6 mm, ≤6 mm de profundidad, a las 6 semanas."},
-   {lab:"Qa / GC",val:rel,u:"%",d:0,nivel:rel>30?"bad":rel>20?"warn":"ok",nota:rel>30||qa>2000?"Alto flujo: riesgo de IC de alto gasto.":"Sin datos de alto flujo."}]},
- formula:"Qa (mL/min) = VMPT (cm/s) × π × (d/2)² (cm²) × 60<br>Alto flujo: Qa >1.5–2 L/min o Qa/GC >30 %",
+  const mad=qa>=500&&v.dv>=5?"cumple":qa>=400&&v.dv>=4?"limítrofe":"no cumple";
+  return[{lab:"Flujo del acceso (Qa)",val:qa,u:"mL/min",d:0,nivel:qa<400?"bad":qa<500?"warn":qa<=1500?"ok":qa<=2000?"warn":"bad"},
+   {lab:"Maduración (KDOQI 2019)",val:mad,nivel:mad==="cumple"?"ok":mad==="limítrofe"?"warn":"bad",nota:"A las 4–6 semanas: vena ≥4–5 mm y Qa ≥400–500 mL/min. Para puncionar, profundidad ≤6 mm ("+(v.pr<=6?"sí":"no")+"). Ley anterior: regla de los 6."},
+   {lab:"Qa / GC",val:rel,u:"%",d:0,nivel:rel>30||qa>2000?"bad":rel>20||qa>1500?"warn":"ok",nota:rel>30||qa>2000?"Alto flujo: riesgo de IC de alto gasto.":rel>20||qa>1500?"Posible alto flujo (KDOQI: 1–1.5 L/min o >20 %, umbral no validado).":"Sin datos de alto flujo."}]},
+ formula:"Qa (mL/min) = VMPT (cm/s) × π × (d/2)² (cm²) × 60<br>Maduración (KDOQI 2019): vena ≥4–5 mm y Qa ≥400–500 mL/min a las 4–6 semanas<br>Alto flujo: Qa 1–1.5 L/min o Qa/GC >20 % (KDOQI 2019); >2 L/min o >30 % es más claro",
  ref:"KDOQI 2019 accesos vasculares (Lok et al., AJKD 2020;75 Supl 2:S1); Argaiz et al., Cardiorenal Med 2023"},
- pant((x,v,t)=>esc(x,{v:"fav",d:v.dv||6,qa:v.vm*Math.PI*Math.pow(v.d/20,2)*60,m:"dop",dop:"fav",gate:[20,55],txt:["Qa "+tN(v.vm*Math.PI*Math.pow(v.d/20,2)*60,0),"mL/min"]},t)));
+ pant((x,v,t)=>esc(x,{v:"fav",d:v.dv||6,qa:v.vm*Math.PI*Math.pow(v.d/20,2)*60,m:"dop",dop:"fav",gate:[62,58],txt:["Qa "+tN(v.vm*Math.PI*Math.pow(v.d/20,2)*60,0),"mL/min"]},t)));
 
 /* =============== CASOS (las decisiones cambian al paciente y a la imagen) =============== */
 const mon=st=>{const o=[];
@@ -510,7 +521,7 @@ const CASOS=[
      {t:"Esperar 24 h sin cambios mientras se resuelve la neumonía",pts:0,sig:"n3",ef:st=>{st.cr=3.2;st.uo=12},fb:"La congestión persiste y la Cr sigue subiendo. La espera también es una decisión."},
      {t:"Furosemida IV a dosis alta y Na urinario a las 2 h",pts:2,sig:"n3",ef:st=>{st.uo=60;st.esc={v:"hig",m:"dop",dop:"porta",pul:.55,gate:[52,46],txt:["PORTA","pulsatil. 55 %"]}},fb:"Bien: descongestionar y medir la respuesta natriurética temprana (Na urinario >50–70 mmol/L a las 2 h es buena respuesta)."}]},
    n3:{t:"A las 2 h: Na urinario 45 mmol/L y uresis 60 mL/h. ¿Siguiente paso?",
-    op:[{t:"Duplicar el asa y añadir bloqueo secuencial de la nefrona",pts:2,sig:"fin",ef:st=>{st.uo=180;st.cr=2.4;st.vx=1;st.sat=95;st.esc={v:"hig",m:"dop",dop:"porta",pul:.2,gate:[52,46],txt:["PORTA","pulsatil. 20 %"]}},fb:"Respuesta insuficiente: se intensifica (acetazolamida, ADVOR; o tiazida, CLOROTIC). A las 72 h, VExUS 1 y la Cr baja."},
+    op:[{t:"Duplicar el asa y añadir bloqueo secuencial de la nefrona",pts:2,sig:"fin",ef:st=>{st.uo=180;st.cr=2.4;st.vx=1;st.sat=95;st.esc={v:"hig",m:"dop",dop:"porta",pul:.2,gate:[52,46],txt:["PORTA","pulsatil. 20 %"]}},fb:"Respuesta insuficiente: se intensifica (acetazolamida, ADVOR; o tiazida, CLOROTIC, que sube más la Cr). A las 72 h, VExUS 1 y la Cr baja."},
      {t:"Suspender el diurético porque la Cr subió 0.2 mg/dL",pts:0,sig:"fin",ef:st=>{st.cr=3.1;st.uo=20},fb:"Una Cr que sube un poco durante la descongestión no es daño tubular. Suspender deja al riñón congestionado."},
      {t:"Iniciar albúmina al 20 % con cada dosis de furosemida",pts:0,sig:"fin",ef:st=>{st.uo=70},fb:"La albúmina con furosemida no tiene beneficio claro fuera de la hipoalbuminemia grave y suma volumen."}]}},
   fin:st=>"Cr final "+tN(st.cr,1)+" mg/dL, VExUS "+st.vx+". En la LRA con congestión, el problema no es la falta de volumen sino el exceso de presión venosa.",
@@ -522,10 +533,10 @@ const CASOS=[
    n1:{t:"VCI 1.2 cm con colapso de 60 % (respiración espontánea). VTI 21 cm; con elevación de piernas, 22 cm (+5 %). ¿Interpretación?",
     pre:st=>{st.esc={v:"vci",dmax:1.2,dmin:.45}},
     op:[{t:"Hipovolemia: la VCI pequeña pide otros 2 L de cristaloide IV",pts:0,sig:"n2",ef:st=>{st.esc={v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:22,txt:["VTI 21 → 22","+5 %"]}},fb:"La VCI colapsable no predice respuesta. El VTI no subió con las piernas: el gasto no aumentará con líquido."},
-     {t:"ΔVTI de 5 %: es respondedora, da otro bolo de 500 mL",pts:0,sig:"n2",ef:st=>{st.esc={v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:22,txt:["VTI 21 → 22","+5 %"]}},fb:"El corte es ≥10–15 %. Un 5 % está dentro del error de medición."},
+     {t:"ΔVTI de 5 %: es respondedora, da otro bolo de 500 mL",pts:0,sig:"n2",ef:st=>{st.esc={v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:22,txt:["VTI 21 → 22","+5 %"]}},fb:"El corte es ≥10 % (Monnet 2016). Un 5 % está dentro del error de medición."},
      {t:"VCI pequeña, pero el VTI no sube: no responde a volumen",pts:2,sig:"n2",ef:st=>{st.esc={v:"a4c",m:"dop",dop:"tsvi",gate:[54,42],vti:22,txt:["VTI 21 → 22","+5 %"]}},fb:"Exacto: la prueba dinámica manda. VTI de 21 cm con FEVI hiperdinámica: gasto conservado."}]},
    n2:{t:"¿Qué haces con la hipotensión?",
-    op:[{t:"Subir norepinefrina hacia PAM ≥65 y sumar vasopresina",pts:2,sig:"n3",ef:st=>{st.pam=68;st.fc=104;st.uo=40},fb:"Surviving Sepsis 2021: vasopresina si la norepinefrina pasa de 0.25–0.5 µg/kg/min. PAM 68 y mejora la uresis."},
+    op:[{t:"Norepinefrina a PAM 65; vasopresina si la dosis sube",pts:2,sig:"n3",ef:st=>{st.pam=68;st.fc=104;st.uo=40},fb:"SSC 2026: vasopresina si la norepinefrina va en aumento (SSC 2021: al llegar a 0.25–0.5 µg/kg/min). PAM 68 y mejora la uresis."},
      {t:"Bolo de 1 L de cristaloide guiado por la VCI que colapsa",pts:0,sig:"n3",ef:st=>{st.pam=61;st.sat=91},fb:"No sube la PAM y aparecen líneas B: líquido que no aumenta el gasto solo se acumula."},
      {t:"Dobutamina, porque el corazón ya no responde al líquido",pts:0,sig:"n3",ef:st=>{st.pam=56;st.fc=130},fb:"Con VTI de 21 cm el gasto no es bajo. La dobutamina vasodilata y taquicardiza: la PAM cae."}]},
    n3:{t:"VTI 21 cm, FEVI hiperdinámica, VCI pequeña y PAM baja. ¿Qué fenotipo es?",
@@ -533,7 +544,7 @@ const CASOS=[
      {t:"Cardiogénico con gasto bajo por miocardiopatía",pts:0,sig:"fin",fb:"El VTI de 21 cm y la FEVI alta descartan bajo gasto."},
      {t:"Vasopléjico: gasto conservado con resistencias bajas",pts:2,sig:"fin",fb:"Correcto: el problema es el tono vascular. Se trata con vasopresor y control de la fuente."}]}},
   fin:st=>"PAM final "+st.pam+" mmHg. Una VCI pequeña no es una orden de dar líquido: confírmalo con una prueba dinámica (VTI con elevación de piernas).",
-  ref:"Monnet, Intensive Care Med 2016;42:1935 · Surviving Sepsis 2021, Crit Care Med 2021;49:e1063 · Mercadal, Ultrasound J 2022;14:36"}),
+  ref:"Monnet, Intensive Care Med 2016;42:1935 · Surviving Sepsis 2026 (ley anterior: SSC 2021, Crit Care Med 2021;49:e1063) · Mercadal, Ultrasound J 2022;14:36"}),
  caso({id:"pocus_c3",titulo:"Hiponatremia: ¿cuánto volumen tiene?",
   intro:"Mujer de 72 años con náusea; toma clortalidona. Na 121 mmol/L, osmolalidad urinaria 410, Na urinario 28 mmol/L. La exploración no es concluyente.",
   st:{na:121,fc:96,pam:70,esc:{v:"vci",dmax:.8,dmin:.3}},
@@ -570,7 +581,7 @@ const CASOS=[
      {t:"Más diálisis, menos heparina y repetir el eco",pts:2,sig:"fin",fb:"Derrame asociado a diálisis insuficiente: más diálisis y menos heparina. Reevalúa en días."},
      {t:"Subir la heparina para que se reabsorba el derrame",pts:0,sig:"fin",fb:"La heparina aumenta el riesgo de hemopericardio."}]}},
   fin:st=>"SpO₂ final "+st.sat+" %. En HD, las líneas B miden el agua del pulmón; el derrame sin colapso de cavidades se vigila.",
-  ref:"Zoccali (LUST), Kidney Int 2021;100:1325 · ESC 2025 miocarditis y pericarditis · Koratala (IAPN), Clin Kidney J 2024;17:sfae245"}),
+  ref:"Zoccali (LUST), Kidney Int 2021;100:1325 · ESC 2025 miocarditis y pericarditis (Schulz-Menger, Eur Heart J 2025;46:3952) · Koratala (IAPN), Clin Kidney J 2024;17:sfae245"}),
  caso({id:"pocus_c5",titulo:"Taponamiento urémico",
   intro:"Mujer de 38 años con ERC 5 sin diálisis (BUN 160 mg/dL). TA 84/60, FC 120, pulso paradójico de 18 mmHg e ingurgitación yugular.",
   st:{pam:68,fc:120,sat:93,esc:{v:"sub",derr:3,tap:1}},
@@ -588,26 +599,26 @@ const CASOS=[
      {t:"Esperar a que el derrame recurra para decidir diálisis",pts:0,sig:"fin",ef:st=>{st.esc={v:"sub",derr:2}},fb:"La pericarditis urémica es indicación de iniciar diálisis."},
      {t:"Iniciar HD sin UF agresiva y con heparina mínima",pts:2,sig:"fin",fb:"Correcto: la diálisis trata la causa. Vigila la recurrencia con eco."}]}},
   fin:st=>"PAM final "+st.pam+" mmHg. En taponamiento: drenar y dar precarga; nunca UF ni diurético.",
-  ref:"ESC 2025 miocarditis y pericarditis · Argaiz, Kidney360 2021;2:1326 · Comprehensive Clinical Nephrology 7.ª ed."}),
+  ref:"ESC 2025 miocarditis y pericarditis (Schulz-Menger, Eur Heart J 2025;46:3952) · ASE 2013 pericardio (Klein, JASE 2013;26:965) · Argaiz, Kidney360 2021;2:1326 · Comprehensive Clinical Nephrology 7.ª ed."}),
  caso({id:"pocus_c6",titulo:"Síndrome nefrótico y disnea súbita: VD dilatado",
-  intro:"Hombre de 58 años con nefropatía membranosa (albúmina 1.8 g/dL). Disnea súbita, SpO₂ 86 %, TA 96/60, FC 118.",
-  st:{pam:72,fc:118,sat:86,esc:{v:"a4c",vd:1.8,mc:1,tapse:11}},
+  intro:"Hombre de 58 años con nefropatía membranosa (albúmina 1.8 g/dL). Disnea súbita, SpO₂ 91 %, TA 112/70, FC 110.",
+  st:{pam:84,fc:110,sat:91,esc:{v:"a4c",vd:1.8,mc:1,tapse:11}},
   nodos:{
    n1:{t:"VD/VI 1.3 con McConnell, septum en D en sístole y diástole, TAPSE 12 mm y perfil A bilateral. ¿Interpretación?",
     op:[{t:"Edema pulmonar del nefrótico: el perfil A lo confirma",pts:0,sig:"n2",ef:st=>{st.esc={v:"pec",vd:1.7,dsig:2}},fb:"El perfil A descarta edema pulmonar. El VD habla de otra cosa."},
      {t:"Sobrecarga aguda del VD compatible con TEP; busca TVP",pts:2,sig:"n2",ef:st=>{st.esc={v:"pec",vd:1.7,dsig:2}},fb:"El nefrótico con albúmina <2.5 tiene alto riesgo trombótico. VD dilatado + perfil A + disnea súbita = TEP."},
      {t:"Taponamiento: el septum en D indica compresión externa",pts:0,sig:"n2",ef:st=>{st.esc={v:"pec",vd:1.7,dsig:2}},fb:"No hay derrame. El septum en D es sobrecarga de presión del VD."}]},
-   n2:{t:"TVP femoral confirmada, troponina alta, TA 96/60 sostenida. ¿Riesgo y conducta?",
+   n2:{t:"TVP femoral confirmada, troponina alta, TA 112/70 sostenida. ¿Riesgo y conducta?",
     op:[{t:"Bajo riesgo: rivaroxabán y alta a su domicilio hoy",pts:0,sig:"n3",ef:st=>{st.pam=56},fb:"Con disfunción del VD y troponina alta no es de bajo riesgo."},
      {t:"Alto riesgo: trombólisis sistémica inmediata",pts:0,sig:"n3",fb:"Sin hipotensión (<90 sostenida) es intermedio-alto: se vigila y se reserva la reperfusión."},
-     {t:"Intermedio-alto: heparina no fraccionada y vigilar",pts:2,sig:"n3",fb:"Correcto (ESC 2019). La HNF permite revertir y trombolizar si se deteriora."}]},
+     {t:"Intermedio-alto: heparina no fraccionada y vigilar",pts:2,sig:"n3",fb:"Correcto (ESC 2019; AHA/ACC 2026: categoría C). La HNF se prefiere si quizá necesite reperfusión; si no, HBPM."}]},
    n3:{t:"A las 3 h: TA 78/50 con norepinefrina. ¿Qué haces?",
     pre:st=>{st.pam=58;st.fc=128},
     op:[{t:"Ahora es de alto riesgo: reperfusión sin demora",pts:2,sig:"fin",ef:st=>{st.pam=76;st.sat=93;st.esc={v:"a4c",vd:1.2,tapse:16}},fb:"Trombólisis de rescate. A las 2 h, TA 112/70 y el VD se reduce."},
      {t:"Bolo de 2 L de cristaloide para llenar el VD",pts:0,sig:"fin",ef:st=>{st.pam=50},fb:"El VD dilatado no tolera volumen: el septum comprime más al VI."},
      {t:"Mantener heparina y esperar 24 h la respuesta",pts:0,sig:"fin",ef:st=>{st.pam=48},fb:"El choque obstructivo no espera."}]}},
   fin:st=>"PAM final "+st.pam+" mmHg. VD/VI >1, McConnell y perfil A orientan a TEP; la hemodinámica decide la reperfusión.",
-  ref:"ESC 2019 TEP (Konstantinides, Eur Heart J 2020;41:543) · Mukherjee (ASE), JASE 2025;38:141 · KDIGO 2021 glomerulares (anticoagulación en membranosa)"}),
+  ref:"ESC 2019 TEP (Konstantinides, Eur Heart J 2020;41:543) · AHA/ACC 2026 TEP (categorías A–E) · Mukherjee (ASE), JASE 2025;38:141 · KDIGO 2021 glomerulares (anticoagulación en membranosa)"}),
  caso({id:"pocus_c7",titulo:"Hidronefrosis en el injerto",
   intro:"Mujer de 41 años, trasplante renal hace 3 semanas. Cr 1.1 → 2.0 mg/dL en 4 días, sin fiebre, uresis baja.",
   st:{cr:2,uo:25,esc:{v:"inj",hn:2,L:11.5}},
