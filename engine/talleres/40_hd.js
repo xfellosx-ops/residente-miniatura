@@ -90,7 +90,7 @@ function hdGotas(x,pts,c,t,vel){ // puntos que viajan por la línea (flujo)
  for(let k=0;k<4;k++){let s=((t*vel/1000)+k*L/4)%L;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const f=s/seg[i],X=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,Y=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;hdPx(x,X-1,Y-1,2,2,c);break}s-=seg[i]}}}
 function hdBomba(x,cx,cy,c,t,vel){hdPx(x,cx-7,cy-7,14,14,"#17283a");x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.arc(cx*2,cy*2,12,0,7);x.stroke();
  const a=(t*vel/40000)%(Math.PI*2);for(let k=0;k<2;k++){const an=a+k*Math.PI;x.fillStyle=c;x.beginPath();x.arc(cx*2+Math.cos(an)*7,cy*2+Math.sin(an)*7,3,0,7);x.fill()}}
-function hdMaq(x,v,t){
+function hdMaq(x,v,t,oculta){
  const R=hdCalc(v),P=TPAL;t=t||0;x.fillStyle=P.scr;x.fillRect(0,0,320,192);
  hdPx(x,0,0,160,10,"#0b2338");hdTx(x,(R.hdf?"HDF POST":"HD")+" · "+tN(R.tmin,0)+" min",3,1.5,"#9fe8ff",9);
  const parp=R.al.length&&Math.floor(t/420)%2===0;
@@ -125,10 +125,11 @@ function hdMaq(x,v,t){
  fila(2,"TMP",R.tmp+"",R.tmp>300?P.bad:R.tmp>250?P.warn:"#9fe8ff");
  fila(3,"COND",tN(R.cond,1),"#9fe8ff");fila(4,"TEMP",tN(R.temp,1)+"°",R.temp>37?P.bad:R.temp>=36.5?P.warn:P.ok);
  fila(5,"UF",tN(R.uf,1)+" L "+tN(R.uf*1000/R.th,0)+"/h",R.ufr>13?P.bad:R.ufr>10?P.warn:P.ok);
- fila(6,"Kt/V",tN(R.kv,2),hdNivKtv(R.kv)==="ok"?P.ok:hdNivKtv(R.kv)==="warn"?P.warn:P.bad);
- fila(7,"Na→",tN(R.napost,0),Math.abs(R.dNa)>8?P.bad:"#9fe8ff");
+ fila(6,"Kt/V",oculta?"?":tN(R.kv,2),oculta?"#6f8aa3":hdNivKtv(R.kv)==="ok"?P.ok:hdNivKtv(R.kv)==="warn"?P.warn:P.bad);
+ fila(7,"Na→",oculta?"?":tN(R.napost,0),oculta?"#6f8aa3":Math.abs(R.dNa)>8?P.bad:"#9fe8ff");
  // barra inferior
  hdPx(x,0,88.5,160,7.5,"#0b2338");
+ if(oculta){pFila(x,[["URR ?","#6f8aa3"],["eKt/V ?","#6f8aa3"],["K→ ?","#6f8aa3"],["HCO₃→ ?","#6f8aa3"]],4,316,179,9);return}
  pFila(x,[["URR "+tN(R.urr*100,0)+"%",R.urr<.65?P.warn:P.ok],["eKt/V "+tN(R.ekv,2),R.ekv<1.05?P.warn:"#9fe8ff"],["K→"+R.kpost.toFixed(1),R.kpost<3?P.warn:"#9fe8ff"],["HCO₃→"+tN(R.bpost,0),R.bpost>30?P.warn:"#9fe8ff"]],4,316,179,9)}
 
 /* ---------- 1. SIMULADOR ---------- */
@@ -493,10 +494,8 @@ function hdMon(st){const R=hdCalc(st),V=hdPost(st);return [["TA sistólica",st.p
  ["Qb / t",tN(R.qb,0)+" · "+tN(R.tmin,0)+" min","ok"],["UF",tN(R.ufr,1)+" mL/kg/h",hdNivUfr(R.ufr)],["spKt/V",V?tN(R.kv,2):"?",V?hdNivKtv(R.kv):""],
  ["Na post",V?tN(R.napost,0)+" ("+(R.dNa>0?"+":"")+tN(R.dNa,0)+")":"?",V?hdNivNa(R.dNa):""],["K post",V?hdK(R.kpost):"?",V?(R.kpost<3?"bad":"ok"):""],["HCO₃ post",V?tN(R.bpost,0):"?",V?(R.bpost>30?"warn":"ok"):""],
  ["PA / PV",R.pa+" / "+R.pv,R.pa<-250||R.pv>250?"bad":"ok"],["Riesgo hipot.",R.rh>=55?"alto":R.rh>=30?"medio":"bajo",hdNivRh(R.rh)]].concat(R.hdf?[["V conv",tN(R.vconv,1)+" L",R.vconv<23?"warn":"ok"],["FF",tN(R.ffb,0)+" %",R.ffb>30?"bad":"ok"]]:[])}
-const hdCv=(x,st)=>{hdMaq(x,st,Date.now());if(hdPost(st))return;
- // tapa los valores post de la pantalla hasta la decisión (lógica del caso; el dibujo del monitor no cambia)
- hdPx(x,118,68,42,19,TPAL.scr);hdTx(x,"?",121,69,"#6f8aa3",9);hdTx(x,"?",121,78.5,"#6f8aa3",9);
- hdPx(x,0,88.5,160,7.5,"#0b2338");hdTx(x,"URR ?  eKt/V ?  K→ ?  HCO₃→ ?",2,89.5,"#6f8aa3",9)};
+// oculta los valores post de la pantalla hasta la decisión (lógica del caso)
+const hdCv=(x,st)=>{hdMaq(x,st,Date.now(),!hdPost(st))};
 const HD_CASOS=[
 {id:"hd_c1",titulo:"Hipotensión a la mitad de la sesión",
  intro:'Mujer de 68 años, diabética. Ganó 4.2 kg; prescripción de 3.5 h. A las 2 h: TA 82/50, náusea y bostezos.',
