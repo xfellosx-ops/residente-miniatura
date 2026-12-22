@@ -10,6 +10,7 @@
    Haffner D y cols. XLH, recomendaciones actualizadas. Nat Rev Nephrol 2025;21:330-354 (doi 10.1038/s41581-024-00926-x);
    Servais A y cols. Cystinuria: clinical practice recommendation. Kidney Int 2021;99:48-58 (doi 10.1016/j.kint.2020.06.035);
    Barth JH, Jones RG, Payne RB. TmP/GFR. Ann Clin Biochem 2000 (algoritmo de Kenny-Glen; nomograma de Walton-Bijvoet, Lancet 1975);
+   Priyadarshi M y cols. Bartter-like inducido por antibióticos (aminoglucósidos y otros). J Antimicrob Chemother 2025;80:1784 (doi 10.1093/jac/dkaf154);
    Kamel KS, Halperin ML. Curr Opin Nephrol Hypertens 2011 (por qué el TTKG ya no se recomienda);
    Fenske W y cols. NEJM 2018 y Refardt J y cols. NEJM 2023 (copeptina en poliuria-polidipsia). */
 (()=>{
@@ -83,7 +84,7 @@ const TRS={
   {id:"cldn",n:"Claudinas 16/19",col:"#f08a24",fx:"Poro paracelular que deja pasar Ca²⁺ y Mg²⁺, impulsado por el voltaje positivo.",tp:"Hipomagnesemia familiar con hipercalciuria y nefrocalcinosis (HFHNC); progresa a ERC.",gen:"CLDN16 · AR · CLDN19 · AR (con miopía grave y nistagmo)",dx:"Diuréticos de asa: al borrar el voltaje pierden Ca y Mg.",tip:"Mg bajo + Ca urinario alto + nefrocalcinosis = claudinas. La tiazida no corrige el Mg.",mv:[["Mg²⁺",C_MG,"l","s","p"],["Ca²⁺",C_CA,"l","s","p"]]}],
  tcd:[
   {id:"ncc",n:"NCC",col:"#4f9de8",fx:"Reabsorbe Na⁺ y Cl⁻ (≈5–10 % del Na filtrado). Lo activan WNK–SPAK.",tp:"Gitelman: hipopotasemia, alcalosis, hipomagnesemia e hipocalciuria. Si se activa de más: Gordon (PHA2).",gen:"SLC12A3 · AR",dx:"Tiazidas (hidroclorotiazida, clortalidona).",tip:"Gitelman = tiazida crónica: Ca/Cr <0.2 mmol/mmol y FE Mg >4 %.",mv:[["Na⁺",C_NA,"l","c","a"],["Cl⁻",C_CL,"l","c","a"]]},
-  {id:"trpm6",n:"TRPM6",col:"#f08a24",fx:"Canal apical de Mg²⁺ (ajuste fino final del Mg). También en el intestino.",tp:"Hipomagnesemia con hipocalcemia secundaria (HSH): Mg <0.5 mg/dL, convulsiones neonatales.",gen:"TRPM6 · AR",dx:"Inhibidores de bomba de protones (intestino), anti-EGFR (cetuximab), tacrolimus y ciclosporina.",tip:"Hipocalcemia que no responde a calcio en lactante: mide Mg (HSH).",mv:[["Mg²⁺",C_MG,"l","c","a"]]},
+  {id:"trpm6",n:"TRPM6",col:"#f08a24",fx:"Canal apical de Mg²⁺ (ajuste fino final del Mg). También en el intestino.",tp:"Hipomagnesemia con hipocalcemia secundaria (HSH): Mg muy bajo (a menudo <0.5 mg/dL), convulsiones en lactantes.",gen:"TRPM6 · AR",dx:"Inhibidores de bomba de protones (intestino), anti-EGFR (cetuximab), tacrolimus y ciclosporina.",tip:"Hipocalcemia que no responde a calcio en lactante: mide Mg (HSH).",mv:[["Mg²⁺",C_MG,"l","c","a"]]},
   {id:"wnk",n:"WNK/KLHL3/CUL3",col:"#e07ad0",fx:"Cinasas WNK activan SPAK–NCC; KLHL3–CUL3 marcan a WNK para degradarlas.",tp:"Gordon (PHA2/FHHt): HTA, hiperpotasemia, acidosis hiperclorémica, renina baja; muy sensible a tiazidas.",gen:"WNK4 · AD · WNK1 · AD · KLHL3 · AD o AR · CUL3 · AD (el más grave, a menudo de novo)",dx:"Lo contrario: tacrolimus activa NCC (HTA con K alto). Las tiazidas lo corrigen.",tip:"HTA + K alto + acidosis con TFG normal: Gordon; trata con tiazida.",mv:[["Na⁺",C_NA,"l","c","a"],["Cl⁻",C_CL,"l","c","a"]]}],
  col:[
   {id:"enac",n:"ENaC",col:"#f5d33a",fx:"Canal de Na⁺ de la célula principal; su entrada crea la carga negativa que saca K⁺ y H⁺.",tp:"Ganancia: Liddle (HTA, K bajo, renina y aldosterona bajas). Pérdida: PHA1 sistémico (sal, K alto, pulmón).",gen:"SCNN1B/SCNN1G · AD (Liddle) · SCNN1A/B/G · AR (PHA1 sistémico)",dx:"Amilorida, triamtereno, trimetoprim y pentamidina (hiperpotasemia).",tip:"Liddle responde a amilorida, no a espironolactona.",mv:[["Na⁺",C_NA,"l","c","a"],["K⁺",C_K,"c","l","a"]]},
@@ -185,7 +186,7 @@ function patron(v){
     add("Bartter 3 clásico (ClC-Kb)",2+(v.edad==="nin"||v.edad==="lac"?2:0)+(!loCaU&&!hiCaU?1:0)+(hipoMg?1:0),"inicio en la infancia, calciuria variable","asa","CLCNKB (AR); puede parecer Gitelman.");
     if(v.edad==="neo"&&X==="poli"&&v.sexo==="m")add("Bartter 5 transitorio (MAGED2)",6,"polihidramnios grave en feto varón","asa","Ligado al X; suele resolverse en semanas.");
     if(Ca!=null&&Ca<8.5&&hiCaU)add("Hipocalcemia AD con patrón Bartter (CaSR activante)",6+(v.pth==="baja"||v.pth==="nl"?2:0),"Ca bajo con Ca urinario alto","asa","CASR; no normalices el Ca (nefrocalcinosis).");
-    if(F==="amg"||F==="cis")add("Bartter/Gitelman adquirido por fármaco",6,F==="amg"?"aminoglucósido activa CaSR":"cisplatino daña el TCD","asa","Suele mejorar al retirar el fármaco.")}}}
+    if(F==="amg"||F==="cis")add("Bartter/Gitelman adquirido por fármaco",6,F==="amg"?"aminoglucósido activa CaSR":"cisplatino daña el TCD","asa","Suele mejorar al retirar el fármaco (Priyadarshi, JAC 2025).")}}}
  /* Hiperpotasemia */
  if(hiperK){
   if(hta&&(renB||v.ren==="nd")&&!aldA)add("Gordon / PHA2 (WNK4, WNK1, KLHL3, CUL3)",5+(acid?2:0)+(hiCaU?1:0)+(renB?2:0)+(F==="cni"?-2:0),"HTA + K alto"+(acid?" + acidosis hiperclorémica":"")+" con renina baja","tcd","Tiazida a dosis baja lo corrige.");
@@ -273,7 +274,7 @@ const TABLAS=[
   filas:[["Defecto","Secreción de H⁺ (intercalada α)","Reabsorción de HCO₃⁻ (TCP)","Hipoaldosteronismo o resistencia"],["K sérico","Bajo","Bajo (empeora con álcali)","Alto"],
    ["HCO₃ sérico","Puede ser <10","14–20 (umbral)","17–22"],["pH urinario en acidosis","Siempre >5.5","<5.5 bajo el umbral","<5.5 casi siempre"],["BAU","Positiva (NH₄⁺ bajo)","Negativa","Positiva (NH₄⁺ bajo por K alto)"],
    ["FE HCO₃ con carga","<5 %",">15 %","5–10 %"],["Citrato urinario","Muy bajo","Normal o alto","Normal"],["Ca urinario","Alto","Normal","Normal o bajo"],["Nefrocalcinosis/litiasis","Sí","Rara","No"],
-   ["Otros","Raquitismo, sordera (ATP6V1B1)","Fanconi, raquitismo, osteomalacia","Diabetes, ERC, fármacos"],["Álcali","1–3 mEq/kg/d adulto; más en niños; citrato de K","10–20 mEq/kg/d + K; tiazida ayuda","Poco; corrige el K (dieta, diurético, quelante, fludrocortisona)"]],
+   ["Otros","Raquitismo, sordera (ATP6V1B1)","Fanconi, raquitismo, osteomalacia","Diabetes, ERC, fármacos"],["Álcali","1–2 mEq/kg/d adulto; más en niños; citrato de K","10–20 mEq/kg/d + K; tiazida ayuda","Poco; corrige el K (dieta, diurético, quelante, fludrocortisona)"]],
   nota:"Tipo 3 = mixta por déficit de anhidrasa carbónica II (osteopetrosis, calcificación cerebral). ATR distal hiperpotasémica (de voltaje): pH urinario >5.5 con K alto (obstrucción, amilorida).",
   ref:"Trepiccione F, NDT 2021;36:1585 (ERKNet/ESPN ATRd) · CCN 7.ª ed.",
   dib:(x,f)=>{ttl(x,"pH URINARIO EN ACIDOSIS");[["T1",6.6,TPAL.rojo],["T2",5.2,TPAL.azul],["T4",5.1,TPAL.verde]].forEach(([l,u,c],i)=>{const y=20+i*24;tTxt(x,l,4,y,c,7);tBox(x,22,y+2,130,6,"#16243a");
@@ -595,7 +596,7 @@ caso("cistinuria","Litiasis recurrente de cistina",
   {t:"rBAT/b⁰⁺AT (SLC3A1 o SLC7A9)",pts:2,sig:"n2",fb:D("Correcto: cistinuria (AR); se pierden cistina, ornitina, lisina y arginina, pero solo la cistina precipita.","Tipo A: SLC3A1. Tipo B: SLC7A9 (portadores con cistinuria leve a veces). No es Fanconi.")}]},
  n2:{t:"Uresis 1.4 L/día, pH urinario 5.8. ¿Plan inicial?",op:[
   {t:"Tiazida y restricción de calcio",pts:0,sig:"n3",ef:s=>mv(s,{est:"nuevo cálculo",lv:"bad"}),fb:"Eso es para hipercalciuria; no cambia la solubilidad de la cistina."},
-  {t:"Agua >3 L/día y citrato de K a pH 7.5",pts:2,sig:"n3",ef:s=>mv(s,{uph:7.4,vol:"3.2 L/día",est:"sin cálculos nuevos",lv:"ok"}),fb:D("Correcto: diluir (cistina <250 mg/L) y alcalinizar a pH 7.5. Reduce sal y proteína animal.","Servais 2021: uresis ≥3 L/día, incluida la noche; citrato de potasio preferido al de sodio (el Na aumenta la cistinuria).")},
+  {t:"Agua >3 L/día y citrato de K a pH 7.5",pts:2,sig:"n3",ef:s=>mv(s,{uph:7.4,vol:"3.2 L/día",est:"sin cálculos nuevos",lv:"ok"}),fb:D("Correcto: diluir (cistina <250 mg/L) y alcalinizar a pH 7.5–8. Reduce sal y proteína animal.","Servais 2021: uresis ≥3 L/día, incluida la noche; citrato de potasio preferido al de sodio (el Na aumenta la cistinuria).")},
   {t:"Alopurinol y acidificar la orina",pts:0,sig:"n3",ef:s=>mv(s,{uph:5.4,est:"nuevo cálculo",lv:"bad"}),fb:"Acidificar baja la solubilidad de la cistina."}]},
  n3:{t:"Un año después, otro cálculo pese a buena adherencia. ¿Qué agregas?",op:[
   {t:"Litotricia en cada episodio, sin más cambios",pts:1,fb:"Resuelve el cálculo, no la recurrencia; además la cistina es dura para la litotricia."},
