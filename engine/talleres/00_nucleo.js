@@ -105,3 +105,35 @@ function tTabla(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl
  const cv=pn.querySelector(".tscr");if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;const dr=()=>{x.save();x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);try{def.dib(x,f++,sel)}catch(e){}x.restore()};dr();
   const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dr()},110);T.iv.add(iv)}
  $("#tlb").onclick=back;KEYA=back}
+
+/* Consola de simulación por pasos (p. ej. "paciente virtual"): perfil + tratamiento + acciones que avanzan el tiempo.
+   def={id,titulo,intro, grupos:[{t:"Perfil",vivo:false,campos:[{k,lab,u,v,step,opts}]}],
+        acciones:[{t:"▶ 1 MES",alt:false,fn:(V,E)=>{muta E}}], init:(V)=>estadoInicial,
+        res:(V,E)=>[{lab,val,u,d,nivel,nota}], consejos:(V,E)=>[["ok|warn|bad","texto html"]],
+        pantalla:(ctx,V,E)=>dibujo (canvas 320×192, pon tú setTransform(2,...) si quieres 160×96), formula, ref}
+   Los campos de un grupo con vivo:true solo cambian el futuro; cambiar cualquier otro reinicia la simulación. */
+function tSim(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;
+ const V={};def.grupos.forEach(g=>g.campos.forEach(c=>V[c.k]=c.v));const S=tS();const mem=(S.sim||{})[def.id];if(mem)Object.keys(V).forEach(k=>{if(mem[k]!=null)V[k]=mem[k]});
+ let E=def.init(V);
+ const campo=c=>'<label class="tlab">'+esc(c.lab)+(c.u?' <span class="small">('+esc(c.u)+')</span>':'')+
+  (c.opts?'<select class="tin" data-k="'+c.k+'">'+c.opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(V[c.k])?' selected':'')+'>'+esc(o[1])+'</option>').join("")+'</select>'
+  :'<input class="tin" type="number" inputmode="decimal" data-k="'+c.k+'" value="'+esc(V[c.k])+'"'+(c.step!=null?' step="'+c.step+'"':' step="any"')+'>')+'</label>';
+ pn.innerHTML='<div class="who" data-mj>'+esc(def.titulo)+'</div>'+(def.intro?'<div class="box small">'+def.intro+'</div>':'')+
+  '<canvas class="tscr" width="320" height="192"></canvas><div id="tres"></div><div id="tcon"></div>'+
+  '<div class="row">'+def.acciones.map((a,i)=>'<button class="btn'+(a.alt?' alt':'')+'" data-a="'+i+'">'+esc(a.t)+'</button>').join("")+'</div>'+
+  def.grupos.map((g,i)=>'<details'+(g.cerrado?'':' open')+'><summary><b>'+esc(g.t)+'</b></summary><div class="tgrid">'+g.campos.map(campo).join("")+'</div></details>').join("")+
+  (def.formula?'<details class="box small"><summary>📐 <b>Cómo se mueve el modelo</b> (toca)</summary>'+def.formula+'</details>':'')+
+  (def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+'<div class="row"><button class="btn alt" id="tcb">ATRÁS</button></div>';
+ const cv=pn.querySelector(".tscr"),ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+ const pinta=()=>{let R=[];try{R=def.res(V,E)||[]}catch(e){R=[{lab:"Revisa los datos",val:"",nivel:"warn"}]}
+  $("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
+  let C=[];try{C=def.consejos?def.consejos(V,E)||[]:[]}catch(e){C=[]}
+  $("#tcon").innerHTML=C.length?C.map(c=>'<div class="tres '+(c[0]||"")+'"><div>'+c[1]+'</div></div>').join(""):"";
+  try{def.pantalla(ctx,V,E)}catch(e){}
+  S.sim=S.sim||{};S.sim[def.id]=Object.assign({},V)};
+ const lee=()=>pn.querySelectorAll("[data-k]").forEach(e=>{let c=null;def.grupos.forEach(g=>g.campos.forEach(x=>{if(x.k===e.dataset.k)c=x}));
+  V[e.dataset.k]=c&&c.opts?(isNaN(+e.value)?e.value:+e.value):(e.value===""?null:+e.value)});
+ pn.querySelectorAll("[data-k]").forEach(e=>{const g=def.grupos.find(g=>g.campos.some(c=>c.k===e.dataset.k));
+  const h=()=>{lee();if(!g||!g.vivo)E=def.init(V);pinta()};e.oninput=h;e.onchange=()=>{h();save()}});
+ pn.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{unlockAudio();const a=def.acciones[+b.dataset.a];lee();try{const r=a.fn(V,E);if(r)E=r}catch(e){}pinta();save();sfx.small()});
+ pinta();$("#tcb").onclick=()=>{save();back()};KEYA=()=>{save();back()}}
