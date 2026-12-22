@@ -13,6 +13,12 @@
    gabapentina/pregabalina: Bouchard J y cols. AJKD 2022;79:88 · isoniazida: Mowry JB y cols. Pharmacotherapy 2021;41:463
    β-bloqueadores: Bouchard J y cols. Crit Care 2021;25:201 · calcioantagonistas: Wong A y cols. Clin Toxicol 2021;59:361
    cloroquina/quinina: Berling I y cols. JASN 2020;31:2475.
+   Validación en litio: DiSalvo PC y cols. Br J Clin Pharmacol 2021;87:3871 (EXTRIP supera a los criterios de París
+   cuando discrepan); Buckley NA y cols. Br J Clin Pharmacol 2020;86:999 (aplicados literalmente dializarían al 58 %).
+   Metotrexato sin glucarpidasa: Bielack SS y cols. J Cancer Res Clin Oncol 2024;150:441; Ramsey LB y cols. Oncologist 2018;23:52.
+   Dabigatrán: Pollack CV y cols. N Engl J Med 2017;377:431 (RE-VERSE AD). Organofosforados: Eddleston M, Annu Rev Pharmacol
+   Toxicol 2019;59:341. Paraquat: Gawarammana IB y Buckley NA, Br J Clin Pharmacol 2011;72:745; Li LR y cols.
+   Cochrane Database Syst Rev 2021;6:CD008084 (glucocorticoide con ciclofosfamida, certeza baja).
    Otras: dabigatrán (SIN recomendación EXTRIP) Khadzhynov D y cols. Thromb Haemost 2013;109:596;
    glucarpidasa: Ramsey LB y cols. Oncologist 2018;23:52; SILENT: Adityanjee y cols. Clin Neuropharmacol 2005;28:38;
    hemoadsorción: Kenda S y cols. Antibiotics 2026;15:409 (fármacos adsorbidos por CytoSorb), Supady A y cols.
@@ -47,16 +53,17 @@ const TOX_FICHAS=[
   reb:"Rebote marcado: el litio sale despacio del intracelular. Mide a las 6–12 h de terminar; a menudo hace falta otra sesión o TRRC seguida.",
   anti:"No hay antídoto. Suspende el litio y los fármacos que lo retienen (AINE, IECA/ARA, tiazida), hidrata con salina si hay depleción.",
   nota:"Crónica: el nivel engaña (el intracelular es alto) y la neurotoxicidad manda; aguda pura: nivel alto con poca clínica y buena respuesta renal. SILENT = secuela cerebelosa persistente > 2 meses.",
-  ref:"Decker, CJASN 2015;10:875 · Buckley, Br J Clin Pharmacol 2020;86:999"},
+  nota2:"Validación: cuando EXTRIP y los criterios de París discrepan, EXTRIP detecta mejor a quien se deteriora (4/19 no dializados empeoraron, 1 murió; DiSalvo 2021). Pero aplicados al pie de la letra dializarían al 58 % (Buckley 2020, 361 casos, solo 2.5 % se dializó): exige un criterio de nivel Y uno clínico antes de poner el catéter.",
+  ref:"Decker, CJASN 2015;10:875 · DiSalvo, Br J Clin Pharmacol 2021;87:3871 · Buckley, Br J Clin Pharmacol 2020;86:999"},
  {id:"salicil",nom:"Salicilatos (ácido acetilsalicílico)",pm:138,up:85,fut:.5,vd:.2,ke:12,ki:200,u:"mg/dL",c0:110,seg:30,
   grado:"DIALIZABLE por HD y hemoperfusión (evidencia B)",rec:"recomendado",mod:"HD intermitente (HP y TRRC solo si no hay HD; exanguinotransfusión en el neonato)",
   ini:["Intoxicación grave (1D): alteración del estado mental, SDRA con necesidad de oxígeno o falla del tratamiento estándar, sea cual sea el nivel.","Nivel > 100 mg/dL (7.2 mmol/L) (1D) o > 90 mg/dL (2D).","Con función renal alterada: > 90 mg/dL (1D) o > 80 mg/dL (2D).","pH ≤ 7.20 sin otra indicación (2D)."],
   fin:"Mejoría clínica y nivel claramente a la baja; repite gasometría y nivel cada 2–4 h.",
-  reb:"Rebote moderado por redistribución desde el SNC. La acidemia reparte el salicilato al cerebro: nunca intubes y dejes hipoventilar.",
+  reb:"El modelo casi no marca rebote (Vd 0.2 L/kg), pero en la práctica el nivel vuelve a subir por concreciones y absorción prolongada. La acidemia lo reparte al cerebro: nunca intubes y dejes hipoventilar.",
   anti:"Bicarbonato: alcaliniza orina (pH 7.5–8.0) y suero; repón potasio. Glucosa aunque la glucemia sea normal (neuroglucopenia).",
   nota:"Unión a proteínas saturable: en intoxicación la fracción libre sube y se dializa bien. Ver el caso completo en el taller ⚗️ Ácido-base.",
   ref:"Juurlink, Ann Emerg Med 2015;66:165"},
- {id:"metformina",nom:"Metformina (acidosis láctica)",pm:129,up:0,fut:1,vd:3,ke:35,ki:60,u:"mg/L",c0:40,seg:5,
+ {id:"metformina",nom:"Metformina (acidosis láctica)",pm:129,up:0,fut:1,vd:3,ke:35,ki:200,u:"mg/L",c0:40,seg:5,
   grado:"MODERADAMENTE DIALIZABLE (evidencia C)",rec:"recomendado",mod:"HD intermitente primero (baño de bicarbonato); TRRC si no hay HD o no la tolera",
   ini:["Intoxicación grave (1D).","Lactato > 20 mmol/L (1D).","pH ≤ 7.0 (1D).","Choque (1D) o falla de las medidas estándar (1D).","Sugerido: deterioro del estado de alerta (2D)."],
   fin:"Lactato < 3 mmol/L y pH > 7.35 (1D); vigila de cerca, porque suele hacer falta otra sesión.",
@@ -64,27 +71,27 @@ const TOX_FICHAS=[
   anti:"No hay antídoto. Bicarbonato solo como puente; trata la causa de la LRA.",
   nota:"La diálisis corrige la acidemia antes que el nivel. El nivel de metformina no se consigue a tiempo: decide con lactato, pH y clínica.",
   ref:"Calello, Crit Care Med 2015;43:1716 · Roberts, Clin Toxicol 2023;61:203"},
- {id:"metanol",nom:"Metanol",pm:32,up:0,fut:1,vd:.6,ke:8,ki:250,u:"mg/L",c0:900,seg:200,
+ {id:"metanol",nom:"Metanol",pm:32,up:0,fut:1,vd:.6,ke:8,ki:450,u:"mg/L",c0:900,seg:200,
   grado:"DIALIZABLE",rec:"recomendado",mod:"HD intermitente de alto flujo; TRRC es alternativa aceptable",
   ini:["Coma, convulsiones o déficit visual nuevo atribuidos al metanol.","pH ≤ 7.15 o acidosis metabólica persistente pese a antídoto y soporte.","Brecha aniónica > 24 mmol/L.","Metanol > 700 mg/L con fomepizol, > 600 con etanol o > 500 sin bloqueador de la alcohol-deshidrogenasa.","Función renal alterada."],
   fin:"Metanol < 200 mg/L con mejoría clínica; mantén fomepizol o etanol y folato durante toda la sesión.",
   reb:"Rebote leve del metanol, pero el formato sigue haciendo daño: repite gasometría y revisa la visión.",
-  anti:"Fomepizol 15 mg/kg y luego 10 mg/kg c/12 h (c/4 h durante la diálisis) o etanol con meta de 100–150 mg/dL; folato/ácido folínico 50 mg c/4–6 h.",
+  anti:"Fomepizol 15 mg/kg; luego 10 mg/kg c/12 h por 4 dosis y después 15 mg/kg c/12 h (c/4 h o infusión 1–1.5 mg/kg/h mientras dializas). Alternativa: etanol con meta de 100–150 mg/dL. Folato o ácido folínico 50 mg c/4–6 h.",
   nota:"Evita la anticoagulación sistémica: hay riesgo de hemorragia intracerebral (ganglios basales). El caso clínico está en el taller ⚗️.",
   ref:"Roberts, Crit Care Med 2015;43:461"},
- {id:"etilen",nom:"Etilenglicol",pm:62,up:0,fut:1,vd:.6,ke:10,ki:250,u:"mmol/L",c0:60,seg:4,
+ {id:"etilen",nom:"Etilenglicol",pm:62,up:0,fut:1,vd:.6,ke:10,ki:440,u:"mmol/L",c0:60,seg:4,
   grado:"DIALIZABLE por HD (evidencia B; glicolato C)",rec:"recomendado / sugerido según el criterio",mod:"HD intermitente; si no hay, TRRC antes que otras técnicas",
   ini:["Glicolato > 12 mmol/L o brecha aniónica > 27 (recomendado).","Glicolato 8–12 mmol/L o brecha aniónica 23–27 (sugerido).","Etilenglicol > 50 mmol/L o brecha osmolar > 50: sugerido con fomepizol, recomendado con etanol.","Clínica grave: coma, convulsiones o LRA (recomendado)."],
   fin:"Brecha aniónica < 18 mmol/L (recomendado) o etilenglicol < 4 mmol/L (sugerido).",
   reb:"Rebote leve. Con fomepizol y riñón sano, muchas intoxicaciones se manejan sin diálisis.",
-  anti:"Fomepizol o etanol (ajusta la dosis durante la diálisis); tiamina 100 mg y piridoxina 50–100 mg.",
+  anti:"Fomepizol 15 mg/kg y luego 10 mg/kg c/12 h (c/4 h durante la diálisis; sube a 15 mg/kg desde la quinta dosis) o etanol; tiamina 100 mg y piridoxina 50–100 mg.",
   nota:"Con glicolato ≤ 12 mmol/L (o BA ≤ 28) la mortalidad fue 3.6 % y la diálisis no mejoró el desenlace: el antídoto basta.",
   ref:"Ghannoum, Crit Care 2023;27:56"},
  {id:"valproato",nom:"Ácido valproico",pm:144,up:90,fut:.3,vd:.2,ke:10,ki:120,u:"mg/L",c0:1400,seg:100,
   grado:"MODERADAMENTE DIALIZABLE (evidencia B)",rec:"recomendado",mod:"HD intermitente; HP o TRRC si no hay HD",
-  ini:["Intoxicación grave (1D).","Nivel > 1300 mg/L (1D), edema cerebral (1D) o choque (1D).","Sugerido: nivel > 900 mg/L, coma o depresión respiratoria con ventilación mecánica, hiperamonemia aguda o pH ≤ 7.10 (2D)."],
-  fin:"Mejoría clínica (1D) o nivel de 50–100 mg/L (2D).",
-  reb:"Rebote por saturación de la unión a proteínas: al bajar el nivel vuelve a unirse y la fracción libre cae; mide nivel y amonio a las 6 h.",
+  ini:["Intoxicación grave (1D).","Nivel > 1300 mg/L (9000 µmol/L) (1D), edema cerebral (1D) o choque (1D).","Sugerido: nivel > 900 mg/L (6250 µmol/L), coma o depresión respiratoria con ventilación mecánica, hiperamonemia aguda o pH ≤ 7.10 (2D)."],
+  fin:"Mejoría clínica (1D) o nivel de 50–100 mg/L (350–700 µmol/L) (2D).",
+  reb:"El modelo no lo calcula (Vd 0.2 L/kg): el rebote real viene de la unión a proteínas, que al bajar el nivel vuelve a captar el fármaco, y de la absorción lenta. Mide nivel y amonio a las 6 h.",
   anti:"L-carnitina IV 100 mg/kg (máximo 6 g) y luego 15 mg/kg c/4 h en la hiperamonemia o la hepatotoxicidad.",
   nota:"Con 90 % de unión parecería no dializable, pero la unión se satura: a niveles tóxicos la fracción libre llega a 30 % o más.",
   ref:"Ghannoum, Clin Toxicol 2015;53:454"},
@@ -92,7 +99,7 @@ const TOX_FICHAS=[
   grado:"MODERADAMENTE DIALIZABLE",rec:"sugerido (recomendado con convulsiones o arritmias)",mod:"HD intermitente; HP o TRRC como alternativa; la hemoadsorción se ha usado, con evidencia muy débil",
   ini:["Intoxicación grave (2D).","Convulsiones múltiples refractarias al tratamiento (1D).","Arritmias que amenazan la vida (1D).","Sugerido: coma prolongado o depresión respiratoria con ventilación (2D), o toxicidad persistente con niveles que suben pese al carbón activado multidosis (2D)."],
   fin:"Mejoría clínica (1D) o nivel < 10 mg/L (2D). Continúa el carbón activado multidosis durante la sesión (1D).",
-  reb:"Rebote frecuente: absorción errática (bezoar, liberación prolongada) y salida desde el tejido. Mide a las 4–6 h de terminar.",
+  reb:"El porcentaje solo cuenta la redistribución; el rebote grande de la carbamazepina es por absorción errática (bezoar, liberación prolongada). Mide a las 4–6 h de terminar.",
   anti:"No hay antídoto. Carbón activado multidosis; bicarbonato si el QRS se ensancha.",
   nota:"Hiponatremia y QRS ancho acompañan al cuadro. El carbón multidosis solo no basta cuando el nivel sigue subiendo.",
   ref:"Ghannoum, Clin Toxicol 2014;52:993"},
@@ -100,19 +107,19 @@ const TOX_FICHAS=[
   grado:"MODERADAMENTE DIALIZABLE (evidencia C)",rec:"neutral: razonable en casos selectos",mod:"HD intermitente; HP como alternativa",
   ini:["Razonable en casos selectos de intoxicación grave (recomendación neutral, 3D).","Sugerido si hay coma prolongado, presente o esperado (2D).","Razonable si hay ataxia incapacitante prolongada (3D)."],
   fin:"Suspender cuando haya mejoría clínica (1D).",
-  reb:"Rebote moderado; la cinética es de orden cero a niveles altos, así que el nivel baja muy lento por sí solo.",
+  reb:"Rebote leve. Lo que engaña es la cinética de orden cero a niveles altos: el nivel baja lentísimo por sí solo y la ataxia dura días.",
   anti:"No hay antídoto. Soporte; cuida el extravasado y la hipotensión del fosfenitoína IV rápido.",
   nota:"La mortalidad es baja y la depuración extracorpórea aporta poco: casi nunca se dializa. Mide fenitoína libre si tienes.",
   ref:"Anseeuw, AJKD 2016;67:187"},
- {id:"teofilina",nom:"Teofilina",pm:180,up:55,fut:.6,vd:.5,ke:45,ki:150,u:"mg/L",c0:110,seg:15,
+ {id:"teofilina",nom:"Teofilina",pm:180,up:55,fut:.6,vd:.5,ke:45,ki:30,u:"mg/L",c0:110,seg:15,
   grado:"DIALIZABLE (evidencia A)",rec:"recomendado",mod:"HD intermitente (1C); HP si no hay HD; TRRC solo como último recurso",
-  ini:["Intoxicación grave (1C).","Aguda: nivel > 100 mg/L (1C).","Convulsiones, arritmias letales o choque (1D).","Nivel que sube pese al tratamiento óptimo o deterioro clínico (1D).","Crónica: > 60 mg/L, o > 50 mg/L si es menor de 6 meses o mayor de 60 años (2D)."],
-  fin:"Mejoría clínica o nivel < 15 mg/L (1D); vigila de cerca al terminar. Continúa el carbón multidosis (1D).",
-  reb:"Rebote claro. Las convulsiones de la teofilina son refractarias: benzodiacepinas y barbitúrico, no fenitoína.",
+  ini:["Intoxicación grave (1C).","Aguda: nivel > 100 mg/L (555 µmol/L) (1C).","Convulsiones, arritmias letales o choque (1D).","Nivel que sube pese al tratamiento óptimo o deterioro clínico (1D).","Crónica: > 60 mg/L (333 µmol/L), o > 50 mg/L (278 µmol/L) si es menor de 6 meses o mayor de 60 años (2D).","También se sugiere si no puedes dar descontaminación gastrointestinal (2D)."],
+  fin:"Mejoría clínica o nivel < 15 mg/L (83 µmol/L) (1D); vigila de cerca al terminar. Continúa el carbón multidosis (1D).",
+  reb:"Rebote real al terminar: vuelve a medir a las 2–4 h. Las convulsiones de la teofilina son refractarias: benzodiacepinas y barbitúrico, no fenitoína.",
   anti:"No hay antídoto. Carbón activado multidosis; β-bloqueo con esmolol en la taquiarritmia con hipotensión; repón potasio.",
   nota:"Hipopotasemia, hiperglucemia, acidosis láctica y taquicardia: cuadro β-adrenérgico. En la crónica el nivel de corte es mucho menor.",
   ref:"Ghannoum, Clin Toxicol 2015;53:215"},
- {id:"barbit",nom:"Barbitúricos de acción larga (fenobarbital)",pm:232,up:50,fut:.6,vd:.6,ke:8,ki:120,u:"mg/L",c0:120,seg:40,
+ {id:"barbit",nom:"Barbitúricos de acción larga (fenobarbital)",pm:232,up:50,fut:.6,vd:.6,ke:8,ki:200,u:"mg/L",c0:120,seg:40,
   grado:"DIALIZABLE (acción larga); los de acción corta, moderadamente",rec:"recomendado solo en el cuadro grave",mod:"HD intermitente; mantén el carbón activado multidosis durante la sesión",
   ini:["Solo en intoxicación grave por barbitúrico de acción larga.","Coma prolongado.","Depresión respiratoria con ventilación mecánica.","Choque.","Toxicidad persistente o niveles que suben pese al carbón activado multidosis."],
   fin:"Cuando haya mejoría clínica.",
@@ -122,11 +129,11 @@ const TOX_FICHAS=[
   ref:"Mactier, AJKD 2014;64:347"},
  {id:"paracet",nom:"Paracetamol (sobredosis masiva)",pm:151,up:20,fut:.85,vd:.9,ke:300,ki:200,u:"mg/L",c0:1000,seg:150,
   grado:"DIALIZABLE",rec:"sugerido solo en la sobredosis masiva con disfunción mitocondrial",mod:"HD intermitente (1D); aumenta la dosis de NAC porque también se dializa",
-  ini:["Nivel > 1000 mg/L si no se administra NAC (1D).","Signos de disfunción mitocondrial (alteración temprana del estado mental y acidosis metabólica grave antes de la falla hepática) con nivel > 700 mg/L sin NAC (1D).","Los mismos signos con nivel > 900 mg/L estando con NAC (1D)."],
+  ini:["Nivel > 1000 mg/L (≈ 6620 µmol/L) si no se administra NAC (1D).","Signos de disfunción mitocondrial (alteración temprana del estado mental y acidosis metabólica grave antes de la falla hepática) con nivel > 700 mg/L (4630 µmol/L) sin NAC (1D).","Los mismos signos con nivel > 900 mg/L (5960 µmol/L) estando con NAC (1D)."],
   fin:"Mejoría de la acidemia y del estado mental con nivel claramente a la baja.",
   reb:"Rebote leve. El riesgo real es hepático: la diálisis no sustituye a la NAC.",
   anti:"NAC es el tratamiento (sube la dosis o la velocidad durante la diálisis). Fomepizol se ha propuesto como adyuvante en la sobredosis masiva.",
-  nota:"Casi nunca se dializa: solo la ingesta enorme con acidemia y coma tempranos, cuadro de disfunción mitocondrial, no de hepatitis.",
+  nota:"Casi nunca se dializa: solo la ingesta enorme con acidemia y coma tempranos, cuadro de disfunción mitocondrial, no de hepatitis. Conversión: mg/L × 6.62 = µmol/L (PM 151); si tu laboratorio reporta µmol/L, divide entre 6.62 para comparar con los cortes.",
   ref:"Gosselin, Clin Toxicol 2014;52:856"},
  {id:"talio",nom:"Talio",pm:204,up:0,fut:1,vd:4,ke:3,ki:30,u:"mg/L",c0:1.5,seg:.1,
   grado:"LIGERAMENTE DIALIZABLE, pero se recomienda igual",rec:"recomendado en el cuadro grave",mod:"HD intermitente de alto flujo prolongada; la depuración extracorpórea supera a la renal pese al Vd grande",
@@ -149,26 +156,27 @@ const TOX_FICHAS=[
   ini:["No se recomienda ninguna depuración extracorpórea en la intoxicación grave por tricíclicos (1D)."],
   fin:"No aplica.",
   reb:"No aplica; cualquier descenso del nivel plasmático se repone al instante desde el tejido.",
-  anti:"Bicarbonato de sodio en bolo (1–2 mEq/kg) con QRS > 100 ms o hipotensión; meta de pH 7.45–7.55. Salina hipertónica si no cede; evita antiarrítmicos Ia, Ic y III.",
+  anti:"Bicarbonato de sodio en bolo (1–2 mEq/kg) con QRS > 100 ms o hipotensión; meta de pH 7.45–7.55. Salina hipertónica si no cede; emulsión lipídica al 20 % (1.5 mL/kg y luego 0.25 mL/kg/min) solo en extremis; evita antiarrítmicos Ia, Ic y III.",
   nota:"Vd de 15 L/kg y 95 % de unión: la diálisis no sirve. Si alguien pide diálisis en un tricíclico, la respuesta es bicarbonato y ECMO.",
   ref:"Yates, Semin Dial 2014;27:381"},
  {id:"mtx",nom:"Metotrexato",pm:454,up:50,fut:.5,vd:.6,ke:100,ki:60,u:"µmol/L",c0:30,seg:.1,
   grado:"MODERADAMENTE DIALIZABLE por HD",rec:"EN CONTRA de la diálisis; el tratamiento es la glucarpidasa",mod:"Glucarpidasa 50 U/kg IV; hidratación alcalina y folínico a dosis altas",
-  ini:["Se sugiere NO dializar cuando no hay glucarpidasa (recomendación débil).","Se recomienda NO dializar cuando sí se administra glucarpidasa.","Se recomienda NO dializar en lugar de dar glucarpidasa."],
+  ini:["Se sugiere NO dializar cuando no hay glucarpidasa (recomendación débil, evidencia muy baja).","Se recomienda NO dializar cuando sí se administra glucarpidasa.","Se recomienda NO dializar en lugar de dar glucarpidasa."],
   fin:"No aplica. Sigue el folínico guiado por niveles hasta que el metotrexato baje de 0.05–0.1 µmol/L.",
-  reb:"Rebote muy marcado tras la diálisis: el metotrexato se redistribuye rápido desde las células y desde el tercer espacio.",
+  reb:"Con riñón funcionante el modelo marca poco rebote; con LRA (cámbiala arriba) el nivel vuelve a subir en horas, porque el metotrexato se redistribuye desde las células y el tercer espacio.",
   anti:"Glucarpidasa (hidroliza el metotrexato en minutos). Umbrales de Ramsey 2018 con LRA: > 30 µmol/L a las 36 h, > 10 a las 42 h o > 5 a las 48 h; darla antes de las 48–60 h. El folínico se da 2 h después y no se dializa a propósito.",
   nota:"La diálisis también quita folínico y no reduce la toxicidad: la LRA por metotrexato se trata con glucarpidasa, alcalinización e hidratación, no con el catéter.",
-  ref:"Ghannoum, CJASN 2022;17:602 · Ramsey, Oncologist 2018;23:52"},
- {id:"dabi",nom:"Dabigatrán",pm:472,up:35,fut:.65,vd:1,ke:120,ki:60,u:"ng/mL",c0:600,seg:50,
+  nota2:"SIN GLUCARPIDASA (lo habitual en México): EXTRIP igual sugiere no dializar. El plan es folínico a dosis altas escalado por el nivel (c/6 h, o c/3 h si el nivel dobla lo esperado) hasta que baje de 0.1 µmol/L, hidratación de 2.5–3 L/m²/día con bicarbonato y pH urinario > 7, retirar AINE, IBP, TMP-SMX, penicilinas y otros nefrotóxicos, y soporte de la mucositis y la mielosupresión. Con nivel extremo y anuria, la HD prolongada es un recurso desesperado, no un estándar.",
+  ref:"Ghannoum, CJASN 2022;17:602 · Ramsey, Oncologist 2018;23:52 · Bielack, J Cancer Res Clin Oncol 2024;150:441"},
+ {id:"dabi",nom:"Dabigatrán",pm:472,up:35,fut:.65,vd:1,ke:120,ki:120,u:"ng/mL",c0:600,seg:50,
   grado:"DIALIZABLE (fármaco: 35 % de unión y Vd de 1 L/kg). SIN recomendación EXTRIP publicada",rec:"el antídoto va primero",mod:"Idarucizumab 5 g IV; HD intermitente si no hay antídoto o si hay LRA con nivel alto y sangrado",
-  ini:["Sangrado que amenaza la vida o cirugía urgente: idarucizumab 5 g (dos viales de 2.5 g).","Sin idarucizumab: HD de 4 h, que remueve 49–59 % del compartimento central.","LRA con acumulación: la HD baja el nivel y de paso trata la causa.","Apixabán y rivaroxabán NO se dializan (unión a proteínas alta): su reversión es andexanet o concentrado de complejo protrombínico."],
+  ini:["Sangrado que amenaza la vida o cirugía urgente: idarucizumab 5 g (dos viales de 2.5 g). En RE-VERSE AD revirtió 100 % del efecto y el sangrado cedió en una mediana de 2.5 h.","Sin idarucizumab: HD de 4 h, que remueve 49 % del compartimento central con Qb 200 y 59 % con Qb 400.","LRA con acumulación: la HD baja el nivel y de paso trata la causa.","Apixabán y rivaroxabán NO se dializan (unión a proteínas alta): su reversión es andexanet o concentrado de complejo protrombínico."],
   fin:"Cuando el sangrado cede y las pruebas de coagulación (TTP, tiempo de trombina diluido) se normalizan.",
-  reb:"Rebote del 10–16 % tras la sesión, descrito también después del idarucizumab: vuelve a medir y considera repetir la dosis.",
+  reb:"Redistribución menor del 16 % tras la sesión; después del idarucizumab se ha descrito reelevación a las 12–24 h, sobre todo si no hay riñón. Vuelve a medir y considera repetir la dosis.",
   anti:"Idarucizumab 5 g IV; carbón activado si la ingesta es de menos de 2 h.",
   nota:"La HD necesita catéter en un paciente anticoagulado y que sangra: no la pongas antes del antídoto si lo tienes.",
-  ref:"Khadzhynov, Thromb Haemost 2013;109:596 · Peetermans, Clin Toxicol 2016;54:644"},
- {id:"baclo",nom:"Baclofeno",pm:214,up:30,fut:.7,vd:.7,ke:120,ki:90,u:"mg/L",c0:2,seg:.3,
+  ref:"Khadzhynov, Thromb Haemost 2013;109:596 (fase I en ERCT, no sobredosis) · Pollack, N Engl J Med 2017;377:431 (RE-VERSE AD)"},
+ {id:"baclo",nom:"Baclofeno",pm:214,up:30,fut:.7,vd:.7,ke:120,ki:115,u:"mg/L",c0:2,seg:.3,
   grado:"MODERADAMENTE DIALIZABLE con función renal normal; DIALIZABLE con función renal alterada (evidencia C)",rec:"depende del escenario",mod:"HD intermitente",
   ini:["Se sugiere NO dializar la intoxicación aguda por baclofeno con función renal normal.","Se sugiere SÍ dializar la toxicidad por dosis terapéutica en enfermedad renal, sobre todo con coma y ventilación mecánica."],
   fin:"Cuando despierta; el encefalopático renal mejora en horas tras la sesión.",
@@ -176,7 +184,7 @@ const TOX_FICHAS=[
   anti:"No hay antídoto. Soporte respiratorio; no suspendas de golpe el baclofeno intratecal.",
   nota:"Ejemplo claro de que la ficha depende del riñón: el mismo fármaco cambia de 'no dializar' a 'dializar' según la función renal.",
   ref:"Ghannoum, Kidney Int 2021;100:720"},
- {id:"gabapent",nom:"Gabapentina y pregabalina",pm:171,up:0,fut:1,vd:.8,ke:110,ki:100,u:"mg/L",c0:40,seg:8,
+ {id:"gabapent",nom:"Gabapentina y pregabalina",pm:171,up:0,fut:1,vd:.8,ke:110,ki:300,u:"mg/L",c0:40,seg:8,
   grado:"DIALIZABLE con función renal disminuida (evidencia A y B)",rec:"se sugiere no dializar si el riñón funciona",mod:"HD intermitente",
   ini:["Con función renal normal se sugiere NO dializar: el cuadro es leve y se resuelve solo.","Con función renal disminuida y coma que requiere ventilación mecánica, se sugiere dializar."],
   fin:"Cuando despierta.",
@@ -197,7 +205,7 @@ const TOX_FICHAS=[
   ini:["Propranolol: se recomienda NO dializar (1D).","Atenolol o sotalol con función renal alterada: se sugiere dializar si hay bradicardia e hipotensión refractarias.","Sotalol con función renal alterada: también si hay torsades de pointes recurrente."],
   fin:"Cuando la hemodinamia se estabiliza sin aminas.",
   reb:"Rebote variable; el sotalol se acumula si no hay riñón.",
-  anti:"Insulina a dosis altas con glucosa (1 U/kg en bolo y 1–10 U/kg/h), catecolaminas, atropina, calcio, glucagón; marcapaso en el sotalol; ECMO venoarterial si nada funciona.",
+  anti:"Insulina a dosis altas con glucosa (1 U/kg en bolo y luego 0.5–1 U/kg/h, titulando hasta 10 U/kg/h), catecolaminas, atropina, calcio, glucagón; marcapaso en el sotalol; ECMO venoarterial si nada funciona.",
   nota:"Hay que separar hidrosolubles de liposolubles: el propranolol atraviesa el SNC, convulsiona y bloquea canales de sodio (bicarbonato), y no se dializa.",
   ref:"Bouchard, Crit Care 2021;25:201 · Rotella, Clin Toxicol 2020;58:943"},
  {id:"bcc",nom:"Calcioantagonistas (amlodipino, verapamilo, diltiazem)",pm:409,up:93,fut:.12,vd:5,ke:80,ki:40,u:"ng/mL",c0:200,seg:50,
@@ -205,7 +213,7 @@ const TOX_FICHAS=[
   ini:["Se recomienda NO dializar la intoxicación grave por amlodipino, diltiazem o verapamilo (1D)."],
   fin:"No aplica.",
   reb:"No aplica.",
-  anti:"Insulina a dosis altas con glucosa, calcio, noradrenalina, azul de metileno en la vasoplejía del amlodipino, ECMO venoarterial.",
+  anti:"Insulina a dosis altas con glucosa (1 U/kg en bolo y 0.5–1 U/kg/h, hasta 10 U/kg/h; vigila glucemia y K c/30 min), calcio, noradrenalina, azul de metileno en la vasoplejía del amlodipino, ECMO venoarterial.",
   nota:"Es la intoxicación en la que el ECMO ha dado mejores resultados. La diálisis solo tiene papel si hay LRA que la exija por sí misma.",
   ref:"Wong, Clin Toxicol 2021;59:361 · Friedrichson, Sci Rep 2024;14:21761"},
  {id:"cloroq",nom:"Cloroquina, hidroxicloroquina y quinina",pm:320,up:60,fut:.4,vd:150,ke:60,ki:20,u:"mg/L",c0:8,seg:2,
@@ -216,6 +224,22 @@ const TOX_FICHAS=[
   anti:"Intubación temprana, diazepam a dosis altas, adrenalina, bicarbonato con QRS ancho; repón potasio solo con cautela, porque rebota al recuperarse.",
   nota:"La hipopotasemia es por redistribución, no por déficit: corregirla a ciegas provoca hiperpotasemia de rebote.",
   ref:"Berling, JASN 2020;31:2475"},
+ {id:"organof",nom:"Organofosforados y carbamatos",pm:300,up:95,fut:.08,vd:4,ke:60,ki:40,u:"mg/L",c0:1,seg:.1,
+  grado:"NO DIALIZABLES (sin ficha EXTRIP; muy unidos y muy liposolubles)",rec:"EN CONTRA: no pierdas tiempo en el catéter",mod:"Ninguna. Atropina titulada, oxima y benzodiacepinas",
+  ini:["No hay indicación de depuración extracorpórea: el tratamiento que salva es la atropina titulada.","Atropina en dosis que se duplican cada 5 min hasta secar secreciones bronquiales, sin hipoxemia ni sibilancias; luego infusión.","Pralidoxima 30 mg/kg en 30 min y después 8–10 mg/kg/h (su beneficio sigue sin demostrarse en los ensayos).","Benzodiacepinas para las convulsiones; descontaminación con guantes y bata, no con tu piel.","Solo se dializa si hay LRA que lo exija por sí misma."],
+  fin:"No aplica. Vigila 48–96 h por el síndrome intermedio (debilidad proximal y respiratoria) aunque el cuadro colinérgico haya cedido.",
+  reb:"No aplica al circuito. Lo que sí 'rebota' es la toxicidad: los liposolubles (fentión, clorfenvinfós) salen del tejido graso durante días.",
+  anti:"Atropina titulada a secreciones (el dato duro: pulmones limpios), oxima, benzodiacepinas e intubación temprana. El sulfato de magnesio es adyuvante con evidencia débil.",
+  nota:"Es la pregunta de guardia más frecuente en el medio rural mexicano: 'se intoxicó con insecticida, ¿lo dializamos?'. No. Vd grande, unión alta y, sobre todo, un antídoto que funciona. El veneno acompañante (solvente hidrocarburo) explica parte del coma.",
+  ref:"Eddleston, Annu Rev Pharmacol Toxicol 2019;59:341"},
+ {id:"paraquat",nom:"Paraquat (herbicida)",pm:186,up:5,fut:.95,vd:2.3,ke:150,ki:60,u:"mg/L",c0:3,seg:.05,
+  grado:"SE REMUEVE del plasma, pero no cambia el curso clínico (sin ficha EXTRIP)",rec:"en contra como rutina; hemoperfusión muy temprana es opcional y de evidencia muy baja",mod:"Hemoperfusión con carbón solo en las primeras 2–4 h; HD o TRRC por la LRA",
+  ini:["La revisión sistemática concluye que la hemodiálisis y la hemoperfusión difícilmente cambian el curso clínico: no son tratamiento estándar.","Si llega en la primera hora: tierra de Fuller o carbón activado. NO hagas lavado gástrico.","Solo en la ingesta conocida y muy temprana (< 2–4 h) se ha usado hemoperfusión con carbón, con evidencia de muy baja calidad.","Pasadas unas horas el paraquat ya está dentro del neumocito y del túbulo: quitarlo del plasma no cambia el desenlace.","LRA establecida: HD o TRRC por indicación renal. El pronóstico lo marcan la dosis, el nivel plasmático y la prueba de ditionita en orina."],
+  fin:"No hay criterio validado. La hemoperfusión se suspende al saturar el cartucho o al confirmar que la dosis es letal.",
+  reb:"Rebote claro: Vd de 2–3 L/kg y captación activa en el pulmón, que concentra el paraquat 10 veces contra gradiente.",
+  anti:"No hay antídoto. Tierra de Fuller o carbón si llega en la primera hora. NO des oxígeno salvo SpO₂ < 90 %: el oxígeno acelera la fibrosis pulmonar. Glucocorticoide con ciclofosfamida puede reducir algo la mortalidad hospitalaria (certeza baja, Cochrane 2021).",
+  nota:"Caso frecuente en el campo mexicano (Gramoxone). Es el ejemplo de que 'dializable' no significa 'tratable': la molécula sale del plasma, el daño pulmonar y renal ya está hecho. Avisa pronto al centro toxicológico y plantea cuidados paliativos si la dosis es claramente letal.",
+  ref:"Li, Cochrane Database Syst Rev 2021;6:CD008084 · Gawarammana, Br J Clin Pharmacol 2011;72:745"},
  {id:"propio",nom:"Otro tóxico: captura sus propiedades",pm:300,up:50,fut:.5,vd:1,ke:60,ki:80,u:"unidades",c0:100,seg:20,
   grado:"Sin ficha EXTRIP: decide con las propiedades y la clínica",rec:"juicio clínico",mod:"Según el peso molecular, la unión y el Vd",
   ini:["Mide: ¿el tóxico causa daño irreversible?, ¿la depuración extracorpórea aporta al menos 30 % sobre la endógena?, ¿hay alternativa mejor (antídoto)?","Si no está en la lista de EXTRIP, llama al centro toxicológico antes de poner el catéter."],
@@ -234,8 +258,8 @@ function toxPmF(pm){return pm<=500?.95:pm<=1500?.7:pm<=5000?.45:pm<=15000?.2:.08
 function toxKec(p){ // depuración extracorpórea (mL/min) por modalidad
  const qb=tCl(p.qb,50,500),qd=tCl(p.qd,0,900),fu=tCl(p.fu,.02,1),pf=toxPmF(p.pm);
  switch(p.mod){
-  case "hd": return Math.min(qb*.9,qd)*pf*fu;
-  case "hdhi":return Math.min(qb*.9,qd)*pf*fu*.85;               // Qb/Qd menores, pero muchas horas
+  case "hd": return .55*Math.min(qb*.9,qd)*pf*fu;                 // 0.55 = dialisancia efectiva medida
+  case "hdhi":return .55*Math.min(qb*.9,qd)*pf*fu*.85;            // Qb/Qd menores, pero muchas horas
   case "hp":  return qb*.8*(p.ads?1:.25);                         // el carbón adsorbe aunque esté unido a proteínas
   case "ha":  return qb*.6*(p.ads?1:.2);
   case "trrc":return Math.min(qb*.25,p.efl||40)*fu*(p.pm<=25000?1:.3);
@@ -312,7 +336,7 @@ function toxPant(x,S,f,t,extra){
   // cursor animado
   const cx=gx+(Math.floor(t/60)%gw);toxPx(x,cx,gy,1,gh,"rgba(255,255,255,.10)");
   toxTx(x,"sin",gx+gw-16,gy+2,"#6f8aa3",8);toxTx(x,"con",gx+gw-16,gy+10,"#4fd18b",8);
-  toxTx(x,"seguro "+tN(R.seg,R.seg<1?2:0),gx+1,gy+gh-9,"#4f9a6b",8);
+  toxTx(x,"seguro "+tN(R.seg,R.seg<1?2:R.seg<10?1:0),gx+1,gy+gh-9,"#4f9a6b",8);
   toxTx(x,tN(R.horas,0)+" h",gx+gw-12,gy+gh-9,"#6f8aa3",8)}
  toxTx(x,(f&&f.nom?f.nom:"tóxico").slice(0,18),gx,gy-8,"#9fe8ff",8);
  // ---- panel inferior ----
@@ -341,9 +365,9 @@ const TOX_SEM={id:"tox_sem",titulo:"¿Se dializa? Semáforo y ficha",
   const fu=prop?Math.max(.02,1-up/100):(f.fut!=null?f.fut:1-f.up/100);
   const vd=prop?Math.max(.05,toxNum(v.vd,1)):f.vd,ke=prop?Math.max(0,toxNum(v.ke,60)):f.ke;
   const c0=toxNum(v.nivel,0)>0?+v.nivel:f.c0;
-  const ads=/carbamaz|valproato|teofilina|barbit|fenitoina|salicil|paracet|propio/.test(f.id);
+  const ads=/carbamaz|valproato|teofilina|barbit|fenitoina|salicil|paracet|paraquat|propio/.test(f.id);
   return {f,pm,up,fu,vd,ke,ki:f.ki||80,mod:v.modo||"hd",ren:v.ren||"ok",peso:toxNum(v.peso,70),qb:toxNum(v.qb,350),qd:toxNum(v.qd,500),
-   tses:toxNum(v.tses,360),horas:24,c0,seg:f.seg*(c0/f.c0>3?1:1),ads,efl:Math.round(35*toxNum(v.peso,70)/60)}},
+   tses:toxNum(v.tses,360),horas:24,c0,seg:f.seg,ads,efl:Math.round(35*toxNum(v.peso,70)/60)}},
  pantalla:(x,v)=>{const p=TOX_SEM._p(v);toxPant(x,{modo:p.mod},p.f,Date.now(),{R:toxSim(p),sat:.4})},
  anima:(x,v,t)=>{const p=TOX_SEM._p(v);toxPant(x,{modo:p.mod},p.f,t,{R:toxSim(p),sat:.3+.2*Math.sin(t/1200)})},
  calc:v=>{const p=TOX_SEM._p(v),R=toxSim(p),f=p.f,o=[];
@@ -358,20 +382,22 @@ const TOX_SEM={id:"tox_sem",titulo:"¿Se dializa? Semáforo y ficha",
    nota:"Compartimento central "+tN(R.Vc,1)+" L; periférico "+tN(R.Vp,1)+" L (Vd "+tN(p.vd,2)+" L/kg)."});
   const hs=t=>t==null?"no lo alcanza en "+tN(R.horas,0)+" h":tN(t/60,1)+" h";
   o.push({lab:"Tiempo hasta nivel seguro",val:hs(R.tsegCon)+" (sin técnica: "+hs(R.tsegSin)+")",nivel:R.tsegCon!=null?"ok":"warn",
-   nota:"Cuenta el rebote: es el momento a partir del cual ya no vuelve a subir del nivel seguro ("+tN(R.seg,R.seg<1?2:0)+" "+f.u+"), partiendo de "+tN(R.c0,R.c0<1?2:0)+" "+f.u+"."});
+   nota:"Cuenta el rebote: es el momento a partir del cual ya no vuelve a subir del nivel seguro ("+tN(R.seg,R.seg<1?2:R.seg<10?1:0)+" "+f.u+"), partiendo de "+tN(R.c0,R.c0<1?2:R.c0<10?1:0)+" "+f.u+"."});
   o.push({lab:"Rebote previsto al terminar",val:tN(R.reb,0),u:"%",nivel:R.reb>30?"bad":R.reb>10?"warn":"ok",nota:f.reb});
-  o.push({lab:"Criterios EXTRIP de inicio",val:f.ini.length+" criterios",nivel:"ok",nota:f.ini.join(" ")});
+  const sinX=/paraquat|organof|dabi|propio/.test(f.id);
+  o.push({lab:sinX?"Cuándo conectar (sin ficha EXTRIP)":"Criterios EXTRIP de inicio",val:f.ini.length+" criterios",nivel:"ok",nota:f.ini.join(" ")});
   o.push({lab:"Cuándo suspender",val:"ver nota",nivel:"ok",nota:f.fin});
   o.push({lab:"Antídoto y tratamiento que manda",val:"ver nota",nivel:"ok",nota:f.anti});
   o.push({lab:"Perla",val:"ver nota",nivel:"warn",nota:f.nota});
+  if(f.nota2)o.push({lab:"Letra chica que cambia la conducta",val:"ver nota",nivel:"warn",nota:f.nota2});
   if(p.mod==="tpe")o.push({lab:"Plasmaféresis",val:"solo con unión > 90 % y Vd < 0.3 L/kg",nivel:"warn",nota:"Recambia plasma, no agua corporal: inútil si el Vd es grande. Opciones reales: tiroxina, amanitina (discutida), algunos inmunosupresores."});
   if(p.mod==="trrc")o.push({lab:"TRRC",val:"más lenta, menos rebote",nivel:"warn",nota:"Depuración de 25–45 mL/min: sirve si no toleras la HD o para seguir después de ella (litio, metformina, talio), no como primera opción en el tóxico grave."});
   return o},
  formula:'<b>Modelo de dos compartimentos</b>: V<sub>c</sub> = mín(Vd, 0.3)·peso; V<sub>p</sub> = (Vd − 0.3)·peso; intercambio K<sub>i</sub>·(C<sub>c</sub> − C<sub>p</sub>).<br>'+
-  '<b>HD</b>: K ≈ mín(0.9·Qb, Qd) × factor de PM × fracción libre. Factor de PM (alto flujo): ≤ 500 Da 0.95; 1 500 Da 0.70; 5 000 Da 0.45; 15 000 Da 0.20.<br>'+
+  '<b>HD</b>: K ≈ 0.55 × mín(0.9·Qb, Qd) × factor de PM × fracción libre. El 0.55 calibra la <i>dialisancia real</i> medida en los estudios de EXTRIP (litio 120–170, teofilina ~100, dabigatrán ~110 mL/min), muy por debajo del aclaramiento teórico de urea. Factor de PM (alto flujo): ≤ 500 Da 0.95; 1 500 Da 0.70; 5 000 Da 0.45; 15 000 Da 0.20.<br>'+
   '<b>Hemoperfusión / hemoadsorción</b>: K ≈ 0.6–0.8·Qb si el tóxico se adsorbe, con saturación del cartucho a las 2–4 h.<br>'+
   '<b>TRRC</b>: K ≈ flujo de efluente × fracción libre. <b>TPE</b>: remueve el plasma, no el agua corporal.<br>'+
-  '<b>Rebote</b> = (pico en las 3 h siguientes − nivel al terminar) / nivel al terminar. El <b>tiempo hasta nivel seguro</b> es el instante tras el cual ya no vuelve a rebasarlo.<br>'+
+  '<b>Rebote</b> = (pico en las 3 h siguientes − nivel al terminar) / nivel al terminar. Solo cuenta la redistribución desde el tejido: el rebote por <b>absorción prolongada</b> (carbamazepina con bezoar, salicilato con concreciones) o por <b>reunión a proteínas</b> (valproato) no aparece en la curva, aunque sea el que te sorprende en la cama. El <b>tiempo hasta nivel seguro</b> es el instante tras el cual ya no vuelve a rebasarlo.<br>'+
   '<b>Dializabilidad</b> (criterio primario de EXTRIP): % del contenido corporal removido en 6 h — > 30 % dializable, 10–30 % moderada, 3–10 % ligera, < 3 % nula.<br>'+
   '<small>La unión a proteínas que usa el cálculo es la fracción libre <b>a concentraciones tóxicas</b> (saturable en valproato, salicilatos, carbamazepina y fenitoína), por eso se dializan mejor de lo que su ficha de farmacología sugiere.</small>',
  ref:"Lavergne, Clin Toxicol 2012;50:403 (metodología) · Ghannoum, Kidney Int 2018;94:682 · fichas EXTRIP por tóxico (ver cada resultado)"};
@@ -493,7 +519,7 @@ const TOX_CASOS=[
    {t:"Hemoadsorción porque se une 75 % a proteínas y es lo moderno",pts:0,sig:"n2",ef:s=>{s.modo="ha";s.niv="CBZ 30 mg/L";s.nivn=30;s.est="cartucho, sin evidencia"},fb:"Hay casos publicados, pero la evidencia es muy pobre y EXTRIP prefiere HD. Primero el carbón multidosis."}]},
   n2:{t:"A las 14 h: nivel 52 mg/L, dos crisis convulsivas y QRS 130 ms. ¿Ahora?",
   op:[
-   {t:"Hemodiálisis, bicarbonato y seguir el carbón durante la sesión",pts:2,sig:"n3",ef:s=>{s.modo="hd";s.niv="CBZ 18 mg/L";s.nivn=18;s.est="QRS 102, sin crisis";s.neuro="sedado"},fb:D("Correcto: convulsiones refractarias y arritmias letales son recomendación fuerte (1D), igual que mantener el carbón multidosis.","También se sugiere con coma o ventilación mecánica (2D) y con toxicidad que persiste pese al carbón (2D).")},
+   {t:"Hemodiálisis con bicarbonato y carbón multidosis",pts:2,sig:"n3",ef:s=>{s.modo="hd";s.niv="CBZ 18 mg/L";s.nivn=18;s.est="QRS 102, sin crisis";s.neuro="sedado"},fb:D("Correcto: convulsiones refractarias y arritmias letales son recomendación fuerte (1D), igual que mantener el carbón multidosis.","También se sugiere con coma o ventilación mecánica (2D) y con toxicidad que persiste pese al carbón (2D).")},
    {t:"Doblar la dosis de carbón y añadir levetiracetam, sin diálisis",pts:1,sig:"n3",ef:s=>{s.niv="CBZ 48 mg/L";s.nivn=48;s.est="QRS 128";s.neuro="otra crisis";s.lv="bad"},fb:"El carbón solo ya falló: el nivel sigue subiendo y las crisis se repiten. Ese es justo el criterio para dializar."},
    {t:"Plasmaféresis: la carbamazepina viaja unida a la albúmina",pts:0,sig:"n3",ef:s=>{s.niv="CBZ 44 mg/L";s.nivn=44;s.est="sin cambio";s.lv="bad"},fb:"Con Vd de 1.4 L/kg el recambio de plasma casi no mueve el contenido corporal."}]},
   n3:{t:"Lleva 4 h de HD, nivel 18 mg/L y ya no convulsiona. ¿Terminas?",
@@ -525,7 +551,7 @@ const TOX_CASOS=[
  st:toxSt({fid:"dabi",niv:"dabigatrán ≈ 600 ng/mL",nivn:600,neuro:"alerta",k:5.1,pas:94,fc:108,ren:"lra",est:"melena activa",lv:"bad"}),monitor:toxMon,canvas:toxCv,
  nodos:{n1:{t:"Sangrado que amenaza la vida. ¿Primera medida?",
   op:[
-   {t:"Idarucizumab 5 g IV, transfundir y buscar el sitio de sangrado",pts:2,sig:"n2",ef:s=>{s.niv="dabigatrán no detectable";s.nivn=50;s.est="TTP 32 s, sangrado cede";s.pas=108},fb:D("Correcto: el antídoto revierte en minutos y evita puncionar una yugular en alguien que sangra.","El dabigatrán se dializa bien (35 % de unión, Vd 1 L/kg), pero el antídoto va primero cuando existe. Apixabán y rivaroxabán no se dializan.")},
+   {t:"Idarucizumab 5 g IV, transfundir y buscar el sangrado",pts:2,sig:"n2",ef:s=>{s.niv="dabigatrán no detectable";s.nivn=50;s.est="TTP 32 s, sangrado cede";s.pas=108},fb:D("Correcto: el antídoto revierte en minutos y evita puncionar una yugular en alguien que sangra.","El dabigatrán se dializa bien (35 % de unión, Vd 1 L/kg), pero el antídoto va primero cuando existe. Apixabán y rivaroxabán no se dializan.")},
    {t:"Hemodiálisis de 4 h: remueve cerca de la mitad del fármaco",pts:1,sig:"n2",ef:s=>{s.modo="hd";s.niv="dabigatrán ≈ 260 ng/mL";s.nivn=260;s.est="sangrado por el sitio del catéter"},fb:"Es la opción si no hay idarucizumab (remueve 49–59 % en 4 h), pero implica un catéter en un paciente anticoagulado."},
    {t:"Plasma fresco congelado y vitamina K mientras se decide",pts:0,sig:"n2",ef:s=>{s.est="sigue sangrando";s.lv="bad";s.pas=86},fb:"El dabigatrán es inhibidor directo de trombina: ni el plasma ni la vitamina K lo revierten."}]},
   n2:{t:"A las 14 h el TTP vuelve a alargarse y reaparece la melena. ¿Qué piensas?",
@@ -573,7 +599,7 @@ const TOX_CASOS=[
  st:toxSt({fid:"talio",niv:"talio 1.8 mg/L",nivn:1.8,neuro:"dolor neuropático",k:3.6,pas:126,fc:102,est:"alopecia, líneas de Mees",lv:"bad"}),monitor:toxMon,canvas:toxCv,
  nodos:{n1:{t:"El talio tiene Vd de 4 L/kg. ¿Vale la pena dializar?",
   op:[
-   {t:"Sí: pese al Vd grande, EXTRIP lo recomienda en el cuadro grave",pts:2,sig:"n2",ef:s=>{s.modo="hd";s.niv="talio 0.9 mg/L";s.nivn=.9;s.est="azul de Prusia iniciado"},fb:D("Correcto: es solo ligeramente dializable, pero la depuración extracorpórea supera a la renal y el daño neurológico es irreversible (1D).","Indicado con exposición muy probable (2D) o talio > 1.0 mg/L (2D). Hay que empezar en las primeras 24–48 h (1D).")},
+   {t:"Sí: pese al Vd grande, EXTRIP lo recomienda si es grave",pts:2,sig:"n2",ef:s=>{s.modo="hd";s.niv="talio 0.9 mg/L";s.nivn=.9;s.est="azul de Prusia iniciado"},fb:D("Correcto: es solo ligeramente dializable, pero la depuración extracorpórea supera a la renal y el daño neurológico es irreversible (1D).","Indicado con exposición muy probable (2D) o talio > 1.0 mg/L (2D). Hay que empezar en las primeras 24–48 h (1D).")},
    {t:"No: con Vd de 4 L/kg la diálisis solo tocaría el plasma",pts:0,sig:"n2",ef:s=>{s.est="neuropatía progresiva";s.neuro="dolor intenso";s.lv="bad"},fb:"El razonamiento cinético es correcto, pero aquí la clínica pesa más: el talio deja secuelas permanentes."},
    {t:"Solo azul de Prusia: la diálisis no cambia nada en el talio",pts:1,sig:"n2",ef:s=>{s.niv="talio 1.5 mg/L";s.nivn=1.5;s.est="mejora lenta";s.lv="warn"},fb:"El azul de Prusia es indispensable, pero EXTRIP recomienda sumar la depuración extracorpórea en el cuadro grave."}]},
   n2:{t:"¿Cuánto tiempo mantienes el tratamiento extracorpóreo?",
@@ -651,7 +677,23 @@ const TOX_CASOS=[
    {t:"No, sigo hasta que el nivel esté en rango terapéutico (< 40)",pts:1,sig:"fin",ef:s=>{s.niv="fenobarbital 32 mg/L";s.nivn=32;s.neuro="despierto";s.est="más horas de catéter"},fb:"No hay nivel de corte para suspender; estás alargando el tratamiento sin necesidad."},
    {t:"No, cambio a TRRC por 24 h para evitar cualquier rebote",pts:0,sig:"fin",ef:s=>{s.modo="trrc";s.est="UCI prolongada";s.niv="fenobarbital 30 mg/L";s.nivn=30},fb:"El rebote del fenobarbital es leve: no justifica un día más de circuito."}]}},
  fin:s=>"Fenobarbital: dializable. La indicación no es el nivel sino el coma prolongado con ventilación, el choque o la toxicidad que persiste pese al carbón multidosis.",
- ref:"Mactier, AJKD 2014;64:347 (EXTRIP barbitúricos)"}
+ ref:"Mactier, AJKD 2014;64:347 (EXTRIP barbitúricos)"},
+
+{id:"tox_c14",titulo:"Organofosforado en el hospital rural: no es del nefrólogo",
+ intro:'Campesino de 42 años que fumigó sin equipo. Miosis puntiforme, salivación, broncorrea, fasciculaciones, FC 44. El médico de guardia pide hemodiálisis urgente.',
+ st:toxSt({fid:"organof",niv:"colinesterasa 12 %",nivn:1,neuro:"somnoliento",k:4.2,pas:96,fc:44,est:"broncorrea, miosis",lv:"bad"}),monitor:toxMon,canvas:toxCv,
+ nodos:{n1:{t:"Te llaman del hospital rural. ¿Qué indicas?",
+  op:[
+   {t:"Atropina duplicando la dosis hasta secar los pulmones",pts:2,sig:"n2",ef:s=>{s.est="pulmones limpios, atropina en infusión";s.fc=92;s.pas=112},fb:D("Correcto: la atropina titulada es lo que salva, y la meta es la auscultación seca, no la pupila ni la frecuencia.","Se duplica cada 5 min hasta que no haya secreciones bronquiales ni sibilancias, con buena oxigenación; después, infusión. Añade benzodiacepinas y oxima.")},
+   {t:"Hemodiálisis: el insecticida es pequeño e hidrosoluble",pts:0,sig:"n2",ef:s=>{s.est="traslado de 3 h, sin atropina";s.neuro="paro respiratorio";s.lv="bad"},fb:"No se dializa: Vd grande y unión alta. Peor aún, el traslado retrasa la única medida que funciona."},
+   {t:"Pralidoxima sola y esperar antes de atropinizar al paciente",pts:1,sig:"n2",ef:s=>{s.est="sigue con broncorrea";s.fc=50;s.lv="warn"},fb:"La oxima se da, pero su beneficio no está demostrado y nunca sustituye a la atropina."}]},
+  n2:{t:"A las 72 h, ya sin crisis colinérgica, no puede levantar los brazos y dessatura.",
+  op:[
+   {t:"Síndrome intermedio: intubar y ventilar unos días",pts:2,sig:"fin",ef:s=>{s.est="ventilación 5 días";s.neuro="alerta, débil";s.pas=118},fb:"Correcto: aparece a las 24–96 h, afecta músculos proximales y respiratorios, y solo necesita ventilación hasta que cede."},
+   {t:"Recaída colinérgica: subir mucho la dosis de atropina",pts:0,sig:"fin",ef:s=>{s.est="delirio anticolinérgico, fiebre";s.neuro="agitado";s.lv="bad"},fb:"Sin secreciones ni miosis no es recaída: atropinizar de más da delirio e hipertermia."},
+   {t:"Neuropatía tardía: pide electromiografía y da de alta",pts:1,sig:"fin",ef:s=>{s.est="desatura en piso";s.lv="warn"},fb:"La neuropatía tardía llega a las 2–3 semanas y es distal; esto es debilidad respiratoria y no espera un estudio."}]}},
+ fin:s=>"Organofosforados: no se dializan. Atropina titulada a pulmones secos, oxima, benzodiacepinas y vigilancia 96 h por el síndrome intermedio.",
+ ref:"Eddleston, Annu Rev Pharmacol Toxicol 2019;59:341"}
 ];
 
 /* ---------- 4. LÁMINAS ---------- */
@@ -752,10 +794,10 @@ const TOX_L4=[
   dib:(x,f)=>{toxTx(x,"CUÁNDO CAMBIAR",4,3,TPAL.txt,8);
    const L=[["TA < 85 o aminas","TRRC / SLED",TPAL.warn],["No hay HD","carbón (HP)",TPAL.naranja],["Unión > 90 %, Vd < 0.3","TPE",TPAL.morado],["Falla hepática","albúmina",TPAL.azul]];
    L.forEach((e,i)=>{toxTx(x,e[0],6,20+i*18,TPAL.txt,7);toxFl(x,88,24+i*18,106,e[2]);toxTx(x,e[1],110,20+i*18,e[2],7)})}},
- {t:"Y recuerda a quién <b>no</b> se dializa: tricíclicos, calcioantagonistas, propranolol, digoxina, cloroquina. Ahí el plan es antídoto, bicarbonato, insulina o ECMO.",
+ {t:"Y recuerda a quién <b>no</b> se dializa: tricíclicos, calcioantagonistas, propranolol, digoxina, cloroquina y organofosforados. El plan es antídoto, bicarbonato, insulina o ECMO.",
   dib:(x,f)=>{toxTx(x,"NO SE DIALIZAN",4,3,TPAL.bad,9);
-   const L=[["Tricíclicos","bicarbonato"],["Calcioantagonistas","insulina + ECMO"],["Propranolol","soporte + ECMO"],["Digoxina","Fab"],["Cloroquina","diazepam, aminas"]];
-   L.forEach((e,i)=>{const p=Math.floor(f/12)%5===i;toxTx(x,"✗ "+e[0],6,20+i*15,p?TPAL.bad:TPAL.txt,7);toxTx(x,e[1],96,20+i*15,p?TPAL.ok:TPAL.dim,7)})}},
+   const L=[["Tricíclicos","bicarbonato"],["Calcioantagonistas","insulina + ECMO"],["Propranolol","soporte + ECMO"],["Digoxina","Fab"],["Cloroquina","diazepam, aminas"],["Organofosforados","atropina titulada"]];
+   L.forEach((e,i)=>{const p=Math.floor(f/12)%6===i;toxTx(x,"✗ "+e[0],6,18+i*13,p?TPAL.bad:TPAL.txt,7);toxTx(x,e[1],96,18+i*13,p?TPAL.ok:TPAL.dim,7)})}},
  {t:"El <b>ECMO venoarterial</b> no depura: sostiene la circulación mientras el hígado y el riñón hacen su trabajo. Es el rescate del choque por cardiotóxicos.",
   dib:(x,f)=>{toxTx(x,"ECMO: GANAR TIEMPO",4,3,TPAL.txt,8);
    toxPx(x,16,40,26,26,"#3a1b22");x.strokeStyle=TPAL.rojo;x.lineWidth=2;x.beginPath();x.arc(58,53,7,0,7);x.stroke();
@@ -770,13 +812,13 @@ const TOX_L4=[
 
 /* ---------- registro ---------- */
 taller({id:"tox",icon:"☠️",titulo:"Intoxicaciones y depuración extracorpórea",
- desc:"¿Se dializa? Semáforo y fichas EXTRIP, cinética con rebote, hemoadsorción, 13 casos y 4 series de láminas.",
+ desc:"¿Se dializa? Semáforo y 25 fichas EXTRIP, cinética con rebote, hemoadsorción, 14 casos y 4 series de láminas.",
  grupo:"2 · Terapias extracorpóreas",orden:70,
  abrir:back=>tMenu("☠️ INTOXICACIONES",
   'Para la llamada de las 3 de la mañana: <b>¿se dializa?</b>, con qué técnica, cuándo parar y cuánto rebota. Criterios del grupo <b>EXTRIP</b> con su grado. Metanol, etilenglicol, salicilatos y metformina tienen además su caso en ⚗️ Ácido-base.',
   [{icon:"🚦",t:"¿Se dializa? Semáforo y ficha",d:"Elige el tóxico: dializabilidad, criterios de inicio y suspensión, antídoto, cinética y rebote.",fn:b=>tCalc(TOX_SEM,b)},
    {icon:"🧽",t:"Qué técnica y hemoadsorción",d:"HD, hemoperfusión, hemoadsorción, TRRC, TPE y albúmina: depuración, evidencia y fármacos que también quitan.",fn:b=>tCalc(TOX_TEC,b)},
-   {icon:"🩺",t:"Casos",d:"13 casos donde tus decisiones mueven el nivel, el pH, el potasio y la neurología.",fn:b=>tCasos("Casos de intoxicación",TOX_CASOS,b)},
+   {icon:"🩺",t:"Casos",d:"14 casos donde tus decisiones mueven el nivel, el pH, el potasio y la neurología.",fn:b=>tCasos("Casos de intoxicación",TOX_CASOS,b)},
    {icon:"📖",t:"Láminas",d:"Qué se dializa, difusión vs adsorción vs recambio, rebote por redistribución y elección de técnica.",fn:b=>tMenu("📖 Láminas de intoxicaciones","",
     [{icon:"⚖️",t:"Qué hace que un tóxico se dialice",fn:c=>tLamina("PM, unión y Vd",TOX_L1,c)},
      {icon:"🔀",t:"Difusión, adsorción, convección y recambio",fn:c=>tLamina("Las técnicas por dentro",TOX_L2,c)},
