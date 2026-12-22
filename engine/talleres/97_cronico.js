@@ -379,7 +379,7 @@ const TABLAS=[
 {titulo:"AEE: dosis y conversión",
  intro:'Un agente, tres ritmos. La equivalencia práctica es <b>epoetina 200 UI = darbepoetina 1 µg</b>.',
  cols:["Agente","Inicio habitual","Ritmo"],
- filas:[["Epoetina alfa/beta","50–100 UI/kg 3×/semana IV o SC (≈80–120 UI/kg/semana)","3×/semana; SC rinde más que IV"],
+ filas:[["Epoetina alfa/beta","50–100 UI/kg 3×/semana IV o SC (150–300 UI/kg/semana)","3×/semana; SC rinde más que IV"],
   ["Darbepoetina alfa","0.45 µg/kg/semana, o 0.75 µg/kg cada 2 semanas","Semanal o quincenal"],
   ["CERA (metoxi-PEG-epoetina beta)","0.6 µg/kg cada 2 semanas; después mensual","Mensual: menos pinchazos"],
   ["Conversión a CERA mensual","&lt;8000 UI/sem o &lt;40 µg/sem → 120 µg; 8000–16000 o 40–80 → 200 µg; más → 360 µg","Según ficha técnica; después se titula"],
@@ -461,6 +461,27 @@ const TABLAS=[
   tTxt(x,p<130?"adinamia: baja el analogo":p>585?"alto recambio: osteitis fibrosa":"zona meta en dialisis",8,68,c,6);
   hueso(x,20,82,40,p<130?"#bdb8a0":"#e8e0c8");hueso(x,100,82,40,p>585?"#c89a6a":"#e8e0c8")}},
 
+{titulo:"Paratiroidectomía y hueso hambriento",
+ intro:'Cuándo se opera, qué se opera y qué pasa después. Lo que más se pregunta: el <b>posoperatorio</b>.',
+ cols:["","Qué","Nota"],
+ filas:[["Cuándo referir","hiperparatiroidismo grave que no responde al tratamiento médico máximo","KDIGO 2017 (2B): cirugía si falla el tratamiento médico. No hay cifra de PTH obligatoria"],
+  ["Lo que empuja a operar","hipercalcemia, hiperfosfatemia que no cede, calcifilaxis, prurito intratable, fracturas, dolor óseo, anemia resistente","Suma siempre: ¿ya probaste quelante sin calcio, calcimimético y análogo?"],
+  ["Antes de operar","repón 25-OH D, localiza con gammagrama con sestamibi y ultrasonido","La imagen planea la cirugía; no sustituye la indicación clínica"],
+  ["Técnicas","subtotal, total con autotrasplante, total sin autotrasplante","La total sin autotrasplante deja hipoparatiroidismo y hueso adinámico"],
+  ["Hueso hambriento","hipocalcemia grave en las primeras 24–72 h, con hipofosfatemia e hipomagnesemia","Más riesgo con PTH muy alta, FA alta y tumores grandes"],
+  ["Qué hacer después","calcio cada 6–12 h, gluconato de calcio IV en infusión, calcitriol en dosis altas y magnesio","Puede durar semanas; no suspendas el calcio VO al alta sin un plan"],
+  ["Después, la PTH","si queda muy baja, el hueso se vuelve adinámico","Baja o quita el análogo y deja que suba hacia 2–9× el límite"]],
+ nota:'La paratiroidectomía se asocia a menor mortalidad en cohortes, pero no hay ensayos aleatorizados. El error que se paga caro es mandar al paciente a casa sin vigilar el calcio.',
+ ref:"KDIGO 2017 ERC-EMO; Ketteler M y cols. Kidney Int 2025;107:405-423",
+ dib:(x,f,sel)=>{ttl(x,"DESPUES DE LA CIRUGIA");
+  const t=(f/18|0)%3;
+  tTxt(x,"PTH",6,16,TPAL.dim,5);barra(x,30,16,120,t===0?1200:60,1200,t===0?TPAL.bad:TPAL.warn);
+  tTxt(x,"Ca",6,30,TPAL.dim,5);barra(x,30,30,120,t===0?10.8:t===1?6.8:9.0,12,t===1?TPAL.bad:t===0?TPAL.warn:TPAL.ok);
+  tTxt(x,"P",6,44,TPAL.dim,5);barra(x,30,44,120,t===0?6.8:t===1?2.0:4.0,9,t===1?TPAL.warn:TPAL.ok);
+  hueso(x,40,62,80,t===1?"#d8d0b0":"#e8e0c8");
+  tTxt(x,["antes: PTH muy alta","hueso hambriento: Ca IV","estable: vigila la PTH"][t],6,78,t===1?TPAL.bad:TPAL.ok,6);
+  tTxt(x,"calcio cada 6-12 h las primeras 72 h",6,88,TPAL.txt,5)}},
+
 {titulo:"Nutrición en ERC (KDOQI 2020)",
  intro:'Dos preguntas cada vez: <b>¿cuánta proteína?</b> y <b>¿come lo suficiente?</b>',
  cols:["Escenario","Proteína","Energía y notas"],
@@ -516,7 +537,13 @@ const TABLAS=[
   ["Paricalcitol","ampolleta de 5 µg/mL","0.04–0.1 µg/kg IV 3×/semana"],
   ["Cinacalcet","tableta de 30, 60 y 90 mg","30 mg/día con alimento"],
   ["Bicarbonato de sodio","tableta de 650 mg (≈7.7 mEq)","650 mg 2–3 veces al día y se titula"],
-  ["Colecalciferol","gotas de 1000–2000 UI; cápsula de 50 000 UI","1000–4000 UI/día o 50 000 UI/semana"]],
+  ["Colecalciferol","gotas de 1000–2000 UI; cápsula de 50 000 UI","1000–4000 UI/día o 50 000 UI/semana"],
+  ["Etelcalcetida","ampolleta de 2.5, 5 y 10 mg","2.5–5 mg IV al final de cada sesión; disponibilidad irregular"],
+  ["Carbonato de lantano","tableta masticable de 500 y 1000 mg","500 mg con cada alimento; disponibilidad irregular"],
+  ["Oxihidróxido sucroférrico","tableta masticable de 500 mg","500 mg con cada alimento; no está en todos los cuadros básicos"],
+  ["Patirómero o ciclosilicato","sobre de 8.4 g · sobre de 5 y 10 g","8.4 g/día · 10 g 3 veces al día 48 h y luego 5–10 g/día"],
+  ["Tenapanor","tableta de 30 mg","30 mg 2 veces al día; sin disponibilidad confirmada en México"],
+  ["HIF-PHI (roxadustat y otros)","—","Sin registro vigente confirmado: verifica en el visor de COFEPRIS"]],
  nota:'Las marcas y las presentaciones cambian entre institución y cuadro básico: confirma siempre en la farmacia de tu unidad.',
  ref:"Fichas técnicas y cuadro básico; dosis de KDIGO 2026 y KDIGO 2017",
  dib:(x,f,sel)=>{ttl(x,"LA RECETA");
@@ -540,10 +567,10 @@ const CALCS=[
  calc:v=>{const d=+v.dosis||0,p=cl(+v.peso||70,20,250);
   const ui=v.ag==="epo"?d:v.ag==="darbe"?d*200:d*50;
   const o=[{lab:"Equivalente de epoetina",val:r0(ui),u:"UI/semana",d:0},
-   {lab:"Por kilo",val:r1(ui/p),u:"UI/kg/semana",d:1,nivel:ui/p>300?"bad":ui/p>150?"warn":"ok",nota:ui/p>300?"Dosis muy alta: busca causas de hiporrespuesta antes de subir más":"Inicio habitual 80–120 UI/kg/semana"},
+   {lab:"Por kilo",val:r1(ui/p),u:"UI/kg/semana",d:1,nivel:ui/p>300?"bad":ui/p>200?"warn":"ok",nota:ui/p>300?"Dosis muy alta: busca causas de hiporrespuesta antes de subir más":"Inicio: epoetina 150–300 UI/kg/semana; darbepoetina 0.45 µg/kg/semana ≈ 90 UI/kg/semana equivalentes"},
    {lab:"Darbepoetina equivalente",val:r1(ui/200),u:"µg/semana",d:1},
    {lab:"CERA mensual equivalente",val:ceraTier(ui),u:"µg/mes",d:0,nota:"Escalones de la ficha técnica (sin confirmar en esta revisión): comprueba la tabla vigente; después se titula"},
-   {lab:"Inicio sugerido si empezara hoy",val:r0(100*p),u:"UI de epoetina/semana",d:0,nota:"≈0.45 µg/kg/semana de darbepoetina = "+r1(0.45*p)+" µg"}];
+   {lab:"Inicio sugerido si empezara hoy",val:r0(50*p)+" UI 3×/semana",nota:"Epoetina 50 UI/kg por aplicación ("+r0(150*p)+" UI/semana); darbepoetina 0.45 µg/kg/semana = "+r1(0.45*p)+" µg"}];
   const hb=+v.hb,dhb=+v.dhb;
   if(N(hb)&&N(dhb)){let ac="mantén la dosis";let nv="ok";
    if(hb>11.5){ac="baja 25 % o suspende: pasaste de 11.5 g/dL";nv="bad"}
@@ -553,7 +580,7 @@ const CALCS=[
    o.push({lab:"Decisión",val:ac,nivel:nv});
    o.push({lab:"Dosis tras el ajuste",val:r0(d*(nv==="bad"?0.75:nv==="warn"?1.25:1)),u:"unidades del agente",d:0})}
   return o},
- formula:'Equivalencias prácticas: <b>epoetina 200 UI = darbepoetina 1 µg</b>. CERA mensual por tabla: &lt;8000 UI/sem → 120 µg; 8000–16 000 → 200 µg; &gt;16 000 → 360 µg.<br>Ajuste: ±25 % y esperar 4 semanas. Nunca subas si la Hb ya subió más de 1 g/dL en un mes.',
+ formula:'Equivalencias prácticas: <b>epoetina 200 UI = darbepoetina 1 µg</b>. Ojo: la dosis de inicio por kilo no es la misma en los dos agentes (epoetina 150–300 UI/kg/semana; darbepoetina 0.45 µg/kg/semana, que equivale a ≈90). CERA mensual por tabla: &lt;8000 UI/sem → 120 µg; 8000–16 000 → 200 µg; &gt;16 000 → 360 µg.<br>Ajuste: ±25 % y esperar 4 semanas. Nunca subas si la Hb ya subió más de 1 g/dL en un mes.',
  ref:"KDIGO 2026 anemia en ERC; fichas técnicas de epoetina, darbepoetina y CERA",
  pantalla:(x,v,R)=>{x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
   ttl(x,"DOSIS Y META");
@@ -1231,7 +1258,7 @@ taller({id:"cronico",icon:"🍎",titulo:"Nutrición, anemia y enfermedad mineral
  abrir:back=>tMenu("🍎 NUTRICIÓN, ANEMIA Y EMO",
   "Para ajustar un tratamiento real empieza por el <b>paciente virtual</b>. Para el examen: las tablas, las calculadoras y los casos.",[
   {icon:"🧪",t:"Paciente virtual",d:"pon el perfil, elige tratamiento y avanza meses (modelo didáctico)",fn:b=>PACIENTE(b)},
-  {icon:"📋",t:"Guía rápida ("+TABLAS.length+" tablas)",d:"anemia, AEE, HIF-PHI, quelantes, vitamina D, nutrición, hueso y fármacos",
+  {icon:"📋",t:"Guía rápida ("+TABLAS.length+" tablas)",d:"anemia, AEE, HIF-PHI, quelantes, vitamina D, cirugía, nutrición, hueso y fármacos",
    fn:b=>tMenu("📋 GUÍA RÁPIDA","Toca una fila para resaltarla.",TABLAS.map(z=>({icon:"📋",t:z.titulo,fn:c=>tTabla(z,c)})),b)},
   {icon:"🧮",t:"Calculadoras ("+CALCS.length+")",d:"AEE y conversión, Ganzoni, Ca corregido, PTH, proteína, nPCR y MIS",
    fn:b=>tMenu("🧮 CALCULADORAS","",CALCS.map(z=>({icon:"🧮",t:z.titulo,fn:c=>tCalc(z,c)})),b)},
