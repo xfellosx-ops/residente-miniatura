@@ -407,7 +407,7 @@ const TRRC_DOSIS={id:"trrc_dosis",titulo:"Dosis y fracción de filtración",
   {lab:"Dosis prescrita",val:R.dosis,u:"mL/kg/h",d:1,nivel:trrcNivDosis(R.dosis)},
   {lab:"Dosis corregida por predilución",val:R.dosisFD,u:"mL/kg/h",d:1,nivel:R.dosisFD<20?"warn":"ok",nota:"Factor de dilución "+tN(R.fd*100,0)+" %."},
   {lab:"Agua de plasma (Qp)",val:R.qp,u:"mL/h",d:0,nivel:"ok"},
-  {lab:"Fracción de filtración",val:R.ff,u:"%",d:1,nivel:trrcNivFF(R.ff),nota:"Mantenla ≤ 20–25 %; las guías toleran hasta 30 %."},
+  {lab:"Fracción de filtración",val:R.ff,u:"%",d:1,nivel:trrcNivFF(R.ff),nota:"Mantenla ≤ 20–25 % en TRRC. El 30 % es el tope del recambio plasmático por membrana, no de la TRRC."},
   {lab:"Qr máximo sugerido (0.25 × Qp)",val:R.qrmax,u:"mL/h",d:0,nivel:"ok",nota:"Reparte 80 % PRE y 20 % POST (la cámara venosa necesita algo de flujo)."},
   {lab:"Misma reposición toda POST → FF",val:soloPost.ff,u:"%",d:1,nivel:trrcNivFF(soloPost.ff),nota:"Más depuración por litro, más hemoconcentración."},
   {lab:"Misma reposición toda PRE → FF",val:soloPre.ff,u:"%",d:1,nivel:trrcNivFF(soloPre.ff),nota:"Protege el filtro, pero diluye: dosis "+tN(soloPre.dosisFD,1)+" mL/kg/h."},
@@ -1018,7 +1018,13 @@ const TRRC_L0=[
    tTxt(x,"prueba de furosemida: < 200 mL/2 h = malo",6,70,TPAL.warn,7);tTxt(x,"al suspender, recalcula antibióticos",10,82,TPAL.txt,7)}}];
 
 /* ---------- 5. CASOS ---------- */
-function trrcMon(st){const R=trrcCalc(st);return [["Dosis",tN(R.dosis,1)+" mL/kg/h",trrcNivDosis(R.dosis)],["FF",tN(R.ff,0)+" %",trrcNivFF(R.ff)],
+/* Casos en los que la TRRC aún no empieza (sinRx:true): el monitor no enseña dosis, FF ni vida del filtro de una prescripción
+   que nadie ha elegido; aparecen cuando una decisión fija los flujos (no adelanta el resultado). */
+const TRRC_RX=["mod","qb","qd","qpre","qpost","quf","horas"];
+const trrcFirma=st=>TRRC_RX.map(k=>st[k]).join("|");
+function trrcOcultaRx(casos){casos.forEach(c=>{if(!c.sinRx||typeof c.st!=="object")return;c.st._rx=false;
+ Object.values(c.nodos).forEach(n=>{if(!Array.isArray(n.op))return;n.op.forEach(o=>{const ef0=o.ef;o.ef=st=>{const a=trrcFirma(st);if(ef0)ef0(st);if(trrcFirma(st)!==a)st._rx=true}})})})}
+function trrcMon(st){if(st._rx===false)return [["TRRC","sin iniciar: elige la prescripción","warn"]];const R=trrcCalc(st);return [["Dosis",tN(R.dosis,1)+" mL/kg/h",trrcNivDosis(R.dosis)],["FF",tN(R.ff,0)+" %",trrcNivFF(R.ff)],
  ["TMP",R.tmp+" mmHg",R.tmp>350?"bad":R.tmp>250?"warn":"ok"],["ΔP filtro",R.dpf+" mmHg",R.dpf>250?"bad":R.dpf>150?"warn":"ok"],
  ["Acceso",R.pacc+" mmHg",R.pacc<-200?"bad":"ok"],["Retorno",R.pret+" mmHg",R.pret>250?"bad":"ok"],
  ["UF neta",tN(R.nuf,2)+" mL/kg/h",R.nuf>1.75?"bad":R.nuf>1.3?"warn":"ok"],["Filtro",R.vida+" h previstas",R.vida<12?"bad":R.vida<24?"warn":"ok"]]}
@@ -1117,7 +1123,7 @@ const TRRC_CASOS=[
  intro:'Mujer de 60 kg en CVVHDF a 30 mL/kg/h. Temperatura 34.6 °C, sin escalofríos, lactato estable y procalcitonina en descenso.',
  st:trrcBase({peso:60,qd:500,qpost:200,qb:110}),inicio:"n1",monitor:trrcMon,
  nodos:{n1:{t:"¿Cómo lo interpretas?",
-  op:[{t:"Caliento el circuito y uso manta, sin parar la terapia",pts:2,sig:"fin",ef:st=>{},
+  op:[{t:"Caliento el circuito y uso manta sin parar la TRRC",pts:2,sig:"fin",ef:st=>{},
     fb:"Correcto. El circuito extracorpóreo pierde calor; el calentador y la manta lo corrigen."},
    {t:"Suspendo la terapia hasta que recupere la temperatura",pts:0,sig:"fin",ef:st=>{st.horas=12},
     fb:"Pierdes dosis sin necesidad; además la hipotermia vuelve al reconectar si no calientas el circuito."},
@@ -1133,7 +1139,7 @@ const TRRC_CASOS=[
  nodos:{n1:{t:"¿Qué haces?",canvas:(x,st)=>trrcVivo(x,st),
   op:[{t:"Pauso la UF o la bajo a ≤ 1 mL/kg/h y reviso precarga",pts:2,sig:"n2",ef:st=>{st.quf=70},
     fb:"Correcto. 250 mL/h en 70 kg son 3.6 mL/kg/h: muy por arriba de lo tolerable."},
-   {t:"Mantengo la extracción y subo la noradrenalina",pts:0,sig:"n2",ef:st=>{st.quf=250},
+   {t:"Mantengo la extracción programada y subo la noradrenalina",pts:0,sig:"n2",ef:st=>{st.quf=250},
     fb:"Ultrafiltrar contra el vasopresor se asoció a más mortalidad y a daño isquémico de órganos."},
    {t:"Suspendo toda la terapia hasta que se estabilice",pts:1,sig:"n2",ef:st=>{st.quf=0;st.horas=16},
     fb:"Basta con pausar la UF: la depuración puede continuar sin quitar volumen."}]},
@@ -1146,11 +1152,11 @@ const TRRC_CASOS=[
     fb:"Razonable en fase de optimización; después habrá que entrar en balance negativo."}]}},
  fin:st=>{const R=trrcCalc(st);return "UF neta "+tN(R.nuf,2)+" mL/kg/h y balance "+tN(R.balance,0)+" mL/h. Zona habitual: 1.0–1.5 mL/kg/h; el balance negativo se logra también bajando aportes."},
  ref:"Murugan, JAMA Netw Open 2019;2:e195418 · Balakumar & Murugan, Crit Care Clin 2021;37:433"},
-{id:"trrc_c8",titulo:"Hiponatremia crónica en TRRC",
+{id:"trrc_c8",sinRx:true,titulo:"Hiponatremia crónica en TRRC",
  intro:'Mujer de 58 años, 60 kg, Na 110 mmol/L de varias semanas, desnutrida, LRA oligúrica y sobrecarga. Se indica TRRC. Bolsa estándar: Na 140.',
  st:trrcBase({peso:60,qd:500,qpost:200,qb:110}),inicio:"n1",monitor:trrcMon,
  nodos:{n1:{t:"¿Cómo evitas la sobrecorrección?",
-  op:[{t:"Bajo el Na de la bolsa con glucosada 5 % y mido Na c/4–6 h",pts:2,sig:"n2",ef:st=>{},
+  op:[{t:"Bajo el Na de la bolsa con glucosada 5 %; Na c/4–6 h",pts:2,sig:"n2",ef:st=>{},
     fb:"Correcto. 1 L de glucosada 5 % en 5 L de bolsa de 140 deja ≈ 117 mmol/L."},
    {t:"Dejo la bolsa estándar y bajo mucho la dosis de efluente",pts:1,sig:"n2",ef:st=>{st.qd=300;st.qpost=100},
     fb:"Frena algo la corrección, pero sacrificas depuración y sigues con un gradiente de 30 mmol/L."},
@@ -1203,7 +1209,7 @@ const TRRC_CASOS=[
     fb:"El subclavio es la última opción: estenosis y pérdida del capital vascular en alguien con riesgo de ERC."}]}},
  fin:st=>{const R=trrcCalc(st);return "Acceso "+R.pacc+" mmHg con Qb "+R.qb+". Orden: paciente y catéter primero; bajar el Qb es puente, no solución."},
  ref:"Juncos, Semin Dial 2021;34:411 · Cathedia Study Group · SOHO 3.0 (sitios y calibres)"},
-{id:"trrc_c11",titulo:"Hiperamonemia",
+{id:"trrc_c11",sinRx:true,titulo:"Hiperamonemia",
  intro:'Mujer de 24 años, 55 kg, falla hepática aguda, amonio 190 µmol/L, encefalopatía grado III con edema cerebral en la tomografía.',
  st:trrcBase({peso:55,mod:"cvvhd",qd:2000,qpost:0,anti:"ninguna"}),inicio:"n1",monitor:trrcMon,
  nodos:{n1:{t:"¿Qué modalidad y qué dosis?",
@@ -1211,18 +1217,18 @@ const TRRC_CASOS=[
     fb:"Correcto. La depuración de amonio sigue al flujo del efluente (Slack 2014: 35 vs 90 mL/kg/h); la continua evita cambios osmóticos bruscos."},
    {t:"Hemodiálisis intermitente de alta eficiencia de inmediato",pts:0,sig:"n2",ef:st=>{},
     fb:"Con edema cerebral, la HD intermitente empeora el desequilibrio osmótico y la presión intracraneal."},
-   {t:"Continua a la dosis estándar de 25 mL/kg/h",pts:1,sig:"n2",ef:st=>{},
+   {t:"Continua a la dosis estándar de 25 mL/kg/h",pts:1,sig:"n2",ef:st=>{st.qd=1375},
     fb:"Mejor que nada, pero suele quedarse corta para bajar amonio con rapidez."}]},
   n2:{t:"¿Anticoagulación en esta paciente?",
   op:[{t:"Sin anticoagulante, o citrato con vigilancia estrecha",pts:2,sig:"fin",ef:st=>{},
     fb:"Las dos son defendibles: con coagulopatía grave, sin anticoagulación; con citrato, monitoreo intensivo de la relación de calcio."},
-   {t:"Heparina no fraccionada a dosis plena por el circuito",pts:0,sig:"fin",ef:st=>{st.anti="heparina"},
+   {t:"Heparina no fraccionada a dosis plena por todo el circuito",pts:0,sig:"fin",ef:st=>{st.anti="heparina"},
     fb:"Riesgo de sangrado alto en falla hepática aguda y sin ventaja sobre el citrato."},
    {t:"Citrato a 4.5 mmol/L para asegurar la vida del filtro",pts:0,sig:"fin",ef:st=>{st.citd=4.5},
     fb:"Más carga de citrato es justo lo que no quieres con el metabolismo hepático comprometido."}]}},
  fin:st=>{const R=trrcCalc(st);return "Dosis "+tN(R.dosis,1)+" mL/kg/h. Baja el amonio sin cambios osmóticos bruscos; mantén el Na en 145–150 con la bolsa si hay edema cerebral."},
  ref:"Gupta, CJASN 2016;11:1872 · Slack, Liver Int 2014;34:42 · Manual de TRRC (hiperamonemia, 2021) · Delphi citrato, Crit Care 2026"},
-{id:"trrc_c12",titulo:"Acidosis láctica por metformina",
+{id:"trrc_c12",sinRx:true,titulo:"Acidosis láctica por metformina",
  intro:'Varón de 68 años con LRA, metformina en casa, pH 6.92, lactato 15, HCO₃ 5, presión 85/45 con noradrenalina.',
  st:trrcBase({qd:800,qpost:300,anti:"citrato",met:"lactato",qb:120}),inicio:"n1",monitor:trrcMon,
  nodos:{n1:{t:"¿Qué terapia eliges?",
@@ -1233,7 +1239,7 @@ const TRRC_CASOS=[
    {t:"Solo bicarbonato intravenoso y esperar a que se elimine",pts:0,sig:"n2",ef:st=>{},
     fb:"Insuficiente con pH de 6.92 y metformina acumulada: necesitas depuración."}]},
   n2:{t:"Con lactato de 15 y en ascenso, ¿qué piensas del citrato?",
-  op:[{t:"Riesgo alto de acumulación: otra estrategia por ahora",pts:2,sig:"fin",ef:st=>{st.anti="ninguna"},
+  op:[{t:"Riesgo alto de acumularlo: otra estrategia por ahora",pts:2,sig:"fin",ef:st=>{st.anti="ninguna"},
     fb:"Correcto. El lactato en ascenso es el mejor marcador de metabolismo del citrato comprometido (Delphi, enunciado 4)."},
    {t:"El lactato no influye en el metabolismo del citrato",pts:0,sig:"fin",ef:st=>{},
     fb:"Sí importa: con lactato ≥ 4 mmol/L sube la incidencia de acumulación, y su depuración a 12 h predice todavía mejor."},
@@ -1286,6 +1292,8 @@ const TRRC_CASOS=[
     fb:"Con citrato no se usan bolsas con calcio (Delphi 2026): restan eficacia al bloqueo. Y con K 6.4, la K 4 lo baja muy despacio."}]}},
  fin:st=>{const R=trrcCalc(st);return "Prescripción final: "+tN(R.dosis,1)+" mL/kg/h, FF "+tN(R.ff,0)+" %, UF "+R.quf+" mL/h. Usa la calculadora “Prescripción inicial” para hacerlo paso a paso."},
  ref:"SOHO 3.0 (2019) · KDIGO LRA 2012 §5.8.4 · IVOIRE, Intensive Care Med 2013;39:1535 · Delphi citrato, Crit Care 2026 (enunciado 22)"}];
+
+trrcOcultaRx(TRRC_CASOS);
 
 /* ---------- registro ---------- */
 taller({id:"trrc",icon:"🩸",titulo:"Terapias continuas (TRRC/CRRT)",
