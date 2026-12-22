@@ -605,7 +605,8 @@ const DP_FUENTES=[
   dib:(x,f)=>{dpLista(x,f,"INSERTOS",["Dianeal / Extraneal","Physioneal / Nutrineal","stay•safe / balance"])}}];
 
 /* ---------- 7. CASOS ---------- */
-// monitor: lo que mide el simulador con la prescripción actual del caso + datos clínicos que el caso agregue
+// monitor: lo que mide el simulador con la prescripción actual del caso + datos clínicos que el caso agregue.
+// rx:false = aún no hay prescripción de DP: el monitor no muestra UF ni Kt/V hasta que una decisión la crea (no adelanta el resultado).
 function dpMon(st){const m=[];if(st.rx!==false){const R=dpSim(st);
   m.push(["UF peritoneal",dpSig(R.uf)+" mL/d",R.uf<0?"bad":R.liq<1000?"warn":"ok"],["Kt/V semanal",tN(R.ktv,2),dpNivKtv(R.ktv)],["Glucosa abs.",tN(R.glu,0)+" g/d",dpNivGlu(R.glu)],["Na removido",tN(R.na,0)+" mmol/d",R.na<60?"warn":"ok"])}
  if(st.diu!=null)m.push(["Diuresis",tN(st.diu,0)+" mL/d",st.diu<100?"warn":"ok"]);
@@ -634,11 +635,11 @@ const dpFin=st=>{const R=dpSim(st);return st.rx===false||st.hd?"El paciente qued
 const DP_CASOS=[
 {id:"dp_c1",titulo:"Inicio con función residual",
  intro:'Hombre de 58 años, ERC 5 por nefroesclerosis, eTFG 7, orina 1.2 L/día y Kru 4 mL/min. Quiere seguir trabajando. Catéter listo hace 3 semanas.',
- st:dpB({kru:4,krcr:6,diu:1200,n:0,noc:"no",edema:1,etq:"inicio"}),monitor:dpMon,canvas:dpCasoCv,
+ st:dpB({kru:4,krcr:6,diu:1200,n:0,noc:"no",rx:false,edema:1,etq:"inicio"}),monitor:dpMon,canvas:dpCasoCv,
  nodos:{n1:{t:"¿Con qué prescripción empiezas?",
-  op:[{t:"DPCA incremental: dos recambios diurnos de 2 L al 1.5 %, noche seca",pts:2,sig:"n2",ef:st=>{st.n=2;st.sold="g15";st.noc="no";st.edema=0},
+  op:[{t:"DPCA incremental: dos recambios diurnos de 2 L al 1.5 %, noche seca",pts:2,sig:"n2",ef:st=>{st.rx=undefined;st.n=2;st.sold="g15";st.noc="no";st.edema=0},
     fb:"Bien: con esa función residual el Kt/V total ronda 1.75 con poca glucosa. ISPD 2020: incremental, resultados comparables y menos carga."},
-   {t:"DPCA completa: cuatro recambios de 2 L al 2.5 % desde el inicio",pts:1,sig:"n2",ef:st=>{st.n=3;st.sold="g25";st.noc="g25";st.edema=0},
+   {t:"DPCA completa: cuatro recambios de 2 L al 2.5 % desde el inicio",pts:1,sig:"n2",ef:st=>{st.rx=undefined;st.n=3;st.sold="g25";st.noc="g25";st.edema=0},
     fb:"Funciona, pero triplica la glucosa absorbida y el tiempo dedicado sin ganancia clara mientras orine bien."},
    {t:"Hemodiálisis por catéter venoso yugular hasta que la orina caiga del todo",pts:0,sig:"n2",ef:st=>{st.hd=true;st.rx=false;st.kru=2.5;st.diu=700},
     fb:"Pierde la ventaja de la DP: la HD acelera la pérdida de función residual y suma un catéter venoso."}]},

@@ -571,7 +571,8 @@ function variantes(dx){const out=new Set(),k=dx.join("|"),T=c=>dxTxt(c);
  if(dx.length>1)out.add(T(dx.slice(0,-1)));
  if(!dx.includes("ALM"))out.add(T(dx.concat("ALM")));if(!dx.includes("AMSB")&&dx.includes("AMBA"))out.add(T(dx.concat("AMSB")));
  [["AMBA"],["AMSB"],["ALM"],["ARc"],["ALRa"],["AMBA","ALR"],["AMBA","ALM"],["ARc","ALM"]].forEach(c=>out.add(T(c)));
- out.delete(T(dx));return mezcla([...out]).slice(0,3)}
+ // los 3 distractores de longitud más parecida a la respuesta (el texto más largo no la delata)
+ out.delete(T(dx));const t=T(dx).length;return mezcla([...out]).sort((a,b)=>Math.abs(a.length-t)-Math.abs(b.length-t)).slice(0,3)}
 function reto(nivel,tit){return{id:"ab_reto"+nivel,titulo:tit,intro:"Gasometría nueva cada vez. Hazlo en papel: primario → compensación → brecha → Δ/Δ → diagnóstico.",
  st:()=>genReto(nivel),inicio:"n1",
  monitor:s=>[["pH",s.ph.toFixed(2),lvPH(s.ph)],["pCO₂",String(s.pco2),s.pco2<35||s.pco2>45?"warn":"ok"],["HCO₃",String(s.hco3),s.hco3<22||s.hco3>26?"warn":"ok"],["Na",String(s.na),"ok"],["Cl",String(s.cl),"ok"],["Alb",tN(s.alb,1),s.alb<3.5?"warn":"ok"]],

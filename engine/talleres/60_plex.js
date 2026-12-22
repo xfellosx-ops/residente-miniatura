@@ -281,7 +281,7 @@ const PLX_ASFA=[
  ["Sepsis con falla orgánica múltiple","—","TPE","III","2A*","9.ª ed. La 10.ª ed. separó subgrupos de sepsis: verifica. Sin beneficio demostrado en ECA."],
  ["Hipercolesterolemia familiar homocigota","—","Aféresis de LDL","I","1A","No es TPE: columna selectiva."]];
 const PLX_CATTX={I:"1.ª línea",II:"2.ª línea",III:"individualizar",IV:"ineficaz o dañino"};
-function plxTabla(back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="📋 Indicaciones ASFA";OVER=drawTitle;let q="",cat="";
+function plxTabla(back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent="📋 Indicaciones ASFA";OVER=drawTitle;let q="",cat="";
  pn.innerHTML='<div class="who" data-mj>📋 INDICACIONES ASFA</div><div class="box small">Categoría I: primera línea · II: segunda línea · III: individualizar · IV: ineficaz o dañino. Grado 1–2 (fuerza) y A–C (calidad). Base: ASFA 9.ª ed. 2023. ⚠ La 10.ª ed. (sep 2026) cambió 9 categorías; las filas marcadas 10.ª ya lo reflejan, el resto: verifica.</div>'+
   '<input class="tin" type="search" id="plq" placeholder="Busca: anti-MBG, PTT, rechazo…" autocomplete="off">'+
   '<div class="row">'+["","I","II","III"].map(c=>'<button class="btn alt" data-cat="'+c+'">'+(c||"Todas")+'</button>').join("")+'</div><div id="tres"></div>'+

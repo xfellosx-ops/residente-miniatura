@@ -481,11 +481,22 @@ const HD_L6=[
 /* ---------- 6. CASOS ---------- */
 const hdBase=o=>Object.assign({mod:"hd",acc:"fav",qb:350,qd:500,tmin:240,uf:2.5,dz:"af19",qsub:0,anti:"hnf",nad:138,kd:2,hco3d:32,cad:1.25,temp:36.5,
  nap:138,kp:5.2,hco3p:21,urea:150,hto:33,pas:130,fragil:"no",recirc:0,esten:0,coag:0,ses:3,kru:0,peso:70,talla:168,edad:55,sexo:"m",dw:0,sx:"estable"},o||{});
-function hdMon(st){const R=hdCalc(st);return [["TA sistólica",st.pas+" mmHg",st.pas<90?"bad":st.pas<105?"warn":"ok"],["Paciente",st.sx,/estable|bien|sin/.test(st.sx)?"ok":"warn"],
- ["Qb / t",tN(R.qb,0)+" · "+tN(R.tmin,0)+" min","ok"],["UF",tN(R.ufr,1)+" mL/kg/h",hdNivUfr(R.ufr)],["spKt/V",tN(R.kv,2),hdNivKtv(R.kv)],
- ["Na post",tN(R.napost,0)+" ("+(R.dNa>0?"+":"")+tN(R.dNa,0)+")",hdNivNa(R.dNa)],["K post",hdK(R.kpost),R.kpost<3?"bad":"ok"],["HCO₃ post",tN(R.bpost,0),R.bpost>30?"warn":"ok"],
+/* Valores posteriores a la sesión (spKt/V, URR, eKt/V, Na/K/HCO₃ post): son el RESULTADO de la prescripción, así que se
+   muestran como «?» hasta que una decisión del caso cambia la prescripción (Qb, Qd, tiempo, UF, filtro, baño, temperatura…).
+   Antes, el monitor solo enseña lo que se ve en la máquina y el paciente. Un caso cuya premisa es un Kt/V ya medido usa verPost:true. */
+const HD_RX=["mod","qb","qd","tmin","uf","dz","qsub","nad","kd","hco3d","cad","temp","ses","recirc","esten","dw"];
+const hdPost=st=>st._post!==false;
+const hdFirma=st=>HD_RX.map(k=>st[k]).join("|");
+function hdOcultaPost(casos){casos.forEach(c=>{if(typeof c.st==="object")c.st._post=c.verPost?true:false;
+ Object.values(c.nodos).forEach(n=>{if(!Array.isArray(n.op))return;n.op.forEach(o=>{const ef0=o.ef;o.ef=st=>{const a=hdFirma(st);if(ef0)ef0(st);if(hdFirma(st)!==a)st._post=true}})})})}
+function hdMon(st){const R=hdCalc(st),V=hdPost(st);return [["TA sistólica",st.pas+" mmHg",st.pas<90?"bad":st.pas<105?"warn":"ok"],["Paciente",st.sx,/estable|bien|sin/.test(st.sx)?"ok":"warn"],
+ ["Qb / t",tN(R.qb,0)+" · "+tN(R.tmin,0)+" min","ok"],["UF",tN(R.ufr,1)+" mL/kg/h",hdNivUfr(R.ufr)],["spKt/V",V?tN(R.kv,2):"?",V?hdNivKtv(R.kv):""],
+ ["Na post",V?tN(R.napost,0)+" ("+(R.dNa>0?"+":"")+tN(R.dNa,0)+")":"?",V?hdNivNa(R.dNa):""],["K post",V?hdK(R.kpost):"?",V?(R.kpost<3?"bad":"ok"):""],["HCO₃ post",V?tN(R.bpost,0):"?",V?(R.bpost>30?"warn":"ok"):""],
  ["PA / PV",R.pa+" / "+R.pv,R.pa<-250||R.pv>250?"bad":"ok"],["Riesgo hipot.",R.rh>=55?"alto":R.rh>=30?"medio":"bajo",hdNivRh(R.rh)]].concat(R.hdf?[["V conv",tN(R.vconv,1)+" L",R.vconv<23?"warn":"ok"],["FF",tN(R.ffb,0)+" %",R.ffb>30?"bad":"ok"]]:[])}
-const hdCv=(x,st)=>hdMaq(x,st,Date.now());
+const hdCv=(x,st)=>{hdMaq(x,st,Date.now());if(hdPost(st))return;
+ // tapa los valores post de la pantalla hasta la decisión (lógica del caso; el dibujo del monitor no cambia)
+ hdPx(x,118,68,42,19,TPAL.scr);hdTx(x,"?",121,69,"#6f8aa3",9);hdTx(x,"?",121,78.5,"#6f8aa3",9);
+ hdPx(x,0,88.5,160,7.5,"#0b2338");hdTx(x,"URR ?  eKt/V ?  K→ ?  HCO₃→ ?",2,89.5,"#6f8aa3",9)};
 const HD_CASOS=[
 {id:"hd_c1",titulo:"Hipotensión a la mitad de la sesión",
  intro:'Mujer de 68 años, diabética. Ganó 4.2 kg; prescripción de 3.5 h. A las 2 h: TA 82/50, náusea y bostezos.',
@@ -592,7 +603,7 @@ const HD_CASOS=[
    {t:"Subir el peso seco, alinear el Na del baño y menos sal",pts:2,sig:"fin",ef:st=>{st.nad=139;st.uf=2.6;st.tmin=240;st.sx="sin calambres"},fb:"Ataca las tres causas: peso seco bajo, Na del baño bajo y ganancia grande."}]}},
  fin:st=>{const R=hdCalc(st);return "Tasa de UF "+tN(R.ufr,1)+" mL/kg/h. Calambres frecuentes = revisa peso seco, Na del baño y ganancia."},
  ref:"CCN 7.ª ed. cap. 99 · Dilaver & Ikizler, CKJ 2024"},
-{id:"hd_c8",titulo:"Presión venosa que sube",
+{id:"hd_c8",verPost:true,titulo:"Presión venosa que sube",
  intro:'FAV braquiocefálica de 3 años. La PV sube sesión tras sesión: hoy 300 mmHg con Qb 400. Sangra más al retirar agujas y el Kt/V bajó.',
  st:hdBase({qb:400,esten:70,sx:"sangrado post punción"}),monitor:hdMon,canvas:hdCv,
  nodos:{n1:{t:"¿Primer paso en esta sesión?",
@@ -607,7 +618,7 @@ const HD_CASOS=[
    {t:"Esperar a que se trombose para mandarlo a cirugía",pts:0,sig:"fin",ef:st=>{st.esten=90;st.sx="thrill débil"},fb:"Una trombosis cuesta catéter y a veces el acceso."}]}},
  fin:st=>{const R=hdCalc(st);return "PV "+R.pv+" mmHg. La tendencia de PV, el sangrado prolongado y la caída del Kt/V juntos sugieren estenosis."},
  ref:"KDOQI acceso vascular 2019 · CCN 7.ª ed."},
-{id:"hd_c9",titulo:"Kt/V que cae: recirculación",
+{id:"hd_c9",verPost:true,titulo:"Kt/V que cae: recirculación",
  intro:'El Kt/V bajó de 1.5 a 1.1 sin cambiar la prescripción. FAV radiocefálica; enfermería coloca las agujas a 2 cm.',
  st:hdBase({recirc:30,sx:"estable"}),monitor:hdMon,canvas:hdCv,
  nodos:{n1:{t:"¿Qué haces?",
@@ -815,7 +826,7 @@ HD_CASOS.push(
    {t:"HD de 4 h con UF de 5 L cada sesión para quitar el exceso",pts:0,sig:"n2",ef:st=>{st.uf=5;st.pas=78;st.sx="hipotenso"},fb:st=>"Tasa de UF "+tN(hdCalc(st).ufr,1)+" mL/kg/h con norepinefrina: hipotensión y más lesión renal."},
    {t:"TRRC o SLED; si es HD intermitente, Kt/V 1.3 tres veces",pts:2,sig:"n2",ef:st=>{st.qb=300;st.tmin=240;st.uf=2;st.ses=3},fb:"KDIGO: Kt/V 3.9 por semana en HD intermitente; TRRC si hay inestabilidad. La V real es mayor por edema: mide la dosis."},
    {t:"HD dos veces por semana, como en un crónico con Kru",pts:0,sig:"n2",ef:st=>{st.ses=2},fb:"Insuficiente: en LRA hipercatabólica se necesitan ≥ 3 sesiones (Kt/V 3.9 por semana)."}]},
-  n2:{t:"La spKt/V medida fue 0.9 con catéter femoral. ¿Por qué?",pre:st=>{st.recirc=15},
+  n2:{t:"La spKt/V medida fue 0.9 con catéter femoral. ¿Por qué?",pre:st=>{st.recirc=15;st._post=true},
   op:[
    {t:"Error de laboratorio: la diálisis aguda siempre llega a la meta",pts:0,sig:"fin",fb:"En LRA la dosis entregada suele ser menor que la prescrita: hay que medirla."},
    {t:"El dializador de alto flujo no sirve en el paciente agudo",pts:0,sig:"fin",fb:"El filtro es el mismo; el problema es acceso, volumen y tiempo."},
@@ -837,6 +848,8 @@ HD_CASOS.push(
    {t:"Reducir el flujo (banding u otra cirugía) y conservarla",pts:2,sig:"fin",fb:"Banding o reconstrucción bajan el Qa y conservan el acceso. Ligar solo si falla o ya hay otro acceso."}]}},
  fin:st=>"En IC: UF lenta, sesiones más largas, Na del baño sin carga y Qa del acceso. Qa > 1.5–2 L/min o > 30 % del GC: piensa en el acceso.",
  ref:"KDOQI acceso vascular 2019 (Lok, AJKD 2020;75:S1) · CCN 7.ª ed."});
+
+hdOcultaPost(HD_CASOS);
 
 /* ---------- registro ---------- */
 taller({id:"hd",icon:"🫀",titulo:"Hemodiálisis y hemodiafiltración",

@@ -116,7 +116,7 @@ function dibTrp(x,t,f,X0,W){X0=X0||72;W=W||88;celula(x,X0,W,t.n,t.col);const cx=
 TB.dibTrp=dibTrp;
 
 /* ---------- 1. Mapa interactivo de la nefrona ---------- */
-function mapaNef(back,seg0,tr0){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent="🧬 MAPA DE LA NEFRONA";OVER=drawTitle;
+function mapaNef(back,seg0,tr0){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent="🧬 MAPA DE LA NEFRONA";OVER=drawTitle;
  let seg=seg0||"tcp",ti=tr0||0,f=0;
  const show=()=>{const S=SEGS.find(s=>s.id===seg),L=TRS[seg],t=L[Math.min(ti,L.length-1)];
   pn.innerHTML='<div class="who" data-mj>🧬 Mapa de la nefrona</div><canvas class="tscr" width="320" height="192"></canvas>'+
@@ -739,8 +739,11 @@ const RP=[
  {n:"Osteomalacia oncogénica (TIO)",g:"p",gen:"Ninguno: tumor mesenquimatoso que secreta FGF23",f:()=>["Hombre de 50 años con dolor óseo y fracturas; sin familia afectada","P "+rf(1.2,1.9)+" · Ca normal","TmP/TFG bajo · calcitriol bajo-normal","FGF23 alto"]}];
 // grupos vecinos: los distractores salen primero del mismo grupo y luego de los vecinos (no triviales)
 const VEC={alc:["k","mg"],k:["acid","alc"],acid:["k","pt"],pt:["p","acid"],p:["pt","ca"],mg:["ca","alc"],ca:["mg","p"],agua:["ca","k"]};
-function dist(s,campo,n){const ok=z=>z[campo]!==s[campo==="n"?"dx":"gen"];const out=[];
- [RP.filter(r=>r.g===s.g),RP.filter(r=>(VEC[s.g]||[]).includes(r.g)),RP].forEach(L=>{mezcla(L.filter(ok)).forEach(z=>{if(out.length<n&&!out.includes(z[campo]))out.push(z[campo])})});return out}
+// distractores: primero los de longitud parecida (±25 % de la correcta) del mismo grupo, de los vecinos y de todos;
+// luego cualquiera. Así el texto más largo no delata la respuesta (el motor ya baraja el orden).
+function dist(s,campo,n){const ok=z=>z[campo]!==s[campo==="n"?"dx":"gen"],t=[...s[campo==="n"?"dx":"gen"]].length,cerca=z=>Math.abs([...z[campo]].length-t)<=.25*t;const out=[];
+ const P=[RP.filter(r=>r.g===s.g),RP.filter(r=>(VEC[s.g]||[]).includes(r.g)),RP],add=L=>mezcla(L.filter(ok)).forEach(z=>{if(out.length<n&&!out.includes(z[campo]))out.push(z[campo])});
+ P.forEach(L=>add(L.filter(cerca)));P.forEach(add);return out}
 TB.RP=RP;
 const perfil=s=>'<div class="box small case">'+s.lab.map(l=>"• "+esc(l)).join("<br>")+'</div>';
 function genReto(){const e=pick(RP);return{dx:e.n,gen:e.gen,g:e.g,lab:e.f()}}

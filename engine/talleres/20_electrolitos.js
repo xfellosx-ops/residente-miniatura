@@ -256,15 +256,15 @@ const ECALC_K={id:"kdx",titulo:"TTKG, K/Cr y déficit",
   {k:"uosm",lab:"Osm urinaria",u:"mOsm/kg",v:600},{k:"posm",lab:"Osm plasmática",u:"mOsm/kg",v:290},
   {k:"ucr",lab:"Creatinina urinaria",u:"mg/dL",v:60},{k:"peso",lab:"Peso",u:"kg",v:70}],
  calc:v=>{const ttkg=((+v.uk||0)/(+v.pk||1))/((+v.uosm||0)/(+v.posm||1));
-  const kcrG=(+v.uk||0)/((+v.ucr||1)/1000);          // mEq de K por gramo de creatinina
-  const kcrM=(+v.uk||0)/((+v.ucr||1)*88.4/1000/1000);// mEq/mmol aprox.
+  const kcrG=(+v.uk||0)/((+v.ucr||1)/100);           // mEq de K por gramo de creatinina (mg/dL ÷ 100 = g/L)
+  const kcrM=(+v.uk||0)/((+v.ucr||1)*88.4/1000);// mEq/mmol (mg/dL × 88.4 / 1000 = mmol/L)
   const hipo=(+v.pk||0)<3.5;const defi=hipo?((4-(+v.pk||0))*(+v.peso||70)*4.5):0;
   const clas=hipo?((3.5-(+v.pk||0))/0.3)*100:0;
   return[{lab:"TTKG",val:ttkg,d:1,nivel:hipo?(ttkg>3?"bad":"ok"):(ttkg<7?"bad":"ok"),
     nota:hipo?(ttkg>3?"Pérdida renal de K (>3 con hipopotasemia)":"Respuesta renal adecuada: pérdida extrarrenal"):
       (ttkg<7?"Respuesta aldosterónica insuficiente (hipoaldosteronismo, fármacos)":"Respuesta renal conservada")},
    {lab:"Válido solo si",val:((+v.uosm>+v.posm)&&(+v.uk>0))?"Osm orina > plasma ✔":"Osm orina ≤ plasma ✘",
-    nivel:(+v.uosm>+v.posm)?"ok":"warn",nota:"Limitación: supone que no se reabsorbe agua en el túbulo colector medular; Kamel y Halperin lo retiraron de su propia enseñanza"},
+    nivel:(+v.uosm>+v.posm)?"ok":"warn",nota:"Limitación: supone que no se reabsorben osmoles (urea) en el colector medular; Kamel y Halperin lo retiraron de su propia enseñanza"},
    {lab:"K/Cr urinaria",val:kcrG,u:"mEq/g",d:0,nivel:hipo?(kcrG>13?"bad":"ok"):"",
     nota:hipo?(kcrG>13?"Pérdida renal (>13 mEq/g o >1.5 mEq/mmol)":"Pérdida extrarrenal o baja ingesta"):"Interpreta con el contexto clínico"},
    {lab:"K/Cr (unidades SI)",val:kcrM,u:"mEq/mmol",d:1},
@@ -331,8 +331,8 @@ const ECALC_CA={id:"ca",titulo:"Calcio corregido",
    nota:"Normal 1.15–1.30 mmol/L. Es el que decide tratamiento en ERC, pancreatitis, transfusión masiva y UCI"});
   else R.push({lab:"Calcio ionizado",val:"pídelo",nivel:"warn",nota:"En ERC, cirrosis, mieloma o paciente grave el corregido por albúmina no basta"});
   const dph=(7.40-(+v.ph||7.4));
-  R.push({lab:"Efecto del pH",val:dph*0.12,u:"mmol/L de ionizado",d:2,
-   nota:"La alcalosis aumenta la unión a albúmina y baja el ionizado (≈0.12 mmol/L por 0.1 de pH): tetania con calcio total normal"});
+  R.push({lab:"Efecto del pH",val:dph*0.5,u:"mmol/L de ionizado",d:2,
+   nota:"La alcalosis aumenta la unión a albúmina y baja el ionizado (≈0.05 mmol/L por cada 0.1 de pH): tetania con calcio total normal"});
   return R},
  formula:"Ca corregido = Ca total + 0.8 × (4 − albúmina en g/dL)<br>"+
   "<details><summary>Por qué falla</summary>Supone una albúmina de referencia de 4 g/dL y una afinidad constante. En ERC, hipoalbuminemia grave, acidosis o paraproteínas la estimación se desvía; varios estudios muestran mala concordancia con el ionizado. Si la decisión depende del calcio, mide el ionizado.</details>",
