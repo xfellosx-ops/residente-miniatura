@@ -181,6 +181,13 @@ def pwa_site(out):
     (site / "sw.js").write_text((root / "engine/sw.js").read_text(encoding="utf-8").replace("__VER__", ver), encoding="utf-8")
     print("docs/ listo para GitHub Pages:", len(out), "bytes, versión", ver)
 
+if "--talleres" in sys.argv:
+    # app aparte: solo los talleres, sin juego ni alarma (un nivel basta para que el motor arranque)
+    L0 = level(sorted(d for d in (root / "levels").iterdir() if (d / "story.json").exists())[0])
+    _t = t
+    t = t.replace("<!--PWA-->", "<script>window.__SOLO=1</script><!--PWA-->").replace("<title>El Residente Miniatura · __TITLE__</title>", "<title>Talleres de nefrología · El Residente Miniatura</title><meta name=\"claude:search\" content=\"Talleres clínicos de nefrología en pixel art: calculadoras de guardia, simuladores de máquinas de diálisis, TRRC y recambio plasmático, casos interactivos y láminas animadas. Ácido-base, electrolitos, intoxicaciones, tubulopatías, POCUS, anemia y enfermedad mineral ósea.\">")
+    write([L0], "Talleres", ["talleres.html"])
+    sys.exit(0)
 if "--pwa" in sys.argv:
     sys.argv.remove("--pwa"); PWA = True
 else: PWA = False

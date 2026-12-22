@@ -286,7 +286,7 @@ const isRecall=q=>(q.origen||[]).some(o=>/26$/.test(o));
 const ivl=b=>Math.max(1,Math.min(BOXD[b],Math.floor((EXAM-Date.now())/DAY/3)));
 /* alerta baja (chequeo bajo, dos alertas en 10 min, latencia de microsueño o recién despierto): no se califica y la GUARDIA solo da vencidas */
 /* modo narcolepsia (de Alfredo): con "no" se apagan alarma de inactividad, DESPERTADOR, siesta, chequeo de alerta y sensor de microsueño */
-const NARCO=()=>{try{return localStorage.getItem("rm_narco")!=="0"}catch(e){return true}};
+const NARCO=()=>{if(window.__SOLO)return false;try{return localStorage.getItem("rm_narco")!=="0"}catch(e){return true}};
 const narcoCss=()=>document.body&&document.body.classList.toggle("sinnarco",!NARCO());
 const lowA=()=>NARCO()&&!!(G.lowUntil&&Date.now()<G.lowUntil);
 let CFS={n:0,s:0,ok:0,warned:false};
@@ -4545,7 +4545,7 @@ function fitCv(){try{const B=document.body.classList,R=document.documentElement.
 addEventListener("resize",fitCv);
 /* la franja de estado (zona, aliado, aciertos) solo tiene sentido en el mapa y en combate: fuera de ahí (portada, Torre, mecanismo, mapa de regiones) se oculta */
 setInterval(()=>{try{const hd=document.querySelector(".hud");if(!hd)return;const on=!!MAP&&!OVER&&(MODE==="world"||MODE==="dialog"||MODE==="battle"||MODE==="river")&&!document.body.classList.contains("nocv");if(hd.classList.contains("off")===on)hd.classList.toggle("off",!on)}catch(e){}},200);try{new MutationObserver(fitCv).observe(document.body,{attributes:true,attributeFilter:["class"]})}catch(e){}fitCv();
-title();requestAnimationFrame(loop);
+if(window.__SOLO){["bSue","bMenu"].forEach(i=>{const x=document.getElementById(i);if(x)x.style.display="none"});const h=()=>talleres(h);h()}else title();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
