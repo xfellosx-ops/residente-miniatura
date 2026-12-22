@@ -87,3 +87,19 @@ function tLamina(tit,pasos,back){held=null;MODE="dialog";clearAll();KEYNAV=null;
 /* Dibujo: texto pixelado pequeño y barras */
 function tTxt(x,s,X,Y,c,px){x.fillStyle=c||TPAL.txt;x.font=(px||7)+"px monospace";x.textBaseline="top";x.fillText(s,X,Y)}
 function tBox(x,X,Y,W,H,c,borde){x.fillStyle=c;x.fillRect(X,Y,W,H);if(borde){x.strokeStyle=borde;x.lineWidth=1;x.strokeRect(X+.5,Y+.5,W-1,H-1)}}
+
+/* Tabla comparativa rápida (para repasar antes del examen).
+   def={titulo, intro, cols:["", "A", "B"], filas:[["rasgo","a","b"]], nota:"html", ref:"texto",
+        dib:(ctx,f)=>dibujo animado 160×96 (opcional; escala 2), clave:índice de fila a resaltar al inicio}
+   Toca una fila para resaltarla. En pantallas angostas la tabla se desplaza a lo ancho. */
+function tTabla(def,back){held=null;MODE="dialog";clearAll();KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawTitle;let sel=def.clave==null?-1:def.clave,f=0;
+ const td='padding:3px 4px;border:1px solid #c8c2ac;vertical-align:top';
+ const fila=(r,i)=>'<tr data-f="'+i+'" style="cursor:pointer;background:'+(i===sel?'#fff3b0':(i%2?'#f1efe4':'#fbfaf2'))+'">'+r.map((c,j)=>(j?'<td style="'+td+'">':'<th style="'+td+';text-align:left;background:#e6e1cc">')+c+(j?'</td>':'</th>')).join("")+'</tr>';
+ pn.innerHTML='<div class="who" data-mj>📋 '+esc(def.titulo)+'</div>'+(def.intro?'<div class="box small">'+def.intro+'</div>':'')+(def.dib?'<canvas class="tscr" width="320" height="192"></canvas>':'')+
+  '<div style="overflow-x:auto;margin:6px 0"><table style="border-collapse:collapse;font-size:14px;line-height:1.15;min-width:100%;color:#1c1f2b"><thead><tr>'+def.cols.map(c=>'<th style="'+td+';background:#1c1f2b;color:#f4f4f4;text-align:left">'+c+'</th>').join("")+'</tr></thead><tbody>'+def.filas.map(fila).join("")+'</tbody></table></div>'+
+  (def.nota?'<div class="box small">'+def.nota+'</div>':'')+(def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+'<div class="row"><button class="btn alt" id="tlb">ATRÁS</button></div>';
+ const pinta=()=>pn.querySelectorAll("[data-f]").forEach(t=>{const i=+t.dataset.f;t.style.background=i===sel?'#fff3b0':(i%2?'#f1efe4':'#fbfaf2')});
+ pn.querySelectorAll("[data-f]").forEach(t=>t.onclick=()=>{sel=+t.dataset.f===sel?-1:+t.dataset.f;pinta()});
+ const cv=pn.querySelector(".tscr");if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;const dr=()=>{x.save();x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);try{def.dib(x,f++,sel)}catch(e){}x.restore()};dr();
+  const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dr()},110);T.iv.add(iv)}
+ $("#tlb").onclick=back;KEYA=back}
