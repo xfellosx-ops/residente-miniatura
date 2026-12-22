@@ -84,7 +84,7 @@ function plxMaq(x,v,t){
  // barra superior
  plxPx(x,0,0,160,10,PLX_C.panel);plxTx(x,"TPE · "+(R.tec==="cen"?"CENTRÍFUGA":"MEMBRANA"),3,1.5,"#9fe8ff",9);
  const parp=R.al.length&&Math.floor(t/450)%2===0;
- if(R.al.length){plxPx(x,92,0,68,10,parp?"#7a1420":"#3a1018");plxTx(x,"⚠ "+R.al[Math.floor(t/2400)%R.al.length].slice(0,14),94,1.5,parp?"#ffd2d2":"#ff8d8d",9)}
+ if(R.al.length){plxPx(x,80,0,80,10,parp?"#7a1420":"#3a1018");pTxt(x,"⚠ "+R.al[Math.floor(t/2400)%R.al.length],240,3,parp?"#ffd2d2":"#ff8d8d",9,{al:"c",max:156})}
  else plxTx(x,"RECAMBIANDO",108,1.5,P.ok,9);
  // brazo
  plxPx(x,2,66,26,16,"#1d3550");plxPx(x,4,68,22,12,"#2b4a6b");plxTx(x,v.acc==="vp"?"VP×2":"CVC",6,70,"#bcd8f0",8);
@@ -93,7 +93,7 @@ function plxMaq(x,v,t){
  plxPx(x,18,16,10,12,"#17283a");x.strokeStyle=PLX_C.sangre;x.lineWidth=3;x.beginPath();x.arc(46,44,9,0,7);x.stroke();
  const ab=(t*R.qin/30000)%(Math.PI*2);for(let k=0;k<2;k++){x.fillStyle=PLX_C.sangre;x.beginPath();x.arc(46+Math.cos(ab+k*Math.PI)*5,44+Math.sin(ab+k*Math.PI)*5,2.5,0,7);x.fill()}
  // anticoagulante
- if(R.anti==="acd"){plxBolsa(x,4,13,8,12,PLX_C.acd,1-.6*p,"");plxTx(x,"AC",4,26,PLX_C.acd,8);plxLn(x,[[8,25],[8,30],[10,30]],PLX_C.acd,1);if(Math.floor(t/300)%2)plxPx(x,7.5,27,1,1.5,PLX_C.acd)}
+ if(R.anti==="acd"){plxBolsa(x,4,13,8,12,PLX_C.acd,1-.6*p,"");plxTx(x,"AC",1,33,PLX_C.acd,8);plxLn(x,[[8,25],[8,30],[10,30]],PLX_C.acd,1);if(Math.floor(t/300)%2)plxPx(x,7.5,27,1,1.5,PLX_C.acd)}
  else if(R.anti==="hep"){plxPx(x,28,12,12,4,"#d8d8d8");plxPx(x,28,12,4,4,"#8fa7bd");plxLn(x,[[34,16],[34,22]],PLX_C.hep,1);plxTx(x,"HEP",41,11,PLX_C.hep,7)}
  plxLn(x,[[28,22],[40,22],[40,28]],PLX_C.sangre,2);
  // separador
@@ -105,13 +105,13 @@ function plxMaq(x,v,t){
   x.fillStyle="#17283a";x.beginPath();x.arc(cx*2,cy*2,4,0,7);x.fill();
   for(let k=0;k<6;k++){const an=a+k*Math.PI/3;x.fillStyle=k%2?"#ffd0d0":"#7a1418";x.fillRect(cx*2+Math.cos(an)*22-1.5,cy*2+Math.sin(an)*22-1.5,3,3);
    x.fillStyle="#fff7c0";x.fillRect(cx*2+Math.cos(-an)*10-1,cy*2+Math.sin(-an)*10-1,2,2)}
-  plxTx(x,"GR",64,30,"#ffb3b3",7);plxTx(x,"plasma",41,57,PLX_C.plasma,7);plxLn(x,[[40,28],[44,32]],PLX_C.sangre,2)}
+  plxTx(x,"GR",68,26,"#ffb3b3",7);plxTx(x,"plasma",24,59,PLX_C.plasma,7);plxLn(x,[[40,28],[44,32]],PLX_C.sangre,2)}
  else{plxPx(x,40,26,14,38,"#132b40");for(let i=0;i<5;i++)plxPx(x,42+i*2.2,28,1,34,i%2?"#c42a2c":PLX_C.sangre);
   for(let k=0;k<5;k++){const yy=28+((t/60+k*7)%34);plxPx(x,53,yy,1,1,PLX_C.plasma)}plxPx(x,54,26,3,38,"rgba(243,211,91,.45)");
   plxPx(x,40,26,14,2,"#2b4a6b");plxPx(x,40,62,14,2,"#2b4a6b");plxTx(x,"filtro",40,65,"#6f8aa3",7)}
  // plasma retirado (amarillo) → bolsa de desecho
  const pl=R.tec==="cen"?[[56,38],[72,38],[72,60]]:[[57,44],[72,44],[72,60]];plxLn(x,pl,PLX_C.plasma,1.5);plxGotas(x,pl,"#fff2a8",t,R.qp/2,3);
- plxBolsa(x,66,60,13,22,PLX_C.plasma,.1+.85*p,"");plxTx(x,"des",67,83,PLX_C.plasma,7);
+ plxBolsa(x,66,60,13,22,PLX_C.plasma,.1+.85*p,"");pTxt(x,"desecho",130,152,PLX_C.plasma,7,{al:"r"});
  // reposición → retorno
  const cRep=R.fpfc>=1?PLX_C.pfc:R.fpfc>0?(p>1-R.fpfc?PLX_C.pfc:PLX_C.alb):PLX_C.alb;
  plxBolsa(x,78,13,11,20,cRep,1-.85*p,"");plxTx(x,R.fpfc>=1?"PFC":R.fpfc>0?(p>1-R.fpfc?"PFC":"ALB"):(R.rep==="albss"?"A+S":"ALB"),78,34,cRep,7);
@@ -119,7 +119,7 @@ function plxMaq(x,v,t){
  const ret=R.tec==="cen"?[[52,56],[52,74],[28,74]]:[[47,64],[47,74],[28,74]];plxLn(x,ret,PLX_C.oscura,2);plxGotas(x,ret,"#ff9aa0",t,R.qin/5);
  plxPx(x,58,48,4,4,cRep);
  // panel derecho
- const fila=(i,lab,val,c)=>{plxTx(x,lab,96,12+i*9.4,"#6f8aa3",8);plxTx(x,val,124,12+i*9.4,c,9)};
+ const fila=(i,lab,val,c)=>{plxTx(x,lab,96,12+i*9.4,"#8aa6c0",8);pTxt(x,val,316,(12+i*9.4)*2,c,9,{al:"r",max:120})};
  fila(0,"VP",tN(R.vp,2)+" L","#9fe8ff");fila(1,"REC",tN(R.vex*p,2)+"/"+tN(R.vex,1),"#9fe8ff");
  fila(2,"Qp",tN(R.qp,0)+" mL/m","#fff2a8");fila(3,"TIEMPO",tN(R.tmin*p,0)+"/"+tN(R.tmin,0),R.tmin>240?P.warn:"#9fe8ff");
  fila(4,"CITR",tN(R.citMgKgMin,2),R.citMgKgMin>1.8?P.bad:R.citMgKgMin>1.2?P.warn:P.ok);

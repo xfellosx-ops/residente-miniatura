@@ -94,7 +94,7 @@ function hdMaq(x,v,t){
  const R=hdCalc(v),P=TPAL;t=t||0;x.fillStyle=P.scr;x.fillRect(0,0,320,192);
  hdPx(x,0,0,160,10,"#0b2338");hdTx(x,(R.hdf?"HDF POST":"HD")+" · "+tN(R.tmin,0)+" min",3,1.5,"#9fe8ff",9);
  const parp=R.al.length&&Math.floor(t/420)%2===0;
- if(R.al.length){hdPx(x,82,0,78,10,parp?"#7a1420":"#3a1018");hdTx(x,"⚠ "+R.al[0].slice(0,17),84,1.5,parp?"#ffd2d2":"#ff8d8d",9)}
+ if(R.al.length){hdPx(x,70,0,90,10,parp?"#7a1420":"#3a1018");pTxt(x,"⚠ "+R.al[0],230,3,parp?"#ffd2d2":"#ff8d8d",9,{al:"c",max:176})}
  else hdTx(x,"EN TRATAMIENTO",106,1.5,P.ok,9);
  // brazo / catéter
  hdPx(x,2,70,30,17,"#1d3550");hdPx(x,4,72,26,13,"#2b4a6b");
@@ -102,15 +102,15 @@ function hdMaq(x,v,t){
  // línea arterial (roja) → bomba → dializador (entra arriba)
  const art=[[12,70],[12,30]],art2=[[20,15],[48,15],[48,20]];hdLn(x,art,P.rojo,2);hdGotas(x,art,"#ffb3b3",t,R.qb/8);
  hdBomba(x,16,24,P.rojo,t,R.qb);hdLn(x,[[20,17],[20,15],[48,15],[48,20]],P.rojo,2);hdGotas(x,art2,"#ffb3b3",t,R.qb/8);
- if(R.anti==="hnf"){hdPx(x,26,6,12,5,"#d8d8d8");hdPx(x,26,6,5,5,"#8fa7bd");hdLn(x,[[32,11],[32,15]],"#d8d8d8",1)}
+ if(R.anti==="hnf"){hdPx(x,26,11,12,4,"#d8d8d8");hdPx(x,26,11,5,4,"#8fa7bd");hdTx(x,"HNF",26,5.5+5,"#d8d8d8",7);hdLn(x,[[32,15],[32,15]],"#d8d8d8",1)}
  // dializador (sangre arriba→abajo; dializado abajo→arriba)
  hdPx(x,43,20,12,50,"#132b40");const hc=R.hdf?Math.min(1,Math.max(0,(R.ffb-15)/20)):0,co=hdNum(v.coag,0)/100;
  for(let i=0;i<5;i++)hdPx(x,45+i*2,22,1,46,co>.5&&i%2===0?"#4a1118":hc>.7?"#7a1418":hc>.4?"#9e1f22":"#c42a2c");
- hdPx(x,43,20,12,2,"#2b4a6b");hdPx(x,43,68,12,2,"#2b4a6b");hdTx(x,tN(R.sup,1)+"m²",57,68,"#6f8aa3",8);
+ hdPx(x,43,20,12,2,"#2b4a6b");hdPx(x,43,68,12,2,"#2b4a6b");pTxt(x,tN(R.sup,1)+" m²",82,90,"#a8c4dc",8,{al:"r"});
  // dializado limpio (verde) entra abajo; efluente (amarillo) sale arriba: contracorriente
  const dlz=[[92,62],[58,62],[55,62]],efl=[[55,26],[58,26],[92,26]];hdLn(x,[[92,62],[55,62]],P.verde,2);hdLn(x,[[55,26],[92,26]],P.amar,2);
  hdGotas(x,dlz,"#bff5c8",t,R.qd/10);hdGotas(x,efl,"#fff2a8",t,R.qd/10);
- hdTx(x,"Qd "+tN(R.qd,0),62,64,"#9ff0b0",8);hdTx(x,"efluente",62,20,P.amar,8);
+ hdTx(x,"Qd "+tN(R.qd,0),62,65,"#9ff0b0",8);hdTx(x,"efluente",62,20,P.amar,8);
  // retorno venoso (azul) con cámara y pinza
  const ven=[[49,70],[49,82],[38,82],[38,76],[30,76]];hdLn(x,[[49,70],[49,82],[38,82]],P.azul,2);
  hdPx(x,34,74,8,12,"#17283a");hdPx(x,35,78,6,7,P.azul);if(co>.5)hdPx(x,36,79,4,3,"#4a1118");hdLn(x,[[34,79],[30,79],[30,72]],P.azul,2);
@@ -119,18 +119,17 @@ function hdMaq(x,v,t){
  if(R.hdf&&R.qsub>0){hdLn(x,[[86,62],[86,76],[38,76],[38,74]],P.morado,1.5);hdGotas(x,[[86,62],[86,76],[38,76]],"#d9b3ff",t,R.qsub/3);hdTx(x,"sust "+tN(R.qsub,0),60,78,"#d9b3ff",8)}
  hdTx(x,"Qb "+tN(R.qb,0),2,36,"#ffb3b3",8);
  // panel derecho de lecturas
- const fila=(i,lab,val,c)=>{hdTx(x,lab,96,12+i*9.5,"#6f8aa3",8);hdTx(x,val,120,12+i*9.5,c,9)};
+ const fila=(i,lab,val,c)=>{hdTx(x,lab,96,12+i*9.5,"#8aa6c0",8);pTxt(x,val,316,(12+i*9.5)*2,c,9,{al:"r",max:126})};
  fila(0,"PA",R.pa+"",R.pa<-250?P.bad:R.pa<-200?P.warn:"#ffb3b3");
  fila(1,"PV",R.pv+"",R.pv>250?P.bad:R.pv>200?P.warn:"#a8d0ff");
  fila(2,"TMP",R.tmp+"",R.tmp>300?P.bad:R.tmp>250?P.warn:"#9fe8ff");
  fila(3,"COND",tN(R.cond,1),"#9fe8ff");fila(4,"TEMP",tN(R.temp,1)+"°",R.temp>37?P.bad:R.temp>=36.5?P.warn:P.ok);
- fila(5,"UF",tN(R.uf,1)+"L "+tN(R.uf*1000/R.th,0)+"/h",R.ufr>13?P.bad:R.ufr>10?P.warn:P.ok);
+ fila(5,"UF",tN(R.uf,1)+" L "+tN(R.uf*1000/R.th,0)+"/h",R.ufr>13?P.bad:R.ufr>10?P.warn:P.ok);
  fila(6,"Kt/V",tN(R.kv,2),hdNivKtv(R.kv)==="ok"?P.ok:hdNivKtv(R.kv)==="warn"?P.warn:P.bad);
  fila(7,"Na→",tN(R.napost,0),Math.abs(R.dNa)>8?P.bad:"#9fe8ff");
  // barra inferior
  hdPx(x,0,88.5,160,7.5,"#0b2338");
- hdTx(x,"URR "+tN(R.urr*100,0)+"%",2,89.5,R.urr<.65?P.warn:P.ok,9);hdTx(x,"eKt/V "+tN(R.ekv,2),36,89.5,R.ekv<1.05?P.warn:"#9fe8ff",9);
- hdTx(x,"K→"+R.kpost.toFixed(1),84,89.5,R.kpost<3?P.warn:"#9fe8ff",9);hdTx(x,"HCO₃→"+tN(R.bpost,0),114,89.5,R.bpost>30?P.warn:"#9fe8ff",9)}
+ pFila(x,[["URR "+tN(R.urr*100,0)+"%",R.urr<.65?P.warn:P.ok],["eKt/V "+tN(R.ekv,2),R.ekv<1.05?P.warn:"#9fe8ff"],["K→"+R.kpost.toFixed(1),R.kpost<3?P.warn:"#9fe8ff"],["HCO₃→"+tN(R.bpost,0),R.bpost>30?P.warn:"#9fe8ff"]],4,316,179,9)}
 
 /* ---------- 1. SIMULADOR ---------- */
 const HD_CAMPOS_PX=[{k:"peso",lab:"Peso seco",u:"kg",v:70,step:1},{k:"talla",lab:"Talla",u:"cm",v:168,step:1},{k:"edad",lab:"Edad",u:"años",v:55,step:1},

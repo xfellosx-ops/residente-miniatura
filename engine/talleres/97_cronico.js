@@ -197,14 +197,13 @@ function monitor(ctx,V,E){
  for(let i=0;i<vals.length;i++){const X=Math.round(GX+2+(GW-5)*(vals.length>1?i/n:0)),YY=Math.round(Y(vals[i]));
   if(i>0){const X0=Math.round(GX+2+(GW-5)*((i-1)/n)),Y0=Math.round(Y(vals[i-1]));
    const pas=Math.max(Math.abs(X-X0),Math.abs(YY-Y0))||1;x.fillStyle="#3e6e9a";
-   for(let s=1;s<pas;s++)x.fillRect(Math.round(X0+(X-X0)*s/pas),Math.round(Y0+(YY-Y0)*s/pas),1,1)}
+   for(let s=1;s<pas;s++)x.fillRect(Math.round(X0+(X-X0)*s/pas),Math.round(Y0+(YY-Y0)*s/pas),1,2)}
   const nv=nivM(k,vals[i]),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:TPAL.bad;
-  x.fillStyle=c;x.fillRect(X-1,YY-1,i===vals.length-1?3:2,i===vals.length-1?3:2)}
+  pR(x,X-2,YY-2,i===vals.length-1?5:4,i===vals.length-1?5:4,PXO);x.fillStyle=c;x.fillRect(X-1,YY-1,i===vals.length-1?3:2,i===vals.length-1?3:2)}
  /* valor grande */
  const v=vals.length?vals[vals.length-1]:null;
  const nv=nivM(k,v);pTxt(x,N(v)?String(r1(v)):"—",3,GY+18,nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:TPAL.bad,11);
- pTxt(x,(MOD[V.mod]||MOD.hd).n.slice(0,12),3,GY+34,TPAL.txt,5);
- pTxt(x,"MODELO",3,GY+44,TPAL.dim,5);pTxt(x,"DIDÁCTICO",3,GY+51,TPAL.dim,5);
+ pTxt(x,(MOD[V.mod]||MOD.hd).n,148,3,"#a8c4dc",5,{al:"r",max:60});
  const on=((Date.now()/500)|0)%2===0;x.fillStyle=on?TPAL.ok:"#1d5a3a";x.fillRect(152,4,3,3);
  x.setTransform(1,0,0,1,0,0)}
 
@@ -835,15 +834,15 @@ function fichaCv(x,s,claves,extra){
  x.setTransform(2,0,0,2,0,0);x.fillStyle=TPAL.bg;x.fillRect(0,0,160,96);
  pB(x,0,0,160,11,"#101a2b");pTxt(x,"FICHA DEL PACIENTE",3,2,TPAL.amar,7);
  persona(x,8,24,s.col||"#4f9de8",(s.lv||"")==="bad");
- {const e=String(s.est||""),c=s.lv==="bad"?TPAL.bad:s.lv==="warn"?TPAL.warn:TPAL.ok,w=e.split(" ");let l1="",l2="";
-  w.forEach(p=>{if(pW(x,(l1+" "+p).trim(),5)<=36&&!l2)l1=(l1+" "+p).trim();else l2=(l2+" "+p).trim()});
-  pTxt(x,l1,3,66,c,5,{max:36});pTxt(x,l2,3,74,c,5,{max:36})}
- pPanel(x,40,14,118,80,TPAL.scr);
+ {const e=String(s.est||""),c=s.lv==="bad"?TPAL.bad:s.lv==="warn"?TPAL.warn:TPAL.ok,L=[""];
+  e.split(" ").forEach(p=>{const k=(L[L.length-1]+" "+p).trim();if(pW(x,k,5)<=42||!L[L.length-1])L[L.length-1]=k;else L.push(p)});
+  L.slice(0,3).forEach((l,i)=>pTxt(x,l,3,64+i*8,c,5,{max:42}))}
+ pPanel(x,46,14,112,80,TPAL.scr);
  claves.slice(0,5).forEach((k,i)=>{const M=MONC[k];if(!M)return;const Y=18+i*15;
-  pTxt(x,M[0],44,Y,TPAL.dim,5);const nv=M[2](s),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:nv==="bad"?TPAL.bad:TPAL.txt;
-  {const vv=M[1](s);pTxt(x,vv==null||vv===""?"—":String(vv),44,Y+6,c,7,{max:54})}
+  pTxt(x,M[0],50,Y,TPAL.dim,5,{max:54});const nv=M[2](s),c=nv==="ok"?TPAL.ok:nv==="warn"?TPAL.warn:nv==="bad"?TPAL.bad:TPAL.txt;
+  {const vv=M[1](s);pTxt(x,vv==null||vv===""?"—":String(vv),50,Y+6,c,7,{max:52})}
   const mx={hb:16,fer:1200,tsat:60,pth:1600,ca:14,p:9,fa:300,alb:5,k:8,bic:32,vd:60,crea:12,tfg:60,imc:40,npcr:2}[k]||100;
-  barra(x,100,Y+2,52,+String(M[1](s)).replace(/[^\d.\-]/g,"")||0,mx,c)});
+  barra(x,106,Y+2,48,+String(M[1](s)).replace(/[^\d.\-]/g,"")||0,mx,c)});
  if(extra)extra(x,s);
  x.setTransform(1,0,0,1,0,0)}
 function caso(id,titulo,intro,st,claves,nodos,fin,ref,extra){
