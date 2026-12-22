@@ -13,3 +13,5 @@ Piezas: `tCalc` (calculadora con campos, resultados con semáforo, fórmulas y p
 `tCasos`, `tLamina` (pasos animados 160×96 escalados ×2), `tTabla` (tabla comparativa con filas que se resaltan y lámina opcional; ponle `dib` para que la prueba la reconozca), `tMenu`, `TPAL` (paleta), `tN` (número es-MX), `tTxt`, `tBox`.
 Reglas: español de México; explicación visible ≤40 palabras; referencias vigentes (KDIGO/ISPD/XTRIP/ASFA…); nada de nombres de pacientes reales;
 no imitar logotipos comerciales (pantallas "estilo" máquina con colores de líneas habituales).
+
+Sonido y alarma: cada pantalla del núcleo llama `tallSet()` justo después de `clearAll()`: `"menu"` (lista, casos), `"herr"` (calculadora, simulador, tabla, lámina) o `"caso"`. Dentro de un taller la música queda a 0.3; con `"herr"` la alarma de inactividad es DISCRETA y no escala (se usa junto a la cama). **Si un módulo dibuja una pantalla propia** (como `plxTabla` o `mapaNef`), llama `clearAll();tallSet("herr")` (o `"caso"` si es estudio) al empezar.

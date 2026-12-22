@@ -64,4 +64,31 @@ await p.waitForTimeout(1300);await p.mouse.click(o.x,o.y);await p.waitForTimeout
  await c.reload();await c.waitForTimeout(300);await c.click('#t1');await c.waitForTimeout(1900);const otra=await c.evaluate(()=>!!document.querySelector('#almchk'));
  const r={sess,ban,modo,no,otra};
  if(sess!=='playback'||!/¿La oíste\?/.test(ban)||modo==='title'||!/volumen multimedia/.test(no)||!/silencio/.test(no)||otra){console.log('ALARMA: comprobación diaria / iPhone '+JSON.stringify(r));bad++}await c.close()}
+/* r7: talleres del juego completo. Con calculadora/simulador/tabla/lámina abierta la alarma es DISCRETA y NO escala a los 60 s;
+   en un CASO de taller es normal; al salir del taller vuelve a lo normal. Nunca se quita la alarma (regla 4). */
+{const r=await p.evaluate(async()=>{const o={};localStorage.setItem('rm_almodo','normal');localStorage.removeItem('rm_almq');localStorage.setItem('rm_narco','1');
+ const prueba=async(abrir)=>{alarmaOff();abrir();shieldUntil=0;userT=Date.now();fireAlert();const x={tall:TALL,on:alertOn,soft:ALM.soft,g:ALM.g&&+ALM.g.gain.value.toFixed(2)};ALM.st=AC.currentTime-61;alarmPump();await new Promise(r=>setTimeout(r,250));x.esc=ALM.esc;x.soft2=ALM.soft;x.g2=+ALM.g.gain.value.toFixed(2);alarmaOff();return x};
+ o.calc=await prueba(()=>tCalc({titulo:'Prueba',campos:[{k:'a',lab:'a',v:1}],calc:v=>[{lab:'x',val:v.a}]},title));
+ o.sim=await prueba(()=>tSim({id:'pr',titulo:'Sim',grupos:[{t:'g',campos:[{k:'a',lab:'a',v:1}]}],acciones:[{t:'▶',fn:()=>{}}],init:()=>({}),res:()=>[],pantalla:()=>{}},title));
+ o.tabla=await prueba(()=>tTabla({titulo:'T',cols:['','a'],filas:[['x','y']]},title));
+ o.lamina=await prueba(()=>tLamina('L',[{t:'x',dib:()=>{}}],title));
+ o.caso=await prueba(()=>tCaso({id:'pr',titulo:'C',nodos:{a:{t:'¿?',op:[{t:'sí',pts:1,fb:'bien'}]}}},title));
+ o.menu=await prueba(()=>talleres(title));
+ o.fuera=await prueba(()=>title());
+ /* con DISCRETA elegida en PARTIDA sí escala aunque esté en el taller (la alarma no se puede quedar callada para siempre) */
+ localStorage.setItem('rm_almodo','discreta');o.discTaller=await prueba(()=>tTabla({titulo:'T',cols:['','a'],filas:[['x','y']]},title));localStorage.setItem('rm_almodo','normal');title();return o});
+ const herr=['calc','sim','tabla','lamina'].every(k=>{const v=r[k];return v.tall==='herr'&&v.on&&v.soft===1&&v.esc===0&&v.soft2===1&&v.g2<=.2});
+ const norm=k=>{const v=r[k];return v.on&&v.soft===0&&v.g===1};
+ if(!herr||!norm('caso')||r.caso.tall!=='caso'||!norm('menu')||!norm('fuera')||r.fuera.tall!==0||r.discTaller.esc!==1){console.log('ALARMA en talleres: '+JSON.stringify(r));bad++}}
+/* r7: PARTIDA explica la alarma en talleres */
+{const tx=await p.evaluate(()=>{partida(title);const t=pn.innerText;title();return t});if(!/TALLERES[^\n]*DISCRETA[^\n]*no escala[^\n]*CASOS/i.test(tx)){console.log('ALARMA: PARTIDA no explica la alarma en talleres');bad++}}
+/* r7: si el navegador niega el Wake Lock en NORMAL con narcolepsia: un aviso por sesión que ofrece SEGUNDO PLANO */
+{const c=await b.newPage({viewport:{width:400,height:860}});await c.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+ await c.addInitScript(()=>{window.__wlav=1;try{Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:()=>Promise.reject(new Error('NotAllowed'))}})}catch(e){}});
+ await c.goto(p.url());await c.evaluate(()=>{localStorage.setItem('rm_almodo','normal');localStorage.setItem('rm_narco','1')});await c.reload();await c.waitForTimeout(300);
+ await c.click('#t1');await c.waitForTimeout(200);const av=await c.evaluate(()=>{const d=document.querySelector('#wlav');return d?d.innerText:''});
+ await c.evaluate(()=>{window._wl=null;unlockAudio()});await c.waitForTimeout(100);const n=await c.evaluate(()=>document.querySelectorAll('#wlav').length);
+ if(await c.$('#wlS'))await c.click('#wlS');const modo=await c.evaluate(()=>localStorage.getItem('rm_almodo'));
+ if(!/apagarse/.test(av)||!/SEGUNDO PLANO/.test(av)||n!==1||modo!=='fondo'){console.log('ALARMA: aviso de Wake Lock '+JSON.stringify({av,n,modo}));bad++}
+ await c.evaluate(()=>localStorage.setItem('rm_almodo','normal'));await c.close()}
 console.log(bad?'ALARMA FALLA':'ALARMA PASA');await b.close();process.exit(bad?1:0)})();
