@@ -51,7 +51,7 @@ function otrEcmo(v){
  const al=[];
  if(pdren<-150)al.push("DRENAJE: CHATTERING");else if(pdren<-100)al.push("DRENAJE MUY NEGATIVO");
  if(dpoxi>50)al.push("ΔP OXIGENADOR ALTA");
- if(crrt&&conn!=="linea"){if(acc>50)al.push("ACCESO TRRC POSITIVO");if(acc<-250)al.push("ACCESO TRRC MUY NEGATIVO");if(ret>350)al.push("RETORNO TRRC ALTO");if(ret<10)al.push("RETORNO TRRC BAJO")}
+ if(crrt&&conn!=="linea"){if(acc>50)al.push("ACCESO TRRC POSITIVO");if(acc<-250)al.push("ACCESO TRRC MUY NEGATIVO");if(ret>250)al.push("RETORNO TRRC ALTO");if(ret<10)al.push("RETORNO TRRC BAJO")}
  if(retNeg&&conn!=="linea")al.push("RIESGO DE AIRE");
  if(conn==="linea")al.push("UF SIN CONTROL");
  if(vol==="hipo"&&quf>0)al.push("UF CON HIPOVOLEMIA");
@@ -83,7 +83,7 @@ function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.flo
  // paciente
  trrcPx(x,128,34,28,48,"#132b40");trrcPx(x,131,52,22,24,"#2b4a6b");x.fillStyle="#f1c9a5";x.beginPath();x.arc(142*2,44*2,9,0,7);x.fill();
  trrcPx(x,139,42,1,1,"#1c1f2b");trrcPx(x,145,42,1,1,"#1c1f2b");trrcPx(x,140,47,4,1,E.al.length?"#8a3030":"#1c1f2b");
- trrcTx(x,E.tipo==="va"?"arteria":"vena",126,26,"#ffb3b3",7);
+ trrcTx(x,E.tipo==="va"?"arteria":"vena",130,27,"#ffb3b3",7);
  // ECMO: drenaje (venoso) → bomba centrífuga → oxigenador → retorno
  const venC=has("DRENAJE")&&blink?"#ff9a9a":"#8a2433",hemC=E.hem>=2?"#e07a9a":"#d07080";
  const dren=[[128,72],[122,72],[122,86],[20,86],[20,76]];trrcFlujo(x,dren,venC,hemC,E.Q*60000,t,2.5);
@@ -95,7 +95,7 @@ function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.flo
  trrcFlujo(x,[[20,24],[20,14],[150,14],[150,34]],P.rojo,"#ffd0d0",E.qeff*60000,t,2.5);
  // presiones del ECMO
  trrcTx(x,"Pdren "+E.pdren,24,78.5,E.pdren<-100?P.bad:"#ffb3b3",7);
- trrcTx(x,"Ppre "+E.ppre,22,52,E.ppre>350?P.bad:"#ffb3b3",7);
+ trrcTx(x,"Ppre "+E.ppre,0,52,E.ppre>350?P.bad:"#ffb3b3",7);
  trrcTx(x,"Ppost "+E.ppost,24,8.5,"#ffd0d0",7);
  trrcTx(x,"ΔP "+E.dpoxi,0,47,E.dpoxi>50?P.bad:"#9fe8ff",7);
  // TRRC
@@ -104,7 +104,7 @@ function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.flo
   trrcTx(x,"HF sin máquina",50,48,"#f5e58a",7)}
  else if(E.crrt){const mx=66,my=26,mw=44,mh=46;trrcPx(x,mx,my,mw,mh,"#0e1c2c");x.strokeStyle=has("TRRC")?(blink?P.bad:"#5a1a22"):"#2b4a6b";x.lineWidth=2;x.strokeRect(mx*2+1,my*2+1,mw*2-2,mh*2-2);
   trrcTx(x,"TRRC",mx+2,my+1.5,"#9fe8ff",8);trrcPx(x,mx+30,my+6,8,24,"#132b40");trrcPx(x,mx+31,my+7,6,22,"#c42a2c");trrcBomba(x,mx+12,my+16,P.rojo,E.qb*60,t);
-  const cA=E.acc>50||E.acc<-250?P.bad:"#ffb3b3",cR=E.ret>350||E.ret<10?P.bad:"#a8d0ff";
+  const cA=E.acc>50||E.acc<-250?P.bad:"#ffb3b3",cR=E.ret>250||E.ret<10?P.bad:"#a8d0ff";
   trrcTx(x,"ACC "+(E.acc>0?"+":"")+E.acc,mx+2,my+28,cA,7);trrcTx(x,"RET "+(E.ret>0?"+":"")+E.ret,mx+2,my+34,cR,7);
   trrcTx(x,"Qb "+E.qb,mx+2,my+40,"#e8e8e8",7);
   let A,B;
@@ -115,10 +115,10 @@ function otrEcmoDib(x,v,t){const E=otrEcmo(v),P=TPAL;t=t||0;const blink=Math.flo
   const accC=E.acc>50?"#ff6a6a":"#c42a2c";trrcFlujo(x,A,has("ACCESO")&&blink?"#ffd0d0":accC,"#ffb3b3",E.qb*60,t,1.5);
   trrcFlujo(x,B,has("RETORNO")&&blink?"#d0e6ff":P.azul,"#bcd8f0",E.qb*60,t,1.5);
   // burbujas hacia la bomba si el retorno va al lado negativo
-  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"aire →",26,89,P.warn,7)}
+  if(E.retNeg){for(let i=0;i<3;i++){const p=((t/400)+i*.33)%1,xx=56-36*p;x.fillStyle="#ffffff";x.beginPath();x.arc(xx*2,(86-.5)*2,blink?2.5:1.5,0,7);x.fill()}trrcTx(x,"← aire",48,80,P.warn,7)}
   if(E.integ&&E.reg){trrcPx(x,mx-4,my+34,3,4,P.amar);trrcTx(x,"REG",mx-14,my+39,P.amar,7)}}
  // riñoncito
- trrcRinon(x,110,72,t,E.al.length>0);
+ trrcRinon(x,108,17,t,E.al.length>0);
  // HUD inferior
  trrcPx(x,0,89,160,7,"#0b2338");
  const R=E.R;trrcTx(x,R?tN(R.dosis,0)+" mL/kg/h":"sin TRRC",2,89.5,R?(trrcNivDosis(R.dosis)==="ok"?"#4fd18b":"#f2c14e"):"#6f8aa3",7);
@@ -147,8 +147,8 @@ const OTR_SIM={id:"otr_sim",titulo:"Simulador ECMO + TRRC",
    linea:["Hemofiltro en línea","Barato y simple, pero la UF no se mide con exactitud: errores de balance de cientos de mL.","warn"]}[E.conn];
   o.push({lab:"Conexión: "+cx[0],val:"aire "+["bajo","moderado","alto"][E.aire],nivel:cx[2],nota:cx[1]});
   o.push({lab:"Presiones del ECMO (drenaje / pre / post-oxi)",val:E.pdren+" / "+E.ppre+" / "+E.ppost,u:"mmHg",nivel:E.pdren<-100||E.ppre>350?"bad":"ok",nota:"ΔP del oxigenador "+E.dpoxi+" mmHg (sube con coágulo). Drenaje muy negativo = falta de precarga o cánula: baja la UF."});
-  if(E.crrt&&E.conn!=="linea")o.push({lab:"Lo que ve la TRRC (acceso / retorno)",val:(E.acc>0?"+":"")+E.acc+" / "+(E.ret>0?"+":"")+E.ret,u:"mmHg",nivel:E.acc>50||E.ret>350||E.ret<10?"bad":"ok",
-   nota:"La máquina espera acceso negativo y retorno positivo moderado. Umbrales didácticos: acceso > +50 o retorno > 350 detienen la bomba."});
+  if(E.crrt&&E.conn!=="linea")o.push({lab:"Lo que ve la TRRC (acceso / retorno)",val:(E.acc>0?"+":"")+E.acc+" / "+(E.ret>0?"+":"")+E.ret,u:"mmHg",nivel:E.acc>50||E.ret>250||E.ret<10?"bad":"ok",
+   nota:"La máquina espera acceso negativo y retorno positivo moderado. Umbrales didácticos: acceso > +50 o retorno > 250 detienen la bomba."});
   o.push({lab:"Hemólisis (riesgo)",val:["baja","moderada","alta","muy alta"][E.hem],nivel:E.hem>=2?"bad":E.hem?"warn":"ok",nota:"Sube con drenaje muy negativo, presión de bomba alta y conexiones en el lado negativo. Vigila hemoglobina libre y LDH."});
   if(E.integ)o.push({lab:"Flujo de ECMO que llega al paciente",val:E.qeff,u:"L/min",d:2,nivel:E.qeff<E.Q?"warn":"ok",nota:E.conn==="pox_pre"?"La TRRC recircula "+tN(E.recirc,1)+" % del flujo por el oxigenador: casi sin efecto en el intercambio.":"Parte del flujo de la bomba se desvía y no llega al paciente."});
   if(E.R){o.push({lab:"Dosis prescrita (mismas fórmulas que TRRC)",val:E.R.dosis,u:"mL/kg/h",d:1,nivel:trrcNivDosis(E.R.dosis),nota:"No hay estudios de dosis en ECMO: usa las metas habituales (entregada 20–25)."});
@@ -316,7 +316,7 @@ const OTR_ADS={id:"otr_ads",titulo:"¿Hemoadsorción? Guía rápida",
 /* ---------- 3. CASOS ---------- */
 const otrBase=o=>Object.assign({tipo:"va",qecmo:4,pam:70,vol:"sobre",coag:0,conn:"ninguna",reg:"no",qb:150,peso:75,hto:30,qd:1000,qpost:500,quf:0,antixa:.4,anticrrt:"sistemica"},o||{});
 function otrMonEcmo(st){const E=otrEcmo(st);const m=[["Flujo ECMO",tN(E.Q,1)+" L/min","ok"],["Drenaje",E.pdren+" mmHg",E.pdren<-100?"bad":"ok"],["ΔP oxi",E.dpoxi+" mmHg",E.dpoxi>50?"bad":"ok"]];
- if(E.crrt&&E.conn!=="linea")m.push(["Acceso TRRC",(E.acc>0?"+":"")+E.acc,E.acc>50?"bad":"ok"],["Retorno TRRC",(E.ret>0?"+":"")+E.ret,E.ret>350||E.ret<10?"bad":"ok"]);else m.push(["TRRC","apagada","warn"]);
+ if(E.crrt&&E.conn!=="linea")m.push(["Acceso TRRC",(E.acc>0?"+":"")+E.acc,E.acc>50?"bad":"ok"],["Retorno TRRC",(E.ret>0?"+":"")+E.ret,E.ret>250||E.ret<10?"bad":"ok"]);else m.push(["TRRC","apagada","warn"]);
  m.push(["UF neta",tN(E.nuf,2)+" mL/kg/h",E.nuf>1.75||(E.vol==="hipo"&&E.quf>0)?"bad":"ok"],["Anti-Xa",tN(E.axa,2),E.axa<.3||E.axa>.7?"warn":"ok"],["Aire",["bajo","moderado","alto"][E.aire],E.aire>=2?"bad":"ok"]);return m}
 const otrNv=(x,a,b)=>x>=b?"bad":x>=a?"warn":"ok";
 
@@ -527,9 +527,9 @@ function otrCamino(x,pts,c,cp,f,vel){x.strokeStyle=c;x.lineWidth=2;x.beginPath()
 const otrE=(o)=>otrBase(Object.assign({vol:"eu",quf:75,qecmo:4},o));
 const OTR_L1=[
  {t:"<b>VA</b> drena una vena y regresa a una <b>arteria</b>: sustituye corazón y pulmón. <b>VV</b> drena y regresa a venas: solo oxigena; el corazón del paciente bombea.",
-  dib:(x,f)=>{tTxt(x,"VA vs VV",4,3,TPAL.txt,8);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{tBox(x,X,16,68,62,"#0e1c2c","#2b4a6b");tTxt(x,s,X+4,19,c,8);
+  dib:(x,f)=>{tTxt(x,"VA vs VV",4,3,TPAL.txt,8);[["VA",8,TPAL.rojo,"arteria"],["VV",84,TPAL.morado,"vena"]].forEach(([s,X,c,r])=>{tBox(x,X,16,68,62,"#0e1c2c","#2b4a6b");tTxt(x,s,X+20,33,c,8);tTxt(x,"paciente",X+42,60,TPAL.dim,6);
    tBox(x,X+46,34,16,24,"#2b4a6b");otrCamino(x,[[X+48,56],[X+10,56],[X+10,40]],"#8a2433","#d07080",f);tBox(x,X+5,30,10,10,"#132b40","#9fe8ff");
-   otrCamino(x,[[X+10,30],[X+10,24],[X+54,24],[X+54,34]],c,"#ffd0d0",f);tTxt(x,"→ "+r,X+18,64,c,7)})}},
+   otrCamino(x,[[X+10,30],[X+10,24],[X+54,24],[X+54,34]],c,"#ffd0d0",f);tTxt(x,"→ "+r,X+8,69,c,7)})}},
  {t:"El circuito: el <b>drenaje</b> tiene presión negativa (succión), la <b>bomba centrífuga</b> la vuelve positiva y el <b>oxigenador</b> agrega O₂ y quita CO₂ con el gas de barrido.",
   dib:x=>otrEnLamina(x,(c,t)=>otrEcmoDib(c,otrE({conn:"ninguna"}),t))},
  {t:"<b>Opción 1: catéter aparte.</b> La TRRC funciona como en cualquier paciente, sin interferencia de presiones. Cuesta una punción con heparina sistémica.",
