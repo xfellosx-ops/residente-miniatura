@@ -4,7 +4,7 @@ const path=require('path');const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:860}});const errs=[];p.on('pageerror',e=>errs.push(e.message));let bad=0;const fail=m=>{console.log('ESTUDIO: '+m);bad++};
  await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await p.goto('file://'+path.join(__dirname,'..','dist','index.html'));await p.waitForTimeout(300);
  if(!/Faltan \d+ días/.test(await p.textContent('#pn')))fail('sin cuenta regresiva');
- if(!/ritmo necesario \d+\/día/.test(await p.textContent('#pn')))fail('sin meta dinámica en HOY');
+ if(!/ritmo de nuevas \d+\/día/.test(await p.textContent('#pn')))fail('sin meta dinámica en HOY');
  if(!/Logros/.test(await p.textContent('#pn')))fail('sin logros en el título');
  const warn=async()=>{const m=await p.$('.modal');if(m&&/LO SABÍAS/.test(await m.textContent()))await p.click('.modal button')};
  const live=async()=>(await warn(),true)&&!!(await p.$('.q'))&&(!!(await p.$('.opt[data-l]:not([disabled])'))||!!(await p.$('#gen')))&&!(await p.$('.modal'));
