@@ -19,7 +19,7 @@ Objetivo (Alfredo, 26 dic 2026): las preguntas deben ser de nivel **difícil, mu
    - **Misma estructura gramatical** en las cinco opciones.
    - **Letra de la clave:** no la muevas sin razón. Si reordenas, mantén el lote balanceado: ninguna letra con más del 30 %.
 3. **Enunciado y caso.** Si el enunciado es obvio, puedes endurecer la viñeta con un dato que obligue a integrar (comorbilidad, laboratorio, tiempo de evolución) sin cambiar lo que se evalúa. Respeta las series: si la pregunta tiene `serie_id` y depende de un `caso` común, no cambies el caso compartido; cambia solo `continuacion`, `enunciado` u opciones.
-4. **Exactitud médica primero.** La correcta debe seguir siendo correcta y única. Cada distractor debe ser claramente incorrecto para quien domina el tema, aunque parezca correcto a quien no. Si dudas de una cifra, verifícala (PubMed, búsqueda web, KDIGO vigente, docs/GUIAS_VIGENTES.md). No inventes ni cites PMID de memoria. Fuentes según CLAUDE.md.
+4. **Exactitud médica primero.** Las etiquetas formales de la correcta (respuesta parcial o completa, estadio, clase) deben coincidir exactamente con la definición de la guía vigente. La correcta debe seguir siendo correcta y única. Cada distractor debe ser claramente incorrecto para quien domina el tema, aunque parezca correcto a quien no. Si dudas de una cifra, verifícala (PubMed, búsqueda web, KDIGO vigente, docs/GUIAS_VIGENTES.md). No inventes ni cites PMID de memoria. Fuentes según CLAUDE.md.
 5. **Explicaciones.**
    - Reescribe `explicaciones` para las cinco letras: por qué cada distractor es incorrecto, con el dato fino que lo separa.
    - La explicación visible debe tener ≤40 palabras; lo demás va después.
