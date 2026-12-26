@@ -41,16 +41,20 @@
   }
  },
  "AZ22-6": {
-  "motivo": "Había dos INCORRECTAS: la aspirina «antes de la semana 12» también es falsa (se inicia de la 12 a la 16, no antes). Se corrige C y se redacta B como absoluto claramente falso. Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Había dos INCORRECTAS: la aspirina «antes de la semana 12» también es falsa (se inicia de la 12 a la 16, no antes). Se corrige C y se redacta B como absoluto claramente falso. Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Con albúmina <2.5 g/dL se indica anticoagulación a dosis fija",
-   "C": "La aspirina se inicia entre la semana 12 y la 16 y sigue hasta la 36",
-   "E": "Vigilar la presión arterial y el peso en cada visita"
+   "A": "La frecuencia de seguimiento se individualiza al riesgo",
+   "B": "Se anticoagula a dosis fija con albúmina menor de 2.5",
+   "C": "La aspirina inicia en las semanas 12–16 y dura hasta la 36",
+   "D": "Cada visita incluye química, albúmina, BH, EGO y proteinuria",
+   "E": "La presión arterial y el peso se miden en cada consulta"
   },
   "explicaciones": {
-   "B": "Es la INCORRECTA: no hay umbral estandarizado de albúmina o proteinuria; la tromboprofilaxis se individualiza según riesgo de trombosis y de sangrado.",
-   "E": "Es cierto: la presión y el peso se vigilan en cada visita.",
-   "C": "Es cierto: aspirina en dosis baja desde la semana 12 (idealmente antes de la 16) y hasta la 36 (NICE NG133, ACOG/USPSTF 2021, ISSHP)."
+   "A": "Es correcta.",
+   "B": "Correcto. Es la INCORRECTA: no hay umbral estandarizado de albúmina o proteinuria; la tromboprofilaxis se individualiza según riesgo de trombosis y de sangrado.",
+   "C": "Es correcta.",
+   "D": "Es correcta.",
+   "E": "Es correcta."
   },
   "perla": "Trampa: «antes de la semana 12» no es la ventana; la aspirina empieza a las 12–16 semanas y se suspende hacia la 36. Ningún corte de albúmina obliga a anticoagular.",
   "referencias": [
@@ -341,13 +345,23 @@
   }
  },
  "AZ8-10": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla de KDIGO 2024: al menos 36 meses de inmunosupresión total antes de intentar retirarla, y retiro gradual, nunca brusco.",
   "caso": "Mujer de 38 años con nefritis lúpica clase IV en respuesta completa desde hace 14 meses con micofenolato e hidroxicloroquina. Desea suspender el micofenolato para embarazarse.",
   "enunciado": "¿Qué factor aumenta su riesgo de recaída si se suspende el tratamiento?",
   "opciones": {
-   "C": "Primer episodio de nefritis lúpica",
-   "E": "Menor tiempo en remisión completa"
+   "A": "Complemento normal sostenido en el último año",
+   "B": "Edad mayor de 30 años al planear el embarazo",
+   "C": "Que la nefritis haya sido su primer episodio",
+   "D": "Mantener hidroxicloroquina durante la gestación",
+   "E": "Una remisión completa previa de corta duración"
+  },
+  "explicaciones": {
+   "A": "El complemento normal es protector.",
+   "B": "No aumenta el riesgo.",
+   "C": "Las recaídas previas son las que aumentan el riesgo.",
+   "D": "La hidroxicloroquina protege.",
+   "E": "Correcto. La duración del estado de remisión es uno de los predictores de recaída al reducir o suspender el tratamiento."
   }
  },
  "AZ9-1": {
@@ -700,8 +714,22 @@
   ]
  },
  "AZ11-3": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia).",
-  "perla": "Mnemotecnia: CD20 en el linfocito B, CD38 en la plasmática; el rituximab no toca la fábrica de anticuerpos de larga vida."
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). · Endurecida 26 dic 2026",
+  "perla": "Mnemotecnia: CD20 en el linfocito B, CD38 en la plasmática; el rituximab no toca la fábrica de anticuerpos de larga vida.",
+  "opciones": {
+   "A": "Inhibe la síntesis de guanina en linfocitos T y B",
+   "B": "Bloquea el complemento terminal sobre el podocito",
+   "C": "Depleta las células plasmáticas CD38+ de vida larga",
+   "D": "Depleta las células B de memoria que expresan CD20",
+   "E": "Bloquea la coestimulación entre linfocitos T y B"
+  },
+  "explicaciones": {
+   "A": "Es el micofenolato.",
+   "B": "Es el eculizumab.",
+   "C": "Correcto. Los anti-CD20 depletan los linfocitos B periféricos, pero no a las células plasmáticas de larga vida de la médula ósea, que pierden CD20 y siguen produciendo factores de permeabilidad o anticuerpos; el daratumumab (anti-CD38) las depleta y mantiene la remisión tras la recuperación de células B.",
+   "D": "Eso lo hacen los anti-CD20.",
+   "E": "Es el belatacept o abatacept."
+  }
  },
  "AZ11-4": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -2421,13 +2449,23 @@
   }
  },
  "AZ34-3": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: la hipopotasemia en la ERC se asocia con más mortalidad; no es «protectora».",
   "caso": "Mujer de 71 años con ERC G4, en furosemida 80 mg/día, con diarrea crónica y pérdida de 6 kg en 3 meses; K⁺ 3.1 mmol/L. El residente duda de la hipokalemia por su TFGe.",
   "enunciado": "¿Qué afirmación sobre la hipokalemia en la ERC es correcta?",
   "opciones": {
-   "C": "Se debe principalmente a ingesta insuficiente",
-   "E": "Se limita a los pacientes en diálisis peritoneal"
+   "A": "Puede deberse a diuréticos, diarrea y desnutrición",
+   "B": "Es excepcional cuando la TFGe es menor de 30",
+   "C": "Obedece sobre todo a ingesta baja de potasio aislada",
+   "D": "Carece de relación con arritmias y mortalidad",
+   "E": "Se limita en la práctica a la diálisis peritoneal"
+  },
+  "explicaciones": {
+   "A": "Correcto. La pérdida de función renal no protege contra la hipopotasemia: diuréticos, vómito, diarrea, laxantes, malnutrición e hiperaldosteronismo son causas frecuentes, y se asocia con arritmias y mortalidad.",
+   "B": "La TFGe baja no protege.",
+   "C": "Las pérdidas son causa principal.",
+   "D": "Se asocia a arritmias y muerte.",
+   "E": "Ocurre en cualquier etapa."
   }
  },
  "AZ34-4": {
@@ -2553,10 +2591,24 @@
   "perla": "Dato ISPD: el cultivo se siembra con 5–10 mL de efluente en frascos de hemocultivo."
  },
  "AZ13-2": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
   "perla": "Riesgo de peritonitis entérica: hipopotasemia, estreñimiento, colitis y procedimientos endoscópicos.",
   "caso": "Mujer de 63 años en DP con K 2.9 mEq/L persistente por baja ingesta. Presenta peritonitis por E. coli sin fallas en su técnica de conexión.",
-  "enunciado": "¿Por qué la hipokalemia es factor de riesgo de esta peritonitis?"
+  "enunciado": "¿Por qué la hipokalemia es factor de riesgo de esta peritonitis?",
+  "opciones": {
+   "A": "Acidifica el dializado y daña la luz del catéter",
+   "B": "Favorece la colonización del orificio de salida",
+   "C": "Reduce la motilidad intestinal y permite translocación",
+   "D": "Reduce la actividad del antibiótico intraperitoneal",
+   "E": "Aumenta la glucosa absorbida y la biopelícula"
+  },
+  "explicaciones": {
+   "A": "No modifica de forma relevante el pH.",
+   "B": "E. coli es entérica, no cutánea.",
+   "C": "Correcto. La hipopotasemia reduce la motilidad intestinal; la estasis favorece el sobrecrecimiento y la traslocación bacteriana transmural, con peritonitis de origen entérico. El K⁺ bajo es uno de los factores bioquímicos de riesgo en PDOPPS.",
+   "D": "No explica la aparición de la peritonitis.",
+   "E": "No es el mecanismo descrito."
+  }
  },
  "AZ13-3": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -2596,12 +2648,21 @@
   }
  },
  "AZ13-8": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla de tiempo: tras retirar el catéter por peritonitis, espera al menos 2–3 semanas para reinsertarlo.",
   "opciones": {
-   "B": "Mantener la DP y pasar a HD temporal si aparece sepsis",
-   "E": "Retirar ya el catéter, pasar a HD y dar antifúngico",
-   "D": "Nistatina oral y continuar la DP sin cambios"
+   "A": "Anfotericina intraperitoneal y revalorar al quinto día",
+   "B": "Fluconazol oral y retirar catéter si falla al quinto día",
+   "C": "Fluconazol de carga, lavados y conservar el catéter",
+   "D": "Recambiar el catéter en un solo tiempo con antifúngico",
+   "E": "Retirar ya el catéter, pasar a HD y dar antifúngico"
+  },
+  "explicaciones": {
+   "A": "Con hifas no se espera.",
+   "B": "Retrasar el retiro aumenta la mortalidad.",
+   "C": "El lavado no erradica el hongo del biofilm.",
+   "D": "El recambio simultáneo no está indicado en hongos.",
+   "E": "Correcto. La peritonitis fúngica tiene mortalidad de 20–30%: el catéter se retira de inmediato al confirmarla por Gram o cultivo, se pasa a HD y se da antifúngico 2–4 semanas tras el retiro, según la especie."
   }
  },
  "AZ20-1": {
@@ -3125,18 +3186,24 @@
   }
  },
  "AZ14-5": {
-  "motivo": "La perla repetía la explicación. Interpretación comparativa de ensayos; no hay paciente al que aplicarla. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Interpretación comparativa de ensayos; no hay paciente al que aplicarla. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla de oro de la HDF: el beneficio aparece con ≥23 L convectivos por sesión (por 1.73 m²).",
   "caso": "",
   "enunciado": "¿Por qué CONTRAST y Turkish OL-HDF fueron neutros, mientras ESHOL y CONVINCE mostraron menor mortalidad con HDF?",
   "nivel": "dato",
   "opciones": {
-   "C": "Contra HD de bajo flujo; ESHOL y CONVINCE, agua ultrapura",
-   "D": "Diferencias en el tamaño de la muestra",
-   "B": "CONTRAST/Turkish, predilución; ESHOL/CONVINCE, posdilución"
+   "A": "El volumen convectivo que realmente se alcanzó",
+   "B": "Posdilución en ESHOL y predilución en el ensayo CONTRAST",
+   "C": "El comparador de bajo flujo en ESHOL y en CONVINCE",
+   "D": "La calidad ultrapura del agua usada en cada ensayo",
+   "E": "La mayor duración de las sesiones en el brazo de HDF"
   },
   "explicaciones": {
-   "D": "No es el único factor: también variaron el desenlace, el comparador, el volumen, la elegibilidad, la adherencia y el análisis."
+   "A": "Correcto. \"HDF en línea\" no fue la misma exposición: CONTRAST (19.8 L; HR 0.95) y Turkish (17.2 L) lograron volúmenes menores, con señales favorables solo post hoc; ESHOL (22.9–23.9 L) mostró HR 0.70; CONVINCE seleccionó desde el inicio candidatos a ≥ 23 L y confirmó, por intención de tratar, HR 0.77. El metaanálisis de 2024 (HR 0.84) mostró una relación gradual entre volumen y riesgo.",
+   "B": "CONTRAST usó posdilución.",
+   "C": "CONVINCE comparó con alto flujo.",
+   "D": "No explica las diferencias.",
+   "E": "El tiempo fue similar entre brazos."
   }
  },
  "AZ14-6": {
@@ -4575,12 +4642,26 @@
   }
  },
  "AMR-1": {
-  "motivo": "La perla repetía la explicación.",
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
   "perla": "Dato: cPRA de 90 % significa incompatibilidad con 9 de cada 10 donantes; da prioridad en lista y lleva a desensibilizar.",
   "referencias": [
    "Naesens M et al. Am J Transplant 2024;24:338-349 (Banff 2022)",
    "Comprehensive Clinical Nephrology (cap. Rechazo del trasplante)"
-  ]
+  ],
+  "opciones": {
+   "A": "Rechazo humoral activo con daño microvascular y C4d",
+   "B": "Rechazo humoral crónico activo con glomerulopatía",
+   "C": "Toxicidad aguda por tacrolimus con microangiopatía",
+   "D": "Rechazo celular tipo IIA con endotelialitis arterial",
+   "E": "Inflamación microvascular sin DSA de causa incierta"
+  },
+  "explicaciones": {
+   "A": "Correcto. El rechazo mediado por anticuerpos (ABMR) activo según Banff requiere tres criterios: (1) evidencia histológica de lesión aguda o crónica del tejido (inflamación microvascular g/ptc, arteritis intimal, TMA aguda o ATN sin otra causa); (2) evidencia de interacción actual o reciente del anticuerpo con el endotelio (C4d positivo o inflamación microvascular g+ptc ≥2 en ausencia de glomerulonefritis recurrente o de novo); y (3) evidencia serológica de DSA (o su equivalente por expresión génica). Aquí se cumplen los tres: g2, ptc2, C4d3 y DSA anti-DR53 con MFI 14,000. Es típico en receptores sensibilizados, y el aumento de la MFI de un DSA preexistente sugiere respuesta anamnésica.",
+   "B": "No hay dobles contornos ni cronicidad.",
+   "C": "El C4d difuso y el alza de DSA no encajan.",
+   "D": "No hay tubulitis ni arteritis.",
+   "E": "Hay DSA de MFI 14,000 y C4d positivo."
+  }
  },
  "ATR-1": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -4845,10 +4926,21 @@
   }
  },
  "MNB-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Pista: «full house» con C1q intenso en una membranosa obliga a pensar en lupus aunque la serología sea negativa.",
   "opciones": {
-   "D": "Depósitos subepiteliales con IgG4 dominante, sin C1q ni depósitos mesangiales o subendoteliales"
+   "A": "IgG4 dominante con PLA2R granular y C1q ausente o débil",
+   "B": "IgG4 dominante con depósitos mesangiales y sin C1q",
+   "C": "IgG monotípica con depósitos subepiteliales y sin C1q",
+   "D": "C3 dominante con jorobas subepiteliales y C1q negativo",
+   "E": "Full house, C1q, depósitos mesangiales y tubulorreticulares"
+  },
+  "explicaciones": {
+   "A": "Es el perfil de la membranosa primaria.",
+   "B": "IgG4 dominante y C1q negativo no sugieren lupus.",
+   "C": "Sugiere gammapatía monoclonal.",
+   "D": "Sugiere glomerulonefritis postinfecciosa o C3.",
+   "E": "Correcto. La clase V lúpica comparte con la membranosa primaria los depósitos subepiteliales, pero suele mostrar full house, C1q positivo, predominio de IgG1 e IgG3, depósitos mesangiales y/o subendoteliales y las inclusiones tubuloreticulares (huellas de interferón) en el endotelio, visibles por microscopía electrónica. La tinción para PLA2R es negativa en la mayoría. Estos hallazgos obligan a confirmar el diagnóstico serológico de lupus."
   }
  },
  "FSA-2": {
@@ -9298,13 +9390,24 @@
   ]
  },
  "HDR-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: el carcinoma medular es muy agresivo; la mayoría se diagnostica con metástasis.",
   "referencias": [
    "Comprehensive Clinical Nephrology (neoplasias renales)"
   ],
   "opciones": {
-   "B": "Cuidados paliativos exclusivos, porque los esquemas no logran respuesta y la quimioterapia está contraindicada en la hemoglobinopatía falciforme"
+   "A": "Nefrectomía citorreductora sola, con sobrevida de años",
+   "B": "Sunitinib en primera línea, como en el de células claras",
+   "C": "Nivolumab con ipilimumab, de respuesta casi siempre durable",
+   "D": "Tazemetostat por la pérdida de INI1 como estándar inicial",
+   "E": "Quimioterapia con platino, con respuestas en general breves"
+  },
+  "explicaciones": {
+   "A": "La enfermedad metastásica no se cura con cirugía.",
+   "B": "Responde mal a inhibidores de tirosina cinasa.",
+   "C": "No hay respuesta duradera habitual.",
+   "D": "No es estándar de primera línea.",
+   "E": "Correcto. El carcinoma medular renal es resistente a la mayoría de los tratamientos del carcinoma de células claras: los inhibidores de tirosina cinasa y de mTOR producen pocas respuestas. La quimioterapia con platino (cisplatino o carboplatino combinado con gemcitabina o paclitaxel) es el esquema de primera línea con más respuestas, pero estas suelen ser breves y la mediana de supervivencia en la enfermedad metastásica es de pocos meses, menor de un año en la mayoría de las series. La nefrectomía se considera en enfermedad localizada o en casos seleccionados, y se ofrecen apoyo paliativo temprano, ensayos clínicos (inhibidores del proteasoma, inmunoterapia) y asesoría genética sobre el rasgo falciforme en la familia."
   }
  },
  "GRA-1": {
@@ -12834,9 +12937,20 @@
    "Savige J et al. Clin J Am Soc Nephrol 2022;17:143-154 (Alport)"
   ],
   "continuacion": "El hermano progresa a ERC terminal a los 22 años y recibe un trasplante renal. Una tía materna, portadora heterocigota de COL4A5 con hematuria, se ofrece como donadora, y la madre pregunta sobre el riesgo en el injerto.",
-  "motivo": "Un varón con COL4A5 no es «portador» sino afectado; se cambia a tía materna heterocigota para que el caso sea coherente. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Un varón con COL4A5 no es «portador» sino afectado; se cambia a tía materna heterocigota para que el caso sea coherente. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "El síndrome de Alport recurre en el injerto, igual que otras glomerulopatías hereditarias del paciente"
+   "A": "Descartar a la tía y advertir anti-MBG de novo en cerca de 3 %",
+   "B": "Aceptarla porque su hematuria aislada es un dato benigno",
+   "C": "Aceptarla y advertir recurrencia del Alport en cerca de 30 %",
+   "D": "Descartarla porque el Alport suele recurrir en el injerto",
+   "E": "Aceptarla porque aquí no existe el riesgo anti-MBG de novo"
+  },
+  "explicaciones": {
+   "A": "Correcto. Los familiares con variantes patogénicas de COL4 (o con hematuria no explicada) no deben donar, porque pueden tener enfermedad renal progresiva y el procedimiento aumenta el riesgo. Tras el trasplante, el Alport no recurre porque el injerto tiene colágeno IV normal, pero 2 a 5% de los varones con variantes nulas (en especial grandes deleciones) pueden desarrollar anticuerpos anti-MBG contra el colágeno IV del injerto, que se presentan como GN con semilunas y a menudo pérdida del injerto, con tratamiento con plasmaféresis, ciclofosfamida y rituximab. En general, el bloqueo del SRAA (IECA/ARA-II) debe iniciarse temprano para retrasar la progresión, según recomendaciones del grupo de Alport.",
+   "B": "La portadora con hematuria puede progresar.",
+   "C": "El Alport no recurre.",
+   "D": "La razón para descartarla es su propio riesgo; el Alport no recurre.",
+   "E": "Sí existe, sobre todo con deleciones grandes."
   }
  },
  "FAB-2": {
@@ -13869,7 +13983,22 @@
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del agua: diabetes insípida)",
    "Fenske W et al. N Engl J Med 2018;379:428 (copeptina)"
-  ]
+  ],
+  "opciones": {
+   "A": "DI central por lesión hipotalámica sin vasopresina",
+   "B": "Polidipsia primaria con lavado del gradiente medular",
+   "C": "DI nefrogénica: el litio entra por ENaC y baja la AQP2",
+   "D": "DI nefrogénica: el litio bloquea directamente al receptor V2",
+   "E": "DI nefrogénica: el litio entra por NKCC2 y borra el gradiente"
+  },
+  "explicaciones": {
+   "A": "La copeptina alta y la falta de respuesta la descartan.",
+   "B": "No da Na 146 con copeptina alta.",
+   "C": "Correcto. Correcta. Copeptina alta con respuesta mínima a desmopresina define DI nefrogénica. El litio entra a la célula principal por ENaC, inhibe GSK-3β y reduce la expresión de AQP2. La amilorida bloquea esa entrada y puede atenuar la poliuria.",
+   "D": "El litio actúa dentro de la célula principal, no como antagonista del receptor.",
+   "E": "La entrada relevante es por ENaC del colector."
+  },
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "TOLV-1": {
   "referencias": [
@@ -15426,13 +15555,20 @@
  },
  "PPR-1": {
   "nivel": "dato",
-  "motivo": "Resultado de un ensayo (REIN): pura memoria. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Resultado de un ensayo (REIN): pura memoria. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "El beneficio dependió de la PA alcanzada",
-   "D": "Se limitó a la nefropatía diabética"
+   "A": "La proteinuria basal no se relacionó con progresión",
+   "B": "El beneficio de ramipril se explicó por la PA lograda",
+   "C": "La proteinuria residual careció de valor pronóstico",
+   "D": "Reducirla protegió en diabéticos, no en el resto",
+   "E": "Reducirla se asoció a una menor caída del filtrado"
   },
   "explicaciones": {
-   "B": "No dependió de la PA."
+   "A": "La proteinuria basal predijo la progresión.",
+   "B": "El beneficio superó lo esperado por la presión.",
+   "C": "La proteinuria residual sí predijo.",
+   "D": "REIN incluyó nefropatía no diabética.",
+   "E": "Correcto. Mayor reducción y menor proteinuria residual se asociaron a menor caída de TFG y progresión, independientemente del tratamiento asignado."
   }
  },
  "PPR-3": {
@@ -15839,10 +15975,20 @@
  "CQJ-5": {
   "caso": "Mujer de 48 años con ERPAD y TFGe 70 mL/min/1.73 m². Tiene saciedad temprana y dolor abdominal por hígado poliquístico masivo (volumen 6.5 L) con quistes difusos y pruebas de función hepática normales.",
   "enunciado": "¿Qué afirmación sobre su hepatopatía es correcta?",
-  "motivo": "Viñeta de hígado poliquístico; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta de hígado poliquístico; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Los estrógenos no influyen en su curso",
-   "D": "Es más grave en los varones adultos"
+   "A": "El genotipo PKD1 predice el volumen del hígado",
+   "B": "Los análogos de somatostatina reducen su volumen",
+   "C": "La función sintética suele estar muy alterada",
+   "D": "La enfermedad es más grave en los hombres adultos",
+   "E": "Los estrógenos carecen de efecto sobre su curso"
+  },
+  "explicaciones": {
+   "A": "La gravedad hepática no depende bien del genotipo.",
+   "B": "Correcto. Reducen 4–6% el volumen el primer año; otras opciones: aspiración y escleroterapia, fenestración, hepatectomía parcial y trasplante.",
+   "C": "La función suele conservarse.",
+   "D": "Es más grave en mujeres.",
+   "E": "Los estrógenos favorecen el crecimiento."
   }
  },
  "CQJ-7": {
@@ -16205,9 +16351,20 @@
  "FSJ-5": {
   "caso": "Hombre de 64 años con neumonía y choque séptico: PA 82/48 mmHg, lactato de 4.2 mmol/L, pH 7.31 y creatinina de 1.8 mg/dL. Se inicia la reanimación con líquidos.",
   "enunciado": "¿Qué líquido está mejor respaldado por la evidencia?",
-  "motivo": "Viñeta de choque séptico; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta de choque séptico; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Albúmina al 4% de rutina"
+   "A": "Hidroxietilalmidón 130/0.4 al 6 % como expansor",
+   "B": "Albúmina al 20 % como líquido inicial de rutina",
+   "C": "Cristaloide balanceado con reevaluación seriada",
+   "D": "Salina al 0.9 % exclusiva por su mayor tonicidad",
+   "E": "Bicarbonato isotónico como líquido de inicio"
+  },
+  "explicaciones": {
+   "A": "Aumenta LRA y necesidad de diálisis.",
+   "B": "No es el líquido inicial de rutina.",
+   "C": "Correcto. En SMART los cristaloides balanceados redujeron eventos renales mayores frente a salina.",
+   "D": "El exceso de cloro se asocia a más eventos renales.",
+   "E": "No indicado con pH 7.31."
   }
  },
  "FSJ-7": {
@@ -16325,7 +16482,21 @@
  "IMJ-10": {
   "caso": "Mujer de 40 años hipersensibilizada (PRA 92 %) en desensibilización con IgIV 2 g/kg en infusión rápida. A los 3 días su creatinina sube de 1.0 a 2.6 mg/dL, sin hemólisis ni datos de MAT.",
   "enunciado": "¿Qué mecanismo es el más probable?",
-  "motivo": "Viñeta de LRA por IgIV; misma clave."
+  "motivo": "Viñeta de LRA por IgIV; misma clave. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Nefritis intersticial alérgica por el excipiente",
+   "B": "Nefrosis osmótica proximal causada por sacarosa",
+   "C": "Microangiopatía trombótica por complejos circulantes",
+   "D": "Glomerulonefritis por depósito de complejos de IgG",
+   "E": "Necrosis tubular por pigmento tras hemólisis silente"
+  },
+  "explicaciones": {
+   "A": "No hay datos de hipersensibilidad.",
+   "B": "Correcto. Lesión proximal autolimitada; se previene con formulaciones sin sacarosa e infusión lenta.",
+   "C": "Sin datos de MAT.",
+   "D": "No hay sedimento glomerular.",
+   "E": "Se descartó hemólisis."
+  }
  },
  "IMJ-11": {
   "nivel": "dato",
@@ -17186,9 +17357,20 @@
   "perla": "Alto riesgo (recurrente, bariátrica): análisis del cálculo + química sérica + orinas de 24 h con dieta habitual, lejos del cólico."
  },
  "FGF-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Hiperfosfatemia franca, que aparece como primera alteración desde la TFGe de 60 mL/min en los pacientes con ERC"
+   "A": "Fósforo elevado como primer cambio bajo TFGe de 60",
+   "B": "FGF23 elevado, con fósforo normal por la fosfaturia",
+   "C": "Calcitriol elevado por más actividad de 1α-hidroxilasa",
+   "D": "Klotho elevado que antecede al ascenso de la PTH",
+   "E": "PTH elevada como primera señal, previa al FGF23"
+  },
+  "explicaciones": {
+   "A": "El fósforo sube tarde.",
+   "B": "Correcto. El FGF23, secretado por osteocitos y osteoblastos, es la primera alteración detectable del metabolismo mineral en la ERC, desde etapas G2 a G3, cuando el fósforo, el calcio y la PTH todavía son normales. Se eleva para compensar la retención de fosfato: actúa en el túbulo proximal con su correceptor klotho y FGFR1, disminuye la expresión de los cotransportadores NaPi-IIa y NaPi-IIc, y aumenta la fosfaturia, con lo que el fósforo sérico permanece normal. El costo es la supresión de la 1α-hidroxilasa (CYP27B1) y la estimulación de la 24-hidroxilasa, con descenso del calcitriol.",
+   "C": "El calcitriol baja, en parte por FGF23.",
+   "D": "El klotho disminuye en la ERC.",
+   "E": "El FGF23 sube antes que la PTH."
   }
  },
  "SHK-1": {
@@ -17527,10 +17709,20 @@
   }
  },
  "ETG-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Fomepizol sin diálisis, porque la hemodiálisis no remueve el etilenglicol ni sus metabolitos",
-   "A": "Hemodiálisis sola sin antídoto, ya que el fomepizol está contraindicado con lesión renal aguda"
+   "A": "Hemodiálisis sin antídoto por el daño renal ya presente",
+   "B": "Etanol intravenoso de elección y diálisis si no mejora",
+   "C": "Fomepizol sin diálisis y bicarbonato hasta corregir pH",
+   "D": "Bicarbonato y piridoxina, con antídoto si sube creatinina",
+   "E": "Fomepizol más hemodiálisis, con tiamina y piridoxina"
+  },
+  "explicaciones": {
+   "A": "El antídoto es indispensable aun con LRA.",
+   "B": "El fomepizol es preferido y la diálisis ya está indicada.",
+   "C": "Con acidosis grave y LRA hay que dializar.",
+   "D": "Retrasar el antídoto aumenta el daño.",
+   "E": "Correcto. El fomepizol bloquea la alcohol deshidrogenasa. La hemodiálisis está indicada con acidosis grave, brecha aniónica alta o lesión renal, porque remueve el tóxico y el glicolato. Tiamina y piridoxina desvían el glioxilato a metabolitos no tóxicos."
   }
  },
  "SNG-2": {
@@ -20200,11 +20392,20 @@
   }
  },
  "MBJ-6": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Metástasis o espondilitis tuberculosa",
-   "E": "Enfermedad ósea de Paget del adulto",
-   "D": "Tumor pardo y columna en rugby"
+   "A": "Metástasis lítica con espondilitis tuberculosa",
+   "B": "Zonas de Looser con vértebras por osteomalacia",
+   "C": "Quiste amiloide con espondiloartropatía destructiva",
+   "D": "Tumor pardo con columna en camiseta de rugby",
+   "E": "Plasmocitoma con vértebras en marfil de Paget"
+  },
+  "explicaciones": {
+   "A": "El contexto de PTH de 2100 explica ambas lesiones.",
+   "B": "Las zonas de Looser son seudofracturas lineales.",
+   "C": "Se asocia a años de diálisis y no da bandas en placas.",
+   "D": "Correcto. El tumor pardo, colección de células gigantes del HPT grave, se confunde con metástasis lítica; la osteoesclerosis vertebral da el aspecto en jersey de rugby.",
+   "E": "No explica el hiperparatiroidismo."
   }
  },
  "MBJ-12": {
@@ -23314,6 +23515,108 @@
    "C": "Existen datos limitados de beneficio.",
    "D": "Es teratógena.",
    "E": "Correcto. UVB de banda 280–315 nm, 3 veces por semana por 8–10 sesiones, alivia por meses; por el riesgo carcinogénico se contraindica >12 semanas en fototipos I y II."
+  }
+ },
+ "TXJ-HLA-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y sin pistas de forma",
+  "opciones": {
+   "A": "CDC negativa descarta riesgo: inducción habitual",
+   "B": "Citometría positiva contraindica igual que una CDC T positiva",
+   "C": "Citometría B positiva por autoanticuerpos sin relevancia",
+   "D": "DSA de riesgo intermedio que la CDC no llega a detectar",
+   "E": "DSA de MFI 3,500 que predice una futura CDC positiva"
+  },
+  "explicaciones": {
+   "A": "La CDC es poco sensible; hay DSA detectable.",
+   "B": "No es contraindicación absoluta: el riesgo es intermedio.",
+   "C": "La citometría T también es positiva y hay DSA.",
+   "D": "Correcto. La CDC solo detecta anticuerpos citotóxicos abundantes; la citometría y el antígeno único son más sensibles. CDC negativa con citometría positiva y DSA moderado indica riesgo intermedio de AMR, no contraindicación absoluta.",
+   "E": "La MFI no equivale a título ni predice la CDC."
+  }
+ },
+ "RHB-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y sin pistas de forma",
+  "opciones": {
+   "A": "Hipoparatiroidismo agudo por el trauma, con retención de fosfato",
+   "B": "Salida de solutos musculares y entrada de calcio al músculo",
+   "C": "Lisis tumoral espontánea con liberación de ácidos nucleicos",
+   "D": "Insuficiencia suprarrenal aguda con hiperpotasemia y acidosis",
+   "E": "Salida de solutos musculares y pérdida renal masiva de calcio"
+  },
+  "explicaciones": {
+   "A": "La PTH sube ante la hipocalcemia.",
+   "B": "Correcto. En la rabdomiólisis traumática por aplastamiento, la lesión del sarcolema libera potasio, fosfato, ácido úrico (por el catabolismo de purinas), mioglobina, CK, AST, LDH y ácidos orgánicos (acidosis con brecha aniónica elevada); el calcio entra en el músculo lesionado y se deposita (a veces como fosfato de calcio), lo que causa hipocalcemia temprana, que se acompaña de hiperfosfatemia. Además, hasta varios litros de líquido se secuestran en el músculo lesionado, con hipovolemia y choque. La mioglobinuria (tira positiva para sangre sin eritrocitos en el sedimento) y la CK mayor de 5 veces el límite superior confirman el diagnóstico (el riesgo de lesión renal aumenta con CK mayor de 5,000 U/L, sobre todo con hipovolemia y acidosis). Durante la recuperación, el calcio depositado puede movilizarse y causar hipercalcemia tardía.",
+   "C": "El contexto es traumático.",
+   "D": "No explica CK de 84,000.",
+   "E": "El calcio se deposita en el músculo, no se pierde por la orina."
+  }
+ },
+ "AKP-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y sin pistas de forma",
+  "opciones": {
+   "A": "Rasburicasa 0.2 mg/kg por urato mayor de 8 mg/dL",
+   "B": "Rasburicasa 3 mg en dosis única con control de Hb",
+   "C": "Alopurinol con alcalinización urinaria por bicarbonato",
+   "D": "Hidratación intensa y alopurinol, sin rasburicasa",
+   "E": "Hemodiálisis profiláctica antes de la quimioterapia"
+  },
+  "explicaciones": {
+   "A": "Contraindicada en déficit de G6PD.",
+   "B": "Aun dosis única causa hemólisis.",
+   "C": "La alcalinización precipita fosfato de calcio y xantina.",
+   "D": "Correcto. Johnson cap. 74: la rasburicasa está contraindicada en deficiencia de G6PD (hemólisis y metahemoglobinemia). Riesgo alto: hidratación 2–3 L/m²/d con diuresis 80–100 mL/m²/h, inhibidor de xantina oxidasa, vigilancia estrecha y TRR si fracasa.",
+   "E": "No hay indicación de diálisis profiláctica."
+  }
+ },
+ "BC-ZEB-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y sin pistas de forma",
+  "opciones": {
+   "A": "Secuenciar el gen GLA y medir liso-Gb3 en plasma",
+   "B": "Medir α-galactosidasa A leucocitaria como única prueba",
+   "C": "Biopsia de piel con microscopía en busca de lamelas",
+   "D": "Medir niveles de hidroxicloroquina para probar depósito",
+   "E": "Repetir la biopsia renal sin suspender el antimalárico"
+  },
+  "explicaciones": {
+   "A": "Correcto. En mujeres la actividad de α-galactosidasa A puede ser normal por la inactivación del X; la secuenciación de GLA y el lyso-Gb3 confirman o descartan Fabry.",
+   "B": "En mujeres puede ser normal.",
+   "C": "El antimalárico también produce lamelas.",
+   "D": "Los niveles no descartan Fabry.",
+   "E": "No aclara el diagnóstico genético."
+  }
+ },
+ "UAG-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y sin pistas de forma",
+  "opciones": {
+   "A": "Negativa: amonio bajo, compatible con ATR tipo 4",
+   "B": "Positiva: amonio bajo, compatible con ATR distal",
+   "C": "Positiva: amonio alto, compatible con pérdida digestiva",
+   "D": "Negativa: amonio adecuado, compatible con diarrea",
+   "E": "No interpretable, porque el pH urinario supera 5.5"
+  },
+  "explicaciones": {
+   "A": "Una brecha negativa refleja amoniuria; la tipo 4 da brecha positiva.",
+   "B": "La brecha calculada es −40.",
+   "C": "La brecha es negativa.",
+   "D": "Correcto. Brecha urinaria = 40 + 30 − 110 = −40. El cloro urinario acompaña al amonio: una brecha negativa refleja amoniuria adecuada, como en la diarrea. El pH de 5.8 puede verse por el amonio que amortigua.",
+   "E": "El pH urinario alto no invalida la brecha."
+  }
+ },
+ "BIJ-12": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y sin pistas de forma",
+  "opciones": {
+   "A": "RENAL-AF: apixabán redujo ictus frente a warfarina",
+   "B": "AXADIA: apixabán superó a la warfarina en eventos",
+   "C": "ELDER-CARE: edoxabán 15 mg redujo ictus y embolia",
+   "D": "ENGAGE: edoxabán 60 mg fue eficaz con depuración de 20",
+   "E": "ARISTOTLE: apixabán fue superior con depuración de 20"
+  },
+  "explicaciones": {
+   "A": "RENAL-AF fue en hemodiálisis y sin potencia para eficacia.",
+   "B": "AXADIA fue en hemodiálisis y no demostró superioridad.",
+   "C": "Correcto. ELDER-CARE incluyó pacientes en G4: edoxabán 15 mg previno EVC isquémico sin sangrado prohibitivo.",
+   "D": "ENGAGE excluyó depuración <30.",
+   "E": "ARISTOTLE excluyó depuración <25."
   }
  }
 }
