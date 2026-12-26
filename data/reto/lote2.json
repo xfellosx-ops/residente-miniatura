@@ -1,0 +1,3161 @@
+[
+ {
+  "id": "RT2-1",
+  "serie_id": "RT2-S1",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Letermovir: dosis con ciclosporina",
+  "dificultad": "mortal",
+  "caso": "Hombre de 46 años, trasplante renal CMV D+/R−, con ciclosporina, micofenolato y prednisona. Al mes 2, con valganciclovir ajustado a TFGe 62, tiene 900 neutrófilos/µL. CMV DNA indetectable. Se decide cambiar la profilaxis a letermovir.",
+  "continuacion": "",
+  "enunciado": "¿Qué esquema es el correcto?",
+  "opciones": {
+   "A": "Letermovir 720 mg al día, más aciclovir",
+   "B": "Letermovir 480 mg al día, más aciclovir",
+   "C": "Letermovir 240 mg al día, más aciclovir",
+   "D": "Letermovir 240 mg al día, sin antivirales",
+   "E": "Letermovir 480 mg al día, sin antivirales"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "720 mg no es una dosis autorizada para este uso.",
+   "B": "480 mg es la dosis sin ciclosporina; aquí duplicaría la exposición.",
+   "C": "Correcto. La ciclosporina eleva la exposición a letermovir y obliga a 240 mg; letermovir no cubre herpes simple ni varicela, por eso se añade aciclovir.",
+   "D": "La dosis es correcta, pero queda sin cobertura contra herpes simple y varicela zóster.",
+   "E": "Ignora la interacción con ciclosporina y deja sin cobertura a otros herpesvirus."
+  },
+  "perla": "Letermovir: 480 mg, o 240 mg con ciclosporina, y siempre añade aciclovir porque no cubre HSV ni VZV.",
+  "referencias": [
+   "Ficha técnica de letermovir (FDA, indicación en trasplante renal 2023)",
+   "Limaye AP et al. JAMA 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-2",
+  "serie_id": "RT2-S1",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "CMV resistente: elección según genotipo",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "Suspendió letermovir en la semana 28. En el mes 9 tiene CMV DNA 40 000 UI/mL que sube tras 3 semanas de valganciclovir 900 mg cada 12 h, con niveles y adherencia correctos. Sin retinitis ni datos neurológicos. Genotipo: UL97 M460V; UL54 sin mutaciones.",
+  "enunciado": "¿Cuál es el siguiente tratamiento más apropiado?",
+  "opciones": {
+   "A": "Letermovir 480 mg al día en dosis terapéutica",
+   "B": "Cidofovir 5 mg/kg semanal por dos semanas",
+   "C": "Maribavir 400 mg cada 12 h más valganciclovir",
+   "D": "Maribavir 400 mg cada 12 h y vigilar niveles",
+   "E": "Ganciclovir intravenoso 5 mg/kg cada 12 h"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Letermovir es profiláctico, con barrera genética baja; no se usa para tratar replicación activa.",
+   "B": "Activo sin mutación UL54, pero muy nefrotóxico para un injerto.",
+   "C": "Maribavir inhibe la cinasa UL97 que activa al ganciclovir: la combinación es antagónica.",
+   "D": "Correcto. Resistencia por UL97 sin enfermedad del SNC ni retina: maribavir es la opción menos tóxica; eleva la exposición al calcineurínico.",
+   "E": "M460V confiere resistencia alta a ganciclovir; repetir la misma molécula en dosis estándar no basta."
+  },
+  "perla": "Maribavir y ganciclovir nunca juntos: uno bloquea la activación del otro.",
+  "referencias": [
+   "Avery RK et al. SOLSTICE, Clin Infect Dis 2022",
+   "Kotton CN et al. Fourth International Consensus Guidelines on CMV in SOT. Transplantation 2025"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-3",
+  "serie_id": "RT2-S1",
+  "orden": 3,
+  "tema": "Trasplante renal",
+  "subtema": "CMV: resistencia emergente a maribavir",
+  "dificultad": "mortal",
+  "caso": "",
+  "continuacion": "Tras un descenso inicial, en la semana 10 de maribavir la carga vuelve a subir a 25 000 UI/mL. El nuevo genotipo muestra UL97 T409M, persiste M460V y UL54 sigue sin mutaciones.",
+  "enunciado": "¿Cuál es la conducta antiviral más apropiada?",
+  "opciones": {
+   "A": "Foscarnet con hidratación y vigilar electrolitos",
+   "B": "Letermovir asociado a leflunomida por vía oral",
+   "C": "Ganciclovir intravenoso a 10 mg/kg cada 12 horas",
+   "D": "Valganciclovir añadido al maribavir actual",
+   "E": "Maribavir a 800 mg cada 12 h con más controles"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. T409M anula maribavir y M460V anula ganciclovir; foscarnet no depende de UL97.",
+   "B": "Ninguno tiene eficacia suficiente para rescatar replicación alta con doble resistencia.",
+   "C": "Las dosis altas sirven con mutaciones de bajo grado; M460V es de alto grado.",
+   "D": "Dos fármacos con resistencia documentada, además antagónicos entre sí.",
+   "E": "T409M confiere resistencia de alto grado que no se supera al duplicar la dosis."
+  },
+  "perla": "M460V quita ganciclovir y T409M quita maribavir: queda foscarnet.",
+  "referencias": [
+   "Kotton CN et al. Fourth International Consensus Guidelines on CMV in SOT. Transplantation 2025"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-4",
+  "serie_id": "RT2-S2",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Nefropatía por BK: clase Banff",
+  "dificultad": "mortal",
+  "caso": "Mujer de 39 años, mes 8 postrasplante. Creatinina de 1.2 a 1.7 mg/dL, DNAemia BK 85 000 copias/mL. La biopsia muestra SV40 positivo; el patólogo debe asignar la clase de nefropatía por poliomavirus.",
+  "continuacion": "",
+  "enunciado": "¿Qué combinación de hallazgos corresponde a la clase 3, la de peor pronóstico?",
+  "opciones": {
+   "A": "Carga viral pvl 2 con fibrosis ci 3",
+   "B": "Carga viral pvl 1 con fibrosis ci 3",
+   "C": "Carga viral pvl 2 con fibrosis ci 2",
+   "D": "Carga viral pvl 3 con fibrosis ci 1",
+   "E": "Carga viral pvl 3 con fibrosis ci 2"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Con pvl 2 es clase 2, sin importar la fibrosis.",
+   "B": "Con pvl 1 y ci 2 o 3 es clase 2.",
+   "C": "Sigue siendo clase 2, porque pvl 2 no alcanza la clase 3.",
+   "D": "Carga máxima pero fibrosis leve: es clase 2.",
+   "E": "Correcto. La clase 3 exige carga alta, más de 10 % de túbulos, junto con fibrosis intersticial ci 2 o 3."
+  },
+  "perla": "Clase 3 solo si coinciden carga alta y fibrosis alta: pvl 3 más ci 2–3.",
+  "referencias": [
+   "Nickeleit V et al. Banff Working Group classification of PVN. J Am Soc Nephrol 2018"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-5",
+  "serie_id": "RT2-S2",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "BK: reducción escalonada de inmunosupresión",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "En otro control, su gemela de sala, mes 6, riesgo inmunológico estándar, tiene DNAemia BK de 14 000 copias/mL confirmada 3 semanas después, creatinina estable, tacrolimus valle 9 ng/mL, micofenolato 2 g y prednisona 5 mg.",
+  "enunciado": "¿Cuál es la conducta inicial más adecuada?",
+  "opciones": {
+   "A": "Añadir levofloxacino y conservar todo el esquema",
+   "B": "Bajar el micofenolato a la mitad y revalorar carga",
+   "C": "Cambiar micofenolato por leflunomida de inmediato",
+   "D": "Biopsiar el injerto antes de modificar su esquema actual",
+   "E": "Dar inmunoglobulina y mantener dosis completas"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Las fluoroquinolonas no han mostrado beneficio para prevenir ni tratar BK.",
+   "B": "Correcto. Con DNAemia persistente sobre 10 000 se reduce la inmunosupresión por pasos sin esperar disfunción; reducir primero el antimetabolito es una estrategia válida.",
+   "C": "No hay evidencia sólida de que leflunomida supere a la sola reducción.",
+   "D": "En adultos sin disfunción ni riesgo alto no se requiere biopsia para reducir.",
+   "E": "La IgIV es adyuvante; no sustituye a la reducción de inmunosupresión."
+  },
+  "perla": "En BK el tratamiento es bajar inmunosupresión; fluoroquinolonas no, biopsia solo si cambia la conducta.",
+  "referencias": [
+   "Kotton CN et al. Second International Consensus Guidelines on BK Polyomavirus. Transplantation 2024"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-6",
+  "serie_id": "RT2-S2",
+  "orden": 3,
+  "tema": "Trasplante renal",
+  "subtema": "Retrasplante tras nefropatía por BK",
+  "dificultad": "muy_dificil",
+  "caso": "",
+  "continuacion": "La paciente del primer caso perdió el injerto por nefropatía por BK y volvió a hemodiálisis. Dos años después la evalúan para un segundo trasplante; la DNAemia BK es indetectable y el injerto fallido permanece en su sitio, asintomático.",
+  "enunciado": "¿Qué se recomienda?",
+  "opciones": {
+   "A": "Esperar cinco años desde la pérdida del injerto",
+   "B": "Contraindicar un nuevo trasplante renal",
+   "C": "Retirar el injerto y luego retrasplantar",
+   "D": "Retrasplantar sin retirar antes el injerto",
+   "E": "Retrasplantar solo con donador BK seronegativo"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "No existe un plazo fijo; decide la ausencia de replicación.",
+   "B": "El antecedente no contraindica si la viremia se ha resuelto.",
+   "C": "La nefrectomía rutinaria no reduce de forma demostrada la recurrencia y añade sensibilización y riesgo quirúrgico.",
+   "D": "Correcto. Con DNAemia indetectable el retrasplante es factible y la nefrectomía rutinaria no se recomienda.",
+   "E": "La serología BK del donador no es requisito para el retrasplante."
+  },
+  "perla": "Tras BK se puede retrasplantar si la DNAemia es indetectable, sin nefrectomía obligada.",
+  "referencias": [
+   "Kotton CN et al. Second International Consensus Guidelines on BK Polyomavirus. Transplantation 2024"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-7",
+  "serie_id": "RT2-S3",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Banff 2022: rechazo humoral crónico activo",
+  "dificultad": "muy_dificil",
+  "caso": "Hombre de 52 años, 7 años postrasplante, creatinina 2.1 y proteinuria 1.4 g/g. Tiene DSA anti-DQ de novo. Biopsia: g1, ptc2, cg1b, C4d0, i0, t0, v0; ci1, ct1.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el diagnóstico de Banff 2022?",
+  "opciones": {
+   "A": "Rechazo mediado por anticuerpos crónico sin actividad",
+   "B": "Rechazo mediado por anticuerpos activo sin cronicidad",
+   "C": "Inflamación microvascular sin anticuerpos ni C4d",
+   "D": "Rechazo mediado por células T crónico activo IA",
+   "E": "Rechazo mediado por anticuerpos crónico activo"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "La forma crónica inactiva no tiene inflamación microvascular ni C4d.",
+   "B": "cg1b es glomerulopatía del trasplante, es decir, daño crónico.",
+   "C": "Esa categoría exige DSA negativos; aquí hay DSA anti-DQ.",
+   "D": "No hay tubulitis ni inflamación en zonas fibrosadas.",
+   "E": "Correcto. Hay DSA, inflamación microvascular g+ptc ≥2 como actividad y cg como cronicidad; el C4d negativo no lo descarta."
+  },
+  "perla": "cg más microinflamación más DSA es rechazo humoral crónico activo, aunque el C4d sea cero.",
+  "referencias": [
+   "Naesens M et al. Banff 2022 Kidney Meeting Report. Am J Transplant 2024"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-8",
+  "serie_id": "RT2-S3",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "Felzartamab: alcance de la evidencia",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "Se discute incluirlo en un ensayo con felzartamab, anticuerpo anti-CD38. La paciente pregunta qué se observó en el estudio de fase 2 en rechazo humoral tardío.",
+  "enunciado": "¿Qué respuesta resume mejor los resultados publicados?",
+  "opciones": {
+   "A": "Resolución histológica sostenida, sin recaídas al suspenderlo",
+   "B": "Mejoría de la creatinina, sin cambios histológicos medibles",
+   "C": "Resolución histológica frecuente, con recaídas al suspenderlo",
+   "D": "Sin efecto sobre las células NK ni la actividad del rechazo",
+   "E": "Menos pérdidas del injerto, demostrada a los dos años"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Hubo recurrencia en 3 de 9 respondedores tras suspender.",
+   "B": "El efecto principal fue histológico y molecular; no se demostró mejoría de función.",
+   "C": "Correcto. A la semana 24 resolvió en 82 % contra 20 % con placebo, pero algunos respondedores recayeron a la semana 52.",
+   "D": "Justamente depleta NK y células plasmáticas CD38 y redujo la actividad.",
+   "E": "El ensayo fue pequeño, de fase 2, sin desenlaces de supervivencia."
+  },
+  "perla": "Felzartamab: 82 % resuelve histología a 24 semanas, pero puede recaer; aún es fase 2.",
+  "referencias": [
+   "Mayer KA et al. N Engl J Med 2024;391:122"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-9",
+  "serie_id": "RT2-S4",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Nirmatrelvir-ritonavir y tacrolimus",
+  "dificultad": "muy_dificil",
+  "caso": "Mujer de 58 años, 2 años postrasplante, TFGe 45, tacrolimus valle 6 ng/mL. Tiene COVID-19 de 2 días, sin hipoxemia. No hay acceso a remdesivir y se decide usar nirmatrelvir-ritonavir en dosis renal.",
+  "continuacion": "",
+  "enunciado": "¿Qué se hace con el tacrolimus?",
+  "opciones": {
+   "A": "Suspenderlo durante el curso y reanudar según niveles",
+   "B": "Reducir 50 % la dosis y medir al terminar todo el curso",
+   "C": "Reducir 25 % la dosis mientras dure el antiviral",
+   "D": "Mantener la dosis y medir niveles cada 48 horas",
+   "E": "Omitirlo un solo día y reanudar la dosis habitual"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Ritonavir bloquea CYP3A4 en horas y el efecto persiste días; se omite y se reintroduce guiado por niveles.",
+   "B": "Aun a la mitad habría toxicidad grave, y medir al final llega tarde.",
+   "C": "La inhibición multiplica los niveles varias veces; 25 % es insuficiente.",
+   "D": "Para cuando se detecte, los niveles ya serán tóxicos.",
+   "E": "La inhibición dura todo el curso y algunos días más."
+  },
+  "perla": "Con ritonavir el tacrolimus se suspende, no se ajusta: regresa guiado por niveles.",
+  "referencias": [
+   "Lange NW et al. Management of drug interactions with nirmatrelvir/ritonavir in SOT. Am J Transplant 2022"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-10",
+  "serie_id": "RT2-S4",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "Diarrea y aumento del nivel de tacrolimus",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Seis meses después presenta diarrea profusa por Campylobacter. Su dosis de tacrolimus no ha cambiado, pero el valle pasó de 6 a 17 ng/mL y la creatinina de 1.4 a 1.9.",
+  "enunciado": "¿Cuál es el mecanismo principal del aumento del nivel?",
+  "opciones": {
+   "A": "Mayor absorción por tránsito intestinal enlentecido",
+   "B": "Menor expulsión y metabolismo en el enterocito dañado",
+   "C": "Mayor unión a proteínas por la hemoconcentración",
+   "D": "Menor aclaramiento renal por la lesión del injerto",
+   "E": "Inhibición del CYP3A4 del hígado por las toxinas bacterianas"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "La diarrea acelera el tránsito, no lo enlentece.",
+   "B": "Correcto. La enteritis reduce la glucoproteína P y el CYP3A4 intestinal, así que se absorbe más fármaco.",
+   "C": "La hemoconcentración no explica un aumento de casi tres veces.",
+   "D": "El tacrolimus se elimina casi por completo por metabolismo hepático e intestinal.",
+   "E": "El efecto relevante es intestinal, por pérdida de la barrera presistémica."
+  },
+  "perla": "Diarrea sube el tacrolimus y baja el micofenolato: mide niveles.",
+  "referencias": [
+   "KDIGO Transplant Recipient Guideline 2009",
+   "Comprehensive Clinical Nephrology 7.ª ed., inmunosupresión en trasplante"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-11",
+  "serie_id": "RT2-S4",
+  "orden": 3,
+  "tema": "Trasplante renal",
+  "subtema": "Tacrolimus en sangre total y anemia",
+  "dificultad": "mortal",
+  "caso": "",
+  "continuacion": "Hombre de 33 años, mes 1, anemia posoperatoria con hematocrito 21 % e hipoalbuminemia. El valle de tacrolimus en sangre total es 4.5 ng/mL con meta 8 a 10, con dosis que antes daban 9. No hay interacciones nuevas y tiene temblor.",
+  "enunciado": "¿Cuál es la interpretación más adecuada?",
+  "opciones": {
+   "A": "El nivel total sobrestima la exposición libre",
+   "B": "El nivel total indica metabolismo acelerado",
+   "C": "El nivel total subestima la exposición libre",
+   "D": "El nivel total revela mala absorción oral",
+   "E": "El nivel total refleja menor exposición libre"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Ocurre al revés: la anemia baja el total respecto a lo libre.",
+   "B": "No hay inductores; el cambio coincide con la caída del hematocrito.",
+   "C": "Correcto. El tacrolimus viaja en eritrocitos: con hematocrito bajo cae la concentración total aunque la fracción libre se conserve; subir la dosis puede intoxicar.",
+   "D": "No hay datos digestivos y el temblor sugiere exposición suficiente o alta.",
+   "E": "La fracción libre depende del aclaramiento intrínseco, que no cambia con la anemia."
+  },
+  "perla": "Hematocrito bajo, tacrolimus total falsamente bajo: ajusta antes de subir dosis.",
+  "referencias": [
+   "Størset E et al. Importance of hematocrit for a tacrolimus target concentration strategy. Eur J Clin Pharmacol 2014"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-12",
+  "serie_id": "RT2-S5",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "PTLD: tratamiento secuencial estratificado",
+  "dificultad": "experto",
+  "caso": "Hombre de 61 años, 5 años postrasplante renal. Linfoma difuso de célula B grande CD20+, EBV+. Se redujo la inmunosupresión y recibió rituximab semanal por 4 dosis. La revaloración muestra remisión completa.",
+  "continuacion": "",
+  "enunciado": "Según la estrategia del ensayo PTLD-1, ¿qué sigue?",
+  "opciones": {
+   "A": "Rituximab de mantenimiento cada dos meses, dos años",
+   "B": "Cuatro ciclos de R-CHOP, cada tres semanas",
+   "C": "Seis ciclos de R-CHOP, cada dos semanas",
+   "D": "Vigilancia estrecha, sin más tratamiento",
+   "E": "Cuatro dosis más de rituximab, cada tres semanas"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "El protocolo no contempla mantenimiento prolongado.",
+   "B": "R-CHOP se reserva para quienes no logran remisión completa con la inducción.",
+   "C": "No es el esquema estudiado y añade toxicidad infecciosa.",
+   "D": "La estrategia incluye consolidación aun en remisión.",
+   "E": "Correcto. En remisión completa tras la inducción, la consolidación es solo rituximab, sin quimioterapia."
+  },
+  "perla": "PTLD-1: respuesta completa a rituximab, solo rituximab; si no, R-CHOP.",
+  "referencias": [
+   "Trappe RU et al. J Clin Oncol 2017;35:536"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-13",
+  "serie_id": "RT2-S5",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "PTLD sin respuesta completa a rituximab",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Un segundo paciente con el mismo linfoma y el mismo esquema inicial tiene en la revaloración solo respuesta parcial. La función cardiaca es normal.",
+  "enunciado": "¿Cuál es el paso correcto?",
+  "opciones": {
+   "A": "Consolidar con rituximab cada tres semanas",
+   "B": "Añadir ganciclovir y esperar tres meses",
+   "C": "Repetir cuatro dosis semanales de rituximab",
+   "D": "Iniciar cuatro ciclos de R-CHOP cada 21 días",
+   "E": "Infundir linfocitos T específicos contra EBV"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Es la rama de quienes ya lograron remisión completa.",
+   "B": "El antiviral no trata un linfoma establecido y no se debe esperar.",
+   "C": "Insistir con monoterapia retrasa el control en un grupo de mayor riesgo.",
+   "D": "Correcto. Sin remisión completa se escala a quimioinmunoterapia, con profilaxis y factor estimulante.",
+   "E": "Es una opción de rescate tras fracaso de quimioinmunoterapia."
+  },
+  "perla": "En PTLD la respuesta a rituximab decide: parcial significa R-CHOP.",
+  "referencias": [
+   "Trappe RU et al. J Clin Oncol 2017;35:536"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-14",
+  "serie_id": "RT2-14",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Donador vivo con albuminuria intermedia",
+  "dificultad": "dificil",
+  "caso": "Mujer de 29 años desea donar a su pareja. TFG medida 98 mL/min/1.73 m², presión normal, sin diabetes. La albúmina en orina de 24 h es 62 mg/día, confirmada.",
+  "continuacion": "",
+  "enunciado": "Según KDIGO 2017 de donante vivo, ¿qué corresponde?",
+  "opciones": {
+   "A": "Aceptarla sin reservas porque la TFG es normal",
+   "B": "Decidir según su riesgo proyectado y preferencias",
+   "C": "Excluirla porque supera 30 mg al día",
+   "D": "Aceptarla solo si la biopsia renal es normal",
+   "E": "Excluirla porque todavía es menor de 30 años de edad"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Menos de 30 mg/día es lo aceptable sin reservas; aquí está por encima.",
+   "B": "Correcto. Con 30 a 100 mg/día la decisión es individualizada, considerando edad, riesgo de por vida y valores.",
+   "C": "El umbral de exclusión es más de 100 mg/día.",
+   "D": "La biopsia no forma parte de la evaluación rutinaria del donador.",
+   "E": "La edad joven obliga a mayor cautela, pero no excluye por sí sola."
+  },
+  "perla": "Donante: albuminuria menor de 30 sí, 30 a 100 individualizar, más de 100 no.",
+  "referencias": [
+   "KDIGO Living Kidney Donor Guideline 2017"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-15",
+  "serie_id": "RT2-15",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Donador con litiasis asintomática",
+  "dificultad": "dificil",
+  "caso": "Hombre de 44 años, candidato a donar, sin antecedente de cólicos. La tomografía muestra un solo cálculo de 3 mm en el riñón izquierdo. Estudio metabólico, orina de 24 h y TFG normales.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el plan más apropiado?",
+  "opciones": {
+   "A": "Aceptarlo y procurar el riñón que tiene el cálculo",
+   "B": "Aceptarlo solo si el receptor es mayor de 60",
+   "C": "Operar el cálculo y reevaluarlo en dos años",
+   "D": "Aceptarlo y procurar el riñón que no tiene cálculo",
+   "E": "Excluirlo de forma definitiva como donador"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Un cálculo pequeño único sin alto riesgo de recurrencia no excluye; el donador se queda con el riñón libre de litos.",
+   "B": "La edad del receptor no define la aceptabilidad del cálculo.",
+   "C": "No se justifica intervenir un lito asintomático que puede salir con el órgano.",
+   "D": "Dejaría al donador con un solo riñón que además tiene el lito.",
+   "E": "La litiasis no es contraindicación absoluta; se valora el riesgo de recurrencia."
+  },
+  "perla": "Lito pequeño sin riesgo metabólico: dona ese riñón y el donador se queda con el limpio.",
+  "referencias": [
+   "KDIGO Living Kidney Donor Guideline 2017"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-16",
+  "serie_id": "RT2-S6",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Hipercalcemia persistente postrasplante",
+  "dificultad": "dificil",
+  "caso": "Mujer de 48 años, 14 meses postrasplante, TFGe 55. Calcio 11.4 mg/dL, fósforo 1.9 mg/dL, PTH 420 pg/mL, confirmados. Gammagrafía con glándulas hiperplásicas. Es apta para cirugía.",
+  "continuacion": "",
+  "enunciado": "¿Qué opción ha mostrado mayor eficacia frente a la otra en un ensayo aleatorizado?",
+  "opciones": {
+   "A": "Paratiroidectomía subtotal en vez de cinacalcet",
+   "B": "Denosumab semestral en vez de cinacalcet",
+   "C": "Cinacalcet en dosis alta en vez de cirugía",
+   "D": "Calcitriol oral diario en vez de vigilancia",
+   "E": "Ablación percutánea en vez de paratiroidectomía"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Corrigió la calcemia en más pacientes, redujo más la PTH y mejoró densidad ósea.",
+   "B": "Actúa en hueso, no corrige el exceso de PTH y puede no bajar el calcio a largo plazo.",
+   "C": "Fue menos eficaz para lograr normocalcemia.",
+   "D": "Empeoraría la hipercalcemia.",
+   "E": "No tiene ensayos aleatorizados que la respalden."
+  },
+  "perla": "Hiperparatiroidismo terciario con hipercalcemia: la cirugía gana a cinacalcet.",
+  "referencias": [
+   "Cruzado JM et al. J Am Soc Nephrol 2016;27:2487"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-17",
+  "serie_id": "RT2-17",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Estrongiloidiasis antes de la inducción",
+  "dificultad": "muy_dificil",
+  "caso": "Hombre de 37 años de una zona rural de Veracruz, por recibir un trasplante de donador vivo con inducción con timoglobulina. Eosinófilos 900/µL, sin síntomas. Tres coproparasitoscópicos negativos.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la conducta más adecuada?",
+  "opciones": {
+   "A": "Repetir coproparasitoscópicos antes de decidir tratar",
+   "B": "Posponer el trasplante un año entero por el riesgo infeccioso",
+   "C": "Vigilar eosinófilos y tratar solo si hay síntomas",
+   "D": "Dar ivermectina antes y pedir serología de Strongyloides",
+   "E": "Dar albendazol en una dosis única antes de inducir"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Su sensibilidad baja no permite descartar.",
+   "B": "El tratamiento es corto y no justifica diferirlo tanto.",
+   "C": "La hiperinfección postrasplante tiene mortalidad muy alta.",
+   "D": "Correcto. Los coproparasitoscópicos son poco sensibles; con eosinofilia y procedencia endémica se trata antes de inmunosuprimir para evitar hiperinfección.",
+   "E": "Es menos eficaz que la ivermectina y una dosis no basta."
+  },
+  "perla": "Eosinofilia más zona endémica: ivermectina antes de la timoglobulina.",
+  "referencias": [
+   "La Hoz RM, Morris MI. Intestinal parasites in SOT recipients. AST IDCOP, Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-18",
+  "serie_id": "RT2-18",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Clasificación Banff: rechazo limítrofe",
+  "dificultad": "mortal",
+  "caso": "Biopsia por disfunción al mes 4: inflamación intersticial i1, tubulitis t2 en varios focos, v0, g0, ptc0, C4d0, SV40 negativo, sin DSA.",
+  "continuacion": "",
+  "enunciado": "¿Cómo se clasifica según Banff?",
+  "opciones": {
+   "A": "Rechazo celular agudo de grado IB de Banff",
+   "B": "Rechazo celular agudo de grado IIA de Banff",
+   "C": "Rechazo celular agudo de grado IA de Banff",
+   "D": "Lesión tubular aguda sin criterios de rechazo",
+   "E": "Cambios limítrofes, sospechosos de rechazo T"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Requiere tubulitis t3 con i2 o i3.",
+   "B": "Requiere arteritis v1.",
+   "C": "Requiere i2 o i3 con t2; aquí solo hay i1.",
+   "D": "La tubulitis con inflamación intersticial ya cumple cambios limítrofes.",
+   "E": "Correcto. TCMR IA exige i2 o i3; con i1 y cualquier grado de tubulitis es limítrofe."
+  },
+  "perla": "En Banff el intersticio manda: con i1 no hay TCMR IA aunque la tubulitis sea t2.",
+  "referencias": [
+   "Loupy A et al. Banff 2019 Kidney Meeting Report. Am J Transplant 2020"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-19",
+  "serie_id": "RT2-19",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Prueba cruzada B positiva tras rituximab",
+  "dificultad": "mortal",
+  "caso": "Receptor ABO incompatible desensibilizado con rituximab hace 3 semanas. La prueba cruzada por citometría es T negativa y B fuertemente positiva. Antígeno único clase I y II sin anticuerpos contra el donador.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la explicación más probable?",
+  "opciones": {
+   "A": "Autoanticuerpo frío dirigido contra linfocitos T del donador",
+   "B": "Falso positivo por el rituximab unido a linfocitos B",
+   "C": "Anticuerpo anti-A residual contra los linfocitos B",
+   "D": "Anticuerpo anti-HLA clase I de título muy bajo",
+   "E": "Anticuerpo anti-DQ del donador no identificado aún"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "La prueba T es negativa.",
+   "B": "Correcto. El rituximab cubre los CD20 del donador y el anti-IgG lo detecta; la pronasa o el antígeno único lo aclaran.",
+   "C": "La prueba cruzada HLA no detecta así la incompatibilidad ABO.",
+   "D": "Daría también señal en células T, que expresan clase I.",
+   "E": "El antígeno único de clase II es negativo."
+  },
+  "perla": "Prueba cruzada B positiva con antígeno único negativo: piensa en rituximab.",
+  "referencias": [
+   "Tait BD et al. Consensus on HLA antibody testing. Transplantation 2013"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-20",
+  "serie_id": "RT2-20",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Diabetes postrasplante: momento del diagnóstico",
+  "dificultad": "muy_dificil",
+  "caso": "Hombre de 50 años en la tercera semana postrasplante, con prednisona 20 mg y tacrolimus valle 11. Glucosas de ayuno 140 a 160 mg/dL y HbA1c 5.9 %. No tenía diabetes previa.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la interpretación correcta según el consenso internacional?",
+  "opciones": {
+   "A": "Descartar diabetes porque la HbA1c es menor de 6.5 %",
+   "B": "Diagnosticar diabetes postrasplante desde este momento",
+   "C": "Tratar la hiperglucemia y diferir la etiqueta diagnóstica",
+   "D": "Esperar sin tratar hasta hacer la curva de tolerancia",
+   "E": "Cambiar primero tacrolimus por ciclosporina antes de tratar"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "La HbA1c no es confiable en los primeros meses, por anemia y transfusiones.",
+   "B": "En fase temprana, con esteroide alto, no se establece el diagnóstico.",
+   "C": "Correcto. La hiperglucemia temprana es transitoria a menudo; el diagnóstico de diabetes postrasplante se hace con el paciente estable, después de 45 días.",
+   "D": "La hiperglucemia se trata aunque no se etiquete todavía.",
+   "E": "No es el primer paso; el cambio tiene riesgo inmunológico."
+  },
+  "perla": "Hiperglucemia temprana se trata; la diabetes postrasplante se diagnostica estable, tras 45 días.",
+  "referencias": [
+   "Sharif A et al. Proceedings from an International Consensus Meeting on Posttransplantation Diabetes. Am J Transplant 2014",
+   "Sharif A et al. International consensus on PTDM. Nephrol Dial Transplant 2024"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-21",
+  "serie_id": "RT2-21",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Profilaxis de Pneumocystis con deficiencia de G6PD",
+  "dificultad": "dificil",
+  "caso": "Receptor de 41 años con deficiencia de G6PD y exantema grave previo con sulfonamidas. Se necesita profilaxis contra Pneumocystis en el primer mes.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la alternativa más apropiada?",
+  "opciones": {
+   "A": "Primaquina oral diaria combinada con clindamicina",
+   "B": "Dapsona oral diaria a dosis de cien miligramos",
+   "C": "Trimetoprim con sulfametoxazol tres veces semanales",
+   "D": "Atovacuona oral diaria con alimentos grasos",
+   "E": "Azitromicina semanal como única profilaxis"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Primaquina está contraindicada con déficit de G6PD.",
+   "B": "La dapsona causa hemólisis grave con deficiencia de G6PD.",
+   "C": "Reexponer tras exantema grave no es seguro.",
+   "D": "Correcto. No causa hemólisis oxidativa ni comparte la alergia sulfonamídica.",
+   "E": "No ofrece protección suficiente contra Pneumocystis."
+  },
+  "perla": "G6PD deficiente: fuera dapsona y primaquina; atovacuona.",
+  "referencias": [
+   "Fishman JA, Gans H. Pneumocystis jiroveci in SOT, AST Infectious Diseases Community of Practice, Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-22",
+  "serie_id": "RT2-22",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Neumonía grave por Pneumocystis",
+  "dificultad": "muy_dificil",
+  "caso": "Receptor de 55 años que suspendió su profilaxis. Fiebre, PaO2 58 mmHg al aire, infiltrados en vidrio deslustrado y PCR positiva para Pneumocystis jirovecii. TFGe 70.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el tratamiento más apropiado?",
+  "opciones": {
+   "A": "Atovacuona 750 mg cada 12 horas sola",
+   "B": "TMP-SMX 15 a 20 mg/kg de TMP más prednisona",
+   "C": "Pentamidina intravenosa como primera elección",
+   "D": "TMP-SMX 5 a 10 mg/kg de TMP más prednisona",
+   "E": "TMP-SMX 15 a 20 mg/kg de TMP sin esteroide"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Se reserva a enfermedad leve.",
+   "B": "Correcto. Es de elección; con PaO2 menor de 70 se añade esteroide adyuvante.",
+   "C": "Es alternativa, más nefrotóxica.",
+   "D": "La dosis es insuficiente para una neumonía grave con función conservada.",
+   "E": "La hipoxemia obliga a añadir esteroide."
+  },
+  "perla": "Pneumocystis grave: TMP-SMX dosis alta y esteroide si PaO2 menor de 70.",
+  "referencias": [
+   "Fishman JA, Gans H. Pneumocystis jiroveci in SOT, AST Infectious Diseases Community of Practice, Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-23",
+  "serie_id": "RT2-S7",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Criptococosis: síndrome de reconstitución",
+  "dificultad": "mortal",
+  "caso": "Mujer de 47 años, 18 meses postrasplante, con tacrolimus, micofenolato y prednisona. Cefalea y fiebre; el líquido cefalorraquídeo tiene antígeno criptocócico positivo y presión de apertura 34 cmH2O. Inicia anfotericina liposomal y flucitosina.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la conducta correcta con la presión y la inmunosupresión?",
+  "opciones": {
+   "A": "Manitol intravenoso y conservar el esquema sin cambios",
+   "B": "Acetazolamida y suspender de golpe toda inmunosupresión",
+   "C": "Punciones de descarga y reducir el esquema gradualmente",
+   "D": "Punciones de descarga y suspender de golpe el esquema",
+   "E": "Dexametasona en dosis alta y mantener el esquema"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "El manitol no resuelve esta hipertensión y mantener todo dificulta la depuración.",
+   "B": "La acetazolamida no sirve y la suspensión brusca provoca reconstitución y rechazo.",
+   "C": "Correcto. La presión alta se controla con drenaje repetido; la reducción brusca favorece síndrome inflamatorio de reconstitución y rechazo.",
+   "D": "El drenaje es correcto, pero el retiro súbito es peligroso.",
+   "E": "El esteroide de rutina no se usa en meningitis criptocócica."
+  },
+  "perla": "Criptococo: drena la presión y baja la inmunosupresión despacio, no de golpe.",
+  "referencias": [
+   "Baddley JW, Forrest GN. Cryptococcosis in SOT, AST Infectious Diseases Community of Practice, Clin Transplant 2019",
+   "Chang CC et al. Global guideline for cryptococcosis. Lancet Infect Dis 2024"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-24",
+  "serie_id": "RT2-S7",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "Anfotericina y flucitosina: vigilancia renal",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Al quinto día la creatinina sube de 1.3 a 2.0 mg/dL; tiene potasio 3.0, magnesio 1.3 y leucocitos 2 900/µL.",
+  "enunciado": "¿Qué medida es la más importante respecto a la flucitosina?",
+  "opciones": {
+   "A": "Aumentar su dosis para compensar la anfotericina",
+   "B": "Suspenderla y dejar solo fluconazol 200 mg al día",
+   "C": "Mantener su dosis, pues se elimina por el hígado",
+   "D": "Suspenderla y sustituirla por anidulafungina",
+   "E": "Ajustar su dosis a la función renal y medir niveles"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Empeoraría la toxicidad hematológica.",
+   "B": "En inducción esa dosis de fluconazol es insuficiente.",
+   "C": "La flucitosina se excreta casi intacta en orina.",
+   "D": "Las equinocandinas no tienen actividad contra Cryptococcus.",
+   "E": "Correcto. Se elimina por riñón; la acumulación causa mielotoxicidad, y la anfotericina reduce su depuración."
+  },
+  "perla": "Flucitosina se va por el riñón: si la creatinina sube, ajusta y mide.",
+  "referencias": [
+   "Baddley JW, Forrest GN. Cryptococcosis in SOT, AST Infectious Diseases Community of Practice, Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-25",
+  "serie_id": "RT2-25",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Voriconazol con sirolimus",
+  "dificultad": "dificil",
+  "caso": "Receptor con sirolimus que desarrolla aspergilosis pulmonar invasiva. El voriconazol es el antifúngico elegido.",
+  "continuacion": "",
+  "enunciado": "¿Qué afirmación sobre la combinación es correcta?",
+  "opciones": {
+   "A": "La ficha la contraindica; si se usa, bajar mucho la dosis",
+   "B": "La ficha indica duplicar sirolimus por la inducción",
+   "C": "La ficha la permite sin ajustes porque usan otras vías",
+   "D": "La ficha la permite con una reducción de la dosis en un 25 %",
+   "E": "La ficha indica medir los niveles solamente al terminar el ciclo"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Voriconazol multiplica la exposición; la etiqueta la contraindica y, si es inevitable, se reduce cerca de 90 % con niveles.",
+   "B": "Voriconazol inhibe, no induce.",
+   "C": "Ambos dependen de CYP3A4.",
+   "D": "La reducción es insuficiente para una inhibición tan potente.",
+   "E": "La toxicidad sería temprana y grave."
+  },
+  "perla": "Voriconazol y sirolimus: contraindicados según ficha; cuidado extremo.",
+  "referencias": [
+   "Ficha técnica de voriconazol (FDA)",
+   "Husain S, Camargo JF. Aspergillosis in SOT, AST Infectious Diseases Community of Practice, Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-26",
+  "serie_id": "RT2-26",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Donador anti-HBc positivo a receptor vacunado",
+  "dificultad": "dificil",
+  "caso": "Oferta de riñón de donante fallecido HBsAg negativo, anti-HBc total positivo, ADN de VHB indetectable. El receptor tiene anti-HBs 180 mUI/mL por vacunación.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la decisión más adecuada?",
+  "opciones": {
+   "A": "Aceptar con inmunoglobulina específica de por vida",
+   "B": "Aceptar, con vigilancia serológica del receptor",
+   "C": "Rechazar el órgano por riesgo de hepatitis B",
+   "D": "Aceptar solo si el receptor es HBsAg positivo",
+   "E": "Aceptar tras biopsia hepática al donante fallecido"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "No se requiere HBIG indefinida para un riñón.",
+   "B": "Correcto. El riesgo de transmisión por riñón es muy bajo y más aún con anti-HBs protector.",
+   "C": "Descartarlo desperdicia un órgano de bajo riesgo.",
+   "D": "No es requisito; el receptor vacunado está protegido.",
+   "E": "No es necesaria para asignar el riñón."
+  },
+  "perla": "Anti-HBc positivo con ADN negativo: riñón aceptable si el receptor está protegido.",
+  "referencias": [
+   "KDIGO Transplant Candidate Guideline 2020",
+   "Huprikar S et al. Solid organ transplantation from HBV-positive donors. Am J Transplant 2015"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-27",
+  "serie_id": "RT2-27",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Donante VHC virémico a receptor negativo",
+  "dificultad": "dificil",
+  "caso": "Hombre de 62 años en lista, VHC negativo, con espera estimada de 6 años. Le ofrecen un riñón de donante con ARN de VHC positivo y buen perfil.",
+  "continuacion": "",
+  "enunciado": "¿Qué opción está respaldada?",
+  "opciones": {
+   "A": "Aceptar solo si el receptor ya tiene VHC",
+   "B": "Aceptar y vigilar hasta que aparezca fibrosis hepática",
+   "C": "Rechazar porque la transmisión es incurable",
+   "D": "Aceptar y tratar con interferón al año",
+   "E": "Aceptar con consentimiento y antivirales directos"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Ya no es la única opción.",
+   "B": "Se trata temprano para evitar daño hepático y renal.",
+   "C": "Los antivirales directos curan casi todos los casos.",
+   "D": "El interferón provoca rechazo y es obsoleto.",
+   "E": "Correcto. Con protocolo, consentimiento informado y antivirales pangenotípicos las tasas de curación son muy altas."
+  },
+  "perla": "Riñón VHC positivo a receptor negativo: sí, con consentimiento y antivirales.",
+  "referencias": [
+   "KDIGO Hepatitis C in CKD Guideline 2022",
+   "Durand CM et al. Ann Intern Med 2018;168:533"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-28",
+  "serie_id": "RT2-28",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Anemia por parvovirus B19",
+  "dificultad": "muy_dificil",
+  "caso": "Receptora de 30 años, mes 3, hemoglobina 7 g/dL con reticulocitos 0.1 % sin sangrado ni hemólisis. Ferritina alta. No responde a eritropoyetina.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el estudio y tratamiento más apropiados?",
+  "opciones": {
+   "A": "PCR de parvovirus B19 y luego inmunoglobulina",
+   "B": "PCR de citomegalovirus y luego valganciclovir",
+   "C": "Coombs directo y luego prednisona en dosis alta",
+   "D": "Biopsia de médula y luego rituximab empírico",
+   "E": "Serología IgM de parvovirus y luego eritropoyetina"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. La aplasia pura de glóbulos rojos con reticulocitos casi nulos sugiere B19; la serología es poco confiable en inmunosupresión.",
+   "B": "CMV no produce aplasia pura tan selectiva.",
+   "C": "Con reticulocitos casi nulos no es hemólisis.",
+   "D": "El rituximab agrava la infección vírica.",
+   "E": "La respuesta de anticuerpos suele estar ausente y la EPO no corrige."
+  },
+  "perla": "Anemia con reticulocitos cero tras trasplante: parvovirus, PCR e IgIV.",
+  "referencias": [
+   "Eid AJ, Ardura MI. Human parvovirus B19 in SOT, AST Infectious Diseases Community of Practice, Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-29",
+  "serie_id": "RT2-S8",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Fístula arteriovenosa tras biopsia del injerto",
+  "dificultad": "dificil",
+  "caso": "Tras biopsia del injerto hace dos semanas, persiste hipertensión nueva, soplo sobre el injerto y hematuria intermitente. Doppler con vaso de alta velocidad y baja resistencia junto a la vena renal.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la conducta más adecuada?",
+  "opciones": {
+   "A": "Observación con Doppler cada seis meses",
+   "B": "Angioplastia con stent de la arteria principal",
+   "C": "Anticoagulación para evitar trombosis venosa",
+   "D": "Embolización superselectiva de la comunicación",
+   "E": "Nefrectomía del injerto de forma urgente"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "La vigilancia se reserva para fístulas pequeñas asintomáticas.",
+   "B": "No corrige la comunicación intrarrenal.",
+   "C": "Aumentaría el sangrado.",
+   "D": "Correcto. Una fístula sintomática que no cierra se trata con embolización, preservando parénquima.",
+   "E": "Desproporcionada; hay tratamiento endovascular."
+  },
+  "perla": "Fístula posbiopsia sintomática: embolizar superselectivo.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, trasplante renal"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-30",
+  "serie_id": "RT2-S8",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "Riñón de Page del injerto",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "Otra receptora, seis horas tras la biopsia, presenta dolor, hipertensión y oliguria brusca. Ultrasonido: hematoma subcapsular grande que comprime el injerto y flujo diastólico invertido. Hemoglobina casi estable.",
+  "enunciado": "¿Cuál es el paso más apropiado?",
+  "opciones": {
+   "A": "Antihipertensivos y repetir ultrasonido en 24 horas",
+   "B": "Pulsos de esteroide por probable rechazo agudo",
+   "C": "Descompresión urgente del hematoma subcapsular",
+   "D": "Nefrostomía percutánea para descomprimir la vía",
+   "E": "Embolización de una rama arterial segmentaria"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Esperar permite la pérdida del injerto.",
+   "B": "El inicio súbito tras biopsia con hematoma no es rechazo.",
+   "C": "Correcto. La compresión causa isquemia e hipertensión; descomprimir rápido salva el injerto.",
+   "D": "No hay obstrucción urinaria; la compresión es parenquimatosa.",
+   "E": "No hay sangrado activo; el problema es la presión sobre el parénquima."
+  },
+  "perla": "Riñón de Page en injerto: hematoma que aprieta, hay que descomprimir ya.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, trasplante renal"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-31",
+  "serie_id": "RT2-31",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Retorno a diálisis: manejo de la inmunosupresión",
+  "dificultad": "muy_dificil",
+  "caso": "Mujer de 34 años con injerto fallido, de regreso a hemodiálisis y candidata a retrasplante. Sin dolor ni fiebre en el injerto. Toma tacrolimus, micofenolato y prednisona.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la conducta más apropiada?",
+  "opciones": {
+   "A": "Suspender todo y retirar el injerto de forma programada",
+   "B": "Suspender todo en una semana y vigilar síntomas",
+   "C": "Suspender tacrolimus y conservar solo el micofenolato",
+   "D": "Retirar antimetabolito y mantener tacrolimus a dosis baja",
+   "E": "Mantener las tres dosis completas hasta lograr el nuevo trasplante"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "La nefrectomía rutinaria y el retiro total aumentan anticuerpos.",
+   "B": "El retiro brusco favorece anticuerpos y síndrome de intolerancia.",
+   "C": "El micofenolato solo protege menos contra la sensibilización.",
+   "D": "Correcto. Sostener un calcineurínico reducido limita la sensibilización; el micofenolato se retira primero por infecciones.",
+   "E": "Exceso de riesgo infeccioso y tumoral sin beneficio."
+  },
+  "perla": "Injerto fallido y retrasplante a la vista: retira antimetabolito, no todo el calcineurínico.",
+  "referencias": [
+   "KDIGO Transplant Candidate Guideline 2020",
+   "BTS Guideline for management of the failing kidney transplant 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-32",
+  "serie_id": "RT2-32",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Síndrome de intolerancia del injerto",
+  "dificultad": "dificil",
+  "caso": "Hombre de 45 años en diálisis con injerto fallido y sin inmunosupresión desde hace 3 meses. Fiebre, dolor sobre el injerto, hematuria y anemia resistente. Cultivos negativos.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la mejor explicación y conducta?",
+  "opciones": {
+   "A": "Obstrucción ureteral; colocar nefrostomía de forma urgente",
+   "B": "Intolerancia del injerto; esteroide y valorar nefrectomía",
+   "C": "Linfoma postrasplante; rituximab empírico ya",
+   "D": "Trombosis venosa; anticoagulación a dosis plenas",
+   "E": "Infección oculta; antibióticos de amplio espectro"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "El injerto ya no produce orina útil y no hay hidronefrosis.",
+   "B": "Correcto. El rechazo del órgano residual causa inflamación sistémica; si no responde, se retira o se emboliza.",
+   "C": "No se trata sin diagnóstico histológico.",
+   "D": "No explica la anemia resistente y la fiebre prolongada.",
+   "E": "Los cultivos son negativos y el cuadro es localizado en el injerto."
+  },
+  "perla": "Fiebre y dolor en un injerto abandonado: intolerancia del injerto.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, trasplante renal"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-33",
+  "serie_id": "RT2-33",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Cardiopatía en candidato asintomático",
+  "dificultad": "dificil",
+  "caso": "Candidato de 63 años, diabético, en lista. Asintomático, con prueba de estrés que muestra isquemia moderada de pared inferior. La función ventricular es normal.",
+  "continuacion": "",
+  "enunciado": "¿Qué apoya la evidencia en esta situación?",
+  "opciones": {
+   "A": "Retirarlo de lista hasta que la prueba sea normal",
+   "B": "Repetir pruebas de estrés cada seis meses hasta operar",
+   "C": "Tratamiento médico óptimo, sin revascularizar de rutina",
+   "D": "Coronariografía y revascularizar antes de listar",
+   "E": "Cirugía de puentes coronarios electiva antes del trasplante"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "La isquemia asintomática no contraindica por sí sola.",
+   "B": "La vigilancia periódica no tiene evidencia sólida.",
+   "C": "Correcto. ISCHEMIA-CKD no mostró beneficio de la estrategia invasiva inicial en ERC avanzada estable, incluidos candidatos.",
+   "D": "No redujo muerte ni infarto frente a tratamiento médico.",
+   "E": "Sin indicación anatómica ni síntomas, no hay beneficio demostrado."
+  },
+  "perla": "Isquemia asintomática en candidato: tratamiento médico, no revascularización sistemática.",
+  "referencias": [
+   "Bangalore S et al. ISCHEMIA-CKD. N Engl J Med 2020",
+   "KDIGO Transplant Candidate Guideline 2020"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-34",
+  "serie_id": "RT2-34",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Carcinoma renal incidental en candidato",
+  "dificultad": "dificil",
+  "caso": "En el estudio pretrasplante de una mujer de 58 años se encuentra una masa de 2 cm en riñón nativo. Se hace nefrectomía: carcinoma de células claras pT1a, bajo grado, márgenes libres.",
+  "continuacion": "",
+  "enunciado": "¿Cuánto debe esperar para ser listada?",
+  "opciones": {
+   "A": "Debe esperar dos años desde la nefrectomía",
+   "B": "Debe esperar un año desde la nefrectomía",
+   "C": "Debe esperar cinco años desde la nefrectomía",
+   "D": "Queda contraindicada para el trasplante",
+   "E": "No requiere tiempo de espera adicional"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "No corresponde a un pT1a de bajo grado.",
+   "B": "Los plazos fijos se reservan para tumores de mayor riesgo.",
+   "C": "Se usa en tumores de alto riesgo, no en este caso.",
+   "D": "No es contraindicación.",
+   "E": "Correcto. Un tumor pequeño, de bajo riesgo, resecado por completo no exige espera."
+  },
+  "perla": "Cáncer renal pequeño y de bajo riesgo resecado: sin espera.",
+  "referencias": [
+   "KDIGO Transplant Candidate Guideline 2020",
+   "Al-Adra DP et al. Consensus on pretransplant solid organ malignancy. Am J Transplant 2021"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-35",
+  "serie_id": "RT2-35",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Neumonitis por sirolimus",
+  "dificultad": "dificil",
+  "caso": "Receptor con sirolimus desde hace 4 meses presenta tos seca, disnea y vidrio deslustrado bilateral. Lavado broncoalveolar sin microorganismos, con linfocitosis. Nivel de sirolimus 11 ng/mL.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la conducta más apropiada?",
+  "opciones": {
+   "A": "Suspender sirolimus y cambiar a un calcineurínico",
+   "B": "Mantener sirolimus y añadir antibiótico empírico",
+   "C": "Bajar la meta del nivel y repetir imagen en 3 meses",
+   "D": "Cambiar a everolimus en la misma dosis equivalente",
+   "E": "Iniciar antifúngico y continuar el sirolimus"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Es neumonitis por mTOR, un diagnóstico de exclusión; suspender suele revertirla.",
+   "B": "No hay infección demostrada.",
+   "C": "Con hipoxemia sintomática se retira, no se vigila.",
+   "D": "Es el mismo mecanismo y puede causar lo mismo.",
+   "E": "Sin hongo demostrado, mantiene la causa."
+  },
+  "perla": "Intersticial con linfocitosis bajo mTOR y sin germen: retira el mTOR.",
+  "referencias": [
+   "Champion L et al. Sirolimus-associated pneumonitis. Ann Intern Med 2006"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-36",
+  "serie_id": "RT2-36",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Estatina con ciclosporina",
+  "dificultad": "dificil",
+  "caso": "Receptor con ciclosporina, colesterol LDL 160 mg/dL y simvastatina 40 mg iniciada por su médico familiar. Refiere dolor muscular y CK 1 800 U/L.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el plan más adecuado?",
+  "opciones": {
+   "A": "Bajar simvastatina a 20 mg y medir CK al mes",
+   "B": "Sumar gemfibrozilo para reducir la estatina",
+   "C": "Cambiar ciclosporina por tacrolimus y seguir igual",
+   "D": "Suspender simvastatina y usar después pravastatina",
+   "E": "Cambiar a atorvastatina en dosis de 80 mg"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Su combinación con ciclosporina está contraindicada.",
+   "B": "Gemfibrozilo aumenta el riesgo de rabdomiólisis.",
+   "C": "Primero hay que suspender el fármaco causal.",
+   "D": "Correcto. La ciclosporina eleva mucho la exposición a simvastatina; pravastatina o fluvastatina dependen menos de CYP3A4.",
+   "E": "Dosis alta con ciclosporina eleva el riesgo de miopatía."
+  },
+  "perla": "Con ciclosporina, simvastatina prohibida; pravastatina o fluvastatina.",
+  "referencias": [
+   "Holdaas H et al. ALERT. Lancet 2003",
+   "KDIGO Lipid Management in CKD 2013"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-37",
+  "serie_id": "RT2-37",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Gota y colchicina con ciclosporina",
+  "dificultad": "muy_dificil",
+  "caso": "Receptor con ciclosporina, TFGe 38 y podagra aguda de 12 horas. Recibe además azatioprina.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la mejor opción terapéutica?",
+  "opciones": {
+   "A": "Ciclo corto de prednisona oral en dosis moderada",
+   "B": "Naproxeno 500 mg cada doce horas por cinco días",
+   "C": "Colchicina 0.5 mg cada ocho horas por una semana",
+   "D": "Febuxostat 80 mg diario para tratar el ataque",
+   "E": "Alopurinol 300 mg diario desde el inicio del ataque"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Evita la toxicidad de colchicina y el daño renal de AINE en este contexto.",
+   "B": "Los AINE agravan la nefrotoxicidad del calcineurínico.",
+   "C": "Ciclosporina inhibe P-gp y CYP3A4; riesgo de miopatía y citopenias.",
+   "D": "También bloquea el catabolismo de azatioprina y no trata la crisis.",
+   "E": "Con azatioprina causa mielotoxicidad grave."
+  },
+  "perla": "Gota en ciclosporina: esteroide; cuidado con colchicina y xantina oxidasa.",
+  "referencias": [
+   "KDIGO Transplant Recipient Guideline 2009",
+   "ACR Guideline for Gout 2020"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-38",
+  "serie_id": "RT2-38",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Sensibilidad de la prueba HLA tras imlifidasa",
+  "dificultad": "mortal",
+  "caso": "Paciente con cPRA 99.9 % recibe imlifidasa antes de un trasplante de donante fallecido y la prueba cruzada se negativiza. El equipo planea inmunoglobulina y timoglobulina.",
+  "continuacion": "",
+  "enunciado": "¿Qué precaución refleja mejor la farmacología?",
+  "opciones": {
+   "A": "Los anticuerpos terapéuticos no son afectados de ninguna forma por la enzima",
+   "B": "La IgIV se da después, pues contiene anticuerpos neutralizantes",
+   "C": "La IgIV se da antes, para proteger los tejidos del receptor",
+   "D": "Los DSA ya no regresan tras la dosis única de imlifidasa",
+   "E": "La profilaxis antibiótica no es necesaria en esta fase"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Imlifidasa escinde IgG humana y de conejo, incluida la timoglobulina y el basiliximab.",
+   "B": "Correcto. La IgIV puede traer anticuerpos anti-imlifidasa y además sería escindida si se da demasiado pronto.",
+   "C": "Los anticuerpos neutralizantes de la IgIV inactivarían la enzima.",
+   "D": "Suelen rebotar con pico entre los días 7 y 21.",
+   "E": "La IgG baja obliga a profilaxis respiratoria durante semanas."
+  },
+  "perla": "Imlifidasa corta toda IgG, también la terapéutica: la IgIV va después.",
+  "referencias": [
+   "Ficha técnica Idefirix (EMA)",
+   "Jordan SC et al. Lancet 2021"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-39",
+  "serie_id": "RT2-39",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Riñón de donante con diálisis por lesión aguda",
+  "dificultad": "muy_dificil",
+  "caso": "Oferta de donante joven sin comorbilidad, creatinina basal 0.8, que requirió diálisis continua por necrosis tubular aguda. Biopsia sin necrosis cortical y sin fibrosis.",
+  "continuacion": "",
+  "enunciado": "¿Qué se espera de este injerto?",
+  "opciones": {
+   "A": "Igual función retardada, con menor supervivencia",
+   "B": "Más rechazo agudo que obliga a descartar el órgano",
+   "C": "Más función retardada, con supervivencia semejante",
+   "D": "Igual función retardada, con supervivencia superior",
+   "E": "Más pérdida primaria, con supervivencia muy inferior"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "La DGF aumenta, pero el pronóstico a largo plazo se conserva.",
+   "B": "La LRA del donante no es motivo de descarte.",
+   "C": "Correcto. Los riñones de donantes con LRA bien seleccionados tienen más DGF y resultados a largo plazo similares.",
+   "D": "No hay razón para esperar mejores resultados.",
+   "E": "No se observa así cuando no hay necrosis cortical."
+  },
+  "perla": "Riñón con LRA sin necrosis cortical: más DGF, buen resultado.",
+  "referencias": [
+   "Liu C et al. Deceased donor AKI and recipient graft survival. JAMA Netw Open 2020",
+   "Comprehensive Clinical Nephrology 7.ª ed."
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-40",
+  "serie_id": "RT2-40",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Intervalo de tratamiento de la tuberculosis",
+  "dificultad": "experto",
+  "caso": "Receptor con tuberculosis pulmonar activa, sensible, bajo tacrolimus, micofenolato y prednisona. Se busca evitar la interacción más grave con su inmunosupresión.",
+  "continuacion": "",
+  "enunciado": "¿Qué estrategia antituberculosa es la más adecuada?",
+  "opciones": {
+   "A": "Rifampicina y triplicar el tacrolimus desde el inicio",
+   "B": "Esquema sin rifamicinas por solamente seis meses",
+   "C": "Isoniazida sola durante nueve meses y vigilancia",
+   "D": "Rifampicina y sustituir tacrolimus por sirolimus",
+   "E": "Rifabutina en vez de rifampicina y vigilar niveles"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "La inducción es masiva e impredecible; el riesgo de rechazo es alto.",
+   "B": "Sin rifamicinas se requieren tratamientos mucho más largos.",
+   "C": "Es tratamiento de infección latente, no de enfermedad activa.",
+   "D": "El sirolimus depende igual de CYP3A4.",
+   "E": "Correcto. La rifabutina induce mucho menos CYP3A4 y conserva la eficacia de la clase."
+  },
+  "perla": "Tuberculosis y calcineurínico: rifabutina y niveles seriados.",
+  "referencias": [
+   "Subramanian AK, Theodoropoulos NM. M. tuberculosis infections in SOT. Clin Transplant 2019"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-41",
+  "serie_id": "RT2-41",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Conversión a mTOR tras carcinoma de piel",
+  "dificultad": "dificil",
+  "caso": "Hombre de 66 años, TFGe 55, proteinuria 80 mg/g, quien acaba de tener su primer carcinoma epidermoide de piel. Se planea cambiar tacrolimus por sirolimus.",
+  "continuacion": "",
+  "enunciado": "¿Qué escenario de conversión tiene más beneficio y seguridad?",
+  "opciones": {
+   "A": "Conversión tardía tras varias lesiones y con proteinuria",
+   "B": "Conversión temprana tras el primer carcinoma y sin proteinuria",
+   "C": "Conversión inmediata tras un rechazo reciente",
+   "D": "Conversión previa a una cirugía abdominal mayor",
+   "E": "Conversión con TFGe menor de 30 y sin vigilancia"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "La proteinuria empeora y el beneficio oncológico se reduce.",
+   "B": "Correcto. El beneficio es mayor tras el primer tumor, con función estable y proteinuria baja.",
+   "C": "El riesgo de rechazo se eleva.",
+   "D": "El mTOR retrasa la cicatrización.",
+   "E": "Con función baja aumenta la toxicidad."
+  },
+  "perla": "mTOR contra cáncer de piel: temprano, sin proteinuria, con función conservada.",
+  "referencias": [
+   "Euvrard S et al. TUMORAPA. N Engl J Med 2012;367:329"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-42",
+  "serie_id": "RT2-S9",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Retardo de función: criterio y biopsia",
+  "dificultad": "muy_dificil",
+  "caso": "Receptor de donante con criterios expandidos sigue en diálisis al día 8, sin obstrucción ni trombosis en Doppler. Tacrolimus valle 9.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el siguiente paso?",
+  "opciones": {
+   "A": "Biopsiar el injerto para descartar rechazo",
+   "B": "Esperar hasta la semana seis sin biopsiar",
+   "C": "Administrar pulsos de esteroide empíricos",
+   "D": "Declarar pérdida primaria y explantar",
+   "E": "Suspender tacrolimus y dar solo esteroide"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. En retardo persistente, la biopsia cada 7 a 10 días detecta rechazo oculto.",
+   "B": "El rechazo subclínico puede pasar inadvertido.",
+   "C": "No se trata rechazo sin diagnóstico.",
+   "D": "Es prematuro; la recuperación es frecuente.",
+   "E": "Sin histología se expone a rechazo."
+  },
+  "perla": "Retardo de función que se prolonga: biopsia, no adivines.",
+  "referencias": [
+   "KDIGO Transplant Recipient Guideline 2009"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-43",
+  "serie_id": "RT2-S9",
+  "orden": 2,
+  "tema": "Trasplante renal",
+  "subtema": "Rechazo celular con arteritis",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "La biopsia del día 8 muestra v2, i2, t2, g1, ptc1, C4d negativo, sin DSA.",
+  "enunciado": "¿Cuál es la clasificación y el tratamiento inicial?",
+  "opciones": {
+   "A": "TCMR agudo III; recambio plasmático",
+   "B": "TCMR agudo IB; pulsos de esteroide",
+   "C": "TCMR agudo IIA; pulsos de esteroide",
+   "D": "ABMR activo; plasmaféresis e IgIV",
+   "E": "TCMR agudo IIB; timoglobulina"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "III requiere arteritis transmural o necrosis fibrinoide.",
+   "B": "La arteritis supera la categoría tubulointersticial.",
+   "C": "IIA es v1; aquí hay v2.",
+   "D": "Sin DSA ni C4d, con v2 aislada predomina el fenómeno celular.",
+   "E": "Correcto. v2 es arteritis con pérdida de más de 25 % de la luz: IIB, que se trata con anticuerpos depletores."
+  },
+  "perla": "v1 es IIA, v2 es IIB, v3 es III: la arteria define el grado.",
+  "referencias": [
+   "Loupy A et al. Banff 2019. Am J Transplant 2020",
+   "KDIGO Transplant Recipient Guideline 2009"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-44",
+  "serie_id": "RT2-44",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Anticoncepción y micofenolato",
+  "dificultad": "dificil",
+  "caso": "Receptora de 24 años, un año de trasplante, sin deseo de embarazo, con micofenolato. Toma anticonceptivo oral combinado.",
+  "continuacion": "",
+  "enunciado": "¿Qué recomendación es la más segura sobre anticoncepción?",
+  "opciones": {
+   "A": "Conservar solo el anticonceptivo oral combinado",
+   "B": "Suspender la anticoncepción al normalizar creatinina",
+   "C": "Dos métodos o un dispositivo de larga duración",
+   "D": "Usar solo preservativo en cada relación sexual",
+   "E": "Recurrir al método del ritmo con seguimiento"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Puede perder eficacia con micofenolato.",
+   "B": "El riesgo teratogénico persiste.",
+   "C": "Correcto. El micofenolato puede reducir la eficacia hormonal y es teratogénico.",
+   "D": "La tasa de falla real es alta.",
+   "E": "No es confiable."
+  },
+  "perla": "Micofenolato: dos métodos o uno de larga duración.",
+  "referencias": [
+   "Ficha técnica de micofenolato, programa REMS (FDA)"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-45",
+  "serie_id": "RT2-45",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Dosis de valganciclovir y leucopenia",
+  "dificultad": "muy_dificil",
+  "caso": "Receptor de 1 mes con CMV D+/R− en profilaxis con valganciclovir, TFGe 45. Recibe micofenolato 2 g y TMP-SMX. Leucocitos 2 200 con neutrófilos 800.",
+  "continuacion": "",
+  "enunciado": "¿Qué NO harías como primera medida?",
+  "opciones": {
+   "A": "Cambiar a letermovir si la neutropenia persiste",
+   "B": "Considerar factor estimulante de colonias si es grave",
+   "C": "Valorar otra profilaxis contra Pneumocystis si cae más",
+   "D": "Bajar valganciclovir a dosis menor que la renal",
+   "E": "Revisar y reducir el micofenolato de forma parcial"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Es alternativa válida en riesgo alto.",
+   "B": "Se usa para sostener la profilaxis.",
+   "C": "TMP-SMX puede contribuir y tiene alternativas.",
+   "D": "Correcto. La subdosis favorece resistencia; no debe reducirse por debajo de lo indicado para la función renal.",
+   "E": "Es una medida inicial adecuada."
+  },
+  "perla": "Neutropenia con valganciclovir: nunca subdosificar.",
+  "referencias": [
+   "Kotton CN et al. Fourth International CMV consensus. Transplantation 2025"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-46",
+  "serie_id": "RT2-46",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Comparación de receptores: inducción",
+  "dificultad": "mortal",
+  "caso": "Dos receptores de donante fallecido: A, 66 años, primer trasplante, cPRA 0 %, sin DSA, comorbilidad infecciosa. B, 28 años, retrasplante, cPRA 92 %, DSA débil. Ambos con triple esquema.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la combinación de inducción más adecuada?",
+  "opciones": {
+   "A": "A con timoglobulina; B con rituximab",
+   "B": "A con basiliximab; B con timoglobulina",
+   "C": "A sin inducción; B con basiliximab",
+   "D": "A con timoglobulina; B con basiliximab",
+   "E": "A con alemtuzumab; B con basiliximab"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Rituximab no es inducción estándar para este fin.",
+   "B": "Correcto. El riesgo alto inmunológico pide depleción; el adulto mayor con bajo riesgo tolera mejor basiliximab.",
+   "C": "El sensibilizado necesita depleción.",
+   "D": "Invierte los riesgos: expone al mayor a infección y deja al sensibilizado sin depleción.",
+   "E": "Ni el depletor potente ni el no depletor están donde corresponde."
+  },
+  "perla": "Alto riesgo inmunológico: deplecionar; bajo riesgo y añoso: basiliximab.",
+  "referencias": [
+   "KDIGO Transplant Recipient Guideline 2009",
+   "Brennan DC et al. N Engl J Med 2006;355:1967"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-47",
+  "serie_id": "RT2-47",
+  "orden": 1,
+  "tema": "Trasplante renal",
+  "subtema": "Carcinoma de piel: nicotinamida",
+  "dificultad": "muy_dificil",
+  "caso": "Receptor de 68 años con carcinomas cutáneos repetidos consulta por nicotinamida oral como prevención, tras ver que funciona en no trasplantados.",
+  "continuacion": "",
+  "enunciado": "¿Qué le respondes con la evidencia actual?",
+  "opciones": {
+   "A": "En trasplantados un ensayo no mostró beneficio",
+   "B": "En trasplantados está contraindicada por toxicidad",
+   "C": "En trasplantados reduce a la mitad los tumores",
+   "D": "En trasplantados reduce el rechazo y los tumores",
+   "E": "En trasplantados sustituye la fotoprotección diaria"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. ONTRANS no redujo carcinomas queratinocíticos en receptores de órgano sólido.",
+   "B": "Se toleró; el problema fue la falta de eficacia.",
+   "C": "El beneficio se observó en población no trasplantada.",
+   "D": "No hay evidencia de efecto sobre rechazo.",
+   "E": "Nada sustituye la fotoprotección."
+  },
+  "perla": "Nicotinamida sirve fuera del trasplante; en trasplantados, ONTRANS fue negativo.",
+  "referencias": [
+   "Allen NC et al. ONTRANS. N Engl J Med 2023;388:804"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-48",
+  "serie_id": "RT2-S10",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Membrana: falla de ultrafiltración por agua libre",
+  "dificultad": "experto",
+  "caso": "Hombre de 58 años en diálisis peritoneal hace 6 años, sobrecarga. En PET modificado con glucosa al 4.25 %, la UF a las 4 h es 280 mL y el sodio del efluente baja 2 mmol/L a los 60 minutos.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la interpretación más correcta?",
+  "opciones": {
+   "A": "Falla de UF por transporte lento de solutos",
+   "B": "Falla de UF por malfunción del catéter",
+   "C": "Falla de UF por fuga hacia la pared",
+   "D": "Falla de UF con déficit de agua libre",
+   "E": "Ultrafiltración normal con sodio preservado"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "El cribado de sodio bajo apunta a agua libre, no a transporte lento.",
+   "B": "El catéter daría volumen de drenaje anómalo, no menor cribado.",
+   "C": "La fuga no altera el cribado de sodio.",
+   "D": "Correcto. Menos de 400 mL con 4.25 % define falla y una caída de sodio de 5 mmol/L o menos indica poco transporte de agua libre.",
+   "E": "280 mL está por debajo del umbral de 400 mL."
+  },
+  "perla": "UF menor de 400 mL con 4.25 % más sodio que casi no cae: acuaporinas o fibrosis.",
+  "referencias": [
+   "Morelle J et al. ISPD recommendations for the evaluation of peritoneal membrane dysfunction. Perit Dial Int 2021;41:352"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-49",
+  "serie_id": "RT2-S10",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Membrana: riesgo de fibrosis",
+  "dificultad": "muy_dificil",
+  "caso": "",
+  "continuacion": "Su PET previo de hace 4 años mostraba buen cribado de sodio. El D/P de creatinina ha permanecido estable en 0.70 y ha tenido pocas peritonitis.",
+  "enunciado": "¿Qué sugiere la pérdida de cribado con transporte estable?",
+  "opciones": {
+   "A": "Neoangiogénesis con transporte rápido de solutos",
+   "B": "Aumento de presión intraperitoneal por el volumen",
+   "C": "Obstrucción linfática que aumenta la reabsorción",
+   "D": "Pérdida de la función renal residual con sobrecarga",
+   "E": "Fibrosis que reduce la conductancia a la glucosa"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Con neoangiogénesis el D/P sube.",
+   "B": "No afecta el cribado de sodio.",
+   "C": "No explicaría la pérdida de cribado.",
+   "D": "La función residual no modifica la membrana.",
+   "E": "Correcto. La caída del agua libre sin cambio de solutos sugiere fibrosis intersticial, que anticipa riesgo de esclerosis encapsulante."
+  },
+  "perla": "Menos cribado con D/P estable: piensa en fibrosis.",
+  "referencias": [
+   "Morelle J et al. Interstitial fibrosis restricts osmotic water transport. J Am Soc Nephrol 2015;26:2521"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-50",
+  "serie_id": "RT2-S11",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Icodextrina y glucómetro",
+  "dificultad": "mortal",
+  "caso": "Mujer de 61 años diabética en DPA con icodextrina diurna. Llega confusa a urgencias; el glucómetro capilar marca 180 mg/dL y la glucosa en laboratorio es 38 mg/dL.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la explicación más probable?",
+  "opciones": {
+   "A": "Hipoalbuminemia que altera el plasma del capilar",
+   "B": "Hemoconcentración que eleva la lectura capilar",
+   "C": "Reactivos GDH-PQQ que leen maltosa como glucosa",
+   "D": "Acidosis que eleva falsamente la lectura capilar",
+   "E": "Reactivos de glucosa oxidasa que leen la maltosa"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "No produce este patrón.",
+   "B": "No explica una diferencia tan grande.",
+   "C": "Correcto. Los metabolitos de icodextrina dan falsas hiperglucemias con esas tiras y ocultan la hipoglucemia.",
+   "D": "No es la interferencia característica.",
+   "E": "La glucosa oxidasa es específica y no presenta esta interferencia."
+  },
+  "perla": "Icodextrina y GDH-PQQ: falsa hiperglucemia que mata; usa método específico.",
+  "referencias": [
+   "FDA Public Health Notification: GDH-PQQ glucose test strips, 2009"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-51",
+  "serie_id": "RT2-S11",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Icodextrina: otros efectos en el laboratorio",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "En la misma paciente se revisan otros estudios alterados desde que inició icodextrina.",
+  "enunciado": "¿Qué alteración de laboratorio es esperable por la icodextrina?",
+  "opciones": {
+   "A": "Calcio sérico falsamente alto por el polímero",
+   "B": "Creatinina falsamente baja por método enzimático",
+   "C": "Amilasa sérica falsamente baja por maltosa",
+   "D": "Albúmina sérica falsamente alta por maltosa",
+   "E": "Lipasa sérica falsamente baja por maltosa"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "No hay esa interferencia.",
+   "B": "No es la interferencia habitual.",
+   "C": "Correcto. La maltosa interfiere con el ensayo de amilasa y puede ocultar pancreatitis.",
+   "D": "No se ha descrito.",
+   "E": "La lipasa no se afecta."
+  },
+  "perla": "Con icodextrina pide lipasa: la amilasa miente.",
+  "referencias": [
+   "Schoenicke G et al. Effect of icodextrin on amylase measurement. Nephrol Dial Transplant 2002"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-52",
+  "serie_id": "RT2-S12",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Efluente turbio sin células inflamatorias",
+  "dificultad": "mortal",
+  "caso": "Hombre de 70 años en DPCA, efluente lechoso sin dolor ni fiebre. Leucocitos 40/µL; triglicéridos del efluente 420 mg/dL. Cultivo negativo. Inició hace 3 días un antihipertensivo nuevo.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el fármaco más probable?",
+  "opciones": {
+   "A": "Metoprolol, que causa peritonitis eosinofílica",
+   "B": "Clonidina, que causa hemoperitoneo lento",
+   "C": "Furosemida, que precipita cristales de lípidos",
+   "D": "Losartán, que causa peritonitis química",
+   "E": "Lercanidipino, que causa quiloperitoneo"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "No hay eosinófilos ni inflamación.",
+   "B": "El efluente no es sanguinolento.",
+   "C": "No produce triglicéridos altos.",
+   "D": "No se asocia a turbidez lechosa.",
+   "E": "Correcto. Varios dihidropiridínicos lipofílicos producen líquido quiloso estéril que revierte al suspender."
+  },
+  "perla": "Efluente lechoso, triglicéridos altos, sin células: busca lercanidipino.",
+  "referencias": [
+   "Yang WS et al. Perit Dial Int 2008;28:632",
+   "Kim S et al. Int J Environ Res Public Health 2019;16:1333"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-53",
+  "serie_id": "RT2-S12",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Peritonitis eosinofílica",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Semanas después otro paciente, con catéter nuevo, presenta efluente turbio sin dolor, 600 leucocitos/µL con 45 % de eosinófilos y cultivos negativos.",
+  "enunciado": "¿Cuál es la conducta más apropiada?",
+  "opciones": {
+   "A": "Retirar el catéter y pasar a hemodiálisis",
+   "B": "Observar, pues suele resolver de forma espontánea",
+   "C": "Iniciar antibióticos intraperitoneales por 3 semanas",
+   "D": "Suspender la DP por tres meses completos",
+   "E": "Iniciar antifúngico intraperitoneal empírico"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Desproporcionado para una condición benigna.",
+   "B": "Correcto. La peritonitis eosinofílica temprana es por reacción al catéter o aire y es autolimitada.",
+   "C": "No hay datos de infección bacteriana.",
+   "D": "No es necesario.",
+   "E": "No hay hongos y no está indicado."
+  },
+  "perla": "Eosinófilos y cultivo negativo en catéter nuevo: benigna y autolimitada.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, trasplante renal"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-54",
+  "serie_id": "RT2-S13",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Peritonitis: vancomicina intermitente",
+  "dificultad": "muy_dificil",
+  "caso": "Mujer de 52 años en DPCA con estafilococo coagulasa negativo resistente a meticilina. Se elige vancomicina intraperitoneal intermitente.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el régimen y vigilancia correctos?",
+  "opciones": {
+   "A": "15 a 30 mg/kg cada 5 a 7 días según niveles",
+   "B": "15 a 30 mg/kg cada día sin medir niveles",
+   "C": "2 g por semana fijos sin medir sus niveles",
+   "D": "1 g intravenoso cada 12 horas por dos semanas",
+   "E": "500 mg intraperitoneal en cada recambio"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Se dosifica por niveles para mantenerlos por encima de 15 mg/L.",
+   "B": "La vida media en diálisis es larga; acumula.",
+   "C": "Sin niveles puede quedar subterapéutico.",
+   "D": "La vía preferida es la intraperitoneal y el intervalo es excesivo.",
+   "E": "No es el régimen intermitente."
+  },
+  "perla": "Vancomicina IP: intermitente cada 5 a 7 días, guiada por niveles.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-55",
+  "serie_id": "RT2-S13",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Duración por germen",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Evoluciona bien: a las 48 horas el efluente es claro. El germen es el mismo estafilococo coagulasa negativo, sin infección del sitio de salida.",
+  "enunciado": "¿Cuál es la duración total recomendada?",
+  "opciones": {
+   "A": "Cinco días en total",
+   "B": "Tres semanas en total",
+   "C": "Cuatro días más",
+   "D": "Dos semanas en total",
+   "E": "Seis semanas en total"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Sería insuficiente.",
+   "B": "Es la duración para S. aureus, enterococo y gramnegativos.",
+   "C": "Es demasiado corta y favorece recaídas.",
+   "D": "Correcto. Los estafilococos coagulasa negativos se tratan 14 días.",
+   "E": "No es la recomendación."
+  },
+  "perla": "Coagulasa negativo 2 semanas; S. aureus, enterococo y gramnegativos 3.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-56",
+  "serie_id": "RT2-56",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Peritonitis por hongos: antifúngico profiláctico",
+  "dificultad": "dificil",
+  "caso": "Paciente en DPA inicia cefazolina y ceftazidima intraperitoneales por peritonitis, con historial de peritonitis fúngica en la unidad.",
+  "continuacion": "",
+  "enunciado": "¿Qué medida preventiva se recomienda durante el antibiótico?",
+  "opciones": {
+   "A": "Añadir nistatina oral o fluconazol mientras dura",
+   "B": "Añadir anfotericina intraperitoneal de rutina",
+   "C": "Añadir probiótico oral como única medida",
+   "D": "Retirar el catéter de forma preventiva inmediata",
+   "E": "Suspender el antibiótico apenas aclare el efluente"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. La ISPD recomienda profilaxis antifúngica con cada curso de antibiótico.",
+   "B": "No se usa como profilaxis.",
+   "C": "No sustituye la profilaxis antifúngica.",
+   "D": "No está indicado.",
+   "E": "Sería tratamiento incompleto."
+  },
+  "perla": "Antibiótico en DP: añade nistatina o fluconazol.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-57",
+  "serie_id": "RT2-S14",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Kt/V peritoneal semanal: cálculo",
+  "dificultad": "dificil",
+  "caso": "Hombre de 70 kg en DPCA, volumen de urea 36 L. Drena 10 L en 24 h y la urea del efluente agrupado es 0.90 veces la plasmática. No tiene diuresis.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es su Kt/V semanal peritoneal?",
+  "opciones": {
+   "A": "Cerca de 1.55 por semana",
+   "B": "Cerca de 1.75 por semana",
+   "C": "Cerca de 0.25 por semana",
+   "D": "Cerca de 1.95 por semana",
+   "E": "Cerca de 2.15 por semana"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Subestima; no corresponde al volumen drenado.",
+   "B": "Correcto. 10 L por 0.90 son 9 L diarios; por 7 días son 63 L, divididos entre 36 L dan 1.75.",
+   "C": "Ese sería el Kt/V de un solo día.",
+   "D": "Resulta de usar un D/P de 1.0, no de 0.90.",
+   "E": "Sobrestima la depuración."
+  },
+  "perla": "Kt/V semanal peritoneal: volumen drenado por D/P por 7 entre V.",
+  "referencias": [
+   "Brown EA et al. ISPD practice recommendations: prescribing high-quality goal-directed PD. Perit Dial Int 2020;40:244"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-58",
+  "serie_id": "RT2-S14",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Kt/V bajo sin síntomas",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Se repite la medición y da 1.55 semanal. Está asintomático, sin sobrecarga, con K 4.6, fósforo 4.8, albúmina 3.9 y buen apetito.",
+  "enunciado": "¿Cuál es la conducta más adecuada según ISPD 2020?",
+  "opciones": {
+   "A": "Cambiar a icodextrina para subir el Kt/V",
+   "B": "Añadir un recambio nocturno de forma obligada",
+   "C": "Aumentar volumen hasta lograr Kt/V de 1.7",
+   "D": "Pasar a hemodiálisis por dosis insuficiente",
+   "E": "Mantener y vigilar síntomas y estado nutricio"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Icodextrina se usa para ultrafiltración, no para cumplir un número.",
+   "B": "Sin síntomas no hay obligación.",
+   "C": "El Kt/V aislado no dicta el cambio.",
+   "D": "No hay falla clínica.",
+   "E": "Correcto. La prescripción se guía por objetivos clínicos; no hay mínimo de Kt/V que obligue a cambiar si el paciente está bien."
+  },
+  "perla": "ISPD 2020: trata al paciente, no al Kt/V.",
+  "referencias": [
+   "Brown EA et al. ISPD practice recommendations: prescribing high-quality goal-directed PD. Perit Dial Int 2020;40:244"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-59",
+  "serie_id": "RT2-S15",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Infección del sitio de salida por Pseudomonas",
+  "dificultad": "muy_dificil",
+  "caso": "Mujer de 49 años en DP con exudado purulento y eritema en el sitio de salida. Cultivo: Pseudomonas aeruginosa sensible a ciprofloxacino. Ultrasonido sin colección en el túnel. Sin peritonitis.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el tratamiento más adecuado?",
+  "opciones": {
+   "A": "Mupirocina tópica sola hasta que se limpie",
+   "B": "Ciprofloxacino oral durante cinco a siete días",
+   "C": "Ciprofloxacino oral por al menos tres semanas",
+   "D": "Ciprofloxacino oral por dos semanas en total",
+   "E": "Retirar ya el catéter y pasar a hemodiálisis"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "No trata la infección por Pseudomonas.",
+   "B": "Demasiado corto para Pseudomonas.",
+   "C": "Correcto. Pseudomonas requiere 3 semanas y a menudo un segundo fármaco si la respuesta es lenta.",
+   "D": "Es la duración habitual de otros gérmenes, no de Pseudomonas.",
+   "E": "Sin túnel ni peritonitis se intenta antibiótico primero."
+  },
+  "perla": "Pseudomonas en sitio de salida: tres semanas o más.",
+  "referencias": [
+   "Chow KM et al. ISPD catheter-related infection recommendations: 2023 update. Perit Dial Int 2023;43:201"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-60",
+  "serie_id": "RT2-S15",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Fracaso: retiro y recolocación",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "Pese a tres semanas persiste el exudado y ahora el ultrasonido muestra colección en el manguito externo. El efluente permanece claro.",
+  "enunciado": "¿Cuál es la conducta más apropiada?",
+  "opciones": {
+   "A": "Prolongar ciprofloxacino otras seis semanas",
+   "B": "Cambiar de antibiótico y vigilar cada mes",
+   "C": "Retirar el catéter y esperar cuatro semanas",
+   "D": "Retirar y colocar otro catéter en el mismo acto",
+   "E": "Rasurar el manguito y continuar sin cambios"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "La colección refractaria no se resuelve solo con antibiótico.",
+   "B": "Demora y arriesga peritonitis.",
+   "C": "Esa espera corresponde a peritonitis, no a túnel sin peritonitis.",
+   "D": "Correcto. Infección de túnel refractaria sin peritonitis permite cambio simultáneo con otro sitio de salida.",
+   "E": "Puede probarse en casos sin colección profunda; aquí falló el tratamiento."
+  },
+  "perla": "Túnel refractario sin peritonitis: cambio simultáneo de catéter.",
+  "referencias": [
+   "Chow KM et al. ISPD catheter-related infection recommendations: 2023 update. Perit Dial Int 2023;43:201"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-61",
+  "serie_id": "RT2-61",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Contaminación por contacto",
+  "dificultad": "dificil",
+  "caso": "Paciente en DPCA avisa que la conexión se soltó y tocó el extremo abierto del equipo de transferencia. Ya había infundido el líquido después.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el manejo recomendado?",
+  "opciones": {
+   "A": "Iniciar antibiótico terapéutico por dos semanas",
+   "B": "Cambiar el equipo y no dar ningún antibiótico",
+   "C": "Cambiar el equipo y dar una dosis profiláctica",
+   "D": "Observar en casa hasta que aparezca turbidez",
+   "E": "Retirar el catéter de manera preventiva ahora"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Es profilaxis, no tratamiento completo.",
+   "B": "La contaminación húmeda sí requiere profilaxis.",
+   "C": "Correcto. Con contaminación húmeda, cambio de equipo, cultivo y antibiótico profiláctico.",
+   "D": "Esperar aumenta el riesgo de peritonitis.",
+   "E": "Es desproporcionado."
+  },
+  "perla": "Contaminación húmeda: equipo nuevo, cultivo y profilaxis.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-62",
+  "serie_id": "RT2-62",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Peritonitis polimicrobiana entérica",
+  "dificultad": "muy_dificil",
+  "caso": "Hombre de 74 años en DPA con dolor intenso, hipotensión y efluente turbio. Cultivo: Escherichia coli, Bacteroides y enterococo. Lipasa sérica normal.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el paso más importante?",
+  "opciones": {
+   "A": "Valoración quirúrgica urgente con imagen",
+   "B": "Aumentar la dosis intraperitoneal de cefazolina",
+   "C": "Lavar la cavidad e infundir antifúngico solo",
+   "D": "Retirar el catéter y dar solo antibiótico oral",
+   "E": "Continuar el esquema actual y repetir cultivo"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. La flora mixta sugiere perforación; se cubre gramnegativos, anaerobios y enterococo y se busca el foco.",
+   "B": "Cefazolina no cubre anaerobios ni enterococo.",
+   "C": "No trata la causa.",
+   "D": "Requiere cobertura amplia y búsqueda quirúrgica.",
+   "E": "Ignorar una perforación es letal."
+  },
+  "perla": "Flora intestinal mixta en DP: piensa en perforación.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-63",
+  "serie_id": "RT2-63",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Peritonitis refractaria: definición",
+  "dificultad": "dificil",
+  "caso": "Paciente con peritonitis por S. aureus con antibiótico adecuado. Al día 5 el efluente sigue turbio con 900 leucocitos/µL sin descenso respecto al día 3.",
+  "continuacion": "",
+  "enunciado": "¿Qué corresponde?",
+  "opciones": {
+   "A": "Considerarla recidivante y cambiar antibiótico",
+   "B": "Considerarla refractaria y retirar el catéter",
+   "C": "Esperar hasta diez días para clasificarla",
+   "D": "Considerarla repetida y prolongar una semana",
+   "E": "Añadir antifúngico y mantener el catéter"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "La recidiva es un episodio nuevo tras terminar el tratamiento.",
+   "B": "Correcto. Ausencia de respuesta tras 5 días de antibiótico apropiado define refractaria.",
+   "C": "Prolongar sin respuesta daña la membrana.",
+   "D": "Repetida es el mismo germen más de 4 semanas después.",
+   "E": "No soluciona la refractariedad."
+  },
+  "perla": "Cinco días sin aclarar pese a buen antibiótico: refractaria, fuera catéter.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-64",
+  "serie_id": "RT2-64",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Indicadores de calidad de peritonitis",
+  "dificultad": "dificil",
+  "caso": "Una unidad de DP revisa su año: 24 episodios en 50 pacientes-año, de los cuales 6 fueron con cultivo negativo.",
+  "continuacion": "",
+  "enunciado": "¿Cómo se interpretan estos indicadores según ISPD 2022?",
+  "opciones": {
+   "A": "Tasa arriba y cultivo negativo en la meta",
+   "B": "Ambos indicadores dentro de los objetivos",
+   "C": "No se pueden valorar sin la supervivencia",
+   "D": "Tasa y cultivo negativo por arriba de la meta",
+   "E": "Tasa en la meta y cultivo negativo elevado"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "25 % de negativos no está en meta.",
+   "B": "Ninguno cumple.",
+   "C": "Ambos son indicadores propios con metas definidas.",
+   "D": "Correcto. 0.48 episodios por paciente-año supera 0.40 y 25 % de negativos supera 15 %.",
+   "E": "0.48 no cumple la meta de 0.40."
+  },
+  "perla": "Meta: menos de 0.40 episodios por paciente-año y menos de 15 % cultivo negativo.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-65",
+  "serie_id": "RT2-S16",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Hidrotórax en DP: confirmación",
+  "dificultad": "mortal",
+  "caso": "Mujer de 62 años, tres semanas tras iniciar DPCA con 2 L, con disnea y derrame pleural derecho. Glucosa en líquido pleural 320 mg/dL y sérica 110 mg/dL.",
+  "continuacion": "",
+  "enunciado": "¿Qué interpretación y estudio son correctos?",
+  "opciones": {
+   "A": "Derrame paraneumónico; iniciar cefalosporina",
+   "B": "Derrame cardiogénico; ajustar la ultrafiltración",
+   "C": "Quilotórax; medir triglicéridos y suspender",
+   "D": "Empiema asociado; drenar y dar antibiótico",
+   "E": "Comunicación pleuroperitoneal; TC con contraste"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "La glucosa sería normal o baja.",
+   "B": "La glucosa pleural no sería tan superior a la sérica.",
+   "C": "No explica la glucosa elevada.",
+   "D": "El empiema consume glucosa y la baja.",
+   "E": "Correcto. Un gradiente pleura-suero de glucosa mayor de 50 mg/dL es muy sugestivo; la gammagrafía o TC peritoneal lo confirman."
+  },
+  "perla": "Glucosa pleural muy por encima de la sérica: es dializado en el tórax.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, encefalopatía y complicaciones mecánicas de DP"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-66",
+  "serie_id": "RT2-S16",
+  "orden": 2,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Hidrotórax en DP: manejo",
+  "dificultad": "dificil",
+  "caso": "",
+  "continuacion": "Se confirma la comunicación. La paciente quiere continuar con diálisis peritoneal.",
+  "enunciado": "¿Cuál es el manejo inicial más apropiado?",
+  "opciones": {
+   "A": "Cambiar definitivamente a hemodiálisis hoy",
+   "B": "Aumentar la glucosa para subir la ultrafiltración",
+   "C": "Continuar DPCA con el mismo volumen diario",
+   "D": "Suspender DP temporalmente y drenar si hay disnea",
+   "E": "Pleurodesis quirúrgica como primer paso siempre"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Muchos pueden volver a DP.",
+   "B": "Aumenta presión intraperitoneal y el derrame.",
+   "C": "El líquido seguirá pasando al tórax.",
+   "D": "Correcto. El reposo peritoneal permite cerrar; si recurre, pleurodesis o reparación toracoscópica.",
+   "E": "Se intenta reposo primero."
+  },
+  "perla": "Hidrotórax: reposo peritoneal primero, pleurodesis si recurre.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, encefalopatía y complicaciones mecánicas de DP"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-67",
+  "serie_id": "RT2-67",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Edema genital: vía del líquido",
+  "dificultad": "muy_dificil",
+  "caso": "Hombre de 38 años en DPCA con edema de escroto y pene de inicio brusco, sin peritonitis ni signos de sobrecarga sistémica.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el estudio más útil?",
+  "opciones": {
+   "A": "TC con contraste intraperitoneal",
+   "B": "Ecocardiograma transtorácico",
+   "C": "Ultrasonido Doppler testicular",
+   "D": "Linfografía isotópica de miembros",
+   "E": "Electroforesis de proteínas séricas"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Localiza proceso vaginal permeable o fuga por pared antes de reparar.",
+   "B": "No hay sobrecarga sistémica.",
+   "C": "No define el trayecto del dializado.",
+   "D": "No estudia la cavidad peritoneal.",
+   "E": "No explica un edema localizado y brusco."
+  },
+  "perla": "Edema genital en DP: busca proceso vaginal permeable.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, encefalopatía y complicaciones mecánicas de DP"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-68",
+  "serie_id": "RT2-68",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Inicio urgente: técnica para evitar fuga",
+  "dificultad": "dificil",
+  "caso": "Catéter colocado hace 3 días y se requiere iniciar DP de urgencia por uremia sin hiperpotasemia.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la forma más segura de iniciar?",
+  "opciones": {
+   "A": "Volumen completo y deambulación libre",
+   "B": "Volúmenes bajos en supino con máquina",
+   "C": "Esperar ocho semanas sin ningún reemplazo",
+   "D": "Solo ultrafiltración con glucosa alta al 4.25 %",
+   "E": "Volúmenes de 2.5 L con la paciente de pie"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Arriesga fuga precoz.",
+   "B": "Correcto. La posición supina y volumen bajo disminuyen la presión intraabdominal y la fuga.",
+   "C": "La uremia no permite esperar.",
+   "D": "No resuelve la depuración y daña la membrana.",
+   "E": "La bipedestación eleva la presión y la fuga."
+  },
+  "perla": "Inicio urgente: supino y poco volumen.",
+  "referencias": [
+   "Blake PG, Jain AK. Urgent start peritoneal dialysis. Clin J Am Soc Nephrol 2018;13:1278"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-69",
+  "serie_id": "RT2-69",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Hipopotasemia en DP",
+  "dificultad": "muy_dificil",
+  "caso": "Mujer de 68 años en DPCA, K 2.9 mmol/L, ingesta escasa. Toma furosemida y su efluente es claro. Refiere estreñimiento y debilidad.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el tratamiento más apropiado?",
+  "opciones": {
+   "A": "Añadir insulina a cada bolsa de dializado",
+   "B": "Restringir potasio para proteger el corazón",
+   "C": "Suspender la diálisis por dos días completos",
+   "D": "Aumentar la glucosa de las bolsas de diálisis",
+   "E": "Reponer potasio oral y liberar la dieta"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "La insulina introduce K en las células y empeora.",
+   "B": "Agravaría el déficit.",
+   "C": "No es el tratamiento.",
+   "D": "Estimula insulina y baja más el potasio.",
+   "E": "Correcto. La hipopotasemia se corrige con suplementos y dieta; además reduce riesgo de peritonitis entérica."
+  },
+  "perla": "En DP el K bajo se repone: restringirlo es error.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, diálisis peritoneal",
+   "Brown EA et al. ISPD 2020 prescription recommendations"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-70",
+  "serie_id": "RT2-70",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Obstrucción por epiplón",
+  "dificultad": "muy_dificil",
+  "caso": "Al mes de colocado el catéter, el líquido entra bien pero casi no sale. Radiografía: punta en pelvis. Estreñimiento corregido sin mejoría; efluente claro.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el paso más adecuado?",
+  "opciones": {
+   "A": "Radiografía seriada hasta que se corrija solo",
+   "B": "Infundir heparina en cada bolsa por un mes",
+   "C": "Laparoscopia con omentopexia o liberación",
+   "D": "Instilar urocinasa para disolver la fibrina",
+   "E": "Retirar el catéter y suspender diálisis peritoneal"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "No se resolverá espontáneamente.",
+   "B": "No libera el epiplón.",
+   "C": "Correcto. El atrapamiento por epiplón causa obstrucción de salida con entrada normal.",
+   "D": "La fibrina suele obstruir también la entrada y no respondería al epiplón.",
+   "E": "Hay rescate posible."
+  },
+  "perla": "Entra bien y no sale, punta en pelvis: epiplón, laparoscopia.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023, diálisis peritoneal"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-71",
+  "serie_id": "RT2-71",
+  "orden": 1,
+  "tema": "Diálisis peritoneal",
+  "subtema": "Antibiótico antes de colonoscopia",
+  "dificultad": "dificil",
+  "caso": "Paciente en DP programado para colonoscopia con polipectomía.",
+  "continuacion": "",
+  "enunciado": "¿Qué se recomienda?",
+  "opciones": {
+   "A": "Profilaxis antibiótica y abdomen vacío",
+   "B": "Suspender DP por un mes después",
+   "C": "Antifúngico único sin antibiótico",
+   "D": "Profilaxis antibiótica con abdomen lleno",
+   "E": "Sin antibiótico y con abdomen vacío"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. La ISPD aconseja antibiótico antes y drenar la cavidad para reducir peritonitis.",
+   "B": "No es necesario.",
+   "C": "No cubre la flora bacteriana.",
+   "D": "El líquido facilita la contaminación y el procedimiento.",
+   "E": "La profilaxis es recomendada."
+  },
+  "perla": "Colonoscopia en DP: antibiótico y abdomen seco.",
+  "referencias": [
+   "Li PKT et al. ISPD peritonitis guideline: 2022 update. Perit Dial Int 2022;42:110"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-72",
+  "serie_id": "RT2-S17",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Cateterismo de venas suprarrenales: lectura",
+  "dificultad": "mortal",
+  "caso": "Hombre de 47 años con hipertensión y K 2.9. Cateterismo con cosintropina. Periferia: aldosterona 30, cortisol 20. Suprarrenal derecha: aldosterona 4 500, cortisol 600. Izquierda: aldosterona 300, cortisol 500.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la interpretación correcta?",
+  "opciones": {
+   "A": "Estudio no valorable por canulación izquierda",
+   "B": "Lateraliza a la derecha, con izquierda suprimida",
+   "C": "Lateraliza a la izquierda, con derecha suprimida",
+   "D": "Hiperaldosteronismo bilateral sin lateralización",
+   "E": "Estudio no valorable por canulación derecha"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "La selectividad izquierda es 25, suficiente.",
+   "B": "Correcto. Índices de selectividad 30 y 25; A/C derecha 7.5 contra 0.6, índice 12.5, e izquierda menor que la periférica de 1.5.",
+   "C": "La relación A/C mayor es la derecha.",
+   "D": "Un índice de 12.5 lateraliza claramente.",
+   "E": "La selectividad derecha es 30, suficiente."
+  },
+  "perla": "Selectividad por cortisol; lateralización por aldosterona corregida por cortisol.",
+  "referencias": [
+   "Adler GK et al. Primary Aldosteronism: Endocrine Society guideline. J Clin Endocrinol Metab 2025;110:2453"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-73",
+  "serie_id": "RT2-S17",
+  "orden": 2,
+  "tema": "Hipertensión arterial",
+  "subtema": "Adenoma productor y cortisol autónomo",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "La tomografía mostraba un adenoma derecho de 2.5 cm. La prueba de supresión con 1 mg de dexametasona dio cortisol matutino de 4.2 µg/dL.",
+  "enunciado": "¿Qué implica este resultado antes de operar?",
+  "opciones": {
+   "A": "Buscar feocromocitoma antes que cualquier otra cosa",
+   "B": "Suspender la cirugía y dar solo un bloqueador",
+   "C": "Descartar el diagnóstico de aldosteronismo primario",
+   "D": "Ignorarlo, pues no cambia el manejo perioperatorio",
+   "E": "Riesgo de insuficiencia suprarrenal posoperatoria"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "La dexametasona no evalúa feocromocitoma.",
+   "B": "La cirugía sigue indicada con lateralización.",
+   "C": "Ambos trastornos coexisten y no se excluyen.",
+   "D": "Sí cambia: hay riesgo de crisis suprarrenal.",
+   "E": "Correcto. La secreción autónoma suprime la glándula contralateral; se requiere cobertura y vigilancia."
+  },
+  "perla": "Adenoma productor de aldosterona: descarta cortisol autónomo antes de operar.",
+  "referencias": [
+   "Adler GK et al. Primary Aldosteronism: Endocrine Society guideline. J Clin Endocrinol Metab 2025;110:2453"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-74",
+  "serie_id": "RT2-S17",
+  "orden": 3,
+  "tema": "Hipertensión arterial",
+  "subtema": "Después de la adrenalectomía",
+  "dificultad": "muy_dificil",
+  "caso": "",
+  "continuacion": "Se opera sin complicaciones. Al egreso TFGe 52, previa 70. Suspendió espironolactona y potasio. A la semana K 5.8 y sodio 133.",
+  "enunciado": "¿Cuál es la explicación más probable?",
+  "opciones": {
+   "A": "Estenosis renal nueva tras la cirugía abdominal",
+   "B": "Persistencia del adenoma con aldosterona alta",
+   "C": "Feocromocitoma no detectado en el preoperatorio",
+   "D": "Hipoaldosteronismo por supresión contralateral",
+   "E": "Efecto residual de cosintropina del cateterismo"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "No explica este patrón bioquímico.",
+   "B": "Daría hipopotasemia, no hiperpotasemia.",
+   "C": "No produce hiperpotasemia con sodio bajo.",
+   "D": "Correcto. La glándula izquierda estaba suprimida y la hiperfiltración previa enmascaraba la TFG real.",
+   "E": "La cosintropina no causa hiperpotasemia tardía."
+  },
+  "perla": "Tras quitar un adenoma vigila K: la otra suprarrenal está dormida.",
+  "referencias": [
+   "Adler GK et al. Primary Aldosteronism: Endocrine Society guideline. J Clin Endocrinol Metab 2025;110:2453"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-75",
+  "serie_id": "RT2-S18",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Hipertensión monogénica con aldosterona suprimida",
+  "dificultad": "experto",
+  "caso": "Joven de 19 años con hipertensión, K 2.8, alcalosis, renina y aldosterona suprimidas. Cociente cortisol/cortisona urinario normal. No responde a espironolactona.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el tratamiento más apropiado?",
+  "opciones": {
+   "A": "Losartán con restricción de sodio",
+   "B": "Eplerenona con restricción de sodio",
+   "C": "Amilorida con restricción de sodio",
+   "D": "Dexametasona con restricción de sodio",
+   "E": "Clortalidona con restricción de sodio"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "El eje renina-angiotensina está suprimido.",
+   "B": "Actúa en el receptor, que aquí no está activado.",
+   "C": "Correcto. Síndrome de Liddle: ENaC constitutivo; responde a bloqueo del canal, no del receptor.",
+   "D": "Es el tratamiento del hiperaldosteronismo remediable por glucocorticoides, con aldosterona alta.",
+   "E": "Empeoraría la hipopotasemia sin corregir ENaC."
+  },
+  "perla": "Renina y aldosterona bajas, espironolactona inútil: Liddle, amilorida.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-76",
+  "serie_id": "RT2-76",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Exceso aparente de mineralocorticoide",
+  "dificultad": "dificil",
+  "caso": "Mujer de 33 años con hipertensión y K 3.0, renina y aldosterona suprimidas. Toma a diario un dulce artesanal de regaliz.",
+  "continuacion": "",
+  "enunciado": "¿Qué hallazgo urinario esperas?",
+  "opciones": {
+   "A": "Aldosterona urinaria muy alta en 24 horas",
+   "B": "Metanefrinas fraccionadas muy elevadas",
+   "C": "Cortisona libre alta respecto a cortisol",
+   "D": "Cortisol libre alto respecto a cortisona",
+   "E": "Potasio urinario muy bajo y sodio alto"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Está suprimida.",
+   "B": "No corresponde a este cuadro.",
+   "C": "Sería lo contrario de la inhibición enzimática.",
+   "D": "Correcto. El regaliz inhibe la 11β-HSD2 y el cortisol activa el receptor mineralocorticoide.",
+   "E": "La pérdida renal de K está aumentada."
+  },
+  "perla": "Regaliz: 11β-HSD2 bloqueada, cortisol actúa como aldosterona.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-77",
+  "serie_id": "RT2-77",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Presión tras trombectomía mecánica",
+  "dificultad": "mortal",
+  "caso": "Hombre de 72 años, ictus de gran vaso, trombectomía exitosa con reperfusión completa sin trombólisis. Presión 165/90 mmHg, sin hemorragia.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la meta más respaldada en las primeras 24 horas?",
+  "opciones": {
+   "A": "Dejarla libre hasta 220/120 sin ningún tratamiento",
+   "B": "Bajarla a menos de 120 sistólica en la primera hora",
+   "C": "Mantenerla menor de 180/105, sin buscar menos de 140",
+   "D": "Bajarla a menos de 140 sistólica en cuanto sea posible",
+   "E": "Bajarla 25 % en las primeras dos horas como emergencia"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Ese límite es para quienes no reciben reperfusión.",
+   "B": "ENCHANTED2/MT mostró peor función.",
+   "C": "Correcto. Ensayos como ENCHANTED2/MT y OPTIMAL-BP hallaron daño con metas intensivas tras reperfusión.",
+   "D": "OPTIMAL-BP mostró peor resultado con la meta intensiva.",
+   "E": "No aplica a ictus reperfundido."
+  },
+  "perla": "Tras trombectomía exitosa, no empujes por debajo de 140 sistólica.",
+  "referencias": [
+   "Yang P et al. ENCHANTED2/MT. Lancet 2022;400:1585",
+   "Nam HS et al. OPTIMAL-BP. JAMA 2023;330:832"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-78",
+  "serie_id": "RT2-78",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Disección aórtica: orden de fármacos",
+  "dificultad": "dificil",
+  "caso": "Hombre de 58 años con dolor desgarrante y disección tipo B confirmada. Frecuencia 108, presión 190/110 mmHg.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el orden correcto de tratamiento?",
+  "opciones": {
+   "A": "Hidralazina primero y luego esmolol",
+   "B": "Esmolol primero y luego vasodilatador",
+   "C": "Nitroprusiato primero y luego esmolol",
+   "D": "Enalaprilato primero y luego diurético",
+   "E": "Nifedipino sublingual y luego observar"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Aumenta la contractilidad y la frecuencia.",
+   "B": "Correcto. Primero control de frecuencia menor de 60 y sistólica 100 a 120; el vasodilatador sin betabloqueo causa taquicardia refleja.",
+   "C": "La taquicardia refleja aumenta la fuerza de cizallamiento.",
+   "D": "No controla la frecuencia.",
+   "E": "Caída brusca e impredecible."
+  },
+  "perla": "Disección: frecuencia antes que presión.",
+  "referencias": [
+   "McEvoy JW et al. 2024 ESC Guidelines for elevated blood pressure and hypertension. Eur Heart J 2024"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-79",
+  "serie_id": "RT2-79",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Resistente: cuarto fármaco",
+  "dificultad": "dificil",
+  "caso": "Mujer de 61 años con presión 158/94 en MAPA pese a losartán, amlodipino y clortalidona a dosis máximas toleradas y buen apego. K 4.1, TFGe 72.",
+  "continuacion": "",
+  "enunciado": "¿Qué fármaco añades primero?",
+  "opciones": {
+   "A": "Doxazosina de 4 a 8 mg cada día",
+   "B": "Clonidina de 0.1 mg cada ocho horas",
+   "C": "Minoxidil de 5 a 10 mg cada día",
+   "D": "Bisoprolol de 5 a 10 mg cada día",
+   "E": "Espironolactona 25 a 50 mg diarios"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Fue inferior a espironolactona.",
+   "B": "Sin evidencia comparable y con rebote.",
+   "C": "Reservado para casos refractarios.",
+   "D": "Fue inferior a espironolactona.",
+   "E": "Correcto. PATHWAY-2 mostró su superioridad como cuarto fármaco."
+  },
+  "perla": "Cuarto fármaco en resistente: espironolactona.",
+  "referencias": [
+   "Williams B et al. PATHWAY-2. Lancet 2015;386:2059"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-80",
+  "serie_id": "RT2-80",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Aprocitentan: seguridad",
+  "dificultad": "mortal",
+  "caso": "Hombre de 66 años con hipertensión resistente, TFGe 42 y insuficiencia cardiaca con FE preservada. Se plantea aprocitentán, antagonista dual de endotelina.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el principal efecto adverso a anticipar en él?",
+  "opciones": {
+   "A": "Edema y retención de líquidos, según la dosis",
+   "B": "Ginecomastia y mastalgia, según la duración",
+   "C": "Tos seca persistente, según la bradicinina",
+   "D": "Hiperpotasemia grave, según la función renal",
+   "E": "Hiperplasia gingival, según la exposición"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. PRECISION mostró más edema, sobre todo en los primeros meses y con ERC.",
+   "B": "Es propio de la espironolactona.",
+   "C": "Es propio de los IECA.",
+   "D": "No actúa sobre el eje mineralocorticoide.",
+   "E": "Es propio de calcioantagonistas y ciclosporina."
+  },
+  "perla": "Antagonista de endotelina: vigila volumen.",
+  "referencias": [
+   "Schlaich MP et al. PRECISION. Lancet 2022;400:1927"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-81",
+  "serie_id": "RT2-81",
+  "orden": 1,
+  "tema": "Hipertensión arterial",
+  "subtema": "Inhibidor de aldosterona sintasa: efecto esperado",
+  "dificultad": "experto",
+  "caso": "Se discute baxdrostat, inhibidor selectivo de la aldosterona sintasa, en una paciente con hipertensión resistente y TFGe 55.",
+  "continuacion": "",
+  "enunciado": "¿Qué perfil de efectos describe mejor su clase?",
+  "opciones": {
+   "A": "Baja potasio y sube sodio, con ginecomastia",
+   "B": "Sube potasio y sodio, con ginecomastia frecuente",
+   "C": "Sube potasio y baja sodio, sin ginecomastia",
+   "D": "Baja potasio y sodio, sin ginecomastia alguna",
+   "E": "Sube cortisol y baja potasio, con hipoglucemia"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Es lo opuesto a suprimir la aldosterona.",
+   "B": "No tiene efecto antiandrogénico.",
+   "C": "Correcto. Reduce aldosterona sin bloquear receptor; hiperpotasemia e hiponatremia son los eventos a vigilar.",
+   "D": "La hipopotasemia no es un efecto de la clase.",
+   "E": "La selectividad evita alterar el cortisol."
+  },
+  "perla": "Inhibir aldosterona sintasa: K arriba, Na abajo, sin ginecomastia.",
+  "referencias": [
+   "Flack JM et al. BaxHTN. N Engl J Med 2025"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-82",
+  "serie_id": "RT2-S19",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Nefritis por inhibidor de punto de control",
+  "dificultad": "muy_dificil",
+  "caso": "Hombre de 63 años con melanoma en pembrolizumab e IBP. Creatinina de 1.0 a 2.6, piuria estéril. La biopsia muestra nefritis tubulointersticial aguda.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el tratamiento inicial?",
+  "opciones": {
+   "A": "Iniciar infliximab como primera línea",
+   "B": "Suspender solo el IBP y continuar la inmunoterapia",
+   "C": "Suspender IBP y fármaco y esperar dos semanas",
+   "D": "Mantener inmunoterapia y dar prednisona 10 mg",
+   "E": "Suspender IBP y fármaco y dar prednisona 1 mg/kg"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Se reserva para casos refractarios.",
+   "B": "No trata la causa principal.",
+   "C": "Demorar el esteroide reduce la recuperación.",
+   "D": "La dosis es insuficiente y mantiene el estímulo.",
+   "E": "Correcto. En grado 2 a 3 se suspende el agente, se retiran cómplices y se da esteroide con descenso gradual."
+  },
+  "perla": "AIN por inmunoterapia: fuera fármaco e IBP, esteroide pronto.",
+  "referencias": [
+   "Gupta S et al. ICPi-associated AKI. J Immunother Cancer 2021;9:e003467"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-83",
+  "serie_id": "RT2-S19",
+  "orden": 2,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Reinicio de inmunoterapia",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "Se recupera a creatinina 1.2 en 6 semanas y su melanoma tiene respuesta parcial. El oncólogo quiere reiniciar pembrolizumab.",
+  "enunciado": "¿Qué dice la evidencia de reexposición?",
+  "opciones": {
+   "A": "Se puede reiniciar; la recaída ocurre en casi todos",
+   "B": "Se puede reiniciar; la recaída es minoritaria",
+   "C": "Está contraindicado de forma permanente",
+   "D": "Solo cambiando a otra inmunoterapia doble",
+   "E": "Solo si la biopsia de control es normal"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "La recurrencia observada es cercana a una de cada seis.",
+   "B": "Correcto. En cohortes multicéntricas la mayoría de los reexpuestos no vuelve a presentar lesión renal.",
+   "C": "No es absoluto si la recuperación es completa.",
+   "D": "La combinación eleva el riesgo renal.",
+   "E": "La biopsia repetida no es requisito."
+  },
+  "perla": "Tras AIN por inmunoterapia, reexponer es posible: recae una minoría.",
+  "referencias": [
+   "Cortazar FB et al. J Am Soc Nephrol 2020;31:435",
+   "Gupta S et al. J Immunother Cancer 2021"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-84",
+  "serie_id": "RT2-S20",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Biomarcador de nefritis intersticial",
+  "dificultad": "mortal",
+  "caso": "Mujer de 70 años con LRA, varios fármacos y sedimento poco expresivo. La biopsia es de alto riesgo por anticoagulación.",
+  "continuacion": "",
+  "enunciado": "¿Qué marcador urinario tiene mejor evidencia reciente para nefritis intersticial aguda?",
+  "opciones": {
+   "A": "Eosinófilos urinarios por Hansel",
+   "B": "Proteína NGAL en orina",
+   "C": "Albúmina en orina matutina",
+   "D": "Quimiocina CXCL9 en orina",
+   "E": "Cistatina C urinaria aislada"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "Sensibilidad y especificidad muy bajas.",
+   "B": "Sube en cualquier daño tubular.",
+   "C": "No discrimina la causa.",
+   "D": "Correcto. En cohortes externas tuvo AUC cercana a 0.9 para nefritis intersticial aguda.",
+   "E": "Refleja daño tubular inespecífico."
+  },
+  "perla": "Para AIN, CXCL9 urinario supera a los eosinófilos.",
+  "referencias": [
+   "Moledina DG et al. JCI Insight 2023;8:e168950"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-85",
+  "serie_id": "RT2-85",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Cristales por sulfadiazina",
+  "dificultad": "dificil",
+  "caso": "Paciente con VIH tratado por toxoplasmosis con sulfadiazina a dosis altas presenta LRA oligúrica y cristales en forma de gavillas de trigo.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la conducta más adecuada?",
+  "opciones": {
+   "A": "Hidratar y alcalinizar la orina",
+   "B": "Iniciar prednisona en dosis elevada",
+   "C": "Restringir líquidos y acidificar la orina",
+   "D": "Suspender todo y esperar sin medidas",
+   "E": "Iniciar alopurinol en dosis altas"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. La sulfadiazina precipita en orina ácida; más volumen y pH mayor disuelven los cristales.",
+   "B": "No es un proceso inmunológico.",
+   "C": "Aumenta la precipitación.",
+   "D": "El volumen y la alcalinización aceleran la recuperación.",
+   "E": "No son cristales de urato."
+  },
+  "perla": "Gavillas de trigo y sulfadiazina: agua y orina alcalina.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-86",
+  "serie_id": "RT2-86",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Cristaluria por aciclovir",
+  "dificultad": "dificil",
+  "caso": "Hombre de 55 años con encefalitis herpética recibe aciclovir intravenoso en bolo rápido. A las 36 h sube la creatinina. Orina con agujas birrefringentes.",
+  "continuacion": "",
+  "enunciado": "¿Qué medida habría reducido más el riesgo?",
+  "opciones": {
+   "A": "Alcalinizar la orina con bicarbonato",
+   "B": "Administrar prednisona antes del bolo",
+   "C": "Infusión lenta con hidratación previa",
+   "D": "Restringir líquidos para concentrar fármaco",
+   "E": "Dividir en bolos rápidos más frecuentes"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "El aciclovir no cambia su solubilidad de forma útil con el pH.",
+   "B": "No es una reacción inmune.",
+   "C": "Correcto. La precipitación depende de la concentración urinaria; la infusión en una hora y el volumen la previenen.",
+   "D": "Aumentaría la cristalización.",
+   "E": "Persisten los picos urinarios."
+  },
+  "perla": "Aciclovir IV: infusión lenta y bien hidratado.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-87",
+  "serie_id": "RT2-87",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Recaída en enfermedad por IgG4",
+  "dificultad": "experto",
+  "caso": "Hombre con nefritis tubulointersticial por IgG4 respondió a prednisona; al bajar a 5 mg recae, con C3 bajo e IgG4 elevada. Tiene diabetes mal controlada.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la mejor estrategia?",
+  "opciones": {
+   "A": "Rituximab para inducir y mantener remisión",
+   "B": "Azatioprina sola sin ninguna reinducción",
+   "C": "Prednisona 1 mg/kg de forma indefinida",
+   "D": "Ciclofosfamida oral continua por años",
+   "E": "Vigilar la IgG4 sin modificar el esquema"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. Permite ahorrar esteroide en recaída y diabetes, con buenas tasas de respuesta.",
+   "B": "Escasa eficacia en recaída activa.",
+   "C": "Toxicidad alta, peor con diabetes.",
+   "D": "Toxicidad acumulada sin ventaja.",
+   "E": "Hay actividad clínica que requiere tratamiento."
+  },
+  "perla": "IgG4 que recae: rituximab.",
+  "referencias": [
+   "Khosroshahi A et al. International consensus guidance on IgG4-RD. Arthritis Rheumatol 2015;67:1688",
+   "Carruthers MN et al. Ann Rheum Dis 2015;74:1171"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-88",
+  "serie_id": "RT2-88",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Nefropatía por oxalato enteral",
+  "dificultad": "muy_dificil",
+  "caso": "Mujer con pancreatitis crónica y esteatorrea presenta LRA lenta, cristales birrefringentes en los túbulos y oxaluria de 120 mg/día.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la intervención dietética clave?",
+  "opciones": {
+   "A": "Poca sal y potasio, fósforo restringido",
+   "B": "Poco líquido y alcalinización de la orina",
+   "C": "Poco calcio y oxalato, grasa sin restricción",
+   "D": "Poca grasa y oxalato, calcio con las comidas",
+   "E": "Vitamina C y líquidos, proteína restringida"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "No corrige la absorción de oxalato.",
+   "B": "Concentrar la orina empeora el depósito.",
+   "C": "Quitar calcio aumenta la absorción de oxalato.",
+   "D": "Correcto. La grasa libre secuestra calcio y deja oxalato absorbible; el calcio oral lo liga.",
+   "E": "La vitamina C aumenta oxalato."
+  },
+  "perla": "Oxalato enteral: menos grasa, calcio con comidas, agua.",
+  "referencias": [
+   "Lumlertgul N et al. Secondary oxalate nephropathy review. Kidney Int Rep 2018;3:1363"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-89",
+  "serie_id": "RT2-S21",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Hipercalcemia con PTH suprimida: enzima 24",
+  "dificultad": "mortal",
+  "caso": "Hombre de 28 años con nefrocalcinosis y litos desde la infancia. Calcio 11.2, PTH 4, 25-OH vitamina D 45 ng/mL, 1,25 alta-normal. Sin granulomas ni neoplasia.",
+  "continuacion": "",
+  "enunciado": "¿Qué estudio confirma mejor la sospecha?",
+  "opciones": {
+   "A": "Proteína relacionada con la PTH en plasma",
+   "B": "Cociente fosfato sobre creatinina en orina",
+   "C": "Calcitonina sérica basal en ayuno matutino",
+   "D": "Enzima convertidora de angiotensina sérica",
+   "E": "Cociente 25-OH sobre 24,25-dihidroxivitamina D"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "No hay sospecha de neoplasia en este patrón crónico.",
+   "B": "No evalúa el catabolismo de la vitamina D.",
+   "C": "No explica hipercalcemia con PTH suprimida.",
+   "D": "Se usa en sarcoidosis, sin datos aquí.",
+   "E": "Correcto. La deficiencia de 24-hidroxilasa casi no produce 24,25 y el cociente sube por encima de 80."
+  },
+  "perla": "PTH baja, calcitriol no suprimido desde niño: piensa en CYP24A1.",
+  "referencias": [
+   "Schlingmann KP et al. N Engl J Med 2011;365:410",
+   "Kaufmann M et al. J Clin Endocrinol Metab 2014;99:2567"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-90",
+  "serie_id": "RT2-S21",
+  "orden": 2,
+  "tema": "Hormonas y riñón",
+  "subtema": "CYP24A1: manejo",
+  "dificultad": "experto",
+  "caso": "",
+  "continuacion": "Se confirma variante bialélica en CYP24A1.",
+  "enunciado": "¿Cuál es la recomendación más adecuada?",
+  "opciones": {
+   "A": "Paratiroidectomía subtotal programada",
+   "B": "Evitar suplementos de vitamina D y exceso solar",
+   "C": "Suplementar vitamina D para elevar la 25-OH",
+   "D": "Dar tiazida y restringir los líquidos",
+   "E": "Calcimimético diario de forma indefinida"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "No hay hiperparatiroidismo.",
+   "B": "Correcto. El problema es no catabolizar vitamina D; se evita la carga y se hidrata.",
+   "C": "Aumentaría la hipercalcemia.",
+   "D": "La tiazida eleva el calcio sérico y la restricción daña.",
+   "E": "La PTH ya está suprimida."
+  },
+  "perla": "CYP24A1: nada de vitamina D, sol moderado, mucha agua.",
+  "referencias": [
+   "Schlingmann KP et al. N Engl J Med 2011;365:410"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-91",
+  "serie_id": "RT2-91",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Tumor secretor de renina",
+  "dificultad": "experto",
+  "caso": "Mujer de 22 años con hipertensión grave, K 3.0, renina muy alta y aldosterona alta. Arterias renales normales en angiotomografía.",
+  "continuacion": "",
+  "enunciado": "¿Qué estudio sigue?",
+  "opciones": {
+   "A": "Cateterismo de venas suprarrenales",
+   "B": "Imagen renal buscando masa cortical",
+   "C": "Ecocardiograma buscando coartación",
+   "D": "Gammagrafía paratiroidea con sestamibi",
+   "E": "Metanefrinas urinarias de veinticuatro horas"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Con renina alta no es aldosteronismo primario.",
+   "B": "Correcto. Un tumor de células yuxtaglomerulares suele ser pequeño y se ve en TC con contraste.",
+   "C": "La angiotomografía y la clínica no lo sugieren primero.",
+   "D": "No explica el exceso de renina.",
+   "E": "El patrón de renina y aldosterona orienta a otra causa."
+  },
+  "perla": "Renina altísima con arterias normales: busca reninoma.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-92",
+  "serie_id": "RT2-S22",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Poliuria: copeptina con salino hipertónico",
+  "dificultad": "mortal",
+  "caso": "Hombre de 30 años con diuresis de 6 L diarios, osmolalidad urinaria 180. Tras salino hipertónico con sodio 151 mmol/L, la copeptina es 3.4 pmol/L.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la interpretación más correcta?",
+  "opciones": {
+   "A": "Deficiencia completa de vasopresina",
+   "B": "Prueba no valorable por sodio insuficiente",
+   "C": "Deficiencia parcial de vasopresina",
+   "D": "Resistencia renal a la vasopresina",
+   "E": "Polidipsia primaria con vasopresina normal"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "Correspondería a menos de 2.7 pmol/L.",
+   "B": "El sodio superó 149, umbral de la prueba.",
+   "C": "Correcto. Con el umbral de 4.9 pmol/L, un valor de 2.7 a 4.9 indica deficiencia parcial de AVP.",
+   "D": "La nefrogénica tiene copeptina muy alta.",
+   "E": "Se requiere copeptina mayor de 4.9."
+  },
+  "perla": "Copeptina estimulada: menos de 2.7 completa, 2.7 a 4.9 parcial, más de 4.9 polidipsia.",
+  "referencias": [
+   "Fenske W et al. N Engl J Med 2018;379:428"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-93",
+  "serie_id": "RT2-93",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Osteomalacia oncogénica",
+  "dificultad": "experto",
+  "caso": "Hombre de 45 años con dolor óseo, fracturas, fósforo 1.6, TmP/GFR bajo y FGF23 elevado. Sin antecedentes familiares.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el enfoque más apropiado?",
+  "opciones": {
+   "A": "Iniciar burosumab sin buscar el tumor",
+   "B": "Secuenciar el gen PHEX como primer paso",
+   "C": "Dar paratiroidectomía y fósforo oral",
+   "D": "Iniciar calcimimético y vitamina D",
+   "E": "Localizar el tumor con PET de somatostatina"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "Se reserva para tumor no localizable o irresecable.",
+   "B": "El inicio adulto sugiere causa adquirida.",
+   "C": "No es hiperparatiroidismo.",
+   "D": "No corrige el exceso de FGF23.",
+   "E": "Correcto. La osteomalacia inducida por tumor se cura al resecarlo; el 68Ga-DOTATATE lo localiza."
+  },
+  "perla": "Fosfaturia adquirida con FGF23 alto: busca el tumor.",
+  "referencias": [
+   "Minisola S et al. Tumour-induced osteomalacia. Nat Rev Dis Primers 2017;3:17044"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-94",
+  "serie_id": "RT2-94",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Síndrome de antidiuresis inapropiada nefrogénica",
+  "dificultad": "mortal",
+  "caso": "Hombre de 25 años con hiponatremia recurrente desde la infancia, orina concentrada y copeptina indetectable. No respondió a tolvaptán.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la causa más probable?",
+  "opciones": {
+   "A": "Reinicio del osmostato por embarazo",
+   "B": "Exceso hipofisario de vasopresina",
+   "C": "Deficiencia de mineralocorticoide",
+   "D": "Receptor V2 de vasopresina activado",
+   "E": "Pérdida de función de la acuaporina 2"
+  },
+  "clave": "D",
+  "explicaciones": {
+   "A": "No aplica a un varón.",
+   "B": "La copeptina sería alta.",
+   "C": "Cursaría con K alto y sodio urinario alto.",
+   "D": "Correcto. La ganancia de función de AVPR2 concentra orina sin AVP; los vaptanes pueden no actuar y se usa urea.",
+   "E": "Produciría diabetes insípida."
+  },
+  "perla": "Hiponatremia con copeptina indetectable y vaptán inútil: piensa en V2 activado.",
+  "referencias": [
+   "Feldman BJ et al. N Engl J Med 2005;352:1884"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-95",
+  "serie_id": "RT2-95",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "Nefritis intersticial: retraso del esteroide",
+  "dificultad": "mortal",
+  "caso": "Dos pacientes con nefritis intersticial farmacológica en biopsia y mismo grado de inflamación. A suspendió el fármaco e inició prednisona a la semana 1; B la inició a la semana 5, con fibrosis intersticial incipiente.",
+  "continuacion": "",
+  "enunciado": "¿Qué predice mejor la recuperación incompleta en B?",
+  "opciones": {
+   "A": "La demora en iniciar el esteroide",
+   "B": "La dosis inicial de la prednisona",
+   "C": "La cifra de eosinófilos en orina",
+   "D": "La ausencia de fiebre y exantema",
+   "E": "La edad mayor de cuarenta años"
+  },
+  "clave": "A",
+  "explicaciones": {
+   "A": "Correcto. En la serie multicéntrica española el retraso tras retirar el fármaco se asoció a creatinina final más alta.",
+   "B": "La diferencia descrita es el tiempo, no la dosis.",
+   "C": "No predice recuperación.",
+   "D": "La tríada es rara y no define el pronóstico.",
+   "E": "No se señala como el factor modificable decisivo."
+  },
+  "perla": "En nefritis por fármacos, el reloj pesa: esteroide temprano.",
+  "referencias": [
+   "González E et al. Kidney Int 2008;73:940"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-96",
+  "serie_id": "RT2-96",
+  "orden": 1,
+  "tema": "Enfermedades túbulo-intersticiales",
+  "subtema": "DRESS con lesión renal",
+  "dificultad": "dificil",
+  "caso": "Mujer de 44 años, cinco semanas después de iniciar alopurinol, con fiebre, exantema extenso, edema facial, eosinofilia 2 400/µL, hepatitis y creatinina 2.8.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es el manejo inicial correcto?",
+  "opciones": {
+   "A": "Cambiar a febuxostat y observar sin esteroide",
+   "B": "Dar antibiótico empírico y mantener alopurinol",
+   "C": "Suspender alopurinol y dar esteroide sistémico",
+   "D": "Iniciar diálisis y continuar el mismo tratamiento",
+   "E": "Bajar la dosis de alopurinol y dar antihistamínico"
+  },
+  "clave": "C",
+  "explicaciones": {
+   "A": "El cuadro tiene daño de órgano y requiere tratamiento.",
+   "B": "No es una infección bacteriana.",
+   "C": "Correcto. DRESS con daño de órgano exige retirar el fármaco y glucocorticoide con descenso lento.",
+   "D": "La diálisis no trata la causa.",
+   "E": "Mantener el fármaco puede ser mortal."
+  },
+  "perla": "DRESS: retirar y esteroide, con descenso largo.",
+  "referencias": [
+   "Shiohara T, Mizukawa Y. Allergol Int 2019;68:301"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-97",
+  "serie_id": "RT2-97",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Hormonas tiroideas en ERC",
+  "dificultad": "dificil",
+  "caso": "Hombre de 66 años con ERC G4 sin síntomas tiroideos. T3 libre baja, T4 libre normal-baja y TSH normal.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la interpretación más adecuada?",
+  "opciones": {
+   "A": "Hipotiroidismo central; pedir resonancia",
+   "B": "Tiroiditis autoinmune; iniciar esteroide",
+   "C": "Hipotiroidismo primario; iniciar levotiroxina",
+   "D": "Hipertiroidismo oculto; iniciar tiamazol",
+   "E": "Patrón de enfermedad no tiroidea; no tratar"
+  },
+  "clave": "E",
+  "explicaciones": {
+   "A": "No hay datos hipofisarios.",
+   "B": "No hay anticuerpos ni clínica.",
+   "C": "La TSH normal no lo apoya.",
+   "D": "No hay supresión de TSH.",
+   "E": "Correcto. La uremia reduce la conversión de T4 a T3; con TSH normal no se suplementa."
+  },
+  "perla": "Urémico con T3 baja y TSH normal: no trates el número.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ },
+ {
+  "id": "RT2-98",
+  "serie_id": "RT2-98",
+  "orden": 1,
+  "tema": "Hormonas y riñón",
+  "subtema": "Insulina y glucemia en ERC",
+  "dificultad": "dificil",
+  "caso": "Paciente diabético con ERC G4 lleva meses con menor requerimiento de insulina y dos hipoglucemias nocturnas. Come igual que antes.",
+  "continuacion": "",
+  "enunciado": "¿Cuál es la explicación principal?",
+  "opciones": {
+   "A": "Mayor depuración renal de insulina y más gluconeogénesis",
+   "B": "Menor depuración renal de insulina y menos gluconeogénesis",
+   "C": "Mayor resistencia a insulina por la uremia acumulada",
+   "D": "Menor absorción intestinal de carbohidratos urémica",
+   "E": "Mayor secreción pancreática de insulina por acidosis"
+  },
+  "clave": "B",
+  "explicaciones": {
+   "A": "Ocurriría lo contrario.",
+   "B": "Correcto. El riñón degrada insulina y aporta glucosa en ayuno; ambos fallan y aumentan las hipoglucemias.",
+   "C": "Elevaría los requerimientos.",
+   "D": "No hay cambio en la ingesta.",
+   "E": "La acidosis no explica hipoglucemias."
+  },
+  "perla": "Riñón enfermo: insulina dura más y falta glucosa propia.",
+  "referencias": [
+   "Comprehensive Clinical Nephrology 7.ª ed., 2023"
+  ],
+  "origen": "RETO-2026",
+  "peso": 3
+ }
+]
