@@ -3819,15 +3819,27 @@
   }
  },
  "NEE-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: en el embarazo no se usan IECA, ARA ni micofenolato; azatioprina y tacrolimus sí son opciones.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (embarazo y enfermedad renal)",
    "KDIGO 2021 Glomerular Diseases. Kidney Int 2021;100(4S):S1"
   ],
   "opciones": {
-   "D": "Rituximab en dosis completas semanales durante el embarazo, por su seguridad fetal demostrada"
-  }
+   "A": "Micofenolato, labetalol y aspirina en dosis baja",
+   "B": "Prednisona, labetalol y aspirina en dosis baja",
+   "C": "Prednisona, losartán y aspirina en dosis baja",
+   "D": "Ciclofosfamida, nifedipino y aspirina en dosis baja",
+   "E": "Nifedipino y aspirina, sin inmunosupresor hasta el parto"
+  },
+  "explicaciones": {
+   "A": "El micofenolato es teratógeno.",
+   "B": "Los glucocorticoides orales (prednisona, que la 11β-HSD2 placentaria inactiva en gran parte) son la terapia de elección en GEFS primaria durante el embarazo. Los antihipertensivos compatibles son labetalol, nifedipino y metildopa. El ácido acetilsalicílico en dosis baja desde las 12 semanas reduce el riesgo de preeclampsia. Se evitan IECA/ARA-II (fetotoxicidad), micofenolato y ciclofosfamida (teratogénicos). Si la albúmina es <2.5 g/dL se valora tromboprofilaxis con heparina de bajo peso molecular, y en formas resistentes se puede considerar tacrolimus bajo vigilancia.",
+   "C": "Los ARA II son fetotóxicos.",
+   "D": "Ciclofosfamida es teratógena en el primer trimestre y gonadotóxica.",
+   "E": "El síndrome nefrótico activo amenaza a madre y feto."
+  },
+  "clave": "B"
  },
  "TMA-1": {
   "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
@@ -3952,11 +3964,23 @@
   ]
  },
  "HVN-5": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: con cobicistat o ritonavir el tacrolimus requiere dosis mínimas, a veces solo semanales.",
   "opciones": {
-   "B": "Usar prednisona en monoterapia como inmunosupresión, para evitar las interacciones con los antirretrovirales"
-  }
+   "A": "Dosis mínimas y espaciadas guiadas por valle, o pasar a integrasa",
+   "B": "Reducción fija del 25 % con la misma frecuencia de tomas",
+   "C": "Dosis estándar y primer valle al cumplir un mes del injerto",
+   "D": "Aumento de dosis por la inducción que causa el ritonavir",
+   "E": "Cambio a ciclosporina a dosis estándar, sin interacción"
+  },
+  "explicaciones": {
+   "A": "Los inhibidores de proteasa potenciados con ritonavir o cobicistat inhiben CYP3A4 y P-gp, por lo que elevan mucho los niveles de tacrolimus, ciclosporina y sirolimus; a veces basta una dosis semanal. Se prefieren esquemas con inhibidores de integrasa (dolutegravir, raltegravir), que no interactúan, y se monitoriza estrechamente. Los receptores con VIH tienen una mayor tasa de rechazo agudo, aunque la supervivencia del injerto es comparable; se exige carga viral indetectable y CD4 >200 (y estabilidad). No se interrumpe la terapia antirretroviral.",
+   "B": "La inhibición es mucho mayor y se requiere espaciar.",
+   "C": "Habría toxicidad grave temprana.",
+   "D": "El ritonavir inhibe CYP3A4.",
+   "E": "La ciclosporina comparte la vía."
+  },
+  "clave": "A"
  },
  "IGB-2": {
   "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
@@ -4517,11 +4541,24 @@
   }
  },
  "PEN-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
-  "perla": "Regla ISPD: retirar y recolocar el catéter en un mismo acto es posible si el efluente ya está claro.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
+  "perla": "Peritonitis recidivante o repetida: retiro oportuno del catéter. ISPD admite retiro y recolocación simultáneos cuando el efluente ya tiene menos de 100 leucocitos/µL, con cobertura antibiótica; en refractaria o fúngica se difiere.",
   "opciones": {
-   "B": "Retirar el catéter y recolocar otro en el mismo procedimiento, aun con el efluente todavía turbio"
-  }
+   "A": "Repetir el mismo antibiótico 6 meses y conservar el catéter",
+   "B": "Cambiar el catéter en el mismo acto, con efluente ya claro",
+   "C": "Cambiar el catéter en el mismo acto, con efluente aún turbio",
+   "D": "Lavados peritoneales diarios y conservar el catéter",
+   "E": "Suspender antibióticos al aclarar y conservar el catéter"
+  },
+  "explicaciones": {
+   "A": "No erradica la biopelícula.",
+   "B": "En la peritonitis recidivante, repetida o refractaria, las guías ISPD recomiendan considerar el retiro del catéter, porque los gérmenes pueden persistir en la biopelícula adherida a la superficie del catéter (frecuente con Staphylococcus epidermidis y S. aureus, Pseudomonas, hongos). Tras tratar al paciente con el antibiótico adecuado, el catéter nuevo se coloca al menos 2 semanas después de aclarar el efluente y completar el tratamiento, y el paciente se mantiene con hemodiálisis temporal. La recolocación en el mismo acto solo se acepta en peritonitis recidivante o repetida cuando el efluente se ha aclarado y no hay infección activa.",
+   "C": "El recambio simultáneo exige efluente claro, con menos de 100 leucocitos/µL.",
+   "D": "No eliminan la biopelícula.",
+   "E": "Favorece una nueva recaída."
+  },
+  "enunciado": "¿Cuál es la conducta recomendada para evitar nuevas recaídas?",
+  "clave": "B"
  },
  "PDE-1": {
   "motivo": "La perla repetía la explicación.",
@@ -4559,16 +4596,27 @@
   }
  },
  "HIP-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: la bioimpedancia se equivoca con amputaciones o edema localizado.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (hipertensión en diálisis)",
    "Comprehensive Clinical Nephrology (hemodiálisis)"
   ],
   "opciones": {
-   "B": "El peso previo a la diálisis comparado con el de la sesión anterior, sin otra evaluación del volumen",
-   "E": "La presión venosa yugular medida en el consultorio, porque es el parámetro más exacto del volumen"
-  }
+   "A": "NT-proBNP aislado, interpretado con un punto de corte",
+   "B": "Ultrasonido pulmonar y de cava con bioimpedancia y clínica",
+   "C": "Diámetro de la cava posdiálisis como dato de decisión único",
+   "D": "Monitor de volumen sanguíneo relativo como dato único",
+   "E": "Índice cardiotorácico en radiografía como dato único"
+  },
+  "explicaciones": {
+   "A": "Se eleva por cardiopatía y por falta de depuración.",
+   "B": "El peso seco es el peso más bajo que se tolera sin síntomas ni hipotensión y sin signos de sobrecarga. Es una estimación clínica que se apoya en herramientas objetivas: ecografía de la vena cava inferior (diámetro menor de 11 mm/m² y colapso mayor de 50% sugieren hipovolemia; dilatación y falta de colapso, hipervolemia), ecografía pulmonar (número de líneas B), bioimpedancia espectroscópica y el monitoreo de volumen sanguíneo. Un enfoque seguro es reducir de manera gradual el peso seco (por ejemplo, 0.5 kg por sesión) hasta lograr normotensión o síntomas de hipovolemia, como mostró el ensayo DRIP.",
+   "C": "Cambia con el momento y la función derecha.",
+   "D": "Refleja relleno plasmático, no volumen total.",
+   "E": "Es poco sensible y específico."
+  },
+  "clave": "B"
  },
  "BAC-3": {
   "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
@@ -4769,17 +4817,25 @@
   }
  },
  "VEG-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: la MAT por gemcitabina puede aparecer meses después, con dosis acumulada alta.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (onconefrología: nefrotoxicidad de antineoplásicos)",
    "Comprehensive Clinical Nephrology (microangiopatía trombótica)"
   ],
   "opciones": {
-   "A": "Síndrome hepatorrenal; terlipresina y albúmina por la lesión renal y la neoplasia pancreática",
-   "B": "Púrpura trombocitopénica trombótica congénita (déficit de ADAMTS13); plasma fresco congelado y recambio plasmático diario urgente",
-   "C": "Síndrome urémico hemolítico típico por Shiga; antibióticos y soporte por la anemia y la lesión renal",
-   "E": "Lupus eritematoso sistémico con nefritis; ciclofosfamida y esteroides por la anemia, la trombocitopenia y la lesión renal aguda"
+   "A": "Púrpura trombótica: recambio plasmático y rituximab",
+   "B": "Microangiopatía tumoral: seguir gemcitabina y dar esteroide",
+   "C": "Microangiopatía por fármaco: bajar dosis y sumar recambio",
+   "D": "Microangiopatía por fármaco: suspender, soporte y control de TA",
+   "E": "Hemolítico urémico típico: antibiótico y soporte"
+  },
+  "explicaciones": {
+   "A": "ADAMTS13 normal descarta PTT.",
+   "B": "El cuadro tras meses de gemcitabina orienta al fármaco.",
+   "C": "Debe suspenderse y el recambio no beneficia.",
+   "D": "La gemcitabina se asocia a microangiopatía trombótica en una minoría de pacientes (menos de 1%), con relación a la dosis acumulada y al tiempo de uso, que se manifiesta con anemia hemolítica microangiopática, trombocitopenia, hipertensión y lesión renal; la ADAMTS13 es normal. Es un daño endotelial directo y el tratamiento consiste en suspender el fármaco, controlar la TA y dar soporte (incluida diálisis si se requiere). La plasmaféresis y los esteroides no han demostrado beneficio, y el eculizumab se ha empleado en casos seleccionados sin evidencia sólida. La recuperación renal puede ser incompleta.",
+   "E": "No hay diarrea ni toxina Shiga."
   }
  },
  "PAR-1": {
@@ -5181,8 +5237,23 @@
   "continuacion": "La madre del paciente, de 44 años, asintomática, tiene creatinina normal. En otra familia, una mujer de 38 años con hiperuricemia, gota desde los 20 años y ERC lentamente progresiva con sedimento inactivo tiene una historia familiar con herencia vertical (madre y abuelo con ERC)."
  },
  "ARP-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: en la ERPAR los quistes son de los colectores y casi siempre hay fibrosis hepática congénita."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Dato: en la ERPAR los quistes son de los colectores y casi siempre hay fibrosis hepática congénita.",
+  "opciones": {
+   "A": "Poliquistosis dominante de inicio muy temprano por PKD1",
+   "B": "Poliquistosis recesiva por mutación del gen PKHD1",
+   "C": "Nefronoptisis infantil por mutación del gen INVS",
+   "D": "Síndrome de Bardet-Biedl por mutación del gen BBS1",
+   "E": "Displasia quística renal por mutación del gen HNF1B"
+  },
+  "explicaciones": {
+   "A": "Padres sanos y consanguíneos orientan a herencia recesiva.",
+   "B": "La poliquistosis renal autosómica recesiva (ARPKD) se debe a mutaciones en PKHD1 (cromosoma 6p), que codifica la fibrocistina o poliductina, proteína del cilio primario. Se presenta en el periodo perinatal con oligohidramnios por falta de producción de orina fetal, secuencia de Potter con hipoplasia pulmonar (principal causa de muerte neonatal), riñones muy grandes y ecogénicos con dilatación fusiforme de los colectores, e hipertensión grave en la infancia. Se asocia siempre con fibrosis hepática congénita y ectasia de los conductos biliares (enfermedad de Caroli), con hipertensión portal. La edad de presentación más frecuente es perinatal, aunque hay formas tardías.",
+   "C": "Puede agrandar riñones, pero no suele dar este cuadro perinatal con oligohidramnios grave.",
+   "D": "Se acompaña de polidactilia y otros rasgos.",
+   "E": "Es dominante y suele acompañarse de otras malformaciones."
+  },
+  "clave": "B"
  },
  "ARP-3": {
   "motivo": "La perla repetía la explicación. D («riesgo nulo… siempre de novo») era absurdo; se reescribe plausible. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
@@ -5468,16 +5539,27 @@
   }
  },
  "HEM-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Regla: hematuria aislada con TFG normal se vigila; proteinuria, HTA o caída de TFG cambian la conducta.",
   "referencias": [
    "Savige J et al. Clin J Am Soc Nephrol 2022;17:143-154 (Alport)",
    "KDIGO 2021 Glomerular Diseases. Kidney Int 2021;100(4S):S1"
   ],
   "opciones": {
-   "A": "Alta definitiva sin seguimiento, porque la hematuria aislada sin proteinuria no progresa a ERC",
-   "E": "Biopsia renal urgente con inmunosupresión empírica, por la presencia de acantocitos y el antecedente familiar"
-  }
+   "A": "Biopsia renal inmediata para clasificar la lesión",
+   "B": "Alta y revisión solo si aparece hematuria visible",
+   "C": "Seguimiento periódico y ofrecer genética de colágeno IV",
+   "D": "Cistoscopia y urotomografía antes de cualquier plan",
+   "E": "Bloqueo del sistema renina desde hoy, sin diagnóstico"
+  },
+  "explicaciones": {
+   "A": "Sin proteinuria ni caída de TFGe no cambiaría la conducta.",
+   "B": "Puede progresar y requiere vigilancia.",
+   "C": "Con hematuria glomerular aislada, proteinuria baja, TFGe normal y antecedente familiar, no se requiere biopsia de entrada. Se hace seguimiento anual de TA, creatinina y proteinuria, y el estudio genético de la familia COL4 (COL4A3, COL4A4, COL4A5) permite identificar nefropatía de membrana basal delgada o síndrome de Alport de herencia dominante o ligada al X, con implicaciones pronósticas y de consejo. La biopsia se reserva si aparece proteinuria significativa, deterioro de TFGe o hipertensión.",
+   "D": "Los dismórficos orientan a origen glomerular.",
+   "E": "No hay albuminuria ni diagnóstico que lo justifique."
+  },
+  "clave": "C"
  },
  "LNB-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -6240,11 +6322,23 @@
   }
  },
  "MDP-1": {
-  "motivo": "La perla repetía la explicación. Mnemotecnia revisada: «DPCA, manual de día» omitía la permanencia nocturna. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Mnemotecnia revisada: «DPCA, manual de día» omitía la permanencia nocturna. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "DPCA: recambios manuales de día y una permanencia nocturna larga. DPA: la cicladora recambia de noche; «día húmedo» = líquido de día.",
   "opciones": {
-   "B": "Diálisis peritoneal intermitente nocturna con día seco (NIPD), con el abdomen vacío durante el día y diálisis en las horas de la noche"
-  }
+   "A": "DPA nocturna intermitente o NIPD",
+   "B": "DPA continua optimizada u OCPD",
+   "C": "DPA en marea o tidal nocturna",
+   "D": "DPCA con recambio nocturno automático",
+   "E": "DPA continua cíclica o CCPD"
+  },
+  "explicaciones": {
+   "A": "La NIPD deja el abdomen seco durante el día.",
+   "B": "La optimizada añade un recambio diurno a la permanencia.",
+   "C": "Tidal se define por el drenaje parcial nocturno.",
+   "D": "La DPCA se basa en recambios manuales diurnos.",
+   "E": "La DPA con permanencia diurna (CCPD) combina ciclos nocturnos con la cicladora (varios ciclos de 1 a 2 horas) y una permanencia larga durante el día (día húmedo), de modo que la diálisis es continua; la permanencia diurna aumenta la depuración, sobre todo en transportadores bajos, y puede hacerse con icodextrina para sostener la ultrafiltración. Se distingue de la DPCA (recambios manuales en el día con una permanencia larga nocturna, que es continua y ambulatoria, no intermitente) y de la NIPD con día seco (ciclos nocturnos y abdomen vacío de día, de menor dosis, adecuada con función renal residual)."
+  },
+  "clave": "E"
  },
  "MDP-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -6703,15 +6797,27 @@
   }
  },
  "PSI-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: la depresión afecta a ~20–30 % de los pacientes en diálisis; tamízala con PHQ-9.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (nefrología paliativa y manejo conservador)",
    "Renal Physicians Association. Shared Decision-Making in the Appropriate Initiation of and Withdrawal from Dialysis, 2nd ed. 2010"
   ],
   "opciones": {
-   "E": "Reducir la información que se brinda al paciente para evitar ansiedad, y comunicar lo necesario a la madre"
-  }
+   "A": "Tamizar cognición y carga del cuidador, y replantear juntos",
+   "B": "Tamizar cognición y, si es anormal, delegar todo en la madre",
+   "C": "Medir la carga del cuidador y conservar el plan sin cambios",
+   "D": "Atribuir los olvidos a uremia, subir dosis y revalorar en un año",
+   "E": "Suspender diálisis y pasar a paliativos por los olvidos"
+  },
+  "explicaciones": {
+   "A": "El deterioro cognitivo y la fragilidad son frecuentes en ERC avanzada y diálisis y se asocian a peor pronóstico, mayor hospitalización y menor autocuidado. Se tamizan (MoCA, SPPB o velocidad de marcha, escala de fragilidad clínica) y orientan la modalidad (HD asistida, DP asistida, manejo conservador). La carga del cuidador influye directamente en la viabilidad de terapias domiciliarias y debe evaluarse y apoyarse. La decisión compartida (información clara, valores y preferencias, planeación anticipada) es estándar de atención centrada en el paciente.",
+   "B": "El deterioro no anula automáticamente la capacidad.",
+   "C": "No atiende el cambio clínico.",
+   "D": "No se evalúa el deterioro y el plazo es excesivo.",
+   "E": "Es una decisión compartida, no automática."
+  },
+  "clave": "A"
  },
  "PAL-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -7986,11 +8092,24 @@
   "perla": "Dato: el hiperparatiroidismo primario explica una fracción pequeña pero tratable de los litos cálcicos."
  },
  "LPH-2": {
-  "motivo": "La perla repetía la explicación. En el HPT primario el fosfato de calcio está sobrerrepresentado, no predomina; el oxalato sigue siendo común.",
+  "motivo": "La perla repetía la explicación. En el HPT primario el fosfato de calcio está sobrerrepresentado, no predomina; el oxalato sigue siendo común. · Endurecida 26 dic 2026",
   "perla": "Dato: la brushita es un fosfato de calcio duro que resiste la litotricia.",
   "explicaciones": {
-   "C": "En el hiperparatiroidismo primario los cálculos de fosfato de calcio (apatita o brushita) son más frecuentes que en la población general, aunque el oxalato de calcio sigue siendo común; el fosfato de calcio se forma en orina alcalina (pH mayor de 6.0 a 6.5) con hipercalciuria. Los cálculos de ácido úrico se forman en orina persistentemente ácida (pH menor de 5.5), los de cistina en cistinuria, los de estruvita con infecciones por bacterias que desdoblan la urea (Proteus) en orina alcalina con pH mayor de 7.2 y los de xantina en el déficit de xantina oxidasa."
-  }
+   "A": "El fosfato de calcio precipita en orina alcalina.",
+   "B": "Requiere infección por bacterias ureasa positivas.",
+   "C": "No es característico del hiperparatiroidismo.",
+   "D": "En el hiperparatiroidismo primario los cálculos de fosfato de calcio (apatita o brushita) son más frecuentes que en la población general, aunque el oxalato de calcio sigue siendo común; el fosfato de calcio se forma en orina alcalina (pH mayor de 6.0 a 6.5) con hipercalciuria. Los cálculos de ácido úrico se forman en orina persistentemente ácida (pH menor de 5.5), los de cistina en cistinuria, los de estruvita con infecciones por bacterias que desdoblan la urea (Proteus) en orina alcalina con pH mayor de 7.2 y los de xantina en el déficit de xantina oxidasa.",
+   "E": "Es un defecto hereditario de transporte."
+  },
+  "opciones": {
+   "A": "Fosfato de calcio, favorecido por pH menor de 5.5",
+   "B": "Estruvita, favorecida por pH mayor de 7.2",
+   "C": "Ácido úrico, favorecido por pH menor de 5.5",
+   "D": "Fosfato de calcio, favorecido por pH mayor de 6.2",
+   "E": "Cistina, favorecida por pH menor de 6.0"
+  },
+  "enunciado": "¿Qué componente litiásico aumenta de forma característica y qué pH lo favorece?",
+  "clave": "D"
  },
  "LST-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -8000,8 +8119,23 @@
   }
  },
  "LUR-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Cifra: los litos de ácido úrico tienen densidad de 200–450 UH en la TC; los de calcio, >1000."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Cifra: los litos de ácido úrico tienen densidad de 200–450 UH en la TC; los de calcio, >1000.",
+  "opciones": {
+   "A": "Ácido úrico por hiperuricosuria como factor dominante",
+   "B": "Oxalato de calcio nucleado por la hiperuricosuria",
+   "C": "Xantina por actividad baja de la xantina oxidasa",
+   "D": "Cistina por pérdida tubular de aminoácidos dibásicos",
+   "E": "Ácido úrico por orina ácida como factor dominante"
+  },
+  "explicaciones": {
+   "A": "La hiperuricosuria contribuye, pero el pH ácido es el determinante.",
+   "B": "Con 420 UH y pH 5.2 el cálculo es úrico.",
+   "C": "No hay inhibidores ni déficit enzimático referido.",
+   "D": "No hay cristales hexagonales ni inicio juvenil.",
+   "E": "Los cálculos de ácido úrico son radiolúcidos en la radiografía simple (aunque visibles en la tomografía, con densidad de 200 a 450 UH) y se forman cuando la orina es persistentemente ácida (pH menor de 5.5): el ácido úrico no ionizado es poco soluble. El factor más importante es el pH urinario bajo, causado por la resistencia a la insulina (disminución de la excreción de amonio) en la diabetes tipo 2, la obesidad y el síndrome metabólico; la hiperuricosuria (más de 800 mg/día en varones) y el volumen urinario bajo contribuyen. La gota y la diarrea crónica son otras asociaciones."
+  },
+  "clave": "E"
  },
  "LUR-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -8416,8 +8550,23 @@
   }
  },
  "QSI-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: hasta la mitad de los mayores de 50 años tiene al menos un quiste renal simple."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Dato: hasta la mitad de los mayores de 50 años tiene al menos un quiste renal simple.",
+  "opciones": {
+   "A": "Quiste Bosniak I, sin necesidad de seguimiento",
+   "B": "Quiste Bosniak I, con ecografía de control anual",
+   "C": "Quiste Bosniak IIF, con control de imagen a 6 meses",
+   "D": "Lesión Bosniak III, con resección o vigilancia activa",
+   "E": "Quiste infectado, con punción y antibiótico dirigido"
+  },
+  "explicaciones": {
+   "A": "El quiste renal simple es la lesión renal más frecuente: su prevalencia es de cerca de 10% a los 40 años y supera 25 a 30% después de los 60 a 70 años, con ligero predominio en varones. Se origina por dilatación de un divertículo tubular y se llena de ultrafiltrado. Los criterios ecográficos son contenido anecoico, pared fina y lisa, refuerzo acústico posterior y forma redondeada, sin septos, calcificaciones ni nódulos; cumple con la categoría Bosniak I (riesgo de cáncer menor de 1%). Es asintomático, no altera la función renal y no necesita seguimiento. Se trata únicamente si produce dolor, hematuria, hipertensión por compresión, obstrucción o infección.",
+   "B": "El quiste simple asintomático no requiere control.",
+   "C": "IIF exige septos o calcificaciones adicionales.",
+   "D": "III exige paredes o septos gruesos con realce.",
+   "E": "No hay fiebre ni ecos internos."
+  },
+  "clave": "A"
  },
  "QSI-3": {
   "motivo": "La perla repetía la explicación.",
@@ -9043,11 +9192,21 @@
   }
  },
  "BAE-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: la nitrofurantoína se evita a término por riesgo de hemólisis neonatal.",
   "opciones": {
-   "E": "Trimetoprima-sulfametoxazol, porque el folato no se afecta y el fármaco se considera seguro a lo largo del primer trimestre del embarazo",
-   "B": "Cefalexina (primera generación, riesgo cruzado bajo en alergia leve tardía); se evitan nitrofurantoína, TMP-SMX y quinolonas"
+   "A": "Nitrofurantoína cada 12 horas por 5 días",
+   "B": "Cefalexina cada 8 a 12 horas por 7 días",
+   "C": "Trimetoprim con sulfametoxazol por 7 días",
+   "D": "Ciprofloxacino cada 12 horas por 3 días",
+   "E": "Amoxicilina con clavulanato por 7 días"
+  },
+  "explicaciones": {
+   "A": "Con déficit de G6PD produce hemólisis.",
+   "B": "La cefalexina es una opción segura en todo el embarazo y eficaz contra E. coli sensible, y el riesgo de reacción cruzada con la penicilina en una alergia leve no inmediata es bajo. Se evitan: la nitrofurantoína (por el riesgo de hemólisis en la deficiencia de G6PD de la madre, en el feto o en el recién nacido, y porque se prefiere evitarla en el primer trimestre cuando hay alternativas, y cerca del término), el trimetoprima-sulfametoxazol (antagonista del folato, asociado con defectos del tubo neural, y con riesgo de ictericia nuclear cerca del término), las fluoroquinolonas (riesgo en el cartílago en desarrollo) y las tetraciclinas (alteraciones óseas y dentales). Otras opciones aceptables son la amoxicilina o la fosfomicina en dosis única, según el antibiograma.",
+   "C": "Antagonista del folato en primer trimestre y hemolítico en déficit de G6PD.",
+   "D": "Las quinolonas se evitan en el embarazo.",
+   "E": "Es una penicilina y hay alergia."
   }
  },
  "BAE-3": {
@@ -9281,21 +9440,26 @@
  },
  "AKI-4": {
   "perla": "Post-LRA: reevalúa a los 3 meses TFGe, albuminuria y TA; la LRA eleva unas tres veces el riesgo de ERC terminal.",
-  "motivo": "Perla revisada (nov 2026): 'LRA con TRR ↑ riesgo de ERC terminal ~8×' confunde cifras: en el metaanálisis de Coca, el HR de 8.8 corresponde a ERC y el de ERC terminal es ~3.1. No hay una  Fuente: Coca SG et al. Kidney Int 2012;81:442 (HR ERC 8.8; ERC terminal 3.1); borrador KDIGO 2026 AKI/AKD Corrige cifra: tras LRA el riesgo de ERC sube ~9 veces y el de ERC terminal ~3 veces (antes decía ERC terminal ~8). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "Perla revisada (nov 2026): 'LRA con TRR ↑ riesgo de ERC terminal ~8×' confunde cifras: en el metaanálisis de Coca, el HR de 8.8 corresponde a ERC y el de ERC terminal es ~3.1. No hay una  Fuente: Coca SG et al. Kidney Int 2012;81:442 (HR ERC 8.8; ERC terminal 3.1); borrador KDIGO 2026 AKI/AKD Corrige cifra: tras LRA el riesgo de ERC sube ~9 veces y el de ERC terminal ~3 veces (antes decía ERC terminal ~8). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "referencias": [
    "KDIGO 2012 AKI Guideline. Kidney Int Suppl 2012;2:1",
    "KDIGO 2026 AKI/AKD (borrador de revisión pública)"
   ],
   "explicaciones": {
-   "A": "La LRA que requiere TRR conlleva alto riesgo de ERC incidente o progresión (el riesgo de ERC aumenta ~9 veces y el de ERC terminal ~3 veces, y también el de ECV y mortalidad). KDIGO recomienda evaluar a los 3 meses la recuperación o el desarrollo de ERC, y los consensos ADQI describen la fase de enfermedad renal aguda (AKD) de 7–90 días. El seguimiento incluye TFGe, albuminuria, TA, evitar nefrotóxicos (AINE, contraste, aminoglucósidos), ajuste de dosis, control de factores de riesgo y revaloración del tratamiento nefroprotector (IECA/ARA-II, iSGLT2) cuando la función esté estable. El seguimiento nefrológico es más frecuente cuanto mayor sea la gravedad de la LRA y menor la recuperación.",
-   "E": "La enfermedad renal aguda abarca de 7 a 90 días; se reevalúa a los 3 meses para detectar ERC, no hasta el año."
+   "A": "Plazo tardío con alto riesgo.",
+   "B": "La LRA que requiere TRR conlleva alto riesgo de ERC incidente o progresión (el riesgo de ERC aumenta ~9 veces y el de ERC terminal ~3 veces, y también el de ECV y mortalidad). KDIGO recomienda evaluar a los 3 meses la recuperación o el desarrollo de ERC, y los consensos ADQI describen la fase de enfermedad renal aguda (AKD) de 7–90 días. El seguimiento incluye TFGe, albuminuria, TA, evitar nefrotóxicos (AINE, contraste, aminoglucósidos), ajuste de dosis, control de factores de riesgo y revaloración del tratamiento nefroprotector (IECA/ARA-II, iSGLT2) cuando la función esté estable. El seguimiento nefrológico es más frecuente cuanto mayor sea la gravedad de la LRA y menor la recuperación.",
+   "C": "La ERC exige más de 3 meses.",
+   "D": "No están contraindicados de forma permanente.",
+   "E": "La progresión suele ser silente."
   },
   "opciones": {
-   "A": "Enfermedad renal aguda (7-90 días): reevaluar TFGe, albuminuria y TA a 3 meses y evitar nefrotóxicos",
-   "B": "Seguimiento cuando la creatinina suba de nuevo, porque la recuperación parcial no tiene implicaciones a largo plazo para el paciente",
-   "D": "Evitar en adelante los IECA/ARA-II, por el riesgo de nueva lesión renal aguda y de hiperpotasemia",
-   "E": "Tomar 1.8 mg/dL como su nueva basal y revalorar al año, porque la enfermedad renal aguda se define después de 90 días"
-  }
+   "A": "Medir creatinina a los 12 meses y antes si hay síntomas",
+   "B": "Vigilar pronto y reevaluar TFGe y albuminuria a 3 meses",
+   "C": "Registrar hoy ERC G3a y seguir como enfermedad crónica",
+   "D": "Contraindicar IECA y ARA-II y reevaluar a los 3 meses",
+   "E": "Reevaluar a los 3 meses solo si reaparece la oliguria"
+  },
+  "clave": "B"
  },
  "ANCA-3": {
   "perla": "ANCA con HAD e hipoxemia o diálisis: considerar recambio 60 mL/kg, 7 sesiones en 14 días (PEXIVAS).",
@@ -9820,7 +9984,24 @@
  "GBM-1": {
   "referencias": [
    "KDIGO 2024 ANCA Vasculitis Guideline (solapamiento anti-GBM). Kidney Int 2024;105(3S):S71-S116"
-  ]
+  ],
+  "opciones": {
+   "A": "Anti-MBG con ANCA; IgG lineal contra la cadena α5",
+   "B": "Vasculitis ANCA; anti-MBG falso e IF pauciinmune",
+   "C": "Nefritis lúpica; IF granular con las tres inmunoglobulinas",
+   "D": "Anti-MBG con ANCA; IgG lineal contra la cadena α3",
+   "E": "Vasculitis por IgA; IF con IgA mesangial dominante"
+  },
+  "explicaciones": {
+   "A": "El antígeno principal es el dominio NC1 de la cadena α3.",
+   "B": "Con 120 U de anti-MBG no es un falso positivo inespecífico.",
+   "C": "No hay datos de lupus.",
+   "D": "El síndrome pulmón-riñón con anti-GBM positivo establece la enfermedad anti-membrana basal glomerular: autoanticuerpos IgG contra el dominio NC1 de la cadena α3 del colágeno IV (antígeno de Goodpasture), con depósito lineal de IgG (a veces C3) en la membrana basal glomerular y alveolar, y glomerulonefritis con semilunas. El tabaquismo y la exposición a hidrocarburos favorecen la hemorragia pulmonar. Cerca de 30% tiene anticuerpos ANCA simultáneos (sobre todo anti-MPO), lo que condiciona un curso con recaídas del componente ANCA.",
+   "E": "No hay púrpura y los anticuerpos orientan a otra entidad."
+  },
+  "enunciado": "¿Cuál es el diagnóstico y el hallazgo que se espera en la biopsia?",
+  "clave": "D",
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "MN-4": {
   "referencias": [
@@ -10033,7 +10214,23 @@
  "REC-1": {
   "referencias": [
    "Goodship THJ et al. Kidney Int 2017;91:539 (KDIGO Controversies: aHUS y C3G)"
-  ]
+  ],
+  "opciones": {
+   "A": "Microangiopatía atribuible solo al tacrolimus",
+   "B": "Rechazo humoral agudo con C4d negativo en el injerto",
+   "C": "Púrpura trombocitopénica trombótica de novo",
+   "D": "Microangiopatía por infección por citomegalovirus",
+   "E": "Recurrencia del síndrome urémico hemolítico atípico"
+  },
+  "explicaciones": {
+   "A": "El nivel es moderado y la variante de CFH predice recurrencia.",
+   "B": "Los DSA son negativos.",
+   "C": "ADAMTS13 de 62 % la descarta.",
+   "D": "No hay datos de replicación viral.",
+   "E": "La tríada de anemia hemolítica microangiopática (esquistocitos, LDH alta, haptoglobina baja, Coombs negativo), trombocitopenia y daño renal agudo en una paciente con SHUa y variante en CFH tras el trasplante, con ADAMTS13 >10%, apunta a recurrencia. Con variantes patogénicas de CFH el riesgo de recurrencia postrasplante es de 70–90% si no hay profilaxis anticomplemento, y ocurre con mayor frecuencia en los primeros meses. Los desencadenantes incluyen isquemia-reperfusión, infección, CNI y rechazo. La biopsia mostraría trombos de fibrina glomerulares y arteriolares; el estudio incluye ADAMTS13, STEC, C3/C4, DSA y descartar CNI."
+  },
+  "clave": "E",
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "ERC-3": {
   "referencias": [
@@ -10134,9 +10331,21 @@
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del metabolismo del agua)"
   ],
   "opciones": {
-   "C": "Re-reducir el Na: desmopresina IV cada 6–8 h con dextrosa al 5% y Na cada 1–2 h hasta el límite"
+   "A": "Solo desmopresina, para sostener el sodio alcanzado",
+   "B": "Solo dextrosa al 5 %, sin desmopresina asociada",
+   "C": "Restricción de agua y furosemida para frenar el alza",
+   "D": "Solución isotónica y nuevo sodio en 12 horas",
+   "E": "Desmopresina y dextrosa al 5 % para rebajar el sodio"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga."
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
+  "explicaciones": {
+   "A": "Ya se excedió el límite: conviene volver a descender.",
+   "B": "Persiste la acuaresis que neutraliza el agua administrada.",
+   "C": "Elimina más agua y acelera la corrección.",
+   "D": "No frena la acuaresis.",
+   "E": "La aquaresis brusca (orina diluida y diuresis alta) tras retirar el estímulo de ADH o corregir la hipovolemia puede elevar el sodio muy rápidamente. Una corrección >8–10 mEq/L en 24 horas aumenta el riesgo de síndrome de desmielinización osmótica (disartria, disfagia, cuadriparesia espástica, síndrome de enclaustramiento, con aparición 2–6 días después). Cuando el aumento excede la meta, se recomienda de inmediato reinducir la hiponatremia: desmopresina (2–4 µg IV/SC cada 6–8 horas, que bloquea la diuresis) con agua libre (dextrosa al 5% 3 mL/kg/h IV, o 6 mL/kg en 2 horas), con determinaciones de Na cada 1–2 horas hasta alcanzar el sodio meta (<8–10 mEq/L sobre la base). Puede darse la desmopresina de manera proactiva en pacientes de alto riesgo."
+  },
+  "clave": "E"
  },
  "HNH-1": {
   "referencias": [
@@ -10222,7 +10431,23 @@
   "referencias": [
    "Comprehensive Clinical Nephrology (cap. Trastornos del calcio)",
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del calcio)"
-  ]
+  ],
+  "opciones": {
+   "A": "Hemodiálisis con líquido de calcio habitual de 3.0 mEq/L",
+   "B": "Segunda dosis de antirresortivo y esperar otras 48 horas",
+   "C": "Furosemida en dosis altas junto con más solución salina",
+   "D": "Hemodiálisis con líquido de calcio bajo y vigilancia",
+   "E": "Cinacalcet con glucocorticoide y diferir la diálisis"
+  },
+  "explicaciones": {
+   "A": "Depura poco calcio en esta situación.",
+   "B": "No hay tiempo y ya recibió denosumab.",
+   "C": "Con edema pulmonar y oliguria es peligroso.",
+   "D": "En hipercalcemia grave con oliguria, sobrecarga de volumen y deterioro neurológico, la hemodiálisis con dialisato de bajo contenido de calcio extrae el calcio con rapidez y corrige el volumen, sin esperar el efecto de los antirresortivos (que tardan 2–4 días). Se vigila el fósforo y el calcio cada 2–4 horas por riesgo de hipocalcemia rebote al combinarse con denosumab. El tratamiento definitivo es el de la neoplasia subyacente, y se evalúa el pronóstico: la hipercalcemia maligna refractaria suele indicar enfermedad avanzada.",
+   "E": "Su efecto es lento o no aplica a esta causa."
+  },
+  "clave": "D",
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "EKD-2": {
   "referencias": [
@@ -11040,7 +11265,22 @@
  "VAN-4": {
   "referencias": [
    "Comprehensive Clinical Nephrology (nefrotoxicidad)"
-  ]
+  ],
+  "opciones": {
+   "A": "Seguir gentamicina en dosis diaria ajustada",
+   "B": "Pasar a piperacilina tazobactam con vancomicina",
+   "C": "Pasar a amikacina ajustada con niveles",
+   "D": "Pasar a ceftriaxona y suspender gentamicina",
+   "E": "Pasar a colistina ajustada a la TFGe"
+  },
+  "explicaciones": {
+   "A": "Sigue siendo nefrotóxico habiendo alternativa.",
+   "B": "La combinación aumenta la lesión renal.",
+   "C": "Otro aminoglucósido mantiene el riesgo.",
+   "D": "Si hay alternativa eficaz y segura según el antibiograma, lo más razonable es cambiar a un betalactámico que no requiere ajuste importante (ceftriaxona se elimina por vía biliar y renal), suspender el aminoglucósido, mantener euvolemia y vigilar la recuperación de la necrosis tubular. Se evitan combinaciones nefrotóxicas como la vancomicina con aminoglucósidos o piperacilina-tazobactam, así como los diuréticos de asa en dosis altas sin indicación.",
+   "E": "Muy nefrotóxica y sin necesidad."
+  },
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "AHD-2": {
   "referencias": [
@@ -11172,7 +11412,24 @@
   "referencias": [
    "Gornik HL et al. Circulation 2024;149:e1313 (ACC/AHA EAP)",
    "Comprehensive Clinical Nephrology (hipertensión renovascular)"
-  ]
+  ],
+  "opciones": {
+   "A": "Dúplex con velocidad sobre 100 cm/s y cociente sobre 1.5",
+   "B": "Dúplex con índice de resistencia sobre 0.80 como criterio",
+   "C": "Gammagrafía con captopril y caída de la captación renal",
+   "D": "Angiografía convencional con medición del gradiente",
+   "E": "Dúplex con velocidad sobre 200 cm/s y cociente sobre 3.5"
+  },
+  "explicaciones": {
+   "A": "Esos cortes incluyen arterias normales.",
+   "B": "El índice predice respuesta, no diagnostica estenosis.",
+   "C": "Menor rendimiento y usa radiación.",
+   "D": "Es invasiva, con contraste y radiación.",
+   "E": "El dúplex Doppler es un estudio inicial seguro, sin nefrotoxicidad ni radiación, que detecta estenosis hemodinámicamente significativa (60% o más) con velocidad pico sistólica mayor de 180 a 200 cm/s y relación renal-aórtica mayor de 3.5. Es operador-dependiente y puede mostrar el patrón de onda 'tardus-parvus' intrarrenal. Los estudios de confirmación y de planeación son la angiotomografía y la angiorresonancia, y la angiografía convencional (referencia) se reserva para cuando se va a intervenir."
+  },
+  "enunciado": "¿Qué estudio y criterio sirven de tamizaje sin contraste ni radiación?",
+  "clave": "E",
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "BXR-1": {
   "referencias": [
@@ -11360,9 +11617,22 @@
    "Comprehensive Clinical Nephrology (litiasis renal)"
   ],
   "opciones": {
-   "A": "Nefritis intersticial alérgica por fármacos; prednisona a dosis de 1 mg/kg por 4 a 6 semanas"
+   "A": "Poca grasa y oxalato, calcio con comidas y citrato",
+   "B": "Poca grasa y oxalato, calcio en ayunas y citrato",
+   "C": "Poco oxalato, calcio restringido y bicarbonato",
+   "D": "Mucha grasa, calcio con comidas y citrato",
+   "E": "Piridoxina en dosis altas y lumasirán mensual"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
+  "explicaciones": {
+   "A": "Los depósitos tubulares de oxalato de calcio con atrofia y fibrosis intersticial son diagnósticos de nefropatía por oxalato, complicación de la hiperoxaluria entérica que puede producir ERC aun sin episodios de cólico. El tratamiento reduce la absorción y la excreción de oxalato: dieta baja en grasa y oxalato, suplemento de calcio (preferentemente citrato de calcio) con las comidas para unir oxalato en la luz intestinal, citrato de potasio para corregir la hipocitraturia y alcalinizar, hidratación para una diuresis mayor de 2.5 L, y valorar secuestrantes de sales biliares. Si hay progresión se evalúa la reversión del bypass.",
+   "B": "El calcio debe coincidir con los alimentos.",
+   "C": "Restringir calcio eleva la absorción de oxalato.",
+   "D": "La grasa empeora la hiperoxaluria entérica.",
+   "E": "Son tratamientos de la hiperoxaluria primaria."
+  },
+  "enunciado": "¿Cuál es el mejor tratamiento de esta lesión?",
+  "clave": "A"
  },
  "OXA-4": {
   "referencias": [
@@ -11370,9 +11640,21 @@
    "Comprehensive Clinical Nephrology, 7.ª ed. (litiasis renal)"
   ],
   "opciones": {
-   "E": "Restringir el calcio de la dieta y aumentar el consumo de espinaca por su aporte de hierro"
+   "A": "Calcio en ayunas, con poca grasa y poco oxalato",
+   "B": "Calcio con comidas, con mucha grasa y poco oxalato",
+   "C": "Poco calcio en la dieta, con poco oxalato y citrato",
+   "D": "Calcio con comidas, con poca grasa y poco oxalato",
+   "E": "Vitamina C diaria, con poca grasa y poco calcio"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
+  "explicaciones": {
+   "A": "En ayunas no captura el oxalato de la comida.",
+   "B": "La grasa no absorbida secuestra calcio y aumenta el oxalato libre.",
+   "C": "Restringir calcio aumenta la absorción de oxalato.",
+   "D": "El calcio ingerido con las comidas se une al oxalato de la dieta en la luz intestinal y reduce su absorción; por eso la restricción de calcio es un error. Se evita la vitamina C en altas dosis (más de 1 g/día), que aumenta la oxaluria al metabolizarse en oxalato, y se limitan las fuentes ricas en oxalato (espinaca, ruibarbo, remolacha, almendras, nueces, chocolate, té en exceso). La hidratación sigue siendo clave para mantener diuresis mayor de 2.5 L, con reposición de la pérdida por diarrea. En ERC se valora el riesgo de hipercalcemia con suplementos.",
+   "E": "La vitamina C se metaboliza a oxalato."
+  },
+  "clave": "D"
  },
  "PHX-2": {
   "referencias": [
@@ -11643,9 +11925,21 @@
    "Comprehensive Clinical Nephrology (diálisis peritoneal: falla de ultrafiltración)"
   ],
   "opciones": {
-   "A": "Falla de UF (neta <400 mL tras 4 h con dextrosa 4.25%) por transporte alto: la superficie efectiva mayor disipa pronto el gradiente osmótico de glucosa"
+   "A": "Menor superficie efectiva por adherencias con transporte bajo",
+   "B": "Transporte rápido que disipa pronto el gradiente de glucosa",
+   "C": "Disfunción de acuaporina 1 con transporte de solutos normal",
+   "D": "Reabsorción linfática alta con transporte de solutos normal",
+   "E": "Fuga del dializado a la pared con membrana de función normal"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga."
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
+  "explicaciones": {
+   "A": "Cursaría con D/P de creatinina bajo.",
+   "B": "Se define falla de ultrafiltración como una ultrafiltración neta menor de 400 mL tras una permanencia de 4 horas con dextrosa de 3.86% a 4.25% (2 L). Un D/P de 0.88 (transporte alto) indica que la creatinina y la glucosa se equilibran con rapidez: se pierde el gradiente osmótico y la ultrafiltración cae, mecanismo del tipo I (mayor superficie peritoneal efectiva y vascularización), que es el más frecuente y se desarrolla con el tiempo en diálisis o tras peritonitis. En la clasificación habitual, el tipo II es la reducción de superficie (adherencias, esclerosis) con transporte bajo, el tipo III la reabsorción linfática excesiva y el tipo IV la disfunción de acuaporinas con menor conductancia osmótica (la numeración de III y IV varía entre fuentes, por lo que importa el mecanismo). El tratamiento del tipo I es acortar las permanencias (DPA con ciclos cortos) y usar icodextrina en la larga.",
+   "C": "El D/P de 0.88 indica transporte rápido, no aislado de agua libre.",
+   "D": "Se sospecha con D/P y tamizado de sodio conservados.",
+   "E": "La prueba muestra transporte alto; no hay datos de fuga."
+  },
+  "clave": "B"
  },
  "OBU-3": {
   "referencias": [
@@ -11977,14 +12271,18 @@
  },
  "TLS-2": {
   "opciones": {
-   "C": "Infusión continua de calcio IV hasta normalizar el calcio de 6.6 mg/dL, como medida principal del síndrome de lisis",
-   "D": "SLT clínico: calcio IV por las T picudas, insulina-glucosa y salbutamol, sin reponer la hipocalcemia, y valorar TRR precoz",
-   "E": "SLT de laboratorio, sin criterio clínico: hiperhidratación y rasburicasa, y repetir los electrolitos séricos en 6 horas sin otra medida"
+   "A": "Lisis clínica: tratar potasio y reponer calcio hasta normalizar",
+   "B": "Lisis clínica: tratar potasio, alcalinizar la orina y esperar",
+   "C": "Lisis de laboratorio: hidratar, repetir rasburicasa y esperar",
+   "D": "Lisis clínica: calcio por el ECG, bajar potasio y valorar TRR",
+   "E": "Lisis de laboratorio: bajar potasio, dar alopurinol y esperar"
   },
   "explicaciones": {
-   "C": "Normalizar el calcio en hipocalcemia asintomática precipita fosfato de calcio; el calcio IV aquí solo se da para proteger el miocardio.",
+   "A": "Reponer calcio con fósforo alto favorece precipitación.",
+   "B": "La alcalinización precipita fosfato cálcico.",
+   "C": "Hay criterios clínicos: lesión renal aguda y ECG.",
    "D": "Cumple SLT de laboratorio (K ≥6, P ≥4.5, Ca ≤7) y creatinina ≥1.5 × LSN: SLT clínico (Cairo-Bishop). Las T picudas son cambio ECG de hiperpotasemia: gluconato de calcio IV para estabilizar la membrana (UKKA), más insulina con glucosa y salbutamol. La hipocalcemia asintomática no se repone hasta normalizar, porque precipita fosfato de calcio; se limita el fósforo (ligadores sin calcio) y se sigue hidratando, con ECG y laboratorios cada 4–6 h. Con oliguria (0.4 mL/kg/h) y K y P altos, se avisa a nefrología y se valora TRR precoz.",
-   "E": "La creatinina ≥1.5 veces el LSN, la oliguria y las T picudas definen SLT clínico: hay que tratar ya la hiperpotasemia y valorar TRR, no solo hidratar y repetir."
+   "E": "Es clínica y el urato ya está bajo."
   },
   "perla": "Lisis tumoral: no reponer la hipocalcemia asintomática. Calcio IV si el ECG muestra hiperpotasemia, o si hay tetania o arritmia.",
   "referencias": [
@@ -11992,7 +12290,7 @@
    "Comprehensive Clinical Nephrology (cap. Onconefrología)",
    "UK Kidney Association. Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults, 2023"
   ],
-  "motivo": "T picudas son cambio ECG de hiperpotasemia: calcio IV indicado (UKKA); se añade valorar TRR precoz por oliguria con K y P altos. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo."
+  "motivo": "T picudas son cambio ECG de hiperpotasemia: calcio IV indicado (UKKA); se añade valorar TRR precoz por oliguria con K y P altos. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026"
  },
  "DMG-3": {
   "opciones": {
@@ -12094,13 +12392,21 @@
  },
  "ANT-1": {
   "opciones": {
-   "A": "Decisión compartida: warfarina o apixabán son razonables con evidencia limitada; cierre de orejuela si se contraindican",
-   "B": "No anticoagular, porque en RENAL-AF el apixabán causó más ictus que la warfarina en hemodiálisis"
+   "A": "Rivaroxabán 20 mg diarios, sin ajuste en diálisis",
+   "B": "Dabigatrán 75 mg cada 12 horas, dializable",
+   "C": "Apixabán o warfarina en decisión compartida",
+   "D": "Aspirina diaria como sustituto igual de eficaz",
+   "E": "Ningún anticoagulante, por los datos de RENAL-AF"
   },
   "explicaciones": {
-   "B": "RENAL-AF fue pequeño y sin poder; ictus y sangrado fueron similares. La diálisis no contraindica anticoagular."
+   "A": "Acumula y no se recomienda esa dosis.",
+   "B": "Está contraindicado en diálisis.",
+   "C": "En los pacientes en diálisis con fibrilación auricular el riesgo trombótico y el hemorrágico están aumentados, y la evidencia es limitada: los ensayos aleatorizados RENAL-AF (apixabán frente a warfarina) y AXADIA (apixabán 2.5 mg c/12 h frente a fenprocumón) fueron pequeños y sin diferencias claras. Las guías ACC/AHA 2023 consideran razonable usar warfarina (INR 2 a 3) o apixabán a dosis basada en la evidencia en ERC terminal o diálisis (clase 2b), con decisión compartida, y plantean el cierre de la orejuela izquierda en pacientes con contraindicación. El dabigatrán (80% de eliminación renal) y el rivaroxabán (aproximadamente 35%) se evitan por acumulación. Se evalúa el riesgo de sangrado y el acceso vascular.",
+   "D": "No es equivalente y sangra.",
+   "E": "RENAL-AF no tuvo potencia para concluir eso."
   },
-  "motivo": "B («no anticoagular nunca») era absurdo; correcta era la más larga."
+  "motivo": "B («no anticoagular nunca») era absurdo; correcta era la más larga. · Endurecida 26 dic 2026",
+  "clave": "C"
  },
  "COL-4": {
   "opciones": {
@@ -13749,7 +14055,22 @@
  "GHJ-8": {
   "caso": "Hombre de 24 años con proteinuria de 1.8 g/día, hematuria y TFGe de 62 mL/min/1.73 m². Tiene sordera neurosensorial, plaquetas de 40,000/µL gigantes en el frotis e inclusiones de Döhle en neutrófilos.",
   "enunciado": "¿Qué gen está afectado?",
-  "motivo": "Viñeta de nefropatía por MYH9; misma clave."
+  "motivo": "Viñeta de nefropatía por MYH9; misma clave. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Gen COL4A5",
+   "B": "Gen ACTN4",
+   "C": "Gen MYH9",
+   "D": "Gen INF2",
+   "E": "Gen FLNA"
+  },
+  "explicaciones": {
+   "A": "Alport no cursa con macrotrombocitopenia ni cuerpos de Döhle.",
+   "B": "GEFS hereditaria sin afección hematológica.",
+   "C": "Correcto. Síndromes de Epstein y Fechtner (con anomalía de May-Hegglin), autosómicos dominantes.",
+   "D": "GEFS, a veces con neuropatía, sin plaquetas gigantes.",
+   "E": "Puede dar macrotrombocitopenia, sin esta nefropatía con sordera."
+  },
+  "clave": "C"
  },
  "AZ2-1": {
   "caso": "Hombre de 63 años con choque séptico por neumonía. Tras 3 L de cristaloide y norepinefrina 0.15 µg/kg/min, la PVC subió de 8 a 14 mmHg, el lactato es 2.4 mmol/L y la diuresis 0.3 mL/kg/h.",
@@ -14884,11 +15205,22 @@
   }
  },
  "CAT-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Antibióticos intraperitoneales sin heparina, porque las hebras de fibrina indican una peritonitis",
-   "D": "Retiro urgente del catéter, porque la fibrina en el efluente es indicación de recambio"
-  }
+   "A": "Heparina en el dializado, 500 U por litro",
+   "B": "Heparina en el dializado, 5000 U por litro",
+   "C": "Alteplasa en la bolsa, 100 mg por recambio",
+   "D": "Heparina intravenosa en dosis anticoagulante",
+   "E": "Retiro del catéter y recolocación inmediata"
+  },
+  "explicaciones": {
+   "A": "La fibrina en el efluente es frecuente al inicio y en la peritonitis, y puede obstruir la luz del catéter. La heparina agregada al dializado, habitualmente a 500 U por litro, previene la formación de coágulos y mejora la permeabilidad; actúa localmente, con absorción sistémica mínima, por lo que no aumenta el riesgo hemorrágico ni altera la coagulación (se puede emplear incluso en el posoperatorio inmediato, con precaución si hay sangrado activo). Si hay obstrucción de la luz, se intenta la irrigación con jeringa a presión baja y la instilación intraluminal de alteplasa o urocinasa; si persiste con mal posicionamiento, se recurre al reposicionamiento o al reemplazo. La heparina intravenosa no es necesaria, y la infección no es la causa del hallazgo.",
+   "B": "Dosis excesiva; lo habitual es 500 a 1000 U por litro.",
+   "C": "La alteplasa se usa intraluminal y en dosis mucho menores.",
+   "D": "No disuelve fibrina intraperitoneal y añade sangrado.",
+   "E": "Es de rescate tras fallar medidas médicas."
+  },
+  "clave": "A"
  },
  "EGF-4": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -15268,12 +15600,22 @@
   }
  },
  "NDP-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Indicar sonda de gastrostomía sin tratamiento médico previo, por la gastroparesia diabética",
-   "D": "Suspender la dieta por vía oral y dar líquidos claros, para mejorar el vaciamiento gástrico",
-   "E": "Aumentar la dextrosa a 4.25% en los recambios, para mejorar la ultrafiltración y la saciedad del paciente"
-  }
+   "A": "Procinético, glucosa al 4.25 % nocturna y revisar la dosis",
+   "B": "Aminoácidos intraperitoneales, sin procinético ni más cambios",
+   "C": "Subir el llenado diurno a 3 L y reducir los recambios",
+   "D": "Procinético, icodextrina nocturna y revisar la dosis",
+   "E": "Transferir a hemodiálisis antes de probar medidas médicas"
+  },
+  "explicaciones": {
+   "A": "Aumenta la carga de glucosa, la hiperglucemia y la gastroparesia.",
+   "B": "No trata la gastroparesia.",
+   "C": "Más volumen diurno empeora la plenitud.",
+   "D": "El manejo de la gastroparesia diabética en un paciente en diálisis peritoneal combina un procinético (metoclopramida ajustada a la función renal por riesgo de efectos extrapiramidales, o domperidona), comidas pequeñas y frecuentes, y el ajuste de la prescripción para reducir la sensación de plenitud (menor volumen de llenado diurno, permanencia diurna seca si la dosis lo permite) y la carga de glucosa absorbida (que disminuye el apetito y contribuye a la hiperglucemia), por ejemplo, sustituyendo la glucosa por icodextrina en la permanencia larga. Se comprueba que la dosis de diálisis sea adecuada, porque la infradiálisis produce anorexia y náusea. Si estas medidas fallan, se pasa a suplementación y a vías enterales.",
+   "E": "Primero se optimizan el tratamiento médico y la prescripción."
+  },
+  "clave": "D"
  },
  "HRP-2": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -15687,20 +16029,40 @@
   }
  },
  "STL-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Retirar el catéter sin maniobras previas, porque el flujo bajo indica infección del túnel subcutáneo",
-   "C": "Recambio del catéter sobre guía como primera medida, sin probar antes el trombolítico"
+   "A": "Alteplasa de 2 mg en cada luz durante 30 a 60 minutos",
+   "B": "Alteplasa de 20 mg en cada luz durante 30 a 60 minutos",
+   "C": "Alteplasa de 2 mg intravenosa en bolo periférico",
+   "D": "Recambio del catéter sobre guía como primera medida",
+   "E": "Retiro y colocación de un catéter en el lado opuesto"
   },
   "explicaciones": {
-   "C": "Sin infección, la disfunción por trombo se trata primero con trombolítico; el recambio se reserva si no responde."
-  }
+   "A": "La disfunción del catéter (flujo menor de 300 mL/min con presiones prefiltro muy negativas, o incapacidad de aspirar o irrigar) puede deberse a causas mecánicas (acodamiento, mala posición de la punta, pinzas cerradas), a trombo intraluminal, a vaina de fibrina o a trombosis venosa central. Tras descartar lo mecánico (radiografía de tórax, revisión del trayecto), se aplica un fibrinolítico, como el activador tisular del plasminógeno (alteplasa 2 mg por luz con permanencia de 30 a 60 minutos, o infusión por la luz durante la sesión), que restablece el flujo en la mayoría de los casos. Si la disfunción persiste, se hace una fistulografía o cateterografía para valorar la vaina de fibrina o el trombo, con desvainado o recambio del catéter sobre guía. Se previene con cierre profiláctico con heparina o con alteplasa semanal, y con la reducción del tiempo de uso del catéter.",
+   "B": "Es diez veces la dosis habitual por luz.",
+   "C": "La vía es intraluminal.",
+   "D": "Se reserva para falla del trombolítico o causa mecánica.",
+   "E": "Sacrifica un sitio venoso sin probar rescate."
+  },
+  "clave": "A"
  },
  "AGD-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Reacción alérgica al óxido de etileno, que se repite en cada sesión con el mismo tipo de dializador"
-  }
+   "A": "Bacteriemia oculta por catéter: vancomicina empírica",
+   "B": "Endotoxinas en el líquido: cultivar agua y desinfectar",
+   "C": "Reacción a óxido de etileno: cambiar la esterilización",
+   "D": "Hemólisis por cloraminas: cambiar el carbón activado",
+   "E": "Reacción tipo B a la membrana: cambiar de dializador"
+  },
+  "explicaciones": {
+   "A": "Hemocultivos negativos y mejoría al terminar, en varios pacientes, orientan a pirógenos.",
+   "B": "Las reacciones pirogénicas se manifiestan con fiebre, escalofríos y mialgias en las primeras horas de la sesión, sin bacteriemia (hemocultivos negativos) y con mejoría rápida al finalizar, y se deben a endotoxinas (lipopolisacárido de gramnegativos) y fragmentos bacterianos del agua o el dializado contaminado, que atraviesan la membrana (sobre todo de alto flujo) o se transmiten por retrofiltración. La contaminación suele provenir de biofilm en tuberías, tanques y conexiones. Se evalúa el agua y el dializado con cultivo y endotoxinas (agua de diálisis: menos de 100 UFC/mL y menos de 0.25 UI/mL; dializado estándar: menos de 100 UFC/mL y 0.5 UI/mL; ultrapuro: menos de 0.1 UFC/mL y 0.03 UI/mL), y se corrige con desinfección del sistema y filtros terminales; el dializado ultrapuro además se asocia con menor inflamación crónica y se recomienda para la hemodiafiltración. Mientras se resuelve, se obtiene hemocultivo y se vigila al paciente, por si hay bacteriemia real.",
+   "C": "Es anafiláctica y ocurre en los primeros minutos, sin fiebre típica.",
+   "D": "No hay anemia ni hemólisis.",
+   "E": "Cursa con dolor torácico y lumbar, sin fiebre en brote."
+  },
+  "clave": "B"
  },
  "DLA-1": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
@@ -15785,14 +16147,22 @@
   }
  },
  "PHF-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "La edad mayor de 80 años contraindica la DP, y debe ofrecerse la hemodiálisis como modalidad posible",
-   "D": "Rechazar la terapia de reemplazo renal y no hablar de opciones, por la edad y la fragilidad de la paciente y su comorbilidad"
+   "A": "DP manual autónoma tras entrenamiento intensivo",
+   "B": "Hemodiálisis domiciliaria autónoma con fístula",
+   "C": "Hemodiálisis en centro con catéter tunelizado",
+   "D": "Manejo conservador sin ofrecer diálisis por edad",
+   "E": "DP asistida, comparada con manejo conservador"
   },
   "explicaciones": {
-   "D": "Se discuten las opciones (diálisis y tratamiento conservador), y no se descarta una terapia sin información."
-  }
+   "A": "La artritis y el deterioro cognitivo impiden la autonomía.",
+   "B": "Requiere aún más destreza.",
+   "C": "La paciente la rechaza.",
+   "D": "La edad no excluye el ofrecimiento.",
+   "E": "La edad no contraindica la diálisis peritoneal, y la limitación funcional o cognitiva puede superarse con diálisis peritoneal asistida, en la que un familiar, un cuidador o personal de enfermería domiciliario realiza las conexiones, con DPA nocturna para minimizar las intervenciones. Es una opción respaldada por programas de DP asistida (por ejemplo en Francia, Dinamarca y Canadá) en adultos mayores frágiles que quieren tratamiento en casa. Se evalúan la capacidad y la disponibilidad del cuidador, el entorno del domicilio, el riesgo de peritonitis y la carga del cuidador, y se discuten las opciones de forma compartida (DP asistida, hemodiálisis o tratamiento conservador) según los valores de la paciente."
+  },
+  "clave": "E"
  },
  "ATR-3": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -16017,11 +16387,22 @@
   }
  },
  "PSI-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Atribuir el problema a falta de voluntad del paciente y reforzar la educación sobre las consecuencias de faltar a las sesiones de diálisis",
-   "E": "Indicar visitas nutricionales cuando tenga hiperpotasemia, pues antes no se justifica la intervención dietética"
-  }
+   "A": "Reforzar riesgos y firmar una carta de compromiso",
+   "B": "Reducir a dos sesiones semanales para que asista",
+   "C": "Cambiar a diálisis peritoneal sin evaluar su domicilio",
+   "D": "Explorar barreras, sumar trabajo social y ajustar turno",
+   "E": "Referir a psiquiatría antes de modificar cualquier plan"
+  },
+  "explicaciones": {
+   "A": "No resuelve barreras reales.",
+   "B": "Reduce dosis sin abordar la causa.",
+   "C": "La modalidad requiere valorar apoyo y vivienda.",
+   "D": "La no adherencia en diálisis (inasistencia, acortamiento de sesiones, incumplimiento de dieta, líquidos y fármacos) se asocia a hiperpotasemia, sobrecarga y mortalidad. Se aborda con evaluación multidisciplinaria de barreras económicas, logísticas, cognitivas, emocionales (depresión) y familiares; educación individualizada, entrevista motivacional, metas compartidas, soporte social, adecuación de turnos o transporte y modalidades alternativas (DP, HD domiciliaria, trasplante). Las amenazas punitivas rompen la alianza terapéutica.",
+   "E": "Retrasa soluciones sociales sin indicación."
+  },
+  "clave": "D"
  },
  "URE-4": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -16705,10 +17086,22 @@
   }
  },
  "TZD-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Menor dilución distal y ADH por depleción de K y volumen"
-  }
+   "A": "Falla de concentración medular con orina muy diluida",
+   "B": "SIAD idiopático del adulto mayor, ajeno al fármaco",
+   "C": "Polidipsia primaria con la hormona antidiurética suprimida",
+   "D": "Pérdida de sodio sin retención asociada de agua libre",
+   "E": "Falla de dilución distal con ADH por volumen y potasio bajos"
+  },
+  "explicaciones": {
+   "A": "La tiazida no anula el gradiente y la orina es de 420.",
+   "B": "Hay depleción y exposición reciente a tiazida.",
+   "C": "La orina concentrada la descarta.",
+   "D": "La hiponatremia requiere retención de agua.",
+   "E": "Correcto. La tiazida actúa en el segmento cortical de dilución y conserva la capacidad de concentrar; además, la depleción de volumen y de potasio estimulan ADH y la sed. Las mujeres mayores y de bajo peso son las más susceptibles."
+  },
+  "clave": "E"
  },
  "ANCA-1": {
   "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -17313,11 +17706,22 @@
   }
  },
  "HRJ-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Hiperplasia adrenal congénita",
-   "E": "Bartter tipo 3 (CLCNKB)"
-  }
+   "A": "Seudohipoaldosteronismo tipo 1 por SCNN1A",
+   "B": "Seudohipoaldosteronismo tipo 2 por WNK4",
+   "C": "Bartter tipo 1 por mutación de SLC12A1",
+   "D": "Bartter tipo 4a por mutación de BSND",
+   "E": "Bartter tipo 2 por mutación de KCNJ1"
+  },
+  "explicaciones": {
+   "A": "No evoluciona a hipopotasemia con alcalosis.",
+   "B": "Causa hiperpotasemia persistente con acidosis e hipertensión.",
+   "C": "No produce hiperpotasemia neonatal inicial.",
+   "D": "Cursa con sordera y sin hiperpotasemia inicial característica.",
+   "E": "Correcto. ROMK también secreta K en el colector: al inicio da hiperpotasemia que imita PHA1; luego otros canales compensan."
+  },
+  "clave": "E"
  },
  "GHJ-2": {
   "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -18463,5 +18867,293 @@
    "D": "La brecha es 20, elevada.",
    "E": "El lactato y la brecha indican acidosis metabólica primaria."
   }
+ },
+ "RALK-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Brecha aniónica urinaria, para buscar acidosis distal",
+   "B": "pH arterial, para buscar alcalosis respiratoria crónica",
+   "C": "Lactato sérico, para buscar acidosis láctica oculta",
+   "D": "Cetonas séricas, para buscar cetoacidosis de ayuno",
+   "E": "Albúmina sérica, para buscar brecha alta enmascarada"
+  },
+  "explicaciones": {
+   "A": "Se usa cuando ya se confirmó acidosis de brecha normal.",
+   "B": "Correcto. Johnson cap. 15: la progesterona estimula la ventilación, sobre todo en el tercer trimestre; el HCO3 baja por compensación renal. Si solo se mira la química, se confunde con acidosis hiperclorémica. Lo mismo ocurre en cirrosis.",
+   "C": "Sin datos de hipoperfusión y con brecha normal es improbable.",
+   "D": "La paciente está asintomática y la brecha es normal.",
+   "E": "Corregir por albúmina no distingue acidosis de alcalosis respiratoria."
+  },
+  "clave": "B"
+ },
+ "LTJ-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Hombre sano con cálculo cálcico único de 6 mm",
+   "B": "Mujer sana con cálculo de oxalato de 3 mm",
+   "C": "Niño de 9 años con su primer cálculo cálcico",
+   "D": "Adulto con cólico único y cálculo de 8 mm",
+   "E": "Adulto con cálculo sin cambios en 3 años"
+  },
+  "explicaciones": {
+   "A": "El sexo por sí mismo no lo indica.",
+   "B": "Un primer cálculo pequeño no obliga a evaluación completa.",
+   "C": "Correcto. Evaluación completa: todos los niños, cálculos metabólicamente activos (crecen en tamaño o número en 1 año), no cálcicos y grupos demográficos poco propensos.",
+   "D": "El tamaño aislado no lo indica.",
+   "E": "Sin actividad metabólica no se requiere."
+  }
+ },
+ "ANB-3": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Rituximab, avacopan 30 mg cada 12 h y esteroide breve",
+   "B": "Avacopan 30 mg cada 12 h sin rituximab ni ciclofosfamida",
+   "C": "Rituximab, avacopan 10 mg cada 12 h y esteroide sostenido",
+   "D": "Rituximab, eculizumab semanal y esteroide breve",
+   "E": "Micofenolato, avacopan 30 mg cada 12 h y esteroide breve"
+  },
+  "explicaciones": {
+   "A": "La inducción de remisión se basa en rituximab o ciclofosfamida más glucocorticoides. PEXIVAS mostró que un esquema reducido de glucocorticoides no es inferior al estándar con menos infecciones graves. El ensayo ADVOCATE demostró que avacopan (antagonista del receptor C5a) sustituyendo el esquema de prednisona fue no inferior a las 26 semanas y superior a las 52 en remisión sostenida, con mejor recuperación de la TFGe; se asocia a elevación de enzimas hepáticas y se vigila el hígado. Su experiencia es limitada con TFGe <15, por lo que se evalúa de forma individualizada.",
+   "B": "Avacopan es ahorrador de esteroide, no reemplaza al agente de inducción.",
+   "C": "La dosis estudiada es 30 mg cada 12 horas y busca reducir esteroide.",
+   "D": "Eculizumab no tiene indicación en vasculitis ANCA.",
+   "E": "Micofenolato no es de elección con afección renal grave."
+  },
+  "enunciado": "Según KDIGO 2024, ¿qué estrategia de inducción reduce la exposición a esteroides?",
+  "perla": "KDIGO 2024 acepta avacopan como alternativa al esteroide. Actualidad 2026: la EMA recomendó revocar su autorización y la FDA propuso retirarla por integridad de datos de ADVOCATE; la alternativa es esteroide en dosis reducida de PEXIVAS.",
+  "clave": "A"
+ },
+ "TXJ-GEM-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Sin inducción, con triple esquema estándar indefinido",
+   "B": "Basiliximab, con tacrolimus en monoterapia indefinida",
+   "C": "Basiliximab, con triple esquema y retiro a 12 meses",
+   "D": "Timoglobulina, con tacrolimus y micofenolato",
+   "E": "Sin inducción, con mantenimiento mínimo o ninguno"
+  },
+  "explicaciones": {
+   "A": "Expone a toxicidad sin disparidad que la justifique.",
+   "B": "No se necesita inducción ni calcineurina indefinida.",
+   "C": "Mantener un año triple terapia es innecesario.",
+   "D": "La depleción no tiene blanco aloinmune.",
+   "E": "Entre gemelos monocigóticos no hay disparidad de histocompatibilidad; KDIGO 2009 exceptúa a los gemelos idénticos de la inducción. Muchos centros usan inmunosupresión mínima o ninguna."
+  },
+  "clave": "E"
+ },
+ "EVC-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Hemoglobina de 9.8 g/dL con anemia normocítica",
+   "B": "Calcio de 8.1 mg/dL con fósforo de 6.2 mg/dL",
+   "C": "PTH intacta de 42 pg/mL con creatinina de 14 mg/dL",
+   "D": "Urea de 310 mg/dL en un paciente sin síntomas",
+   "E": "Diuresis conservada con creatinina de 14 mg/dL"
+  },
+  "explicaciones": {
+   "A": "La anemia aparece en ambas.",
+   "B": "Ambas alteraciones ocurren en LRA y ERC.",
+   "C": "Correcto. Johnson cap. 83: hipocalcemia e hiperfosfatemia discriminan poco; una PTH normal es más compatible con LRA, porque el hiperparatiroidismo secundario tarda meses en instalarse.",
+   "D": "La tolerancia a la uremia orienta a cronicidad.",
+   "E": "La diuresis conservada no distingue y es común en ERC."
+  }
+ },
+ "TXJ-BEL-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "IgG contra virus de Epstein-Barr, que sea positiva",
+   "B": "IgG contra virus de Epstein-Barr, que sea negativa",
+   "C": "IgG contra citomegalovirus, que sea negativa",
+   "D": "IgG contra poliomavirus BK, que sea positiva",
+   "E": "Genotipo de CYP3A5, que sea de no expresor"
+  },
+  "explicaciones": {
+   "A": "En receptores EBV seronegativos, belatacept aumenta el riesgo de PTLD, sobre todo del SNC; está contraindicado en ellos (advertencia de la ficha y hallazgo de BENEFIT).",
+   "B": "El seronegativo tiene riesgo de linfoma del sistema nervioso: contraindicado.",
+   "C": "El estado de CMV no contraindica el fármaco.",
+   "D": "No es requisito.",
+   "E": "Belatacept no se metaboliza por CYP3A5."
+  },
+  "clave": "A"
+ },
+ "TXJ-ETI-3": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Respetar su retiro y avisar que ella decidió no donar",
+   "B": "Respetar su retiro y atribuirlo a un diagnóstico ficticio",
+   "C": "Respetar su retiro y comunicar que no es candidata",
+   "D": "Pausar el estudio y reunir a la familia para mediar",
+   "E": "Continuar el estudio con psicología hasta que decida"
+  },
+  "explicaciones": {
+   "A": "Rompe la confidencialidad y la expone a presión.",
+   "B": "No se deben inventar enfermedades.",
+   "C": "El donante puede retirarse en cualquier momento. KDIGO 2017 recomienda proteger su decisión con confidencialidad; el equipo comunica que no es apta sin revelar el motivo.",
+   "D": "Aumenta la presión sobre ella.",
+   "E": "Ya expresó que no quiere donar."
+  },
+  "clave": "C"
+ },
+ "TXJ-ETI-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Tráfico de órganos y, al viajar, viaje legítimo",
+   "B": "Donación altruista y, al viajar, turismo de trasplante",
+   "C": "Comercialismo y, al comprar fuera, turismo de trasplante",
+   "D": "Compensación legítima y, al viajar, viaje de trasplante",
+   "E": "Comercialismo y, si allá es legal, viaje legítimo"
+  },
+  "explicaciones": {
+   "A": "No describe la figura correcta y comprar fuera no es legítimo.",
+   "B": "Pagar una casa no es altruismo.",
+   "C": "La Declaración define comercialismo como tratar al órgano como mercancía (compra o venta, o pago más allá de reembolsar gastos), y turismo de trasplante como viajar a obtener un órgano con comercio o tráfico. Ambos se rechazan.",
+   "D": "Excede el reembolso de gastos.",
+   "E": "La legalidad local no lo convierte en viaje legítimo."
+  },
+  "clave": "C"
+ },
+ "TXJ-LP-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Convertir tacrolimus a ciclosporina como primer paso",
+   "B": "Retirar prednisona y micofenolato como primer paso",
+   "C": "Añadir sulfonilurea de acción larga a dosis plena",
+   "D": "Añadir un iSGLT2 vigilando infecciones y volemia",
+   "E": "Mantener dieta y ejercicio por otros seis meses"
+  },
+  "explicaciones": {
+   "A": "Sacrifica eficacia inmunológica antes de tratar la glucemia.",
+   "B": "Arriesga rechazo.",
+   "C": "Alto riesgo de hipoglucemia con TFGe reducida.",
+   "D": "El consenso de DMPT 2024 acepta iSGLT2 en DMPT con injerto estable fuera del periodo temprano; un ensayo pequeño (empagliflozina) y cohortes muestran control glucémico, menos peso y buena seguridad. Faltan ensayos grandes de desenlaces renales en trasplante.",
+   "E": "Con HbA1c de 7.4 % ya se requiere fármaco."
+  },
+  "clave": "D"
+ },
+ "TXJ-HLA-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Efecto prozona que baja falsamente la MFI",
+   "B": "Autoanticuerpo IgM que persiste pese a DTT",
+   "C": "DSA de clase II que lisa linfocitos T",
+   "D": "DSA débil, irrelevante por MFI menor de 1000",
+   "E": "Error al tipificar el locus A del donante"
+  },
+  "explicaciones": {
+   "A": "Con anticuerpos muy abundantes, el C1 fijado impide que el anticuerpo secundario detecte la IgG en la perla y la MFI sale falsamente baja. Al tratar el suero con EDTA, calor o dilución aparece la MFI real alta.",
+   "B": "El DTT inactiva la IgM y la autoprueba es negativa.",
+   "C": "Los linfocitos T en reposo no expresan clase II.",
+   "D": "Una CDC positiva no puede ignorarse.",
+   "E": "No explica la discrepancia tan bien como la inhibición por complemento."
+  },
+  "clave": "A"
+ },
+ "TXJ-DIF-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Inmunofluorescencia para C4d en capilares peritubulares",
+   "B": "Inmunohistoquímica para citomegalovirus en el epitelio",
+   "C": "Inmunohistoquímica para antígeno T grande de SV40",
+   "D": "Hibridación para EBER del virus de Epstein-Barr",
+   "E": "Inmunohistoquímica para adenovirus en el epitelio"
+  },
+  "explicaciones": {
+   "A": "Evalúa rechazo humoral, no infección.",
+   "B": "Las inclusiones por CMV son en ojo de búho.",
+   "C": "La tinción SV40 marca núcleos infectados por BK y confirma la nefropatía por poliomavirus; distingue la tubulitis viral del TCMR. Se apoya con carga viral BK en plasma.",
+   "D": "Detecta trastorno linfoproliferativo.",
+   "E": "Produce nefritis necrosante con hematuria, menos compatible."
+  }
+ },
+ "TXJ-INT-3": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Claritromicina a mitad de dosis, sin tocar el tacrolimus",
+   "B": "Eritromicina y reducción empírica del tacrolimus a la mitad",
+   "C": "Azitromicina, con un nivel valle de control del tacrolimus",
+   "D": "Claritromicina y aumento preventivo de la dosis de tacrolimus",
+   "E": "Azitromicina y reducción empírica del tacrolimus a un tercio"
+  },
+  "explicaciones": {
+   "A": "La claritromicina es inhibidor potente a cualquier dosis útil.",
+   "B": "La eritromicina también inhibe fuertemente.",
+   "C": "Azitromicina casi no inhibe CYP3A4; es el macrólido de elección en receptores con ICN, con un nivel de control.",
+   "D": "Inhibe, no induce.",
+   "E": "La reducción a un tercio corresponde a voriconazol, no a azitromicina."
+  },
+  "clave": "C"
+ },
+ "PAK-3": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Continua con heparina no fraccionada a dosis plena",
+   "B": "Hemodiálisis intermitente con heparina a dosis baja",
+   "C": "Diálisis peritoneal inmediata con soluciones de lactato",
+   "D": "Intermitente sin anticoagulación y ultrafiltración alta",
+   "E": "Continua sin anticoagulación y reposición predilución"
+  },
+  "explicaciones": {
+   "A": "INR de 2.1 y falla hepática hacen riesgosa la heparina.",
+   "B": "Aun a dosis baja suma sangrado y la modalidad tolera peor la inestabilidad.",
+   "C": "Tras cesárea y con lactato alto no es adecuada.",
+   "D": "Mala tolerancia hemodinámica.",
+   "E": "La paciente tiene indicaciones urgentes de terapia de reemplazo renal (hiperpotasemia con cambios electrocardiográficos, acidosis grave y oliguria) y está hemodinámicamente inestable, por lo que se prefiere una terapia continua. En presencia de coagulopatía (INR de 2.1, fibrinógeno bajo) la heparina aumenta el riesgo de sangrado, y la falla hepática con lactato elevado contraindica el citrato porque se acumula; se opta entonces por una TRRC sin anticoagulación, con flujo sanguíneo alto, predilución, filtro de mayor superficie y lavados periódicos con solución salina, y se supervisa la vida del circuito. Una coagulopatía por hepatopatía no equivale a protección contra la coagulación del circuito. Las soluciones con lactato se evitan por la hiperlactatemia, y se usan soluciones con bicarbonato."
+  },
+  "clave": "E"
+ },
+ "RXJ-6": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "99mTc-MAG3",
+   "B": "99mTc-DTPA",
+   "C": "99mTc-DMSA",
+   "D": "99mTc-GHA",
+   "E": "131I-OIH"
+  },
+  "explicaciones": {
+   "A": "Correcto. MAG3 se elimina por secreción tubular, mejor conservada que la filtración en falla renal; depuración ~340 mL/min y estima el flujo plasmático renal efectivo.",
+   "B": "Depende de la filtración y da peor imagen con función reducida.",
+   "C": "Es cortical y no valora excreción ni fuga.",
+   "D": "No es de elección en el injerto.",
+   "E": "Mala calidad de imagen y mayor radiación."
+  },
+  "clave": "A"
+ },
+ "TXJ-ETI-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Solo cónyuge o concubino, con aval del comité interno",
+   "B": "Permitida con comité y consentimiento ante notario público",
+   "C": "Prohibida, con excepción de la donación renal cruzada",
+   "D": "Permitida con autorización de un juez y registro civil",
+   "E": "Permitida con una compensación que fije el CENATRA"
+  },
+  "explicaciones": {
+   "A": "La ley no la limita a la pareja.",
+   "B": "El art. 327 prohíbe el comercio de órganos. El art. 333 permite la donación entre vivos sin parentesco si, además de los demás requisitos, el consentimiento se otorga ante notario; el comité verifica que no haya pago.",
+   "C": "No está prohibida.",
+   "D": "No se requiere autorización judicial.",
+   "E": "Se prohíbe todo lucro."
+  },
+  "enunciado": "Según la Ley General de Salud, ¿qué aplica a la donación en vida sin parentesco?",
+  "clave": "B"
+ },
+ "TXJ-MNT-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma",
+  "opciones": {
+   "A": "Tacrolimus inmediato una vez al día, con el doble de dosis",
+   "B": "Sirolimus una vez al día, sin necesidad de medir niveles",
+   "C": "Tacrolimus prolongado una vez al día, con control de valle",
+   "D": "Belatacept mensual, indicado para la falta de adherencia",
+   "E": "Retirar micofenolato y conservar dos fármacos sin cambios"
+  },
+  "explicaciones": {
+   "A": "Eleva picos tóxicos y deja valles bajos.",
+   "B": "Requiere niveles y tiene otros riesgos.",
+   "C": "Simplificar a una toma diaria mejora la adherencia y reduce la variabilidad de la exposición; se acompaña de educación, recordatorios y niveles de control.",
+   "D": "No es indicación aprobada y requiere serología EBV positiva.",
+   "E": "No atiende el olvido y aumenta el riesgo de rechazo."
+  },
+  "clave": "C"
  }
 }
