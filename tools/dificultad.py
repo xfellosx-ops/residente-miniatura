@@ -8,6 +8,7 @@ Puntaje de "facilidad" (más alto = más urgente):
 - opciones con poco vocabulario en común (distractores de otra categoría),
 - pregunta de dosis, tiempo, umbral o criterio con distractores sin cifras parecidas,
 - longitud desigual entre opciones,
+- paréntesis solo en la correcta (pista fuerte),
 - peso alto y recordada de examen (origen con '26') suben la prioridad.
 """
 import json, re, sys, statistics, pathlib
@@ -34,6 +35,9 @@ def score(q):
     if CIF.search(texto):
         nums = [len(NUM.findall(o)) for o in ops]
         if sum(1 for n in nums if n) < len(ops) - 1: s += 2      # pide cifra y los distractores no la tienen
+    par = [("(" in o) for o in ops]
+    if par[list(q["opciones"]).index(q["clave"])] and sum(par) == 1: s += 4   # solo la correcta lleva paréntesis: la delata
+    elif any(par): s += 1.5
     if "26" in str(q.get("origen", "")): s += 3
     try: s += float(q.get("peso") or 0) / 25
     except ValueError: pass
