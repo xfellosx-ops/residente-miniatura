@@ -218,7 +218,7 @@ body.solo .ctrl{display:none!important}
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__,MJ=__MJ__, FINAL=__FINAL__, IMGMAP=__IMGMAP__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__,MJ=__MJ__, RETO=(__RETO__).map(q=>(q.reto=1,q.origen=["Examen Mortal"],q)), FINAL=__FINAL__, IMGMAP=__IMGMAP__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -3251,7 +3251,7 @@ function talkNPC(o){const z=STORY.zones[MAP.zi],n=z.npcs[o.i];const key="npc_"+M
   if(!S.flags[key]&&n.gift&&n.gift!=="null"){S.flags[key]=1;if(n.gift==="pocion")S.potions++;else addXP(active(),15);save();modal(n.gift==="pocion"?"Recibiste una POCIÓN. Tienes "+S.potions+".":"Ganaste XP.",after)}else after()})}
 function nurse(){dialog([["Enfermera del Ganglio","Bienvenido al centro de recuperación. Curaré a tu equipo."]],()=>{S.team.forEach(c=>c.hp=c.max);save();hud();sfx.heal();modal("Tu equipo está como nuevo.",toWorld)})}
 /* ================= pregunta genérica ================= */
-function ctxOf(q){if(!q.serie_id)return[q.caso,q.continuacion].filter(Boolean);return (ALL[q.id]?series(q.serie_id):tSeries(q.serie_id)).filter(x=>x.orden<=q.orden).flatMap(x=>[x.caso,x.continuacion]).filter(Boolean)}
+function ctxOf(q){if(q.reto)return RETO.filter(x=>x.serie_id===q.serie_id&&x.orden<=q.orden).flatMap(x=>[x.caso,x.continuacion]).filter(Boolean);if(!q.serie_id)return[q.caso,q.continuacion].filter(Boolean);return (ALL[q.id]?series(q.serie_id):tSeries(q.serie_id)).filter(x=>x.orden<=q.orden).flatMap(x=>[x.caso,x.continuacion]).filter(Boolean)}
 /* latencia por palabra (sensor de microsueño) y contador de "genera antes de reconocer" */
 let LAT=[],GENC=0;
 const med=a=>{const b=a.slice().sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
@@ -3294,7 +3294,7 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
   const fbH=l===null?"Se acabó el tiempo. La correcta es "+(vf?opts[q.clave]:q.clave)+".":ok?"Correcto.":"Incorrecta. La correcta es "+(vf?opts[q.clave]:q.clave)+".",fbV=vis+(mine?" Tu opción: "+clipS(ex[l],nMine):showP?" Perla: "+clipS(perla,nPer):"");
   pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#prbv"))$("#prbv").onclick=()=>prueba(prQ.id);if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
-  const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
+  const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);if(!q.reto)grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
   pintaImg(q,$("#qimg"));const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
  /* confianza ANTES de ver la respuesta: «✔ LO SÉ» o «? ADIVINO» (opcionales) antes de tocar la opción */
@@ -3553,7 +3553,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
   '<div class="row"><button class="btn big" id="tg">⚔ GUARDIA DE HOY (20 preguntas)</button></div>'+
   '<div class="row"><button class="btn big" id="t1">'+(S.flags.in_0?"▶ CONTINUAR "+esc(META.id):"▶ JUGAR "+esc(META.id))+'</button>'+(multi?'<button class="btn" id="t4">🗺 MAPA</button><button class="btn" id="t8">🏛 TORRE</button>':'')+'</div>'+
   '<div class="row icos"><button class="btn alt" id="t13">🎮 MINIJUEGOS</button><button class="btn alt" id="t14">🧪 TALLERES</button><button class="btn alt" id="t3">🔁 REPASO ('+dueCount()+')</button><button class="btn alt" id="t9">📅 CASO DEL DÍA'+(cd?' ✓':'')+((G.cddR&&(G.cdd||{}).f&&(G.cdd.f===hoyF()||G.cdd.f===hoyF(Date.now()-DAY)))?' · 🔥 '+G.cddR:'')+'</button>'+((MECAN||[]).length?'<button class="btn alt" id="t11">🧠 MECANISMO'+(mecHoy()?' ✓':'')+'</button>':'')+'</div>'+
-  '<details class="mas"><summary class="btn alt">☰ MÁS · dominio, siesta, alerta, partida…</summary><div class="row"><button class="btn alt" id="t12">⏱ CONTRARRELOJ</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div></details>'+
+  '<details class="mas"><summary class="btn alt">☰ MÁS · dominio, siesta, alerta, partida…</summary><div class="row"><button class="btn alt" id="t12">⏱ CONTRARRELOJ</button><button class="btn alt" id="t15">☠️ EXAMEN MORTAL</button><button class="btn alt" id="t6">📊 DOMINIO</button><button class="btn alt" id="t7">💤 SIESTA</button><button class="btn alt" id="t2">CHEQUEO DE ALERTA</button><button class="btn alt" id="t5">💾 PARTIDA</button></div></details>'+
   hoyBox()+
   '<div class="small" title="'+esc(LG.map(x=>(x[2]?"✓ ":"· ")+x[1]).join("\n"))+'">🏅 Logros '+got.length+'/'+LG.length+': '+LG.filter(x=>x[0]!=="📗").map(x=>x[2]?x[0]:'<span style="opacity:.3">'+x[0]+'</span>').join(" ")+' · 📗 temas '+LG.filter(x=>x[0]==="📗"&&x[2]).length+'/'+LG.filter(x=>x[0]==="📗").length+(got.length?' <span class="small">('+esc(got.slice(-4).map(x=>x[1]).join(" · "))+')</span>':'')+'</div>'+
   '<details class="box small"><summary>▸ '+esc(META.id+" · "+META.title)+' · cómo se juega</summary>'+STORY.zones.length+' zonas, '+STORY.zones.reduce((a,z)=>a+z.trainers.length,0)+' entrenadores, '+STORY.zones.reduce((a,z)=>a+z.minigames.length,0)+' minijuegos y el jefe '+esc(META.bossShort)+' en '+STORY.boss.phases.length+' fases. 😴 = despertador. Muévete con las flechas (o WASD). <b>A</b>/Z = acción, <b>B</b>/X = menú. Tras cada respuesta: <b>✔ SEGURO</b> o <b>? DUDÉ</b> (lo dudado vuelve antes). Tu avance se guarda en este navegador.</details>';
@@ -3562,7 +3562,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
  const dj=diarioList();if(dj.length){$("#t5").insertAdjacentHTML("afterend",'<button class="btn alt" id="t10">📓 DIARIO DE J. ('+dj.length+')</button>');$("#t10").onclick=()=>modal('<div class="who">📓 DIARIO DEL DR. J.</div>'+dj.map(f=>'<div class="box small"><b>Racha '+f.r+':</b> '+f.lines.map(l=>(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])).join("<br>")+'</div>').join(""))}
  if(multi){$("#t4").onclick=()=>mapa(title);$("#t8").onclick=()=>torre(title)}
  $("#t5").onclick=()=>partida(title);$("#t2").onclick=()=>pvt(title);$("#t3").onclick=()=>review(title);$("#tg").onclick=()=>{unlockAudio();guardia(title)};if($("#tz"))$("#tz").onclick=()=>despertar(title);
- $("#t6").onclick=()=>dominio(title);$("#t13").onclick=()=>{unlockAudio();arcade(title)};$("#t14").onclick=()=>{unlockAudio();talleres(title)};$("#t12").onclick=()=>{unlockAudio();contrarreloj(title)};$("#t7").onclick=()=>siesta(title);if($("#t11"))$("#t11").onclick=()=>{unlockAudio();mecanismo(title)};$("#t9").onclick=()=>{unlockAudio();casoDia(title)}}
+ $("#t6").onclick=()=>dominio(title);$("#t13").onclick=()=>{unlockAudio();arcade(title)};$("#t14").onclick=()=>{unlockAudio();talleres(title)};$("#t12").onclick=()=>{unlockAudio();contrarreloj(title)};if($("#t15"))$("#t15").onclick=()=>mortal(title);$("#t7").onclick=()=>siesta(title);if($("#t11"))$("#t11").onclick=()=>{unlockAudio();mecanismo(title)};$("#t9").onclick=()=>{unlockAudio();casoDia(title)}}
 
 /* ================= estadística por tema ================= */
 /* límite inferior de Wilson (80 %): el color no se pone verde con 3 aciertos de suerte */
@@ -3590,7 +3590,7 @@ function logros(){const L=G.logros=G.logros||{};const T0=tLoad();const T=temaSta
 /* el fallo (y el error confiado) vuelve 3–5 preguntas después, sin calificar, hasta acertarla (máx. 3 veces; Rawson y Dunlosky 2011) */
 function runList(qs,labelOf,onEnd,o={}){let i=0,ok=0,first=0;const re=new Map(),res=[];
  const step=()=>{if(i>=qs.length){duck(0);return onEnd({ok,n:first,res})}const q=qs[i];const e=re.get(q.id),again=!!(e&&e.pend);
-  const ts=Date.now();renderQ(q,labelOf(q,first,qs,again,res),0,(r,c)=>{const E=re.get(q.id)||{k:0,pend:false};if(!again){first++;if(r)ok++;res.push([q,r,c,Date.now()-ts])}
+  const ts=Date.now();renderQ(q,labelOf(q,first,qs,again,res),o.timer||0,(r,c)=>{const E=re.get(q.id)||{k:0,pend:false};if(!again){first++;if(r)ok++;res.push([q,r,c,Date.now()-ts])}
    /* reaprendizaje solo con al menos 3 preguntas de por medio; si la lista ya se acaba, la fallada queda para mañana (grade ya la vence en 1 día) */
    if(!o.noRe&&!r&&E.k<3&&qs.length-(i+1)>=3){E.k++;E.pend=true;qs.splice(Math.min(qs.length,i+4+(Math.random()*3|0)),0,q)}else E.pend=false;re.set(q.id,E);i++;step()},{glob:!ALL[q.id],soft:again,gen:o.gen})};step()}
 
@@ -3646,6 +3646,34 @@ function contrarreloj(back){held=null;MODE="dialog";clearAll();music("wild");$("
   const ult=C.hist.slice(-5).map(h=>h.ok+"/"+h.n+" en "+fmtS(h.ms)).join(" · ");
   pn.innerHTML='<div class="who" data-res>⏱ CONTRARRELOJ · TERMINADO</div><div class="box"><b>'+R.ok+'/'+R.n+' correctas en '+fmtS(ms)+'</b> · '+sp.toFixed(0)+' s por pregunta<br>Puntos: <b>'+pts.toLocaleString("es-MX")+'</b> (1000 por acierto − 1 por segundo)'+(nuevo?(B?'<br>⭐ <b>¡Nuevo récord!</b> Antes: '+B.ok+'/'+B.n+' en '+fmtS(B.ms)+' · +100 nefronas':'<br>⭐ Primer récord registrado'):'<br>Récord: '+B.ok+'/'+B.n+' en '+fmtS(B.ms)+' ('+B.pts.toLocaleString("es-MX")+' pts)')+'<br><span class="small">Últimas: '+ult+'</span><br><span class="small">El reloj cuenta solo el tiempo hasta responder (máx. 3 min por pregunta); leer la explicación no cuenta. Las falladas no se repiten aquí, pero sí entran a tu repaso.</span></div><div class="row"><button class="btn" id="cr1">⏱ OTRA VEZ</button><button class="btn alt" id="cr2">ATRÁS</button></div>';
   $("#cr1").onclick=()=>contrarreloj(back);$("#cr2").onclick=back;KEYA=back},{gen:1,noRe:1});}
+/* ================= ☠️ EXAMEN MORTAL: preguntas nuevas (no están en el banco), nivel difícil a mortal ================= */
+const MORT_LIB=Date.parse("2027-01-05T00:00:00-06:00");
+function mortalProg(){const n=Object.keys(TB).length||1,v=Object.keys(GS).filter(k=>TB[k]).length,fin=LEVELS.length>1&&Object.keys(G.done||{}).length>=LEVELS.length;return {pct:v/n,fin,lib:fin||v/n>=.6||Date.now()>=MORT_LIB||!!G.mortalLib}}
+function mortalBloque(n,nivel){const pool=RETO.filter(q=>!nivel||q.dificultad===nivel),M=G.mort||(G.mort={vis:{},hist:[]});
+ const series={};pool.forEach(q=>(series[q.serie_id]=series[q.serie_id]||[]).push(q));
+ const grupos=Object.values(series).map(g=>g.sort((a,b)=>a.orden-b.orden)).map(g=>[(g.some(q=>M.vis[q.id])?1:0)+Math.random(),g]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const out=[];for(const g of grupos){if(out.length>=n)break;out.push(...g)}return out}
+function mortal(back){held=null;MODE="dialog";clearAll();music("torre");$("#ttl").textContent="☠️ EXAMEN MORTAL";OVER=drawTitle;
+ const P=mortalProg(),M=G.mort||(G.mort={vis:{},hist:[]}),N=RETO.length;
+ if(!N)return modal("El Examen Mortal todavía se está escribiendo. Vuelve pronto.",back);
+ if(!P.lib){pn.innerHTML='<div class="who">☠️ EXAMEN MORTAL · BLOQUEADO</div><div class="box">'+N+' preguntas nuevas, que no están en el banco, de nivel difícil a «mortal».<br>Se abre al terminar el juego, al ver el 60 % del banco o el 5 de enero.<br><b>Llevas '+Math.round(P.pct*100)+' % del banco.</b></div><div class="row"><button class="btn alt" id="mo9">ATRÁS</button><button class="btn alt chip" id="mo8">ABRIR YA</button></div>';$("#mo9").onclick=back;KEYA=back;$("#mo8").onclick=()=>{G.mortalLib=1;gsave();mortal(back)};return}
+ const vistos=Object.keys(M.vis).length,ult=(M.hist||[]).slice(-3).map(h=>h.ok+"/"+h.n+(h.t?" ("+fmtS(h.t)+")":"")).join(" · ");
+ pn.innerHTML='<div class="who">☠️ EXAMEN MORTAL</div><div class="box small">'+N+' preguntas nuevas tipo Consejo y board internacional. Llevas '+vistos+' vistas.'+(ult?'<br>Últimos: '+ult:'')+'<br>Reloj del bloque: 1 minuto por pregunta, como el Consejo. No entran a tu repaso: es solo reto.</div>'+
+  '<div class="row"><button class="btn" data-mn="25">25 PREGUNTAS</button><button class="btn" data-mn="50">50</button><button class="btn" data-mn="100">100</button></div>'+
+  '<div class="row"><button class="btn alt" data-mn="25" data-lv="mortal">☠️ SOLO MORTALES</button><button class="btn alt" data-mn="20" data-pq="1">⏱ 60 s POR PREGUNTA</button><button class="btn alt" id="mo9">ATRÁS</button></div>';
+ pn.querySelectorAll("[data-mn]").forEach(b=>b.onclick=()=>mortalRun(+b.dataset.mn,b.dataset.lv||null,!!b.dataset.pq,back));$("#mo9").onclick=back;KEYA=back}
+function mortalRun(n,nivel,porPreg,back){const qs=mortalBloque(n,nivel);if(!qs.length)return modal("No hay preguntas de ese nivel todavía.",()=>mortal(back));
+ const M=G.mort,T0=Date.now(),lim=qs.length*60000;let fuera=false;
+ const lab=(q,k)=>{const t=Date.now()-T0,r=Math.max(0,lim-t);if(r===0)fuera=true;return "☠️ "+(k+1)+"/"+qs.length+" · "+(porPreg?"60 s":"⏳ "+fmtS(r))+" · "+(q.dificultad||"").replace("_"," ")};
+ runList(qs.slice(),lab,R=>{const t=Date.now()-T0;R.res.forEach(x=>{M.vis[x[0].id]=(M.vis[x[0].id]||0)+1});
+  const porT={};R.res.forEach(([q,r])=>{const k=q.tema||"?";porT[k]=porT[k]||[0,0];porT[k][1]++;if(r)porT[k][0]++});
+  const porN={};R.res.forEach(([q,r])=>{const k=q.dificultad;porN[k]=porN[k]||[0,0];porN[k][1]++;if(r)porN[k][0]++});
+  M.hist=(M.hist||[]).concat([{f:hoyF(),ok:R.ok,n:R.n,t}]).slice(-30);G.nef=(G.nef||0)+R.ok*15;gsave();sfx.win();
+  const pct=R.n?Math.round(100*R.ok/R.n):0,tarde=t>lim;
+  const filas=o=>Object.entries(o).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v[0]+'/'+v[1]+'</td></tr>').join("");
+  pn.innerHTML='<div class="who" data-res>☠️ EXAMEN MORTAL · RESULTADO</div><div class="box"><b>'+R.ok+'/'+R.n+' ('+pct+' %)</b> en '+fmtS(t)+(porPreg?'':tarde?' · ⏰ te pasaste '+fmtS(t-lim)+' del tiempo del Consejo':' · dentro del tiempo')+'<br><span class="small">'+(pct>=60?'Por encima de 60 % en preguntas de este nivel es un resultado de aprobado holgado.':'En este nivel, 50–60 % ya es competitivo: son más difíciles que el examen real.')+'</span></div>'+
+   '<div class="box small"><b>Por nivel</b><table>'+filas(porN)+'</table><b>Por tema (de peor a mejor)</b><table>'+filas(porT)+'</table></div><div class="row"><button class="btn" id="mo1">OTRO BLOQUE</button><button class="btn alt" id="mo2">ATRÁS</button></div>';
+  $("#mo1").onclick=()=>mortal(back);$("#mo2").onclick=back;KEYA=back},{noRe:1,timer:porPreg?60:0});}
 /* ================= 🎮 MINIJUEGOS DE APOYO: ráfagas cortas con repaso espaciado propio (G.mj) ================= */
 const mjPausa=()=>!!(alertOn||document.querySelector(".modal"));
 function mjS(){G.mj=G.mj||{box:{},best:{},fx:{},pistas:3};if(G.mj.pistas==null)G.mj.pistas=3;G.mj.fx=G.mj.fx||{};G.mj.best=G.mj.best||{};G.mj.box=G.mj.box||{};return G.mj}
@@ -4622,7 +4650,7 @@ function memoria(back){OVER=drawVacio;const C=escCat(),all=Object.values(C),seen
   (seen.length?seen.map(e=>'<button class="opt" data-esc="'+esc(e.id)+'"><b>🎬</b>'+esc(e.titulo)+'</button>').join(""):'<div class="box small">Aún no has visto escenas. Aparecen al entrar a ciertas zonas, en las fases del jefe y con «🎬 Ver cómo pasa» tras fallar.</div>')+
   '<div class="row"><button class="btn" id="bk">ATRÁS</button></div>';
  pn.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>escena(b.dataset.esc,()=>{}));$("#bk").onclick=back}
-window.__G={decide,MJ,CALC,arcade,TALLERES,talleres,get FXG(){return FXG},torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
+window.__G={decide,MJ,RETO,mortal,CALC,arcade,TALLERES,talleres,get FXG(){return FXG},torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 /* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
    Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
 /* ESTADO DE LA INTERFAZ (clases del body): .ctl solo en el mundo, sus diálogos y el combate (fuera de ahí la cruceta estorba), .bat en combate,
