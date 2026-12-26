@@ -176,9 +176,23 @@
   }
  },
  "TUB-1": {
-  "motivo": "Jefe Arquitecto F1: el caso de privación de agua no se conectaba con la pregunta del gradiente medular. Se ata el enunciado al caso. La perla repetía la explicación.",
-  "enunciado": "Para concentrar su orina a 850 mOsm/kg, ¿qué proceso genera principalmente el gradiente osmótico medular?",
-  "perla": "Dato: la urea reciclada por UT-A1 aporta casi la mitad de la osmolalidad de la médula interna."
+  "motivo": "Jefe Arquitecto F1: el caso de privación de agua no se conectaba con la pregunta del gradiente medular. Se ata el enunciado al caso. La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "enunciado": "¿Qué proceso genera principalmente el gradiente osmótico medular?",
+  "perla": "Dato: la urea reciclada por UT-A1 aporta casi la mitad de la osmolalidad de la médula interna.",
+  "opciones": {
+   "A": "Reabsorción de NaCl sin agua en la rama ascendente gruesa",
+   "B": "Transporte activo de agua en la rama descendente del asa",
+   "C": "Secreción de potasio en el colector cortical hacia la médula",
+   "D": "Reabsorción isosmótica de agua y sodio en el túbulo proximal",
+   "E": "Reabsorción de urea por UT-A2 en el colector cortical"
+  },
+  "explicaciones": {
+   "A": "Correcto. NKCC2 extrae NaCl sin agua; el contracorriente multiplica ese efecto y la urea reciclada aporta.",
+   "B": "No hay transporte activo de agua.",
+   "C": "No genera el gradiente.",
+   "D": "El proximal es isosmótico y no crea gradiente.",
+   "E": "La urea se recicla desde el colector medular interno."
+  }
  },
  "LN-2": {
   "motivo": "ISN/RPS 2018 eliminó las subclases IV-S/IV-G y los sufijos (A), (A/C), (C); se usan los índices NIH modificados de actividad y cronicidad. La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -1783,12 +1797,23 @@
   }
  },
  "AZ17-3": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato práctico: el catéter doble J del trasplante suele retirarse entre las 2 y 6 semanas.",
   "caso": "Hombre de 52 años con trasplante renal de donante vivo hace 5 días, sonda urinaria y catéter doble J. Creatinina 1.2 mg/dL; sin síntomas urinarios.",
   "enunciado": "¿Qué intervención tiene mejor sustento para disminuir la ITU temprana después del TR?",
   "opciones": {
-   "B": "Urocultivos mensuales los primeros 3–6 meses"
+   "A": "Retirar temprano la sonda y el catéter doble J",
+   "B": "Urocultivo mensual por seis meses con tratamiento",
+   "C": "Tratar toda bacteriuria asintomática del primer mes",
+   "D": "Fosfomicina semanal como profilaxis por tres meses",
+   "E": "Ciprofloxacino diario como profilaxis por un año"
+  },
+  "explicaciones": {
+   "A": "Correcto. Acortar la duración de dispositivos urinarios reduce la ITU; no hay profilaxis específica que justifique tratar bacteriuria.",
+   "B": "No reduce la ITU y favorece resistencia.",
+   "C": "No se recomienda de rutina.",
+   "D": "No está sustentado.",
+   "E": "Genera resistencia y toxicidad."
   }
  },
  "AZ17-4": {
@@ -3578,10 +3603,24 @@
   }
  },
  "AZ15-7": {
-  "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación.",
+  "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
   "perla": "Cifra: el sello de antibiótico se mantiene 10–14 días junto con el tratamiento sistémico.",
   "caso": "En la unidad de HD hay cinco pacientes con catéter tunelizado y bacteriemia relacionada, sin infección del túnel. Se decide en cuál intentar salvar el catéter en lugar de retirarlo o recambiarlo.",
-  "enunciado": "¿En qué escenario es más razonable conservar el catéter con antibiótico sistémico más sello antibiótico?"
+  "enunciado": "¿En qué escenario es más razonable conservar el catéter con antibiótico sistémico más sello antibiótico?",
+  "opciones": {
+   "A": "Estafilococo aureus con respuesta a los siete días",
+   "B": "Pseudomonas aeruginosa con respuesta en menos de 7 días",
+   "C": "Candida albicans sensible a fluconazol sin choque",
+   "D": "Estafilococo coagulasa negativo sin complicaciones",
+   "E": "Enterococo con fiebre persistente a las 72 horas"
+  },
+  "explicaciones": {
+   "A": "S. aureus obliga a retirar o recambiar.",
+   "B": "Pseudomonas exige retiro.",
+   "C": "La candidemia exige retiro.",
+   "D": "Correcto. Es el escenario clásico para conservar con antibiótico sistémico y sello.",
+   "E": "La fiebre persistente obliga a retirar."
+  }
  },
  "AZ15-8": {
   "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -4213,11 +4252,21 @@
   }
  },
  "AZ24-5": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Trampa: la clase 2 (atípica) no usa el nomograma de Mayo; se valora por la TFGe y su pendiente.",
   "opciones": {
-   "B": "Sí, midiendo el riñón afectado y duplicándolo",
-   "A": "Sí, midiendo ambos riñones por RM"
+   "A": "No: se clasifica con el riñón derecho por RM",
+   "B": "Sí: con el volumen total ajustado por talla",
+   "C": "Sí: duplicando el volumen del riñón enfermo",
+   "D": "Sí: si el volumen total ajustado supera 750 mL/m",
+   "E": "No: presentación atípica clase 2, sin nomograma"
+  },
+  "explicaciones": {
+   "A": "No se clasifica por un solo riñón.",
+   "B": "El nomograma supone enfermedad bilateral difusa.",
+   "C": "Duplicar no es válido.",
+   "D": "El umbral no aplica a atípicos.",
+   "E": "Correcto. Con 0–2 quistes en el contralateral es clase 2 atípica; el volumen no refleja progresión, así que no aplica 1A–1E."
   }
  },
  "AZ24-6": {
@@ -4298,15 +4347,23 @@
   }
  },
  "AZ26-2": {
-  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Etiquetada como 'mnemotecnia' pero es solo una lista que repite la respuesta; no aporta. Fuente: Comprehensive Clinical Nephrology 7.ª ed., cap. 15 (introducción a glomerulopatías) Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Etiquetada como 'mnemotecnia' pero es solo una lista que repite la respuesta; no aporta. Fuente: Comprehensive Clinical Nephrology 7.ª ed., cap. 15 (introducción a glomerulopatías) Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "El insulto físico al glomérulo incluye hiperfiltración e hipertensión intraglomerular; los otros son inmunes, metabólicos, genéticos y envejecimiento.",
   "caso": "Hombre de 52 años con hipertensión de 15 años mal controlada (170/100 mmHg), proteinuria 1.4 g/día y creatinina 1.9 mg/dL. La biopsia muestra hialinosis arteriolar y glomeruloesclerosis segmentaria secundaria.",
   "enunciado": "¿Qué tipo de insulto glomerular explica principalmente su lesión?",
   "opciones": {
-   "A": "Atrofia celular",
-   "C": "Metaplasia celular",
-   "D": "Pigmentos endógenos",
-   "E": "Hiperplasia renal"
+   "A": "Insulto metabólico por hiperglucemia crónica",
+   "B": "Insulto físico por hipertensión e hiperfiltración",
+   "C": "Insulto inmunitario por complejos circulantes",
+   "D": "Insulto genético por variantes del podocito",
+   "E": "Insulto tóxico por exposición a nefrotoxinas"
+  },
+  "explicaciones": {
+   "A": "No hay diabetes.",
+   "B": "Correcto. El estrés hemodinámico es un insulto físico que daña arteriola y glomérulo.",
+   "C": "No hay datos inmunitarios.",
+   "D": "No hay antecedente familiar ni inicio temprano.",
+   "E": "No se refieren nefrotóxicos."
   }
  },
  "AZ28-2": {
@@ -10954,15 +11011,27 @@
   }
  },
  "CLC-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: la causa más frecuente de «resistencia» es la mala adherencia; búscala primero.",
   "referencias": [
    "Jones DW et al. Circulation 2025;152:e114 (AHA/ACC 2025)",
    "KDIGO 2021 Blood Pressure in CKD. Kidney Int 2021;99(3S):S1"
   ],
   "opciones": {
-   "B": "Agregar desde hoy un cuarto fármaco sin más estudios, porque ya se cumplen los criterios de resistencia"
-  }
+   "A": "Agregar espironolactona y repetir presión en un mes",
+   "B": "Suspender losartán por TFGe menor de 30 y revalorar",
+   "C": "Confirmar con MAPA y descartar adherencia, sal y AINE",
+   "D": "Cambiar furosemida por tiazida y revisar en tres meses",
+   "E": "Iniciar minoxidil con betabloqueador para lograr meta"
+  },
+  "explicaciones": {
+   "A": "Intensificar sin descartar pseudorresistencia es prematuro.",
+   "B": "El bloqueo puede mantenerse con vigilancia.",
+   "C": "Correcto. Antes de intensificar se excluye pseudorresistencia: bata blanca, adherencia, sodio, AINE y volumen.",
+   "D": "Con G4 el asa es adecuado y no es el primer paso.",
+   "E": "Es cuarta o quinta línea."
+  },
+  "enunciado": "¿Cuál es el primer paso antes de intensificar?"
  },
  "BAL-1": {
   "motivo": "La perla repetía la explicación.",
@@ -11271,15 +11340,26 @@
   }
  },
  "ETA-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: los antagonistas de endotelina retienen líquido; vigila edema e insuficiencia cardiaca.",
   "referencias": [
    "Comprehensive Clinical Nephrology (hormonas y riñón)"
   ],
   "opciones": {
-   "B": "La endotelina 1 es un vasodilatador renal, y su bloqueo reduce la perfusión glomerular y la TFG",
-   "C": "La endotelina 1 se produce en el hígado y no actúa en el riñón, por lo que su bloqueo no tiene efecto renal"
-  }
+   "A": "ETB media vasoconstricción y daño podocitario; bloquearlo baja proteinuria",
+   "B": "ETA media natriuresis y vasodilatación; bloquearlo sube la proteinuria",
+   "C": "ETA media vasodilatación aferente; bloquearlo reduce la hiperfiltración",
+   "D": "ETA media vasoconstricción y daño podocitario; bloquearlo baja proteinuria",
+   "E": "ETB media la fibrosis intersticial; bloquearlo evita retener sodio"
+  },
+  "explicaciones": {
+   "A": "ETB favorece natriuresis y aclaramiento de endotelina.",
+   "B": "El ETA no media natriuresis.",
+   "C": "Causa vasoconstricción, no vasodilatación.",
+   "D": "Correcto. El ETA predomina en músculo liso y podocito; su bloqueo reduce proteinuria, con retención de líquido como efecto adverso.",
+   "E": "Bloquear ETB empeora la retención de sodio."
+  },
+  "enunciado": "¿Cuál es el fundamento fisiopatológico correcto?"
  },
  "ETA-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -17002,7 +17082,21 @@
  "TIJ-8": {
   "caso": "Hombre de 52 años que recibió 25 Gy de radioterapia abdominal por un seminoma hace 1 año. Presenta HTA de 168/100 mmHg, creatinina 2.3 mg/dL, anemia y proteinuria de 1.2 g/día.",
   "enunciado": "¿Qué hallazgo histológico es característico?",
-  "motivo": "Viñeta de nefritis por radiación; misma clave."
+  "motivo": "Viñeta de nefritis por radiación; misma clave. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Infiltrado tubulointersticial con eosinófilos y granulomas no caseosos",
+   "B": "Depósitos lineales de IgG con semilunas en la membrana basal",
+   "C": "Depósitos subepiteliales con espículas y anticuerpo anti-PLA2R",
+   "D": "Cilindros densos con fractura y reacción gigantocelular alrededor",
+   "E": "Endotelio dañado con dobles contornos y lesión tipo microangiopatía"
+  },
+  "explicaciones": {
+   "A": "Es patrón alérgico o sarcoide.",
+   "B": "Es enfermedad anti-MBG.",
+   "C": "Es nefropatía membranosa.",
+   "D": "Es nefropatía por cilindros de mieloma.",
+   "E": "Correcto. El endotelio es la diana; hay dobles contornos y subendotelio ensanchado como en microangiopatía, con fibrosis."
+  }
  },
  "TIJ-9": {
   "caso": "Mujer de 55 años con hematuria macroscópica, cólico renal y expulsión de fragmentos de tejido en la orina. La urotomografía muestra defectos de llenado en anillo en varias papilas, compatibles con necrosis papilar.",
@@ -19819,9 +19913,20 @@
   }
  },
  "FRJ-6": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "El fenoprofeno no causa nefritis intersticial"
+   "A": "Los inhibidores selectivos de COX-2 no modifican la filtración",
+   "B": "El celecoxib se puede usar sin vigilancia en ERC G3b",
+   "C": "Asociar un IECA reduce la nefrotoxicidad del antiinflamatorio",
+   "D": "Los inhibidores selectivos de COX-2 no protegen más al riñón",
+   "E": "El paracetamol a dosis usual es más nefrotóxico que un AINE"
+  },
+  "explicaciones": {
+   "A": "Sí afectan la perfusión y filtración.",
+   "B": "Requiere evitarse o vigilarse.",
+   "C": "La combinación aumenta el riesgo.",
+   "D": "Correcto. La COX-2 es constitutiva en el riñón; el riesgo es similar al de no selectivos.",
+   "E": "El paracetamol es preferible."
   }
  },
  "NDJ-2": {
@@ -19957,11 +20062,20 @@
   }
  },
  "NEJ-6": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Sin riesgo, pues el folato corrige ambos",
-   "D": "Degeneración combinada subaguda",
-   "B": "Hipercalcemia inducida por el folato"
+   "A": "Enmascarar y prolongar la polineuropatía urémica",
+   "B": "Provocar neuropatía axonal por exceso de folato",
+   "C": "Precipitar aplasia pura de serie roja por anticuerpos",
+   "D": "Precipitar degeneración combinada subaguda",
+   "E": "Agravar la hiperhomocisteinemia por consumo de B6"
+  },
+  "explicaciones": {
+   "A": "No es el riesgo principal.",
+   "B": "El folato no causa esa neuropatía.",
+   "C": "La aplasia se asocia a anticuerpos anti-AEE.",
+   "D": "Correcto. El folato corrige la anemia consumiendo la poca B12 y puede dañar columnas posteriores y laterales.",
+   "E": "El folato baja la homocisteína."
   }
  },
  "DEJ-7": {
@@ -20400,9 +20514,20 @@
   "enunciado": "¿Cuál es la interpretación correcta de sus gradientes alveoloarteriales?"
  },
  "ESC-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "La aldosterona retiene potasio y no actúa sobre el sodio"
+   "A": "Escape: sube la reabsorción proximal y el NCC, sin natriuresis",
+   "B": "Escape: cae la reabsorción proximal y el NCC, con natriuresis",
+   "C": "La hipopotasemia causa resistencia a ADH y elimina el sodio",
+   "D": "La alcalosis bloquea ENaC y elimina el exceso de sodio",
+   "E": "El péptido natriurético se suprime y baja la filtración"
+  },
+  "explicaciones": {
+   "A": "La dirección es contraria.",
+   "B": "Correcto. Tras la retención inicial sube la presión de perfusión y el ANP, baja NCC y hay natriuresis: HTA sin edema.",
+   "C": "La resistencia a ADH es por agua libre, no sodio.",
+   "D": "La alcalosis no bloquea ENaC.",
+   "E": "El ANP aumenta, no disminuye."
   }
  },
  "NEU-1": {
@@ -20547,10 +20672,20 @@
   }
  },
  "BXJ-7": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Microscopía óptica en formol",
-   "D": "Cultivo del tejido renal"
+   "A": "Microscopia electrónica, para borramiento y depósitos",
+   "B": "Microscopia óptica en formol con tinción de plata",
+   "C": "Inmunofluorescencia en el cilindro sin glomérulos",
+   "D": "Inmunohistoquímica de amiloide en bloque de parafina",
+   "E": "Secuenciación de genes del podocito en el tejido"
+  },
+  "explicaciones": {
+   "A": "Correcto. Con síndrome nefrótico, la electrónica revela borramiento podocitario, lesiones focales y depósitos organizados como amiloide.",
+   "B": "Puede perder lesiones focales con muestra escasa.",
+   "C": "Sin glomérulos no informa.",
+   "D": "Es un estudio dirigido.",
+   "E": "La genética se hace en sangre."
   }
  },
  "NDJ-14": {
@@ -20713,9 +20848,20 @@
   "clave": "B"
  },
  "ABN-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "D": "El fracaso se debe a resistencia bacteriana, sin relación con la dosis ni con la depuración, por lo que se cambia de antibiótico"
+   "A": "Depuración aumentada; infusión prolongada y dosis altas con niveles",
+   "B": "Depuración aumentada; reducir intervalo a cada 12 horas en bolo",
+   "C": "Depuración reducida oculta; bajar dosis y extender el intervalo",
+   "D": "Volumen de distribución bajo; dar carga menor y vigilar niveles",
+   "E": "Resistencia bacteriana; cambiar a meropenem sin ajustar la dosis"
+  },
+  "explicaciones": {
+   "A": "Correcto. Con DepCr >130 el betalactámico se infradosifica: infusión prolongada o continua y dosis alta, con monitoreo.",
+   "B": "Alargar el intervalo reduce tiempo sobre la MIC.",
+   "C": "La DepCr medida es alta.",
+   "D": "El volumen de distribución suele ser mayor.",
+   "E": "Primero corregir la exposición."
   }
  },
  "MXD-4": {
@@ -21383,9 +21529,20 @@
   }
  },
  "RCAP-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Drenar primero con sonda; los fármacos no bastan"
+   "A": "Iniciar tamsulosina y finasterida por tres meses",
+   "B": "Colocar nefrostomías bilaterales como primer paso",
+   "C": "Hemodiálisis mientras la próstata reduce de tamaño",
+   "D": "Resección transuretral urgente sin drenar antes",
+   "E": "Drenar con sonda vesical y luego planear la cirugía"
+  },
+  "explicaciones": {
+   "A": "No alivian la presión alta a tiempo.",
+   "B": "El drenaje vesical es más simple y eficaz.",
+   "C": "No trata la causa.",
+   "D": "Se drena y se optimiza antes de operar.",
+   "E": "Correcto. La retención crónica de alta presión con daño renal se drena primero; los fármacos no bastan."
   }
  },
  "SNG-3": {
@@ -21511,13 +21668,20 @@
   }
  },
  "EMB-PE-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Persistir >12 semanas con sedimento activo sugiere glomerulopatía: estudiarla, incluida biopsia",
-   "B": "Es proteinuria ortostática; basta confirmarla con una muestra matutina y vigilar cada 6 meses, sin biopsia"
+   "A": "Glomerulopatía de base: estudiar y biopsiar",
+   "B": "Residuo de preeclampsia: repetir al año",
+   "C": "Proteinuria ortostática: muestra matutina",
+   "D": "Nefritis lúpica: iniciar prednisona ya",
+   "E": "Infección urinaria: cultivo y antibiótico"
   },
   "explicaciones": {
-   "B": "El sedimento activo con eritrocitos dismórficos y proteinuria de 1.2 g no se explica por proteinuria ortostática; vigilar sin biopsia retrasa el diagnóstico de una glomerulopatía."
+   "A": "Correcto. Proteinuria con sedimento activo a las 12 semanas sugiere glomerulopatía de base.",
+   "B": "La preeclampsia suele resolverse antes de 12 semanas.",
+   "C": "La hematuria dismórfica la descarta.",
+   "D": "Sin datos de lupus no se inicia tratamiento a ciegas.",
+   "E": "La hematuria dismórfica es glomerular."
   }
  },
  "EKD-1": {
@@ -21886,9 +22050,20 @@
   }
  },
  "PCV-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Las estatinas elevan la mortalidad en diálisis"
+   "A": "Protección directa del colesterol elevado en diálisis",
+   "B": "Protección cardiaca de la obesidad por mejor perfusión",
+   "C": "Toxicidad de las estatinas en pacientes sin reserva",
+   "D": "Confusión por desgaste proteico e inflamación",
+   "E": "Sesgo de supervivencia por donación y trasplante"
+  },
+  "explicaciones": {
+   "A": "No hay prueba causal de protección por colesterol alto.",
+   "B": "No es la explicación más aceptada.",
+   "C": "No explican esa asociación.",
+   "D": "Correcto. La llamada epidemiología inversa se explica sobre todo por inflamación y desgaste, que bajan colesterol, presión e IMC y elevan la mortalidad.",
+   "E": "No explica la asociación de los tres factores."
   }
  },
  "GFJ-4": {
@@ -22074,10 +22249,20 @@
   }
  },
  "FRJ-12": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Dalteparina sin medir anti-Xa",
-   "D": "Bivalirudina a dosis plena sin ajuste"
+   "A": "Enoxaparina 1 mg/kg cada 12 horas",
+   "B": "Fondaparinux 7.5 mg una vez al día",
+   "C": "Heparina no fraccionada ajustada con TTPa",
+   "D": "Dalteparina 200 U/kg una vez al día",
+   "E": "Rivaroxabán 15 mg cada 12 horas"
+  },
+  "explicaciones": {
+   "A": "Con DepCr <30 se acumula y requiere ajuste.",
+   "B": "Contraindicado con DepCr <30.",
+   "C": "Correcto. Vida media corta, reversible, medible y poco dependiente del riñón: ideal con cirugía próxima.",
+   "D": "Se acumula a dosis plena.",
+   "E": "No es parenteral y no se recomienda aquí."
   }
  },
  "FRJ-13": {
@@ -25312,6 +25497,125 @@
    "C": "El dato se validó en menores de 45.",
    "D": "El quiste dominante no predice por sí solo.",
    "E": "Define diagnóstico, no progresión rápida."
+  }
+ },
+ "NTC-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Fibrosis en bandas con arteriolopatía; cambiar litio a tacrolimus",
+   "B": "Glomeruloesclerosis colapsante con microquistes; iniciar esteroides",
+   "C": "Fibrosis intersticial con microquistes; ajustar litio con psiquiatría",
+   "D": "Infiltrado rico en IgG4 con microquistes; iniciar glucocorticoides",
+   "E": "Cristales tubulares de litio con vacuolas; suspender litio de inmediato"
+  },
+  "explicaciones": {
+   "A": "El tacrolimus no sustituye al litio.",
+   "B": "No es el patrón del litio.",
+   "C": "Correcto. La nefropatía crónica por litio es tubulointersticial con microquistes distales; se ajusta dosis y se decide en conjunto.",
+   "D": "No hay IgG4 en la nefrotoxicidad por litio.",
+   "E": "El litio no forma cristales."
+  }
+ },
+ "HHF-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Fracción excretada de calcio, que suele ser mayor de 0.02",
+   "B": "Fracción excretada de calcio, que suele ser menor de 0.01",
+   "C": "Gammagrafía con sestamibi para localizar un adenoma",
+   "D": "Medición de PTHrP para descartar neoplasia oculta",
+   "E": "Medición de calcitriol para descartar granulomatosis"
+  },
+  "explicaciones": {
+   "A": "FECa >0.02 apoya hiperparatiroidismo primario.",
+   "B": "Correcto. La hipercalcemia hipocalciúrica familiar (CASR) da calciuria baja con PTH normal o algo alta; FECa <0.01. No mejora con cirugía.",
+   "C": "No localiza nada en HHF.",
+   "D": "PTH no está suprimida.",
+   "E": "No explica PTH inapropiada."
+  }
+ },
+ "RVJ-6": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "La cirugía de revascularización es la primera opción",
+   "B": "Una velocidad sistólica de 180 cm/s la confirma",
+   "C": "La anticoagulación es el tratamiento de primera línea",
+   "D": "La angioplastia con stent es el abordaje inicial",
+   "E": "Suele presentarse en la primera semana postrasplante"
+  },
+  "explicaciones": {
+   "A": "La cirugía queda para fallo endovascular.",
+   "B": "180 cm/s no es diagnóstico.",
+   "C": "No corrige la estenosis.",
+   "D": "Correcto. Éxito técnico cercano a 90 % y reestenosis menor con stent.",
+   "E": "Aparece sobre todo entre los 3 y 6 meses o más."
+  }
+ },
+ "AZ2-8": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Falla anterógrada: inotrópico y no más diurético",
+   "B": "Congestión persistente: subir el diurético de asa",
+   "C": "Seudoempeoramiento: continuar la misma descongestión",
+   "D": "Depleción intravascular: suspender y dar 500 mL de salina",
+   "E": "Nefritis intersticial: suspender furosemida y dar esteroide"
+  },
+  "explicaciones": {
+   "A": "Correcto. Ondas que mejoran, creatinina alta y VTI de 12 cm (normal 18–22) indican bajo gasto.",
+   "B": "Las ondas mejoraron; no hay congestión residual clara.",
+   "C": "El salto de creatinina es grande y el gasto bajo.",
+   "D": "La congestión venosa no se resuelve con volumen ante gasto bajo.",
+   "E": "No hay datos de nefritis."
+  }
+ },
+ "OBS-6": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Gammagrafía DMSA con función cortical diferencial",
+   "B": "Renograma MAG3 con furosemida y vaciamiento",
+   "C": "Doppler con índice de resistencia del lado afectado",
+   "D": "Cistouretrografía miccional para reflujo de alto grado",
+   "E": "Urografía por resonancia sin contraste en T2"
+  },
+  "explicaciones": {
+   "A": "DMSA no evalúa drenaje.",
+   "B": "Correcto. t½ mayor de 20 min indica obstrucción, menor de 10 la descarta y da función diferencial.",
+   "C": "No confirma obstrucción funcional.",
+   "D": "No aplica para unión ureteropiélica.",
+   "E": "Muestra anatomía, no función de drenaje."
+  }
+ },
+ "AINS-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Nefritis intersticial con nefropatía membranosa por PLA2R",
+   "B": "Nefritis intersticial con lesión de cambios mínimos",
+   "C": "Nefritis intersticial con glomeruloesclerosis colapsante",
+   "D": "Nefritis intersticial con semilunas y depósitos de IgA",
+   "E": "Necrosis papilar con hialinosis segmentaria asociada"
+  },
+  "explicaciones": {
+   "A": "La membranosa por AINE es PLA2R negativa.",
+   "B": "Correcto. Los AINE causan nefrótico asociado a NTI en mayores de 50 años tras meses de uso; glomérulos casi normales.",
+   "C": "No es el patrón.",
+   "D": "No es el patrón de AINE.",
+   "E": "No explica la proteinuria nefrótica."
+  }
+ },
+ "HRP-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Hepatorrenal: falta de respuesta a la albúmina",
+   "B": "Hepatorrenal: cilindros granulosos y FENa menor de 1 %",
+   "C": "Necrosis tubular: NGAL alto y FENa mayor de 0.2 %",
+   "D": "Prerrenal: FENa menor de 1 % tras sangrado variceal",
+   "E": "Glomerulopatía por IgA asociada a la cirrosis"
+  },
+  "explicaciones": {
+   "A": "No responder a albúmina no distingue la NTA.",
+   "B": "FENa <0.2 % sería la que apoya hepatorrenal.",
+   "C": "Correcto. NGAL >220 µg/g y FENa >0.2 % favorecen NTA, con choque hemorrágico previo.",
+   "D": "FENa <1 % no define prerrenal en cirrosis.",
+   "E": "No hay proteinuria ni hematuria glomerular."
   }
  }
 }
