@@ -1231,10 +1231,21 @@
   }
  },
  "AZ32-1": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Perla revisada (nov 2026): Perla con criterio antiguo: el consenso ADQI-ICA 2024 eliminó el requisito de 48 h de albúmina 1 g/kg para diagnosticar SHR-LRA (y añadió criterio de diuresis); Fuente: Nadim MK et al. ADQI–ICA joint consensus, J Hepatol 2024;81(1):163-183 Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Perla revisada (nov 2026): Perla con criterio antiguo: el consenso ADQI-ICA 2024 eliminó el requisito de 48 h de albúmina 1 g/kg para diagnosticar SHR-LRA (y añadió criterio de diuresis); Fuente: Nadim MK et al. ADQI–ICA joint consensus, J Hepatol 2024;81(1):163-183 Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "ADQI-ICA 2024: el SHR-LRA ya no exige 48 h de albúmina; basta no responder al volumen, sin choque ni daño estructural.",
   "opciones": {
-   "B": "Nefropatía por colemia"
+   "A": "Lesión renal aguda por síndrome hepatorrenal",
+   "B": "Lesión renal aguda por nefropatía colémica",
+   "C": "Enfermedad renal crónica por síndrome hepatorrenal",
+   "D": "Lesión renal aguda por necrosis tubular tóxica",
+   "E": "Lesión renal aguda prerrenal por diuréticos"
+  },
+  "explicaciones": {
+   "A": "Correcto. Cirrosis con ascitis, orina sin alteraciones y FENa <0.2 %, sin hipovolemia al POCUS.",
+   "B": "La colemia da cilindros y pigmento; aquí el sedimento es normal.",
+   "C": "Es agudo: creatinina de 0.6 a 2.4.",
+   "D": "No hay cilindros granulosos ni FENa alta.",
+   "E": "El POCUS no muestra depleción."
   }
  },
  "AZ32-2": {
@@ -1974,12 +1985,23 @@
   }
  },
  "AZ30-3": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: repetir un antígeno HLA del injerto previo es riesgo alto aunque el anticuerpo ya no se detecte.",
   "caso": "Hombre de 39 años, en lista para segundo trasplante; perdió el primero hace 8 años. Hoy su single antigen no muestra anticuerpos anti-HLA y su PRA es 0%.",
-  "enunciado": "¿Por qué importa su historia de exposición a factores sensibilizantes?",
+  "enunciado": "¿Por qué importa su historia de sensibilización?",
   "opciones": {
-   "D": "Obliga a repetir con suero diluido por efecto prozona"
+   "A": "Puede ignorarse, ya que hoy no hay anticuerpos",
+   "B": "Puede haber respuesta de memoria no detectada hoy",
+   "C": "Obliga a descartar prozona con suero diluido",
+   "D": "Obliga a repetir la tipificación del donante nuevo",
+   "E": "Aumenta el riesgo de rechazo hiperagudo por CDC"
+  },
+  "explicaciones": {
+   "A": "La exposición previa sigue importando.",
+   "B": "Correcto. Con anticuerpos negativos hoy, los alelos compartidos con el primer injerto pueden reactivar memoria (consenso STAR).",
+   "C": "La dilución no es la razón.",
+   "D": "No cambia la tipificación.",
+   "E": "Con CDC negativo no habrá hiperagudo típico."
   }
  },
  "AZ30-4": {
@@ -2281,15 +2303,23 @@
   }
  },
  "AZ4-3": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla E/e′: <8, presiones de llenado normales; >14 (promedio), elevadas.",
   "opciones": {
    "A": "Relación E/eʹ septal de 4",
-   "B": "Aurícula izquierda dilatada",
+   "B": "Relación E/eʹ septal de 16",
    "C": "Velocidad eʹ septal de 4 cm/s",
-   "D": "Derrame pleural bilateral fino",
+   "D": "Aurícula izquierda muy dilatada",
    "E": "Líneas B pulmonares difusas"
-  }
+  },
+  "explicaciones": {
+   "A": "Correcto. E/eʹ <8 indica presiones izquierdas normales: la congestión es de origen derecho.",
+   "B": "Indica presión izquierda alta.",
+   "C": "Sugiere disfunción diastólica.",
+   "D": "Sugiere presión izquierda crónicamente alta.",
+   "E": "Indican congestión pulmonar."
+  },
+  "enunciado": "¿Qué hallazgo sugiere falla derecha aislada?"
  },
  "AZ4-4": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Clasificación: trata del ecocardiograma y la repercusión cardiovascular en ERC/HD, no de un trastorno hidroelectrolítico. · Endurecida 26 dic 2026",
@@ -3848,14 +3878,24 @@
   }
  },
  "AZ18-8": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Prueba de robo: si el pulso o la oximetría digital mejoran al ocluir la fístula, el robo se confirma.",
   "opciones": {
-   "A": "Observar 3 meses, porque el robo es autolimitado",
-   "B": "Aumentar el flujo de la FAV con ejercicio de la mano",
-   "C": "Evaluación vascular urgente y revascularizar",
-   "E": "Aumentar el Qb para mejorar el flujo a la mano"
-  }
+   "A": "Valoración vascular urgente para corregir el robo",
+   "B": "Ejercitar la mano para aumentar el flujo del acceso",
+   "C": "Observar tres meses, pues el robo suele ceder solo",
+   "D": "Ligar la fístula y colocar un injerto en el mismo brazo",
+   "E": "Infiltrar heparina y continuar usando la fístula"
+  },
+  "explicaciones": {
+   "A": "Correcto. Dolor en reposo o lesión digital es isquemia significativa: revisión urgente con banding, DRIL o RUDI.",
+   "B": "Aumentar flujo empeora el robo.",
+   "C": "Puede perderse el dígito.",
+   "D": "El injerto distal repite el robo; no es la primera medida.",
+   "E": "La heparina no corrige el robo."
+  },
+  "enunciado": "¿Cuál es la conducta correcta?",
+  "clave": "A"
  },
  "AZ18-9": {
   "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -4303,10 +4343,24 @@
   "enunciado": "¿Cómo calculas su volumen renal ajustado a la talla?"
  },
  "AZ24-8": {
-  "motivo": "La perla repetía la explicación. Viñeta añadida; la clave 1E se deduce del crecimiento >6% anual.",
+  "motivo": "La perla repetía la explicación. Viñeta añadida; la clave 1E se deduce del crecimiento >6% anual. · Endurecida 26 dic 2026",
   "perla": "Clases de Mayo por crecimiento anual: 1A <1.5 %, 1B 1.5–3 %, 1C 3–4.5 %, 1D 4.5–6 % y 1E >6 %.",
-  "caso": "Hombre de 27 años con PQRAD de afectación bilateral difusa (clase 1), TFGe 95 mL/min/1.73 m². Por su volumen ajustado a la talla, el nomograma de Mayo estima un crecimiento renal anual mayor de 6%.",
-  "enunciado": "¿Qué subclase de Mayo le corresponde?"
+  "caso": "Hombre de 27 años con PQRAD de afectación bilateral difusa, TFGe 95 mL/min/1.73 m². Su volumen renal total ajustado a la talla es de 800 mL/m.",
+  "enunciado": "¿Qué subclase de Mayo le corresponde?",
+  "opciones": {
+   "A": "Clase 1D, con crecimiento anual de 4.5 a 6 %",
+   "B": "Clase 1E, con crecimiento anual mayor de 6 %",
+   "C": "Clase 1C, con crecimiento anual de 3 a 4.5 %",
+   "D": "Clase 1B, con crecimiento anual de 1.5 a 3 %",
+   "E": "Clase 1A, con crecimiento anual menor de 1.5 %"
+  },
+  "explicaciones": {
+   "A": "1D exige 4.5–6 %; aquí es 6.4 %.",
+   "B": "Correcto. Crecimiento = (800/150)^(1/27) − 1 ≈ 6.4 % anual, que es clase 1E.",
+   "C": "Muy por debajo del valor calculado.",
+   "D": "Muy por debajo del valor calculado.",
+   "E": "No corresponde a este crecimiento."
+  }
  },
  "AZ24-9": {
   "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -7060,8 +7114,22 @@
   }
  },
  "TUB-2": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: V1 contrae vasos y V2 mueve agua; la desmopresina es selectiva de V2."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Trampa: V1 contrae vasos y V2 mueve agua; la desmopresina es selectiva de V2.",
+  "opciones": {
+   "A": "V2 apical, AMPc-PKA e inserción basolateral de acuaporina 2",
+   "B": "V1 basolateral, calcio-PKC e inserción apical de acuaporina 2",
+   "C": "V2 basolateral, AMPc-PKA e inserción apical de acuaporina 2",
+   "D": "V2 basolateral, GMPc-PKG e inserción apical de acuaporina 3",
+   "E": "V2 basolateral, AMPc-PKA e inserción apical de acuaporina 1"
+  },
+  "explicaciones": {
+   "A": "El receptor V2 es basolateral.",
+   "B": "V1 es vasoconstrictor.",
+   "C": "Correcto. La ADH activa V2, sube AMPc y PKA e inserta acuaporina 2 apical; AQP3 y 4 sacan el agua.",
+   "D": "La vía es AMPc, no GMPc.",
+   "E": "AQP1 está en proximal y asa descendente."
+  }
  },
  "PRO-3": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
@@ -9010,15 +9078,23 @@
   }
  },
  "CIR-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "perla": "Dato: la disfunción circulatoria posparacentesis se define por renina que sube >50 % al sexto día.",
   "opciones": {
-   "D": "Hiperaldosteronismo primario; se corrige con cirugía o con espironolactona a dosis altas de forma permanente",
-   "B": "Síndrome hepatorrenal tipo LRA, que se previene con terlipresina profiláctica antes de la paracentesis"
+   "A": "Disfunción circulatoria; albúmina de 1 a 2 g por litro extraído",
+   "B": "Síndrome hepatorrenal; terlipresina profiláctica antes de puncionar",
+   "C": "Insuficiencia suprarrenal; hidrocortisona antes de la paracentesis",
+   "D": "Disfunción circulatoria; salina al 0.9 % un litro por cada tres",
+   "E": "Disfunción circulatoria; albúmina de 6 a 8 g por litro extraído"
   },
   "explicaciones": {
-   "B": "La prevención de la disfunción circulatoria posparacentesis es la albúmina; la terlipresina profiláctica no es el estándar."
-  }
+   "A": "Dosis insuficiente.",
+   "B": "El desencadenante es la paracentesis sin expansión.",
+   "C": "No es la causa.",
+   "D": "La salina es inferior a la albúmina.",
+   "E": "Correcto. Paracentesis >5 L sin expansión activa SRAA y ADH; se previene con albúmina 6–8 g por litro."
+  },
+  "enunciado": "¿Cuál es el fenómeno y su prevención?"
  },
  "OBM-2": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -10534,16 +10610,21 @@
   "perla": "Regla: para TB urinaria, cultiva 3 orinas matutinas consecutivas."
  },
  "TBR-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "perla": "Dato: el riñón «en masilla» (autonefrectomía calcificada) es la etapa final de la TB renal.",
   "opciones": {
-   "A": "Fístula arteriovenosa; se maneja con embolización superselectiva y tratamiento antituberculoso concomitante",
-   "C": "Carcinoma de células renales; se maneja con nefrectomía radical y vigilancia de la recurrencia local",
-   "D": "Calcificación difusa con autonefrectomía; nefrectomía temprana de rutina, antes de completar el esquema antituberculoso estándar",
-   "E": "Síndrome nefrótico; se maneja con esteroides, antiproteinúricos y control estricto de la presión"
+   "A": "Fístula arteriovenosa; tratamiento antituberculoso y embolización",
+   "B": "Estenosis ureteral obstructiva; tratamiento antituberculoso y derivación",
+   "C": "Carcinoma urotelial; tratamiento antituberculoso y nefroureterectomía",
+   "D": "Autonefrectomía; nefrectomía temprana antes del esquema antituberculoso",
+   "E": "Amiloidosis renal; tratamiento antituberculoso con colchicina diaria"
   },
   "explicaciones": {
-   "D": "La complicación más frecuente es la estenosis ureteral; la nefrectomía no es de rutina y el tratamiento antituberculoso va primero."
+   "A": "No es la complicación habitual.",
+   "B": "Correcto. La uropatía obstructiva por estenosis es la más frecuente: antituberculosos, catéter o nefrostomía y reparación si persiste.",
+   "C": "No es la complicación esperada.",
+   "D": "No se opera antes de tratar.",
+   "E": "La amiloidosis es menos frecuente."
   }
  },
  "TBR-3": {
@@ -12772,7 +12853,22 @@
   "referencias": [
    "Spasovski G et al. Nephrol Dial Transplant 2014;29(S2):i1 (Guía europea de hiponatremia)",
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del metabolismo del agua)"
-  ]
+  ],
+  "opciones": {
+   "A": "SIADH: Posm baja, Uosm menor de 100, Na urinario mayor de 30",
+   "B": "Hipovolemia: Posm baja, Uosm alta, Na urinario menor de 20",
+   "C": "Polidipsia: Posm baja, Uosm menor de 100, Na urinario bajo",
+   "D": "SIADH: Posm baja, Uosm mayor de 100, Na urinario mayor de 30",
+   "E": "Seudohiponatremia: Posm normal con Na medido falsamente bajo"
+  },
+  "explicaciones": {
+   "A": "La Uosm del SIADH es >100.",
+   "B": "No hay datos de hipovolemia y el Na urinario es alto.",
+   "C": "La Uosm sería baja.",
+   "D": "Correcto. Euvolémica, Uosm 490, Na urinario 62, con tiroides y suprarrenal normales: SIADH.",
+   "E": "La Posm está baja, no normal."
+  },
+  "motivo": " · Endurecida 26 dic 2026"
  },
  "HNA-2": {
   "referencias": [
@@ -13412,15 +13508,20 @@
    "Comprehensive Clinical Nephrology, 7.ª ed. (onconefrología: microangiopatía por fármacos)"
   ],
   "opciones": {
-   "B": "Reiniciar gemcitabina con vigilancia semanal de hemoglobina, plaquetas y LDH, y suspenderla si hay recaída",
-   "E": "Reexponer a gemcitabina a la mitad de la dosis, lo que evita la recurrencia de la microangiopatía",
-   "C": "No reexponer a gemcitabina; otro esquema, bloqueo del SRAA y vigilancia renal por riesgo de ERC residual"
+   "A": "Reiniciar gemcitabina con eculizumab como profilaxis",
+   "B": "Reiniciar gemcitabina y vigilar LDH y plaquetas semanales",
+   "C": "No reexponer a gemcitabina y vigilar la función renal",
+   "D": "Reiniciar gemcitabina a la mitad de la dosis previa",
+   "E": "Reiniciar gemcitabina con premedicación de prednisona"
   },
   "explicaciones": {
-   "B": "La MAT puede recurrir con daño renal irreversible antes de detectarse; no se reexpone.",
-   "E": "Reducir la dosis no evita la recurrencia de la MAT por gemcitabina."
+   "A": "No hay prueba de profilaxis.",
+   "B": "Vigilar no previene el daño.",
+   "C": "Correcto. La reexposición puede dar recaída grave; se elige otro esquema, se bloquea el SRAA y se vigila ERC residual.",
+   "D": "La MAT es dosis acumulada; reducir no basta.",
+   "E": "No es hipersensibilidad."
   },
-  "motivo": "B («sin riesgo de recurrencia») y E («el riesgo desaparece») eran absurdos; se reescriben plausibles."
+  "motivo": "B («sin riesgo de recurrencia») y E («el riesgo desaparece») eran absurdos; se reescriben plausibles. · Endurecida 26 dic 2026"
  },
  "HVN-3": {
   "referencias": [
@@ -14547,7 +14648,23 @@
  "ANT-2": {
   "referencias": [
    "Comprehensive Clinical Nephrology (trastornos minerales y óseos)"
-  ]
+  ],
+  "opciones": {
+   "A": "Calcifilaxis; la warfarina impide carboxilar la proteína C anticoagulante",
+   "B": "Necrosis por warfarina; el déficit inicial de proteína C trombosa la piel",
+   "C": "Necrosis por warfarina; el INR alto rompe capilares de la grasa subcutánea",
+   "D": "Calcifilaxis; la warfarina impide carboxilar la proteína Gla de la matriz",
+   "E": "Embolia de colesterol; la warfarina destapa placas y ocluye arteriolas"
+  },
+  "explicaciones": {
+   "A": "La calcificación se debe a MGP, no a proteína C.",
+   "B": "La necrosis por warfarina ocurre en los primeros días.",
+   "C": "El INR no explica las lesiones retiformes.",
+   "D": "Correcto. Placas retiformes dolorosas en diálisis: calcifilaxis. La warfarina inactiva la proteína Gla de la matriz, inhibidor de calcificación.",
+   "E": "No hay dato de cateterismo ni eosinofilia."
+  },
+  "motivo": " · Endurecida 26 dic 2026",
+  "clave": "D"
  },
  "SRC-2": {
   "referencias": [
@@ -15296,16 +15413,21 @@
  },
  "COL-4": {
   "opciones": {
-   "B": "La mejoría es hemodinámica, por el bloqueo del SRAA; la lesión podocitaria no cambia al retirar el fármaco",
-   "E": "La remisión al retirar el agente también es la regla en la colapsante idiopática, sin inmunosupresión",
-   "C": "La colapsante responde bien a esteroides, incluida la secundaria a bisfosfonatos o interferón en dosis altas y prolongadas"
+   "A": "La causa define el pronóstico; la inducida por fármaco puede remitir",
+   "B": "La variante define el pronóstico; la colapsante progresa sin remitir",
+   "C": "La mejoría es hemodinámica por el bloqueo y la lesión sigue activa",
+   "D": "La colapsante por fármacos suele requerir esteroides para remitir",
+   "E": "La idiopática remite igual que la secundaria al retirar el agente"
   },
   "explicaciones": {
-   "B": "Retirar el bisfosfonato es la medida principal y permite la remisión de la lesión podocitaria.",
-   "E": "La colapsante idiopática responde poco y progresa; la remisión al retirar el agente es propia de las secundarias.",
-   "C": "La colapsante responde mal a esteroides; la secundaria a fármacos mejora sobre todo al retirar el agente."
+   "A": "Correcto. La colapsante idiopática y por APOL1/VIH tiene mal pronóstico, pero la inducida por pamidronato o interferón puede remitir.",
+   "B": "Hay formas reversibles.",
+   "C": "La mejoría de la proteinuria y creatinina refleja recuperación al retirar la causa.",
+   "D": "No suelen requerirlos.",
+   "E": "La idiopática no remite al retirar un agente."
   },
-  "motivo": "B y E («siempre progresa», «nunca remite») se descalificaban solos; se reescriben plausibles. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "B y E («siempre progresa», «nunca remite») se descalificaban solos; se reescriben plausibles. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
+  "enunciado": "¿Cuál es la afirmación más exacta?"
  },
  "CRT-3": {
   "opciones": {
@@ -16009,7 +16131,21 @@
  "UREA-1": {
   "caso": "Mujer de 70 años con SIADH idiopático, euvolémica. Pese a restringir líquidos a 1 L/día persiste Na 126 mmol/L, osmolalidad urinaria 520 mOsm/kg y Na urinario 60 mmol/L. Se decide iniciar urea oral.",
   "enunciado": "¿Cuál es el mecanismo de la urea y su dosis habitual?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación."
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Aumenta la carga osmolar y el agua libre; 1 a 3 g al día",
+   "B": "Bloquea el receptor V2 en el colector; 15 a 60 g al día",
+   "C": "Aumenta la carga osmolar y el agua libre; 15 a 60 g al día",
+   "D": "Inhibe la adenilato ciclasa medular; 15 a 60 g al día",
+   "E": "Aumenta la reabsorción proximal de Na; 100 a 150 g al día"
+  },
+  "explicaciones": {
+   "A": "Dosis insuficiente.",
+   "B": "Ese es el mecanismo de tolvaptán.",
+   "C": "Correcto. Es soluto: con Uosm fija aumenta el volumen urinario; 15–60 g/día según la guía.",
+   "D": "Ese es el de la demeclociclina.",
+   "E": "Mecanismo y dosis erróneos."
+  }
  },
  "PCN-1": {
   "caso": "Mujer de 61 años con cirrosis alcohólica Child-Pugh B y ascitis a tensión refractaria a diuréticos. PA 104/62 mmHg, creatinina 1.0 mg/dL y Na 131 mmol/L. Se realiza paracentesis evacuadora y se extraen 7 L.",
@@ -16252,10 +16388,20 @@
  "CVJ-3": {
   "caso": "Hombre de 61 años con nefropatía diabética, sin síntomas cardiovasculares, inicia hemodiálisis por catéter; tiene edema y está 5 kg por encima de su peso estimado.",
   "enunciado": "Según KDOQI, ¿cuál es la evaluación cardiaca más adecuada?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Ecocardiograma si hay síntomas de insuficiencia cardiaca",
-   "C": "Prueba de esfuerzo en banda de rutina al inicio"
+   "A": "ECG al inicio y ecocardiograma al lograr el peso seco",
+   "B": "ECG al inicio y ecocardiograma antes de la primera sesión",
+   "C": "Ecocardiograma solo si aparecen síntomas de falla cardiaca",
+   "D": "Prueba de esfuerzo de rutina antes del primer año",
+   "E": "Coronariografía rutinaria al iniciar la diálisis"
+  },
+  "explicaciones": {
+   "A": "Correcto. KDOQI: ECG al inicio y anual; ecocardiograma 1–3 meses tras alcanzar peso seco, en día interdialítico.",
+   "B": "Con sobrecarga el eco da datos erróneos.",
+   "C": "Se recomienda aun sin síntomas.",
+   "D": "No de rutina.",
+   "E": "No de rutina."
   }
  },
  "CVJ-4": {
@@ -16265,7 +16411,21 @@
  },
  "CVJ-9": {
   "nivel": "dato",
-  "motivo": "Enunciados epidemiológicos sobre muerte súbita en diálisis: sin decisión clínica."
+  "motivo": "Enunciados epidemiológicos sobre muerte súbita en diálisis: sin decisión clínica. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "El riesgo de muerte súbita es máximo tras cinco años de diálisis",
+   "B": "La prevención primaria con desfibrilador aplica con FEVI de 45 %",
+   "C": "El riesgo de muerte súbita es máximo en los primeros 2 meses",
+   "D": "El dializado con potasio menor de 2 mmol/L reduce los paros",
+   "E": "La diálisis peritoneal tiene más paros que la hemodiálisis al inicio"
+  },
+  "explicaciones": {
+   "A": "El riesgo es temprano.",
+   "B": "Se considera con FEVI ≤35 %.",
+   "C": "Correcto. La tasa más alta es en los primeros dos meses tras iniciar hemodiálisis.",
+   "D": "El potasio muy bajo aumenta arritmias.",
+   "E": "Ocurre al contrario."
+  }
  },
  "BIJ-3": {
   "caso": "Hombre de 58 años con ERC G4 (TFGe 21 mL/min/1.73 m²) por nefropatía diabética, en preparación para diálisis. No tiene registro de vacunas previas y no planea viajar.",
@@ -16317,7 +16477,21 @@
  "BIJ-6": {
   "caso": "Hombre de 52 años con 2 años en hemodiálisis recibió dos esquemas completos de vacuna contra hepatitis B a dosis doble; sus anti-HBs siguen en 4 mUI/mL. Linfocitos totales e inmunoglobulinas son normales.",
   "enunciado": "¿Qué explica principalmente la falta de respuesta?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación."
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Hipogammaglobulinemia por pérdida de células B",
+   "B": "Deficiencia de linfocitos T reguladores circulantes",
+   "C": "Desviación de la respuesta hacia el fenotipo Th2",
+   "D": "Disfunción de las células presentadoras de antígeno",
+   "E": "Aumento patológico del cociente CD4 a CD8"
+  },
+  "explicaciones": {
+   "A": "Inmunoglobulinas y linfocitos son normales.",
+   "B": "Los T reguladores no explican la falla vacunal.",
+   "C": "Predomina Th1 con activación crónica.",
+   "D": "Correcto. Al usar células presentadoras sanas o coestimulación, la proliferación T se normaliza.",
+   "E": "No es el mecanismo descrito."
+  }
  },
  "BIJ-9": {
   "caso": "Hombre de 64 años en hemodiálisis con hemorragia digestiva alta por angiodisplasias; persiste la hematemesis pese a 4 concentrados eritrocitarios, diálisis intensificada y dos dosis de desmopresina. Hb 7.1 g/dL y plaquetas 210 000/µL.",
@@ -16386,14 +16560,20 @@
  },
  "NUJ-2": {
   "nivel": "dato",
-  "motivo": "Asociación epidemiológica IMC-supervivencia en HD: enunciado de dato, sin decisión clínica. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Asociación epidemiológica IMC-supervivencia en HD: enunciado de dato, sin decisión clínica. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "El IMC alto aumenta la mortalidad en diálisis",
-   "C": "La obesidad no limita el acceso al trasplante",
-   "D": "El efecto se explica por menor inflamación en los obesos"
+   "A": "IMC alto se asocia a peor supervivencia, salvo obesidad mórbida",
+   "B": "IMC alto se asocia a mejor supervivencia por más masa grasa visceral",
+   "C": "IMC distingue bien músculo y grasa como predictor de mortalidad",
+   "D": "IMC alto no influye en el acceso al trasplante renal",
+   "E": "IMC alto se asocia a mejor supervivencia, salvo obesidad mórbida"
   },
   "explicaciones": {
-   "D": "Puede reflejar inflamación en los de bajo peso o reserva fisiológica; no hay una explicación única."
+   "A": "La relación es inversa.",
+   "B": "La grasa visceral se asocia a peor riesgo.",
+   "C": "El IMC no distingue composición.",
+   "D": "La obesidad limita el acceso.",
+   "E": "Correcto. Epidemiología inversa: mejor supervivencia con IMC alto, que no aplica a la obesidad mórbida."
   }
  },
  "NUJ-6": {
@@ -16809,7 +16989,22 @@
  },
  "NDJ-12": {
   "nivel": "dato",
-  "motivo": "Recuerdo de resultados de varios ensayos; una viñeta no cambia el razonamiento."
+  "motivo": "Recuerdo de resultados de varios ensayos; una viñeta no cambia el razonamiento. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "BEACON: bardoxolona redujo eventos renales",
+   "B": "PERL: alopurinol frenó la caída en DM1",
+   "C": "SONAR: atrasentán redujo eventos renales",
+   "D": "TREAT: darbepoetina frenó la progresión",
+   "E": "FIGARO: finerenona no redujo eventos CV"
+  },
+  "explicaciones": {
+   "A": "BEACON se detuvo por insuficiencia cardiaca.",
+   "B": "PERL fue neutro.",
+   "C": "Correcto. Atrasentán redujo eventos renales, con más retención de líquidos y anemia.",
+   "D": "TREAT fue neutro y aumentó EVC.",
+   "E": "FIGARO redujo eventos cardiovasculares."
+  },
+  "enunciado": "¿Qué resultado es correcto?"
  },
  "IVJ-3": {
   "caso": "Mujer de 34 años, sana, con cuatro cistitis por E. coli en el último año, todas en las 24–48 h posteriores al coito. Urocultivo de control negativo y ultrasonido renal y vesical normal.",
@@ -16985,9 +17180,20 @@
  "MTJ-3": {
   "caso": "Niño de 8 años con anemia hemolítica, plaquetas 45,000/µL y creatinina 2.4 mg/dL tras una infección respiratoria. Shiga toxina negativa y ADAMTS13 de 70 %; se detecta variante heterocigota aislada de MCP (CD46).",
   "enunciado": "¿Qué evolución es la esperada?",
-  "motivo": "Viñeta de SHUa por MCP; misma clave. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Viñeta de SHUa por MCP; misma clave. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "D": "Recurrencia en la mayoría de los injertos"
+   "A": "Progresión a diálisis tras el primer episodio",
+   "B": "Respuesta sostenida solo con recambio plasmático",
+   "C": "Recaídas frecuentes con buen pronóstico renal",
+   "D": "Recurrencia frecuente en el injerto trasplantado",
+   "E": "Inicio característico en menores de un año"
+  },
+  "explicaciones": {
+   "A": "La mayoría se recupera.",
+   "B": "No necesita plasma para remitir.",
+   "C": "Correcto. La variante aislada de MCP suele remitir, recae y conserva la función; el injerto la corrige.",
+   "D": "MCP se expresa en el injerto donante: recurrencia rara.",
+   "E": "Suele iniciar en la niñez tardía o adultez."
   }
  },
  "MTJ-4": {
@@ -17222,10 +17428,20 @@
  "TIJ-10": {
   "caso": "Hombre de 52 años con creatinina de 2.8 mg/dL y omeprazol desde hace 6 meses. La biopsia muestra nefritis intersticial con granulomas no caseificantes; la tinción de Ziehl-Neelsen es negativa y no hay depósitos.",
   "enunciado": "¿Qué interpretación de la biopsia es correcta?",
-  "motivo": "Viñeta con biopsia granulomatosa; misma clave. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Viñeta con biopsia granulomatosa; misma clave. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "D": "Muestra depósitos inmunes por lo regular",
-   "E": "La causa idiopática está excluida"
+   "A": "Confirma sarcoidosis por los granulomas sin necrosis caseosa",
+   "B": "Sugiere fármacos, sarcoidosis o infección, y requiere correlación",
+   "C": "Excluye tuberculosis porque el Ziehl-Neelsen es negativo",
+   "D": "Indica depósitos inmunes glomerulares no visibles todavía",
+   "E": "Excluye causa farmacológica por haber granulomas sin eosinófilos"
+  },
+  "explicaciones": {
+   "A": "Sarcoidosis es diagnóstico de exclusión.",
+   "B": "Correcto. Omeprazol, rifampicina y sulfas, además de sarcoidosis, micobacterias, hongos o GPA.",
+   "C": "El ZN negativo no descarta.",
+   "D": "No hay depósitos.",
+   "E": "Los fármacos causan granulomas."
   }
  },
  "LTJ-3": {
@@ -22082,9 +22298,20 @@
   }
  },
  "CVJ-6": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Mejoría de supervivencia igual a la general"
+   "A": "Elevación del ST más frecuente que en otros",
+   "B": "Más reperfusión temprana y más sangrado mortal",
+   "C": "Menor error diagnóstico, con más comorbilidad",
+   "D": "Presentación atípica, con menos reperfusión",
+   "E": "Supervivencia que mejoró igual que en la general"
+  },
+  "explicaciones": {
+   "A": "El ST elevado es menos frecuente.",
+   "B": "Se reperfunde menos.",
+   "C": "El error diagnóstico es mayor.",
+   "D": "Correcto. En diálisis hay más diagnóstico erróneo, menos ST elevado y menos reperfusión.",
+   "E": "La mejoría fue menor."
   }
  },
  "BIJ-2": {
@@ -25915,5 +26142,58 @@
    "D": "Correcto. Alto flujo depura parcialmente: carga 20–25 mg/kg, reposición tras cada sesión y valle 15–20 mg/L.",
    "E": "Carga baja y esquema no apto en HD."
   }
+ },
+ "ABN-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Cefazolina 2 g, 2 g y 3 g antes de cada sesión",
+   "B": "Cefazolina 2 g cada 8 horas sin ajuste por diálisis",
+   "C": "Vancomicina 1 g tras cada sesión con valle de 15 a 20",
+   "D": "Daptomicina 4 mg/kg tras cada sesión por dos semanas",
+   "E": "Cefazolina 2 g, 2 g y 3 g al terminar cada sesión"
+  },
+  "explicaciones": {
+   "A": "Antes de la sesión se remueve.",
+   "B": "Se acumularía con riesgo de neurotoxicidad.",
+   "C": "Vancomicina es inferior en MSSA.",
+   "D": "Daptomicina no es superior y 4 mg/kg es baja.",
+   "E": "Correcto. Cefazolina post-HD supera a vancomicina en MSSA; la duración depende de la respuesta."
+  },
+  "enunciado": "¿Cuál es el esquema definitivo más adecuado?"
+ },
+ "AML-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Vigilancia anual hasta que aparezcan síntomas",
+   "B": "Embolización selectiva preventiva como primera opción",
+   "C": "Everolimus para reducir volumen y riesgo de sangrado",
+   "D": "Sirolimus solo si la lesión supera 10 cm",
+   "E": "Nefrectomía parcial de la lesión de mayor tamaño"
+  },
+  "explicaciones": {
+   "A": "Con 5 cm hay riesgo de sangrado.",
+   "B": "La embolización se reserva sobre todo para sangrado.",
+   "C": "Correcto. En esclerosis tuberosa con angiomiolipoma >3 cm, el inhibidor de mTOR reduce volumen (EXIST-2).",
+   "D": "El umbral es 3 cm.",
+   "E": "En TSC se preserva el parénquima."
+  }
+ },
+ "RXJ-5": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Menos de 10 % de los carcinomas renales se hallan por accidente",
+   "B": "La mayoría de los carcinomas renales se hallan de forma incidental",
+   "C": "Los quistes renales simples son raros después de los 60 años",
+   "D": "La PET con FDG es el estudio ideal de la masa renal primaria",
+   "E": "Las masas sólidas de 3 cm suelen ser seudotumores benignos"
+  },
+  "explicaciones": {
+   "A": "Son mayoría.",
+   "B": "Correcto. Cerca de 70 % de los carcinomas renales son incidentales.",
+   "C": "Son muy frecuentes.",
+   "D": "La FDG se excreta por orina.",
+   "E": "Hay que asumir malignidad hasta caracterizar."
+  },
+  "enunciado": "¿Qué dato es correcto sobre este hallazgo?"
  }
 }
