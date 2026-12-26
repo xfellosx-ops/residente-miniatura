@@ -311,15 +311,23 @@
   }
  },
  "AZ8-8": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa de examen: un anti-dsDNA alto aislado, sin clínica ni proteinuria nueva, no obliga a escalar la inmunosupresión.",
   "caso": "Mujer de 30 años con nefritis lúpica clase IV en respuesta completa. Su anti-dsDNA bajó de 400 a 60 UI/mL y hoy reporta 110 UI/mL, con C3 normal y sedimento inactivo.",
   "enunciado": "¿Cómo deben interpretarse sus títulos de anti-dsDNA?",
   "opciones": {
-   "B": "Se negativizan en la mayoría de los pacientes",
-   "C": "Los estudios no los han asociado con el pronóstico renal",
-   "D": "No deben vigilarse porque su utilidad es diagnóstica",
-   "E": "Su título aislado decide el tratamiento"
+   "A": "Se interpretan mejor por sus cambios a lo largo del tiempo",
+   "B": "Se normalizan con la remisión en casi todos los pacientes",
+   "C": "No se asocian con el riesgo de recaída renal en seguimiento",
+   "D": "Su elevación aislada obliga a intensificar el tratamiento",
+   "E": "Su título predice la clase histológica de la siguiente recaída"
+  },
+  "explicaciones": {
+   "A": "Correcto. La tendencia, junto con complemento, sedimento y proteinuria, orienta el riesgo de recaída.",
+   "B": "Muchos pacientes mantienen títulos positivos en remisión.",
+   "C": "Un aumento de al menos el doble predice recaída.",
+   "D": "No se trata un número aislado sin actividad clínica.",
+   "E": "No predice la clase histológica; eso lo define la biopsia."
   }
  },
  "AZ8-10": {
@@ -1436,12 +1444,23 @@
   }
  },
  "AZ17-7": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Trampa: ajusta el valganciclovir a la TFG; la sobredosis da leucopenia y la subdosis favorece resistencia.",
   "opciones": {
-   "D": "Maribavir oral",
-   "E": "Foscarnet IV"
-  }
+   "A": "Letermovir 480 mg cada 24 horas",
+   "B": "Foscarnet 60 mg/kg cada 8 horas",
+   "C": "Valganciclovir 900 mg cada 12 horas",
+   "D": "Maribavir 400 mg cada 12 horas",
+   "E": "Valganciclovir 900 mg cada 24 horas"
+  },
+  "explicaciones": {
+   "A": "Letermovir es profiláctico, no terapéutico.",
+   "B": "Foscarnet es nefrotóxico y se reserva para resistencia.",
+   "C": "Correcto. Enfermedad estable con vía oral: valganciclovir a dosis de tratamiento; VICTOR mostró no inferioridad frente a ganciclovir IV. Ajustar a función renal y citopenias.",
+   "D": "Maribavir se reserva para refractario o resistente.",
+   "E": "Esa es dosis de profilaxis."
+  },
+  "caso": "Receptor de TR con TFGe estable de 65 mL/min, fiebre, citopenias y DNAemia-CMV de 11,600 UI/mL, y tolerancia a la vía oral."
  },
  "AZ17-8": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
@@ -3104,14 +3123,23 @@
   }
  },
  "AZ23-8": {
-  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: en HD convienen antihipertensivos que no se dializan, como amlodipino o carvedilol.",
   "caso": "Mujer de 63 años en HD con TA interdialítica de 150/92 mmHg pese a optimizar el peso seco. Debes elegir el siguiente antihipertensivo y explicarle qué evidencia directa existe en diálisis.",
   "enunciado": "¿Qué afirmación interpreta correctamente esa evidencia farmacológica?",
   "opciones": {
-   "A": "El amlodipino redujo la mortalidad en la HD",
-   "C": "La clonidina tiene ensayos grandes que respaldan su uso crónico",
-   "D": "Atenolol aumentó la mortalidad en el HDPAL"
+   "A": "El amlodipino redujo la mortalidad total en un ensayo grande en HD",
+   "B": "El lisinopril fue superior al atenolol en eventos en el ensayo HDPAL",
+   "C": "La espironolactona redujo eventos cardiovasculares en ACHIEVE y ALCHEMIST",
+   "D": "El fosinopril redujo eventos cardiovasculares en el ensayo FOSIDIAL",
+   "E": "Sacubitrilo con valsartán bajó más la TA, sin demostrar menos MACE"
+  },
+  "explicaciones": {
+   "A": "El amlodipino redujo un compuesto cardiovascular en un estudio pequeño, sin mortalidad.",
+   "B": "En HDPAL fue al revés: el atenolol tuvo menos eventos graves.",
+   "C": "ACHIEVE y ALCHEMIST fueron neutros.",
+   "D": "FOSIDIAL no mostró beneficio significativo.",
+   "E": "Correcto. Reduce la presión, pero sin potencia para MACE ni supervivencia."
   }
  },
  "AZ23-9": {
@@ -3634,11 +3662,21 @@
   }
  },
  "PKD-4": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Cifra: cada hijo de una persona con ERPAD tiene 50 % de riesgo; existe diagnóstico genético preimplantación.",
   "opciones": {
-   "D": "La ADPKD contraindica el embarazo aun con función normal, por el riesgo de rápida pérdida renal",
-   "E": "Mantener tolvaptan y losartán hasta confirmar el embarazo, y suspenderlos si aparece una complicación"
+   "A": "Cambiar losartán por dapagliflozina y suspender el tolvaptán",
+   "B": "Suspender tolvaptán y ARA-II, usar labetalol o nifedipino y aspirina",
+   "C": "Mantener losartán hasta confirmar embarazo y suspender tolvaptán",
+   "D": "Suspender ARA-II, mantener tolvaptán y pasar a metildopa",
+   "E": "Suspender ambos y usar una tiazida como antihipertensivo principal"
+  },
+  "explicaciones": {
+   "A": "Los SGLT2 están contraindicados en el embarazo.",
+   "B": "Correcto. Se retiran antes de concebir tolvaptán y bloqueo del SRAA; antihipertensivos seguros y aspirina desde las 12 semanas.",
+   "C": "El ARA-II expone al feto en el primer trimestre.",
+   "D": "El tolvaptán está contraindicado en el embarazo.",
+   "E": "La tiazida no es de elección y el volumen plasmático importa."
   }
  },
  "LRA-4": {
@@ -3705,10 +3743,21 @@
   "clave": "D"
  },
  "MN-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: un anti-PLA2R sérico negativo no descarta membranosa primaria; el PLA2R puede teñirse en la biopsia.",
   "opciones": {
-   "D": "Hay que biopsiar antes de tratar: el anti-PLA2R orienta, pero no sustituye a la histología en el adulto"
+   "A": "Membranosa primaria; puede omitirse la biopsia tras descartar secundarias",
+   "B": "Membranosa primaria; la biopsia es obligatoria antes de tratar",
+   "C": "Membranosa secundaria; el anti-PLA2R obliga a buscar neoplasia",
+   "D": "Membranosa primaria; iniciar rituximab sin estudiar otras causas",
+   "E": "GEFS primaria; el anti-PLA2R es inespecífico y hay que biopsiar"
+  },
+  "explicaciones": {
+   "A": "Correcto. Con nefrótico, TFGe normal y anti-PLA2R positivo, KDIGO permite diagnosticar sin biopsia; descartar causas secundarias.",
+   "B": "La biopsia se reserva para TFGe baja, curso atípico o anti-PLA2R negativo.",
+   "C": "El anti-PLA2R apoya membranosa primaria, no secundaria a neoplasia.",
+   "D": "Siempre se descartan causas secundarias antes.",
+   "E": "El anti-PLA2R es muy específico de membranosa."
   }
  },
  "MN-2": {
@@ -4524,20 +4573,26 @@
   }
  },
  "EMT-1": {
-  "motivo": "La perla repetía la explicación. E («sin ningún cambio») era trivialmente falso; ahora el error es el momento del cambio de micofenolato. Correcta era la más larga. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. E («sin ningún cambio») era trivialmente falso; ahora el error es el momento del cambio de micofenolato. Correcta era la más larga. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Regla: el micofenolato se cambia por azatioprina al menos 6 semanas antes de concebir.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (embarazo en receptoras de trasplante renal)"
   ],
   "opciones": {
-   "E": "Puede embarazarse ya, y cambiar el micofenolato por azatioprina en cuanto se confirme el embarazo en el primer trimestre",
-   "C": "Sí puede planearlo: ≥1 año postrasplante, creatinina estable <1.5, proteinuria <0.5 g, sin rechazo y prednisona ≤15 mg/día",
-   "A": "Es posible si suspende la inmunosupresión durante el embarazo, para proteger al feto de la toxicidad",
-   "B": "Está contraindicado en receptoras de trasplante, por el riesgo de pérdida del injerto por hiperfiltración"
+   "A": "Más de 6 meses, creatinina menor de 2.0 y proteinuria menor de 1 g",
+   "B": "Más de 2 años, creatinina menor de 1.0 y sin ninguna proteinuria",
+   "C": "Más de 1 año, creatinina menor de 1.5 y proteinuria menor de 0.5 g",
+   "D": "Más de 1 año, creatinina menor de 2.5 y proteinuria menor de 1 g",
+   "E": "Más de 5 años, creatinina menor de 1.5 y lupus sin actividad"
   },
   "explicaciones": {
-   "E": "El micofenolato se cambia a azatioprina al menos 6 semanas antes de concebir, no ya embarazada."
-  }
+   "A": "Seis meses y creatinina de 2 elevan rechazo, pérdida y prematurez.",
+   "B": "Exigir 2 años y cero proteinuria es más estricto que las recomendaciones.",
+   "C": "Correcto. Además sin rechazo reciente, lupus inactivo, TA controlada y cambiar micofenolato por azatioprina al menos 6 semanas antes.",
+   "D": "La creatinina de 2.5 implica alto riesgo de pérdida.",
+   "E": "No se requieren 5 años."
+  },
+  "enunciado": "¿Cuál conjunto de condiciones es el recomendado para planear su embarazo?"
  },
  "EMT-4": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -5778,8 +5833,22 @@
   "clave": "D"
  },
  "HVN-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: APOL1 de alto riesgo protege contra el tripanosoma africano; por eso se seleccionó en África occidental."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Dato: APOL1 de alto riesgo protege contra el tripanosoma africano; por eso se seleccionó en África occidental.",
+  "opciones": {
+   "A": "Variantes de MYH9 como causa principal e independiente de APOL1",
+   "B": "Variante heterocigota de NPHS2 con penetrancia alta en adultos",
+   "C": "Un solo alelo de riesgo de APOL1 con herencia autosómica dominante",
+   "D": "Variantes de uromodulina con depósito tubular tras la infección",
+   "E": "Dos alelos de riesgo de APOL1 más un segundo golpe como el VIH"
+  },
+  "explicaciones": {
+   "A": "MYH9 fue asociación por ligamiento; la causal es APOL1.",
+   "B": "NPHS2 causa GEFS por herencia recesiva y no explica este riesgo.",
+   "C": "El riesgo es recesivo: se requieren dos alelos G1 o G2.",
+   "D": "La uromodulina causa enfermedad tubulointersticial hereditaria.",
+   "E": "Correcto. Dos alelos G1 o G2 aumentan mucho el riesgo con un segundo golpe, sobre todo VIH."
+  }
  },
  "IGB-4": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
@@ -6296,11 +6365,21 @@
   }
  },
  "ANT-5": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: la HD sin heparina coagula más filtros; los lavados salinos cada 15–30 min ayudan.",
   "opciones": {
-   "A": "Administrar protamina en cada sesión, para neutralizar la heparina del circuito y reducir el riesgo hemorrágico del paciente",
-   "C": "Hemodiálisis sin heparina (lavados salinos, flujo alto, predilución) o con citrato regional"
+   "A": "Heparina en dosis mínima con reversión con protamina al final",
+   "B": "Heparina de bajo peso molecular con la mitad de la dosis habitual",
+   "C": "Sin heparina con lavados y flujo alto, o citrato regional",
+   "D": "Argatrobán en infusión continua a dosis baja durante la sesión",
+   "E": "Diferir la sesión hasta que el sangrado haya cesado por completo"
+  },
+  "explicaciones": {
+   "A": "La protamina produce rebote y la heparina ya circula.",
+   "B": "Se acumula en falla renal y aumenta el sangrado.",
+   "C": "Correcto. Con sangrado activo se evita anticoagulación sistémica: sin heparina o citrato regional.",
+   "D": "Argatrobán también es anticoagulante sistémico.",
+   "E": "La diálisis indicada no puede posponerse; se hace sin heparina."
   }
  },
  "KTV-1": {
@@ -7112,16 +7191,22 @@
   }
  },
  "CLA-4": {
-  "motivo": "La perla repetía la explicación. | Cifras incongruentes: con Cr 0.9 y cistatina 1.5 la TFGe combinada (CKD-EPI 2021) da ~52 = G3a, no G3b. Se ajustan Cr 1.05 (TFGe 56) y cistatina 1.8 (TFGe 32): combinada ~42 = G3b.",
+  "motivo": "La perla repetía la explicación. | Cifras incongruentes: con Cr 0.9 y cistatina 1.5 la TFGe combinada (CKD-EPI 2021) da ~52 = G3a, no G3b. Se ajustan Cr 1.05 (TFGe 56) y cistatina 1.8 (TFGe 32): combinada ~42 = G3b. · Endurecida 26 dic 2026",
   "perla": "Regla: en sarcopenia o desnutrición, confirma la TFGe con cistatina C antes de dosificar fármacos.",
   "continuacion": "Su hermana mayor, de 72 años, con sarcopenia, tiene creatinina 1.05 mg/dL (TFGe 56), cistatina C 1.8 mg/L (TFGe por cistatina 32) y ACR 10 mg/g.",
   "opciones": {
-   "C": "ERC G3b A1 (TFGe combinada cercana a 42): la creatinina sobreestima la TFG en una paciente con sarcopenia",
-   "B": "Sin ERC, porque la ACR es normal y la TFGe de 56 por creatinina descarta daño renal significativo"
+   "A": "ERC G3a A1 según la TFGe por creatinina, la de referencia",
+   "B": "ERC G2 A1 porque la albuminuria es normal y estable",
+   "C": "ERC G3b A1 según la TFGe combinada cercana a 42",
+   "D": "ERC G4 A1 según la TFGe por cistatina C aislada",
+   "E": "ERC G3a A2 según el promedio simple de ambas"
   },
   "explicaciones": {
-   "C": "En sarcopenia, desnutrición o hepatopatía la masa muscular es baja y la creatinina sérica no refleja la caída de la TFG; la TFGe por creatinina sobreestima la función. Con una discrepancia importante entre creatinina y cistatina C, KDIGO recomienda la TFGe combinada (eGFRcr-cys), que aquí da cerca de 42 (CKD-EPI 2021) y que, junto con una TFG <60 por más de 3 meses, define ERC aun sin albuminuria (G3b A1, porque es <45). La clasificación correcta cambia la dosificación de fármacos y el riesgo cardiovascular. Debe descartarse que factores no renales eleven la cistatina C (tabaquismo, obesidad, inflamación, corticoides, tiroides).",
-   "E": "La TFGe por cistatina sola (32) tampoco llega a G4 (<30), y KDIGO prefiere la combinada."
+   "A": "La creatinina sobreestima con sarcopenia.",
+   "B": "La albuminuria normal no descarta TFG baja.",
+   "C": "Correcto. Con discrepancia y sarcopenia se usa la ecuación combinada CKD-EPI, que da cerca de 42.",
+   "D": "La cistatina sola no es preferible a la combinada en esta situación.",
+   "E": "El promedio no es método validado y la ACR es A1."
   }
  },
  "REF-1": {
@@ -8909,14 +8994,21 @@
   }
  },
  "EHT-4": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Cifra: el nitroprusiato más allá de 2 μg/kg/min o de 48–72 h acumula cianuro y tiocianato.",
   "opciones": {
-   "A": "Hipotermia por vasodilatación periférica excesiva; calentamiento externo y reducción de la dosis",
-   "C": "Hiperpotasemia por bloqueo de la aldosterona; se trata con resinas de intercambio iónico y suspensión del nitroprusiato",
-   "D": "Intoxicación por litio por interacción con el nitroprusiato; hemodiálisis urgente y solución salina",
-   "E": "Reacción alérgica grave al nitroprusiato con anafilaxia tardía; se trata con antihistamínicos, esteroides y epinefrina",
-   "B": "Toxicidad por cianuro y tiocianato (acumulado por la IR); se limita la dosis y se da tiosulfato de sodio o hidroxocobalamina"
+   "A": "Metahemoglobinemia; suspender y administrar azul de metileno",
+   "B": "Toxicidad por cianuro y tiocianato; tiosulfato o hidroxocobalamina",
+   "C": "Toxicidad por tiocianato sin cianuro; hemodiálisis como único manejo",
+   "D": "Toxicidad por cianuro; nitrito de sodio a dosis altas sin tiosulfato",
+   "E": "Acidosis por propilenglicol; suspender y administrar fomepizol"
+  },
+  "explicaciones": {
+   "A": "Puede ocurrir, pero no explica acidosis láctica y deterioro neurológico aquí.",
+   "B": "Correcto. El cianuro y el tiocianato, acumulado en falla renal, causan toxicidad; suspender y dar antídoto.",
+   "C": "El cianuro es el riesgo agudo y necesita antídoto.",
+   "D": "El nitrito solo es insuficiente y causa hipotensión.",
+   "E": "El propilenglicol es excipiente de otros fármacos."
   }
  },
  "RAS-1": {
@@ -10125,12 +10217,20 @@
  },
  "DEJ-5": {
   "perla": "Calcifilaxis: mujer, diabetes, obesidad, tiempo en diálisis y AVK elevan el riesgo; incidencia en HD ~3.5–4.5 por 1000 paciente-años.",
-  "motivo": "Perla revisada (nov 2026): Incidencia sobreestimada ~10 veces: la calcifilaxis en hemodiálisis es ~3.5 por 1000 paciente-años (FMCNA) y 4.5 por 1000 en ANZDATA, no 1–4 por 100. Fuente: Nigwekar SU et al. (cohorte FMCNA 2010–2014), Am J Kidney Dis/CJASN; ANZDATA, Kidney Int Rep 2024 Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Perla revisada (nov 2026): Incidencia sobreestimada ~10 veces: la calcifilaxis en hemodiálisis es ~3.5 por 1000 paciente-años (FMCNA) y 4.5 por 1000 en ANZDATA, no 1–4 por 100. Fuente: Nigwekar SU et al. (cohorte FMCNA 2010–2014), Am J Kidney Dis/CJASN; ANZDATA, Kidney Int Rep 2024 Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "La biopsia se requiere antes de tratar"
+   "A": "La biopsia es necesaria antes de iniciar el tiosulfato de sodio",
+   "B": "El diagnóstico suele ser clínico y la biopsia se reserva ante dudas",
+   "C": "La forma distal tiene peor pronóstico que la forma proximal",
+   "D": "La warfarina puede continuarse si el INR está dentro de rango",
+   "E": "Se requiere PTH elevada para sostener el diagnóstico clínico"
   },
   "explicaciones": {
-   "A": "No se requiere."
+   "A": "El tratamiento no debe esperar y la biopsia puede ulcerar.",
+   "B": "Correcto. Presentación clásica con factores de riesgo permite diagnóstico clínico; biopsia si hay duda.",
+   "C": "La proximal o central tiene peor pronóstico.",
+   "D": "La warfarina debe suspenderse; se usa otro anticoagulante.",
+   "E": "La calcifilaxis puede ocurrir con PTH baja."
   }
  },
  "ANJ-9": {
@@ -11765,11 +11865,19 @@
    "Comprehensive Clinical Nephrology (trasplante renal)"
   ],
   "opciones": {
-   "A": "Trasplantar y diferir el tratamiento de la infección latente hasta 6 meses después, al bajar la inmunosupresión"
+   "A": "Trasplantar sin tratamiento y vigilar con IGRA cada seis meses",
+   "B": "Rechazar la oferta y completar nueve meses de isoniazida en lista",
+   "C": "Trasplantar y dar rifampicina cuatro meses ajustando el tacrolimus",
+   "D": "Trasplantar y diferir la isoniazida hasta doce meses después",
+   "E": "Descartar tuberculosis activa, trasplantar y dar isoniazida con piridoxina"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "explicaciones": {
-   "A": "La reactivación de TB es más frecuente en los primeros meses postrasplante; la infección latente debe tratarse desde el trasplante, no diferirse."
+   "A": "IGRA no mide respuesta y la reactivación es frecuente.",
+   "B": "Se pierde el órgano sin necesidad.",
+   "C": "La rifampicina induce CYP3A4 y baja el tacrolimus.",
+   "D": "Diferir tanto deja sin protección el periodo de mayor riesgo.",
+   "E": "Correcto. Con oferta disponible se descarta TB activa, se trasplanta y se da isoniazida 9 meses con piridoxina."
   }
  },
  "IST-2": {
@@ -13678,10 +13786,20 @@
  "FPA-3": {
   "caso": "Mujer de 31 años con 36 semanas de gestación presenta desprendimiento placentario, CID y choque hemorrágico. Queda anúrica; al día 21 sigue en diálisis y la TC contrastada muestra corteza hipodensa con médula preservada.",
   "enunciado": "¿Qué afirmación sobre su diagnóstico más probable es correcta?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "La biopsia es diagnóstica en la mayoría",
-   "E": "Se recupera por completo en 3 a 4 semanas"
+   "A": "El tipo de insulto la predice más que su gravedad",
+   "B": "Representa cerca de 30 % de las NTA isquémicas",
+   "C": "La biopsia suele ser diagnóstica por ser difusa",
+   "D": "La calcificación cortical es un signo temprano",
+   "E": "La recuperación completa ocurre en pocas semanas"
+  },
+  "explicaciones": {
+   "A": "Correcto. El desprendimiento placentario predice riesgo más que la magnitud del choque; la recuperación es parcial o nula.",
+   "B": "Es menor de 2 %.",
+   "C": "Suele ser parcheada y la biopsia puede fallar.",
+   "D": "La calcificación es tardía.",
+   "E": "Solo una minoría recupera parcialmente, y lentamente."
   }
  },
  "FPA-9": {
@@ -14453,10 +14571,20 @@
  "LTJ-10": {
   "caso": "Mujer de 22 años con cistinuria y tres cirugías por litiasis. Excreta 700 mg/día de cistina, su volumen urinario es de 1.8 L/día y el pH urinario es de 6.0.",
   "enunciado": "¿Cuál es la medida más adecuada?",
-  "motivo": "Viñeta de cistinuria; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta de cistinuria; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Acidificación urinaria con vitamina C",
-   "E": "Dieta alta en sodio y en proteína"
+   "A": "Restringir metionina y acidificar la orina con vitamina C",
+   "B": "Volumen urinario de 3 a 4 L, alcalinizar y añadir tiopronina",
+   "C": "Volumen urinario de 2 L e iniciar tiopronina sin alcalinizar",
+   "D": "Alcalinizar a pH 6.5 e iniciar alopurinol con tiazida",
+   "E": "Volumen urinario de 3 L y captopril como único quelante"
+  },
+  "explicaciones": {
+   "A": "La vitamina C genera oxalato y no acidificar ayuda.",
+   "B": "Correcto. Cistina 700 mg/día: orina mayor de 3 L, pH sobre 7.5 y quelante tiol.",
+   "C": "Con 2 L la saturación de cistina sigue alta.",
+   "D": "A 6.5 la cistina es poco soluble; el alopurinol no actúa.",
+   "E": "Captopril es poco eficaz como único quelante."
   }
  },
  "LTJ-11": {
@@ -14783,7 +14911,21 @@
  "AZ3-1": {
   "caso": "Mujer de 71 años con IC descompensada, FEVI 30 %, ingurgitación yugular a 12 cm y edema hasta muslos. PA 112/68 mmHg, índice cardiaco 2.3 L/min/m². La creatinina sube de 1.3 a 2.0 mg/dL en 48 h.",
   "enunciado": "¿Qué mecanismo hemodinámico explica mejor el deterioro renal de esta paciente?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación."
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Índice cardiaco bajo por la disfunción sistólica grave",
+   "B": "Presión arterial media insuficiente para autorregular el riñón",
+   "C": "Resistencias vasculares sistémicas elevadas en la descompensación",
+   "D": "Presión venosa central elevada que reduce la filtración",
+   "E": "Activación neurohumoral con vasoconstricción de la eferente"
+  },
+  "explicaciones": {
+   "A": "En ESCAPE el gasto cardiaco no predijo el empeoramiento renal.",
+   "B": "La PAM es de 82, suficiente para autorregular.",
+   "C": "No es el principal determinante.",
+   "D": "Correcto. La congestión venosa, con PVC alta, es el mejor predictor de deterioro renal; descongestionar.",
+   "E": "La vasoconstricción eferente tiende a sostener la filtración."
+  }
  },
  "AZ3-8": {
   "caso": "Hombre de 68 años ingresa por IC aguda con congestión. Na 136 mEq/L, Cl⁻ 92 mEq/L, HCO₃ 27 mEq/L. Con furosemida IV 80 mg c/12 h, la natriuresis a las 6 h es baja.",
@@ -16160,9 +16302,20 @@
   }
  },
  "VAN-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Evitar la monitorización de niveles del fármaco, porque el riesgo de nefrotoxicidad no depende de la exposición a la vancomicina"
+   "A": "Ajustar a valles de 15 a 20 mg/L antes de la cuarta dosis",
+   "B": "Ajustar a AUC24/CIM de 400 a 600 con estimación bayesiana",
+   "C": "Ajustar a AUC24/CIM de 400 a 600 estimada por fórmula sin niveles",
+   "D": "Ajustar a AUC24/CIM de 600 a 800 con estimación bayesiana",
+   "E": "Ajustar a valles de 10 a 15 mg/L con carga de 25 mg/kg"
+  },
+  "explicaciones": {
+   "A": "Valles altos aumentan lesión renal y ya no se recomiendan.",
+   "B": "Correcto. Consenso 2020: AUC 400 a 600 con CIM de 1, idealmente bayesiana, con menos nefrotoxicidad.",
+   "C": "Sin niveles no puede estimarse la exposición individual con fiabilidad.",
+   "D": "Por encima de 600 aumenta la nefrotoxicidad.",
+   "E": "El valle no predice bien el AUC."
   }
  },
  "ETG-3": {
@@ -16401,9 +16554,20 @@
   }
  },
  "CLC-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Evitar tiazidas, porque son ineficaces con TFGe menor de 30 y están contraindicadas en la ERC avanzada"
+   "A": "Clortalidona; CLICK bajó la PAS unos 5 mmHg sin cambiar albuminuria",
+   "B": "Clortalidona; CLICK bajó la PAS unos 10 mmHg y la albuminuria",
+   "C": "Clortalidona; CLICK bajó la PAS unos 20 mmHg y mejoró la TFGe",
+   "D": "Hidroclorotiazida; CLICK bajó la PAS unos 10 mmHg y albuminuria",
+   "E": "Furosemida; CLICK bajó la PAS unos 10 mmHg más que la tiazida"
+  },
+  "explicaciones": {
+   "A": "La reducción fue mayor y la albuminuria cayó de forma importante.",
+   "B": "Correcto. CLICK, ERC G4: clortalidona 12.5 a 50 mg bajó la PAS ambulatoria unos 10.5 mmHg y la albuminuria; vigilar potasio, sodio y creatinina.",
+   "C": "La reducción fue menor y la TFGe descendió de forma reversible.",
+   "D": "CLICK estudió clortalidona, no hidroclorotiazida.",
+   "E": "CLICK comparó contra placebo, no furosemida."
   }
  },
  "HTE-4": {
@@ -16571,10 +16735,20 @@
   }
  },
  "BXJ-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Biopsia si la proteinuria supera 10 g/día",
-   "D": "Repetir el ACR en 6 meses y vigilar"
+   "A": "Atribuirlo a nefropatía diabética y optimizar el bloqueo del SRAA",
+   "B": "Iniciar un SGLT2 y biopsiar si la TFGe cae más de 30 %",
+   "C": "Biopsiar porque la presentación es atípica para nefropatía diabética",
+   "D": "Biopsiar si la proteinuria persiste tras seis meses de bloqueo",
+   "E": "Tratar de forma empírica con esteroides por la hematuria dismórfica"
+  },
+  "explicaciones": {
+   "A": "Hematuria glomerular, sin retinopatía y poco tiempo de evolución apuntan a otra causa.",
+   "B": "El SGLT2 no resuelve la duda diagnóstica.",
+   "C": "Correcto. Los datos atípicos justifican biopsia antes de asumir nefropatía diabética.",
+   "D": "Esperar seis meses retrasa el diagnóstico de una posible glomerulonefritis.",
+   "E": "No se trata sin histología."
   }
  },
  "BXJ-5": {
@@ -18258,11 +18432,20 @@
   }
  },
  "NUJ-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "No varía con la TFG reducida",
-   "E": "Basta para diagnosticar el desgaste",
-   "A": "Cae en inflamación aguda y la ERC la eleva"
+   "A": "Cae con la inflamación aguda y la ERC la eleva",
+   "B": "Su vida media de 20 días la hace poco sensible",
+   "C": "Disminuye conforme se reduce la función renal",
+   "D": "Sube con la inflamación y la ERC la disminuye",
+   "E": "Basta por sí sola para definir desgaste proteico"
+  },
+  "explicaciones": {
+   "A": "Correcto. Es reactante negativo y se acumula por menor metabolismo renal; interpretarla junto a PCR y función renal.",
+   "B": "Su vida media es de 2 días; la albúmina es la de 20.",
+   "C": "Ocurre lo contrario: con menor TFG tiende a subir.",
+   "D": "Es reactante negativo y la ERC la eleva.",
+   "E": "El desgaste exige varios criterios de bioquímica, masa e ingesta."
   }
  },
  "NUJ-5": {
@@ -18496,10 +18679,20 @@
   }
  },
  "RVJ-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Agregar aliskireno al ARA II",
-   "D": "Cambiar a un IECA a dosis máxima"
+   "A": "Continuar losartán y repetir química en dos a cuatro semanas",
+   "B": "Reducir losartán a la mitad y repetir química en tres meses",
+   "C": "Suspender losartán y usar amlodipino como sustituto definitivo",
+   "D": "Colocar stent bilateral antes de continuar con el losartán",
+   "E": "Añadir un IECA para lograr un bloqueo dual más completo"
+  },
+  "explicaciones": {
+   "A": "Correcto. Un aumento de 0.2 mg/dL es menor de 30 % y aceptable.",
+   "B": "No hay motivo para reducir ni esperar tres meses.",
+   "C": "Se pierde beneficio sin indicación.",
+   "D": "CORAL y ASTRAL no apoyan el stent de rutina.",
+   "E": "El bloqueo dual aumenta lesión renal e hiperpotasemia."
   }
  },
  "RVJ-4": {
@@ -18619,10 +18812,20 @@
   }
  },
  "LTJ-8": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Acidificar la orina a pH < 5",
-   "D": "pH 8.0 con acetazolamida oral"
+   "A": "pH urinario de 7.0 a 7.5 con bicarbonato de sodio",
+   "B": "pH urinario de 5.5 a 6.0 con alopurinol de forma única",
+   "C": "pH urinario de 7.5 a 8.0 con citrato de potasio",
+   "D": "pH urinario de 5.5 a 6.0 con citrato de potasio",
+   "E": "pH urinario de 6.5 a 7.0 con citrato de potasio"
+  },
+  "explicaciones": {
+   "A": "Un pH tan alto y el sodio favorecen fosfato de calcio.",
+   "B": "Alopurinol no corrige el pH ácido, la alteración principal.",
+   "C": "Por encima de 7 precipita fosfato de calcio.",
+   "D": "Es insuficiente para disolver ácido úrico.",
+   "E": "Correcto. Citrato de potasio ajustado por tira reactiva a pH 6.5 a 7.0 disuelve ácido úrico."
   }
  },
  "FSJ-6": {
@@ -18709,12 +18912,20 @@
   }
  },
  "CVJ-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "opciones": {
-   "D": "Tromboembolia pulmonar; solicitar angiotomografía"
+   "A": "Infarto sin elevación del ST tipo 1 por aterotrombosis coronaria",
+   "B": "Infarto tipo 2 por aturdimiento miocárdico durante la diálisis",
+   "C": "Lesión miocárdica aguda no isquémica con cambio significativo",
+   "D": "Artefacto por depuración deficiente de troponina en la uremia",
+   "E": "Lesión miocárdica crónica con valor pronóstico y sin infarto"
   },
   "explicaciones": {
-   "D": "Sin síntomas y con troponina estable no hay sospecha de embolia; la elevación crónica es frecuente en HD y tiene valor pronóstico."
+   "A": "Sin cambio temporal ni síntomas no hay síndrome coronario agudo.",
+   "B": "El aturdimiento eleva troponina, pero sin ascenso o descenso no define infarto.",
+   "C": "Una variación de 1 ng/L no es significativa.",
+   "D": "La elevación refleja daño real y predice mortalidad.",
+   "E": "Correcto. 62 y 63 ng/L: elevación estable, propia de lesión crónica; predice mortalidad, sin criterio de infarto."
   }
  },
  "MGH-3": {
@@ -20226,6 +20437,57 @@
    "C": "Correcto. Cuerpos grasos ovales con cruz de Malta indican proteinuria nefrótica; estudiar etiología y valorar biopsia.",
    "D": "Fabry puede mostrarlas, pero no son específicas.",
    "E": "Las levaduras no polarizan en cruz de Malta."
+  }
+ },
+ "TXJ-BAS-2": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Mantener prednisona 10 mg al día durante el primer año completo",
+   "B": "Retirar prednisona y micofenolato en la primera semana tras la inducción",
+   "C": "Retirar prednisona entre el tercer y sexto mes según tolerancia",
+   "D": "Retirar prednisona después de doce meses de estabilidad del injerto",
+   "E": "Retirar rápidamente la prednisona en la primera semana tras inducción"
+  },
+  "explicaciones": {
+   "A": "Mantener dosis altas añade diabetes sin beneficio demostrado en bajo riesgo.",
+   "B": "Retirar además el antiproliferativo eleva el riesgo de rechazo.",
+   "C": "El retiro tardío sin protocolo tiene más rechazo; KDIGO prefiere retirar temprano.",
+   "D": "El retiro tardío no tiene beneficio claro y arriesga rechazo.",
+   "E": "Correcto. HARMONY: retiro en la primera semana con inducción en bajo riesgo; rechazo similar y menos diabetes."
+  }
+ },
+ "HRJ-6": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Metabolitos urinarios de 18-oxocortisol; dexametasona en dosis baja",
+   "B": "Genética de las subunidades SCNN1B y SCNN1G; amilorida oral",
+   "C": "Genética de las cinasas WNK4 y WNK1; tiazida en dosis baja",
+   "D": "Cociente urinario de metabolitos de cortisol y cortisona; amilorida",
+   "E": "Cortisol sérico y desoxicorticosterona; hidrocortisona de reemplazo"
+  },
+  "explicaciones": {
+   "A": "Es la prueba del hiperaldosteronismo remediable con glucocorticoides, que cursa con aldosterona alta.",
+   "B": "Es Liddle, sin bajo peso habitual ni alteración del cortisol.",
+   "C": "Es Gordon, con hiperpotasemia.",
+   "D": "Correcto. En exceso aparente de mineralocorticoides falta 11β-HSD2; el cociente de metabolitos lo confirma y la amilorida bloquea ENaC.",
+   "E": "Orienta a déficit de 11-beta o 17-alfa hidroxilasa."
+  }
+ },
+ "BC-HTP-1": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Exceso primario de renina por hiperplasia de células yuxtaglomerulares",
+   "B": "Menos nefronas con menor superficie de filtración y retención de sodio",
+   "C": "Mutación heredada de ENaC asociada a la preeclampsia materna",
+   "D": "Más glomérulos pequeños con mayor superficie total de filtración",
+   "E": "Programación suprarrenal con exceso primario de aldosterona"
+  },
+  "explicaciones": {
+   "A": "No hay hiperplasia yuxtaglomerular como mecanismo del bajo peso.",
+   "B": "Correcto. Hipótesis de Brenner: menor dotación de nefronas, hiperfiltración y menor excreción de sodio.",
+   "C": "No explica la causa ni es frecuente.",
+   "D": "El bajo peso reduce, no aumenta, el número de glomérulos.",
+   "E": "No es el mecanismo principal y no hay datos de aldosteronismo."
   }
  }
 }
