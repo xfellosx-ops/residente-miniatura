@@ -15,7 +15,10 @@ for i in ids:
     fuera = [k for k, l in L.items() if abs(l - m) > .25 * m]
     if fuera: mal.append(f"{i}: longitud fuera de ±25 % en {fuera}")
     if L[q["clave"]] == max(L.values()) and list(L.values()).count(max(L.values())) == 1: larga += 1
-    if ABS.search(ops[q["clave"]]) is None and sum(1 for v in ops.values() if ABS.search(v)) >= 2: pass
+    x = q.get("explicaciones") or {}
+    pos = [k for k, v in x.items() if re.match(r"\s*(Correct[oa]\b|Es la (INCORRECTA|correcta|falsa))", v or "")]
+    if pos and pos != [q["clave"]]: mal.append(f"{i}: la explicación «Correcto» está en {pos}, clave {q['clave']}")
+    if re.match(r"\s*(Incorrect|Falso|Error)", x.get(q["clave"], "")): mal.append(f"{i}: la explicación de la clave dice incorrecto")
 n = len(ids) or 1
 print("\n".join(mal[:60]))
 print(f"{len(ids)} preguntas · problemas {len(mal)} · correcta más larga {100*larga//n} % · letras {dict(letras)}")
