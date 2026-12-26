@@ -177,7 +177,7 @@
   "perla": "Dato: la urea reciclada por UT-A1 aporta casi la mitad de la osmolalidad de la médula interna."
  },
  "LN-2": {
-  "motivo": "ISN/RPS 2018 eliminó las subclases IV-S/IV-G y los sufijos (A), (A/C), (C); se usan los índices NIH modificados de actividad y cronicidad. La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "ISN/RPS 2018 eliminó las subclases IV-S/IV-G y los sufijos (A), (A/C), (C); se usan los índices NIH modificados de actividad y cronicidad. La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "continuacion": "La biopsia muestra 24 glomérulos: 18 con proliferación endocapilar y extracapilar, 6 con semilunas celulares (25 %), asas de alambre y trombos hialinos, necrosis fibrinoide en 3. IF «full-house» (IgG, IgA, IgM, C3, C1q). Fibrosis intersticial y atrofia tubular 10 %. Clase IV (ISN/RPS 2018): índice de actividad NIH modificado 14/24, cronicidad 2/12. La paciente desea embarazarse en 2–3 años.",
   "referencias": [
    "KDIGO 2024 Clinical Practice Guideline for the Management of Lupus Nephritis. Kidney Int 2024;105(1S):S1-S69",
@@ -188,8 +188,18 @@
   ],
   "perla": "Trampa: la voclosporina no se usa con TFGe ≤45 y en AURORA se combinó con micofenolato, no con ciclofosfamida.",
   "opciones": {
-   "C": "Tacrolimus en monoterapia sin esteroides, para evitar la toxicidad de los glucocorticoides y las infecciones",
-   "E": "Metilprednisolona en pulsos, prednisona reducida, micofenolato o ciclofosfamida e hidroxicloroquina"
+   "A": "Prednisona 1 mg/kg por seis meses con micofenolato e hidroxicloroquina",
+   "B": "Pulsos, prednisona reducida, azatioprina como inductor e hidroxicloroquina",
+   "C": "Pulsos, prednisona reducida, tacrolimus sin antiproliferativo ni otro agente",
+   "D": "Pulsos, prednisona reducida, rituximab como único agente e hidroxicloroquina",
+   "E": "Pulsos, prednisona reducida, micofenolato o ciclofosfamida e hidroxicloroquina"
+  },
+  "explicaciones": {
+   "A": "Seis meses a 1 mg/kg es demasiado glucocorticoide.",
+   "B": "La azatioprina no es inductor; se usa en mantenimiento o embarazo.",
+   "C": "El calcineurínico se combina con micofenolato, no solo.",
+   "D": "El rituximab queda para refractarios.",
+   "E": "Correcto. Inducción con glucocorticoide reducido, micofenolato o ciclofosfamida en dosis baja e hidroxicloroquina; puede añadirse belimumab o calcineurínico."
   }
  },
  "LNB-2": {
@@ -958,12 +968,23 @@
   "enunciado": "¿Qué efectos hemodinámicos de la albúmina y los vasopresores explican su edema pulmonar?"
  },
  "AZ32-5": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Perla revisada (nov 2026): Mnemotecnia inventada («puerta, vaso, riñón»); mejor la secuencia fisiopatológica sin etiqueta. Fuente: Comprehensive Clinical Nephrology 7.ª ed., cap. de hepatorrenal; Nadim MK et al. J Hepatol 2024 Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Perla revisada (nov 2026): Mnemotecnia inventada («puerta, vaso, riñón»); mejor la secuencia fisiopatológica sin etiqueta. Fuente: Comprehensive Clinical Nephrology 7.ª ed., cap. de hepatorrenal; Nadim MK et al. J Hepatol 2024 Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "SHR: hipertensión portal → vasodilatación esplácnica → hipovolemia arterial efectiva → activación neurohumoral → vasoconstricción renal.",
   "caso": "Mujer de 54 años con cirrosis por MASH, ascitis a tensión y TA 88/52 mmHg; creatinina de 0.9 a 2.3 mg/dL en 5 días, sedimento urinario sin alteraciones y sin respuesta a albúmina.",
   "enunciado": "¿Qué mecanismo desencadena su SHR?",
   "opciones": {
-   "E": "Glomerulonefritis por IgA secundaria a cirrosis"
+   "A": "Obstrucción tubular por cilindros biliares en la colestasis",
+   "B": "Congestión venosa renal por la ascitis a tensión sin otro factor",
+   "C": "Vasodilatación esplácnica con menor volumen arterial efectivo",
+   "D": "Glomerulonefritis por IgA asociada a la enfermedad hepática",
+   "E": "Vasoconstricción renal primaria sin alteración sistémica alguna"
+  },
+  "explicaciones": {
+   "A": "Requiere bilirrubina muy alta y no es el desencadenante típico.",
+   "B": "Puede contribuir, pero no inicia el síndrome.",
+   "C": "Correcto. La vasodilatación esplácnica activa SRAA, simpático y vasopresina, con vasoconstricción renal.",
+   "D": "El sedimento normal no apoya glomerulonefritis.",
+   "E": "La vasoconstricción renal es respuesta a la vasodilatación."
   }
  },
  "AZ32-6": {
@@ -2655,12 +2676,21 @@
   }
  },
  "AZ14-8": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla: el volumen de sustitución posdilucional ronda el 25–30 % del flujo sanguíneo; subir el Qb sube el volumen.",
   "opciones": {
-   "A": "Reducir el Qb a 250 para alargar el contacto con la membrana",
-   "D": "Predilución con 23 L de sustitución, equivalente a posdilución",
-   "E": "Prolongar a 5 h reduciendo el Qb a 200 mL/min"
+   "A": "Bajar el Qb a 250 mL/min y alargar la sesión",
+   "B": "Aumentar la ultrafiltración neta 2 L bajo el peso seco",
+   "C": "Subir el Qb a 350 a 400 mL/min vigilando presiones",
+   "D": "Cambiar a predilución con 23 L de sustitución",
+   "E": "Subir el Qd a 800 mL/min sin modificar el Qb"
+  },
+  "explicaciones": {
+   "A": "Menor Qb reduce la sangre procesada y el volumen convectivo.",
+   "B": "Sacar líquido por debajo del peso seco causa hipotensión.",
+   "C": "Correcto. El volumen convectivo depende de sangre procesada; subir Qb con acceso y presiones adecuadas.",
+   "D": "Predilución requiere cerca del doble de volumen.",
+   "E": "El Qd mejora difusión, no convección."
   }
  },
  "AZ14-9": {
@@ -2841,11 +2871,21 @@
   }
  },
  "AZ18-5": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: la radiocefálica madura menos que la braquiocefálica, pero preserva más sitios para el futuro.",
   "opciones": {
-   "E": "Debe colocarse un injerto protésico",
-   "A": "El éxito está asegurado con un cirujano experto"
+   "A": "El resultado depende de la técnica del cirujano y no del calibre",
+   "B": "Puede esperarse igual maduración si se espera doce semanas",
+   "C": "Calibres menores de 2 mm anticipan peor resultado de la fístula",
+   "D": "Calibres menores de 2 mm contraindican cualquier fístula",
+   "E": "Calibres menores de 2 mm obligan a colocar injerto protésico"
+  },
+  "explicaciones": {
+   "A": "El calibre es predictor de falla de maduración.",
+   "B": "El tiempo no compensa vasos pequeños.",
+   "C": "Correcto. Con vasos menores de 2 mm informar mayor riesgo de no maduración y decidir en conjunto.",
+   "D": "No es contraindicación absoluta.",
+   "E": "El injerto es una opción, no una obligación."
   }
  },
  "AZ18-6": {
@@ -3166,25 +3206,43 @@
   }
  },
  "AZ24-2": {
-  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: la segmentación con inteligencia artificial ya iguala a la manual en exactitud y tarda minutos.",
   "caso": "Mujer de 34 años con PQRAD, candidata a un ensayo clínico que exige el volumen renal total con la máxima exactitud y reproducibilidad. Se dispone de RM de abdomen y de tiempo suficiente para el análisis.",
   "enunciado": "¿Qué método de volumetría debes solicitar?",
   "opciones": {
-   "C": "Estereología por RM",
-   "D": "Ultrasonido 3D",
-   "E": "Volumetría isotópica"
+   "A": "Fórmula elipsoide sobre imágenes de resonancia",
+   "B": "Planimetría manual corte por corte en resonancia",
+   "C": "Estereología de cuadrícula sobre imágenes de resonancia",
+   "D": "Segmentación automática sin corrección posterior",
+   "E": "Estimación por longitud renal media en resonancia"
+  },
+  "explicaciones": {
+   "A": "Es rápida pero menos precisa.",
+   "B": "Correcto. La planimetría es la referencia de exactitud y reproducibilidad, a costa de tiempo.",
+   "C": "Es precisa, pero menos que la planimetría.",
+   "D": "Sin corrección manual tiene errores.",
+   "E": "La longitud no mide volumen."
   }
  },
  "AZ24-3": {
-  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla: una longitud renal >16.5 cm por ultrasonido antes de los 45 años sugiere progresión rápida.",
   "caso": "Hombre de 31 años con PQRAD y TFGe 82 mL/min/1.73 m². En su clínica solo hay ultrasonido, sin contraindicación para RM. Quieres asignar la clase de Mayo para decidir tolvaptán.",
   "enunciado": "¿Es válido calcular el volumen renal total con el ultrasonido?",
   "opciones": {
-   "B": "No debe usarse para volumetría",
-   "C": "Sí, en menores de 40 años",
-   "D": "No es ideal; mejor TC o RM"
+   "A": "Sí; es equivalente a la resonancia con cualquier tamaño renal",
+   "B": "Sí; en menores de 40 años con riñones de tamaño moderado",
+   "C": "Sí; si lo realiza un operador con mucha experiencia",
+   "D": "No es ideal; preferir tomografía o resonancia",
+   "E": "No; la clase de Mayo se asigna con la longitud renal"
+  },
+  "explicaciones": {
+   "A": "Subestima el volumen en riñones grandes.",
+   "B": "La edad no corrige el error.",
+   "C": "Aun con experiencia tiene mayor error.",
+   "D": "Correcto. La clasificación se validó con TC o RM; el ultrasonido clasifica mal subclases de alto riesgo.",
+   "E": "La clase usa volumen ajustado por talla y edad."
   }
  },
  "AZ24-4": {
@@ -3582,15 +3640,23 @@
   }
  },
  "AZ9-9": {
-  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: el iSGLT2 en IgAN se apoya en DAPA-CKD, cuyo subgrupo con IgAN tuvo menos progresión.",
   "caso": "Mujer de 29 años con nefropatía por IgA, TFGe 64 mL/min/1.73 m², TA 136/86 mmHg y proteinuria de 1.1 g/día; MEST-C M1 E0 S1 T0, sin tratamiento previo.",
   "enunciado": "¿Cuál es la base nefroprotectora de primera línea?",
   "opciones": {
-   "A": "Ciclofosfamida oral 6 meses",
-   "C": "Pulsos de metilprednisolona por 1 año",
-   "D": "Rituximab IV semanal x4",
-   "E": "Esteroide a dosis plena por 6 meses"
+   "A": "Bloqueo dual con IECA y ARA-II a las dosis máximas toleradas",
+   "B": "Bloqueo del SRAA a dosis máxima tolerada junto con un iSGLT2",
+   "C": "Budesonida de liberación dirigida sin bloqueo previo del SRAA",
+   "D": "Glucocorticoide sistémico a dosis reducida sin bloqueo previo",
+   "E": "Micofenolato con glucocorticoide en dosis bajas como base"
+  },
+  "explicaciones": {
+   "A": "El bloqueo dual aumenta hiperpotasemia y lesión renal.",
+   "B": "Correcto. El SRAA optimizado más iSGLT2 es la base nefroprotectora; luego se valora terapia específica.",
+   "C": "La budesonida es terapia específica que se suma, no sustituye la base.",
+   "D": "Los esteroides sistémicos no son la base.",
+   "E": "El micofenolato no es la base en esta paciente."
   }
  },
  "TX-CMV-1": {
@@ -4705,11 +4771,25 @@
   }
  },
  "ADM-2": {
-  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Mnemotecnia inventada ('Lina, la que no se ajusta'). Fuente: KDIGO Diabetes en ERC 2022; ficha técnica de la linagliptina",
+  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Mnemotecnia inventada ('Lina, la que no se ajusta'). Fuente: KDIGO Diabetes en ERC 2022; ficha técnica de la linagliptina · Endurecida 26 dic 2026",
   "perla": "La linagliptina 5 mg al día no requiere ajuste a ninguna TFG por su eliminación predominantemente biliar.",
   "referencias": [
    "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in CKD. Kidney Int 2022;102(5S):S1"
-  ]
+  ],
+  "opciones": {
+   "A": "Empagliflozina 10 mg una vez al día",
+   "B": "Linagliptina 5 mg una vez al día",
+   "C": "Metformina 500 mg una vez al día",
+   "D": "Glibenclamida 2.5 mg una vez al día",
+   "E": "Sitagliptina 100 mg una vez al día"
+  },
+  "explicaciones": {
+   "A": "Con TFGe menor de 20 no reduce glucemia ni se inicia.",
+   "B": "Correcto. Eliminación enteropancreática y biliar; no requiere ajuste.",
+   "C": "Contraindicada con TFGe menor de 30.",
+   "D": "Sus metabolitos activos causan hipoglucemia prolongada.",
+   "E": "Se ajusta a 25 mg al día."
+  }
  },
  "ADM-5": {
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
@@ -7770,14 +7850,25 @@
   }
  },
  "ATB-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: en la ATR proximal el álcali aumenta la pérdida de potasio; repón potasio junto con el citrato.",
   "referencias": [
    "Comprehensive Clinical Nephrology (acidosis tubular renal)",
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos tubulares hereditarios)"
   ],
   "opciones": {
-   "E": "Suspender el álcali porque empeora la hipopotasemia, y tratar con suplementos de potasio por vía oral"
+   "A": "Álcali de 1 a 2 mEq/kg al día con sales de sodio",
+   "B": "Álcali de 10 a 15 mEq/kg al día con sales de potasio",
+   "C": "Álcali de 1 a 2 mEq/kg al día con sales de potasio",
+   "D": "Álcali de 10 a 15 mEq/kg al día con sales de sodio",
+   "E": "Álcali de 3 a 5 mEq/kg al día con amilorida oral"
+  },
+  "explicaciones": {
+   "A": "Es la dosis de la acidosis distal y el sodio agrava la kaliuresis.",
+   "B": "Correcto. La proximal requiere dosis altas; con sales de potasio y a veces tiazida para reducir volumen y aumentar la reabsorción.",
+   "C": "Dosis insuficiente.",
+   "D": "La dosis es correcta, pero el sodio empeora la hipopotasemia.",
+   "E": "Insuficiente y la amilorida no corrige el defecto proximal."
   }
  },
  "ADM-4": {
@@ -7837,14 +7928,21 @@
   }
  },
  "NTM-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Dato: la polimixina B no requiere ajuste renal como la colistina, pero también es nefrotóxica.",
   "opciones": {
-   "A": "Acidosis tubular proximal aislada sin cambios de creatinina; se corrige con bicarbonato sin tocar la dosis",
-   "D": "LRA frecuente (20–50%), dependiente de dosis; carga, ajuste al aclaramiento y creatinina seriada"
+   "A": "Tubulopatía proximal sin alza de creatinina; reponer bicarbonato",
+   "B": "Lesión idiosincrásica poco frecuente; suspender si aparece exantema",
+   "C": "Nefropatía por cristales; alcalinizar la orina y mantener la dosis",
+   "D": "Lesión frecuente y dependiente de dosis; ajustar y vigilar creatinina",
+   "E": "Lesión por vasoconstricción aferente; añadir calcioantagonista"
   },
   "explicaciones": {
-   "A": "La toxicidad se manifiesta como necrosis tubular con aumento de creatinina, no como ATR aislada."
+   "A": "La colistina causa lesión tubular con alza de creatinina.",
+   "B": "No es idiosincrásica; depende de la exposición.",
+   "C": "No forma cristales.",
+   "D": "Correcto. Lesión renal en 20 a 50 %, dosis dependiente; carga, ajustar mantenimiento a depuración y creatinina seriada.",
+   "E": "No es el mecanismo ni hay esa prevención."
   }
  },
  "NTM-4": {
@@ -8610,10 +8708,21 @@
   }
  },
  "HMM-1": {
-  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Absoluta: no todo linfoma causa hipercalcemia por calcitriol; en la leucemia/linfoma T del adulto (HTLV-1) el mecanismo es PTHrP, y en otros linfomas puede habe Fuente: Comprehensive Clinical Nephrology 7.ª ed., trastornos del calcio Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Perla revisada (nov 2026): Absoluta: no todo linfoma causa hipercalcemia por calcitriol; en la leucemia/linfoma T del adulto (HTLV-1) el mecanismo es PTHrP, y en otros linfomas puede habe Fuente: Comprehensive Clinical Nephrology 7.ª ed., trastornos del calcio Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "En el linfoma, la hipercalcemia suele deberse a calcitriol tumoral; en la leucemia/linfoma T por HTLV-1 predomina el PTHrP.",
   "opciones": {
-   "C": "Inmovilización aislada, porque el reposo prolongado aumenta la resorción ósea y la calcemia sin otros factores"
+   "A": "Producción ectópica de calcitriol por el propio tumor",
+   "B": "Secreción tumoral de péptido relacionado con PTH",
+   "C": "Osteólisis local por metástasis óseas diseminadas",
+   "D": "Secreción ectópica de PTH intacta por el tumor",
+   "E": "Hiperparatiroidismo primario coexistente no diagnosticado"
+  },
+  "explicaciones": {
+   "A": "El calcitriol está bajo.",
+   "B": "Correcto. Carcinoma epidermoide, PTH suprimida y PTHrP alto: hipercalcemia humoral.",
+   "C": "No explica el PTHrP elevado.",
+   "D": "La PTH intacta está suprimida.",
+   "E": "La PTH estaría elevada o inapropiada."
   }
  },
  "LPH-1": {
@@ -8965,18 +9074,25 @@
   }
  },
  "VOL-4": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Esquema clásico de cirrosis: espironolactona 100 mg con furosemida 40 mg (relación 100:40).",
   "referencias": [
    "Biggins SW et al. Hepatology 2021;74:1014-1048 (AASLD)",
    "Comprehensive Clinical Nephrology (cardiorrenal y hepatorrenal)"
   ],
   "opciones": {
-   "B": "Insuficiencia suprarrenal asociada a la cirrosis; hidrocortisona, porque explica la retención renal de sodio",
-   "C": "Hipervolemia efectiva con inhibición del sistema renina-angiotensina-aldosterona; se trata con restricción de líquidos",
-   "D": "Hipotiroidismo; levotiroxina, porque explica el edema y la retención de sodio en el paciente cirrótico con ascitis",
-   "E": "Pérdida renal de sodio; solución salina para reponer el volumen circulante efectivo del paciente cirrótico",
-   "A": "Volumen efectivo bajo (vasodilatación esplácnica); espironolactona 100 + furosemida 40 mg y dieta sin sal"
+   "A": "Volumen efectivo bajo; espironolactona 100 mg y furosemida 40 mg",
+   "B": "Volumen efectivo alto; furosemida 40 mg y restricción de líquidos",
+   "C": "Volumen efectivo bajo; furosemida 40 mg y solución salina isotónica",
+   "D": "Volumen efectivo bajo; tiazida 25 mg y restricción de líquidos",
+   "E": "Volumen efectivo normal; espironolactona 25 mg y sal libre"
+  },
+  "explicaciones": {
+   "A": "Correcto. Vasodilatación esplácnica y SRAA activo: espironolactona con furosemida 100 a 40 y restricción de sodio.",
+   "B": "El volumen arterial efectivo está bajo, no alto.",
+   "C": "La salina empeora la ascitis.",
+   "D": "La tiazida agrava hiponatremia e hipopotasemia.",
+   "E": "La sal libre impide balance negativo y la dosis es baja."
   }
  },
  "EHT-3": {
@@ -10277,8 +10393,22 @@
  },
  "CVJ-7": {
   "perla": "En IC con FEVI conservada, los iSGLT2 redujeron hospitalización por IC también con ERC (EMPEROR-Preserved, DELIVER); faltan datos en diálisis.",
-  "motivo": "Perla revisada (nov 2026): Desactualizada y absoluta: en IC con FEVI conservada o levemente reducida, los iSGLT2 (EMPEROR-Preserved, DELIVER) redujeron muerte CV u hospitalización por IC, Fuente: Anker SD et al. EMPEROR-Preserved, NEJM 2021; Solomon SD et al. DELIVER, NEJM 2022; KDIGO 2024 CKD El enunciado citaba al autor; se reformula como pregunta clínica.",
-  "enunciado": "¿Qué ajuste terapéutico es el más adecuado?"
+  "motivo": "Perla revisada (nov 2026): Desactualizada y absoluta: en IC con FEVI conservada o levemente reducida, los iSGLT2 (EMPEROR-Preserved, DELIVER) redujeron muerte CV u hospitalización por IC, Fuente: Anker SD et al. EMPEROR-Preserved, NEJM 2021; Solomon SD et al. DELIVER, NEJM 2022; KDIGO 2024 CKD El enunciado citaba al autor; se reformula como pregunta clínica. · Endurecida 26 dic 2026",
+  "enunciado": "¿Qué ajuste terapéutico es el más adecuado?",
+  "opciones": {
+   "A": "Añadir dapagliflozina y usar diurético de asa si hay congestión",
+   "B": "Añadir espironolactona 25 mg al día por la FEVI menor de 35 %",
+   "C": "Cambiar el IECA por sacubitrilo y valsartán sin periodo de lavado",
+   "D": "Suspender el betabloqueador por la TFGe menor de 30",
+   "E": "Añadir una tiazida como único diurético y vigilar el potasio"
+  },
+  "explicaciones": {
+   "A": "Correcto. iSGLT2 aporta beneficio en insuficiencia cardiaca con TFGe desde 20; diurético de asa en G4.",
+   "B": "Con K 5.2 y TFGe 22 el antagonista mineralocorticoide no se inicia.",
+   "C": "El cambio requiere 36 horas sin IECA por angioedema.",
+   "D": "El betabloqueador se mantiene.",
+   "E": "La tiazida sola es poco eficaz en G4."
+  }
  },
  "CQJ-12": {
   "perla": "VHL tipo 2 (missense): riesgo de feocromocitoma; presión arterial anual desde los 2 años y metanefrinas anuales desde los 5.",
@@ -10935,7 +11065,22 @@
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del agua: diabetes insípida)",
    "Batlle DC et al. N Engl J Med 1985;312:408"
-  ]
+  ],
+  "motivo": " · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Espironolactona, dieta baja en sodio y tiazida a dosis baja",
+   "B": "Desmopresina intranasal, dieta baja en sodio y control de litemia",
+   "C": "Furosemida, dieta baja en sodio y suplementos de potasio oral",
+   "D": "Amilorida, dieta baja en sodio y tiazida a dosis baja",
+   "E": "Indometacina, dieta alta en sodio y suspensión de tiazidas"
+  },
+  "explicaciones": {
+   "A": "La espironolactona no bloquea la entrada de litio por ENaC.",
+   "B": "La respuesta a desmopresina es mínima.",
+   "C": "La furosemida no reduce poliuria nefrogénica.",
+   "D": "Correcto. Amilorida bloquea la entrada de litio; tiazida y baja sal reducen la diuresis; vigilar litemia.",
+   "E": "La indometacina es nefrotóxica y el sodio alto aumenta poliuria."
+  }
  },
  "HK-1": {
   "referencias": [
@@ -12319,10 +12464,20 @@
    "Comprehensive Clinical Nephrology, 7.ª ed. (hiperoxalurias y litiasis hereditaria)"
   ],
   "opciones": {
-   "C": "Tiazidas como tratamiento base, porque reducen la calciuria y con ello la formación de cálculos de oxalato",
-   "E": "Hidratación alta, citrato de potasio, prueba con piridoxina y lumasiran (ARNi anti glicolato oxidasa)"
+   "A": "Hidratación, citrato de potasio y dieta sin oxalato como manejo completo",
+   "B": "Hidratación, tiazida y restricción de calcio para reducir la calciuria",
+   "C": "Hidratación, citrato y vitamina C en dosis alta para acidificar orina",
+   "D": "Hidratación, colestiramina y calcio con las comidas para quelar oxalato",
+   "E": "Hidratación, citrato de potasio, prueba de piridoxina y lumasirán"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
+  "explicaciones": {
+   "A": "El oxalato es de origen hepático; la dieta aporta poco.",
+   "B": "Restringir calcio aumenta la absorción de oxalato.",
+   "C": "La vitamina C genera oxalato.",
+   "D": "Es el manejo de la hiperoxaluria entérica.",
+   "E": "Correcto. Hiperhidratación, citrato, piridoxina según respuesta y lumasirán, ARNi contra glicolato oxidasa."
+  }
  },
  "MSK-3": {
   "referencias": [
@@ -12954,18 +13109,25 @@
  "FSJ-2": {
   "caso": "Paciente con diabetes tipo 1 e hiperfiltración que inicia un iSGLT2 y su TFGe baja 4 mL/min a las 2 semanas.",
   "opciones": {
-   "A": "Vasodilatación directa de la eferente"
+   "A": "Vasodilatación de la eferente por menor angiotensina II",
+   "B": "Vasoconstricción de la eferente por activación simpática",
+   "C": "Vasoconstricción aferente por adenosina desde la mácula densa",
+   "D": "Vasodilatación aferente por prostaglandinas al perder sodio",
+   "E": "Contracción mesangial por exceso de aldosterona circulante"
   },
   "explicaciones": {
-   "A": "En DM1 con hiperfiltración domina la constricción aferente. Matiz: en DM2 el ensayo RED sugiere vasodilatación eferente.",
-   "C": "Correcto. En DM1, menos reabsorción proximal de Na lleva más NaCl a la mácula densa; la adenosina (A1) contrae la aferente y baja la presión glomerular."
+   "A": "No es el efecto de los iSGLT2.",
+   "B": "La constricción eferente subiría la presión glomerular.",
+   "C": "Correcto. Llega más NaCl a la mácula densa, que libera adenosina y contrae la aferente.",
+   "D": "Vasodilatar la aferente subiría la TFG.",
+   "E": "No explica la caída hemodinámica reversible."
   },
   "referencias": [
    "Bailey MA, Unwin RJ. Renal Physiology. En: Comprehensive Clinical Nephrology, 7.ª ed., 2023, cap. 2",
    "Ellison DH. Disorders of Extracellular Volume. En: Comprehensive Clinical Nephrology, 7.ª ed., 2023, cap. 8",
    "van Bommel EJM et al. Kidney Int 2020;97:202 (RED: dapagliflozina en DM2)"
   ],
-  "motivo": "Distractor A era el mecanismo descrito en DM2 (RED); caso pasa a DM1 con hiperfiltración y se añade matiz DM2."
+  "motivo": "Distractor A era el mecanismo descrito en DM2 (RED); caso pasa a DM1 con hiperfiltración y se añade matiz DM2. · Endurecida 26 dic 2026"
  },
  "TLS-2": {
   "opciones": {
@@ -14467,7 +14629,21 @@
  "TIJ-3": {
   "caso": "Mujer de 63 años que toma omeprazol desde hace 2 meses; la creatinina sube de 0.9 a 3.1 mg/dL. Examen general de orina con leucocituria y cilindros leucocitarios, sin hematuria; se sospecha nefritis intersticial aguda.",
   "enunciado": "¿Qué afirmación sobre su estudio es correcta?",
-  "motivo": "Viñeta de NIA por IBP; misma clave."
+  "motivo": "Viñeta de NIA por IBP; misma clave. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Riñones normales o grandes con corteza hiperecogénica",
+   "B": "Riñones pequeños con corteza adelgazada e hipoecogénica",
+   "C": "La gammagrafía con galio confirma el diagnóstico",
+   "D": "La estimulación linfocitaria confirma el fármaco causal",
+   "E": "La eosinofiluria mayor de 1 % es muy específica"
+  },
+  "explicaciones": {
+   "A": "Correcto. En la NIA los riñones son normales o aumentados, con ecogenicidad cortical aumentada.",
+   "B": "Sugiere enfermedad crónica.",
+   "C": "El galio tiene baja especificidad y sensibilidad.",
+   "D": "No está validada en la práctica.",
+   "E": "La eosinofiluria es poco sensible y específica."
+  }
  },
  "TIJ-4": {
   "caso": "Niño de 9 años con faringitis estreptocócica que, antes de recibir antibióticos o AINE, desarrolla creatinina de 2.1 mg/dL. La biopsia muestra infiltrado intersticial mononuclear, glomérulos normales e IF negativa.",
@@ -14622,10 +14798,20 @@
  "NTJ-4": {
   "caso": "Hombre de 46 años con VIH en TDF, emtricitabina y dolutegravir, con carga viral indetectable. Tiene glucosuria con glucosa sérica de 92 mg/dL, fosfato de 1.9 mg/dL y TFGe que bajó de 95 a 58 en un año.",
   "enunciado": "¿Cuál es la conducta más adecuada?",
-  "motivo": "Viñeta de tubulopatía por TDF; misma clave. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta de tubulopatía por TDF; misma clave. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Suspender los antirretrovirales ya",
-   "B": "Iniciar prednisona oral"
+   "A": "Mantener tenofovir disoproxilo y reponer fosfato oral",
+   "B": "Reducir tenofovir disoproxilo a cada 72 horas según TFGe",
+   "C": "Cambiar a abacavir sin solicitar la prueba de HLA-B*5701",
+   "D": "Cambiar tenofovir disoproxilo por tenofovir alafenamida",
+   "E": "Suspender dolutegravir y mantener tenofovir disoproxilo"
+  },
+  "explicaciones": {
+   "A": "El daño tubular progresará.",
+   "B": "Ajustar intervalo no detiene la tubulopatía.",
+   "C": "El abacavir exige HLA-B*5701 negativo antes.",
+   "D": "Correcto. El TAF expone menos al túbulo; en tubulopatía franca también puede preferirse un esquema sin tenofovir, vigilando hepatitis B.",
+   "E": "El dolutegravir no causa este síndrome de Fanconi."
   }
  },
  "NTJ-6": {
@@ -16144,10 +16330,20 @@
   "clave": "A"
  },
  "EGF-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Aproximadamente 105 mL/min sin cambio al ajustar por superficie corporal, porque el valor indexado equivale al real",
-   "E": "Aproximadamente 58 mL/min; contraindica la donación por debajo de 60 mL/min/1.73 m² en un donante potencial"
+   "A": "Absoluta de 130 mL/min; supera el umbral y puede continuar evaluación",
+   "B": "Absoluta de 105 mL/min; supera el umbral y puede continuar evaluación",
+   "C": "Absoluta de 85 mL/min; requiere decisión individualizada como candidato",
+   "D": "Absoluta de 130 mL/min; contraindica donar por datos de hiperfiltración",
+   "E": "Absoluta de 85 mL/min; contraindica donar por quedar debajo de 90"
+  },
+  "explicaciones": {
+   "A": "Correcto. 105 por 2.14 entre 1.73 es cerca de 130; la TFG indexada de 105 supera el umbral de 90.",
+   "B": "105 es la TFG indexada, no la absoluta.",
+   "C": "El cálculo está invertido.",
+   "D": "La TFG alta acorde al tamaño corporal no contraindica.",
+   "E": "El cálculo es erróneo."
   }
  },
  "CPL-3": {
@@ -18764,9 +18960,20 @@
   }
  },
  "TIJ-6": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Necrosis tubular aguda tóxica"
+   "A": "Glomerulonefritis membranoproliferativa por crioglobulinas",
+   "B": "Nefropatía membranosa asociada a la autoinmunidad",
+   "C": "Tubulopatía proximal con Fanconi por cadenas ligeras",
+   "D": "Nefritis intersticial linfocítica con acidosis tubular distal",
+   "E": "Acidosis tubular distal hiperpotasémica por obstrucción"
+  },
+  "explicaciones": {
+   "A": "Daría hematuria, proteinuria y C4 bajo.",
+   "B": "Daría síndrome nefrótico.",
+   "C": "Daría glucosuria, fosfaturia y orina más ácida.",
+   "D": "Correcto. Sequedad, hipopotasemia, acidosis con anión gap normal y pH 6.8 sugieren Sjögren con ATR distal.",
+   "E": "La hiperpotasemia no coincide con K de 2.4."
   }
  },
  "LTJ-2": {
@@ -18835,9 +19042,20 @@
   }
  },
  "IMJ-5": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Déficit genético de TPMT"
+   "A": "Inhibición de la glucuronidación hepática del micofenolato por tacrolimus",
+   "B": "Recirculación enterohepática restaurada al retirar la ciclosporina",
+   "C": "Inhibición del transportador renal que excreta el glucurónido",
+   "D": "Inducción de la beta glucuronidasa intestinal por tacrolimus",
+   "E": "Desplazamiento del ácido micofenólico de la albúmina por tacrolimus"
+  },
+  "explicaciones": {
+   "A": "El efecto de tacrolimus sobre la glucuronidación es menor y no explica el cambio.",
+   "B": "Correcto. La ciclosporina bloquea MRP2 biliar; al retirarla vuelve la recirculación y sube la exposición a MPA.",
+   "C": "No es el mecanismo principal de la interacción.",
+   "D": "Tacrolimus no induce esa enzima.",
+   "E": "No hay desplazamiento clínicamente relevante."
   }
  },
  "HRJ-1": {
@@ -18865,12 +19083,20 @@
   }
  },
  "GHJ-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Iniciar IECA de entrada",
-   "B": "Esperar proteinuria franca",
-   "D": "Ciclosporina oral",
-   "E": "Prednisona a diario"
+   "A": "Iniciar IECA desde ahora aunque la TFG sea normal",
+   "B": "Iniciar IECA cuando la proteinuria supere 0.5 g/g",
+   "C": "Iniciar IECA cuando la TFG baje de 90 mL/min",
+   "D": "Iniciar ciclosporina para frenar la albuminuria",
+   "E": "Iniciar IECA y ARA-II juntos desde el diagnóstico"
+  },
+  "explicaciones": {
+   "A": "Correcto. Varón con variante truncante: bloqueo del SRAA temprano retrasa años la enfermedad renal.",
+   "B": "Esperar proteinuria franca pierde la ventana de mayor beneficio.",
+   "C": "Esperar caída de TFG es tardío.",
+   "D": "La ciclosporina es nefrotóxica en Alport.",
+   "E": "El bloqueo dual no es primera línea en niños."
   }
  },
  "GHJ-4": {
@@ -20488,6 +20714,59 @@
    "C": "No explica la causa ni es frecuente.",
    "D": "El bajo peso reduce, no aumenta, el número de glomérulos.",
    "E": "No es el mecanismo principal y no hay datos de aldosteronismo."
+  }
+ },
+ "NEW-3-1": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Presión oncótica baja que activa renina y aldosterona",
+   "B": "Activación de ENaC por plasmina filtrada en el colector",
+   "C": "Permeabilidad capilar sistémica por citocinas de linfocitos",
+   "D": "Insuficiencia linfática por exceso de proteínas intersticiales",
+   "E": "Vasopresina no osmótica por menor volumen arterial efectivo"
+  },
+  "explicaciones": {
+   "A": "Es el modelo de subllenado; aquí renina y aldosterona están bajas.",
+   "B": "Correcto. Sobrellenado: la plasmina activa ENaC y retiene sodio de forma primaria; la amilorida ayuda.",
+   "C": "No explica la retención renal de sodio.",
+   "D": "No es el mecanismo del sobrellenado.",
+   "E": "Corresponde al subllenado."
+  }
+ },
+ "UAJ-5": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Atazanavir, por cristales asociados a inhibidor de proteasa",
+   "B": "Aciclovir, por cristales tras dosis intravenosas altas",
+   "C": "Indinavir, por cristales asociados a inhibidor de proteasa",
+   "D": "Sulfadiazina, por cristales en orina de pH ácido",
+   "E": "Amoxicilina, por cristales tras dosis altas parenterales"
+  },
+  "explicaciones": {
+   "A": "Forma cristales en agujas, no en placas.",
+   "B": "Cristales finos en aguja birrefringentes.",
+   "C": "Correcto. Indinavir forma placas rectangulares y en abanico.",
+   "D": "Forma haces de trigo, y no es antirretroviral.",
+   "E": "Forma escobillas, y no es antirretroviral."
+  },
+  "enunciado": "¿Qué fármaco es el más probable?",
+  "caso": "Hombre con VIH y LRA tras iniciar tratamiento; el sedimento muestra grandes cristales en placas rectangulares y en abanico."
+ },
+ "TXJ-INT-1": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Mantener rifampicina y duplicar tacrolimus sin medir sus niveles",
+   "B": "Mantener rifampicina y sustituir tacrolimus por sirolimus",
+   "C": "Suspender el tacrolimus durante la fase intensiva del tratamiento",
+   "D": "Cambiar rifampicina por rifabutina y medir niveles seriados",
+   "E": "Omitir rifamicinas y tratar con isoniazida sola por seis meses"
+  },
+  "explicaciones": {
+   "A": "Duplicar sin niveles no basta; la inducción puede requerir hasta varias veces la dosis.",
+   "B": "Sirolimus también es sustrato de CYP3A4.",
+   "C": "Se perdería el injerto.",
+   "D": "Correcto. La rifabutina induce menos CYP3A4; vigilar tacrolimus con frecuencia.",
+   "E": "Isoniazida sola no trata tuberculosis activa."
   }
  }
 }
