@@ -553,12 +553,23 @@
   "enunciado": "¿Qué perfil serológico y clínico justificaría prolongarlo por mayor riesgo de recaída?"
  },
  "AZ10-7": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Cifra de MAINRITSAN: recaída mayor a 28 meses 5 % con rituximab vs 29 % con azatioprina.",
   "caso": "Mujer de 58 años con vasculitis PR3-ANCA de nuevo diagnóstico, creatinina 2.4 mg/dL, que alcanzó remisión a 4 meses con inducción con ciclofosfamida y glucocorticoides. Debes elegir la terapia de mantenimiento.",
   "enunciado": "¿Qué fármaco ofrece mayor supervivencia libre de recaída?",
   "opciones": {
-   "B": "Micofenolato"
+   "A": "Metotrexato 25 mg por semana",
+   "B": "Micofenolato 2 g por día",
+   "C": "Rituximab 500 mg cada 6 meses",
+   "D": "Azatioprina 2 mg/kg por día",
+   "E": "Leflunomida 20 mg por día"
+  },
+  "explicaciones": {
+   "A": "Contraindicado con creatinina de 2.4.",
+   "B": "Inferior a azatioprina en IMPROVE.",
+   "C": "Correcto. MAINRITSAN: rituximab superó a azatioprina en supervivencia libre de recaída.",
+   "D": "Es alternativa con más recaídas.",
+   "E": "Evidencia limitada."
   }
  },
  "AZ10-8": {
@@ -1462,10 +1473,24 @@
   }
  },
  "AZ16-10": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
   "perla": "Trampa: los DSA pueden seguir positivos con histología inactiva, y al revés; por eso se biopsia.",
   "caso": "Mujer de 50 años tratada por RMA activo hace 4 meses. Creatinina estable en 1.6 mg/dL, proteinuria 0.6 g/día y DSA con descenso parcial; se discute continuar o retirar terapia.",
-  "enunciado": "¿Qué escenario justificaría mejor una biopsia de seguimiento en ella?"
+  "enunciado": "¿Qué escenario justificaría mejor una biopsia de seguimiento en ella?",
+  "opciones": {
+   "A": "Confirmar que los DSA persistentes explican la función estable",
+   "B": "Decidir la dosis de tacrolimus según los niveles valle medidos",
+   "C": "Documentar la recuperación de una creatinina ya estable",
+   "D": "Demostrar que la proteinuria de 0.6 g es de origen glomerular",
+   "E": "Distinguir actividad residual de cronicidad antes de decidir"
+  },
+  "explicaciones": {
+   "A": "La biopsia no valida la estabilidad de un marcador.",
+   "B": "Los niveles se ajustan sin biopsia.",
+   "C": "No aporta decisión terapéutica.",
+   "D": "No es la pregunta que cambia la conducta.",
+   "E": "Correcto. Solo la histología separa actividad tratable de cronicidad para continuar o retirar."
+  }
  },
  "AZ17-1": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia).",
@@ -1508,14 +1533,23 @@
   }
  },
  "AZ17-5": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Trampa: el letermovir no cubre herpes simple; si se usa como profilaxis, añade aciclovir.",
   "caso": "Mujer de 47 años, receptora renal CMV D+/R−, con leucocitos 3,100/µL y neutrófilos 1,400/µL a las 3 semanas del trasplante, con tacrolimus, micofenolato y valganciclovir profiláctico.",
   "enunciado": "¿Qué ventaja de letermovir frente a valganciclovir es relevante en ella?",
   "opciones": {
-   "A": "Previene también herpes simple y zóster",
-   "C": "Sirve para tratar el CMV activo",
-   "D": "Causa menos mielotoxicidad"
+   "A": "Previene además el herpes simple y el zóster",
+   "B": "Es más eficaz que valganciclovir en la profilaxis",
+   "C": "Sirve para tratar la infección activa por CMV",
+   "D": "Causa menos mielotoxicidad en la profilaxis",
+   "E": "Tiene menos interacciones con el tacrolimus"
+  },
+  "explicaciones": {
+   "A": "No cubre herpes; requiere aciclovir.",
+   "B": "Es no inferior.",
+   "C": "Solo se usa como profilaxis.",
+   "D": "Correcto. Menos leucopenia y neutropenia que valganciclovir, relevante con citopenias.",
+   "E": "Aumenta los niveles de tacrolimus."
   }
  },
  "AZ17-6": {
@@ -2270,15 +2304,23 @@
   }
  },
  "AZ34-7": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de conducta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Cifras: el patirómero actúa en ~7 h; el ciclosilicato de sodio y zirconio, en ~1 h. Ninguno sustituye al calcio IV.",
   "caso": "Mujer de 63 años con ERC G3b, diabetes e IC; ha tenido 3 episodios de K⁺ > 5.5 mmol/L, por lo que se le suspendió la espironolactona. Consideras un captor nuevo de K⁺.",
   "enunciado": "¿Cuál es la principal ventaja de estos fármacos en su caso?",
   "opciones": {
-   "C": "Son el tratamiento de las arritmias por hiperkalemia",
-   "E": "Mayor eficacia que la hemodiálisis urgente",
-   "D": "Eliminan la necesidad de vigilar el K⁺ sérico",
-   "A": "Controlan el K⁺ y facilitan seguir con iSRAA"
+   "A": "Controlan el potasio y permiten mantener el bloqueo del SRAA",
+   "B": "Reemplazan las restricciones dietéticas de potasio por completo",
+   "C": "Tratan de urgencia las arritmias por hiperpotasemia grave",
+   "D": "Eliminan la necesidad de vigilar el potasio sérico",
+   "E": "Superan en eficacia a la hemodiálisis de urgencia"
+  },
+  "explicaciones": {
+   "A": "Correcto. Facilitan continuar o reiniciar iSRAA y antagonistas mineralocorticoides.",
+   "B": "La dieta sigue siendo parte.",
+   "C": "Su inicio es lento; no tratan arritmias.",
+   "D": "El potasio se vigila.",
+   "E": "La hemodiálisis es más rápida y potente."
   }
  },
  "AZ34-8": {
@@ -2494,10 +2536,24 @@
   }
  },
  "AZ20-10": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta clínica con cifras; enunciado de conducta o interpretación. · Endurecida 26 dic 2026",
   "perla": "Dato: la telemetría muestra la adherencia real; los recambios omitidos explican muchos «fracasos».",
   "caso": "Hombre de 63 años en DPA con monitoreo remoto. La plataforma muestra que en 6 de 30 noches omitió terapia y en otras la acortó 2 h; UF nocturna de 300 mL.",
-  "enunciado": "¿Qué ejemplifica mejor la utilidad clínica del monitoreo remoto en su caso?"
+  "enunciado": "¿Qué ejemplifica mejor la utilidad clínica del monitoreo remoto en su caso?",
+  "opciones": {
+   "A": "Sustituir la consulta presencial y la valoración clínica",
+   "B": "Conocer adherencia, UF real, alarmas y duración efectiva",
+   "C": "Calcular de forma automática la adecuación integral del paciente",
+   "D": "Prescindir de la medición de la función renal residual",
+   "E": "Estimar el Kt/V semanal y la depuración de creatinina"
+  },
+  "explicaciones": {
+   "A": "Complementa, no reemplaza.",
+   "B": "Correcto. Muestra lo realmente entregado: noches omitidas, tiempo acortado, UF y alarmas.",
+   "C": "La adecuación integral incluye clínica, nutrición y función residual.",
+   "D": "La función residual sigue siendo necesaria.",
+   "E": "La plataforma no mide solutos."
+  }
  },
  "AZ21-1": {
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Caso partido integrado en viñeta completa. Preguntaba el resultado de un solo estudio («según Moguel-González»; además es el último autor, no el primero). Las opciones A y C eran la misma técnica, y D (Seldinger) era una forma de la correcta (percutánea). Trivia de un solo estudio (crítica del 22 dic 2026): se reescribe como decisión clínica. · Endurecida 26 dic 2026",
@@ -2578,15 +2634,23 @@
   }
  },
  "AZ21-6": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Viñeta añadida; enunciado como pregunta de interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla: para evitar la fuga pericatéter, volúmenes bajos en decúbito durante las primeras 2 semanas.",
   "caso": "Mujer de 57 años con ERC G5 que inicia DP 24 h después de colocar el catéter, con recambios de 1.5 L. Al tercer día se observa humedad en el apósito del sitio de salida.",
   "enunciado": "¿Qué complicación mecánica es más frecuente en la DP de inicio urgente?",
   "opciones": {
-   "C": "Fuga de dializado",
-   "D": "Peritonitis aguda",
-   "B": "Esclerosis peritoneal",
-   "E": "Migración del catéter"
+   "A": "Infección del túnel subcutáneo del catéter",
+   "B": "Esclerosis peritoneal encapsulante temprana",
+   "C": "Fuga de dializado alrededor del catéter",
+   "D": "Peritonitis bacteriana de inicio temprano",
+   "E": "Migración de la punta del catéter a epigastrio"
+  },
+  "explicaciones": {
+   "A": "Es infecciosa y no la más propia del inicio urgente.",
+   "B": "Es complicación tardía.",
+   "C": "Correcto. La fuga pericatéter aumenta al iniciar antes de cicatrizar; usar volúmenes bajos en supino.",
+   "D": "Es infecciosa, no mecánica.",
+   "E": "Puede ocurrir, pero no aumenta tanto."
   }
  },
  "AZ21-7": {
@@ -2945,13 +3009,23 @@
   "enunciado": "¿En qué escenario es más razonable conservar el catéter con antibiótico sistémico más sello antibiótico?"
  },
  "AZ15-8": {
-  "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Trampa: el sello se aspira antes de la siguiente sesión; no se empuja a la circulación.",
   "caso": "Mujer de 58 años en HD por catéter tunelizado con bacteriemia por estafilococo coagulasa negativo; se decide conservar el catéter con vancomicina IV más sello antibiótico.",
   "enunciado": "¿Qué afirmación sobre el sello terapéutico de su catéter es la correcta?",
   "opciones": {
-   "C": "Debe sobrellenarse el lumen 0.5 mL sobre el volumen marcado",
-   "E": "Se cambia una vez por semana sin aspirar"
+   "A": "Se instila al terminar la sesión con el volumen exacto del lumen",
+   "B": "Reemplaza al antibiótico sistémico si hay buena respuesta clínica",
+   "C": "Debe sobrellenarse 0.5 mL para asegurar que llegue a la punta",
+   "D": "Se infunde de forma sistémica al iniciar la siguiente sesión",
+   "E": "Se recambia cada semana sin aspirar el sello anterior"
+  },
+  "explicaciones": {
+   "A": "Correcto. Queda entre sesiones, con el volumen marcado en el catéter, como adjunto al antibiótico sistémico.",
+   "B": "No sustituye.",
+   "C": "El sobrellenado expone a toxicidad sistémica.",
+   "D": "Se aspira antes de usar.",
+   "E": "Se renueva en cada sesión, aspirando antes."
   }
  },
  "AZ15-9": {
@@ -2966,15 +3040,23 @@
   }
  },
  "AZ15-10": {
-  "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación. Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Regla de causalidad: asociación no es causa; busca temporalidad, gradiente y plausibilidad antes de cambiar la práctica.",
   "caso": "Hombre de 62 años en HD por catéter desde hace 9 meses, ferritina 1,350 ng/mL y saturación de transferrina 28 %. Presenta su segunda bacteriemia relacionada con catéter.",
   "enunciado": "¿Cuál es la interpretación correcta de su ferritina elevada?",
   "opciones": {
-   "E": "Contraindica el hierro IV en este paciente",
-   "A": "Prueba causalidad y debe bajarse para evitar infección",
-   "B": "Identifica de forma específica a S. aureus",
-   "C": "Marca inflamación, sin probar causalidad"
+   "A": "Demuestra causalidad y obliga a reducirla pronto",
+   "B": "Identifica de forma específica a Staphylococcus aureus",
+   "C": "Refleja inflamación sin demostrar relación causal",
+   "D": "Anula el peso de la duración del catéter en el riesgo",
+   "E": "Contraindica de forma definitiva el hierro intravenoso"
+  },
+  "explicaciones": {
+   "A": "Es asociación, no causalidad.",
+   "B": "No es específica de ningún germen.",
+   "C": "Correcto. Ferritina alta puede ser reactante de fase aguda; la asociación no prueba causa.",
+   "D": "La duración del catéter sigue siendo factor.",
+   "E": "No es contraindicación permanente; suspender hierro en infección activa."
   }
  },
  "AZ15-11": {
@@ -5555,8 +5637,22 @@
   }
  },
  "LCT-4": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Trampa: la vitamina C en dosis altas aumenta el oxalato urinario."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Trampa: la vitamina C en dosis altas aumenta el oxalato urinario.",
+  "opciones": {
+   "A": "El sodio dietético alto reduce la calciuria y protege",
+   "B": "El bypass gástrico deja sin cambios el oxalato urinario",
+   "C": "La vitamina C en dosis altas sube el citrato y protege",
+   "D": "Restringir el calcio dietético reduce calciuria y oxalato",
+   "E": "El bypass gástrico, la vitamina C y el orlistat suben oxalato"
+  },
+  "explicaciones": {
+   "A": "El sodio alto aumenta la calciuria.",
+   "B": "La malabsorción de grasa aumenta oxalato.",
+   "C": "La vitamina C se convierte en oxalato.",
+   "D": "Restringir calcio aumenta oxalato absorbido y pérdida ósea.",
+   "E": "Correcto. Todos favorecen hiperoxaluria; DASH, calcio normal y diuresis alta protegen."
+  }
  },
  "LUR-3": {
   "motivo": "La perla repetía la explicación. Anglicismos: «bland» → «inactivo», «furosemide» → «furosemida».",
@@ -5633,8 +5729,22 @@
   }
  },
  "EPO-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Mecanismo: con oxígeno, la prolil-hidroxilasa marca a HIF para degradarse; sin oxígeno, HIF enciende la EPO."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Mecanismo: con oxígeno, la prolil-hidroxilasa marca a HIF para degradarse; sin oxígeno, HIF enciende la EPO.",
+  "opciones": {
+   "A": "Precursores eritroides de la médula regulados por el hierro",
+   "B": "Células tubulares proximales que detectan la hemoglobina",
+   "C": "Hepatocitos adultos regulados por la hepcidina circulante",
+   "D": "Fibroblastos peritubulares corticomedulares vía HIF-2α",
+   "E": "Células yuxtaglomerulares reguladas por angiotensina II"
+  },
+  "explicaciones": {
+   "A": "La médula responde a la EPO, no la produce.",
+   "B": "No son las productoras.",
+   "C": "El hígado aporta poco en el adulto.",
+   "D": "Correcto. Fibroblastos intersticiales sensan PO2 y producen EPO mediante HIF-2α.",
+   "E": "Producen renina."
+  }
  },
  "EPO-2": {
   "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
@@ -9647,8 +9757,22 @@
   }
  },
  "ICN-1": {
-  "motivo": "La perla repetía la explicación.",
-  "perla": "Dato: la nefrotoxicidad aguda por calcineurínico mejora al bajar la dosis."
+  "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026",
+  "perla": "Dato: la nefrotoxicidad aguda por calcineurínico mejora al bajar la dosis.",
+  "opciones": {
+   "A": "Precipitación de cristales en el túbulo; alcalinizar e hidratar",
+   "B": "Trombosis de la vena renal; anticoagular y pedir Doppler",
+   "C": "Vasodilatación aferente; añadir un antiinflamatorio no esteroideo",
+   "D": "Nefritis intersticial alérgica; subir la dosis de glucocorticoides",
+   "E": "Vasoconstricción aferente; reducir la dosis hasta el nivel meta"
+  },
+  "explicaciones": {
+   "A": "La ciclosporina no forma cristales.",
+   "B": "No hay dolor, hematuria ni asimetría.",
+   "C": "La ciclosporina produce vasoconstricción y el AINE agrava.",
+   "D": "No hay datos de alergia.",
+   "E": "Correcto. Nivel valle alto, HTA y K alto: vasoconstricción aferente por calcineurínico; reducir dosis."
+  }
  },
  "MET-1": {
   "motivo": "La perla repetía la explicación.",
@@ -14122,7 +14246,21 @@
  },
  "RXJ-7": {
   "enunciado": "¿Qué recomendación es correcta?",
-  "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica."
+  "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Realizarla con contraste de baja osmolaridad sin demorar",
+   "B": "Sustituirla por gammagrafía por el alto riesgo de diálisis",
+   "C": "Administrar bicarbonato en lugar de salina antes del estudio",
+   "D": "Administrar N-acetilcisteína antes y después del estudio",
+   "E": "Programar hemodiálisis profiláctica después del contraste"
+  },
+  "explicaciones": {
+   "A": "Correcto. Sospecha de TEP justifica el estudio; usar contraste de baja o isoosmolaridad en dosis mínima con hidratación según riesgo.",
+   "B": "El riesgo real es bajo y no debe retrasar diagnóstico.",
+   "C": "Bicarbonato no es superior a salina.",
+   "D": "La acetilcisteína no protege de forma demostrada.",
+   "E": "No previene lesión y requiere acceso."
+  }
  },
  "NDJ-1": {
   "enunciado": "¿Cómo interpretas su antecedente familiar?",
@@ -14695,10 +14833,20 @@
  "FRJ-5": {
   "caso": "Mujer de 82 años en hemodiálisis, frágil y con caídas, toma 13 fármacos, entre ellos omeprazol, atorvastatina, quinina, doxazosina, quelante, AEE e insulina basal. Se planea reducir su carga farmacológica.",
   "enunciado": "¿Qué grupo conviene priorizar para desprescribir?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Antihipertensivos de primera línea y ARA-II",
-   "D": "Vitaminas hidrosolubles diarias"
+   "A": "Quelantes de fósforo y agentes estimulantes de eritropoyesis",
+   "B": "Inhibidor de protones, estatina, quinina y alfabloqueador",
+   "C": "Insulina basal, quelantes y vitaminas hidrosolubles",
+   "D": "ARA-II, betabloqueador y estimulante de eritropoyesis",
+   "E": "Vitaminas hidrosolubles, quelante y calcimimético"
+  },
+  "explicaciones": {
+   "A": "Tienen indicación activa.",
+   "B": "Correcto. En ancianos frágiles en diálisis se retiran primero fármacos de poco beneficio o con riesgo de caídas.",
+   "C": "La insulina se ajusta, no se suspende sin plan.",
+   "D": "No son la prioridad.",
+   "E": "No son los de mayor daño."
   }
  },
  "FRJ-9": {
@@ -15053,9 +15201,20 @@
  "TIJ-9": {
   "caso": "Mujer de 55 años con hematuria macroscópica, cólico renal y expulsión de fragmentos de tejido en la orina. La urotomografía muestra defectos de llenado en anillo en varias papilas, compatibles con necrosis papilar.",
   "enunciado": "¿Cuál de estos antecedentes NO explicaría el cuadro?",
-  "motivo": "Viñeta de necrosis papilar; opciones como antecedentes, misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta de necrosis papilar; opciones como antecedentes, misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Tuberculosis renal activa"
+   "A": "Anemia de células falciformes con crisis repetidas",
+   "B": "Cirrosis con consumo crónico elevado de alcohol",
+   "C": "Nefropatía por membrana basal glomerular delgada",
+   "D": "Trombosis de la vena renal con congestión medular",
+   "E": "Vasculitis sistémica activa con afectación medular"
+  },
+  "explicaciones": {
+   "A": "La isquemia medular falciforme causa necrosis papilar.",
+   "B": "La cirrosis es causa descrita.",
+   "C": "Correcto. Es un trastorno glomerular benigno que no produce isquemia papilar.",
+   "D": "La congestión venosa causa necrosis.",
+   "E": "La vasculitis de vasos rectos la produce."
   }
  },
  "TIJ-10": {
@@ -15371,10 +15530,20 @@
  "HRJ-3": {
   "caso": "Lactante de 2 meses con antecedente de polihidramnios y parto a las 32 semanas, con poliuria, retraso del crecimiento, K de 2.9 mEq/L, renina muy alta y calciuria elevada. Diagnóstico: Bartter prenatal.",
   "enunciado": "¿Cuál es un componente clave del tratamiento?",
-  "motivo": "Viñeta de Bartter prenatal; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Viñeta de Bartter prenatal; misma clave. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Tiazida oral",
-   "D": "Dieta sin sal"
+   "A": "Indometacina en dosis baja repartida durante el día",
+   "B": "Espironolactona como monoterapia en dosis alta",
+   "C": "Tiazida en dosis baja para reducir la calciuria",
+   "D": "Restricción de sodio y líquidos para reducir la poliuria",
+   "E": "Desmopresina intranasal para reducir la poliuria"
+  },
+  "explicaciones": {
+   "A": "Correcto. Antagoniza PGE2, que mantiene la poliuria y pérdidas; vigilar enterocolitis e insuficiencia renal en prematuros.",
+   "B": "Útil como apoyo, pero no corrige el mecanismo.",
+   "C": "Empeora la pérdida salina.",
+   "D": "Contraindicada por pérdida de sal.",
+   "E": "El colector no responde bien."
   }
  },
  "HRJ-4": {
@@ -15547,9 +15716,20 @@
   }
  },
  "TX-DON-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Reintervención quirúrgica urgente para descartar trombosis vascular del injerto, antes de iniciar otras medidas"
+   "A": "Reexploración quirúrgica urgente aunque el Doppler sea normal",
+   "B": "Plasmaféresis y rituximab empíricos sin biopsia previa",
+   "C": "Diálisis de soporte y biopsia si persiste más de 5 a 7 días",
+   "D": "Suspender el calcineurínico de forma definitiva y esperar",
+   "E": "Pulsos de metilprednisolona empíricos sin biopsia del injerto"
+  },
+  "explicaciones": {
+   "A": "Con Doppler normal no hay indicación quirúrgica.",
+   "B": "No se trata rechazo humoral sin evidencia.",
+   "C": "Correcto. Soporte, hemodinámica y biopsia si la función retardada se prolonga para descartar rechazo.",
+   "D": "Suspender inmunosupresión arriesga rechazo.",
+   "E": "No se dan pulsos a ciegas."
   }
  },
  "DP-3": {
@@ -18871,9 +19051,20 @@
   }
  },
  "HTN-FEO-3": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Caída brusca de catecolaminas: vasodilatación e hipoglucemia de rebote; volumen y glucosa"
+   "A": "Insuficiencia suprarrenal; hidrocortisona intravenosa en bolo",
+   "B": "Crisis tirotóxica; propranolol con antitiroideos",
+   "C": "Bloqueo alfa residual; suspender doxazosina y observar",
+   "D": "Hemorragia del lecho quirúrgico; reintervención urgente",
+   "E": "Caída brusca de catecolaminas; volumen y glucosa"
+  },
+  "explicaciones": {
+   "A": "No es bilateral y no explica todo.",
+   "B": "No hay datos de tirotoxicosis.",
+   "C": "Observar sin tratar la hipoglucemia es inseguro.",
+   "D": "No hay datos de sangrado.",
+   "E": "Correcto. Al caer las catecolaminas hay vasodilatación e hiperinsulinemia; reponer volumen y glucosa."
   }
  },
  "EMB-PE-3": {
@@ -18919,10 +19110,20 @@
   }
  },
  "FPA-8": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "D": "Nefritis intersticial por inmunoterapia",
-   "E": "MAT inducida por gemcitabina"
+   "A": "Púrpura trombótica trombocitopénica de origen autoinmune",
+   "B": "Síndrome urémico atípico por variante del complemento",
+   "C": "MAT asociada al propio cáncer con metástasis diseminadas",
+   "D": "Microangiopatía por hipertensión maligna primaria",
+   "E": "Microangiopatía trombótica inducida por gemcitabina"
+  },
+  "explicaciones": {
+   "A": "La ADAMTS13 suele ser normal y no hay relación con el fármaco.",
+   "B": "El antecedente farmacológico explica mejor el cuadro.",
+   "C": "Sin datos de progresión ni metástasis.",
+   "D": "La HTA es consecuencia de la MAT, no causa primaria.",
+   "E": "Correcto. Gemcitabina causa MAT con HTA y hemólisis semanas después de suspenderla."
   }
  },
  "EVC-7": {
@@ -19315,10 +19516,20 @@
   }
  },
  "IVJ-11": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Suele afectar a niños y adolescentes",
-   "C": "Predomina en las mujeres en edad fértil"
+   "A": "La fiebre con pérdida de peso es la presentación habitual",
+   "B": "Afecta sobre todo a niños y adolescentes con contacto",
+   "C": "Predomina en mujeres en edad fértil sin antecedentes",
+   "D": "Los urocultivos convencionales suelen ser positivos",
+   "E": "La polaquiuria suele ser el síntoma más temprano"
+  },
+  "explicaciones": {
+   "A": "Los síntomas generales son poco frecuentes.",
+   "B": "Suele afectar adultos, años después.",
+   "C": "Predomina en varones.",
+   "D": "Típicamente hay piuria estéril.",
+   "E": "Correcto. La frecuencia urinaria es temprana y común; con piuria estéril pensar en TB."
   }
  },
  "RVJ-3": {
@@ -19381,9 +19592,20 @@
   }
  },
  "CQJ-2": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Aceptarlo: un ultrasonido normal la excluye"
+   "A": "Aceptarlo porque un ultrasonido normal a esa edad la descarta",
+   "B": "Rechazarlo de forma definitiva porque el riesgo familiar es alto",
+   "C": "Repetir el ultrasonido en 6 meses y aceptarlo si sigue normal",
+   "D": "Aceptarlo si la resonancia muestra menos de 10 quistes renales",
+   "E": "Completar con resonancia o estudio genético antes de decidir"
+  },
+  "explicaciones": {
+   "A": "Antes de los 30 años un ultrasonido negativo no excluye, sobre todo PKD2.",
+   "B": "Puede descartarse con imagen o genética.",
+   "C": "Seis meses no cambian la sensibilidad.",
+   "D": "El corte de exclusión en RM es menor de 5 quistes.",
+   "E": "Correcto. En menores de 30 se requiere RM o genética para excluir ERPAD antes de donar."
   }
  },
  "CQJ-11": {
@@ -21338,6 +21560,91 @@
    "C": "Correcto. KDIGO 2025: 18 a 49 años con ERC G1 y G2, meta 110/75 domiciliaria con bloqueo del SRAA.",
    "D": "El doble bloqueo no se recomienda.",
    "E": "No es el fármaco de primera línea."
+  }
+ },
+ "BC-CUS-2": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Dos pruebas entre cortisol urinario, supresión con 1 mg o saliva nocturna",
+   "B": "Medir ACTH y solicitar resonancia de hipófisis como primer estudio",
+   "C": "Tomografía suprarrenal para buscar adenoma antes de estudiar hormonas",
+   "D": "Cortisol sérico matutino aislado como prueba que confirma el síndrome",
+   "E": "Cociente aldosterona a renina por la hipopotasemia del paciente"
+  },
+  "explicaciones": {
+   "A": "Correcto. Primero confirmar hipercortisolismo con al menos dos pruebas alteradas.",
+   "B": "ACTH e imagen se piden después de confirmar.",
+   "C": "La imagen antes de la prueba hormonal genera incidentalomas.",
+   "D": "El cortisol matutino no discrimina.",
+   "E": "No explica el fenotipo ni confirma Cushing."
+  }
+ },
+ "TXJ-ABO-1": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Rituximab y aféresis hasta lograr títulos anti-A bajos",
+   "B": "Esplenectomía previa sin aféresis ni rituximab alguno",
+   "C": "Sin preparación porque los anticuerpos anti-A IgM no dañan",
+   "D": "Inmunoglobulina IV sin medir los títulos anti-A previos",
+   "E": "Proceder si el título anti-A basal supera 1 a 512"
+  },
+  "explicaciones": {
+   "A": "Correcto. Desensibilización con rituximab y plasmaféresis o inmunoadsorción hasta títulos bajos.",
+   "B": "La esplenectomía se abandonó.",
+   "C": "IgG e IgM anti-A dañan el injerto.",
+   "D": "Sin títulos no puede guiarse.",
+   "E": "Títulos altos son mayor riesgo y requieren más desensibilización."
+  }
+ },
+ "TXJ-MMF-1": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Suspender el tacrolimus y mantener micofenolato con esteroide",
+   "B": "Cambiar micofenolato por azatioprina y esperar 6 semanas",
+   "C": "Mantener el esquema porque el micofenolato es seguro",
+   "D": "Cambiar tacrolimus por sirolimus antes de la concepción",
+   "E": "Suspender micofenolato y concebir de inmediato sin sustituto"
+  },
+  "explicaciones": {
+   "A": "El tacrolimus se mantiene; el teratógeno es el micofenolato.",
+   "B": "Correcto. Micofenolato es teratogénico; azatioprina y al menos 6 semanas antes de concebir, con función estable.",
+   "C": "El micofenolato está contraindicado.",
+   "D": "Sirolimus no se usa en el embarazo.",
+   "E": "Sin sustituto hay riesgo de rechazo y falta el lavado."
+  }
+ },
+ "BC-TVI-2": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Pulsos de metilprednisolona y timoglobulina urgentes",
+   "B": "Exploración quirúrgica urgente con trombectomía o nefrectomía",
+   "C": "Anticoagulación oral y nuevo Doppler en una semana",
+   "D": "Subir el tacrolimus y vigilar la creatinina 72 horas",
+   "E": "Nefrostomía percutánea para descomprimir el injerto"
+  },
+  "explicaciones": {
+   "A": "No es rechazo.",
+   "B": "Correcto. Trombosis venosa del injerto exige cirugía inmediata; si no es viable, retirarlo.",
+   "C": "Demasiado lento; riesgo de ruptura y sangrado.",
+   "D": "No trata la trombosis.",
+   "E": "No hay obstrucción."
+  }
+ },
+ "TMA-2": {
+  "motivo": "Endurecida 26 dic 2026: opciones del mismo eje y explicaciones",
+  "opciones": {
+   "A": "Recambio plasmático y glucocorticoides sin esperar ADAMTS13",
+   "B": "Transfundir plaquetas hasta superar 50 000 antes del recambio",
+   "C": "Glucocorticoides como única medida hasta tener ADAMTS13",
+   "D": "Eculizumab inmediato sin recambio mientras llega ADAMTS13",
+   "E": "Hemodiálisis y vigilancia hasta completar el abordaje"
+  },
+  "explicaciones": {
+   "A": "Correcto. PTT es urgencia; iniciar recambio y glucocorticoides tras tomar muestra de ADAMTS13.",
+   "B": "La transfusión profiláctica puede agravar la trombosis.",
+   "C": "Sin recambio la mortalidad es alta.",
+   "D": "Eculizumab se valora tras excluir PTT.",
+   "E": "No trata la causa."
   }
  }
 }
