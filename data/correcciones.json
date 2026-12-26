@@ -2205,15 +2205,21 @@
   }
  },
  "AZ31-9": {
-  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "perla": "Trampa: el mTOR empeora la proteinuria y retrasa la cicatrización; evítalo temprano o con proteinuria alta.",
   "opciones": {
-   "B": "Cambiar el MPA por azatioprina sin tocar el TAC",
-   "C": "Iniciar belatacept sin conocer la serología",
-   "D": "Aumentar la dosis del esteroide"
+   "A": "Cambiar micofenolato por azatioprina y seguir igual",
+   "B": "Cambiar tacrolimus por ciclosporina a dosis plena",
+   "C": "Cambiar tacrolimus por belatacept sin serología",
+   "D": "Suspender el esteroide y mantener el resto",
+   "E": "Cambiar tacrolimus por un inhibidor de mTOR"
   },
   "explicaciones": {
-   "B": "Cambiar el MPA no corrige la nefrotoxicidad ni aporta efecto antineoplásico."
+   "A": "No corrige la nefrotoxicidad del ICN.",
+   "B": "La ciclosporina también es nefrotóxica.",
+   "C": "Belatacept exige serología VEB.",
+   "D": "No trata nefrotoxicidad ni Kaposi.",
+   "E": "Correcto. Reduce nefrotoxicidad del ICN y tiene efecto antitumoral en Kaposi y menor riesgo de CMV."
   }
  },
  "AZ31-10": {
@@ -3323,10 +3329,21 @@
   }
  },
  "AZ1-1": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Trampa: un biomarcador de daño positivo con creatinina y diuresis normales ya cuenta como daño estructural (LRA subclínica).",
   "opciones": {
-   "B": "LRA C1 U1 por 4 horas de diuresis baja"
+   "A": "LRA C1 U1 B1, con oliguria y biomarcador",
+   "B": "Sin LRA, pues no cumple creatinina ni diuresis",
+   "C": "LRA C0 U0 B1, con daño sin disfunción",
+   "D": "Enfermedad renal aguda, por tiempo de evolución",
+   "E": "Lesión subclínica C0 U1, sin componente B"
+  },
+  "explicaciones": {
+   "A": "No cumple U1: 0.5 mL/kg/h no es menor y falta tiempo.",
+   "B": "El biomarcador ya define LRA.",
+   "C": "Correcto. KDIGO 2026 acepta un biomarcador de daño positivo; la creatinina +0.2 y diuresis 0.5 en 4 h no cumplen estadio funcional.",
+   "D": "No han pasado 7 días.",
+   "E": "Se anota B1."
   }
  },
  "AZ6-2": {
@@ -4312,24 +4329,24 @@
   }
  },
  "AZ24-10": {
-  "motivo": "La perla repetía la explicación. Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Preguntaba qué poner en el reporte radiológico (dato de manual). Trivia de un solo estudio (crítica del 22 dic 2026): se reescribe como decisión clínica. La idea (en la forma atípica no vale el nomograma de Mayo) pasa a la decisión de tolvaptán; clave B.",
+  "motivo": "La perla repetía la explicación. Caso partido integrado en viñeta completa. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Preguntaba qué poner en el reporte radiológico (dato de manual). Trivia de un solo estudio (crítica del 22 dic 2026): se reescribe como decisión clínica. La idea (en la forma atípica no vale el nomograma de Mayo) pasa a la decisión de tolvaptán; clave B. · Endurecida 26 dic 2026",
   "perla": "Clase 2 de Mayo (atípica): repórtala como atípica, sin categoría 1A–1E. Para tolvaptán decide por la pendiente de TFGe, no por el volumen.",
   "caso": "Mujer de 45 años con PQRAD y TFGe 85 mL/min/1.73 m². La RM muestra quistes abundantes en el riñón izquierdo (1,900 mL) y un riñón derecho casi sin quistes. Por volumen ajustado a la talla quedaría en la clase 1D.",
   "enunciado": "¿Cómo decides si es candidata a tolvaptán?",
   "opciones": {
-   "A": "Iniciarlo ya, porque la clase 1D basta por sí sola",
+   "A": "Con la clase 1D calculada por volumen ajustado",
    "B": "Con la pendiente de TFGe en controles seriados",
-   "C": "Repetir la RM con gadolinio para reclasificarla",
-   "D": "Por la longitud ecográfica del riñón más grande",
-   "E": "Descartarlo, porque la forma atípica no progresa"
+   "C": "Con el volumen del riñón enfermo duplicado",
+   "D": "Con la longitud ecográfica del riñón más grande",
+   "E": "Excluirla, pues la forma atípica no progresa"
   },
   "clave": "B",
   "explicaciones": {
-   "A": "El patrón unilateral o asimétrico es clase 2 de Mayo: el volumen no predice su evolución y la clase 1D no aplica.",
-   "B": "Correcto. En la clase 2 (unilateral, segmentaria, asimétrica o con atrofia) el nomograma de Mayo no vale; KDIGO 2025 deja decidir por la pérdida rápida de TFGe documentada.",
-   "C": "El gadolinio no hace falta para la volumetría ni cambia la clase: sigue siendo atípica.",
-   "D": "La longitud es un sustituto del volumen; en la forma atípica tampoco predice la evolución.",
-   "E": "La clase 2 suele progresar más lento, pero puede perder función; hay que medir su pendiente."
+   "A": "El nomograma no aplica en atípicos.",
+   "B": "Correcto. En clase 2 el nomograma no vale; KDIGO 2025 decide por pérdida rápida de TFGe documentada.",
+   "C": "Duplicar no es válido.",
+   "D": "El punto de corte se usa sin RM y en enfermedad típica.",
+   "E": "Puede progresar: se vigila."
   },
   "referencias": [
    "KDIGO 2025 Clinical Practice Guideline for the Evaluation, Management, and Treatment of ADPKD. Kidney Int 2025;107(2S):S1–S239",
@@ -6142,10 +6159,21 @@
   }
  },
  "PEN-2": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: en las tasas de peritonitis, un episodio recidivante no se cuenta como nuevo; el recurrente, sí.",
   "opciones": {
-   "E": "Peritonitis asociada al catéter, por infección del sitio de salida con el mismo germen"
+   "A": "Recidivante: mismo germen o estéril dentro de 4 semanas",
+   "B": "Recurrente: otro germen dentro de 4 semanas",
+   "C": "Repetida: mismo germen después de 4 semanas",
+   "D": "Refractaria: efluente turbio a los 5 días de antibiótico",
+   "E": "Relacionada con catéter: mismo germen en sitio de salida"
+  },
+  "explicaciones": {
+   "A": "Correcto. Relapsing: dentro de 4 semanas de completar tratamiento, mismo germen o cultivo estéril; son 12 días.",
+   "B": "Recurrente exige germen distinto.",
+   "C": "Repetida es después de 4 semanas.",
+   "D": "Refractaria es falta de aclaramiento a 5 días.",
+   "E": "No se describe infección del orificio."
   }
  },
  "PEN-3": {
@@ -6506,12 +6534,21 @@
   }
  },
  "FGF-3": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: un FGF23 muy alto se asocia con hipertrofia ventricular izquierda y mortalidad en la ERC.",
   "opciones": {
-   "A": "La PTH se produce en el riñón y no depende del FGF23, cuyo efecto se limita al túbulo proximal y al hueso",
-   "C": "El FGF23 estimula directamente la secreción de PTH a lo largo de la enfermedad renal crónica",
-   "E": "La paratiroides no expresa receptores de calcio, por lo que la regulación de la PTH depende del FGF23 circulante elevado"
+   "A": "Más klotho y FGFR1 paratiroideos, con hipersensibilidad",
+   "B": "Menos CaSR paratiroideo, que bloquea directamente al FGF23",
+   "C": "Calcitriol elevado, que impide la unión del FGF23",
+   "D": "Menos klotho y FGFR1 paratiroideos, con resistencia",
+   "E": "FGF23 estimula la PTH por vía del receptor FGFR4"
+  },
+  "explicaciones": {
+   "A": "Disminuyen, no aumentan.",
+   "B": "CaSR disminuye pero no bloquea FGF23.",
+   "C": "El calcitriol está bajo.",
+   "D": "Correcto. En glándulas hiperplásicas caen klotho y FGFR1 y el FGF23 ya no frena la PTH.",
+   "E": "FGF23 normalmente suprime la PTH."
   }
  },
  "RAA-2": {
@@ -9981,14 +10018,25 @@
   }
  },
  "SEA-4": {
-  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "perla": "Dato: piperacilina, IBP, AINE y rifampicina están entre las causas más frecuentes de NTI por fármacos.",
   "referencias": [
    "Comprehensive Clinical Nephrology, 7.ª ed. (nefritis tubulointersticial aguda)",
    "Comprehensive Clinical Nephrology (nefritis intersticial)"
   ],
   "opciones": {
-   "D": "Obstrucción posrenal; sondeo vesical sin otra medida, porque la diuresis mejoró y la creatinina subió por retención"
+   "A": "Recaída de necrosis tubular; mantener antibiótico y sostén renal",
+   "B": "Nefritis intersticial alérgica; suspender el fármaco y valorar esteroide",
+   "C": "Pielonefritis no resuelta; ampliar el espectro antibiótico actual",
+   "D": "Glomerulonefritis por infección; biopsiar y dar inmunosupresión",
+   "E": "Ateroembolia renal; suspender anticoagulación y dar estatina"
+  },
+  "explicaciones": {
+   "A": "La NTA no explica exantema ni cilindros leucocitarios.",
+   "B": "Correcto. Fiebre, exantema, eosinofilia y piuria estéril con cilindros leucocitarios sugieren NIA por piperacilina; prednisona si no mejora.",
+   "C": "El cultivo es estéril.",
+   "D": "Sin hematuria ni hipocomplementemia.",
+   "E": "No hay procedimiento vascular."
   }
  },
  "IMG-3": {
@@ -12197,11 +12245,19 @@
    "Adler GK et al. J Clin Endocrinol Metab 2025;110:2453"
   ],
   "explicaciones": {
-   "C": "La guía de la Endocrine Society 2025, con un enfoque probabilístico, permite omitir la prueba de supresión de aldosterona cuando la probabilidad es alta, como cuando coinciden los tres: hipocalemia espontánea, renina plasmática indetectable y aldosterona plasmática >20 ng/dL. Aquí se cumplen. Se pasa a TC suprarrenal para caracterizar el subtipo (adenoma frente a hiperplasia) y, de acuerdo con la edad y los hallazgos, decidir la necesidad de cateterismo de venas suprarrenales."
+   "A": "La confirmatoria no se requiere aquí.",
+   "B": "La TC precede al cateterismo.",
+   "C": "Correcto. Con hipopotasemia espontánea, renina indetectable y aldosterona >20 se omite la confirmatoria (Endocrine Society 2025).",
+   "D": "El diagnóstico ya es claro.",
+   "E": "Si es candidata a cirugía se debe subtipificar."
   },
-  "motivo": "Atribución actualizada a la Endocrine Society 2025 (enfoque probabilístico para omitir la prueba de supresión); la respuesta no cambia. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Atribución actualizada a la Endocrine Society 2025 (enfoque probabilístico para omitir la prueba de supresión); la respuesta no cambia. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "D": "Iniciar espironolactona sin más estudios ni imagen, para tratar desde ahora el exceso de aldosterona"
+   "A": "Hacer supresión con salina antes de cualquier imagen",
+   "B": "Hacer cateterismo suprarrenal antes de cualquier TC",
+   "C": "Pasar a TC suprarrenal sin prueba confirmatoria",
+   "D": "Repetir el cociente en seis meses sin otra medida",
+   "E": "Iniciar espironolactona y omitir imagen y cateterismo"
   }
  },
  "HTN-ALD-3": {
@@ -12489,13 +12545,19 @@
    "Comprehensive Clinical Nephrology (cap. Inmunobiología del trasplante)"
   ],
   "opciones": {
-   "B": "Equivale a un cross-match CDC positivo para células T: riesgo de rechazo hiperagudo que contraindica el donante",
-   "A": "Riesgo alto por DSA clase I y II con FCXM positivo, aunque el CDC sea negativo: procede con desensibilización o con donación cruzada",
-   "E": "Riesgo inmunológico intermedio: basta la inducción con basiliximab y trasplantar sin desensibilizar"
+   "A": "Riesgo alto de rechazo humoral; desensibilizar o donación cruzada",
+   "B": "Riesgo de rechazo hiperagudo; contraindicación absoluta del donante",
+   "C": "Riesgo bajo pues el CDC es negativo; inducción con basiliximab",
+   "D": "Riesgo intermedio por MFI menor de 10,000; inducción con timoglobulina",
+   "E": "Riesgo no valorable; repetir citometría con suero tratado con DTT"
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026",
   "explicaciones": {
-   "E": "Con FCXM positivo y DSA de clase I y II el riesgo es alto, no intermedio: la inducción con basiliximab no basta y se requiere desensibilización o donación cruzada."
+   "A": "Correcto. DSA clase I y II con FCXM positivo y CDC negativo: riesgo alto de rechazo humoral, no hiperagudo típico.",
+   "B": "Eso corresponde a CDC T positivo.",
+   "C": "CDC negativo no descarta riesgo.",
+   "D": "La MFI no descarta el riesgo con FCXM positivo.",
+   "E": "El DTT se usa para IgM en CDC; aquí hay DSA coherentes."
   }
  },
  "TCMR-1": {
@@ -12606,12 +12668,20 @@
    "Comprehensive Clinical Nephrology (cap. Infecciones en el trasplante)"
   ],
   "opciones": {
-   "B": "Suspender el tacrolimus y el micofenolato a la vez para depurar el virus, aunque se arriesgue la pérdida del injerto"
+   "A": "Pulsos de metilprednisolona y timoglobulina por tubulitis",
+   "B": "Suspender tacrolimus y micofenolato a la vez de inmediato",
+   "C": "Añadir cidofovir y leflunomida manteniendo dosis actuales",
+   "D": "Seguir reduciendo inmunosupresión y vigilar DSA y viremia",
+   "E": "Subir tacrolimus a niveles de 8–10 por la inflamación"
   },
   "explicaciones": {
-   "B": "Suspender a la vez el CNI y el antimetabolito provoca rechazo agudo y pérdida del injerto; la reducción debe ser escalonada."
+   "A": "Sin rechazo claro, agravan la viremia.",
+   "B": "Arriesga rechazo.",
+   "C": "No sustituyen la reducción de inmunosupresión.",
+   "D": "Correcto. Inclusiones SV40 confirman BK; la inflamación suele ser antiviral. Se continúa la reducción y se evitan pulsos sin rechazo claro.",
+   "E": "Aumenta la replicación viral."
   },
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta."
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026"
  },
  "REC-1": {
   "referencias": [
@@ -15710,10 +15780,21 @@
   "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica."
  },
  "BIJ-11": {
-  "enunciado": "¿Qué estrategia de anticoagulación extendida es la más adecuada?",
-  "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "enunciado": "¿Qué dosis es la más adecuada para la fase extendida?",
+  "motivo": "El enunciado citaba al autor; se reformula como pregunta clínica. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Cambiar a warfarina por la ERC avanzada"
+   "A": "Apixabán 5 mg cada 12 horas",
+   "B": "Apixabán 2.5 mg cada 24 horas",
+   "C": "Apixabán 10 mg cada 24 horas",
+   "D": "Apixabán 5 mg cada 24 horas",
+   "E": "Apixabán 2.5 mg cada 12 horas"
+  },
+  "explicaciones": {
+   "A": "La dosis plena aumenta sangrado.",
+   "B": "Una sola toma no cubre 24 h.",
+   "C": "Una toma diaria no es el esquema de apixabán.",
+   "D": "Esa dosis no está validada.",
+   "E": "Correcto. Tras 6 meses terapéuticos, la dosis reducida de 2.5 mg c/12 h mantiene eficacia con menor sangrado."
   }
  },
  "BIJ-13": {
@@ -16189,10 +16270,20 @@
  "BIJ-3": {
   "caso": "Hombre de 58 años con ERC G4 (TFGe 21 mL/min/1.73 m²) por nefropatía diabética, en preparación para diálisis. No tiene registro de vacunas previas y no planea viajar.",
   "enunciado": "¿Cuál es la indicación de vacunación más adecuada?",
-  "motivo": "Viñeta; edad <65 para que la influenza a dosis alta no sea también correcta. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Viñeta; edad <65 para que la influenza a dosis alta no sea también correcta. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "C": "Hepatitis A rutinaria en los pacientes",
-   "D": "Zóster recombinante después del trasplante"
+   "A": "Una dosis de PCV20 o PCV21, sin polisacárida",
+   "B": "PCV15 sola, sin polisacárida posterior",
+   "C": "PPSV23 sola, con revacunación a los 5 años",
+   "D": "PCV13 y luego PPSV23 a las ocho semanas",
+   "E": "PCV20 y luego PPSV23 a los doce meses"
+  },
+  "explicaciones": {
+   "A": "Correcto. ACIP 2024: ERC recibe una dosis de PCV20 o PCV21; si se usa PCV15, completar con PPSV23.",
+   "B": "PCV15 requiere PPSV23 después.",
+   "C": "Sin conjugada no se recomienda.",
+   "D": "Esquema antiguo.",
+   "E": "Tras PCV20 no se requiere PPSV23."
   }
  },
  "BIJ-4": {
@@ -16313,9 +16404,20 @@
  "NUJ-7": {
   "caso": "Hombre de 64 años en DPCA con desgaste proteico-energético (albúmina 3.1 g/dL, pérdida del 6 % del peso en 3 meses) que no tolera los suplementos orales. Se propone una bolsa diaria de aminoácidos intraperitoneales.",
   "enunciado": "¿Qué afirmación sobre esta intervención es correcta?",
-  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Viñeta clínica con cifras; enunciado de conducta o interpretación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "B": "Sustituyen las bolsas de glucosa del día"
+   "A": "Al 1.1 %, se absorbe cerca de 80 % en 4 horas",
+   "B": "Al 1.1 %, se absorbe cerca de 20 % en 4 horas",
+   "C": "Sustituyen todos los recambios de glucosa del día",
+   "D": "Han reducido la mortalidad en ensayos grandes",
+   "E": "Aumentan la exposición peritoneal a la glucosa"
+  },
+  "explicaciones": {
+   "A": "Correcto. Se usa un recambio al día, que sustituye glucosa; KDOQI lo sugiere si no tolera suplementos o sonda.",
+   "B": "La absorción es mucho mayor.",
+   "C": "Sustituye solo uno por la acidosis y la uremia.",
+   "D": "No hay beneficio probado en mortalidad.",
+   "E": "La reduce."
   }
  },
  "NUJ-8": {
@@ -17604,7 +17706,21 @@
  "HRJ-4": {
   "caso": "Lactante de 2 meses con antecedente de polihidramnios, pañales siempre muy húmedos y escaso aumento de peso. Tiene K de 2.8 mEq/L, Cl de 84 mEq/L, HCO₃ de 34 mEq/L y Cl urinario menor de 10 mEq/L.",
   "enunciado": "¿Qué diagnóstico debe considerarse?",
-  "motivo": "Viñeta con cloro urinario bajo; misma clave."
+  "motivo": "Viñeta con cloro urinario bajo; misma clave. · Endurecida 26 dic 2026",
+  "opciones": {
+   "A": "Síndrome de Bartter tipo 1",
+   "B": "Síndrome de Bartter tipo 2",
+   "C": "Uso encubierto de diurético de asa",
+   "D": "Diarrea clorurada congénita",
+   "E": "Síndrome de Gitelman neonatal"
+  },
+  "explicaciones": {
+   "A": "Bartter pierde Cl por orina.",
+   "B": "También pierde Cl por orina.",
+   "C": "El diurético eleva Cl urinario mientras actúa.",
+   "D": "Correcto. Alcalosis hipocloémica con Cl urinario <10: pérdida extrarrenal; las heces líquidas se confunden con orina.",
+   "E": "Pierde Cl por orina y suele ser tardío."
+  }
  },
  "HRJ-5": {
   "caso": "Mujer de 28 años con síndrome de Gitelman, K de 2.9 mEq/L y Mg de 1.3 mg/dL pese a suplementos. Refiere fatiga, calambres y, recientemente, dolor e inflamación de una rodilla.",
@@ -18034,10 +18150,20 @@
   }
  },
  "IGA-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Cambiar a budesonida de liberación dirigida en monoterapia, que está indicada en progresión lenta y no en deterioro rápido",
-   "B": "Continuar con soporte aislado y esperar la evolución, pese al deterioro rápido de la creatinina y de la TA elevada"
+   "A": "Pulsos, esteroide oral y micofenolato",
+   "B": "Budesonida dirigida y soporte máximo",
+   "C": "Recambio plasmático y esteroide oral",
+   "D": "Tacrolimus con dosis bajas de esteroide",
+   "E": "Pulsos, esteroide oral y ciclofosfamida"
+  },
+  "explicaciones": {
+   "A": "El micofenolato no es la inducción sugerida en esta forma.",
+   "B": "La budesonida es para progresión lenta.",
+   "C": "El recambio no ha probado beneficio.",
+   "D": "No controla la forma crescéntica.",
+   "E": "Correcto. Deterioro rápido con semilunas 45 %: tratar como glomerulonefritis rápidamente progresiva con ciclofosfamida y esteroide (KDIGO)."
   }
  },
  "FSGS-2": {
@@ -19747,10 +19873,20 @@
   }
  },
  "TRP-5": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Se limita al dengue grave con rabdomiólisis asociada",
-   "E": "Se debe a glomerulonefritis con C3 bajo en la mayoría"
+   "A": "La causa principal es la glomerulonefritis con C3 bajo; dar esteroides",
+   "B": "La causa principal es la fuga plasmática con choque; evitar AINE",
+   "C": "La reinfección protege por anticuerpos neutralizantes cruzados",
+   "D": "Responde a antivirales específicos de flavivirus si se dan temprano",
+   "E": "Los AINE son de elección para fiebre y dolor mientras no haya sangrado"
+  },
+  "explicaciones": {
+   "A": "La glomerulonefritis no es la causa habitual.",
+   "B": "Correcto. La LRA surge por fuga plasmática, hemólisis o rabdomiólisis; reinfección empeora y el manejo es soporte sin AINE.",
+   "C": "La reinfección agrava por dependencia de anticuerpos.",
+   "D": "No hay antivirales específicos.",
+   "E": "Los AINE y aspirina se evitan."
   }
  },
  "FPA-2": {
@@ -20463,9 +20599,20 @@
   }
  },
  "DLT-1": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026",
   "opciones": {
-   "A": "Usar de rutina un dializado a 33 °C, porque reduce la mortalidad cardiovascular de forma comprobada en hemodiálisis"
+   "A": "Dializado a 33 °C, que demostró menos mortalidad cardiovascular",
+   "B": "Dializado a 35.5–36 °C, que favorece la vasoconstricción periférica",
+   "C": "Dializado a 37.5 °C, que aumenta el gasto cardiaco y la presión",
+   "D": "Dializado a 37 °C con sodio de 145 mEq/L, que sube el refill",
+   "E": "Dializado a 36.5 °C sin individualizar, como probó MyTEMP"
+  },
+  "explicaciones": {
+   "A": "No demostró menor mortalidad.",
+   "B": "Correcto. Enfriar 0.5 °C bajo la temperatura central mantiene la resistencia vascular; MyTEMP no mejoró desenlaces cardiovasculares.",
+   "C": "El calor vasodilata.",
+   "D": "El sodio alto aumenta sed y ganancia.",
+   "E": "MyTEMP fue a nivel de centro y no mejoró."
   }
  },
  "LEP-1": {
@@ -22667,10 +22814,22 @@
   }
  },
  "GHJ-4": {
-  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
+  "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026",
   "opciones": {
-   "E": "Nefropatía por virus BK"
-  }
+   "A": "Recurrencia de la enfermedad de Alport",
+   "B": "Nefritis anti-MBG por recaída de la nativa",
+   "C": "Nefritis anti-MBG de novo por el injerto",
+   "D": "Glomerulopatía C3 de novo en el injerto",
+   "E": "Rechazo humoral con glomerulitis grave"
+  },
+  "explicaciones": {
+   "A": "El Alport no recurre en el injerto.",
+   "B": "No tuvo enfermedad anti-MBG previa.",
+   "C": "Correcto. El injerto expresa la red α3-α4-α5(IV) que el receptor nunca tuvo; ocurre en 2–3 %, casi siempre el primer año.",
+   "D": "No explica la GNRP con deleción COL4A5.",
+   "E": "El rechazo humoral no es típico de Alport."
+  },
+  "clave": "C"
  },
  "GHJ-5": {
   "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga.",
@@ -25616,6 +25775,145 @@
    "C": "Correcto. NGAL >220 µg/g y FENa >0.2 % favorecen NTA, con choque hemorrágico previo.",
    "D": "FENa <1 % no define prerrenal en cirrosis.",
    "E": "No hay proteinuria ni hematuria glomerular."
+  }
+ },
+ "TXJ-INT-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Reducir tacrolimus a un tercio y medir niveles seguidos",
+   "B": "Reducir tacrolimus a un décimo y medir niveles seguidos",
+   "C": "Mantener la dosis y ajustar solo con niveles semanales",
+   "D": "Reducir tacrolimus a la mitad y medir niveles al mes",
+   "E": "Suspender tacrolimus dos semanas y luego reiniciar pleno"
+  },
+  "explicaciones": {
+   "A": "Correcto. Voriconazol inhibe CYP3A4 con fuerza; se reduce a un tercio al iniciar, con niveles frecuentes, y se restituye al suspender.",
+   "B": "Un décimo se usa con ritonavir, no con voriconazol.",
+   "C": "Sin reducción preventiva habrá toxicidad.",
+   "D": "La reducción es mayor y el control, más temprano.",
+   "E": "Suspender expone a rechazo."
+  },
+  "clave": "A"
+ },
+ "TFM-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Sobrestimada: recolectar orina de 24 horas y usar depuración",
+   "B": "Sobrestimada: aplicar Cockcroft-Gault con el peso actual",
+   "C": "Confiable: CKD-EPI 2021 ya ajusta por la masa muscular",
+   "D": "Sobrestimada: medir cistatina C y usar ecuación combinada",
+   "E": "Confiable: repetir creatinina y promediar tres mediciones"
+  },
+  "explicaciones": {
+   "A": "La recolección es imprecisa y sobreestima por secreción tubular.",
+   "B": "Cockcroft usa creatinina y el peso no refleja músculo.",
+   "C": "No ajusta por músculo.",
+   "D": "Correcto. La amputación baja la creatinina; KDIGO 2024 recomienda TFGe creatinina-cistatina C y TFG medida si la decisión es crítica.",
+   "E": "Promediar no corrige el sesgo."
+  }
+ },
+ "NEW-2-2": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Hiperfosfatemia que estimula la paratiroides",
+   "B": "Elevación de FGF23 con descenso de klotho",
+   "C": "Aumento del calcitriol por 1α-hidroxilasa",
+   "D": "Hipercalcemia por mayor absorción intestinal",
+   "E": "Supresión de PTH por retención de fósforo"
+  },
+  "explicaciones": {
+   "A": "El fósforo sube tarde.",
+   "B": "Correcto. FGF23 sube y klotho baja temprano para mantener la fosfaturia; después cae el calcitriol y sube la PTH.",
+   "C": "El calcitriol disminuye.",
+   "D": "No hay hipercalcemia temprana.",
+   "E": "La PTH sube."
+  }
+ },
+ "AKS-4": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Amiloidosis AL con afectación glomerular",
+   "B": "Enfermedad por depósito de cadenas ligeras",
+   "C": "Glomerulonefritis proliferativa por IgG monoclonal",
+   "D": "Nefropatía por cilindros de cadenas ligeras",
+   "E": "Necrosis tubular aguda por hipercalcemia grave"
+  },
+  "explicaciones": {
+   "A": "Daría albuminuria predominante.",
+   "B": "Da albuminuria significativa.",
+   "C": "Da albuminuria y hematuria.",
+   "D": "Correcto. Tira con trazas pero 3.2 g y albúmina 6 % indican cadenas ligeras; se piden cadenas libres séricas.",
+   "E": "No explica la proteinuria de 3.2 g sin albúmina."
+  }
+ },
+ "AKP-6": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Ringer lactato",
+   "B": "Plasma-Lyte 148",
+   "C": "Albúmina al 4 %",
+   "D": "Glucosada al 5 %",
+   "E": "Salina al 0.9 %"
+  },
+  "explicaciones": {
+   "A": "Su sodio de 130 es hipotónico relativo.",
+   "B": "En BaSICS los balanceados fueron peores en TCE.",
+   "C": "En SAFE la albúmina aumentó mortalidad en TCE.",
+   "D": "Es agua libre: aumenta edema.",
+   "E": "Correcto. En TCE se prefiere salina por el riesgo de edema cerebral con soluciones hipotónicas; los balanceados reducen MAKE en otros pacientes."
+  },
+  "enunciado": "¿Qué solución es la más apropiada para este paciente?"
+ },
+ "HTV-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Semilunas difusas, con anticuerpos anti-MBG circulantes",
+   "B": "Trombos capilares difusos, con progresión a diálisis crónica",
+   "C": "Infiltrado rico en eosinófilos, con respuesta a esteroides",
+   "D": "Congestión y hemorragia medular, con recuperación casi completa",
+   "E": "Cilindros de mioglobina, con recuperación a la ultrafiltración"
+  },
+  "explicaciones": {
+   "A": "No es anti-MBG.",
+   "B": "No suele requerir diálisis crónica.",
+   "C": "No hay respuesta a esteroides.",
+   "D": "Correcto. Fiebre hemorrágica con síndrome renal: lesión medular congestiva, diagnóstico serológico y recuperación habitual.",
+   "E": "No es rabdomiólisis."
+  },
+  "enunciado": "¿Qué hallazgo y pronóstico corresponden a esta entidad?"
+ },
+ "BC-FIS-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Distal contorneado, colectores y uréter",
+   "B": "Asa de Henle, distal y colectores",
+   "C": "Colectores, cálices, pelvis y uréter",
+   "D": "Colectores, mácula densa y uréter",
+   "E": "Cápsula de Bowman, proximal y asa"
+  },
+  "explicaciones": {
+   "A": "El distal contorneado deriva del mesénquima metanéfrico.",
+   "B": "Asa y distal derivan del mesénquima.",
+   "C": "Correcto. La yema ureteral origina el sistema colector desde los túbulos colectores hasta el uréter.",
+   "D": "La mácula densa es del distal.",
+   "E": "Derivan del mesénquima metanéfrico."
+  }
+ },
+ "VAN-1": {
+  "motivo": "Endurecida 26 dic 2026: distractores del mismo eje y explicaciones reescritas",
+  "opciones": {
+   "A": "Carga de 15 mg/kg y 500 mg tras cada sesión, valle 10–15",
+   "B": "Carga de 30 mg/kg y 2 g tras cada sesión, valle 25–30",
+   "C": "Carga de 20–25 mg/kg y 1 g antes de cada sesión, valle 15–20",
+   "D": "Carga de 20–25 mg/kg y 500 mg–1 g tras cada sesión, valle 15–20",
+   "E": "Carga de 10 mg/kg y 500 mg cada 12 horas, valle 15–20"
+  },
+  "explicaciones": {
+   "A": "Valle 10–15 es insuficiente en infección invasiva.",
+   "B": "Dosis y valles tóxicos.",
+   "C": "Antes de la sesión se pierde fármaco.",
+   "D": "Correcto. Alto flujo depura parcialmente: carga 20–25 mg/kg, reposición tras cada sesión y valle 15–20 mg/L.",
+   "E": "Carga baja y esquema no apto en HD."
   }
  }
 }
