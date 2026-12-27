@@ -233,14 +233,14 @@
   "opciones": {
    "A": "Prednisona 1 mg/kg por seis meses con micofenolato e hidroxicloroquina",
    "B": "Pulsos, prednisona reducida, azatioprina como inductor e hidroxicloroquina",
-   "C": "Pulsos, prednisona reducida, tacrolimus en monoterapia sin antiproliferativo ni otro agente",
-   "D": "Pulsos, prednisona reducida, rituximab como único inmunosupresor de base e hidroxicloroquina",
+   "C": "Pulsos, prednisona reducida, tacrolimus, belimumab e hidroxicloroquina",
+   "D": "Pulsos, prednisona reducida, rituximab, belimumab e hidroxicloroquina",
    "E": "Pulsos, prednisona reducida, micofenolato o ciclofosfamida e hidroxicloroquina"
   },
   "explicaciones": {
    "A": "Seis meses a 1 mg/kg es demasiado glucocorticoide.",
    "B": "La azatioprina no es inductor; se usa en mantenimiento o embarazo.",
-   "C": "El calcineurínico se combina con micofenolato, no solo.",
+   "C": "El calcineurínico se añade al micofenolato; no lo sustituye en este esquema.",
    "D": "El rituximab queda para refractarios.",
    "E": "Correcto. Inducción con glucocorticoide reducido, micofenolato o ciclofosfamida en dosis baja e hidroxicloroquina; puede añadirse belimumab o calcineurínico."
   }
@@ -941,10 +941,10 @@
   "caso": "En la sesión de glomerulopatías se revisan cinco pacientes con podocitopatía y biopsia renal reciente; hay que decidir a quién solicitar un panel genético antes de iniciar o continuar inmunosupresión.",
   "enunciado": "¿En qué escenario está indicado el panel genético para evitar inmunosupresión fútil?",
   "opciones": {
-   "A": "Cambios mínimos en adulto con remisión completa a los 15 días de iniciar prednisona",
+   "A": "Cambios mínimos en adulto que remite a las tres semanas de iniciar prednisona",
    "B": "Proteinuria nefrótica persistente con albúmina normal y borramiento segmentario",
    "C": "Síndrome nefrótico súbito con hipoalbuminemia grave tras antiinflamatorios",
-   "D": "Glomeruloesclerosis con hipoalbuminemia profunda y remisión completa con ciclosporina",
+   "D": "Glomeruloesclerosis segmentaria con albúmina de 1.5 g/dL que remite con ciclosporina",
    "E": "Cambios mínimos con recaídas frecuentes que remiten tras rituximab"
   },
   "explicaciones": {
@@ -1325,7 +1325,7 @@
    "B": "Logra ultrafiltración útil, pero menos predecible que la continua",
    "C": "Su ultrafiltración no depende de la glucosa ni del tiempo",
    "D": "La sobrecarga de 8 litros obliga a suspender la modalidad",
-   "E": "Su ultrafiltración requiere anticoagulación sistémica de forma continua"
+   "E": "Logra menos ultrafiltración porque no admite anticoagulación sistémica"
   },
   "explicaciones": {
    "A": "Sí logra ultrafiltración relevante.",
@@ -1423,9 +1423,9 @@
   "caso": "Hombre de 56 años con cirrosis alcohólica, ascitis y creatinina de 2.2 mg/dL; sin PBE, recibió albúmina 1 g/kg. A las 24 h: TA 80/50 mmHg, creatinina 2.2 mg/dL y diuresis 0.4 mL/kg/h.",
   "enunciado": "Decides iniciar vasoconstrictor en forma temprana. ¿Qué eliges?",
   "opciones": {
-   "A": "Norepinefrina por su afinidad V1a, con meta de PAM mayor de 65 mmHg y sin albúmina",
+   "A": "Norepinefrina por su afinidad V1a, con meta de subir la PAM 10 mmHg, sin albúmina",
    "B": "Terlipresina; sin ventaja clara de mortalidad frente a norepinefrina",
-   "C": "Terlipresina; con menor mortalidad demostrada de forma clara frente a norepinefrina",
+   "C": "Terlipresina; reduce la mortalidad a 90 días en comparación con norepinefrina",
    "D": "Midodrina con octreótido; misma eficacia que la terlipresina",
    "E": "Vasopresina; única opción fuera de la unidad de cuidados"
   },
@@ -1517,9 +1517,9 @@
   "enunciado": "¿Qué papel tiene la disfunción cardiaca en su LRA?",
   "opciones": {
    "A": "La miocardiopatía cirrótica impide subir el gasto ante la vasodilatación",
-   "B": "La congestión venosa por fibrosis miocárdica explica por sí sola la lesión",
+   "B": "La congestión venosa por fibrosis miocárdica eleva la presión renal y causa la LRA",
    "C": "La hipervolemia reduce la poscarga y con ella la presión glomerular",
-   "D": "La disfunción diastólica excluye por sí misma el diagnóstico de síndrome hepatorrenal",
+   "D": "La disfunción diastólica con esta TA excluye el diagnóstico de síndrome hepatorrenal",
    "E": "El exceso de péptidos natriuréticos constriñe la arteriola aferente"
   },
   "explicaciones": {
@@ -3154,7 +3154,7 @@
   "caso": "Mujer de 63 años en DP con K 2.9 mEq/L persistente por baja ingesta. Presenta peritonitis por E. coli sin fallas en su técnica de conexión.",
   "enunciado": "¿Por qué la hipokalemia es factor de riesgo de esta peritonitis?",
   "opciones": {
-   "A": "Acidifica el líquido dializado y daña la luz interna del catéter",
+   "A": "Acidifica el líquido peritoneal y deteriora la fagocitosis local",
    "B": "Favorece la colonización bacteriana del orificio de salida del catéter",
    "C": "Reduce la motilidad intestinal y permite translocación",
    "D": "Reduce la actividad del antibiótico intraperitoneal",
@@ -3212,7 +3212,7 @@
   "opciones": {
    "A": "Retirar el catéter de inmediato por peritonitis refractaria",
    "B": "Añadir otro antimicrobiano y esperar 72 horas",
-   "C": "Instilar uroquinasa en el catéter para eliminar la biopelícula",
+   "C": "Instilar uroquinasa en el catéter y completar otras dos semanas",
    "D": "Seguir el esquema y revalorar el recuento en unos días",
    "E": "Retirar y recolocar el catéter en el mismo acto"
   },
@@ -3666,7 +3666,7 @@
   "motivo": "La perla repetía la explicación; se sustituye por un dato distinto (cifra, trampa o mnemotecnia). Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "perla": "Trampa: el trasplante no borra la ERC; cuida la interacción de la estatina con ciclosporina (rabdomiólisis).",
   "opciones": {
-   "D": "Diferir la estatina hasta que cumpla los 50 años de edad y revalorar",
+   "D": "Diferir la estatina hasta los 50 años o un c-LDL mayor de 160",
    "E": "Iniciar ezetimiba sola por la interacción de estatinas con tacrolimus",
    "A": "Iniciar estatina en dosis moderada sin perseguir meta de c-LDL",
    "B": "Iniciar estatina cuando el c-LDL rebase los 130 mg/dL",
@@ -5375,7 +5375,7 @@
   "enunciado": "Al agregarla, ¿qué esperas y qué vigilas?",
   "opciones": {
    "A": "Menor mortalidad; vigilar la creatinina, el potasio y el sodio",
-   "B": "Menos reingresos hospitalarios; vigilar solo el potasio sérico",
+   "B": "Menos reingresos a 90 días; vigilar magnesio y ácido úrico",
    "C": "Más pérdida de peso; vigilar creatinina, potasio y sodio",
    "D": "Sin más pérdida de peso; no vale agregar la tiazida",
    "E": "Más pérdida de peso sin alterar la función renal"
@@ -5547,7 +5547,7 @@
    "B": "Suspender tolvaptán y ARA-II, usar labetalol o nifedipino y aspirina",
    "C": "Mantener losartán hasta confirmar el embarazo y suspender entonces el tolvaptán",
    "D": "Suspender ARA-II, mantener tolvaptán y pasar a metildopa",
-   "E": "Suspender ambos fármacos y usar una tiazida como antihipertensivo principal"
+   "E": "Suspender ambos fármacos e iniciar hidroclorotiazida como antihipertensivo"
   },
   "explicaciones": {
    "A": "Los SGLT2 están contraindicados en el embarazo.",
@@ -5636,9 +5636,9 @@
   "perla": "Trampa: un anti-PLA2R sérico negativo no descarta membranosa primaria; el PLA2R puede teñirse en la biopsia.",
   "opciones": {
    "A": "Membranosa primaria; se puede omitir la biopsia al excluir secundarias",
-   "B": "Membranosa primaria; la biopsia renal es obligatoria antes de iniciar tratamiento",
+   "B": "Membranosa primaria; se requiere biopsia renal para iniciar rituximab",
    "C": "Membranosa secundaria; el anti-PLA2R obliga a buscar neoplasia",
-   "D": "Membranosa primaria; iniciar rituximab de inmediato sin estudiar otras posibles causas",
+   "D": "Membranosa primaria; iniciar rituximab sin esperar seis meses de bloqueo del SRAA",
    "E": "GEFS primaria; el anti-PLA2R es inespecífico y hay que biopsiar"
   },
   "explicaciones": {
@@ -6201,7 +6201,7 @@
   "opciones": {
    "A": "Suspender gemcitabina, controlar la presión y dar soporte; eculizumab si progresa",
    "B": "Suspender gemcitabina e iniciar recambio plasmático diario hasta normalizar las plaquetas",
-   "C": "Suspender gemcitabina e iniciar rituximab semanal durante cuatro semanas desde este momento",
+   "C": "Suspender gemcitabina e iniciar rituximab 375 mg/m² semanal por cuatro semanas",
    "D": "Reducir gemcitabina al 75% y controlar la presión con bloqueador de calcio",
    "E": "Suspender gemcitabina e iniciar prednisona 1 mg/kg con ciclofosfamida mensual"
   },
@@ -6246,7 +6246,7 @@
   ],
   "opciones": {
    "A": "Inclusiones tubulorreticulares en células endoteliales",
-   "B": "Depósitos subepiteliales con forma de grandes jorobas densas",
+   "B": "Depósitos subepiteliales en jorobas, con proliferación endocapilar",
    "C": "Depósitos organizados en microtúbulos de 30 a 50 nm de diámetro",
    "D": "Membrana basal laminada con múltiples zonas lúcidas",
    "E": "Fibrillas no ramificadas de 10 nm en el mesangio"
@@ -6266,8 +6266,8 @@
   "opciones": {
    "A": "Dosis mínimas y espaciadas guiadas por valle, o cambiar a integrasa",
    "B": "Reducción fija del 25 % con la misma frecuencia de tomas",
-   "C": "Dosis estándar de tacrolimus y primer valle al cumplir un mes del injerto",
-   "D": "Aumento de la dosis de tacrolimus por la inducción que causa el ritonavir",
+   "C": "Tacrolimus 0.05 mg/kg cada 12 horas y primer valle al séptimo día",
+   "D": "Subir la dosis de tacrolimus porque el ritonavir induce su metabolismo",
    "E": "Cambio a ciclosporina a dosis estándar, sin interacción"
   },
   "explicaciones": {
@@ -6812,10 +6812,10 @@
    "Comprehensive Clinical Nephrology (diuréticos)"
   ],
   "opciones": {
-   "A": "Furosemida en infusión continua de 80 mg por hora, sin agregar otros diuréticos",
+   "A": "Furosemida en infusión de 40 mg por hora tras un bolo, sin otro diurético",
    "B": "Agregar metolazona oral antes del asa, vigilando potasio y sodio a diario",
    "C": "Agregar espironolactona 25 mg diarios como único bloqueo secuencial",
-   "D": "Iniciar ultrafiltración aislada en lugar de continuar con los diuréticos de asa",
+   "D": "Iniciar ultrafiltración aislada a 200 mL por hora y suspender el diurético de asa",
    "E": "Cambiar a bumetanida intravenosa en dosis equivalente tres veces al día"
   },
   "clave": "B",
@@ -6998,7 +6998,7 @@
    "B": "Subir el volumen a 3 L, con meta de BUN menor de 50",
    "C": "Bajar volumen y subir recambios, con meta de BUN menor de 50",
    "D": "Conservar la prescripción actual mientras el BUN no rebase 80 mg/dL",
-   "E": "Suspender la DP y usar un diurético de asa en dosis altas cada 12 horas"
+   "E": "Suspender la DP y manejar el volumen con furosemida 250 mg cada 12 horas"
   },
   "explicaciones": {
    "A": "Reduciría la dosis de diálisis.",
@@ -7373,9 +7373,9 @@
   "motivo": "La perla repetía la explicación. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "perla": "Tratamiento: citrato de potasio 30–60 mEq/día; sube el citrato urinario y alcaliniza la orina.",
   "opciones": {
-   "A": "Hipercalciuria leve aislada, con calcio mayor de 150 mg al día",
+   "A": "Hipercalciuria leve, con calcio mayor de 150 mg al día",
    "B": "Hiperoxaluria leve, con oxalato mayor de 25 mg al día",
-   "C": "Hiperuricosuria aislada, con ácido úrico mayor de 500 mg al día",
+   "C": "Hiperuricosuria, con ácido úrico mayor de 500 mg al día",
    "D": "Hipocitraturia aislada, con citrato menor de 320 mg al día",
    "E": "Hipernatriuria, con sodio mayor de 100 mEq al día"
   },
@@ -7619,8 +7619,8 @@
   ],
   "opciones": {
    "A": "10–15 kcal/kg y 0.6–0.8 g/kg de proteína al día",
-   "B": "20–30 kcal/kg y 0.8–1.0 g/kg de proteína total al día",
-   "C": "35–45 kcal/kg y 1.0–1.5 g/kg de proteína total al día",
+   "B": "20–30 kcal/kg y 0.8–1.0 g/kg de proteína al día",
+   "C": "35–45 kcal/kg y 1.0–1.5 g/kg de proteína al día",
    "D": "20–30 kcal/kg y 1.0–1.5 g/kg, hasta 1.7 de proteína",
    "E": "20–30 kcal/kg y 2.0–2.5 g/kg de proteína al día"
   },
@@ -8184,11 +8184,11 @@
    "Ozen S et al. Ann Rheum Dis 2010;69:798 (EULAR/PRINTO/PRES)"
   ],
   "opciones": {
-   "A": "Vasculitis por IgA; púrpura o petequias más biopsia obligatoria que demuestre depósitos de IgA en la lesión",
-   "B": "Vasculitis por IgA; dolor abdominal o artralgia más hematuria, sin requerir lesiones en la piel al inicio",
+   "A": "Vasculitis por IgA; púrpura o petequias más biopsia de piel con depósitos de IgA como requisito",
+   "B": "Vasculitis por IgA; dolor abdominal o artralgia más hematuria, aun sin púrpura ni petequias",
    "C": "Vasculitis por IgA; púrpura palpable más dolor abdominal, artritis o artralgia, nefritis o depósito de IgA",
    "D": "Vasculitis por IgA; púrpura palpable más IgA sérica elevada y C3 bajo en la fase aguda",
-   "E": "Vasculitis por IgA; púrpura palpable en cualquier zona más al menos dos de tres: dolor, artritis y nefritis"
+   "E": "Vasculitis por IgA; púrpura en glúteos y piernas más dos de tres: dolor, artritis y nefritis"
   },
   "clave": "C",
   "explicaciones": {
@@ -8611,7 +8611,7 @@
   ],
   "opciones": {
    "A": "GN por endocarditis: ecocardiograma y antibiótico IV prolongado",
-   "B": "Vasculitis ANCA: ciclofosfamida y rituximab en combinación desde el inicio",
+   "B": "Vasculitis ANCA: pulsos de metilprednisolona, ciclofosfamida y rituximab",
    "C": "GN postestreptocócica: soporte y completar penicilina oral",
    "D": "Nefritis lúpica clase IV: pulsos de esteroide seguidos de micofenolato oral",
    "E": "Vasculitis por IgA: esteroides y suspensión del antibiótico"
@@ -8837,7 +8837,7 @@
    "Daugirdas JT, Blake PG, Ing TS. Handbook of Dialysis, 6.ª ed. Wolters Kluwer; 2025"
   ],
   "opciones": {
-   "A": "Desequilibrio; sesión larga y eficiente con descenso de urea del 70 %",
+   "A": "Desequilibrio; sesión de 4 horas con descenso de urea del 70 %",
    "B": "Desequilibrio; sesión corta con descenso de urea del 30–40 %",
    "C": "Desequilibrio; flujo alto con baño de sodio bajo",
    "D": "Hemorragia cerebral; suspender la heparina y continuar la sesión igual",
@@ -9196,7 +9196,7 @@
   "opciones": {
    "A": "RM: hernias de la pared abdominal con fuga de dializado subcutáneo",
    "B": "TC: líquido libre loculado y trombosis mesentérica",
-   "C": "Ecografía: ascitis con septos finos y engrosamiento de la vesícula",
+   "C": "Ecografía: ascitis con septos finos y pared vesicular engrosada",
    "D": "PET-CT: captación nodular difusa en todo el peritoneo",
    "E": "TC: calcificación, engrosamiento peritoneal y asas ancladas"
   },
@@ -9776,7 +9776,7 @@
   "perla": "Pista: hipertensión refractaria y creatinina que sube al iniciar IECA en un trasplantado = estenosis de la arteria del injerto.",
   "opciones": {
    "A": "Estenosis de la arteria del injerto: Doppler, angiografía y angioplastia con o sin stent",
-   "B": "Estenosis de la arteria ilíaca proximal al injerto: tratamiento médico sin IECA ni revascularización",
+   "B": "Estenosis de la arteria ilíaca proximal al injerto: antiagregante, estatina y vigilancia con Doppler",
    "C": "Fístula arteriovenosa intrarrenal posbiopsia: Doppler y embolización selectiva como primer paso",
    "D": "Rechazo crónico mediado por anticuerpos: biopsia, DSA y aumento de inmunosupresión",
    "E": "Recurrencia de nefropatía hipertensiva en el injerto: añadir un cuarto fármaco y vigilar cada 3 meses"
@@ -9798,7 +9798,7 @@
    "B": "Antes: inactivadas 2 semanas y vivas 4 semanas previas; después: vivas desde el año si la dosis es baja",
    "C": "Antes: inactivadas 2 semanas y vivas 4 semanas previas; después: inactivadas desde 3 a 6 meses, no vivas",
    "D": "Antes: inactivadas y vivas 2 semanas previas; después: vivas vetadas e inactivadas desde 12 meses",
-   "E": "Antes: vivas hasta 1 semana previa e inactivadas 2 semanas; después: inactivadas desde 3 a 6 meses del injerto"
+   "E": "Antes: vivas hasta 1 semana previa e inactivadas 2 semanas; después: inactivadas desde el primer mes"
   },
   "clave": "C",
   "explicaciones": {
@@ -10132,8 +10132,8 @@
   "perla": "Mecanismo: la diarrea aumenta la absorción de tacrolimus (menos P-gp intestinal); el valle sube.",
   "opciones": {
    "A": "Toxicidad por tacrolimus con microangiopatía; suspenderlo y cambiar a mTOR",
-   "B": "Rechazo agudo subclínico; biopsia urgente y pulsos de esteroide antes de reponer volumen",
-   "C": "Nefropatía por BK; reducir el micofenolato y medir la viremia como primera medida",
+   "B": "Rechazo agudo; biopsia urgente y pulsos de metilprednisolona de 500 mg",
+   "C": "Nefropatía por BK; suspender micofenolato, iniciar leflunomida y medir viremia",
    "D": "LRA por hipovolemia y tacrolimus elevado; reponer volumen y reducir la dosis",
    "E": "LRA por hipovolemia; reponer volumen y aumentar tacrolimus para prevenir rechazo"
   },
@@ -10308,7 +10308,7 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "perla": "Cifra: hiporrespuesta = no subir Hb tras 1 mes de AEE a dosis por peso o necesitar 2 aumentos de dosis.",
   "opciones": {
-   "A": "Duplicar la dosis de epoetina hasta Hb de 11.5 antes de estudiar la causa",
+   "A": "Subir la epoetina a 450 U/kg por semana hasta Hb de 11.5 g/dL",
    "B": "Suspender el hierro IV por ferritina de 650 y continuar con la misma epoetina",
    "C": "Corregir inflamación del catéter, PTH y diálisis antes de subir ESA",
    "D": "Cambiar a darbepoetina en dosis equivalente sin otras medidas",
@@ -10491,8 +10491,8 @@
    "Daugirdas JT, Blake PG, Ing TS. Handbook of Dialysis, 6.ª ed. Wolters Kluwer; 2025"
   ],
   "opciones": {
-   "A": "Hemodiálisis con catéter no tunelizado como acceso crónico definitivo del paciente",
-   "B": "Diálisis peritoneal programada tras cuatro semanas completas de cicatrización",
+   "A": "Hemodiálisis con catéter no tunelizado femoral como acceso crónico",
+   "B": "Diálisis peritoneal programada tras cuatro semanas de cicatrización",
    "C": "Pericardiocentesis y tratamiento médico antes de decidir la diálisis",
    "D": "Hemodiálisis con catéter tunelizado subclavio y fístula en un año",
    "E": "Hemodiálisis con catéter tunelizado yugular o DP urgente y plan de acceso"
@@ -11489,7 +11489,7 @@
    "A": "Álcali de 1 a 2 mEq/kg al día administrado con sales de sodio",
    "B": "Álcali de 10 a 15 mEq/kg al día con sales de potasio",
    "C": "Álcali de 1 a 2 mEq/kg al día con sales de potasio",
-   "D": "Álcali de 10 a 15 mEq/kg al día administrado con sales de sodio",
+   "D": "Álcali de 10 a 15 mEq/kg al día con bicarbonato de sodio",
    "E": "Álcali de 3 a 5 mEq/kg al día con amilorida oral"
   },
   "explicaciones": {
@@ -11533,7 +11533,7 @@
    "A": "Furosemida oral absorbe 90 %; bumetanida y torasemida 50 %",
    "B": "Furosemida oral absorbe 50 %; bumetanida y torasemida 80–100 %",
    "C": "El ácido etacrínico es una sulfonamida y cruza con la alergia a sulfas",
-   "D": "La torasemida se elimina por riñón y se acumula en la ERC muy avanzada",
+   "D": "La torasemida se elimina sobre todo por riñón y se acumula en la ERC",
    "E": "Los bolos rápidos de dosis altas no causan ototoxicidad"
   },
   "clave": "B",
@@ -12808,7 +12808,7 @@
   "opciones": {
    "A": "Recaída de necrosis tubular aguda; mantener el antibiótico y el sostén renal",
    "B": "Nefritis intersticial alérgica; suspender fármaco y valorar esteroide",
-   "C": "Pielonefritis no resuelta; ampliar el espectro del antibiótico que está en uso",
+   "C": "Pielonefritis no resuelta; cambiar a carbapenémico y repetir el urocultivo",
    "D": "Glomerulonefritis por infección; biopsiar y dar inmunosupresión",
    "E": "Ateroembolia renal; suspender anticoagulación y dar estatina"
   },
@@ -13030,7 +13030,7 @@
   ],
   "opciones": {
    "A": "SHU atípico; eculizumab y recambio plasmático, reservando la interrupción del embarazo si no mejora",
-   "B": "HELLP severo; sulfato de magnesio e interrupción tras madurar los pulmones fetales",
+   "B": "HELLP severo; sulfato de magnesio, betametasona e interrupción en 48 horas",
    "C": "PTT; glucocorticoides y rituximab, con recambio plasmático solo si no hay respuesta a los 5 días",
    "D": "PTT; transfusión de plaquetas, recambio plasmático y parto inmediato, que detiene la microangiopatía",
    "E": "PTT; recambio plasmático urgente, glucocorticoide y rituximab o caplacizumab; parto no cura"
@@ -13052,7 +13052,7 @@
    "B": "Creatinina +0.5 mg/dL o 25% en 24 horas exactas; riesgo dependiente de la dosis de estatina",
    "C": "Creatinina 2 veces la basal en 72 h; riesgo principal la hipertensión, no la TFG",
    "D": "Creatinina +0.3 mg/dL en 7 días; riesgo mayor por vía intravenosa que intraarterial",
-   "E": "Creatinina 1.5 veces en 90 días; riesgo mayor por contraste isoosmolar que por hiperosmolar"
+   "E": "Creatinina 1.5 veces a los 90 días; riesgo por contraste isoosmolar más que hiperosmolar"
   },
   "clave": "A",
   "explicaciones": {
@@ -13090,7 +13090,7 @@
    "B": "Ateroembolia de colesterol: anticoagulación plena, estatina y repetir la angiografía diagnóstica",
    "C": "Vasculitis ANCA: pulsos de esteroide y ciclofosfamida por eosinofilia y complemento bajo",
    "D": "Nefritis intersticial alérgica por estatina: suspenderla e iniciar prednisona 1 mg/kg",
-   "E": "Lesión renal por contraste prolongada: hidratación y control en 1 semana sin otro tratamiento específico"
+   "E": "Lesión renal por contraste prolongada: salina isotónica y creatinina de control en una semana"
   },
   "clave": "A",
   "explicaciones": {
@@ -13871,10 +13871,10 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "perla": "Regla: en membranosa con albúmina <2.0–2.5 y bajo riesgo de sangrado, considera anticoagulación profiláctica.",
   "opciones": {
-   "A": "Anticoagulación 3 meses fijos; profilaxis en membranosa con albúmina menor de 3.5 g/dL",
+   "A": "Anticoagulación por 3 meses; profilaxis en membranosa con albúmina menor de 3.5 g/dL",
    "B": "Anticoagular 6 meses o más mientras siga nefrótico; profilaxis en membranosa con albúmina baja",
-   "C": "Anticoagulación 6 meses fijos; profilaxis con aspirina en toda membranosa sin importar albúmina",
-   "D": "Anticoagulación 12 meses fijos; profilaxis en cambios mínimos con albúmina menor de 2.5 g/dL",
+   "C": "Anticoagulación por 6 meses; profilaxis con aspirina en membranosa con anti-PLA2R positivo",
+   "D": "Anticoagulación por 12 meses; profilaxis en cambios mínimos con albúmina menor de 2.5 g/dL",
    "E": "Anticoagulación 3 meses y filtro de cava; profilaxis en membranosa con albúmina menor de 3.0 g/dL"
   },
   "clave": "B",
@@ -14488,7 +14488,7 @@
    "A": "La alcalemia libera calcio de la albúmina y baja el iónico; dar calcio IV urgente",
    "B": "La hipofosfatemia de la alcalosis consume calcio iónico; reponer fosfato",
    "C": "La alcalemia sube la unión a albúmina; tratar la hiperventilación, sin calcio IV",
-   "D": "La alcalemia inhibe la PTH y baja el calcio total; dar calcitriol y calcio oral diario",
+   "D": "La alcalemia inhibe la PTH y baja el calcio total; calcitriol y carbonato de calcio",
    "E": "La alcalemia desplaza magnesio a la célula; sulfato de magnesio IV"
   },
   "clave": "C",
@@ -14507,7 +14507,7 @@
    "A": "Ansiedad por dolor agudo, además de opiáceos en exceso y acidosis tubular",
    "B": "Embolia grasa, además de sobredosis de opiáceos y apnea",
    "C": "Tromboembolia pulmonar, además de neumonía, sepsis y salicilatos",
-   "D": "Edema pulmonar cardiogénico, además de acidosis tubular renal y diuréticos",
+   "D": "Edema pulmonar cardiogénico, además de acidosis tubular renal y tiazidas",
    "E": "Hiperventilación psicógena, además de neumonía y vómito"
   },
   "explicaciones": {
@@ -14672,7 +14672,7 @@
   "opciones": {
    "A": "La brecha alta indica seudohiponatremia por hiperlipidemia",
    "B": "La brecha alta indica solutos no medidos como glicina o manitol",
-   "C": "La brecha alta indica la hipoalbuminemia propia del síndrome nefrótico",
+   "C": "La brecha alta indica la hiperlipidemia propia del síndrome nefrótico",
    "D": "La brecha alta indica acumulación de urea en la falla renal",
    "E": "La brecha alta indica hiperglucemia con translocación de agua al plasma"
   },
@@ -14956,9 +14956,9 @@
   "perla": "Trampa: en el anciano frágil mide la TA de pie; la hipotensión ortostática causa caídas.",
   "opciones": {
    "C": "No tratar; HYVET mostró más mortalidad en los tratados",
-   "E": "Tratar hasta menos de 120 mmHg en una semana, como se hizo en HYVET",
+   "E": "Tratar hasta menos de 120 mmHg en consultorio, como en HYVET",
    "A": "Tratar; HYVET redujo mortalidad total y falla cardiaca",
-   "B": "Tratar solo si la sistólica pasa de 180, el umbral de inclusión de HYVET",
+   "B": "Tratar si la sistólica pasa de 180, umbral de inclusión de HYVET",
    "D": "Tratar con atenolol, el fármaco evaluado en HYVET"
   },
   "explicaciones": {
@@ -15565,8 +15565,8 @@
   "motivo": "La perla repetía la explicación. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "perla": "Trampa: los antimotílicos aumentan el riesgo de SHU en la diarrea por E. coli O157:H7.",
   "opciones": {
-   "A": "Antibiótico fosfomicina temprano, hidratación restringida y AINE si no hay sobrecarga de volumen",
-   "B": "Plasmaféresis y eculizumab desde el inicio, con hidratación basal y sin administrar antibióticos",
+   "A": "Fosfomicina temprana, líquidos a pérdidas insensibles e ibuprofeno para el dolor",
+   "B": "Plasmaféresis y eculizumab de inicio, líquidos de mantenimiento y sin antibióticos",
    "C": "Antimotilidad si hay más de 6 evacuaciones, cristaloides y paracetamol",
    "D": "Cristaloides isotónicos tempranos sin sobrecarga; sin antibióticos, antiperistálticos ni AINE",
    "E": "Restricción hídrica a pérdidas insensibles y transfusión de plaquetas profiláctica"
@@ -18144,9 +18144,9 @@
   ],
   "opciones": {
    "A": "Asociados a nefritis proliferativa activa; si son negativos, es improbable",
-   "B": "Asociados a nefritis membranosa pura; los títulos negativos la hacen improbable",
-   "C": "Asociados a nefritis proliferativa; positivos obviando la biopsia",
-   "D": "Asociados a lupus cutáneo activo; los títulos negativos descartan brote sistémico",
+   "B": "Asociados a nefritis membranosa pura; negativos la hacen improbable",
+   "C": "Asociados a nefritis proliferativa; si son positivos, sustituyen la biopsia",
+   "D": "Asociados a lupus cutáneo activo; negativos descartan brote sistémico",
    "E": "Asociados a nefritis lúpica inactiva; positivos predicen remisión"
   },
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026: distractores del mismo eje y longitud pareja · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
@@ -18214,7 +18214,7 @@
    "B": "Aceptarla porque su hematuria aislada es un dato benigno",
    "C": "Aceptarla como donante y advertir recurrencia del Alport cercana a 30 %",
    "D": "Descartarla porque el Alport suele recurrir en el injerto",
-   "E": "Aceptarla como donante porque aquí no existe el riesgo anti-MBG de novo"
+   "E": "Aceptarla porque con una portadora no hay riesgo de anti-MBG"
   },
   "explicaciones": {
    "A": "Correcto. Los familiares con variantes patogénicas de COL4 (o con hematuria no explicada) no deben donar, porque pueden tener enfermedad renal progresiva y el procedimiento aumenta el riesgo. Tras el trasplante, el Alport no recurre porque el injerto tiene colágeno IV normal, pero 2 a 5% de los varones con variantes nulas (en especial grandes deleciones) pueden desarrollar anticuerpos anti-MBG contra el colágeno IV del injerto, que se presentan como GN con semilunas y a menudo pérdida del injerto, con tratamiento con plasmaféresis, ciclofosfamida y rituximab. En general, el bloqueo del SRAA (IECA/ARA-II) debe iniciarse temprano para retrasar la progresión, según recomendaciones del grupo de Alport.",
@@ -18447,8 +18447,8 @@
   "opciones": {
    "C": "Aspirina desde la semana 28 y tacrolimus cada trimestre",
    "A": "Aspirina antes de la semana 16 y valles de tacrolimus seguidos",
-   "B": "Aspirina antes de la semana 16 y tacrolimus a dosis fija sin valles",
-   "D": "Calcio oral sin aspirina y valles de tacrolimus cada dos meses fijos",
+   "B": "Aspirina antes de la semana 16 y tacrolimus sin cambiar la dosis previa",
+   "D": "Calcio sin aspirina y valles de tacrolimus cada dos meses",
    "E": "Aspirina antes de la semana 16 y regresar al micofenolato"
   },
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
@@ -18912,7 +18912,7 @@
    "A": "Nefropatía diabética que antecede a la hiperglucemia que se logra detectar",
    "B": "Enfermedad por depósito de cadenas ligeras de tipo no secretor",
    "C": "Glomeruloesclerosis nodular idiopática por tabaco e hipertensión",
-   "D": "Glomerulonefritis fibrilar con un patrón de esclerosis mesangial de tipo nodular",
+   "D": "Glomerulonefritis fibrilar con esclerosis mesangial de patrón nodular",
    "E": "Glomerulopatía por fibronectina con nódulos mesangiales PAS positivos"
   },
   "clave": "C",
@@ -18977,7 +18977,7 @@
   ],
   "opciones": {
    "A": "Nefritis intersticial aguda inducida por bevacizumab",
-   "B": "Glomerulopatía por anti-VEGF, con glomeruloesclerosis nodular difusa",
+   "B": "Glomerulopatía por anti-VEGF, con glomeruloesclerosis nodular",
    "C": "Nefropatía membranosa secundaria asociada al cáncer colorrectal activo",
    "D": "Glomerulopatía por anti-VEGF: endoteliosis y microangiopatía",
    "E": "Nefropatía por IgA asociada al cáncer de colon activo"
@@ -19259,7 +19259,7 @@
    "Comprehensive Clinical Nephrology (trastornos del sodio)"
   ],
   "opciones": {
-   "A": "Tercera fase de diabetes insípida; subir la desmopresina y dar agua libre por sonda",
+   "A": "Tercera fase de diabetes insípida; subir desmopresina y dar agua por sonda",
    "B": "Pérdida cerebral de sal; salina hipertónica y añadir fludrocortisona",
    "C": "Déficit de cortisol; subir la dosis de hidrocortisona y mantener la desmopresina",
    "D": "Polidipsia por lesión hipotalámica; mantener desmopresina y dar urea",
@@ -19562,7 +19562,7 @@
    "Comprehensive Clinical Nephrology, 7.ª ed. (trastornos del potasio)"
   ],
   "opciones": {
-   "A": "Suero glucosado con KCl a 40 mEq/h para corregir en 4 horas, con monitoreo electrocardiográfico",
+   "A": "Suero glucosado con KCl a 40 mEq/h para llegar a 4.5 mEq/L en 4 horas",
    "B": "KCl a 40 mEq/h sin glucosa hasta K de 4.5, y propranolol una vez normalizado",
    "C": "KCl en dosis bajas sin glucosa, vigilando rebote; propranolol y tratar la tiroides",
    "D": "Acetazolamida y KCl en dosis altas, como en la parálisis familiar, además de antitiroideos",
@@ -19636,7 +19636,7 @@
   "motivo": "Esquema de descenso escalonado precisado; perla acortada. Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "E": "Antihipertensivo IV: llevar a 120/80 mmHg durante la primera hora",
-   "A": "Antihipertensivo IV: bajar 50% en 1 h y llegar a 130/80 en 6 h",
+   "A": "Antihipertensivo IV: bajar 40% en 1 h y llegar a 130/80 en 6 h",
    "B": "Antihipertensivo IV: bajar ≤25% en 1 h y 160/100 en 2–6 h",
    "C": "Antihipertensivo oral: bajar ≤25% en 24 h y revalorar",
    "D": "Antihipertensivo IV: bajar ≤10% en 24 h por el riñón"
@@ -20984,7 +20984,7 @@
    "A": "La GN crónica progresa el doble que la nefritis intersticial",
    "B": "La nefroesclerosis progresa el doble que la GN crónica",
    "C": "La nefropatía diabética sin tratamiento pierde 2 mL/min al año",
-   "D": "La poliquistosis a partir de G3b progresa igual que las demás causas"
+   "D": "La poliquistosis a partir de G3b progresa igual que la nefroesclerosis"
   },
   "explicaciones": {
    "A": "Correcto. Las glomerulares pierden filtrado mucho más rápido.",
@@ -22657,7 +22657,7 @@
    "A": "La baciloscopia urinaria resulta positiva en más de 80 % de los casos",
    "B": "El cultivo líquido suele informar en menos de 48 horas",
    "C": "Xpert en orina detecta el bacilo y resistencia a rifampicina",
-   "D": "Un Xpert en orina negativo descarta la tuberculosis de la vía urinaria",
+   "D": "Un Xpert en orina negativo descarta la tuberculosis urinaria",
    "E": "Xpert MTB/RIF detecta también resistencia a isoniazida"
   },
   "explicaciones": {
@@ -24409,9 +24409,9 @@
  "BGT-4": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Magnesio sérico bajo, propio del Gitelman e incompatible con el síndrome de Bartter",
+   "A": "Magnesio sérico bajo, propio de Gitelman y ausente en el Bartter tipo III",
    "B": "Calciuria baja en Gitelman y normal o alta en la mayoría de los Bartter",
-   "C": "Alcalosis metabólica hipopotasémica, presente únicamente en el síndrome de Bartter",
+   "C": "Alcalosis metabólica hipopotasémica, más grave en Gitelman que en Bartter",
    "D": "Renina y aldosterona elevadas, propias del Bartter y no del Gitelman",
    "E": "Cloro urinario alto, presente en Bartter y ausente en el Gitelman"
   },
@@ -25073,7 +25073,7 @@
   "opciones": {
    "A": "Pasar a cicladora con ciclos cortos de 1 hora; si falla, hemodiálisis",
    "B": "Subir a 3 L y añadir un recambio nocturno; si falla, hemodiálisis",
-   "C": "Usar icodextrina en cada uno de los recambios; si falla, hemodiálisis",
+   "C": "Usar icodextrina en los cuatro recambios; si falla, hemodiálisis",
    "D": "Pasar a diálisis tidal nocturna con el mismo volumen total",
    "E": "Limitar proteína a 0.8 g/kg y mantener la misma prescripción"
   },
@@ -25325,7 +25325,7 @@
    "A": "Hipovolemia por hipoalbuminemia con activación del eje renina-angiotensina",
    "B": "Retención primaria de sodio por activación de ENaC en el colector",
    "C": "Retención distal de sodio por NCC estimulado por aldosterona",
-   "D": "Fuga capilar sistémica sin participación del riñón en la retención de sodio",
+   "D": "Fuga capilar por inflamación sistémica sin retención renal de sodio",
    "E": "Retención proximal de sodio secundaria a plasma contraído"
   },
   "explicaciones": {
@@ -25377,7 +25377,7 @@
   "opciones": {
    "A": "Salina isotónica y diálisis solo si el litio supera 4 mEq/L",
    "B": "Salina isotónica y diálisis hasta litio menor de 1, vigilando rebote",
-   "C": "Salina isotónica y una sola diálisis corta hasta litio menor de 2.5 mEq/L",
+   "C": "Salina isotónica y una diálisis de 4 horas hasta litio menor de 2.5 mEq/L",
    "D": "Salina isotónica y sulfonato de poliestireno, sin diálisis",
    "E": "Salina isotónica con furosemida intravenosa y diálisis solo si convulsiona"
   },
@@ -25501,7 +25501,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "D": "Mantener warfarina con INR de 2 y suspender la aspirina",
-   "A": "Suspender warfarina 5 días sin terapia puente y aspirina por 7 días",
+   "A": "Suspender warfarina 5 días sin terapia puente y aspirina 7 días",
    "B": "Suspender warfarina 5 días con puente y seguir la aspirina",
    "C": "Suspender warfarina 5 días con terapia puente y aspirina por 7 días",
    "E": "Revertir con vitamina K, biopsiar y seguir la aspirina"
@@ -25518,7 +25518,7 @@
  "NDJ-9": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Continuar losartán sin más estudios porque el alza de creatinina es menor de 50 %",
+   "A": "Continuar losartán porque el alza de creatinina es menor de 50 %",
    "B": "Reducir el losartán a la mitad y repetir la creatinina sérica en tres meses",
    "C": "Revisar volemia, fármacos y estenosis renal antes de ajustar la dosis",
    "D": "Suspender el losartán de forma definitiva y añadir finerenona",
@@ -25607,7 +25607,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "A": "Inhibidor de C5 pronto, con vacuna meningocócica y profilaxis",
-   "B": "Inhibidor de C5 recién a las 2 semanas de la vacuna meningocócica",
+   "B": "Inhibidor de C5 dos semanas después de la vacuna meningocócica",
    "C": "Recambio plasmático y rituximab, difiriendo el inhibidor de C5",
    "D": "Inhibidor del factor B pronto, con vacuna y profilaxis",
    "E": "Cambio de tacrolimus a sirolimus y recambio plasmático"
@@ -25677,11 +25677,11 @@
  "DVV-3": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Rechazar, porque TFG menor de 90 con 52 años eleva el riesgo de ERT sin importar otros factores clínicos",
-   "B": "Aceptar sin estimación de riesgo, porque una TFG de 60 o más descarta un riesgo relevante de ERT futura",
-   "C": "Pedir TFG medida repetida en 6 meses y aceptar solo si supera 90 mL/min/1.73 m² en ambas mediciones",
+   "A": "Rechazar, porque una TFG menor de 90 a los 52 años es contraindicación para donar",
+   "B": "Aceptar sin estimar el riesgo, porque una TFG de 60 o más basta para donar",
+   "C": "Repetir la TFG medida en 6 meses y aceptar si supera 90 mL/min/1.73 m²",
    "D": "Decidir según el riesgo proyectado de ERT; aceptable si está bajo el umbral que fija el programa",
-   "E": "Aceptar solo si la biopsia renal preimplante del donante descarta nefroesclerosis significativa"
+   "E": "Aceptar si la biopsia renal preimplante descarta nefroesclerosis significativa"
   },
   "explicaciones": {
    "A": "KDIGO permite 60 a 89 individualizado.",
@@ -27095,7 +27095,7 @@
    "A": "Meta predialítica de 22 o más sin alcalemia; ajustar gradualmente",
    "B": "Meta predialítica de 30 o más, con baño de 40 mEq/L",
    "C": "Meta predialítica de 18 a 20, con baño de 25 mEq/L",
-   "D": "Meta predialítica de 22 o más; no es necesario vigilar el valor posdiálisis",
+   "D": "Meta predialítica de 22 o más; aceptar bicarbonato posdiálisis de 32",
    "E": "Meta predialítica de 26 a 28 mEq/L, con bicarbonato intravenoso por sesión"
   },
   "clave": "A",
@@ -27818,7 +27818,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "A": "Sistólica menor de 120 estandarizada si se tolera, proteína 0.8 g/kg y sodio menor de 2 g",
-   "B": "Sistólica menor de 130 estandarizada, proteína 0.6 g/kg y sodio menor de 1.5 g al día como metas fijas",
+   "B": "Sistólica menor de 130 estandarizada, proteína 0.6 g/kg y sodio menor de 1.5 g al día",
    "C": "Sistólica menor de 120 en consultorio habitual, proteína 1.0 g/kg y sodio menor de 3 g al día",
    "D": "Menor de 130/80 estandarizada, proteína 0.8 g/kg y sodio menor de 2.3 g al día",
    "E": "Sistólica menor de 140 estandarizada, proteína 1.0 g/kg y sodio menor de 2 g al día"
@@ -27874,7 +27874,7 @@
    "A": "Decisión compartida: pronóstico y opción de diálisis a prueba o suspensión con paliativos",
    "B": "Continuar diálisis porque, sin voluntad anticipada, la familia no puede decidir suspenderla",
    "C": "Suspender diálisis por decisión médica unilateral, informando después a la esposa",
-   "D": "Reducir a una sesión semanal y vigilar, sin hablar de pronóstico hasta que la familia lo pida",
+   "D": "Reducir a una sesión semanal y vigilar, difiriendo la charla de pronóstico hasta otro ingreso",
    "E": "Solicitar al comité de ética que decida antes de cualquier conversación con la esposa"
   },
   "clave": "A",
@@ -27996,7 +27996,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "A": "Depuración aumentada; infusión prolongada y dosis altas con niveles",
-   "B": "Depuración aumentada; acortar el intervalo a cada 12 horas en bolo intermitente",
+   "B": "Depuración aumentada; subir a 6.75 g cada 12 horas en infusión corta",
    "C": "Depuración reducida oculta; bajar la dosis y extender el intervalo de dosis",
    "D": "Volumen de distribución bajo; dar carga menor y vigilar niveles",
    "E": "Resistencia bacteriana; cambiar a meropenem sin ajustar la dosis"
@@ -28317,7 +28317,7 @@
   "opciones": {
    "A": "Neoplasia urotelial probable: realizar cistoscopia de inmediato",
    "B": "Hematuria de esfuerzo: repetir orina y estudiar si persiste",
-   "C": "Rabdomiólisis: hidratar de forma intensa y alcalinizar la orina",
+   "C": "Rabdomiólisis: salina a 500 mL/h y alcalinizar la orina",
    "D": "Hemoglobinuria de marcha: buscar hemólisis y transfundir",
    "E": "Glomerulopatía de base: programar biopsia renal temprana"
   },
@@ -28332,7 +28332,7 @@
  "SNP-3": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Ciclofosfamida oral 2 mg/kg/día durante un año de forma continua",
+   "A": "Ciclofosfamida oral 2 mg/kg/día durante 12 meses",
    "B": "Rituximab como primera opción antes de otros ahorradores de esteroide",
    "C": "Prednisona alternada a 1 mg/kg de forma indefinida",
    "D": "Levamisol, micofenolato, ciclofosfamida oral o calcineurínico",
@@ -28439,7 +28439,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "A": "Brote de nefropatía por IgA; pulsos de metilprednisolona y continuar el embarazo hasta término",
-   "B": "Púrpura trombótica; recambio plasmático urgente y continuar hasta las 34 semanas de gestación",
+   "B": "Púrpura trombótica; recambio plasmático urgente y continuar hasta las 34 semanas",
    "C": "Preeclampsia sin datos de gravedad; antihipertensivo oral y control ambulatorio",
    "D": "Nefritis lúpica de novo; biopsia renal urgente antes de decidir la interrupción",
    "E": "Preeclampsia con datos de HELLP; ingreso, sulfato de magnesio y parto según evolución"
@@ -28738,8 +28738,8 @@
  "KHD-3": {
   "motivo": "Estilo (sin cambio de clave ni de idea): opciones sin palabras absolutas ni muletillas que delaten la respuesta. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Reducir el captor a 10 g y mantener dializado de 2 mEq/L, sin reponer potasio ni revisar magnesio",
-   "B": "Suspender el captor, mantener dializado de 2 mEq/L y dar magnesio sin revisar la digoxina sérica",
+   "A": "Reducir el captor a 10 g y mantener dializado de 2 mEq/L, con control de potasio en un mes",
+   "B": "Suspender el captor, mantener dializado de 2 mEq/L, dar magnesio y repetir el ECG",
    "C": "Suspender o reducir el captor, subir dializado a 3, corregir K y Mg y medir digoxina",
    "D": "Mantener el captor y subir el dializado a 3 mEq/L, con potasio oral los días entre diálisis",
    "E": "Suspender captor y digoxina, y usar dializado de 4 mEq/L de forma permanente"
@@ -29045,7 +29045,7 @@
    "B": "Meta sistólica menor de 120 con vigilancia semanal de caídas y ortostatismo",
    "C": "Meta de 140 a 150 sin cambiar fármacos ni revisar la hipotensión ortostática",
    "D": "Meta menos estricta, deprescribir y ver ortostatismo: SPRINT excluyó este perfil",
-   "E": "Suspender los cuatro antihipertensivos de golpe y vigilar la presión sentada sin ortostatismo"
+   "E": "Suspender los cuatro antihipertensivos a la vez y revalorar la presión sentada en un mes"
   },
   "explicaciones": {
    "A": "La fragilidad extrema exige metas laxas.",
@@ -29608,7 +29608,7 @@
    "B": "La trombocitopenia grave es esperable con TFGe menor de 10 mL/min",
    "C": "La trombocitopenia grave se corrige con desmopresina y diálisis",
    "D": "La trombocitopenia grave refleja la disfunción urémica de la GPIIb/IIIa plaquetaria",
-   "E": "La trombocitopenia grave se debe a consumo al activarse las plaquetas en la membrana"
+   "E": "La trombocitopenia grave se debe a consumo plaquetario por la uremia"
   },
   "explicaciones": {
    "A": "Correcto. La uremia causa sobre todo disfunción plaquetaria; las plaquetas bajan poco, no a 18 000.",
@@ -29694,7 +29694,7 @@
    "B": "Calcio sérico a los seis meses, justo antes de aplicar la segunda dosis",
    "E": "Colecalciferol mensual, con calcio sérico hasta el tercer mes",
    "C": "Media dosis de 30 mg, sin suplementos ni vigilancia adicional",
-   "D": "Calcio sérico a las 48 horas y, si resulta normal, ya sin más controles"
+   "D": "Calcio sérico a las 48 horas y el siguiente antes de la segunda dosis"
   },
   "enunciado": "¿Cómo previenes la complicación temprana más grave de este fármaco?",
   "explicaciones": {
@@ -29933,7 +29933,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. Estilo (sin cambio de clave ni de idea): distractor absurdo o fuera de contexto sustituido por un error plausible al nivel del Consejo. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea. · 27 dic 2026: se quita el caso repetido de la pregunta de seguimiento.",
   "opciones": {
    "A": "Acidosis hiperclorémica que requiere bicarbonato intravenoso en infusión",
-   "B": "Cetoacidosis persistente que requiere aumentar la insulina en infusión intravenosa",
+   "B": "Cetoacidosis persistente que requiere subir la insulina a 0.14 U/kg/h",
    "C": "Acidosis tubular distal por cetonas que requiere citrato oral",
    "D": "Acidosis de brecha alta oculta que requiere medir lactato",
    "E": "Acidosis hiperclorémica por pérdida de cetoaniones, autolimitada"
@@ -30431,7 +30431,7 @@
   "motivo": "Estilo (sin cambio de clave ni de idea): longitudes de opción equilibradas para que la correcta no se delate por ser la más larga. · Endurecida 26 dic 2026 · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
    "A": "Glomerulonefritis membranoproliferativa asociada a crioglobulinas",
-   "B": "Nefropatía membranosa secundaria asociada a la enfermedad autoinmune",
+   "B": "Nefropatía membranosa secundaria a lupus eritematoso sistémico",
    "C": "Tubulopatía proximal con Fanconi por cadenas ligeras",
    "D": "Nefritis intersticial linfocítica con acidosis tubular distal",
    "E": "Acidosis tubular distal hiperpotasémica por obstrucción"
@@ -30807,7 +30807,7 @@
  "SHK-5": {
   "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Subir la furosemida a 1,500 mg al día y reevaluar la diuresis en las siguientes 24 horas",
+   "A": "Subir la furosemida a 1,500 mg al día y reevaluar la diuresis en 24 horas",
    "B": "Añadir albúmina al 25% en cada turno y diferir la terapia de reemplazo renal",
    "C": "Añadir tiazida y, si no responde, iniciar TRRC con ultrafiltración neta",
    "D": "Cambiar furosemida por bumetanida en infusión a dosis equivalente y esperar",
@@ -31426,7 +31426,7 @@
  "BC-CUS-1": {
   "motivo": "Endurecida 26 dic 2026: distractores del mismo eje que la correcta, sin pistas de forma · Estilo 27 dic 2026: longitudes de opción equilibradas para que la correcta no se delate; misma clave e idea.",
   "opciones": {
-   "A": "Cortisol que induce la 11β-HSD2 y genera una cantidad mucho mayor de cortisona",
+   "A": "Cortisol que induce la 11β-HSD2 y genera un exceso de cortisona",
    "B": "Aldosterona de un adenoma que coexiste con el exceso de cortisol",
    "C": "Desoxicorticosterona elevada por un déficit de 17α-hidroxilasa que se asocia",
    "D": "Cortisol que satura la 11β-HSD2 y activa el receptor mineralocorticoide",
@@ -32144,7 +32144,7 @@
   "opciones": {
    "A": "NaCl 3 %, 100 mL en 10 minutos, hasta tres veces",
    "B": "NaCl 3 % en infusión continua a razón de 0.5 mL/kg/h",
-   "C": "NaCl 3 % en bolos repetidos hasta llevar el sodio a 135",
+   "C": "NaCl 3 % en bolos de 100 mL hasta llevar el sodio a 135",
    "D": "NaCl 0.9 %, 1000 mL en la primera hora",
    "E": "Tolvaptán oral 15 mg y sodio a las 24 horas"
   },
@@ -32438,7 +32438,7 @@
    "A": "Dos pruebas entre cortisol urinario, supresión con 1 mg o saliva nocturna",
    "B": "Medir ACTH y solicitar resonancia de hipófisis como primer estudio",
    "C": "Tomografía suprarrenal para buscar un adenoma antes de estudiar el eje hormonal",
-   "D": "Cortisol sérico matutino aislado como prueba única que confirma el síndrome",
+   "D": "Cortisol sérico a las 8 de la mañana como prueba confirmatoria",
    "E": "Cociente aldosterona a renina por la hipopotasemia del paciente"
   },
   "explicaciones": {
@@ -32489,7 +32489,7 @@
    "A": "Pulsos de metilprednisolona y timoglobulina de forma urgente",
    "B": "Exploración quirúrgica urgente, trombectomía o nefrectomía",
    "C": "Anticoagulación oral y nuevo Doppler en una semana",
-   "D": "Subir el tacrolimus y vigilar la creatinina durante 72 horas",
+   "D": "Subir la dosis de tacrolimus y repetir Doppler en 48 horas",
    "E": "Nefrostomía percutánea para descomprimir el injerto"
   },
   "explicaciones": {
@@ -32812,7 +32812,7 @@
    "A": "Urografía excretora con nefrotomografía en fase tardía",
    "B": "Ecografía Doppler renal como estudio definitivo de la clase Bosniak",
    "C": "Tomografía sin contraste para proteger el riñón nativo",
-   "D": "Resonancia sin gadolinio, usando la difusión como prueba única del caso",
+   "D": "Resonancia sin gadolinio con difusión, sin fases contrastadas",
    "E": "Tomografía multifásica con contraste yodado, pese a la ERC"
   },
   "explicaciones": {
@@ -33772,7 +33772,7 @@
   "opciones": {
    "A": "Menos de 10 % de los carcinomas renales se descubren de manera accidental",
    "B": "La mayoría de los carcinomas renales se hallan de forma incidental",
-   "C": "Los quistes renales simples son muy raros después de los 60 años de edad",
+   "C": "Los quistes renales simples son raros después de los 60 años",
    "D": "La PET con FDG es el estudio ideal de la masa renal primaria",
    "E": "Las masas sólidas de 3 cm suelen ser seudotumores benignos"
   },
