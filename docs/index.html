@@ -3702,7 +3702,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
   '<details class="box small plan"><summary>▸ Mi plan, ritmo y logros · 🏅 '+got.length+'/'+LG.length+'</summary>'+hoyBox()+
   '<div class="small" title="'+esc(LG.map(x=>(x[2]?"✓ ":"· ")+x[1]).join("\n"))+'">🏅 Logros '+got.length+'/'+LG.length+': '+LG.filter(x=>x[0]!=="📗").map(x=>x[2]?x[0]:'<span style="opacity:.3">'+x[0]+'</span>').join(" ")+' · 📗 temas '+LG.filter(x=>x[0]==="📗"&&x[2]).length+'/'+LG.filter(x=>x[0]==="📗").length+(got.length?' <span class="small">('+esc(got.slice(-4).map(x=>x[1]).join(" · "))+')</span>':'')+'</div>'+
   '<div class="small" style="margin-top:6px"><b>'+esc(META.id+" · "+META.title)+'</b> · '+STORY.zones.length+' zonas, '+STORY.zones.reduce((a,z)=>a+z.trainers.length,0)+' entrenadores, '+STORY.zones.reduce((a,z)=>a+z.minigames.length,0)+' minijuegos y el jefe '+esc(META.bossShort)+' en '+STORY.boss.phases.length+' fases. 😴 = despertador. Flechas o WASD para moverte; <b>A</b>/Z = acción, <b>B</b>/X = menú. Tras cada respuesta: <b>✔ SEGURO</b> o <b>? DUDÉ</b>. Tu avance se guarda en este navegador.</div></details>'+
-  '<div class="small vfoot">versión 544 · 27/12</div>';
+  '<div class="small vfoot">versión 546 · 27/12</div>';
  const go=()=>{unlockAudio();if(!S.flags.in_0){MODE="dialog";return enterZone(0)}if(S.boss&&!S.done)return bossArena();enterZone(S.zone,true)};$("#t1").onclick=go;KEYA=go;
  if($("#tplan"))$("#tplan").onclick=()=>{unlockAudio();guardia(title,planTemas(),"🎯 PLAN 70 %")};if($("#tsim"))$("#tsim").onclick=()=>torre(title);
  const dj=diarioList();if(dj.length){$("#t5").insertAdjacentHTML("afterend",'<button class="btn alt" id="t10">📓 DIARIO DE J. ('+dj.length+')</button>');$("#t10").onclick=()=>modal('<div class="who">📓 DIARIO DEL DR. J.</div>'+dj.map(f=>'<div class="box small"><b>Racha '+f.r+':</b> '+f.lines.map(l=>(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])).join("<br>")+'</div>').join(""))}
@@ -4155,11 +4155,13 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();tallSet("caso");KEY
   const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st,Date.now())}catch(e){}}};dc();
   if(cv&&(n.anima||caso.anima)){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dc()},120);T.iv.add(iv)}
   $("#tcb").onclick=back;KEYA=back;
+  /* en teléfono, a partir del 2.º paso la pregunta y sus opciones quedan a la vista (el monitor queda arriba) */
+  if(paso>1&&innerWidth<700){const qe=pn.querySelector(".q");if(qe)setTimeout(()=>{try{qe.scrollIntoView({block:"start"})}catch(e){}},40)}
   /* con VOZ activa se lee la pregunta del paso (y las opciones si PARTIDA lo pide) */
   if(S.voice){const qe=pn.querySelector(".q");if(qe)say(qe.innerText+(vozCfg().o?". "+ord.map((i,k)=>"Opción "+"ABCDEF"[k]+": "+ops[i].t).join(". "):""))}
   pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg0=o.sig!==undefined?o.sig:n.sig,sg=typeof sg0==="function"?sg0(st):sg0;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
-   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
+   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad");else if(op<mp&&P(ops[j])>=mp)x.classList.add("ok")});
    pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');
    const go=()=>show(sg||"fin");$("#tcn").onclick=go;KEYA=go;setTimeout(()=>{const b=$("#tcn");if(b)b.scrollIntoView({block:"end"})},60)})};
  show(caso.inicio||Object.keys(caso.nodos)[0])}
@@ -5112,7 +5114,9 @@ const ECALC_ACT={id:"act",titulo:"Agua corporal y déficit",
  calc:v=>{const act=EACT(v.peso,v.f),def=act*((v.na/(v.meta||140))-1);const dia=def*1000/24;
   return[{lab:"Agua corporal total",val:act,u:"L",d:1,nivel:"ok"},
    {lab:"Déficit de agua libre",val:def,u:"L",d:2,nivel:def>0?"warn":"",nota:def>0?"Más las pérdidas insensibles (~800–1000 mL/d) y las que siga teniendo":"No hay déficit: revisa el diagnóstico"},
-   {lab:"Reposición en 24 h",val:dia,u:"mL/h",d:0,nota:"El déficit se repone en 24–48 h; en hipernatremia crónica baja el Na ≤10–12 mEq/L al día"},
+   ...(()=>{const caida=(+v.na||0)-(+v.meta||140),h=Math.max(24,Math.ceil(caida/10)*24);
+     return[{lab:"Ritmo seguro (≤ 10 mEq/L al día)",val:def>0?def*1000/h:0,u:"mL/h",d:0,nivel:"ok",nota:"Bajar "+tN(caida,0)+" mEq/L toma ≥ "+h+" h en hipernatremia crónica (≤ 10–12 al día). Más pérdidas insensibles y las que continúen. Mide Na cada 4–6 h."},
+      {lab:"Todo en 24 h",val:dia,u:"mL/h",d:0,nivel:caida>12?"bad":"ok",nota:caida>12?"Bajaría "+tN(caida,0)+" mEq/L en un día: riesgo de edema cerebral. Solo en hipernatremia aguda (< 48 h) documentada.":"La caída cabe en un día."}]})(),
    {lab:"Si corrigieras en 48 h",val:def*1000/48,u:"mL/h",d:0},
    {lab:"Aguda (<48 h) o posquirúrgica",val:"puedes bajar 1–2 mEq/L/h",nota:"Sin tiempo para osmoles idiogénicos el cerebro tolera la bajada rápida; aquí el riesgo es dejarla sin corregir"}]},
  formula:"ACT = peso × factor<br>Déficit de agua = ACT × (Na actual / Na deseado − 1)<br>Suma pérdidas insensibles y urinarias concurrentes; vuelve a medir el Na cada 4–6 h.<br>"+
@@ -5310,8 +5314,9 @@ const ECALC_K={id:"kdx",titulo:"TTKG, K/Cr y déficit",
   const kcrM=(+v.uk||0)/((+v.ucr||1)*88.4/1000);// mEq/mmol (mg/dL × 88.4 / 1000 = mmol/L)
   const hipo=(+v.pk||0)<3.5;const defi=hipo?((4-(+v.pk||0))*(+v.peso||70)*4.5):0;
   const clas=hipo?((3.5-(+v.pk||0))/0.3)*100:0;
-  return[{lab:"TTKG",val:ttkg,d:1,nivel:hipo?(ttkg>3?"bad":"ok"):(ttkg<7?"bad":"ok"),
-    nota:hipo?(ttkg>3?"Pérdida renal de K (>3 con hipopotasemia)":"Respuesta renal adecuada: pérdida extrarrenal"):
+  const valido=(+v.uosm>+v.posm)&&(+v.uk>0);
+  return[{lab:"TTKG",val:ttkg,d:1,nivel:!valido?"":hipo?(ttkg>3?"bad":"ok"):(ttkg<7?"bad":"ok"),
+    nota:!valido?"No interpretable: la orina no está concentrada (Osm orina ≤ plasma). Usa el cociente K/Cr.":hipo?(ttkg>3?"Pérdida renal de K (>3 con hipopotasemia)":"Respuesta renal adecuada: pérdida extrarrenal"):
       (ttkg<7?"Respuesta aldosterónica insuficiente (hipoaldosteronismo, fármacos)":"Respuesta renal conservada")},
    {lab:"Válido solo si",val:((+v.uosm>+v.posm)&&(+v.uk>0))?"Osm orina > plasma ✔":"Osm orina ≤ plasma ✘",
     nivel:(+v.uosm>+v.posm)?"ok":"warn",nota:"Limitación: supone que no se reabsorben osmoles (urea) en el colector medular; Kamel y Halperin lo retiraron de su propia enseñanza"},
@@ -6538,9 +6543,9 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   const mezclado=v.ucat==="mg"&&v.uicas!=="mg"&&sis>0?totIn/sis:null;
   const ajCit=pf>.5?"↑ dosis de citrato 0.5 mmol/L":pf<.25?"↓ dosis de citrato 0.5 mmol/L":pf>.4?"sin cambio (SOHO); si coagula, ↑ 0.25–0.5":"sin cambio";
   const paso=d=>tN(d,1)+" mmol/h = "+(cac>0?tN(d/cac*1000,0)+" mL/h de tu mezcla":"—");
-  const ajCa=sis<.8?"AVISA, suspende citrato 30 min y ↑ "+paso(.8):sis<.9?"↑ "+paso(.4):sis>1.3?"↓ "+paso(.4):"sin cambio";
+  const BAL=trrcCaBal(v,R),haciaMeta=" (balance: ~"+tN(BAL.mlObjetivo,0)+" mL/h para llegar a "+tN(BAL.meta,2)+" en 6 h)";
+  const ajCa=sis<.8?"AVISA, suspende citrato 30 min y ↑ "+paso(.8):sis<.9?"↑ "+paso(.4)+haciaMeta:sis<TRRC_CA_META[0]?"↑ "+paso(.2)+haciaMeta:sis>1.3?"↓ "+paso(.4):sis>TRRC_CA_META[1]?"↓ "+paso(.2):"sin cambio";
   const acum=rz>=2.5||(sis<.9&&rz>2.3);
-  const BAL=trrcCaBal(v,R);
   return [
   {lab:"Citrato que administras",val:R.citinf,u:"mmol/h",d:1,nivel:"ok",nota:tN(R.qpbp,0)+" mL/h × "+tN(R.citc,1)+" mmol/L ÷ 1000. Cuenta como convección PRE filtro: suma a la dosis del efluente."},
   {lab:"Dosis de citrato en la sangre",val:R.citd,u:"mmol/L",d:2,nivel:R.citd<2.5||R.citd>4.5?"warn":"ok",nota:"= mmol/h ÷ (Qb × 60 / 1000) = "+tN(R.citinf,1)+" ÷ "+tN(R.qb*.06,1)+" L/h. Meta habitual 3–4 mmol/L (o la de tu protocolo)."},
@@ -6552,7 +6557,7 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   {lab:"Ajuste por Ca iónico POSTfiltro",val:ajCit,nivel:pf>.5||pf<.25?"warn":"ok",nota:"Tu hoja: 0.2–0.4 mmol/L (0.8–1.6 mg/dL). Delphi 2026: 0.25–0.35, hasta 0.40 si hay riesgo de acumulación."},
   {lab:"Ca del paciente en mmol/L",val:"total "+tN(tot,2)+" · iónico "+tN(sis,2),nivel:sis<.9||sis>1.3?"warn":"ok",nota:"Total: mg/dL × 0.2495 ("+tN(tot/.2495,1)+" mg/dL). Iónico: mmol/L × 4.008 = "+tN(sis*4.008,2)+" mg/dL. Meta de tu hoja: 1.1–1.29 mmol/L (4.41–5.17 mg/dL)."},
   {lab:"Relación Ca total / iónico",val:rz,d:2,nivel:rz>=2.5?"bad":rz>2.3?"warn":"ok",nota:"Ambos en mmol/L (o ambos en mg/dL): ≥ 2.5 = acumulación (Delphi 2026)."+(mezclado?" ⚠ Si divides "+tN(totIn,1)+" mg/dL entre "+tN(sis,2)+" mmol/L sale "+tN(mezclado,1)+": error de unidades.":"")},
-  {lab:"Ajuste de la infusión de calcio",val:ajCa,nivel:sis<.9||sis>1.3?"warn":"ok",nota:"Nomograma SOHO pasado a mmol/h (±10 mL/h de su mezcla = 0.4 mmol/h). Tu hoja: iCa < 1.12 → 1 g de gluconato (2.3 mmol) en 50 mL en 1 h."},
+  {lab:"Ajuste de la infusión de calcio",val:ajCa,nivel:sis<TRRC_CA_META[0]||sis>1.3?"warn":"ok",nota:"Nomograma SOHO pasado a mmol/h (±10 mL/h de su mezcla = 0.4 mmol/h); entre 0.9 y 1.0 se sube medio paso para llegar a la meta 1.0–1.2, igual que el simulador. Tu hoja: iCa < 1.12 → 1 g de gluconato (2.3 mmol) en 50 mL en 1 h."},
   {lab:"Calcio que repones",val:tN(R.camm,2)+" mmol/h = "+tN(R.camm*40.08,0)+" mg/h",nivel:R.camm<R.caperd*.6?"warn":"ok",nota:"A "+tN(R.caml,0)+" mL/h. Pérdida estimada en el efluente ≈ "+tN(R.caperd,1)+" mmol/h → "+(cac>0?tN(R.caperd/cac*1000,0)+" mL/h":"—")+" de tu mezcla para empatarla."}]
   .concat(trrcResMez(M)).concat([
   {lab:acum?"Sospecha de ACUMULACIÓN":"Sin datos de acumulación",val:acum?"baja Qb y/o sube el efluente":"vigilancia habitual",nivel:acum?"bad":"ok",
@@ -7745,11 +7750,15 @@ function hdPred(v){
  const cron=v.cron||"cron",limNa=cron==="aguda"?12:cron==="cronb"?10:8;
  const ufr=uf*1000/th/peso;
  // Qb que deja la URR en la meta de la primera sesión (desequilibrio)
- const metaUrr=bun>100?(v.sesion==="1"?.4:v.sesion==="2"?.5:.6):.7;
- let qbSug=100;for(let q=100;q<=400;q+=25){const base=Object.assign({},v,{qb:q});if(hdPredUrr(base)<=metaUrr+.02)qbSug=q}
+ const ses=String(v.sesion||"cron");
+ const metaUrr=ses==="1"?(bun>100?.4:.5):ses==="2"?(bun>100?.5:.6):ses==="3"?(bun>100?.6:.65):.7;
+ const qbMax=ses==="1"?250:ses==="2"?300:ses==="3"?350:400;   // primeras sesiones: Qb bajo
+ let qbSug=150,qbCorto=true;
+ for(let q=150;q<=qbMax;q+=25){const u=hdPredUrr(Object.assign({},v,{qb:q})),kq=-Math.log(Math.max(.01,1-u)),
+  dq=Math.abs(naEq-nap)*(1-Math.exp(-kq));if(u<=metaUrr+.02&&dq<=limNa){qbSug=q;qbCorto=false}}
  const desq=bun>100&&urr>metaUrr+.05;
  return {peso,talla,edad,sexo,V,Vw,tmin,th,qb,qd,koa,koaIv,qbw,kd,uf,qufn,kt,kv,R,urr,spkv,ekv,cvc,bun,bunPost,urea,
-  nap,nad,naEq,donnan,fr,napost,dNa,kp,kdl,kpost,kreb,bp,bd,bpost,limNa,cron,ufr,metaUrr,qbSug,desq,dzn:dz[1]}}
+  nap,nad,naEq,donnan,fr,napost,dNa,kp,kdl,kpost,kreb,bp,bd,bpost,limNa,cron,ufr,metaUrr,qbSug,qbCorto,desq,dzn:dz[1]}}
 function hdPredUrr(v){try{const peso=Math.max(20,hdNum(v.peso,70)),talla=Math.max(100,hdNum(v.talla,168)),edad=Math.max(16,hdNum(v.edad,55));
  const V=Math.max(10,hdWatson(v.sexo||"m",edad,talla,peso)),tmin=Math.max(30,hdNum(v.tmin,150)),th=tmin/60;
  const dz=HD_DZ.find(d=>d[0]===v.dz)||HD_DZ[2],koa=dz[0]==="propio"?Math.max(100,hdNum(v.koa,1000)):dz[2];
@@ -7796,8 +7805,8 @@ const HD_PRED={id:"hd_pred",titulo:"Primera sesión / predictor",
    nota:"HCO₃ post ≈ HCO₃ baño + (pre − baño)·e^(−K·t/(1.7·V)). Con acidosis grave en la primera sesión, baño de 32 y no de 35: corregir de golpe da hipopotasemia, hipocalcemia iónica y acidosis del líquido cefalorraquídeo."});
   o.push({lab:"Tasa de UF",val:P.ufr,u:"mL/kg/h",d:1,nivel:hdNivUfr(P.ufr),nota:"UF total / horas / peso. Ideal < 10 mL/kg/h; en la primera sesión, ≤ 2 L salvo edema pulmonar."});
   if(prim){
-   o.push({lab:"Sugerencia · tiempo y Qb",val:"2–2.5 h · Qb "+P.qbSug+" mL/min",nivel:P.desq?"warn":"ok",
-    nota:"Primera sesión corta (120–150 min) y Qb bajo (200–250). Con este dializador, "+P.qbSug+" mL/min deja la URR en ≈ "+tN(P.metaUrr*100,0)+" %. Sube 30–60 min y 25–50 mL/min por sesión."});
+   o.push({lab:"Sugerencia · tiempo y Qb",val:(P.qbCorto?"acortar · ":"")+"Qb "+P.qbSug+" mL/min",nivel:P.desq||P.qbCorto?"warn":"ok",
+    nota:(P.qbCorto?"Ni con Qb 150 se respetan la meta de URR (≤ "+tN(P.metaUrr*100,0)+" %) y el límite de Na (≤ "+P.limNa+" mEq/L) en "+P.tmin+" min: acorta la sesión o usa un dializador más pequeño. ":"Con "+P.tmin+" min y este dializador, Qb "+P.qbSug+" mL/min respeta URR ≤ "+tN(P.metaUrr*100,0)+" % y ΔNa ≤ "+P.limNa+" mEq/L. ")+"Primeras sesiones: 120–150 min y Qb 150–250; sube 30–60 min y 25–50 mL/min por sesión."});
    o.push({lab:"Sugerencia · desequilibrio",val:P.bun>100?"BUN "+tN(P.bun,0)+": URR ≤ "+tN(P.metaUrr*100,0)+" %":"riesgo bajo",nivel:P.desq?"bad":"ok",
     nota:"Con BUN > 100 mg/dL (o Na bajo, edad extrema, hepatopatía): sesiones cortas y diarias, dializador pequeño, Qb bajo, Na del baño ≥ el sérico. Vigila cefalea, náusea y desorientación."});
    o.push({lab:"Sugerencia · baño",val:"Na "+(Math.abs(P.nap-P.nad)>4&&(P.nap<135||P.nap>145)?tN(Math.round(P.nap),0)+"–"+tN(Math.round(P.nap)+2,0):tN(P.nad,0))+" · K "+hdK(P.kdl)+" · HCO₃ "+tN(P.bd,0),nivel:"ok",
@@ -7813,7 +7822,7 @@ const HD_PRED={id:"hd_pred",titulo:"Primera sesión / predictor",
   '<b>K post</b> ≈ K baño + (K pre − K baño)·e<sup>−K·t/(1.4·V)</sup>; rebote ≈ 30 % a las 1–2 h y meseta a las 4–6 h.<br>'+
   '<b>HCO₃ post</b> ≈ HCO₃ baño + (pre − baño)·e<sup>−K·t/(1.7·V)</sup>.<br>'+
   '<b>Tasa de UF</b> = UF (mL) / horas / peso (mL/kg/h).<br>'+
-  '<small>Ejemplo: 70 kg, 168 cm, hombre de 55 años → V = 36.7 L; KoA 1050, Qb 200, Qd 500 → K ≈ 160 mL/min; 120 min → Kt/V ≈ 0.52 y URR ≈ 39 %. '+
+  '<small>Ejemplo: 70 kg, 168 cm, hombre de 55 años → V = 38.8 L; KoA 1050, Qb 200, Qd 500 → K ≈ 160 mL/min; 120 min → Kt/V ≈ 0.52 y URR ≈ 39 %. '+
   'Modelo de un solo compartimento: no incluye rebote de urea ni ingesta; sirve para elegir la intensidad, no para sustituir la medición.</small>',
  ref:"Michaels, Trans Am Soc Artif Intern Organs 1966 · Watson, Am J Clin Nutr 1980;33:27 · Daugirdas, JASN 1993;4:1205 (Daugirdas II) · CCN 7.ª ed. cap. 99 · KDOQI HD adequacy 2015 · Verbalis, Am J Med 2013 (límites de corrección del sodio) · Dilaver & Ikizler, CKJ 2024 (baño)"};
 // Traduce el predictor a los campos del simulador de máquina
