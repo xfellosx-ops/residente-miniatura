@@ -24,7 +24,7 @@ const TMUS=[["lab",{}],["torre",{bpm:104}],["puzzle",{bpm:100}]];
 function tallMusica(){musRot(TMUS)}
 
 /* 🔈 LEER: resultados principales con su unidad y su nivel (normal o alerta), como el resumen fijo */
-function tLeer(R,sel){const L=Array.isArray(sel)?sel.map(i=>R[i]).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"&&sel>0?sel:3);
+function tLeer(R,sel){const L=Array.isArray(sel)?sel.map(i=>{if(typeof i!=="string")return R[i];const [pre,corto]=i.split("=");const r=(R||[]).find(r=>r&&r.lab&&r.lab.startsWith(pre));return r&&corto?Object.assign({},r,{lab:corto}):r}).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"&&sel>0?sel:3);
  const niv={ok:"normal",warn:"alerta",bad:"alerta alta"};
  return L.length?L.map(r=>r.lab+": "+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):String(r.val))+(r.u?" "+r.u:"")+(niv[r.nivel]?", "+niv[r.nivel]:"")).join(". ")+".":"Sin resultados todavía."}
 
@@ -131,7 +131,7 @@ function tCasos(tit,casos,back){held=null;MODE="dialog";clearAll();tallSet("menu
    En escritorio va en la columna izquierda. tSum(R,sel) lo llena; sel = número de resultados o lista de índices (def.resumen; por omisión, los 3 primeros con valor). */
 function tFix(cv,sum){const S=tS();return'<div class="tfix'+(cv&&S.tmin?' min':'')+'">'+(cv?'<canvas class="tscr" width="320" height="192"></canvas>':'')+(sum||cv?'<div class="tsum" id="tsum"></div>':'')+'</div>'}
 function tSum(R,sel){const el=$("#tsum");if(!el)return;const fx=el.parentElement,cv=fx&&fx.querySelector(".tscr");
- const L=Array.isArray(sel)?sel.map(i=>R[i]).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"?sel:3);
+ const L=Array.isArray(sel)?sel.map(i=>{if(typeof i!=="string")return R[i];const [pre,corto]=i.split("=");const r=(R||[]).find(r=>r&&r.lab&&r.lab.startsWith(pre));return r&&corto?Object.assign({},r,{lab:corto}):r}).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"?sel:3);
  const ic={ok:"●",warn:"▲",bad:"■"};
  el.innerHTML=L.map(r=>'<div class="'+(r.nivel||"")+(typeof r.val==="number"?'':' tx')+'"><span>'+esc(r.lab)+'</span><b>'+(ic[r.nivel]?'<i>'+ic[r.nivel]+'</i> ':'')+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <small>'+esc(r.u)+'</small>':'')+'</b></div>').join("")+
   (cv?'<button class="tmin" title="Mostrar u ocultar el monitor">'+(fx.classList.contains("min")?'▾<br>VER':'▴<br>OCULTAR')+'</button>':'');

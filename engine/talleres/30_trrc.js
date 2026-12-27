@@ -359,7 +359,7 @@ function trrcVivo(x,v){const cv=x.canvas;cv.__v=v;if(cv.__loop)return;cv.__loop=
   (window.requestAnimationFrame||(f=>setTimeout(f,33)))(go)};go()}
 
 /* ---------- 1. SIMULADOR ---------- */
-const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
+const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",resumen:["Dosis corregida=Dosis","Fracción de filtración=FF","Ca iónico POSTFILTRO=iCa post","Balance horario=Balance"],
  intro:'Programa la máquina como en tu hoja y mírala en vivo. Elige filtro y bolsas por nombre: precargan sus datos y los puedes editar. <b>Pantalla estilo monitor, sin marcas.</b> Verifica contra el equipo real y el inserto local.',
  campos:[
   {k:"anti",lab:"① ANTICOAGULACIÓN (elige primero)",v:"citrato",opts:TRRC_ANTI},
@@ -450,7 +450,7 @@ const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
  ref:"KDIGO LRA 2012 §5.3 y §5.8.4 · Neyra & Tolwani, Semin Dial 2021 · Juncos, Semin Dial 2021 · SOHO 3.0 (2019) · RICH, JAMA 2020 · Delphi citrato, Crit Care 2026 · Hoja de indicaciones de TRRC de tu hospital"};
 
 /* ---------- 2. CALCULADORAS ---------- */
-const TRRC_DOSIS={id:"trrc_dosis",titulo:"Dosis y fracción de filtración",
+const TRRC_DOSIS={id:"trrc_dosis",titulo:"Dosis y fracción de filtración",resumen:["Dosis prescrita=Dosis","Fracción de filtración=FF","Relación Qeff=Qeff/Qb"],
  intro:'Dosis del efluente por modalidad y riesgo de hemoconcentración. Meta <b>entregada 20–25 mL/kg/h</b>; prescribe 25–30 por el tiempo perdido.',
  campos:[{k:"mod",lab:"Modalidad",v:"cvvhdf",opts:TRRC_MOD},{k:"peso",lab:"Peso actual",u:"kg",v:70,step:1},
   {k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},{k:"qb",lab:"Qb sangre",u:"mL/min",v:150,step:10},

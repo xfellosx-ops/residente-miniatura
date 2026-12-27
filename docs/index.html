@@ -184,7 +184,7 @@ body.solo .ctrl{display:none!important}
 .tsum>div.ok{border-color:#3cbf5a}.tsum>div.warn{border-color:#f2c14e}.tsum>div.bad{border-color:#e0393e}
 .tsum span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4a4f60}
 .tsum b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tsum i{font-style:normal;font-size:12px}.tsum small{font:400 12px var(--ft)}.tsum .ok i{color:#2f8a46}.tsum .warn i{color:#b07a00}.tsum .bad i{color:#c0262b}
+@media(max-width:600px){.tsum{flex-wrap:wrap}.tsum>div{flex:1 1 40%}.tsum>.tmin{flex:0 0 auto}}.tsum i{font-style:normal;font-size:12px}.tsum small{font:400 12px var(--ft)}.tsum .ok i{color:#2f8a46}.tsum .warn i{color:#b07a00}.tsum .bad i{color:#c0262b}
 .tsum>div.tx b{white-space:normal;font-size:14px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tsum .tmin{flex:none;font:13px/1 var(--fp);margin:0;padding:2px 5px;border:2px solid #5a6070;border-radius:0;background:#fbfaf2;color:var(--ink)}
 /* TALLERES EN ESCRITORIO (≥900 px): sin lienzo del juego; el monitor, la lámina o el simulador en grande (×1, ×2… de su lienzo de 320) a la izquierda y fijo; campos y resultados a la derecha */
 @media (min-width:900px){
@@ -3702,7 +3702,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
   '<details class="box small plan"><summary>▸ Mi plan, ritmo y logros · 🏅 '+got.length+'/'+LG.length+'</summary>'+hoyBox()+
   '<div class="small" title="'+esc(LG.map(x=>(x[2]?"✓ ":"· ")+x[1]).join("\n"))+'">🏅 Logros '+got.length+'/'+LG.length+': '+LG.filter(x=>x[0]!=="📗").map(x=>x[2]?x[0]:'<span style="opacity:.3">'+x[0]+'</span>').join(" ")+' · 📗 temas '+LG.filter(x=>x[0]==="📗"&&x[2]).length+'/'+LG.filter(x=>x[0]==="📗").length+(got.length?' <span class="small">('+esc(got.slice(-4).map(x=>x[1]).join(" · "))+')</span>':'')+'</div>'+
   '<div class="small" style="margin-top:6px"><b>'+esc(META.id+" · "+META.title)+'</b> · '+STORY.zones.length+' zonas, '+STORY.zones.reduce((a,z)=>a+z.trainers.length,0)+' entrenadores, '+STORY.zones.reduce((a,z)=>a+z.minigames.length,0)+' minijuegos y el jefe '+esc(META.bossShort)+' en '+STORY.boss.phases.length+' fases. 😴 = despertador. Flechas o WASD para moverte; <b>A</b>/Z = acción, <b>B</b>/X = menú. Tras cada respuesta: <b>✔ SEGURO</b> o <b>? DUDÉ</b>. Tu avance se guarda en este navegador.</div></details>'+
-  '<div class="small vfoot">versión 547 · 27/12</div>';
+  '<div class="small vfoot">versión 549 · 27/12</div>';
  const go=()=>{unlockAudio();if(!S.flags.in_0){MODE="dialog";return enterZone(0)}if(S.boss&&!S.done)return bossArena();enterZone(S.zone,true)};$("#t1").onclick=go;KEYA=go;
  if($("#tplan"))$("#tplan").onclick=()=>{unlockAudio();guardia(title,planTemas(),"🎯 PLAN 70 %")};if($("#tsim"))$("#tsim").onclick=()=>torre(title);
  const dj=diarioList();if(dj.length){$("#t5").insertAdjacentHTML("afterend",'<button class="btn alt" id="t10">📓 DIARIO DE J. ('+dj.length+')</button>');$("#t10").onclick=()=>modal('<div class="who">📓 DIARIO DEL DR. J.</div>'+dj.map(f=>'<div class="box small"><b>Racha '+f.r+':</b> '+f.lines.map(l=>(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])).join("<br>")+'</div>').join(""))}
@@ -4068,7 +4068,7 @@ const TMUS=[["lab",{}],["torre",{bpm:104}],["puzzle",{bpm:100}]];
 function tallMusica(){musRot(TMUS)}
 
 /* 🔈 LEER: resultados principales con su unidad y su nivel (normal o alerta), como el resumen fijo */
-function tLeer(R,sel){const L=Array.isArray(sel)?sel.map(i=>R[i]).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"&&sel>0?sel:3);
+function tLeer(R,sel){const L=Array.isArray(sel)?sel.map(i=>{if(typeof i!=="string")return R[i];const [pre,corto]=i.split("=");const r=(R||[]).find(r=>r&&r.lab&&r.lab.startsWith(pre));return r&&corto?Object.assign({},r,{lab:corto}):r}).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"&&sel>0?sel:3);
  const niv={ok:"normal",warn:"alerta",bad:"alerta alta"};
  return L.length?L.map(r=>r.lab+": "+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):String(r.val))+(r.u?" "+r.u:"")+(niv[r.nivel]?", "+niv[r.nivel]:"")).join(". ")+".":"Sin resultados todavía."}
 
@@ -4175,7 +4175,7 @@ function tCasos(tit,casos,back){held=null;MODE="dialog";clearAll();tallSet("menu
    En escritorio va en la columna izquierda. tSum(R,sel) lo llena; sel = número de resultados o lista de índices (def.resumen; por omisión, los 3 primeros con valor). */
 function tFix(cv,sum){const S=tS();return'<div class="tfix'+(cv&&S.tmin?' min':'')+'">'+(cv?'<canvas class="tscr" width="320" height="192"></canvas>':'')+(sum||cv?'<div class="tsum" id="tsum"></div>':'')+'</div>'}
 function tSum(R,sel){const el=$("#tsum");if(!el)return;const fx=el.parentElement,cv=fx&&fx.querySelector(".tscr");
- const L=Array.isArray(sel)?sel.map(i=>R[i]).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"?sel:3);
+ const L=Array.isArray(sel)?sel.map(i=>{if(typeof i!=="string")return R[i];const [pre,corto]=i.split("=");const r=(R||[]).find(r=>r&&r.lab&&r.lab.startsWith(pre));return r&&corto?Object.assign({},r,{lab:corto}):r}).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"?sel:3);
  const ic={ok:"●",warn:"▲",bad:"■"};
  el.innerHTML=L.map(r=>'<div class="'+(r.nivel||"")+(typeof r.val==="number"?'':' tx')+'"><span>'+esc(r.lab)+'</span><b>'+(ic[r.nivel]?'<i>'+ic[r.nivel]+'</i> ':'')+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <small>'+esc(r.u)+'</small>':'')+'</b></div>').join("")+
   (cv?'<button class="tmin" title="Mostrar u ocultar el monitor">'+(fx.classList.contains("min")?'▾<br>VER':'▴<br>OCULTAR')+'</button>':'');
@@ -6398,7 +6398,7 @@ function trrcVivo(x,v){const cv=x.canvas;cv.__v=v;if(cv.__loop)return;cv.__loop=
   (window.requestAnimationFrame||(f=>setTimeout(f,33)))(go)};go()}
 
 /* ---------- 1. SIMULADOR ---------- */
-const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
+const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",resumen:["Dosis corregida=Dosis","Fracción de filtración=FF","Ca iónico POSTFILTRO=iCa post","Balance horario=Balance"],
  intro:'Programa la máquina como en tu hoja y mírala en vivo. Elige filtro y bolsas por nombre: precargan sus datos y los puedes editar. <b>Pantalla estilo monitor, sin marcas.</b> Verifica contra el equipo real y el inserto local.',
  campos:[
   {k:"anti",lab:"① ANTICOAGULACIÓN (elige primero)",v:"citrato",opts:TRRC_ANTI},
@@ -6489,7 +6489,7 @@ const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
  ref:"KDIGO LRA 2012 §5.3 y §5.8.4 · Neyra & Tolwani, Semin Dial 2021 · Juncos, Semin Dial 2021 · SOHO 3.0 (2019) · RICH, JAMA 2020 · Delphi citrato, Crit Care 2026 · Hoja de indicaciones de TRRC de tu hospital"};
 
 /* ---------- 2. CALCULADORAS ---------- */
-const TRRC_DOSIS={id:"trrc_dosis",titulo:"Dosis y fracción de filtración",
+const TRRC_DOSIS={id:"trrc_dosis",titulo:"Dosis y fracción de filtración",resumen:["Dosis prescrita=Dosis","Fracción de filtración=FF","Relación Qeff=Qeff/Qb"],
  intro:'Dosis del efluente por modalidad y riesgo de hemoconcentración. Meta <b>entregada 20–25 mL/kg/h</b>; prescribe 25–30 por el tiempo perdido.',
  campos:[{k:"mod",lab:"Modalidad",v:"cvvhdf",opts:TRRC_MOD},{k:"peso",lab:"Peso actual",u:"kg",v:70,step:1},
   {k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},{k:"qb",lab:"Qb sangre",u:"mL/min",v:150,step:10},
