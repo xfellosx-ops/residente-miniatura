@@ -3,14 +3,14 @@
 Objetivo: que cada caso se lea como una pregunta de certificación internacional en nefrología. La dificultad debe venir de **integrar mucha información**, no de trucos de redacción. El examen del Consejo usa casos seriados; los boards usan viñetas largas con tabla de laboratorio. Aquí se combinan las dos cosas.
 
 ## Qué cambia en cada pregunta
-1. **Viñeta inicial** (`orden` 1 o pregunta suelta): de **120 a 220 palabras** (el verificador acepta de 100 a 260), en este orden:
+1. **Viñeta inicial** (`orden` 1 o pregunta suelta): de **140 a 220 palabras** (el verificador acepta de 100 a 260), en este orden:
    - edad, sexo y contexto (lugar de atención);
    - motivo de consulta con su cronología;
    - antecedentes y **fármacos con dosis**;
    - exploración física con signos vitales completos (TA, FC, FR, temperatura, SpO₂, peso o IMC) y los hallazgos pertinentes;
    - **datos de distracción realistas**: uno o dos hallazgos que no cambian la respuesta pero tientan hacia un distractor, como en los boards;
    - estudios de imagen, biopsia o sedimento descritos con palabras, si aplica.
-2. **Tabla de laboratorio** en el campo nuevo `labs`: lista de filas `["Estudio", "valor con unidades", "referencia opcional"]`, de 6 a 14 filas. Pon referencia solo en los estudios poco comunes (por ejemplo, complemento, cadenas ligeras o copeptina), como hacen los boards. No repitas en el texto los valores que ya van en la tabla.
+2. **Tabla de laboratorio** en el campo nuevo `labs`: lista de filas `["Estudio", "valor con unidades", "referencia opcional"]`, de 6 a 14 filas. Pon referencia solo en los estudios poco comunes (por ejemplo, complemento, cadenas ligeras o copeptina), como hacen los boards. No repitas en el texto los valores que ya van en la tabla. **No pongas valores derivados que el examinando debe calcular**: anión gap, brecha osmolar, gradiente transtubular de potasio, FENa ni ΔAG/ΔHCO₃. Da los valores crudos para que los calcule, como en el board. La TFGe sí va, porque el laboratorio la reporta.
 3. **Continuaciones** de una serie (`orden` ≥2): `continuacion` de 30 a 90 palabras con la evolución (días o semanas después, qué se hizo, qué pasó) y, si hay datos nuevos, su propia `labs` corta (2 a 6 filas).
 4. **Enunciado**: una sola pregunta estándar de board, por ejemplo:
    - «¿Cuál es el siguiente paso más apropiado?»
