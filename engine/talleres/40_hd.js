@@ -252,11 +252,15 @@ function hdPred(v){
  const cron=v.cron||"cron",limNa=cron==="aguda"?12:cron==="cronb"?10:8;
  const ufr=uf*1000/th/peso;
  // Qb que deja la URR en la meta de la primera sesión (desequilibrio)
- const metaUrr=bun>100?(v.sesion==="1"?.4:v.sesion==="2"?.5:.6):.7;
- let qbSug=100;for(let q=100;q<=400;q+=25){const base=Object.assign({},v,{qb:q});if(hdPredUrr(base)<=metaUrr+.02)qbSug=q}
+ const ses=String(v.sesion||"cron");
+ const metaUrr=ses==="1"?(bun>100?.4:.5):ses==="2"?(bun>100?.5:.6):ses==="3"?(bun>100?.6:.65):.7;
+ const qbMax=ses==="1"?250:ses==="2"?300:ses==="3"?350:400;   // primeras sesiones: Qb bajo
+ let qbSug=150,qbCorto=true;
+ for(let q=150;q<=qbMax;q+=25){const u=hdPredUrr(Object.assign({},v,{qb:q})),kq=-Math.log(Math.max(.01,1-u)),
+  dq=Math.abs(naEq-nap)*(1-Math.exp(-kq));if(u<=metaUrr+.02&&dq<=limNa){qbSug=q;qbCorto=false}}
  const desq=bun>100&&urr>metaUrr+.05;
  return {peso,talla,edad,sexo,V,Vw,tmin,th,qb,qd,koa,koaIv,qbw,kd,uf,qufn,kt,kv,R,urr,spkv,ekv,cvc,bun,bunPost,urea,
-  nap,nad,naEq,donnan,fr,napost,dNa,kp,kdl,kpost,kreb,bp,bd,bpost,limNa,cron,ufr,metaUrr,qbSug,desq,dzn:dz[1]}}
+  nap,nad,naEq,donnan,fr,napost,dNa,kp,kdl,kpost,kreb,bp,bd,bpost,limNa,cron,ufr,metaUrr,qbSug,qbCorto,desq,dzn:dz[1]}}
 function hdPredUrr(v){try{const peso=Math.max(20,hdNum(v.peso,70)),talla=Math.max(100,hdNum(v.talla,168)),edad=Math.max(16,hdNum(v.edad,55));
  const V=Math.max(10,hdWatson(v.sexo||"m",edad,talla,peso)),tmin=Math.max(30,hdNum(v.tmin,150)),th=tmin/60;
  const dz=HD_DZ.find(d=>d[0]===v.dz)||HD_DZ[2],koa=dz[0]==="propio"?Math.max(100,hdNum(v.koa,1000)):dz[2];
@@ -303,8 +307,8 @@ const HD_PRED={id:"hd_pred",titulo:"Primera sesión / predictor",
    nota:"HCO₃ post ≈ HCO₃ baño + (pre − baño)·e^(−K·t/(1.7·V)). Con acidosis grave en la primera sesión, baño de 32 y no de 35: corregir de golpe da hipokalemia, hipocalcemia iónica y acidosis del líquido cefalorraquídeo."});
   o.push({lab:"Tasa de UF",val:P.ufr,u:"mL/kg/h",d:1,nivel:hdNivUfr(P.ufr),nota:"UF total / horas / peso. Ideal < 10 mL/kg/h; en la primera sesión, ≤ 2 L salvo edema pulmonar."});
   if(prim){
-   o.push({lab:"Sugerencia · tiempo y Qb",val:"2–2.5 h · Qb "+P.qbSug+" mL/min",nivel:P.desq?"warn":"ok",
-    nota:"Primera sesión corta (120–150 min) y Qb bajo (200–250). Con este dializador, "+P.qbSug+" mL/min deja la URR en ≈ "+tN(P.metaUrr*100,0)+" %. Sube 30–60 min y 25–50 mL/min por sesión."});
+   o.push({lab:"Sugerencia · tiempo y Qb",val:(P.qbCorto?"acortar · ":"")+"Qb "+P.qbSug+" mL/min",nivel:P.desq||P.qbCorto?"warn":"ok",
+    nota:(P.qbCorto?"Ni con Qb 150 se respetan la meta de URR (≤ "+tN(P.metaUrr*100,0)+" %) y el límite de Na (≤ "+P.limNa+" mEq/L) en "+P.tmin+" min: acorta la sesión o usa un dializador más pequeño. ":"Con "+P.tmin+" min y este dializador, Qb "+P.qbSug+" mL/min respeta URR ≤ "+tN(P.metaUrr*100,0)+" % y ΔNa ≤ "+P.limNa+" mEq/L. ")+"Primeras sesiones: 120–150 min y Qb 150–250; sube 30–60 min y 25–50 mL/min por sesión."});
    o.push({lab:"Sugerencia · desequilibrio",val:P.bun>100?"BUN "+tN(P.bun,0)+": URR ≤ "+tN(P.metaUrr*100,0)+" %":"riesgo bajo",nivel:P.desq?"bad":"ok",
     nota:"Con BUN > 100 mg/dL (o Na bajo, edad extrema, hepatopatía): sesiones cortas y diarias, dializador pequeño, Qb bajo, Na del baño ≥ el sérico. Vigila cefalea, náusea y desorientación."});
    o.push({lab:"Sugerencia · baño",val:"Na "+(Math.abs(P.nap-P.nad)>4&&(P.nap<135||P.nap>145)?tN(Math.round(P.nap),0)+"–"+tN(Math.round(P.nap)+2,0):tN(P.nad,0))+" · K "+hdK(P.kdl)+" · HCO₃ "+tN(P.bd,0),nivel:"ok",
@@ -320,7 +324,7 @@ const HD_PRED={id:"hd_pred",titulo:"Primera sesión / predictor",
   '<b>K post</b> ≈ K baño + (K pre − K baño)·e<sup>−K·t/(1.4·V)</sup>; rebote ≈ 30 % a las 1–2 h y meseta a las 4–6 h.<br>'+
   '<b>HCO₃ post</b> ≈ HCO₃ baño + (pre − baño)·e<sup>−K·t/(1.7·V)</sup>.<br>'+
   '<b>Tasa de UF</b> = UF (mL) / horas / peso (mL/kg/h).<br>'+
-  '<small>Ejemplo: 70 kg, 168 cm, hombre de 55 años → V = 36.7 L; KoA 1050, Qb 200, Qd 500 → K ≈ 160 mL/min; 120 min → Kt/V ≈ 0.52 y URR ≈ 39 %. '+
+  '<small>Ejemplo: 70 kg, 168 cm, hombre de 55 años → V = 38.8 L; KoA 1050, Qb 200, Qd 500 → K ≈ 160 mL/min; 120 min → Kt/V ≈ 0.52 y URR ≈ 39 %. '+
   'Modelo de un solo compartimento: no incluye rebote de urea ni ingesta; sirve para elegir la intensidad, no para sustituir la medición.</small>',
  ref:"Michaels, Trans Am Soc Artif Intern Organs 1966 · Watson, Am J Clin Nutr 1980;33:27 · Daugirdas, JASN 1993;4:1205 (Daugirdas II) · CCN 7.ª ed. cap. 99 · KDOQI HD adequacy 2015 · Verbalis, Am J Med 2013 (límites de corrección del sodio) · Dilaver & Ikizler, CKJ 2024 (baño)"};
 // Traduce el predictor a los campos del simulador de máquina

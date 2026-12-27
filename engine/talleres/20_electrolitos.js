@@ -62,7 +62,9 @@ const ECALC_ACT={id:"act",titulo:"Agua corporal y déficit",
  calc:v=>{const act=EACT(v.peso,v.f),def=act*((v.na/(v.meta||140))-1);const dia=def*1000/24;
   return[{lab:"Agua corporal total",val:act,u:"L",d:1,nivel:"ok"},
    {lab:"Déficit de agua libre",val:def,u:"L",d:2,nivel:def>0?"warn":"",nota:def>0?"Más las pérdidas insensibles (~800–1000 mL/d) y las que siga teniendo":"No hay déficit: revisa el diagnóstico"},
-   {lab:"Reposición en 24 h",val:dia,u:"mL/h",d:0,nota:"El déficit se repone en 24–48 h; en hipernatremia crónica baja el Na ≤10–12 mEq/L al día"},
+   ...(()=>{const caida=(+v.na||0)-(+v.meta||140),h=Math.max(24,Math.ceil(caida/10)*24);
+     return[{lab:"Ritmo seguro (≤ 10 mEq/L al día)",val:def>0?def*1000/h:0,u:"mL/h",d:0,nivel:"ok",nota:"Bajar "+tN(caida,0)+" mEq/L toma ≥ "+h+" h en hipernatremia crónica (≤ 10–12 al día). Más pérdidas insensibles y las que continúen. Mide Na cada 4–6 h."},
+      {lab:"Todo en 24 h",val:dia,u:"mL/h",d:0,nivel:caida>12?"bad":"ok",nota:caida>12?"Bajaría "+tN(caida,0)+" mEq/L en un día: riesgo de edema cerebral. Solo en hipernatremia aguda (< 48 h) documentada.":"La caída cabe en un día."}]})(),
    {lab:"Si corrigieras en 48 h",val:def*1000/48,u:"mL/h",d:0},
    {lab:"Aguda (<48 h) o posquirúrgica",val:"puedes bajar 1–2 mEq/L/h",nota:"Sin tiempo para osmoles idiogénicos el cerebro tolera la bajada rápida; aquí el riesgo es dejarla sin corregir"}]},
  formula:"ACT = peso × factor<br>Déficit de agua = ACT × (Na actual / Na deseado − 1)<br>Suma pérdidas insensibles y urinarias concurrentes; vuelve a medir el Na cada 4–6 h.<br>"+
@@ -260,8 +262,9 @@ const ECALC_K={id:"kdx",titulo:"TTKG, K/Cr y déficit",
   const kcrM=(+v.uk||0)/((+v.ucr||1)*88.4/1000);// mEq/mmol (mg/dL × 88.4 / 1000 = mmol/L)
   const hipo=(+v.pk||0)<3.5;const defi=hipo?((4-(+v.pk||0))*(+v.peso||70)*4.5):0;
   const clas=hipo?((3.5-(+v.pk||0))/0.3)*100:0;
-  return[{lab:"TTKG",val:ttkg,d:1,nivel:hipo?(ttkg>3?"bad":"ok"):(ttkg<7?"bad":"ok"),
-    nota:hipo?(ttkg>3?"Pérdida renal de K (>3 con hipopotasemia)":"Respuesta renal adecuada: pérdida extrarrenal"):
+  const valido=(+v.uosm>+v.posm)&&(+v.uk>0);
+  return[{lab:"TTKG",val:ttkg,d:1,nivel:!valido?"":hipo?(ttkg>3?"bad":"ok"):(ttkg<7?"bad":"ok"),
+    nota:!valido?"No interpretable: la orina no está concentrada (Osm orina ≤ plasma). Usa el cociente K/Cr.":hipo?(ttkg>3?"Pérdida renal de K (>3 con hipopotasemia)":"Respuesta renal adecuada: pérdida extrarrenal"):
       (ttkg<7?"Respuesta aldosterónica insuficiente (hipoaldosteronismo, fármacos)":"Respuesta renal conservada")},
    {lab:"Válido solo si",val:((+v.uosm>+v.posm)&&(+v.uk>0))?"Osm orina > plasma ✔":"Osm orina ≤ plasma ✘",
     nivel:(+v.uosm>+v.posm)?"ok":"warn",nota:"Limitación: supone que no se reabsorben osmoles (urea) en el colector medular; Kamel y Halperin lo retiraron de su propia enseñanza"},

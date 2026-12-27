@@ -111,11 +111,13 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();tallSet("caso");KEY
   const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st,Date.now())}catch(e){}}};dc();
   if(cv&&(n.anima||caso.anima)){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dc()},120);T.iv.add(iv)}
   $("#tcb").onclick=back;KEYA=back;
+  /* en teléfono, a partir del 2.º paso la pregunta y sus opciones quedan a la vista (el monitor queda arriba) */
+  if(paso>1&&innerWidth<700){const qe=pn.querySelector(".q");if(qe)setTimeout(()=>{try{qe.scrollIntoView({block:"start"})}catch(e){}},40)}
   /* con VOZ activa se lee la pregunta del paso (y las opciones si PARTIDA lo pide) */
   if(S.voice){const qe=pn.querySelector(".q");if(qe)say(qe.innerText+(vozCfg().o?". "+ord.map((i,k)=>"Opción "+"ABCDEF"[k]+": "+ops[i].t).join(". "):""))}
   pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg0=o.sig!==undefined?o.sig:n.sig,sg=typeof sg0==="function"?sg0(st):sg0;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
-   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
+   pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad");else if(op<mp&&P(ops[j])>=mp)x.classList.add("ok")});
    pn.insertAdjacentHTML("beforeend",vis(m).replace('class="tmon"','class="tmon tdes"')+'<div class="box small">'+fb+'</div><div class="row"><button class="btn" id="tcn">A · SIGUIENTE ▶</button></div>');
    const go=()=>show(sg||"fin");$("#tcn").onclick=go;KEYA=go;setTimeout(()=>{const b=$("#tcn");if(b)b.scrollIntoView({block:"end"})},60)})};
  show(caso.inicio||Object.keys(caso.nodos)[0])}
