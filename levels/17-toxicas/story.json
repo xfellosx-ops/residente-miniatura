@@ -257,23 +257,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "NTJ-2",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Sara Esquistocito",
        "Mi caso: Anfotericina B"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -342,43 +342,51 @@
      ]
     },
     {
-     "type": "clasif",
-     "title": "Nefrotóxico: mecanismo principal",
-     "bins": [
-      "Tubular directo",
-      "Cristales intratubulares"
-     ],
-     "items": [
+     "type": "memorama",
+     "title": "Memorama del tema",
+     "items": [],
+     "pairs": [
       [
-       "Aminoglucósidos",
-       "Tubular directo"
+       "Cisplatino",
+       "Hipomagnesemia, NTA"
       ],
       [
-       "Tenofovir disoproxil",
-       "Tubular directo"
+       "Aminoglucósido",
+       "NTA no oligúrica tardía"
+      ],
+      [
+       "Vancomicina + piperacilina",
+       "Mayor riesgo de LRA"
       ],
       [
        "Anfotericina B",
-       "Tubular directo"
+       "ATR distal, hipoK"
       ],
       [
-       "Aciclovir IV",
-       "Cristales intratubulares"
+       "Tenofovir (TDF)",
+       "Síndrome de Fanconi"
       ],
       [
-       "Metotrexato",
-       "Cristales intratubulares"
+       "Contraste yodado",
+       "Hidratación isotónica"
       ],
       [
-       "Indinavir",
-       "Cristales intratubulares"
+       "Etilenglicol",
+       "Fomepizol; oxalato"
       ],
       [
-       "Sulfadiazina",
-       "Cristales intratubulares"
+       "Metanol",
+       "Fomepizol; ceguera"
+      ],
+      [
+       "Litio grave",
+       "Hemodiálisis"
+      ],
+      [
+       "Inhibidor de checkpoint",
+       "NTI → esteroide"
       ]
-     ],
-     "pairs": []
+     ]
     }
    ],
    "cutscenes": [
@@ -484,33 +492,9 @@
     },
     {
      "id": "t1_1",
-     "cast": "hema",
-     "specialty": "Hematología",
-     "serie": "NTJ-3",
-     "intro": [
-      [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
-      ],
-      [
-       "Dra. Sara Esquistocito",
-       "Mi caso: Aciclovir intravenoso"
-      ]
-     ],
-     "defeat": [
-      [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
-      ]
-     ],
-     "questionTopics": [],
-     "n": 1
-    },
-    {
-     "id": "t1_2",
      "cast": "pato",
      "specialty": "Patología",
-     "serie": "NTJ-6",
+     "serie": "NTJ-3",
      "intro": [
       [
        "Dra. Iris Hematoxilina",
@@ -518,13 +502,37 @@
       ],
       [
        "Dra. Iris Hematoxilina",
-       "Mi caso: Fisiopatología de la nefropatía por contraste"
+       "Mi caso: Aciclovir intravenoso"
       ]
      ],
      "defeat": [
       [
        "Dra. Iris Hematoxilina",
        "La clínica también diagnostica. Sigue."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t1_2",
+     "cast": "onco",
+     "specialty": "Oncología",
+     "serie": "NTJ-7",
+     "intro": [
+      [
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
+      ],
+      [
+       "Dra. Mitosis Lara",
+       "Mi caso: Metotrexato a dosis altas"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -578,53 +586,230 @@
       "Valorar reintroducción tras la recuperación"
      ],
      "pairs": []
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Sabio Brenn",
+       "Falta el más temido. Y el más sobreestimado: el contraste."
+      ]
+     ]
+    }
+   ],
+   "card": "ICI → NTI (semanas–meses); IBP y AINE como cofactores; esteroides. Calcineurínicos: vasoconstricción aguda y fibrosis crónica. Cisplatino: pierde magnesio."
+  },
+  {
+   "id": "z3",
+   "name": "Sala de Tomografía",
+   "palette": [
+    "#E0F8F0",
+    "#88C8B0",
+    "#3A7868",
+    "#102820"
+   ],
+   "tiles": "hospital",
+   "vignette": "proximal_farmaco",
+   "join": [],
+   "nurse": false,
+   "intro": [
+    [
+     "Doña Irma",
+     "Con la prednisona bajé a 1.6. Oncología quiere TC con contraste del melanoma."
+    ],
+    [
+     "Dr. J.",
+     "TFGe de 32 y una LRA que apenas se recupera. El Contraste te espera en la puerta."
+    ],
+    [
+     "Contraste",
+     "¡Creatinina de 1.6! Para mí eso es una invitación."
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Salina Isotónica",
+     "lines": [
+      [
+       "Salina Isotónica",
+       "Antes y después del contraste si la TFGe es <30 o hay LRA."
+      ],
+      [
+       "Salina Isotónica",
+       "El bicarbonato no me gana y la N-acetilcisteína no sirve: PRESERVE."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "N-acetilcisteína"
     },
     {
-     "type": "memorama",
-     "title": "Memorama del tema",
-     "items": [],
-     "pairs": [
+     "id": "npc2",
+     "name": "Contraste Isoosmolar",
+     "lines": [
       [
-       "Cisplatino",
-       "Hipomagnesemia, NTA"
+       "Contraste Isoosmolar",
+       "Con TFGe ≥45, mi riesgo es casi nulo. Entre 30 y 44, se individualiza."
       ],
       [
-       "Aminoglucósido",
-       "NTA no oligúrica tardía"
+       "Contraste Isoosmolar",
+       "Usa la menor dosis útil y no repitas estudios en 48–72 horas."
+      ]
+     ],
+     "gift": "xp",
+     "recall": "contraste"
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · Riesgo real",
+     "TFGe <30 o LRA: salina IV antes y después. No negar un estudio necesario."
+    ],
+    [
+     "Letrero · Metformina",
+     "Se suspende si la TFGe es <30 o hay LRA; con TFGe ≥30 puede seguir."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t2_0",
+     "cast": "radio",
+     "specialty": "Radiología",
+     "serie": "CNT",
+     "intro": [
+      [
+       "Dr. Hugo Contraste",
+       "Creatinina de 1.6: yo no inyecto. Que se espere el melanoma."
+      ]
+     ],
+     "defeat": [
+      [
+       "Dr. Hugo Contraste",
+       "Profilaxis y dosis mínima: el estudio se hace. Lo programo."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    },
+    {
+     "id": "t2_1",
+     "cast": "radio",
+     "specialty": "Radiología",
+     "serie": "NTJ-6",
+     "intro": [
+      [
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Vancomicina + piperacilina",
-       "Mayor riesgo de LRA"
+       "Dr. Hugo Contraste",
+       "Mi caso: Fisiopatología de la nefropatía por contraste"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t2_2",
+     "cast": "gine",
+     "specialty": "Ginecología",
+     "serie": "ICN",
+     "intro": [
+      [
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
+      ],
+      [
+       "Dra. Lucía Bravo",
+       "Mi caso: Ciclosporina: nefrotoxicidad aguda hemodinámica"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    }
+   ],
+   "wild": [
+    {
+     "name": "Yodo Hiperosmolar",
+     "type": "Molecular",
+     "topic": "Yodo Hiperosmolar"
+    },
+    {
+     "name": "Miedo al Contraste",
+     "type": "Molecular",
+     "topic": "Miedo al Contraste"
+    },
+    {
+     "name": "Metástasis Oculta",
+     "type": "Celular",
+     "topic": "Metástasis Oculta"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t2_0",
+     "topic": "LRA asociada a contraste: riesgo real y profilaxis",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Riesgo alto: TFGe <30 o LRA. Ahí, salina isotónica. Y el estudio se hace."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "clasif",
+     "title": "Nefrotóxico: mecanismo principal",
+     "bins": [
+      "Tubular directo",
+      "Cristales intratubulares"
+     ],
+     "items": [
+      [
+       "Aminoglucósidos",
+       "Tubular directo"
+      ],
+      [
+       "Tenofovir disoproxil",
+       "Tubular directo"
       ],
       [
        "Anfotericina B",
-       "ATR distal, hipoK"
+       "Tubular directo"
       ],
       [
-       "Tenofovir (TDF)",
-       "Síndrome de Fanconi"
+       "Aciclovir IV",
+       "Cristales intratubulares"
       ],
       [
-       "Contraste yodado",
-       "Hidratación isotónica"
+       "Metotrexato",
+       "Cristales intratubulares"
       ],
       [
-       "Etilenglicol",
-       "Fomepizol; oxalato"
+       "Indinavir",
+       "Cristales intratubulares"
       ],
       [
-       "Metanol",
-       "Fomepizol; ceguera"
-      ],
-      [
-       "Litio grave",
-       "Hemodiálisis"
-      ],
-      [
-       "Inhibidor de checkpoint",
-       "NTI → esteroide"
+       "Sulfadiazina",
+       "Cristales intratubulares"
       ]
-     ]
+     ],
+     "pairs": []
     }
    ],
    "cutscenes": [
@@ -638,7 +823,47 @@
      ]
     }
    ],
-   "card": "ICI → NTI (semanas–meses); IBP y AINE como cofactores; esteroides. Calcineurínicos: vasoconstricción aguda y fibrosis crónica. Cisplatino: pierde magnesio."
+   "card": "Contraste IV: riesgo real con TFGe <30 o LRA → salina isotónica y dosis mínima. NAC sin beneficio (PRESERVE). No negar un estudio indicado.",
+   "decision": {
+    "id": "17-contraste",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Sin la TC, Oncología no sabe si reanudar la inmunoterapia. ¿Qué haces?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "TC con contraste, salina isotónica y dosis mínima.",
+      "lines": [
+       [
+        "Narrador",
+        "La TC sale a tiempo: el melanoma se encoge. Creatinina de 1.5 a las 72 horas."
+       ],
+       [
+        "Sabio Brenn",
+        "Con LRA, salina isotónica. Pero un estudio necesario no se niega."
+       ]
+      ],
+      "tag": "bien"
+     },
+     {
+      "label": "Cancelarla hasta que la creatinina se normalice.",
+      "lines": [
+       [
+        "Narrador",
+        "Dos meses sin TC ni inmunoterapia. Aparece una metástasis en el hígado."
+       ],
+       [
+        "Sabio Brenn",
+        "El miedo al contraste también daña. Hidratar y hacer el estudio."
+       ]
+      ],
+      "tag": "mal"
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -670,15 +895,17 @@
    ],
    [
     "Dr. J.",
-    "Hemo-Eterna. Diez años detrás de ellos. Esta vez no se me escapan."
+    "Hemo-Eterna. Diez años detrás de ellos. …Termina con Doña Irma, residente."
    ],
    [
-    "Tú",
-    "¿Diez años? ¿Qué le hicieron, doctor?"
+    "Doña Irma",
+    "El melanoma se encoge y mi riñón aguantó la tomografía. Gracias.",
+    "17-contraste=0"
    ],
    [
-    "Dr. J.",
-    "…Doña Irma, residente. Termina con Doña Irma."
+    "Doña Irma",
+    "Me encontraron otra mancha en el hígado. Por esperar, ¿verdad?",
+    "17-contraste=1"
    ]
   ],
   "phases": [
@@ -763,6 +990,10 @@
   {
    "title": "Intersticio Infiltrado",
    "text": "ICI → NTI (semanas–meses); IBP y AINE como cofactores; esteroides. Calcineurínicos: vasoconstricción aguda y fibrosis crónica. Cisplatino: pierde magnesio."
+  },
+  {
+   "title": "Sala de Tomografía",
+   "text": "Contraste IV: riesgo real con TFGe <30 o LRA → salina isotónica y dosis mínima. NAC sin beneficio (PRESERVE). No negar un estudio indicado."
   },
   {
    "title": "💎 Vancomicina en hemodiálisis: dosis y niv",

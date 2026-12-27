@@ -237,23 +237,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "geria",
+     "specialty": "Geriatría",
      "serie": "IVJ-5",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Anselmo Frágil",
+       "A esta edad la creatinina miente. Mejor no medir."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Anselmo Frágil",
        "Mi caso: IVU en el hombre"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Anselmo Frágil",
+       "Cistatina C… debí pedirla."
       ]
      ],
      "questionTopics": [],
@@ -261,23 +261,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "hema",
-     "specialty": "Hematología",
-     "serie": "IVJ-7",
+     "cast": "radio",
+     "specialty": "Radiología",
+     "serie": "IVJ-9",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dra. Sara Esquistocito",
-       "Mi caso: Bacteriuria asociada a sonda"
+       "Dr. Hugo Contraste",
+       "Mi caso: Candiduria: colonización o infección"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -385,16 +385,43 @@
      "pairs": []
     },
     {
-     "type": "algoritmo",
-     "title": "Candiduria con sonda: secuencia",
-     "items": [
-      "Confirmar con cultivo repetido",
-      "Retirar o cambiar la sonda",
-      "Evaluar síntomas y riesgo",
-      "Tratar solo si indicado: fluconazol 14 d",
-      "Si C. glabrata/krusei: anfotericina desoxicolato ± flucitosina"
-     ],
-     "pairs": []
+     "type": "memorama",
+     "title": "Memorama del tema",
+     "items": [],
+     "pairs": [
+      [
+       "Bacteriuria asintomática",
+       "Tratar solo en embarazo / cirugía urológica"
+      ],
+      [
+       "Pielonefritis enfisematosa",
+       "DM; gas en parénquima"
+      ],
+      [
+       "E. coli",
+       "Principal uropatógeno"
+      ],
+      [
+       "Cistitis no complicada",
+       "Nitrofurantoína 5 d o fosfomicina"
+      ],
+      [
+       "IVU en trasplante",
+       "Profilaxis TMP-SMX primeros meses"
+      ],
+      [
+       "Malacoplaquia",
+       "Cuerpos de Michaelis-Gutmann"
+      ],
+      [
+       "Xantogranulomatosa",
+       "Coraliforme + Proteus → nefrectomía"
+      ],
+      [
+       "Tuberculosis renal",
+       "Piuria estéril"
+      ]
+     ]
     }
    ],
    "cutscenes": [
@@ -434,7 +461,7 @@
     ],
     [
      "Enfermera Lupita",
-     "La TC trae gas en el riñón. Radiología ofrece drenaje percutáneo antes que nefrectomía."
+     "Le pidieron tomografía. Si trae gas, Cirugía ya quiere quirófano."
     ]
    ],
    "npcs": [
@@ -504,23 +531,23 @@
     },
     {
      "id": "t1_1",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "IVJ-6",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Sara Esquistocito",
        "Mi caso: IVU en ERC avanzada"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -528,23 +555,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "pato",
-     "specialty": "Patología",
-     "serie": "IVJ-9",
+     "cast": "onco",
+     "specialty": "Oncología",
+     "serie": "IVJ-10",
      "intro": [
       [
-       "Dra. Iris Hematoxilina",
-       "Sin biopsia no hablo. Y casi nunca hablo."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dra. Iris Hematoxilina",
-       "Mi caso: Candiduria: colonización o infección"
+       "Dra. Mitosis Lara",
+       "Mi caso: Tratamiento de la IVU por Candida"
       ]
      ],
      "defeat": [
       [
-       "Dra. Iris Hematoxilina",
-       "La clínica también diagnostica. Sigue."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -605,45 +632,6 @@
       "Ajustar y completar el esquema"
      ],
      "pairs": []
-    },
-    {
-     "type": "memorama",
-     "title": "Memorama del tema",
-     "items": [],
-     "pairs": [
-      [
-       "Bacteriuria asintomática",
-       "Tratar solo en embarazo / cirugía urológica"
-      ],
-      [
-       "Pielonefritis enfisematosa",
-       "DM; gas en parénquima"
-      ],
-      [
-       "E. coli",
-       "Principal uropatógeno"
-      ],
-      [
-       "Cistitis no complicada",
-       "Nitrofurantoína 5 d o fosfomicina"
-      ],
-      [
-       "IVU en trasplante",
-       "Profilaxis TMP-SMX primeros meses"
-      ],
-      [
-       "Malacoplaquia",
-       "Cuerpos de Michaelis-Gutmann"
-      ],
-      [
-       "Xantogranulomatosa",
-       "Coraliforme + Proteus → nefrectomía"
-      ],
-      [
-       "Tuberculosis renal",
-       "Piuria estéril"
-      ]
-     ]
     }
    ],
    "cutscenes": [
@@ -652,12 +640,261 @@
      "lines": [
       [
        "Dr. J.",
-       "Tomografía: absceso de 4 cm. El Ascendente está ahí."
+       "La TC de la cama 6 trae gas dentro del riñón. Ve con ella."
       ]
      ]
     }
    ],
    "card": "Sin mejoría en 72 h: TC. Enfisematosa (diabetes): drenaje. Xantogranulomatosa: coraliforme + riñón excluido. TB: piuria estéril."
+  },
+  {
+   "id": "z3",
+   "name": "Riñón con Gas",
+   "palette": [
+    "#E8D8F0",
+    "#A080C0",
+    "#583878",
+    "#201030"
+   ],
+   "tiles": "pantano",
+   "vignette": "pielonefritis",
+   "join": [],
+   "nurse": false,
+   "intro": [
+    [
+     "Enfermera Lupita",
+     "Cama 6: glucosa de 480, plaquetas de 90 mil. Gas en el riñón, sin pasar la fascia."
+    ],
+    [
+     "Dr. J.",
+     "Doña Toña, 62. Pielonefritis enfisematosa. Con volumen, la presión ya respondió."
+    ],
+    [
+     "Dr. Rocco Filo",
+     "Quirófano listo. Ese riñón se saca hoy."
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Clasificación de Huang",
+     "lines": [
+      [
+       "Clasificación de Huang",
+       "1: gas en el sistema colector. 2: gas en el parénquima."
+      ],
+      [
+       "Clasificación de Huang",
+       "3: pasa a perirrenal o pararrenal. 4: bilateral o en riñón único."
+      ]
+     ],
+     "gift": "xp",
+     "recall": "enfisematosa"
+    },
+    {
+     "id": "npc2",
+     "name": "Klebsiella",
+     "lines": [
+      [
+       "Klebsiella",
+       "Con E. coli, fermento la glucosa y hago gas en el tejido."
+      ],
+      [
+       "Klebsiella",
+       "Controla la glucosa o seguiré inflando."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "diabéticos"
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · Mal pronóstico",
+     "Trombocitopenia, LRA, alteración del estado de alerta y choque."
+    ],
+    [
+     "Letrero · Imagen",
+     "TC: estudio de elección. El ultrasonido puede subestimar el gas."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t2_0",
+     "cast": "uro",
+     "specialty": "Urología",
+     "serie": "EMF",
+     "intro": [
+      [
+       "Dr. Bruno Salas",
+       "Gas en el riñón: nefrectomía. Siempre ha sido así."
+      ]
+     ],
+     "defeat": [
+      [
+       "Dr. Bruno Salas",
+       "Con drenaje y antibiótico mueren menos. Bajo el bisturí."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    },
+    {
+     "id": "t2_1",
+     "cast": "pato",
+     "specialty": "Patología",
+     "serie": "IVJ-7",
+     "intro": [
+      [
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
+      ],
+      [
+       "Dra. Iris Hematoxilina",
+       "Mi caso: Bacteriuria asociada a sonda"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t2_2",
+     "cast": "gine",
+     "specialty": "Ginecología",
+     "serie": "IVJ-12",
+     "intro": [
+      [
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
+      ],
+      [
+       "Dra. Lucía Bravo",
+       "Mi caso: Diagnóstico de TB urinaria"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    }
+   ],
+   "wild": [
+    {
+     "name": "Burbuja de Gas",
+     "type": "Molecular",
+     "topic": "Burbuja de Gas"
+    },
+    {
+     "name": "Glucosa Desbocada",
+     "type": "Molecular",
+     "topic": "Glucosa Desbocada"
+    },
+    {
+     "name": "Klebsiella Fermentadora",
+     "type": "Innato",
+     "topic": "Klebsiella Fermentadora"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t2_0",
+     "topic": "Pielonefritis enfisematosa: clasificación y manejo",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Drenaje y antibiótico primero; nefrectomía si falla o la extensión es grave."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "stones",
+     "title": "Pielonefritis enfisematosa",
+     "items": [
+      "Reanimar y controlar la glucosa",
+      "Hemocultivos y antibiótico de amplio espectro",
+      "TC para clasificar la extensión",
+      "Drenaje percutáneo (o doble J si obstruye)",
+      "Nefrectomía si el drenaje falla"
+     ],
+     "pairs": []
+    },
+    {
+     "type": "algoritmo",
+     "title": "Candiduria con sonda: secuencia",
+     "items": [
+      "Confirmar con cultivo repetido",
+      "Retirar o cambiar la sonda",
+      "Evaluar síntomas y riesgo",
+      "Tratar solo si indicado: fluconazol 14 d",
+      "Si C. glabrata/krusei: anfotericina desoxicolato ± flucitosina"
+     ],
+     "pairs": []
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Dr. J.",
+       "Y Paola: absceso de 4 cm en su TC. El Ascendente está ahí."
+      ]
+     ]
+    }
+   ],
+   "card": "Enfisematosa: diabetes; E. coli o Klebsiella. TC clasifica (Huang 1–4). Antibiótico + drenaje percutáneo; nefrectomía si falla o es extensa y grave.",
+   "decision": {
+    "id": "13-gas",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Gas confinado al riñón y ya estable. ¿Nefrectomía urgente o drenaje?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "Drenaje percutáneo, antibiótico y glucosa a meta.",
+      "lines": [
+       [
+        "Narrador",
+        "Sale gas y pus por el catéter. Al tercer día, Doña Toña pide su desayuno."
+       ],
+       [
+        "Sabio Brenn",
+        "Gas confinado y paciente estable: drenar. La cirugía, si eso falla."
+       ]
+      ],
+      "tag": "bien"
+     },
+     {
+      "label": "Nefrectomía urgente: quitar la fuente ya.",
+      "lines": [
+       [
+        "Narrador",
+        "Sangrado en quirófano, dos días de vasopresor y un solo riñón con TFG de 40."
+       ],
+       [
+        "Sabio Brenn",
+        "Estable y confinado: drenar primero salva más. Nefrectomía si falla."
+       ]
+      ],
+      "tag": "mal"
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -689,6 +926,16 @@
    [
     "Paola",
     "Me drenaron el absceso. La próxima vez, urocultivo antes de recetarme sola."
+   ],
+   [
+    "Enfermera Lupita",
+    "Doña Toña se fue a casa con sus dos riñones y su catéter.",
+    "13-gas=0"
+   ],
+   [
+    "Enfermera Lupita",
+    "Doña Toña salió con un solo riñón. Dice que la próxima vez pregunta.",
+    "13-gas=1"
    ]
   ],
   "phases": [
@@ -771,6 +1018,10 @@
   {
    "title": "Parénquima en Llamas",
    "text": "Sin mejoría en 72 h: TC. Enfisematosa (diabetes): drenaje. Xantogranulomatosa: coraliforme + riñón excluido. TB: piuria estéril."
+  },
+  {
+   "title": "Riñón con Gas",
+   "text": "Enfisematosa: diabetes; E. coli o Klebsiella. TC clasifica (Huang 1–4). Antibiótico + drenaje percutáneo; nefrectomía si falla o es extensa y grave."
   },
   {
    "title": "💎 Tratamiento de la litiasis coraliforme",

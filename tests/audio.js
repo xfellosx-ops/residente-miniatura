@@ -256,6 +256,11 @@ const path=require('path');const {chromium}=require('playwright');
    async function meas(T,fn){const o=new OfflineAudioContext(1,SR*T|0,SR);Object.defineProperty(o,'state',{get:()=>'running',configurable:true});audioGraph(o);fn(o);const d=(await o.startRendering()).getChannelData(0);return{st:st(d),hp:st(await hp(d))}}
    const o={mus:{},fx:{},al:{},maq:{}};
    for(const k of ['walk','walk5','map','torre','lab','puzzle','wild','boss','lose','victory']){MUS.key='';MUS.g=null;AUD.ahead=12;o.mus[k]=await meas(12,()=>{MG.gain.value=musLevel();music(k,{ns:1});MUS.tot=0;MUS.play=0;musTick()})}
+   /* tema propio de cada jefe (motivo + tono y redoble de la región): mismo nivel que el tema base */
+   for(const id of ['6','9-5','21','r4']){MUS.key='';MUS.g=null;AUD.ahead=12;o.mus['boss@'+id]=await meas(12,()=>{MG.gain.value=musLevel();bossMusic('boss',id,id[0]==='r'?(REGIONS.find(r=>'r'+r.id===id)||{}).musica||{}:undefined,{ns:1});MUS.tot=0;MUS.play=0;musTick()})}
+   {const ids=window.__G.LEVELS.map(l=>l.story.meta.id),bar=(t,b)=>JSON.stringify(Array.from({length:16},(_,i)=>t.ch[0].p.at[b+i]||0));o.motivos={};
+    for(const n of ['boss','boss2','boss3']){const u=new Set(ids.map(id=>bar(bossVar(n,id,{}),0)));o.motivos[n]={unicos:u.size,de:ids.length,base:u.has(bar(TR[n],0))}}
+    MUS.key='';bossMusic('boss','9-5');o.motivos.key=MUS.key;o.motivos.tr=MUS.tr!==TR.boss}
    AUD.ahead=keep.ah;MUS.tr=null;MUS.key='';
    for(const k of ['tick','ok','bad','small','lvlup','gAtk','gGolpe'])o.fx[k]=await meas(2,()=>sfx[k]());
    o.fx.okVoz=await meas(2,()=>{SAYING=1;FG.gain.value=fxLevel();sfx.ok()});SAYING=0;
@@ -271,6 +276,10 @@ const path=require('path');const {chromium}=require('playwright');
   const m=L.mus,f=L.fx,a=L.al;
   for(const k of ['walk','walk5','map','torre','lab','puzzle'])T(m[k].st>=-22&&m[k].st<=-15,'pista fuera de −22…−15 dB (RMS 400 ms): '+k+' '+m[k].st);
   for(const k of ['wild','boss'])T(m[k].st>=-22&&m[k].st<=-14,'combate fuera de −22…−14 dB: '+k+' '+m[k].st);
+  /* cada jefe con su motivo: casi todos distintos, ninguno igual al tema base y al mismo nivel (±1.5 dB) que el tema */
+  for(const k of Object.keys(m).filter(k=>/^boss@/.test(k)))T(m[k].st>=-22&&m[k].st<=-14&&Math.abs(m[k].st-m.boss.st)<=1.5&&Math.abs(m[k].hp-m.boss.hp)<=1.5,'tema de jefe fuera de nivel: '+k+' '+JSON.stringify(m[k])+' base '+JSON.stringify(m.boss));
+  for(const n of ['boss','boss2','boss3']){const x=L.motivos[n];T(x.unicos>=Math.ceil(.85*x.de)&&!x.base,'motivos de jefe poco variados en '+n+': '+JSON.stringify(x))}
+  T(/jefe:9-5/.test(L.motivos.key)&&L.motivos.tr,'bossMusic no aplica el motivo del jefe: '+L.motivos.key);
   T(m.lose.st<=-16&&m.victory.st<=-14,'fanfarrias de victoria/derrota demasiado fuertes: '+m.lose.st+' / '+m.victory.st);
   T(f.ok.st>=-25&&f.ok.st<=-19&&f.bad.st>=-23&&f.bad.st<=-16,'ok/bad fuera de rango: '+f.ok.st+' / '+f.bad.st);
   T(f.tick.st<f.ok.st-15,'tick no queda muy por debajo de ok: '+f.tick.st);T(f.small.st>f.ok.st&&f.lvlup.st>f.small.st,'escala de efectos ok < small < lvlup: '+[f.ok.st,f.small.st,f.lvlup.st]);

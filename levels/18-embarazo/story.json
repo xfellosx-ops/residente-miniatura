@@ -241,23 +241,23 @@
     },
     {
      "id": "t0_1",
-     "cast": "cx",
-     "specialty": "Cirugía",
+     "cast": "geria",
+     "specialty": "Geriatría",
      "serie": "AZ22-4",
      "intro": [
       [
-       "Dr. Rocco Filo",
-       "Si duele, se opera. Si no, también."
+       "Dr. Anselmo Frágil",
+       "A esta edad la creatinina miente. Mejor no medir."
       ],
       [
-       "Dr. Rocco Filo",
+       "Dr. Anselmo Frágil",
        "Mi caso: ERC y embarazo"
       ]
      ],
      "defeat": [
       [
-       "Dr. Rocco Filo",
-       "No todo se resuelve con bisturí. Pasa."
+       "Dr. Anselmo Frágil",
+       "Cistatina C… debí pedirla."
       ]
      ],
      "questionTopics": [],
@@ -265,23 +265,23 @@
     },
     {
      "id": "t0_2",
-     "cast": "hema",
-     "specialty": "Hematología",
-     "serie": "AZ22-7",
+     "cast": "radio",
+     "specialty": "Radiología",
+     "serie": "AZ22-8",
      "intro": [
       [
-       "Dra. Sara Esquistocito",
-       "Esquistocitos: ya sé, pura coagulopatía."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dra. Sara Esquistocito",
+       "Dr. Hugo Contraste",
        "Mi caso: ERC y embarazo"
       ]
      ],
      "defeat": [
       [
-       "Dra. Sara Esquistocito",
-       "MAT: el riñón sí importa. Pasa."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -350,49 +350,6 @@
       [
        "Labetalol, nifedipino, metildopa",
        "Seguros"
-      ]
-     ]
-    },
-    {
-     "type": "memorama",
-     "title": "Memorama del tema",
-     "items": [],
-     "pairs": [
-      [
-       "TFG en embarazo",
-       "↑ ~50%"
-      ],
-      [
-       "Preeclampsia",
-       "↑sFlt-1 / ↓PlGF"
-      ],
-      [
-       "HELLP",
-       "Hemólisis, enzimas ↑, plaquetas ↓"
-      ],
-      [
-       "IECA / ARA II",
-       "Contraindicados (fetotóxicos)"
-      ],
-      [
-       "Nefritis lúpica gestante",
-       "Hidroxicloroquina + azatioprina"
-      ],
-      [
-       "Embarazo en diálisis",
-       "Diálisis intensiva (>36 h/sem)"
-      ],
-      [
-       "Aspirina dosis baja",
-       "Prevención de preeclampsia"
-      ],
-      [
-       "Micofenolato",
-       "Suspender ≥6 sem antes de concebir"
-      ],
-      [
-       "Hígado graso agudo",
-       "Hipoglucemia + LRA, 3.er trimestre"
       ]
      ]
     }
@@ -500,23 +457,23 @@
     },
     {
      "id": "t1_1",
-     "cast": "geria",
-     "specialty": "Geriatría",
+     "cast": "hema",
+     "specialty": "Hematología",
      "serie": "AZ22-5",
      "intro": [
       [
-       "Dr. Anselmo Frágil",
-       "A esta edad la creatinina miente. Mejor no medir."
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
       ],
       [
-       "Dr. Anselmo Frágil",
+       "Dra. Sara Esquistocito",
        "Mi caso: ERC y embarazo"
       ]
      ],
      "defeat": [
       [
-       "Dr. Anselmo Frágil",
-       "Cistatina C… debí pedirla."
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -524,23 +481,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "pato",
-     "specialty": "Patología",
-     "serie": "AZ22-8",
+     "cast": "onco",
+     "specialty": "Oncología",
+     "serie": "AZ22-9",
      "intro": [
       [
-       "Dra. Iris Hematoxilina",
-       "Sin biopsia no hablo. Y casi nunca hablo."
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
       ],
       [
-       "Dra. Iris Hematoxilina",
+       "Dra. Mitosis Lara",
        "Mi caso: ERC y embarazo"
       ]
      ],
      "defeat": [
       [
-       "Dra. Iris Hematoxilina",
-       "La clínica también diagnostica. Sigue."
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
       ]
      ],
      "questionTopics": [],
@@ -609,6 +566,288 @@
    ],
    "card": "Preeclampsia: sFlt-1 ↑, PlGF ↓, endoteliosis. Diferencial con nefritis lúpica (C3/C4, sedimento) y SHUa. ERC: aspirina, PA <140/90.",
    "escena": "preeclampsia"
+  },
+  {
+   "id": "z3",
+   "name": "Sala de Labor",
+   "palette": [
+    "#E0F8F0",
+    "#88C8B0",
+    "#3A7868",
+    "#102820"
+   ],
+   "tiles": "hospital",
+   "vignette": "minerales",
+   "join": [],
+   "nurse": false,
+   "intro": [
+    [
+     "Enfermera Lupita",
+     "Daniela: 168/108, plaquetas de 92 mil y cefalea. Betametasona ya va."
+    ],
+    [
+     "Dr. J.",
+     "Preeclampsia con datos de gravedad, 30 semanas y TFG baja. Toca el magnesio."
+    ],
+    [
+     "Daniela",
+     "Dicen que el magnesio lo saca el riñón. ¿Y si el mío no puede?"
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Gluconato de Calcio",
+     "lines": [
+      [
+       "Gluconato de Calcio",
+       "Soy el antídoto si el magnesio sobra: reflejos abolidos o apnea."
+      ],
+      [
+       "Gluconato de Calcio",
+       "Tenme junto a la cama mientras corra la infusión."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "preeclampsia"
+    },
+    {
+     "id": "npc2",
+     "name": "Betametasona",
+     "lines": [
+      [
+       "Betametasona",
+       "Dos dosis antes de la semana 34 maduran el pulmón del bebé."
+      ],
+      [
+       "Betametasona",
+       "No retrasan el nacimiento si la madre se complica."
+      ]
+     ],
+     "gift": "xp",
+     "recall": null
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · Magnesio y riñón",
+     "Carga habitual. Con creatinina alta u oliguria: menos mantenimiento y niveles."
+    ],
+    [
+     "Letrero · Vigilancia",
+     "Reflejos presentes, respiraciones >12 por minuto y orina >100 mL en 4 h."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t2_0",
+     "cast": "hema",
+     "specialty": "Hematología",
+     "serie": "AEM",
+     "intro": [
+      [
+       "Dra. Sara Esquistocito",
+       "Plaquetas de 92 mil: es PTT. ¡Plasmaféresis ya!"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Sara Esquistocito",
+       "ADAMTS13 normal y preeclampsia de 30 semanas: no era PTT."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    },
+    {
+     "id": "t2_1",
+     "cast": "pato",
+     "specialty": "Patología",
+     "serie": "AZ22-7",
+     "intro": [
+      [
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
+      ],
+      [
+       "Dra. Iris Hematoxilina",
+       "Mi caso: ERC y embarazo"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t2_2",
+     "cast": "gine",
+     "specialty": "Ginecología",
+     "serie": "AZ22-10",
+     "intro": [
+      [
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
+      ],
+      [
+       "Dra. Lucía Bravo",
+       "Mi caso: ERC y embarazo"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    }
+   ],
+   "wild": [
+    {
+     "name": "Hipermagnesemia",
+     "type": "Molecular",
+     "topic": "Hipermagnesemia"
+    },
+    {
+     "name": "Eclampsia Acechante",
+     "type": "Molecular",
+     "topic": "Eclampsia Acechante"
+    },
+    {
+     "name": "Plaqueta Fugitiva",
+     "type": "Celular",
+     "topic": "Plaqueta Fugitiva"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t2_0",
+     "topic": "Preeclampsia grave: sulfato de magnesio y función renal",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Carga completa siempre. Con TFG baja, menos mantenimiento y más vigilancia."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "memorama",
+     "title": "Memorama del tema",
+     "items": [],
+     "pairs": [
+      [
+       "TFG en embarazo",
+       "↑ ~50%"
+      ],
+      [
+       "Preeclampsia",
+       "↑sFlt-1 / ↓PlGF"
+      ],
+      [
+       "HELLP",
+       "Hemólisis, enzimas ↑, plaquetas ↓"
+      ],
+      [
+       "IECA / ARA II",
+       "Contraindicados (fetotóxicos)"
+      ],
+      [
+       "Nefritis lúpica gestante",
+       "Hidroxicloroquina + azatioprina"
+      ],
+      [
+       "Embarazo en diálisis",
+       "Diálisis intensiva (>36 h/sem)"
+      ],
+      [
+       "Aspirina dosis baja",
+       "Prevención de preeclampsia"
+      ],
+      [
+       "Micofenolato",
+       "Suspender ≥6 sem antes de concebir"
+      ],
+      [
+       "Hígado graso agudo",
+       "Hipoglucemia + LRA, 3.er trimestre"
+      ]
+     ]
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Dr. J.",
+       "Estable por ahora. Cada semana dentro cuenta. La Placenta espera."
+      ]
+     ]
+    }
+   ],
+   "card": "Preeclampsia grave: sulfato de magnesio, carga 4–6 g; con TFG baja, mantenimiento reducido y vigilar reflejos, respiración y orina. Antídoto: gluconato de calcio.",
+   "decision": {
+    "id": "18-magnesio",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "¿Cómo indicas el sulfato de magnesio, residente?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "Carga completa; mantenimiento reducido y reflejos.",
+      "lines": [
+       [
+        "Narrador",
+        "Reflejos presentes, orina de 40 mL/h, magnesio en rango. Sin convulsión."
+       ],
+       [
+        "Sabio Brenn",
+        "La carga no cambia. Con TFG baja se reduce el mantenimiento y se vigila."
+       ]
+      ],
+      "tag": "bien"
+     },
+     {
+      "label": "Sin magnesio: su riñón no lo eliminaría.",
+      "lines": [
+       [
+        "Narrador",
+        "A las 3 horas, Daniela convulsiona. Magnesio de urgencia, por fin."
+       ],
+       [
+        "Sabio Brenn",
+        "La ERC obliga a vigilarlo, no a negarlo. La eclampsia era el riesgo mayor."
+       ]
+      ],
+      "tag": "mal"
+     },
+     {
+      "label": "Dosis plena sin ajustar: así dice el protocolo.",
+      "lines": [
+       [
+        "Narrador",
+        "Reflejos abolidos y respiración lenta. Gluconato de calcio, rápido."
+       ],
+       [
+        "Sabio Brenn",
+        "El magnesio sale por el riñón. Con TFG baja, menos mantenimiento."
+       ]
+      ],
+      "tag": "mal"
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -641,6 +880,21 @@
    [
     "Sabio Brenn",
     "Nació a las 32 semanas. La madre conservó su TFG. Dos pacientes, dos victorias."
+   ],
+   [
+    "Daniela",
+    "Sin convulsiones, con mi bebé en brazos y mi riñón igual que antes.",
+    "18-magnesio=0"
+   ],
+   [
+    "Daniela",
+    "No recuerdo la convulsión. Mi esposo sí. Dice que usted dudó.",
+    "18-magnesio=1"
+   ],
+   [
+    "Daniela",
+    "Dicen que casi dejo de respirar por el magnesio. Pero aquí estamos.",
+    "18-magnesio=2"
    ]
   ],
   "phases": [
@@ -724,6 +978,10 @@
   {
    "title": "Placenta Sombría",
    "text": "Preeclampsia: sFlt-1 ↑, PlGF ↓, endoteliosis. Diferencial con nefritis lúpica (C3/C4, sedimento) y SHUa. ERC: aspirina, PA <140/90."
+  },
+  {
+   "title": "Sala de Labor",
+   "text": "Preeclampsia grave: sulfato de magnesio, carga 4–6 g; con TFG baja, mantenimiento reducido y vigilar reflejos, respiración y orina. Antídoto: gluconato de calcio."
   },
   {
    "title": "💎 Preeclampsia: puerperio",

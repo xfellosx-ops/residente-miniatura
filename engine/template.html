@@ -726,6 +726,24 @@ function walkVar(p,m){const t=TR[p];m=m||{};if(!m.lead&&!m.bajo&&!m.ritmo&&!m.re
 /* la región también colorea los combates comunes (wild, trainer): mismo tono y mismo timbre/ritmo, tempo propio del combate */
 function regMus(){const r=(typeof regionOf==="function"&&regionOf(META.id))||{},m=r.musica||{},k=(+r.id||0)%10;return{m,tp:m.tp!=null?+m.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k]}}
 function combatMusic(name){const {m,tp}=regMus(),v=walkVar(name,m);music(name,{tp,tr:v||undefined,var:v?[m.lead,m.bajo,m.ritmo,m.redoble].join("/"):""})}
+/* tema de jefe con identidad: el compás 1 de cada A (y de su repetición) se vuelve un MOTIVO propio del jefe, sacado de su id
+   (ritmo de una lista; alturas tomadas de las notas de ese mismo compás, así no sale de la armonía ni del registro); la región pone
+   el tono y su redoble. Timbres, bajo, arpegio y batería son los del tema: el nivel medido en tests/audio.js no cambia. */
+const MOT_R=[[4,2,2,6,2],[2,2,4,4,4],[3,3,2,4,4],[2,2,2,2,8],[6,2,4,4],[4,4,2,2,4],[2,2,4,8],[3,1,4,2,2,4],[2,4,2,4,4],[4,2,4,2,4]];
+function hstr(x){let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function bossMotif(name,id){const t=TR[name],a=t&&t.ch[0].p.at,notes=[];if(!a)return null;for(let st=0;st<16;st++)(a[st]||[]).forEach(([n])=>notes.push(n));
+ const pool=[...new Set(notes)].sort((x,y)=>midi(x)-midi(y));if(pool.length<2)return null;let h=hstr(id+"|"+name);const R=MOT_R[h%MOT_R.length];h=hstr(h+"·");
+ let k=h%pool.length,st=0;const out=[];R.forEach((d,i)=>{if(i){const mv=((h>>>(2+i*3))%5)-2||1,M=pool.length-1;let j=k+mv;if(j>M)j=Math.max(0,2*M-j);if(j<0)j=Math.min(M,-j);if(j===k)j=k<M?k+1:k-1;k=j}/* paso o salto que rebota en los extremos: nunca repite nota */out.push([st,pool[k],d]);st+=d});
+ /* cierra en la nota de partida del compás original (la del acorde) para que el compás 2 entre igual que en el tema */
+ out[out.length-1][1]=notes[0];return out}
+function bossVar(name,id,m){const t=TR[name],mot=t&&bossMotif(name,id);if(!mot)return null;m=m||{};
+ const c=walkVar(name,{redoble:m.redoble})||Object.assign({},t,{ch:t.ch.map(x=>Object.assign({},x))});
+ c.ch=c.ch.map((x,i)=>{if(!(i===0||x.mel))return x;const at=Object.assign({},x.p.at),f0=(x.p.at[0]||[[mot[0][1]]])[0][0];
+  for(let b=0;b<x.p.len;b+=64){if(b===128||b===256||b===448)continue;/* B, B′ y B grave no llevan motivo */const ev=x.p.at[b];if(!ev)continue;const oc=midi(ev[0][0])-midi(f0);
+   for(let st=b;st<b+16;st++)delete at[st];mot.forEach(([o,n,d])=>{at[b+o]=[[oc?trN(n,oc):n,d]]})}
+  return Object.assign({},x,{p:{at,len:x.p.len}})});return c}
+function bossMusic(name,id,m,x){id=id||META.id;const r=m?{musica:m}:regionOf(id),mm=r.musica||{},k=(+r.id||0)%10,tp=mm.tp!=null?+mm.tp:[0,2,-3,3,-2,1,-1,2,-3,1][k],v=bossVar(name,id,mm);
+ music(name,Object.assign({tp,tr:v||undefined,var:v?"jefe:"+id:""},x||{}))}
 /* pista B por región: otra caminata (regiones.json "musica.pistaB" o, si no, la que está 4 lugares adelante) con el tono, timbre y ritmo de la región
    y un lead distinto; alterna con la A cada 2 vueltas (musRot) */
 const WALKS=["walk","walk2","walk3","walk4","walk5","walk6","walk7","walk8","walk9"];
@@ -3191,37 +3209,37 @@ const FLOWT={tubulo:["#e0b83a",.35],proximal:["#e0a820",.3],henle:["#7aa8d8",.3]
 /* eje de cámara: posición deseada p, largo del mapa L y de la vista V (px) → límite a [0, L−V]; mapa más chico que la vista → centrado */
 function camAx(p,L,V){return L<=V?(L-V)/2:Math.max(0,Math.min(L-V,p))}
 /* muro de la región fuera del mapa (solo cuando el mapa es más chico que la vista): sillares con junta, fijos al mundo */
-function muroFuera(th,cX,cY){const b=tint(th.w,-.18),j=tint(th.w,-.42),l=tint(th.w,-.05);cx.fillStyle=b;cx.fillRect(0,0,160,96);
- for(let y=-((cY%8)+8)%8;y<96;y+=8){const fila=Math.floor((y+cY)/8),off=(fila&1)*8;px(0,y+7,160,1,j);for(let x=-(((cX+off)%16)+16)%16;x<160;x+=16){px(x,y,1,7,j);px(x+1,y,14,1,l)}}}
+function muroFuera(th,cX,cY){const b=tint(th.w,-.18),j=tint(th.w,-.42),l=tint(th.w,-.05);cx.fillStyle=b;cx.fillRect(0,0,160,VH);
+ for(let y=-((cY%8)+8)%8;y<VH;y+=8){const fila=Math.floor((y+cY)/8),off=(fila&1)*8;px(0,y+7,160,1,j);for(let x=-(((cX+off)%16)+16)%16;x<160;x+=16){px(x,y,1,7,j);px(x+1,y,14,1,l)}}}
 function drawWorld(){const th=MAP.theme,z=STORY.zones[MAP.zi],tl=MAP.tiles;let rx=S.x,ry=S.y;if(mv.on){const k=mv.t/8;rx=mv.fx+(S.x-mv.fx)*k;ry=mv.fy+(S.y-mv.fy)*k}
  /* cámara: sigue al jugador pero se detiene en los bordes del mapa (antes se asomaba 40 px y dejaba un cuarto de la vista vacío).
     Si el mapa es más chico que la vista en un eje, queda centrado y lo que sobra se rellena con muro de la región. */
- const camX=camAx(rx*TILE-72,MAP.W*TILE,160),camY=camAx(ry*TILE-40,MAP.H*TILE,96);
- cx.fillStyle=tint(th.w,-.25);cx.fillRect(0,0,160,96);const x0=Math.max(0,Math.floor(camX/TILE)),y0=Math.max(0,Math.floor(camY/TILE)),cX=Math.round(camX),cY=Math.round(camY);
+ const camX=camAx(rx*TILE-72,MAP.W*TILE,160),camY=camAx(ry*TILE-(VH/2-8),MAP.H*TILE,VH);
+ cx.fillStyle=tint(th.w,-.25);cx.fillRect(0,0,160,VH);const x0=Math.max(0,Math.floor(camX/TILE)),y0=Math.max(0,Math.floor(camY/TILE)),cX=Math.round(camX),cY=Math.round(camY);
  /* fondo estático en caché (textura, autotile, sombras, objetos y piezas grandes); encima solo lo animado */
- {const bg=worldBG(),sx=Math.max(0,cX),ex=Math.min(bg.width,cX+160),sy=Math.max(0,cY),ey=Math.min(bg.height,cY+96);if(cX<0||cY<0||cX+160>bg.width||cY+96>bg.height)muroFuera(th,cX,cY);if(ex>sx&&ey>sy)cx.drawImage(bg,sx,sy,ex-sx,ey-sy,sx-cX,sy-cY,ex-sx,ey-sy)}
- for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.g[y][x]===",")grassTile(tl,x*TILE-cX,y*TILE-cY,x,y,th);
+ {const bg=worldBG(),sx=Math.max(0,cX),ex=Math.min(bg.width,cX+160),sy=Math.max(0,cY),ey=Math.min(bg.height,cY+VH);if(cX<0||cY<0||cX+160>bg.width||cY+VH>bg.height)muroFuera(th,cX,cY);if(ex>sx&&ey>sy)cx.drawImage(bg,sx,sy,ex-sx,ey-sy,sx-cX,sy-cY,ex-sx,ey-sy)}
+ for(let y=y0;y<=y0+(VH>>4)+1&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.g[y][x]===",")grassTile(tl,x*TILE-cX,y*TILE-cY,x,y,th);
  /* la hierba se agita al pisarla */
  if(MAP.g[S.y]&&MAP.g[S.y][S.x]===","&&mv.on){const sx=S.x*TILE-cX,sy=S.y*TILE-cY,k=mv.t;for(let i=0;i<7;i++){const a=i*.9+.3,d=3+k*1.3;px(sx+8+Math.cos(a)*d,sy+11-k*1.1-(i%3)*2+Math.sin(a)*2,2,2,i%2?tint(th.g,.4):tint(th.g,-.25))}px(sx+2,sy+13,12,1,tint(th.g,-.3))}
- const ma=(frame>>3)%6;for(const [mx,my,s] of (MAP._mon||[])){const sx=mx-cX,sy=my-cY;if(sx>-16&&sx<160&&sy>-16&&sy<96)stamp(sprite("t|mon|"+ma+"|"+s,16,16,()=>objDraw(["monitor"],s,ma,th)),sx,sy)}
+ const ma=(frame>>3)%6;for(const [mx,my,s] of (MAP._mon||[])){const sx=mx-cX,sy=my-cY;if(sx>-16&&sx<160&&sy>-16&&sy<VH)stamp(sprite("t|mon|"+ma+"|"+s,16,16,()=>objDraw(["monitor"],s,ma,th)),sx,sy)}
  /* ambiente: partículas que fluyen hacia la salida en túbulos y vasos (pocas, lentas) */
  const LK=MAP.look||"";
  /* filtrado que sale del ovillo hacia la cápsula de Bowman */
- if(LK==="glom"&&MAP._isl)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(MAP.g[y][x]==="#")continue;for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]])if(MAP._isl.has((x+dx)+","+(y+dy))){const h=hsh(x,y),d=((frame*.35+(h%16))%14);px(x*TILE-cX+8-dx*d+(dy?((h>>>4)%7)-3:0),y*TILE-cY+8-dy*d+(dx?((h>>>4)%7)-3:0),2,1,"#e8b830")}}
+ if(LK==="glom"&&MAP._isl)for(let y=y0;y<=y0+(VH>>4)+1&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(MAP.g[y][x]==="#")continue;for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]])if(MAP._isl.has((x+dx)+","+(y+dy))){const h=hsh(x,y),d=((frame*.35+(h%16))%14);px(x*TILE-cX+8-dx*d+(dy?((h>>>4)%7)-3:0),y*TILE-cY+8-dy*d+(dx?((h>>>4)%7)-3:0),2,1,"#e8b830")}}
  /* turbulencia en la fístula: remolinos en el torrente */
- if(LK==="fistula"&&MAP.wt)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y),a=frame*.14*(h%2?1:-1)+h%7;ring2(x*TILE-cX+8+Math.cos(a)*3,y*TILE-cY+8+Math.sin(a)*3,3,1,"#f08070");rbc(x*TILE-cX+8+Math.cos(a+3)*5,y*TILE-cY+8+Math.sin(a+3)*5,2)}
+ if(LK==="fistula"&&MAP.wt)for(let y=y0;y<=y0+(VH>>4)+1&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y),a=frame*.14*(h%2?1:-1)+h%7;ring2(x*TILE-cX+8+Math.cos(a)*3,y*TILE-cY+8+Math.sin(a)*3,3,1,"#f08070");rbc(x*TILE-cX+8+Math.cos(a+3)*5,y*TILE-cY+8+Math.sin(a+3)*5,2)}
  /* thrill: ondas concéntricas que laten desde cada aneurisma */
  if(LK==="fistula")for(const [ax,ay] of (MAP.aneu||[])){const X=ax*TILE-cX,Y=ay*TILE-cY+8;if(X<-40||X>200)continue;for(let k=0;k<3;k++){const r=((frame*.5+k*10)%30);cx.globalAlpha=Math.max(0,1-r/30);ring2(X,Y,r+6,1,"#ffd0d0");cx.globalAlpha=1}}
  /* capilar: eritrocitos en fila india siguiendo la luz */
  if(LK==="capilar"&&MAP.path){const Pp=MAP.path,n=Pp.length,t=frame*.05;for(let i=0;i<n;i+=3){const u=(i+t)%n,i0=Math.floor(u),i1=Math.min(n-1,i0+1),f=u-i0,[ax,ay]=Pp[i0].split(",").map(Number),[bx,by]=Pp[i1].split(",").map(Number);const X=(ax+(bx-ax)*f)*TILE-cX+8,Y=(ay+(by-ay)*f)*TILE-cY+8;if(X<-8||X>168||Y<-8||Y>104)continue;oval(X,Y,3,2,"#8a1a20");oval(X,Y,3,2,"#c83a36");px(X-1,Y,2,1,"#f0908a")}}
  /* peritoneo: burbujas de glucosa que suben en el líquido de diálisis */
- if(LK==="peri"&&MAP.wt)for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y);for(let k=0;k<2;k++){const o=(frame*.4+(h%16)+k*8)%16;ring2(x*TILE-cX+3+((h>>>4)%10)+k*3,y*TILE-cY+15-o,1+k,1,"#ffffff")}}
- if(MAP.arch==="vaso"&&MAP.wt&&LK!=="fistula"){const hz=MAP.vo==="h",FLU=(STORY.zones[MAP.zi]||{}).flujo;for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(!MAP.wt.has(x+","+y))continue;for(let k=0;k<2;k++){const h=hsh(x*3+k,y),o=((frame*.6+(h%16)+k*8)%16),sx=x*TILE-cX+(hz?o:4+(h>>>5)%8),sy=y*TILE-cY+(hz?4+(h>>>5)%8:o);if(FLU==="neutro"&&(k===0||h%3===0))neutroFlow(sx,sy,h);else rbc(sx,sy,2)}}}
- const FL={urotelio:["#c84a6a",.15],capilar:["#d84a40",.45,1],ganglio:["#5a3a9a",.2],piel:["#f8e0c0",.15],peri:["#fffbe8",.18],glom:["#f2d060",.28]}[LK]||(MAP.arch==="tub"?FLOWT.tubulo:MAP.arch==="vaso"?FLOWT.rio:FLOWT[tl]);if(FL){for(let i=0;i<16;i++){const h=hsh(i,MAP.zi+7),wx=Math.floor(camX/192)*192+(((h%192)+frame*FL[1]*(1+(i%3)*.3))%192)+(i&1?192:0)-96,wy=camY+((h>>>10)%96)+Math.sin((frame+i*40)/30)*2,gx=wx>>4,gy=wy>>4;
-  if(MAP.g[gy]&&MAP.g[gy][gx]&&MAP.g[gy][gx]!=="#"){const sx=wx-camX,sy=wy-camY;if(sx>=0&&sx<160&&sy>=0&&sy<96){if(FL[2])rbc(sx,sy,1);else px(sx,sy,1+(i%2),1,FL[0])}}}}
+ if(LK==="peri"&&MAP.wt)for(let y=y0;y<=y0+(VH>>4)+1&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.wt.has(x+","+y)){const h=hsh(x,y);for(let k=0;k<2;k++){const o=(frame*.4+(h%16)+k*8)%16;ring2(x*TILE-cX+3+((h>>>4)%10)+k*3,y*TILE-cY+15-o,1+k,1,"#ffffff")}}
+ if(MAP.arch==="vaso"&&MAP.wt&&LK!=="fistula"){const hz=MAP.vo==="h",FLU=(STORY.zones[MAP.zi]||{}).flujo;for(let y=y0;y<=y0+(VH>>4)+1&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++){if(!MAP.wt.has(x+","+y))continue;for(let k=0;k<2;k++){const h=hsh(x*3+k,y),o=((frame*.6+(h%16)+k*8)%16),sx=x*TILE-cX+(hz?o:4+(h>>>5)%8),sy=y*TILE-cY+(hz?4+(h>>>5)%8:o);if(FLU==="neutro"&&(k===0||h%3===0))neutroFlow(sx,sy,h);else rbc(sx,sy,2)}}}
+ const FL={urotelio:["#c84a6a",.15],capilar:["#d84a40",.45,1],ganglio:["#5a3a9a",.2],piel:["#f8e0c0",.15],peri:["#fffbe8",.18],glom:["#f2d060",.28]}[LK]||(MAP.arch==="tub"?FLOWT.tubulo:MAP.arch==="vaso"?FLOWT.rio:FLOWT[tl]);if(FL){for(let i=0;i<16;i++){const h=hsh(i,MAP.zi+7),wx=Math.floor(camX/192)*192+(((h%192)+frame*FL[1]*(1+(i%3)*.3))%192)+(i&1?192:0)-96,wy=camY+((h>>>10)%VH)+Math.sin((frame+i*40)/30)*2,gx=wx>>4,gy=wy>>4;
+  if(MAP.g[gy]&&MAP.g[gy][gx]&&MAP.g[gy][gx]!=="#"){const sx=wx-camX,sy=wy-camY;if(sx>=0&&sx<160&&sy>=0&&sy<VH){if(FL[2])rbc(sx,sy,1);else px(sx,sy,1+(i%2),1,FL[0])}}}}
  /* ORDEN DE PROFUNDIDAD (y-sort): lo que está en una fila por encima del jugador se dibuja antes que él; lo que está en su fila o más abajo, después,
     así un objeto nunca le tapa la cabeza desde atrás y el que está delante sí le tapa los pies */
- const oy=o=>(o.k==="trainer"?trainerPos(o):o).y,objs=MAP.objs.slice().sort((a,b)=>oy(a)-oy(b)),drawO=o=>{const p=o.k==="trainer"?trainerPos(o):o;const sx=p.x*TILE-camX,sy=p.y*TILE-camY;if(sx<-16||sx>160||sy<-16||sy>96)return;
+ const oy=o=>(o.k==="trainer"?trainerPos(o):o).y,objs=MAP.objs.slice().sort((a,b)=>oy(a)-oy(b)),drawO=o=>{const p=o.k==="trainer"?trainerPos(o):o;const sx=p.x*TILE-camX,sy=p.y*TILE-camY;if(sx<-16||sx>160||sy<-16||sy>VH)return;
   if(o.k==="gate"&&!objGone(o))stamp(gateSprite(),sx,sy);
   if(o.k==="mini"&&!objGone(o))stamp(crystalSprite((frame>>3)%2),sx,sy-((frame>>4)%2));
   if(o.k==="sign")stamp(signSprite(),sx,sy);if(o.k==="obj"){const dn=!!S.flags["ob_"+MAP.zi+"_"+o.i];stamp(objSpr(o.t,dn),sx,sy-(!dn&&(frame>>4)%2?1:0))}
@@ -3234,10 +3252,15 @@ function drawWorld(){const th=MAP.theme,z=STORY.zones[MAP.zi],tl=MAP.tiles;let r
 function shade(c){if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];const n=parseInt(c.slice(1),16);const r=Math.max(0,(n>>16)-30),g=Math.max(0,((n>>8)&255)-30),b=Math.max(0,(n&255)-30);return"#"+((r<<16)|(g<<8)|b).toString(16).padStart(6,"0")}
 function colorOf(name){const e=Object.values(STORY.cast).find(c=>c.name===name);if(e)return e.color;let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))&0xffffff;return"#"+(h|0x404040).toString(16).slice(-6)}
 let BAT=null;
-function loop(){frame++;if(OVER)OVER();else if(MODE==="world"){if(mv.on){mv.t++;if(mv.t>=8){mv.on=false;arrive()}}else if(held&&!pausedWorld())tryMove(held);drawWorld();zoneFade()}else if(MODE==="scene")drawVignette(SCENEZ);else if(MODE==="wake")drawWake();else if(MODE==="dialog"&&MAP&&!BAT&&!RIV)MJV?drawMini():drawWorld();else if(MODE==="battle"&&BAT)drawBattle();else if(MODE==="battle"&&LASTBAT&&(LASTBAT.over=(LASTBAT.over||0)+1)<60){BAT=LASTBAT;try{drawBattle()}finally{BAT=null}}else if(MODE==="river"&&RIV)drawRiver();requestAnimationFrame(loop)}
+/* alto lógico del lienzo: 96 (10×6 casillas) salvo en el MAPA en teléfono vertical, donde crece de 16 en 16 (hasta 10×8)
+   para usar la franja vacía sin romper la escala entera de píxeles. Combate, escenas y minijuegos siguen en 160×96. */
+let VH=96;function wantVH(){try{if(WIDE()||OVER||MJV||BAT||RIV||!MAP||!(MODE==="world"||MODE==="dialog")||document.body.classList.contains("nocv"))return 96;
+ const W=$("#cvw").clientWidth,k=Math.floor(W/160);if(k<1||innerHeight<innerWidth*1.45)return 96;
+ return Math.max(96,Math.min(128,96+16*Math.floor(((innerHeight-350)/k-96)/16)))}catch(e){return 96}}
+function loop(){frame++;{const vh=wantVH();if(vh!==cv.height){cv.height=vh;VH=vh;try{cx.imageSmoothingEnabled=false}catch(e){}fitCv()}}if(OVER)OVER();else if(MODE==="world"){if(mv.on){mv.t++;if(mv.t>=8){mv.on=false;arrive()}}else if(held&&!pausedWorld())tryMove(held);drawWorld();zoneFade()}else if(MODE==="scene")drawVignette(SCENEZ);else if(MODE==="wake")drawWake();else if(MODE==="dialog"&&MAP&&!BAT&&!RIV)MJV?drawMini():drawWorld();else if(MODE==="battle"&&BAT)drawBattle();else if(MODE==="battle"&&LASTBAT&&(LASTBAT.over=(LASTBAT.over||0)+1)<60){BAT=LASTBAT;try{drawBattle()}finally{BAT=null}}else if(MODE==="river"&&RIV)drawRiver();requestAnimationFrame(loop)}
 let SCENEZ=0;
 /* fundido corto (0.4 s) del color más oscuro de la zona al mapa, solo al entrar a una zona */
-let WFADE=0;function zoneFade(){if(WFADE<=0)return;const k=(frame-WFADE)/24;if(k>=1){WFADE=0;return}const p=(STORY.zones[MAP.zi]||{}).palette||["","","","#000"];cx.globalAlpha=1-k*k;px(0,0,160,96,p[3]||"#000");cx.globalAlpha=1}
+let WFADE=0;function zoneFade(){if(WFADE<=0)return;const k=(frame-WFADE)/24;if(k>=1){WFADE=0;return}const p=(STORY.zones[MAP.zi]||{}).palette||["","","","#000"];cx.globalAlpha=1-k*k;px(0,0,160,VH,p[3]||"#000");cx.globalAlpha=1}
 function pausedWorld(){return !!document.querySelector(".modal")||alertOn}
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 function tryMove(d){S.dir=d;const [dx,dy]=DIRS[d];const nx=S.x+dx,ny=S.y+dy;if(solid(nx,ny)){if(frame%12===0)sfx.bump();return}mv={on:true,fx:S.x,fy:S.y,t:0};S.x=nx;S.y=ny;sfx.step()}
@@ -3396,14 +3419,20 @@ function interact(){const [dx,dy]=DIRS[S.dir];const x=S.x+dx,y=S.y+dy;
  const o=MAP.objs.find(o=>{const p=o.k==="trainer"?trainerPos(o):o;return p.x===x&&p.y===y&&!objGone(o)});if(!o)return;held=null;
  if(o.k==="sign"){MODE="dialog";return dialog([SIGNS[MAP.zi][o.i]],toWorld)}if(o.k==="npc")return talkNPC(o);if(o.k==="nurse")return nurse();if(o.k==="trainer")return S.flags[o.id]?dialog(STORY.zones[MAP.zi].trainers[o.ti].defeat,toWorld):startTrainer(o);
  if(o.k==="gate")return gate(o);if(o.k==="mini")return startMini(o);if(o.k==="obj")return studyObj(o)}
-function toWorld(){clearAll();MODE="world";MJV=null;if(WFADE<0)WFADE=frame;duck(0);walkMusic();const z=STORY.zones[MAP.zi];/* la ayuda de controles solo las 2 primeras veces; luego, la zona y su propósito */
- G.tut=(G.tut||0)+1;if(G.tut<=3)gsave();pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small">'+(G.tut<=2?'Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.':'Zona '+(MAP.zi+1)+'/'+STORY.zones.length+' · A = hablar')+'</div>'+wPanel(z);KEYA=interact;hud()}
-/* panel ancho (≥1000 px) fuera de combate: objetivo de la zona, equipo con sprites y progreso del día, para no dejar el panel vacío */
-function wPanel(z){if(!WIDE()||!z)return"";const zi=MAP.zi,P=[];
+function toWorld(){clearAll();MODE="world";MJV=null;if(WFADE<0)WFADE=frame;duck(0);walkMusic();const z=STORY.zones[MAP.zi];
+ /* la ayuda de controles solo en la PRIMERA zona (del juego: texto completo; de cada nivel: una línea) y solo las 2 primeras vueltas al mapa;
+    en las demás zonas, el objetivo concreto de la zona (siguiente entrenador, puerta o reto, o la salida) */
+ const tut=MAP.zi===0&&(S.flags.tut||0)<2;if(tut){S.flags.tut=(S.flags.tut||0)+1;G.tut=(G.tut||0)+1;if(G.tut<=3)gsave()}
+ const help=!tut?(WIDE()?'Zona '+(MAP.zi+1)+'/'+STORY.zones.length:'<b>🎯</b> '+zObj(z)+' <span class="small">· zona '+(MAP.zi+1)+'/'+STORY.zones.length+'</span>'):(G.tut<=2?'Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.':'Flechas: moverte · <b>A</b>: hablar o abrir lo que bloquea · 🎯 '+zObj(z));
+ pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small" data-obj>'+help+'</div>'+wPanel(z);KEYA=interact;hud()}
+/* objetivo concreto de la zona: el primer pendiente (entrenador, puerta o reto) o la salida / el jefe */
+function zObj(z){const zi=MAP.zi,P=[];
  (z.trainers||[]).forEach(t=>{if(!S.flags[t.id]){const w=((t.intro||[])[0]||(t.defeat||[])[0]||[])[0];P.push("⚔ "+(w||t.specialty||"Entrenador")+(t.specialty&&w?" · "+t.specialty:""))}});
  (z.gates||[]).forEach((g,i)=>{if(!S.flags["g_"+zi+"_"+i])P.push("🚪 Puerta: "+(g.topic||"pregunta"))});
  (z.minigames||[]).forEach((m,i)=>{if(!S.flags["m_"+zi+"_"+i])P.push("🧩 "+(m.title||"Reto"))});
- const last=zi>=STORY.zones.length-1,obj=P.length?esc(P[0])+(P.length>1?' <span class="small">(+'+(P.length-1)+' más en la zona)</span>':''):(last?"Zona despejada: ve con el jefe. "+esc(META.arena||""):"Zona despejada: busca la salida a la zona "+(zi+2)+".");
+ const last=zi>=STORY.zones.length-1;return P.length?esc(P[0])+(P.length>1?' <span class="small">(+'+(P.length-1)+' más en la zona)</span>':''):(last?"Zona despejada: ve con el jefe. "+esc(META.arena||""):"Zona despejada: busca la salida a la zona "+(zi+2)+".")}
+/* panel ancho (≥1000 px) fuera de combate: objetivo de la zona, equipo con sprites y progreso del día, para no dejar el panel vacío */
+function wPanel(z){if(!WIDE()||!z)return"";const obj=zObj(z);
  const tm=S.team.map(c=>{const cr=CREA[c.id];if(!cr)return"";const u=sprURL("a:"+c.id+(c.evo?"|e":""),()=>allySpr(c.id,cr,!!c.evo,0)),pc=Math.max(0,Math.round(100*c.hp/Math.max(1,c.max)));
   return'<div class="wtm"><span class="wsp">'+(u?'<img alt="" src="'+u+'">':'')+'</span><span><b>'+esc(cName(c))+'</b> Nv'+c.lvl+'<br><i class="wbar"><i style="width:'+pc+'%;background:'+(pc>50?"#3f8f4c":pc>20?"#d8a52a":"#c0392b")+'"></i></i> <span class="small">PS '+c.hp+'/'+c.max+'</span></span></div>'}).join("");
  let D={n:0,ok:0,meta:30};try{D=G.dia&&G.dia.f===hoyF()?G.dia:{n:0,ok:0,meta:metaDia()}}catch(e){}const due=dueCount(),pd=Math.min(100,Math.round(100*D.n/Math.max(1,D.meta)));
@@ -3516,7 +3545,7 @@ function startTrainer(o){const z=STORY.zones[MAP.zi],t=z.trainers[o.ti];const id
  const cast=STORY.cast[t.cast]||{name:t.specialty};MODE="dialog";music("trainer");
  dialog(t.intro,()=>battle({kind:"trainer",tid:t.id,who:cast.name,spec:t.specialty,color:cast.color,foes,qsrc:()=>{const q=qs[qi%qs.length];qi++;return q},xp:20,label:"⚔ "+cast.name,cast:t.cast,
   win:()=>{S.flags[t.id]=1;save();const cs=z.cutscenes.find(c=>c.trigger==="after_trainer:"+t.id);dialog(t.defeat,()=>dialog(cs?cs.lines:[],toWorld))}}))}
-function battle(cfg){clearAll();MODE="battle";LASTBAT=null;S.vistos=S.vistos||[];(cfg.foes||[]).forEach(f=>{const n=cfg.kind==="boss"?"__jefe":f&&f.name;if(n&&!S.vistos.includes(n))S.vistos.push(n)});BAT=Object.assign({fi:0,msg:"",shake:0,ashake:0,blink:0},cfg);if(cfg.kind==="boss"){const ph=bossPhase();music(ph>=3?"boss3":ph===2?"boss2":"boss")}else if(cfg.kind==="rboss")music("boss");else combatMusic(cfg.kind==="wild"?"wild":"trainer");if(!active())return lose();
+function battle(cfg){clearAll();MODE="battle";LASTBAT=null;S.vistos=S.vistos||[];(cfg.foes||[]).forEach(f=>{const n=cfg.kind==="boss"?"__jefe":f&&f.name;if(n&&!S.vistos.includes(n))S.vistos.push(n)});BAT=Object.assign({fi:0,msg:"",shake:0,ashake:0,blink:0},cfg);if(cfg.kind==="boss"){const ph=bossPhase();bossMusic(ph>=3?"boss3":ph===2?"boss2":"boss")}else if(cfg.kind==="rboss")bossMusic(BAT.rph>=3?"boss3":BAT.rph===2?"boss2":"boss","r"+cfg.rb.rid,(REGIONS.find(x=>x.id===cfg.rb.rid)||{}).musica||{});else combatMusic(cfg.kind==="wild"?"wild":"trainer");if(!active())return lose();
  menuBattle(cfg.kind==="wild"?"¡Apareció "+cfg.foes[0].name+"!":cfg.kind==="boss"?"":(cfg.who+" te reta."))}
 function foe(){return BAT.foes[BAT.fi]}
 function menuBattle(msg){const a=active();if(!a)return lose();KEYA=null;if(BAT.kind==="boss"&&!BAT.nextQ)BAT.nextQ=BAT.qsrc();
@@ -3638,7 +3667,7 @@ function drawRiver(){const R=RIV,r=R.rounds[R.i];const n=r.opts.length,T0=12,HH=
 function bossArena(){if(lowA()&&!bossArena.ok){const d=document.createElement("div");d.className="modal";d.innerHTML='<div class="box"><div class="who">🟠 ALERTA BAJA</div>El jefe exige atención plena y ahora no se califica. ¿Pelear de todos modos?<div class="row"><button class="btn" id="ba1">PELEAR</button><button class="btn alt" id="ba2">😴 DESPERTADOR</button><button class="btn alt" id="ba3">⚔ GUARDIA</button></div></div>';document.body.appendChild(d);
   d.querySelector("#ba1").onclick=()=>{d.remove();bossArena.ok=1;bossArena()};d.querySelector("#ba2").onclick=()=>{d.remove();wake(()=>bossArena())};d.querySelector("#ba3").onclick=()=>{d.remove();guardia(title)};return}
  S.boss=S.boss||{hp:100,phase:1};save();MODE="dialog";$("#ttl").textContent=META.id+" · "+META.arena;
- const B=STORY.boss;OVER=drawVS;sfx.roar();music("boss");dialog(S.flags.bossIntro?[[META.bossShort,"Volviste. Esta vez no te dejaré pasar."]]:B.intro,()=>{S.flags.bossIntro=1;save();startBoss()})}
+ const B=STORY.boss;OVER=drawVS;sfx.roar();bossMusic("boss");dialog(S.flags.bossIntro?[[META.bossShort,"Volviste. Esta vez no te dejaré pasar."]]:B.intro,()=>{S.flags.bossIntro=1;save();startBoss()})}
 function bossPhase(){const h=S.boss.hp;return h>75?1:h>50?2:h>25?3:4}
 let bossQi=0;
 function startBoss(){const ph=bossPhase();S.boss.phase=ph;const pq=()=>{if(S.flags.revq&&ALL[S.flags.revq]){const r=ALL[S.flags.revq];delete S.flags.revq;save();return r}const P0=STORY.boss.phases[bossPhase()-1]||{};let list=PLAN.boss[bossPhase()-1].map(id=>ALL[id]).filter(Boolean);const won=q=>S.srs[q.id]&&S.srs[q.id].last===1&&Date.now()-(S.srs[q.id].t||0)<36e5;let c=list.filter(q=>!won(q));if(!c.length){const ex=topicPick(P0.topics||[P0.name||META.title],6,new Set(list.map(q=>q.id))).filter(q=>!won(q)&&!q.vf);c=ex.length?ex:list}const q=c[bossQi%c.length];bossQi++;return q};
@@ -4249,11 +4278,11 @@ function rbossQs(r){const tem=new Set();r.levels.forEach(([id])=>{const L=LVL(id
  const rec=shuf(all.filter(q=>unit(q).some(isRecall))).sort((a,b)=>rk(a)-rk(b)),rest=shuf(all.filter(q=>!unit(q).some(isRecall))).sort((a,b)=>(b.peso||0)-(a.peso||0));
  const out=[];for(const q of rec.concat(rest)){if(out.length>=15)break;const u=unit(q);if(out.length+u.length>18)continue;out.push(...u)}return out}
 function rboss(r,back){const qs=rbossQs(r),name=r.boss||"Jefe de región";if(qs.length<5)return modal("Faltan preguntas de esta región en este archivo.",back);S.team.forEach(c=>c.hp=c.max);if(!S.team.length){S.team.push(mkCrea(STORY.creatures[0].id));save()}let qi=0;
- const end=msg=>{BAT=null;clearAll();duck(0);S.team.forEach(c=>c.hp=c.max);save();hud();music("map");modal(msg,()=>mapa(back))};MODE="dialog";$("#ttl").textContent="👑 "+name.toUpperCase();const RB={form:r.form||"defensor",color:r.color||"#c23a7a",dark:r.dark||mix(r.color||"#c23a7a","#000000",.6),heads:1,crescent:!!r.crescent,name,rid:r.id,rname:r.name};OVER=()=>drawVS(RB);music("boss");sfx.roar();
+ const end=msg=>{BAT=null;clearAll();duck(0);S.team.forEach(c=>c.hp=c.max);save();hud();music("map");modal(msg,()=>mapa(back))};MODE="dialog";$("#ttl").textContent="👑 "+name.toUpperCase();const RB={form:r.form||"defensor",color:r.color||"#c23a7a",dark:r.dark||mix(r.color||"#c23a7a","#000000",.6),heads:1,crescent:!!r.crescent,name,rid:r.id,rname:r.name};OVER=()=>drawVS(RB);bossMusic("boss","r"+r.id,r.musica||{});sfx.roar();
  dialog([[name,r.intro||("Superaste la región "+r.id+".")],["Dr. J.",qs.length+" recordadas del examen. Si ganas: nefronas, 🎫 ficha y tu equipo sube."]],()=>
   /* 3 fases por umbral de vida (66 / 33); BAT.rph y BAT.rb quedan para el sprite (r.form, r.color) */
   battle({kind:"rboss",rb:RB,rph:1,who:name,foes:[{name,type:r.type||"Molecular",hp:100,max:100}],glob:true,xp:25,label:"👑 "+name,qsrc:()=>qi<qs.length?qs[qi++]:null,
-   onHit:msg=>{const f=BAT.foes[0],ph=f.hp>66?1:f.hp>33?2:3;if(ph===BAT.rph)return false;BAT.rph=ph;f.name=name+" · F"+ph;BAT.label="👑 "+name+" F"+ph;sfx.roar();music(ph===3?"boss3":"boss2");BAT.streak=0;modal(esc(msg)+'<br><b>¡'+esc(name)+' cambia: FASE '+ph+'!</b>'+(ph===3?' Última fase.':''),()=>menuBattle(""));return true},
+   onHit:msg=>{const f=BAT.foes[0],ph=f.hp>66?1:f.hp>33?2:3;if(ph===BAT.rph)return false;BAT.rph=ph;f.name=name+" · F"+ph;BAT.label="👑 "+name+" F"+ph;sfx.roar();bossMusic(ph===3?"boss3":"boss2","r"+r.id,r.musica||{});BAT.streak=0;modal(esc(msg)+'<br><b>¡'+esc(name)+' cambia: FASE '+ph+'!</b>'+(ph===3?' Última fase.':''),()=>menuBattle(""));return true},
    out:()=>end(name+" resiste: se acabaron las "+qs.length+" preguntas. Repasa y vuelve."),flee:()=>end("Saliste. "+name+" te espera."),onLose:()=>end("Tu equipo cayó ante "+name+". Se recupera; vuelve cuando quieras."),
    win:()=>{const b=BAT0,ratio=(b.hits||0)/Math.max(1,b.asked||1),first=!(G.rboss||{})[r.id];G.rboss=G.rboss||{};G.rboss[r.id]={t:Date.now(),ok:b.hits||0,n:b.asked||0};const nef=Math.round(3000*ratio);G.nef=(G.nef||0)+nef;G.fichas=(G.fichas||0)+1;
     if(first)S.team.forEach(c=>addXP(c,Math.max(1,need(c.lvl)-c.xp)));S.team.forEach(c=>c.hp=c.max);
@@ -5086,7 +5115,7 @@ function fitCv(){try{const B=document.body.classList,R=document.documentElement.
  /* escritorio: escala entera por alto (barra superior, franja y controles ≈190 px) y por ancho (panel ≥380 px); la columna del lienzo se ajusta a ella */
  if(WIDE()&&!(B.contains("quiz")&&B.contains("nocv"))){const kk=Math.max(2,Math.min(Math.floor((innerHeight-190)/96),Math.floor((Math.min(innerWidth,1800)-36-22-380-16)/160)));R.setProperty("--cvc",(160*kk+16)+"px")}else R.removeProperty("--cvc");
  const W=$("#cvw").clientWidth;if(!W)return;const strip=B.contains("qbat")||B.contains("qgf"),small=B.contains("quiz")&&!strip&&!WIDE();
- let k=Math.floor((small?W*.42:W)/160);if(small)k=Math.max(1,k);const w=k>=1?160*k:W,h=(strip?STRIPH:96)*(k>=1?k:W/160);cv.style.width=w+"px";cv.style.height=Math.round(h)+"px";cv.style.aspectRatio="auto"}catch(e){}}
+ let k=Math.floor((small?W*.42:W)/160);if(small)k=Math.max(1,k);const w=k>=1?160*k:W,h=(strip?STRIPH:cv.height)*(k>=1?k:W/160);cv.style.width=w+"px";cv.style.height=Math.round(h)+"px";cv.style.aspectRatio="auto"}catch(e){}}
 addEventListener("resize",fitCv);
 /* la franja de estado (zona, aliado, aciertos) solo tiene sentido en el mapa y en combate: fuera de ahí (portada, Torre, mecanismo, mapa de regiones) se oculta */
 setInterval(()=>{uiState();try{const hd=document.querySelector(".hud");if(!hd)return;const on=!!MAP&&!OVER&&(MODE==="world"||MODE==="dialog"||MODE==="battle"||MODE==="river")&&!document.body.classList.contains("nocv");if(hd.classList.contains("off")===on)hd.classList.toggle("off",!on)}catch(e){}},200);try{new MutationObserver(fitCv).observe(document.body,{attributes:true,attributeFilter:["class"]})}catch(e){}fitCv();

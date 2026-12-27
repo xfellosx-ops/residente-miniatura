@@ -489,23 +489,23 @@
     },
     {
      "id": "t1_2",
-     "cast": "pato",
-     "specialty": "Patología",
+     "cast": "radio",
+     "specialty": "Radiología",
      "serie": "OBMA-1",
      "intro": [
       [
-       "Dra. Iris Hematoxilina",
-       "Sin biopsia no hablo. Y casi nunca hablo."
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
       ],
       [
-       "Dra. Iris Hematoxilina",
+       "Dr. Hugo Contraste",
        "Mi caso: Obstrucción ureteral maligna: cómo drenar"
       ]
      ],
      "defeat": [
       [
-       "Dra. Iris Hematoxilina",
-       "La clínica también diagnostica. Sigue."
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
       ]
      ],
      "questionTopics": [],
@@ -576,12 +576,264 @@
      "lines": [
       [
        "Dr. J.",
-       "Falta la presa misma."
+       "Don Chucho ya orina. Pero en urgencias tiembla alguien que conoces."
       ]
      ]
     }
    ],
    "card": "Diuresis posobstructiva: vigilar peso, electrolitos; reponer parcialmente con 0.45 %. Reflujo: grados I–V, cicatrices, GEFS secundaria."
+  },
+  {
+   "id": "z3",
+   "name": "Uréter Enclavado",
+   "palette": [
+    "#F8D8D8",
+    "#E07070",
+    "#982828",
+    "#380808"
+   ],
+   "tiles": "rio",
+   "vignette": "hidronefrosis",
+   "join": [],
+   "nurse": false,
+   "intro": [
+    [
+     "Doña Mari",
+     "Vine a cuidar a mi viejo y ahora la del cólico soy yo. Y tiemblo de frío."
+    ],
+    [
+     "Dr. J.",
+     "Doña Mari, 64. Lito de 8 mm en el uréter, hidronefrosis, 39 °C y 88/50."
+    ],
+    [
+     "Sabio Brenn",
+     "Orina infectada detrás de una piedra: un absceso con la salida tapada."
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Nefrostomía",
+     "lines": [
+      [
+       "Nefrostomía",
+       "Descomprimo igual que el catéter doble J. Elige según anatomía y recursos."
+      ],
+      [
+       "Nefrostomía",
+       "Manda a cultivo la orina que drene: es la del riñón tapado."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "infección derivación"
+    },
+    {
+     "id": "npc2",
+     "name": "Tamsulosina",
+     "lines": [
+      [
+       "Tamsulosina",
+       "Ayudo a expulsar litos ureterales distales de más de 5 mm."
+      ],
+      [
+       "Tamsulosina",
+       "Pero con fiebre y obstrucción no se espera la expulsión: se drena."
+      ]
+     ],
+     "gift": "xp",
+     "recall": "ultrasonido"
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · Urgencia",
+     "Obstrucción con infección o anuria: descomprimir ya. Cultivo de la orina drenada."
+    ],
+    [
+     "Letrero · Analgesia",
+     "Cólico renal: AINE primero si la TFG lo permite; opioide de rescate."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t2_0",
+     "cast": "infecto",
+     "specialty": "Infectología",
+     "serie": "LMA",
+     "intro": [
+      [
+       "Dr. Félix Cultivo",
+       "Antibiótico potente y la piedra sale sola. ¿Para qué drenar?"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dr. Félix Cultivo",
+       "Sin drenaje, el antibiótico no llega al pus atrapado. Lo anoto."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    },
+    {
+     "id": "t2_1",
+     "cast": "onco",
+     "specialty": "Oncología",
+     "serie": "RVU-5",
+     "intro": [
+      [
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
+      ],
+      [
+       "Dra. Mitosis Lara",
+       "Mi caso: Cuándo pedir cistouretrografía tras una IVU febril"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t2_2",
+     "cast": "gine",
+     "specialty": "Ginecología",
+     "serie": "OBS-7",
+     "intro": [
+      [
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
+      ],
+      [
+       "Dra. Lucía Bravo",
+       "Mi caso: Fibrosis retroperitoneal por IgG4"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    }
+   ],
+   "wild": [
+    {
+     "name": "Pus a Presión",
+     "type": "Innato",
+     "topic": "Pus a Presión"
+    },
+    {
+     "name": "Lito Ureteral",
+     "type": "Molecular",
+     "topic": "Lito Ureteral"
+    },
+    {
+     "name": "Endotoxina",
+     "type": "Molecular",
+     "topic": "Endotoxina"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t2_0",
+     "topic": "Riñón obstruido e infectado: descompresión urgente",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Antibiótico sin drenaje no alcanza: el pus está atrapado."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "memorama",
+     "title": "Lito ureteral y conducta",
+     "items": [],
+     "pairs": [
+      [
+       "≤5 mm, sin fiebre",
+       "Analgesia y esperar expulsión"
+      ],
+      [
+       "Distal >5 mm, sin fiebre",
+       "Tamsulosina"
+      ],
+      [
+       "Fiebre + obstrucción",
+       "Descompresión urgente"
+      ],
+      [
+       "Anuria o riñón único",
+       "Descompresión urgente"
+      ],
+      [
+       "Ya sin sepsis",
+       "Tratamiento definitivo del lito"
+      ]
+     ]
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Dr. J.",
+       "Doña Mari, estable. Don Chucho no se separó de su cama."
+      ]
+     ]
+    }
+   ],
+   "card": "Riñón obstruido e infectado: antibiótico + descompresión urgente (nefrostomía o doble J). Tratar el lito ya sin sepsis. ≤5 mm suele expulsarse.",
+   "decision": {
+    "id": "11-drenaje",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Urología ofrece sacar el lito hoy por ureteroscopia. ¿Qué indicas?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "Solo drenar (nefrostomía o doble J). El lito, después.",
+      "lines": [
+       [
+        "Narrador",
+        "Sale pus por la nefrostomía. A las 24 horas ya no necesita vasopresor."
+       ],
+       [
+        "Sabio Brenn",
+        "Primero drenar y antibiótico. El lito se saca cuando ceda la sepsis."
+       ]
+      ],
+      "tag": "bien"
+     },
+     {
+      "label": "Ureteroscopia completa hoy: un solo tiempo.",
+      "lines": [
+       [
+        "Narrador",
+        "Al manipular el uréter infectado, la presión cae a 70/40. Terapia intensiva."
+       ],
+       [
+        "Sabio Brenn",
+        "Con sepsis, solo descomprimir. El tratamiento definitivo se difiere."
+       ]
+      ],
+      "tag": "mal"
+     }
+    ]
+   }
   }
  ],
  "boss": {
@@ -613,6 +865,16 @@
    [
     "Sabio Brenn",
     "El tiempo de obstrucción define cuánto riñón regresa."
+   ],
+   [
+    "Doña Mari",
+    "A mí me sacan la piedra mañana, ya sin fiebre. Y a mi viejo, su sonda.",
+    "11-drenaje=0"
+   ],
+   [
+    "Don Chucho",
+    "A mi Mari la subieron a terapia por la piedra. Ya salió. Qué susto, doctor.",
+    "11-drenaje=1"
    ]
   ],
   "phases": [
@@ -697,6 +959,10 @@
   {
    "title": "La Presa Rota",
    "text": "Diuresis posobstructiva: vigilar peso, electrolitos; reponer parcialmente con 0.45 %. Reflujo: grados I–V, cicatrices, GEFS secundaria."
+  },
+  {
+   "title": "Uréter Enclavado",
+   "text": "Riñón obstruido e infectado: antibiótico + descompresión urgente (nefrostomía o doble J). Tratar el lito ya sin sepsis. ≤5 mm suele expulsarse."
   },
   {
    "title": "💎 Manejo definitivo según tamaño y localiz",

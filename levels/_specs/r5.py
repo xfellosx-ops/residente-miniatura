@@ -40,7 +40,7 @@ LEVELS = [
  "boss": {"name": "El Guardián de la Biopsia", "form": "microscopio", "escenario": {"fondo": "bowman", "primer": "podocitos"}, "short": "Guardián", "color": "#8e44ad", "dark": "#3a1255",
   "intro": [("El Guardián", "Tres microscopios y un patrón. Pero el patrón no es el diagnóstico."), (J, "Membranoproliferativa es un dibujo. Si no encontramos quién lo pintó, lo vuelve a pintar.")],
   "phases": [("Síndromes", ("El Guardián", "Nómbrame.")), ("Mecanismos", ("El Guardián", "¿Dónde me deposito?")), ("Complemento e infección", ("El Guardián", "Cuenta mi C3.")), ("Patrón y causa", ("El Guardián", "Membranoproliferativa. ¿Y luego?"))],
-  "outro": [("El Guardián", "Pasa. El ovillo es tuyo."), ("Don Arturo", "¿Un clon en mi médula? Y yo culpando a la sal de los tacos."), ("Tú", "¿A quién perdió, doctor?"), (J, "Detrás de la quinta puerta está el lupus. Ahí te contesto.")]},
+  "outro": [("Don Arturo", "¿Un clon en mi médula? Y yo culpando a la sal de los tacos."), ("Tú", "¿A quién perdió, doctor?"), (J, "Detrás de la quinta puerta está el lupus. Ahí te contesto.")]},
  "vf": [("Los depósitos subepiteliales causan sobre todo síndrome nefrótico.", "V", "Están lejos de las células inflamatorias circulantes.", "KDIGO 2021 Glomerular Diseases"),
         ("En la GN posestreptocócica el C4 suele estar muy bajo.", "F", "Baja el C3 (vía alterna); el C4 suele ser normal.", "KDIGO 2021 Glomerular Diseases"),
         ("En la posinfecciosa el C3 se normaliza en 6 a 8 semanas.", "V", "Si persiste bajo, sospecha glomerulopatía C3.", "Comprehensive Clinical Nephrology, 7.ª ed."),

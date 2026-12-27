@@ -79,13 +79,16 @@ for z in d["zones"]:
         if D.get("when") == "enter":
             if nf(z["intro"]) + nf(D.get("prompt", [])) > 4: warn.append((z["id"], "intro + pregunta de la decisión > 4 cuadros"))
             if mo + ne > 4: warn.append((z["id"], "consecuencia + escena de entrada > 4 cuadros"))
+            # la TARJETA DE DATO de la salida también es un cuadro que se lee sin decidir nada
+            if nx + 1 > 4: warn.append((z["id"], "salida + tarjeta de dato > 4 cuadros"))
         else:
             if nf(z["intro"]) + ne > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
             if nf(D.get("prompt", [])) > 4: warn.append((z["id"], "pregunta de la decisión > 4 cuadros"))
-            if mo + nx > 4: warn.append((z["id"], "consecuencia + salida > 4 cuadros"))
+            # consecuencia → escena de salida → TARJETA DE DATO: tres listas que el motor encadena sin pregunta
+            if mo + nx + 1 > 4: warn.append((z["id"], "consecuencia + salida + tarjeta de dato > 4 cuadros"))
         for i, o in enumerate(D.get("options", [])): run("%s.decision[%d]" % (z["id"], i), o.get("lines", []))
     elif nf(z["intro"]) + ne > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
-    if not D and nx > 4: warn.append((z["id"], "más de 4 cuadros seguidos al salir"))
+    if not D and nx + 1 > 4: warn.append((z["id"], "salida + tarjeta de dato > 4 cuadros"))
     for n in z["npcs"]:
         nn += 1; chk(n["lines"], z["id"] + "." + n["id"]); run(z["id"] + "." + n["id"], n["lines"])
         if n["gift"] not in ("pocion", "xp", None): err.append((n["id"], "gift"))
@@ -119,6 +122,16 @@ chk(d["boss"]["intro"], "boss"); chk(d["boss"]["outro"], "boss")
 # la fase 1 muestra su primera línea junto al nombre de la fase (1 cuadro) y, la primera vez, hasta 3 más
 if nf(d["boss"]["intro"]) + min(4, len(d["boss"]["phases"][0]["lines"])) > 4: warn.append(("boss", "intro + fase 1 > 4 cuadros"))
 if nf(d["boss"]["outro"]) > 4: warn.append(("boss", "outro > 4 cuadros"))
+# cierre del nivel (motor: bossWin → ending): outro del jefe → DIARIO (su enunciado es el cuadro donde se responde,
+# como la última línea de una decisión) → respuesta → resultados → PRÓXIMO CASO (gancho del nivel siguiente).
+# El diario y el gancho viven en data/arco.json; build.py los copia a meta.
+_ARCO = json.load(open(_pl.Path(__file__).parent.parent / "data/arco.json", encoding="utf-8"))
+_arc = {**(_ARCO.get(meta.get("id")) or {}), **{k: meta[k] for k in ("diario", "gancho") if meta.get(k)}}
+if _arc.get("diario"):
+    if nf(d["boss"]["outro"]) + 1 > 4: warn.append(("boss", "outro + diario > 4 cuadros seguidos (outro máx. 3)"))
+    for k, t in (("diario", _arc["diario"][0]), ("gancho", _arc.get("gancho") or "")):
+        if len(t.replace("___", "")) > 90: err.append(("arco." + k, len(t), t))
+elif nf(d["boss"]["outro"]) + 1 > 4: warn.append(("boss", "outro + resultados > 4 cuadros (outro máx. 3)"))
 for p in d["boss"]["phases"]:
     if not (p.get("questions") or p.get("series") or p.get("pick") or p.get("topics")): err.append(("boss." + p["name"], "sin preguntas"))
 for p in d["boss"]["phases"]:
