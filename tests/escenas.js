@@ -76,7 +76,7 @@ const root=path.join(__dirname,'..');
   const x=escDe(lup),y=escDe(gen);let c=0;Object.values(window.__G.TB).forEach(q=>{const e=escDe(q);if(e&&e.id==='anca'&&/lup/i.test((q.subtema||'')+(q.tema||'')))c++});return{lup:x&&x.id,gen:y&&y.id,cruces:c}});
   if(m.lup!=='lupus')fail('pregunta de lupus con escena '+m.lup);if(m.gen==='tmp_k')fail('hiperpotasemia genérica con la escena del trimetoprim');if(m.cruces)fail(m.cruces+' preguntas de lupus con escena de ANCA')}
  // escenas de la ronda 2: cada una recibe preguntas, y solo de su tema (sin falsos positivos por palabras sueltas)
- {const TEMA={podocito:/cambios m|gefs|glomeruloesclerosis|podocit|pedicel|nefrina|podocina|apol1|nphs|barrera|selectiv|finland|colapsante/i,
+ {const TEMA={podocito:/cambios m|gefs|glomeruloesclerosis|podocit|pedicel|nefrina|podocina|apol1|nphs|barrera|selectiv|finland|colapsante|resistente a esteroides/i,
    nd_diabetica:/diab|nodular|kimmelstiel|tervaert|glp|finerenona|semaglutida|irbesart/i,
    mat:/microangiop|\bmat\b|shu|ptt|adamts|shiga|esquistoc|factor h|cfh|radiaci|gemcitabina|vegf|maligna/i,
    adpkd:/poliqu|pkd|adpkd|quist|volum|mayo/i,cilindros:/mieloma|cilindro|cadenas ligeras|gammapat|monoclonal/i,
