@@ -442,7 +442,7 @@ function fxMix(){try{return FXG?(FXG.lee?.3:.6):1}catch(e){return 1}}
 /* herramientas de taller (calculadora, simulador, tabla, lámina): música en 0 como en la app aparte (AUD.tallHerr) */
 function musLevel(){return SND<2||RESP||HIDE||almOn()?0:AUD.mus*Math.min(DUCK?.3:1,TALL==="herr"?AUD.tallHerr:TALL?AUD.tall:1)*(SAYING?.25:1)*fxMix()}
 /* con voz hablando, los efectos a la mitad (la frase se entiende) */
-function fxLevel(){return SND>=1?AUD.fx*(almOn()?.25:1)*(SAYING?.5:1):0}
+function fxLevel(){return SND>=1?AUD.fx*(almOn()?.25:1)*(SAYING?.35:1):0}
 function sndApply(tc){if(MG&&AC){const t=AC.currentTime;MG.gain.setTargetAtTime(musLevel(),t,tc||.12);FG.gain.setTargetAtTime(fxLevel(),t,.02)}const b=$("#bSnd");if(b){b.textContent=["🔇","🔉","🔊"][SND];b.title=["Sonido apagado","Solo efectos (sin música)","Música y efectos"][SND]}}
 /* toque = rota 🔊→🔉→🔇; mantenido ≥500 ms = 🔇 directo (silencio en un toque, p. ej. al entrar un paciente). La alarma no depende de esto (regla 4). */
 function sndSet(v){SND=v;try{localStorage.setItem(SNDK,SND)}catch(e){}sndApply();const t=document.createElement("div");t.className="toast";t.textContent=["🔇 Sonido apagado","🔉 Solo efectos","🔊 Música y efectos"][SND];document.body.appendChild(t);setTimeout(()=>t.remove(),1400);if(SND)sfx.tick()}
@@ -641,7 +641,7 @@ const BRILLO={walk6:{b:.7,a:1.6},walk9:{b:.75,a:1.5},puzzle:{b:.75,a:1.5},/* r7:
 TR.walk5.ch.forEach(c=>{if(c.arp)c.o=(c.o||0)+12});
 for(const [k,o] of Object.entries(BRILLO))TR[k].ch.forEach(c=>{if(c.w==="bass")c.v*=o.b;else if(c.arp)c.v*=o.a});
 /* nivel parejo entre caminatas (−20.5 dBFS RMS ±1.5 dB): corrección en dB por pista, a todas sus voces */
-const GAN={walk3:-.9,walk5:.6,walk6:3.2,walk8:-2.5,walk9:2,/* r6, medido en teléfono: */torre:-2,map:1.5,lab:-3.5,/* r9 */lose:-3};
+const GAN={walk3:-.9,walk5:.6,walk6:3.2,walk8:-2.5,walk9:2,/* r6, medido en teléfono: */torre:-2,map:1.5,lab:-3.5,/* r9 */lose:-5};
 for(const [k,db] of Object.entries(GAN))TR[k].ch.forEach(c=>c.v*=Math.pow(10,db/20));
 const MUS={key:"",tr:null,step:0,next:0,bpm:120,tp:0,g:null,play:0,pass:0,rj:0,tot:0,rot:null,ri:0};
 const COMBAT={wild:1,trainer:1,boss:1,boss2:1,boss3:1};

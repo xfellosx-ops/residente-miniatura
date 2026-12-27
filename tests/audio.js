@@ -264,6 +264,7 @@ const path=require('path');const {chromium}=require('playwright');
   T(f.tick.st<f.ok.st-15,'tick no queda muy por debajo de ok: '+f.tick.st);T(f.small.st>f.ok.st&&f.lvlup.st>f.small.st,'escala de efectos ok < small < lvlup: '+[f.ok.st,f.small.st,f.lvlup.st]);
   for(const k of ['gAtk','gGolpe'])T(f[k].st>=-23&&f[k].st<=-17&&f[k].st>=f.ok.st-2,'golpe de la guardia tapado (≈ −20 dB, no por debajo de ok −2): '+k+' '+f[k].st+' ok '+f.ok.st);
   T(f.okVoz.st<=f.ok.st-4,'los efectos no bajan con la voz: '+f.okVoz.st+' vs '+f.ok.st);
+  T(a.f1.st>=-11,'seguridad: la fase 1 de la alarma no debe bajar de −11 dB RMS: '+a.f1.st);
   T(a.f2.st-a.f1.st>=3&&a.f3.st>a.f2.st&&a.f4.st>a.f3.st,'escalada de la alarma (f2 ≥ f1 + 3 dB, f2 < f3 < f4): '+JSON.stringify(a));
   if(L.maq.alta)T(L.maq.alta.st-L.maq.media.st>=2.5&&L.maq.alta.st-L.maq.media.st<=4.5&&L.maq.alta.st>f.ok.st,'máquina ALTA ≈ +3 dB sobre MEDIA y sobre ok: '+JSON.stringify(L.maq)+' ok '+f.ok.st);
   if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(L))}
