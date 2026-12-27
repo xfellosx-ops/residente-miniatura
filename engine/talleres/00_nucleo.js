@@ -10,7 +10,8 @@ const tN=(x,d=1)=>(x==null||!isFinite(x))?"—":(+x).toLocaleString("es-MX",{max
 const tCl=(x,a,b)=>Math.max(a,Math.min(b,x));
 
 /* Hub. Dentro de cualquier taller la música queda baja (tallSet) y vuelve a su nivel al salir;
-   en calculadoras, simuladores, tablas y láminas ("herr") la alarma es DISCRETA y no escala; en los casos, normal. */
+   en calculadoras, simuladores, tablas y láminas ("herr") la alarma empieza DISCRETA y escala tarde (2 min: vibración doble
+   y destello; 3.5 min: fase 2); en los casos, normal. */
 function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;music("puzzle",{bpm:100});$("#ttl").textContent="🧪 TALLERES";OVER=drawVacio;
  const me=()=>talleres(back),S=tS(),grupos=[];TALLERES.forEach(t=>{const g=t.grupo||"Otros";if(!grupos.includes(g))grupos.push(g)});
  pn.innerHTML='<div class="who" data-mj>🧪 TALLERES CLÍNICOS</div><div class="box small">Calculadoras para la guardia, casos donde tus decisiones cambian al paciente y explicaciones visuales. Para estudiar el Consejo, empieza por ácido-base y agua/sodio.</div>'+
