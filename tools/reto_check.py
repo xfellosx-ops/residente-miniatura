@@ -8,7 +8,7 @@ BK = [(q["id"], pal((q.get("caso") or "") + " " + q["enunciado"] + " " + q["opci
 REQ = ["id", "serie_id", "orden", "tema", "subtema", "dificultad", "caso", "continuacion", "enunciado", "opciones", "clave", "explicaciones", "perla", "referencias", "origen"]
 NIV = {"dificil", "muy_dificil", "experto", "mortal"}
 mal, larga, letras, todas, ids = [], 0, collections.Counter(), [], set()
-for f in sys.argv[1:]:
+for f in [a for a in sys.argv[1:] if not a.startswith("--")]:
     for q in json.loads(pathlib.Path(f).read_text(encoding="utf-8")):
         i = q.get("id", "?"); todas.append(q)
         if i in ids: mal.append(f"{i}: id repetido")
@@ -31,6 +31,13 @@ for f in sys.argv[1:]:
         pos = [k for k, v in x.items() if re.match(r"\s*(Correct[oa]\b)", v or "")]
         if pos and pos != [q["clave"]]: mal.append(f"{i}: «Correcto» en {pos}, clave {q['clave']}")
         if len(q["explicaciones"][q["clave"]].split()) > 120: mal.append(f"{i}: explicación de la clave muy larga")
+        if "--board" in sys.argv:
+            nw = len((q.get("caso") or "").split())
+            if q["orden"] == 1 and not (100 <= nw <= 260): mal.append(f"{i}: caso de {nw} palabras (board: 100–260)")
+            if q["orden"] == 1 and len(q.get("labs") or []) < 4: mal.append(f"{i}: sin tabla de laboratorio (≥4 filas)")
+            for r in q.get("labs") or []:
+                if not (isinstance(r, list) and 2 <= len(r) <= 3 and all(isinstance(c, str) for c in r)): mal.append(f"{i}: fila de labs mal formada {r}"); break
+            if any(len(v.split()) > 14 for v in ops.values()): mal.append(f"{i}: opción de más de 14 palabras")
         p = pal((q.get("caso") or "") + " " + q["enunciado"] + " " + ops[q["clave"]])
         for bid, bp in BK:
             u = p | bp
