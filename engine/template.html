@@ -3644,9 +3644,14 @@ function avisoPend(){try{const m=sessionStorage.getItem("rm_aviso");if(m){sessio
 /* ===== IMÁGENES DE ESTUDIO: paquete PERSONAL que el usuario carga desde su dispositivo (figuras de sus libros).
    No viajan en el juego ni en el repositorio (derechos de autor y peso): se guardan en IndexedDB de ese dispositivo.
    data/imagenes_map.json dice qué figura acompaña a cada pregunta {id: {f: archivo, pie, src}}; una figura puede servir a varias. ===== */
+let IMGC={};try{IMGC=JSON.parse(localStorage.getItem("rm_imgc")||"{}")||{}}catch(e){}
+function imgcSave(){try{localStorage.setItem("rm_imgc",JSON.stringify(IMGC))}catch(e){}if(SYNC.col)withT(SYNC.col.doc("imgmap").set({v:JSON.stringify(IMGC),t:Date.now()}),10000).catch(()=>{})}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 const IDBI={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((ok,ko)=>{try{const r=indexedDB.open("rm_img",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>{this.db=r.result;ok(r.result)};r.onerror=()=>ko(r.error)}catch(e){ko(e)}})},
  put(k,v){return this.open().then(db=>new Promise((ok,ko)=>{const t=db.transaction("f","readwrite");t.objectStore("f").put(v,k);t.oncomplete=ok;t.onerror=()=>ko(t.error)}))},
- get(k){return this.open().then(db=>new Promise(ok=>{const r=db.transaction("f").objectStore("f").get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})).catch(()=>null)},
+ get0(k){return this.open().then(db=>new Promise(ok=>{const r=db.transaction("f").objectStore("f").get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})).catch(()=>null)},
+ /* si este navegador borró la copia local, la trae de tu nube (assets del artefacto) y la vuelve a guardar aquí */
+ get(k){return this.get0(k).then(b=>b||(IMGC[k]?fetch("/_blob/"+IMGC[k]).then(r=>r.ok?r.blob():null).then(b=>{if(b)this.put(k,b).catch(()=>{});return b}).catch(()=>null):null))},
  count(){return this.open().then(db=>new Promise(ok=>{const r=db.transaction("f").objectStore("f").count();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(0)})).catch(()=>0)}};
 function imgDe(q){return q&&IMGMAP[q.id]||null}
 /* muestra la figura (si este dispositivo tiene el paquete) dentro del contenedor dado */
@@ -3700,7 +3705,11 @@ function ampliaImg(u,x){const d=document.createElement("div");d.id="imgfull";d.s
  im.onclick=ev=>{const r=im.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height;z=!z;fit();im.style.cursor=z?"zoom-out":"zoom-in";if(z){sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2}};
  const cerrar=()=>{d.remove();removeEventListener("keydown",k,true);removeEventListener("resize",fit)},k=e=>{if(e.key==="Escape"||e.key==="Backspace"){e.stopPropagation();e.preventDefault();cerrar()}};
  d.querySelector("button").onclick=cerrar;addEventListener("keydown",k,true)}
-async function cargarImgs(files,msg){let n=0;for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;try{await IDBI.put(f.name.replace(/_https_t_me_\w*?(\.\w+)$/,"$1"),f);n++}catch(e){}}const t=await IDBI.count();msg("📷 Guardadas "+n+" imágenes (total en este dispositivo: "+t+"). Aparecen tras responder las preguntas que las usan.")}
+async function cargarImgs(files,msg){let n=0,nu=0,fallo=0;const L=[];for(const f of files){if(!/\.(webp|png|jpe?g)$/i.test(f.name))continue;const k=f.name.replace(/_https_t_me_\w*?(\.\w+)$/,"$1");try{await IDBI.put(k,f);n++;L.push([k,f])}catch(e){}}
+ let A=null;try{A=window.claude&&claude.use?await withT(claude.use("assets"),12000):null}catch(e){A=null}
+ if(A){for(const [k,f] of L){if(IMGC[k])continue;msg("☁ Subiendo a tu nube "+(nu+1)+"/"+L.length+"…");try{const r=await withT(A.upload(f),60000);if(r&&r.id){IMGC[k]=r.id;nu++}}catch(e){fallo++}}imgcSave()}
+ const t=await IDBI.count(),nc=Object.keys(IMGC).length;
+ msg("📷 Guardadas "+n+" imágenes. "+(A?"☁ En tu nube: "+nc+(fallo?" ("+fallo+" no se subieron; vuelve a cargarlas)":"")+". Se recuperan solas aunque cierres la app o cambies de dispositivo.":"Solo en este dispositivo (abre el juego desde el enlace de claude.ai para guardarlas en tu nube)."))}
 function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("title");OVER=drawTitle;drawTitle();hud();$("#ttl").textContent="EL RESIDENTE MINIATURA";const multi=LEVELS.length>1;const LG=logros(),got=LG.filter(x=>x[2]);const cd=G.cdd&&G.cdd.f===hoyF();
  const D0=diaHoy(),due0=dueCount(),pc0=Math.min(100,Math.round(100*D0.n/Math.max(1,D0.meta))),tile=(id,e,t)=>'<button class="btn alt" id="'+id+'"><span class="e">'+e+'</span>'+t+'</button>';
  pn.innerHTML='<div class="hoytop"><span>📅 <b>'+daysLeft()+'</b> días</span><span>🔥 '+racha()+'</span><span>Hoy <b>'+D0.n+'/'+D0.meta+'</b></span><span>🔁 '+due0+'</span></div><div class="bar thin"><i style="width:'+pc0+'%"></i></div>'+
@@ -4350,7 +4359,8 @@ async function syncPull(){const snap=await withT(SYNC.col.get(),10000);const ts=
  const aplicar=()=>{ks.forEach(k=>{localStorage.setItem(k,nuevos[k].v);ts[k]=nuevos[k].t;up[k]=nuevos[k].t});localStorage.setItem("rm_ts",JSON.stringify(ts));localStorage.setItem("rm_pushed",JSON.stringify(up));location.reload()};
  if(MODE==="title")aplicar();else modal("Hay avance más reciente guardado desde otro dispositivo ("+ks.length+" partes). ¿Cargarlo ahora? Si sigues jugando aquí sin cargarlo, este dispositivo lo reemplazará.",aplicar,"CARGAR");return ks.length}
 async function syncInit(){try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const uid=await user.id();if(!uid)return;
-  SYNC.db=db;SYNC.col=db.collection("data/users/"+uid);cloud("up","Conectando…");try{await syncPull()}catch(e){cloud("off","Sin conexión: se guarda aquí y se sube al reconectar")}
+  SYNC.db=db;SYNC.col=db.collection("data/users/"+uid);cloud("up","Conectando…");
+  withT(SYNC.col.doc("imgmap").get(),10000).then(d=>{const x=d&&d.data&&d.data();if(x&&typeof x.v==="string"){const m=JSON.parse(x.v)||{};let c=0;for(const k in m)if(!IMGC[k]){IMGC[k]=m[k];c++}if(c)try{localStorage.setItem("rm_imgc",JSON.stringify(IMGC))}catch(e){}}}).catch(()=>{});try{await syncPull()}catch(e){cloud("off","Sin conexión: se guarda aquí y se sube al reconectar")}
   await syncPush();setInterval(syncPush,30000);addEventListener("online",()=>syncPush());document.addEventListener("visibilitychange",()=>{if(document.hidden)syncPush()})}catch(e){}}
 function gameFile(){const T="scr"+"ipt";/* quita cualquier otro programa que el visor haya inyectado; deja solo el motor */
  return SRC_HTML.replace(new RegExp("<"+T+"(?![^>]*id=\"eng\")[^>]*>[\\s\\S]*?</"+T+">","g"),"")}
