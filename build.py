@@ -23,6 +23,7 @@ ESCENAS = json.loads(_es.read_text(encoding="utf-8")) if _es.exists() else []
 _pb = root / "data/pruebas.json"
 PRUEBAS = json.loads(_pb.read_text(encoding="utf-8")) if _pb.exists() else []
 # minijuegos de apoyo: cada data/minijuegos/<mazo>.json entra como MJ.<mazo>
+RETO = [q for f in sorted((root / "data/reto").glob("lote*.json")) for q in json.loads(f.read_text(encoding="utf-8"))] if (root / "data/reto").exists() else []
 MJ = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((root / "data/minijuegos").glob("*.json"))} if (root / "data/minijuegos").exists() else {}
 # número de versión visible en la pantalla de inicio: cuenta de commits + fecha (sirve para saber qué copia tiene cada dispositivo)
 import subprocess, datetime
@@ -132,7 +133,7 @@ def write(levels, title, names, pwa=False):
                 if it["c"] in LIBRES and k in LIBRES[it["c"]]: it[k] = LIBRES[it["c"]][k]
     MJ["atlas"] = {c: [{"f": x["f"], "m": x.get("m", "")} for x in (g if isinstance(g, list) else [g])] for c, g in ELEG.items() if c in MJ.get("atlas_dx", {})}
     tt = t.replace("/*__TALLERES__*/", "\n".join(f.read_text(encoding="utf-8") for f in sorted((root / "engine/talleres").glob("*.js"))))
-    out = tt.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__PRUEBAS__", dump(PRUEBAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP)).replace("__MJ__", dump(MJ))
+    out = tt.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__PRUEBAS__", dump(PRUEBAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP)).replace("__MJ__", dump(MJ)).replace("__RETO__", dump(RETO))
     out = KAL(out)  # hipopotasemia/hiperpotasemia en todo el contenido
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)

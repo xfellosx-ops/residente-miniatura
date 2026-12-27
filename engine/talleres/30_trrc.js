@@ -80,6 +80,37 @@ const TRRC_BOL_SINCIT=TRRC_BOLSAS.filter(b=>!(b.c[7]>0)).map(b=>[b.id,(b.g==="ho
 const TRRC_SAL={glu:{n:"Gluconato de calcio 10 %",mmol:.2325,mg:9.3},clo:{n:"Cloruro de calcio 10 %",mmol:.68,mg:27.3}};
 const trrcCaTot=(x,u)=>u==="mg"?x*.2495:x;       // Ca total mg/dL → mmol/L (1 mg/dL = 0.2495 mmol/L)
 const trrcCaIon=(x,u)=>u==="mg"?x/4.008:x;       // Ca iónico mg/dL → mmol/L (1 mmol/L = 4.008 mg/dL)
+
+/* ---------- Ca iónico ESTIMADO (modelos didácticos, no validados) ----------
+   1) POSTFILTRO. Curva dosis-respuesta del citrato por interpolación lineal entre los puntos
+   que reportan los protocolos (SOHO 3.0, Ci-Ca, Delphi 2026): alrededor de 3 mmol/L de sangre
+   deja el circuito en 0.25–0.35 mmol/L. Se escala por el Ca iónico del paciente (referencia 1.15). */
+const TRRC_ICA_DR=[[1.5,.60],[2,.45],[2.5,.36],[3,.30],[3.5,.26],[4,.22],[4.5,.19],[5,.17],[6,.14]];
+function trrcICaPost(citd,icaPre){const d=Math.max(0,trrcNum(citd,3)),T=TRRC_ICA_DR,ref=Math.max(.4,trrcNum(icaPre,1.15))/1.15;
+ let y;if(d<=T[0][0])y=T[0][1]+(T[0][0]-d)*.30; else if(d>=T[T.length-1][0])y=T[T.length-1][1];
+ else{y=T[T.length-1][1];for(let i=1;i<T.length;i++)if(d<=T[i][0]){const a=T[i-1],b=T[i];y=a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0]);break}}
+ return tCl(y*ref,.05,1.4)}
+/* 2) SISTÉMICO. Balance de calcio simplificado: entra el calcio de la infusión y el de las bolsas,
+   sale el calcio ultrafiltrable del efluente (Ca total del paciente diluido por la predilución ×
+   fracción ultrafiltrable: ≈ 0.70 con citrato —el complejo Ca-citrato filtra— y ≈ 0.55 sin él).
+   El balance neto se reparte en el líquido extracelular (≈ 20 % del peso); se supone que la mitad
+   del calcio que entra o sale aparece como iónico (el resto se une a proteínas o al citrato). */
+const TRRC_FION=.5, TRRC_CA_META=[1,1.2];
+function trrcCaBal(v,R){
+ const peso=R.peso,vec=.2*peso,cit=R.cit;
+ const caTot=Math.max(1,trrcCaTot(trrcNum(v.catot,8.4),v.ucat||"mg"));
+ const icaSis=tCl(trrcCaIon(trrcNum(v.icasis,1.1),v.uicas||"mmol"),.3,2);
+ const fuf=cit?.7:.55,dilu=R.qp>0?R.qp/(R.qp+R.pre):1,caEfl=caTot*dilu*fuf,perd=caEfl*R.qe/1000;
+ const bD=trrcBol(v.bdial),bP=trrcBol(v.bpost),bB=trrcBol(v.bpbp);
+ const aporteB=((bD&&R.qd>0?bD.c[2]*R.qd:0)+(bP&&R.qpost>0?bP.c[2]*R.qpost:0)+(bB&&R.qpbp>0?bB.c[2]*R.qpbp:0)+(R.qpre>0?0:0))/1000;
+ const infu=cit?R.camm:0,neto=infu+aporteB-perd;
+ const dTot6=vec>0?neto*6/vec:0,dIon6=TRRC_FION*dTot6;
+ const tend=dIon6>.08?"sube":dIon6<-.08?"baja":"se mantiene";
+ const meta=(TRRC_CA_META[0]+TRRC_CA_META[1])/2,falta=meta-icaSis;
+ const extra=vec>0?falta*vec/TRRC_FION/6:0;                 // mmol/h de más (o de menos) para llegar a la meta en 6 h
+ const objetivo=Math.max(0,infu+extra),cac=Math.max(1,trrcNum(R.cac,trrcNum(v.cac,186)));
+ return {vec,caTot,icaSis,fuf,dilu,caEfl,perd,aporteB,infu,neto,dTot6,dIon6,tend,extra,objetivo,
+  mlObjetivo:objetivo/cac*1000,ica6:tCl(icaSis+dIon6,.2,2),meta}}
 // mezcla: sal, ámpulas, mL por ámpula, dil ("0" directo | "100" | "250" | "500" | "1000" | "otro"), volotro, prep ("aforo" = volumen final | "suma" = bolsa + ámpulas)
 function trrcMezcla(v){const s=TRRC_SAL[v.sal]||TRRC_SAL.glu,amp=Math.max(0,trrcNum(v.amp,20)),ml=Math.max(0,trrcNum(v.mlamp,10)),vca=amp*ml;
  const dil=String(v.dil==null?"250":v.dil),vb=dil==="0"?0:dil==="otro"?Math.max(0,trrcNum(v.volotro,830)):+dil||0;
@@ -104,6 +135,13 @@ function trrcSugAnti(v){const s=v.sangrado||"no",pl=trrcNum(v.plaq,200),met=v.me
  if(s==="activo")return{cod:"citrato",t:"Citrato regional; sin heparina",n:"Sangrado activo: KDIGO sugiere citrato antes que no anticoagular (2C). Sin citrato: sin anticoagulación, Qb alto y predilución.",lv:"warn"};
  if(s==="riesgo"||pl<50)return{cod:"citrato",t:"Citrato regional",n:"Riesgo alto de sangrado o plaquetas < 50 mil: citrato y nada de heparina (KDIGO 2C).",lv:"ok"};
  return{cod:"citrato",t:"Citrato regional (de elección)",n:"KDIGO sugiere citrato antes que heparina si no hay contraindicación (2B). Sin citrato: heparina según tu hoja (bolo 30–70 UI/kg, 5–10 UI/kg/h, TTPa 40–45 s).",lv:"ok"}}
+/* Ajuste de la heparina por TTPa (hoja de TRRC de su hospital: meta 40–45 s, pasos de 100 UI/h;
+   SOHO 3.0: 10 UI/kg/h si TTPa < 40, 5 si 40–60, suspender si > 60). */
+function trrcAjusteTTPa(ttpa,uih){const t=trrcNum(ttpa,38),u=Math.max(0,trrcNum(uih,500));
+ if(t<40)return{t:"sube 100 UI/h → "+tN(u+100,0)+" UI/h",lv:"warn",n:"TTPa < 40 s: infracoagulado, el filtro coagula antes. Recontrola en 6 h."};
+ if(t<=45)return{t:"sin cambio ("+tN(u,0)+" UI/h)",lv:"ok",n:"TTPa 40–45 s: en meta. Control cada 6 h las primeras 24 h, luego cada 8 y después cada 12 h."};
+ if(t<=60)return{t:"baja 100 UI/h → "+tN(Math.max(0,u-100),0)+" UI/h",lv:"warn",n:"Arriba de la meta de tu hoja (40–45 s); con el nomograma SOHO (45–60 s) todavía se acepta: decide por el riesgo de sangrado."};
+ return{t:"SUSPENDE la heparina",lv:"bad",n:"TTPa > 60 s: riesgo de sangrado. Suspende, recontrola en 4–6 h y reinicia a la mitad de la dosis o pasa a citrato."}}
 function trrcCoher(v){const sg=trrcSugAnti(v),a=v.anti||"citrato",s=v.sangrado||"no",pl=trrcNum(v.plaq,200);
  if(a==="heparina"&&(v.tih&&v.tih!=="no"))return["⚠ Heparina con TIH: suspéndela YA","bad"];
  if(a==="heparina"&&(s!=="no"||pl<50))return["Heparina con riesgo de sangrado: cambia a citrato o sin anticoagulante","bad"];
@@ -148,7 +186,7 @@ function trrcCalc(v){
  const citinf=cit?qpbp*citc/1000:0;                               // mmol/h infundidos
  const frem=Math.min(.9,qe/(qp+pre));                             // fracción removida en el efluente (estimada)
  const citpac=citinf*(1-frem);                                    // carga que llega al paciente (mmol/h)
- const icap=cit?Math.min(1.1,Math.max(.05,2.6*Math.exp(-.7*citd))):null;   // iCa POSTfiltro estimado
+ const icap=cit?trrcICaPost(citd,trrcCaIon(trrcNum(v.icasis,1.15),v.uicas||"mmol")):null;   // iCa POSTfiltro estimado (curva dosis-respuesta)
  const met=v.met||"normal",kmet=met==="higado"?2.4:met==="lactato"?1.8:1;
  const ratio=cit?Math.min(4,2+.012*citpac*kmet):null;             // Ca total / iónico estimado
  const caml=Math.max(0,trrcNum(v.ca,60)),cac=Math.max(1,trrcNum(v.cac,39.5));
@@ -184,13 +222,18 @@ function trrcCalc(v){
  if(qpost>0&&malUso(bP))al.push("REPOSICIÓN POST NO APTA");
  if(cit&&icap>.5)al.push("iCa POSTFILTRO ALTO");
  if(cit&&ratio>=2.5)al.push("ACUMULACIÓN DE CITRATO");
+ if(hep&&trrcNum(v.ttpa,38)>60)al.push("TTPa > 60 s");
+ if(anti==="ninguna"&&ff>20)al.push("FF ALTA SIN ANTICOAG.");
  if(mod!=="scuf"&&dosis<15)al.push("DOSIS BAJA");
  if(nuf>1.75)al.push("UF NETA RÁPIDA");
  return {peso,hto,mod,anti,qb,qpre,qpost,qd,quf,qpbp,pre,qp,quft,ff,fd,qrmax,qe,dosis,dosisFD,sup,kuf,coag,citc,citd,
   pacc,ppre,pefl,pret,tmp,dpf,qbqe,citinf,citpac,frem,icap,ratio,camm,caml,cac,caperd,balance,nuf,entregada,funbun,hora,vida,al,cit,hep,hepbolo,hepinf,caBolsa,pbpSinCit}
 }
 const TRRC_MOD=[["cvvhdf","CVVHDF (difusión+convección)"],["cvvhd","CVVHD (difusión)"],["cvvh","CVVH (convección)"],["scuf","SCUF (solo líquido)"]];
-const TRRC_ANTI=[["citrato","Citrato regional"],["heparina","Heparina no fraccionada"],["ninguna","Sin anticoagulación"]];
+const TRRC_ANTI=[["citrato","🍋 Citrato regional"],["heparina","💉 Heparina no fraccionada"],["ninguna","🚫 Sin anticoagulación"]];
+// Visibilidad de los campos según la anticoagulación elegida (ver tCalc: campo.ver)
+const TRRC_VER={cit:v=>(v.anti||"citrato")==="citrato",hep:v=>v.anti==="heparina",nocit:v=>(v.anti||"citrato")!=="citrato",
+ nada:v=>v.anti==="ninguna"};
 const TRRC_ACC=[["bien","Funciona bien"],["limite","Al límite / posicional"],["mal","Disfunción / acodado"]];
 const TRRC_MET=[["normal","Normal"],["higado","Falla hepática grave"],["lactato","Lactato > 4 y en ascenso"]];
 const trrcNivFF=f=>f>25?"bad":f>20?"warn":"ok";
@@ -319,6 +362,7 @@ function trrcVivo(x,v){const cv=x.canvas;cv.__v=v;if(cv.__loop)return;cv.__loop=
 const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
  intro:'Programa la máquina como en tu hoja y mírala en vivo. Elige filtro y bolsas por nombre: precargan sus datos y los puedes editar. <b>Pantalla estilo monitor, sin marcas.</b> Verifica contra el equipo real y el inserto local.',
  campos:[
+  {k:"anti",lab:"① ANTICOAGULACIÓN (elige primero)",v:"citrato",opts:TRRC_ANTI},
   {k:"mod",lab:"Modalidad",v:"cvvhdf",opts:TRRC_MOD},
   {k:"filtro",lab:"Filtro",v:"st150",opts:TRRC_FIL_CRRT},
   {k:"sup",lab:"Superficie del filtro",u:"m²",v:1.5,step:.1},
@@ -326,22 +370,24 @@ const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
   {k:"peso",lab:"Peso",u:"kg",v:70,step:1},
   {k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},
   {k:"qb",lab:"Qb sangre",u:"mL/min",v:150,step:10},
-  {k:"anti",lab:"Anticoagulación",v:"citrato",opts:TRRC_ANTI},
   {k:"sangrado",lab:"Riesgo de sangrado",v:"no",opts:TRRC_SANG},
   {k:"plaq",lab:"Plaquetas",u:"miles/µL",v:180,step:10},
-  {k:"met",lab:"Metabolismo del citrato",v:"normal",opts:TRRC_MET},
+  {k:"met",lab:"Metabolismo del citrato",v:"normal",opts:TRRC_MET,ver:TRRC_VER.cit},
   {k:"tih",lab:"Trombocitopenia por heparina",v:"no",opts:TRRC_TIH},
-  {k:"bpbp",lab:"Bolsa PBP (prefiltro)",v:"pc18",opts:TRRC_BOL_CIT},
-  {k:"citc",lab:"Citrato de la bolsa",u:"mmol/L",v:18,step:1},
-  {k:"citmodo",lab:"Programo el citrato por…",v:"flujo",opts:[["flujo","Flujo de la PBP (como en la hoja)"],["dosis","Dosis meta (mmol/L de sangre)"]]},
-  {k:"qpbpin",lab:"Flujo PBP",u:"mL/h",v:1500,step:100},
-  {k:"citd",lab:"Dosis meta de citrato",u:"mmol/L sangre",v:3,step:.5},
-  {k:"camez",lab:"Mezcla de calcio",v:"hoja",opts:TRRC_MEZ_OPTS},
-  {k:"cac",lab:"Ca de la mezcla",u:"mmol/L",v:186,step:1},
-  {k:"ca",lab:"Infusión de calcio",u:"mL/h",v:15,step:1},
-  {k:"hepbolo",lab:"Heparina: bolo",u:"UI/kg",v:30,step:5},
-  {k:"hepinf",lab:"Heparina: infusión",u:"UI/kg/h",v:8,step:1},
-  {k:"qpre",lab:"Qr PRE sin citrato",u:"mL/h",v:0,step:100},
+  {k:"bpbp",lab:"Bolsa PBP (prefiltro)",v:"pc18",opts:TRRC_BOL_CIT,ver:TRRC_VER.cit},
+  {k:"citc",lab:"Citrato de la bolsa",u:"mmol/L",v:18,step:1,ver:TRRC_VER.cit},
+  {k:"citmodo",lab:"Programo el citrato por…",v:"flujo",opts:[["flujo","Flujo de la PBP (como en la hoja)"],["dosis","Dosis meta (mmol/L de sangre)"]],ver:TRRC_VER.cit},
+  {k:"qpbpin",lab:"Flujo PBP",u:"mL/h",v:1500,step:100,ver:TRRC_VER.cit},
+  {k:"citd",lab:"Dosis meta de citrato",u:"mmol/L sangre",v:3,step:.5,ver:TRRC_VER.cit},
+  {k:"camez",lab:"Mezcla de calcio",v:"hoja",opts:TRRC_MEZ_OPTS,ver:TRRC_VER.cit},
+  {k:"cac",lab:"Ca de la mezcla",u:"mmol/L",v:186,step:1,ver:TRRC_VER.cit},
+  {k:"ca",lab:"Infusión de calcio",u:"mL/h",v:15,step:1,ver:TRRC_VER.cit},
+  {k:"icasis",lab:"Ca iónico del paciente",u:"mmol/L",v:1.1,step:.01,ver:TRRC_VER.cit},
+  {k:"catot",lab:"Ca total del paciente",u:"mg/dL",v:8.4,step:.1,ver:TRRC_VER.cit},
+  {k:"hepbolo",lab:"Heparina: bolo",u:"UI/kg",v:30,step:5,ver:TRRC_VER.hep},
+  {k:"hepinf",lab:"Heparina: infusión",u:"UI/kg/h",v:8,step:1,ver:TRRC_VER.hep},
+  {k:"ttpa",lab:"TTPa actual",u:"s",v:38,step:1,ver:TRRC_VER.hep},
+  {k:"qpre",lab:"Qr PRE sin citrato",u:"mL/h",v:0,step:100,ver:TRRC_VER.nocit},
   {k:"bdial",lab:"Bolsa de dializante",v:"pkb22",opts:TRRC_BOL_OPTS},
   {k:"qd",lab:"Qd dializante",u:"mL/h",v:500,step:100},
   {k:"bpost",lab:"Bolsa de reposición POST",v:"pkb22",opts:TRRC_BOL_OPTS},
@@ -366,14 +412,27 @@ const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",
   if(R.cit){
    out.push({lab:"Citrato que administras",val:R.citinf,u:"mmol/h",d:1,nivel:"ok",nota:"PBP "+tN(R.qpbp,0)+" mL/h × "+tN(R.citc,0)+" mmol/L. Al paciente llega ≈ "+tN(R.citpac,1)+" mmol/h (se va ≈ "+tN(R.frem*100,0)+" % al efluente)."});
    out.push({lab:"Dosis de citrato en la sangre",val:R.citd,u:"mmol/L",d:2,nivel:R.citd<2.5||R.citd>4.5?"warn":"ok",nota:"Meta habitual 3–4 mmol/L de sangre (o la de tu protocolo). Para 3 mmol/L con este Qb: "+tN(3*R.qb*60/R.citc,0)+" mL/h de PBP."});
-   out.push({lab:"Ca iónico POSTfiltro (estimado)",val:R.icap,u:"mmol/L",d:2,nivel:R.icap>.5?"bad":R.icap>.4?"warn":R.icap<.2?"warn":"ok",nota:"Meta 0.25–0.35 (tu hoja: 0.2–0.4 mmol/L = 0.8–1.6 mg/dL)."});
-   out.push({lab:"Ca total / Ca iónico (estimado)",val:R.ratio,d:2,nivel:R.ratio>=2.5?"bad":R.ratio>2.3?"warn":"ok",nota:"≥ 2.5 indica acumulación de citrato (Delphi 2026). Ambos en las MISMAS unidades."});
-   out.push({lab:"Calcio repuesto",val:tN(R.camm,2)+" mmol/h = "+tN(R.camm*40.08,0)+" mg/h",nivel:R.camm<R.caperd*.6?"warn":"ok",nota:"Mezcla de "+tN(R.cac,0)+" mmol/L a "+tN(R.caml,0)+" mL/h. Pérdida estimada en el efluente ≈ "+tN(R.caperd,1)+" mmol/h. Ajusta por iCa del paciente (tu hoja: 1.1–1.29)."});
+   const B=trrcCaBal(v,R);
+   out.push({lab:"Ca iónico POSTFILTRO (estimado)",val:R.icap,u:"mmol/L",d:2,nivel:R.icap>.5?"bad":R.icap>.4?"warn":R.icap<.2?"warn":"ok",
+    nota:"ESTIMACIÓN por interpolación de la curva dosis-respuesta: "+tN(R.citd,2)+" mmol/L de sangre → "+tN(R.icap,2)+" mmol/L ("+tN(R.icap*4.008,2)+" mg/dL). Meta 0.25–0.35 (tu hoja 0.2–0.4). Mídelo en la gasometría del circuito."});
+   out.push({lab:"Ca iónico SISTÉMICO (tendencia)",val:B.tend+" ≈ "+(B.dIon6>0?"+":"")+tN(B.dIon6,2)+" mmol/L en 6 h",nivel:Math.abs(B.dIon6)>.15?"warn":"ok",
+    nota:"ESTIMACIÓN por balance: entra "+tN(B.infu+B.aporteB,2)+" − sale "+tN(B.perd,2)+" = "+(B.neto>0?"+":"")+tN(B.neto,2)+" mmol/h, repartido en "+tN(B.vec,1)+" L de LEC (20 % del peso). De "+tN(B.icaSis,2)+" pasaría a ≈ "+tN(B.ica6,2)+" mmol/L."});
+   out.push({lab:"Infusión de calcio para la meta 1.0–1.2",val:tN(B.objetivo,2)+" mmol/h = "+tN(B.mlObjetivo,0)+" mL/h",nivel:Math.abs(B.extra)>.5?"warn":"ok",
+    nota:(Math.abs(B.extra)<.05?"Sigue igual: ":(B.extra>0?"Sube ":"Baja ")+tN(Math.abs(B.extra),2)+" mmol/h ("+tN(Math.abs(B.extra)/Math.max(1,R.cac)*1000,0)+" mL/h): ")+"ahora pasas "+tN(R.camm,2)+" mmol/h a "+tN(R.caml,0)+" mL/h. Tu hoja pide 1.1–1.29 mmol/L."});
+   out.push({lab:"Ca total / Ca iónico (estimado)",val:R.ratio,d:2,nivel:R.ratio>=2.5?"bad":R.ratio>2.3?"warn":"ok",nota:"≥ 2.5 indica ACUMULACIÓN de citrato (Delphi 2026): baja el Qb, sube el Qd o suspende el citrato. Ambos en las MISMAS unidades. Medido: "+tN(B.caTot/Math.max(.2,B.icaSis),2)+"."});
+   out.push({lab:"Calcio repuesto",val:tN(R.camm,2)+" mmol/h = "+tN(R.camm*40.08,0)+" mg/h",nivel:R.camm<B.perd*.6?"warn":"ok",nota:"Mezcla de "+tN(R.cac,0)+" mmol/L a "+tN(R.caml,0)+" mL/h. Pérdida por el efluente ≈ "+tN(B.perd,1)+" mmol/h (Ca ultrafiltrable "+tN(B.caEfl,2)+" mmol/L × "+tN(R.qe,0)+" mL/h)."});
    if(R.caBolsa)out.push({lab:"⚠ Bolsa con calcio",val:"no con citrato",nivel:"bad",nota:"El calcio de la bolsa reintroduce calcio libre al circuito y obliga a más citrato (Delphi 2026). Usa una sin calcio: Prismocal B22, Biphozyl, Ci-Ca."});
    if(R.pbpSinCit)out.push({lab:"⚠ La bolsa PBP no lleva citrato",val:"elige una solución de citrato",nivel:"bad"});
   }
-  if(R.hep)out.push({lab:"Heparina programada",val:"bolo "+tN(R.hepbolo,0)+" UI · "+tN(R.hepinf,0)+" UI/h",nivel:R.hepinf/R.peso>10||R.hepbolo/R.peso>70?"warn":"ok",
-   nota:"Tu hoja: bolo 30–70 UI/kg (o 500–2000 UI), infusión 5–10 UI/kg/h (o 300–500 UI/h); TTPa meta 40–45 s: < 40 sube ≥ 100 UI/h, > 45 baja 100 UI/h."});
+  if(R.hep){out.push({lab:"Heparina programada",val:"bolo "+tN(R.hepbolo,0)+" UI · "+tN(R.hepinf,0)+" UI/h",nivel:R.hepinf/R.peso>10||R.hepbolo/R.peso>70?"warn":"ok",
+   nota:"Tu hoja: bolo 30–70 UI/kg (o 500–2000 UI), infusión 5–10 UI/kg/h (o 300–500 UI/h), prefiltro."});
+   const tt=trrcNum(v.ttpa,38),aj=trrcAjusteTTPa(tt,R.hepinf);
+   out.push({lab:"Ajuste por TTPa ("+tN(tt,0)+" s)",val:aj.t,nivel:aj.lv,nota:aj.n});}
+  if(R.anti==="ninguna"){const prefrac=R.quft>0?100*R.pre/R.quft:0;
+   out.push({lab:"Sin anticoagulación: predilución",val:tN(prefrac,0)+" % del líquido va PRE",nivel:prefrac<60?"warn":"ok",
+    nota:"Sin anticoagulante, la predilución y una FF baja son las dos defensas del filtro: pasa la reposición a PRE (idealmente ≥ 60–100 %) y baja el Qr POST."});
+   out.push({lab:"Sin anticoagulación: FF",val:R.ff,u:"%",d:1,nivel:R.ff>20?"bad":R.ff>15?"warn":"ok",
+    nota:"Aquí conviene FF ≤ 15–20 % (más estricto que el 25 % habitual): sube el Qb, pasa convección a Qd y evita hemoconcentrar. Lavados con 100–200 mL de solución salina según tu protocolo."});}
   out.push({lab:"Presiones (acceso/pre/efl/retorno)",val:R.pacc+" / "+R.ppre+" / "+R.pefl+" / "+R.pret,u:"mmHg",nivel:R.pacc<-200||R.pret>250?"bad":"ok",nota:"Acceso −50 a −150; prefiltro +100 a +250. Vale más la tendencia que el valor aislado."});
   out.push({lab:"TMP / caída de presión",val:R.tmp+" / "+R.dpf,u:"mmHg",nivel:R.tmp>350||R.dpf>250?"bad":R.tmp>250||R.dpf>150?"warn":"ok",nota:"Más que el umbral, vale la subida desde el basal (> 100 mmHg sobre el inicial avisa). TMP = clogging de poros; caída de presión = fibras coaguladas."});
   out.push({lab:"Vida del filtro prevista",val:R.vida,u:"h",d:0,nivel:R.vida<12?"bad":R.vida<24?"warn":"ok",nota:"Estimación didáctica. RICH: mediana 47 h con citrato vs 26 h con heparina."});
@@ -447,12 +506,15 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   const paso=d=>tN(d,1)+" mmol/h = "+(cac>0?tN(d/cac*1000,0)+" mL/h de tu mezcla":"—");
   const ajCa=sis<.8?"AVISA, suspende citrato 30 min y ↑ "+paso(.8):sis<.9?"↑ "+paso(.4):sis>1.3?"↓ "+paso(.4):"sin cambio";
   const acum=rz>=2.5||(sis<.9&&rz>2.3);
+  const BAL=trrcCaBal(v,R);
   return [
   {lab:"Citrato que administras",val:R.citinf,u:"mmol/h",d:1,nivel:"ok",nota:tN(R.qpbp,0)+" mL/h × "+tN(R.citc,1)+" mmol/L ÷ 1000. Cuenta como convección PRE filtro: suma a la dosis del efluente."},
   {lab:"Dosis de citrato en la sangre",val:R.citd,u:"mmol/L",d:2,nivel:R.citd<2.5||R.citd>4.5?"warn":"ok",nota:"= mmol/h ÷ (Qb × 60 / 1000) = "+tN(R.citinf,1)+" ÷ "+tN(R.qb*.06,1)+" L/h. Meta habitual 3–4 mmol/L (o la de tu protocolo)."},
   {lab:"Flujo de PBP para la meta de "+tN(meta,2),val:qmeta,u:"mL/h",d:0,nivel:"ok",nota:"= meta × Qb × 60 / [citrato]. Diferencia con lo programado: "+tN(qmeta-R.qpbp,0)+" mL/h."},
   {lab:"Citrato que llega al paciente (estimado)",val:R.citpac,u:"mmol/h",d:1,nivel:R.citpac>8?"warn":"ok",nota:"Se va ≈ "+tN(R.frem*100,0)+" % al efluente. Cada mmol metabolizado da 3 mmol de bicarbonato."},
   {lab:"Sodio que aporta la PBP",val:na*R.qpbp/1000,u:"mmol/h",d:0,nivel:na>145?"warn":"ok",nota:na>145?"Citrato concentrado: vigila hipernatremia y usa dializante con Na bajo.":"Solución isotónica: casi no mueve el sodio."},
+  {lab:"Ca iónico POSTfiltro ESPERADO con esta dosis",val:trrcICaPost(R.citd,sis),u:"mmol/L",d:2,nivel:trrcICaPost(R.citd,sis)>.4?"warn":"ok",
+   nota:"ESTIMACIÓN: interpolación de la curva dosis-respuesta (≈ 3 mmol/L de sangre → 0.25–0.35). Compárala con el "+tN(pf,2)+" mmol/L que mediste; manda la gasometría del circuito."},
   {lab:"Ajuste por Ca iónico POSTfiltro",val:ajCit,nivel:pf>.5||pf<.25?"warn":"ok",nota:"Tu hoja: 0.2–0.4 mmol/L (0.8–1.6 mg/dL). Delphi 2026: 0.25–0.35, hasta 0.40 si hay riesgo de acumulación."},
   {lab:"Ca del paciente en mmol/L",val:"total "+tN(tot,2)+" · iónico "+tN(sis,2),nivel:sis<.9||sis>1.3?"warn":"ok",nota:"Total: mg/dL × 0.2495 ("+tN(tot/.2495,1)+" mg/dL). Iónico: mmol/L × 4.008 = "+tN(sis*4.008,2)+" mg/dL. Meta de tu hoja: 1.1–1.29 mmol/L (4.41–5.17 mg/dL)."},
   {lab:"Relación Ca total / iónico",val:rz,d:2,nivel:rz>=2.5?"bad":rz>2.3?"warn":"ok",nota:"Ambos en mmol/L (o ambos en mg/dL): ≥ 2.5 = acumulación (Delphi 2026)."+(mezclado?" ⚠ Si divides "+tN(totIn,1)+" mg/dL entre "+tN(sis,2)+" mmol/L sale "+tN(mezclado,1)+": error de unidades.":"")},
@@ -461,6 +523,10 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   .concat(trrcResMez(M)).concat([
   {lab:acum?"Sospecha de ACUMULACIÓN":"Sin datos de acumulación",val:acum?"baja Qb y/o sube el efluente":"vigilancia habitual",nivel:acum?"bad":"ok",
    nota:acum?"Si no mejora: suspende el citrato y cambia de estrategia. La modalidad difusiva depura más citrato.":"Tu hoja: gasometría del paciente y del circuito a las 2 h y luego cada 6 h."},
+  {lab:"Balance de calcio del paciente (estimado)",val:(BAL.neto>0?"+":"")+tN(BAL.neto,2)+" mmol/h → iCa "+BAL.tend,nivel:Math.abs(BAL.dIon6)>.15?"warn":"ok",
+   nota:"Entra "+tN(BAL.infu+BAL.aporteB,2)+" (infusión "+tN(BAL.infu,2)+" + bolsas "+tN(BAL.aporteB,2)+") − sale "+tN(BAL.perd,2)+" mmol/h. En 6 h: "+(BAL.dIon6>0?"+":"")+tN(BAL.dIon6,2)+" mmol/L de Ca iónico en "+tN(BAL.vec,1)+" L de LEC (20 % del peso); de "+tN(BAL.icaSis,2)+" a ≈ "+tN(BAL.ica6,2)+"."},
+  {lab:"Infusión para la meta de 1.0–1.2 mmol/L",val:tN(BAL.objetivo,2)+" mmol/h = "+tN(BAL.mlObjetivo,0)+" mL/h",nivel:Math.abs(BAL.extra)>.5?"warn":"ok",
+   nota:(Math.abs(BAL.extra)<.05?"Sin cambio.":(BAL.extra>0?"Sube ":"Baja ")+tN(Math.abs(BAL.extra),2)+" mmol/h ("+(cac>0?tN(Math.abs(BAL.extra)/cac*1000,0)+" mL/h":"—")+").")+" Supone que la mitad del calcio que entra aparece como iónico; revalora con la siguiente gasometría."},
   {lab:"Fracción de filtración",val:R.ff,u:"%",d:1,nivel:trrcNivFF(R.ff),nota:"Subir el Qd depura citrato sin subir la FF; subir la convección sí la sube."},
   {lab:"Dosis con el citrato incluido",val:R.dosis,u:"mL/kg/h",d:1,nivel:trrcNivDosis(R.dosis),nota:"Corregida por predilución: "+tN(R.dosisFD,1)+" mL/kg/h."},
   {lab:"Sobrecarga vs acumulación",val:R.ratio>=2.5?"revisa acumulación":"vigila alcalosis",nivel:"ok",
@@ -713,12 +779,19 @@ const TRRC_SOL={id:"trrc_sol",titulo:"Soluciones",
 /* ---------- 2b. PRESCRIPCIÓN INICIAL PASO A PASO (SOHO 3.0) ---------- */
 const TRRC_PRESC={id:"trrc_presc",titulo:"Prescripción inicial paso a paso",
  intro:'Para el paciente nuevo: sigue los siete pasos de la hoja SOHO y sal con la máquina programada. <b>Revalora a la 1.ª, 4.ª y 6.ª hora.</b>',
- campos:[{k:"peso",lab:"Peso actual",u:"kg",v:70,step:1},{k:"pprev",lab:"Peso previo o seco (0 = no lo sé)",u:"kg",v:0,step:1},
+ campos:[{k:"anti",lab:"① ANTICOAGULACIÓN (elige primero)",v:"citrato",opts:TRRC_ANTI},
+  {k:"peso",lab:"Peso actual",u:"kg",v:70,step:1},{k:"pprev",lab:"Peso previo o seco (0 = no lo sé)",u:"kg",v:0,step:1},
   {k:"talla",lab:"Talla",u:"cm",v:165,step:1},{k:"sexo",lab:"Sexo",v:"m",opts:[["m","Hombre"],["f","Mujer"]]},
   {k:"hto",lab:"Hematocrito",u:"%",v:30,step:1},{k:"mod",lab:"Modalidad",v:"cvvhdf",opts:TRRC_MOD},
-  {k:"anti",lab:"Anticoagulación",v:"citrato",opts:TRRC_ANTI},
   {k:"sangrado",lab:"Riesgo de sangrado",v:"no",opts:TRRC_SANG},{k:"plaq",lab:"Plaquetas",u:"miles/µL",v:180,step:10},
-  {k:"met",lab:"Metabolismo del citrato",v:"normal",opts:TRRC_MET},{k:"tih",lab:"Trombocitopenia por heparina",v:"no",opts:TRRC_TIH},
+  {k:"met",lab:"Metabolismo del citrato",v:"normal",opts:TRRC_MET,ver:TRRC_VER.cit},{k:"tih",lab:"Trombocitopenia por heparina",v:"no",opts:TRRC_TIH},
+  {k:"citd",lab:"Dosis meta de citrato",u:"mmol/L sangre",v:3,step:.25,ver:TRRC_VER.cit},
+  {k:"citc",lab:"Citrato de la solución PBP",u:"mmol/L",v:18,step:1,ver:TRRC_VER.cit},
+  {k:"cac",lab:"Ca de tu mezcla",u:"mmol/L",v:186,step:1,ver:TRRC_VER.cit},
+  {k:"icasis",lab:"Ca iónico del paciente",u:"mmol/L",v:1.1,step:.01,ver:TRRC_VER.cit},
+  {k:"catot",lab:"Ca total del paciente",u:"mg/dL",v:8.4,step:.1,ver:TRRC_VER.cit},
+  {k:"hepbolo",lab:"Heparina: bolo",u:"UI/kg",v:30,step:5,ver:TRRC_VER.hep},
+  {k:"hepinf",lab:"Heparina: infusión",u:"UI/kg/h",v:8,step:1,ver:TRRC_VER.hep},
   {k:"fase",lab:"Fase de la terapia con líquidos",v:"optim",opts:[["rescate","Rescate (inestable)"],["optim","Optimización"],["estab","Estabilización"],["destete","Destete"]]},
   {k:"aporte",lab:"Aporte horario",u:"mL/h",v:120,step:10},{k:"diur",lab:"Diuresis",u:"mL/h",v:10,step:5},
   {k:"acum",lab:"Balance acumulado",u:"mL",v:3000,step:500},{k:"k",lab:"Potasio",u:"mmol/L",v:5.2,step:.1}],
@@ -728,13 +801,15 @@ const TRRC_PRESC={id:"trrc_presc",titulo:"Prescripción inicial paso a paso",
   const imc=pa/Math.pow(talla/100,2),pi=(v.sexo==="f"?45.5:50)+.91*(talla-152.4),padj=pi+.4*(pa-pi);
   const pd=pp>0?pp:pa,dkg=pd>=100?25:30,qe=dkg*pd,qb=pd<70?100:pd<100?150:200,qp=qb*60*(1-hto/100),qrmax=.25*qp;
   const neutro=Math.max(0,ap-di);let quf=fase==="rescate"?0:fase==="optim"?neutro:Math.min(neutro+ac/48,Math.max(neutro,1.5*pa));quf=Math.round(quf/10)*10;
-  const qpbp=cit?Math.round(3*qb*60/18):0;let pre=0,post=0,qd=0;
+  const citd=Math.max(.5,trrcNum(v.citd,3)),citc=Math.max(1,trrcNum(v.citc,18)),sinAnti=anti==="ninguna";
+  const qpbp=cit?Math.round(citd*qb*60/citc):0;let pre=0,post=0,qd=0;
   if(mod==="scuf"){pre=post=qd=0}
-  else if(mod==="cvvh"){const conv=Math.max(0,qe-quf);if(cit){pre=qpbp;post=Math.max(0,conv-qpbp)}else{pre=.8*conv;post=.2*conv}}
+  else if(mod==="cvvh"){const conv=Math.max(0,qe-quf);if(cit){pre=qpbp;post=Math.max(0,conv-qpbp)}else if(sinAnti){pre=conv;post=0}else{pre=.8*conv;post=.2*conv}}
   else if(mod==="cvvhd"){pre=qpbp;qd=Math.max(0,qe-quf-qpbp)}
-  else{pre=cit?qpbp:.8*qrmax;post=.2*qrmax;qd=Math.max(0,qe-quf-pre-post)}
+  else{pre=cit?qpbp:sinAnti?qrmax:.8*qrmax;post=sinAnti?0:.2*qrmax;qd=Math.max(0,qe-quf-pre-post)}
   pre=Math.round(pre/50)*50;post=Math.round(post/50)*50;qd=Math.round(qd/50)*50;if(cit)pre=qpbp;
-  const R=trrcCalc({peso:pd,hto,mod,anti,qb,qd,qpre:cit?0:pre,qpost:post,quf,citd:3,citc:18});
+  const R=trrcCalc({peso:pd,hto,mod,anti,qb,qd,qpre:cit?0:pre,qpost:post,quf,citd,citc,ca:trrcNum(v.ca,15),cac:trrcNum(v.cac,186),
+   icasis:trrcNum(v.icasis,1.1),catot:trrcNum(v.catot,8.4),ucat:"mg",uicas:"mmol",met:v.met,qpbpin:qpbp,citmodo:"flujo",hepbolo:v.hepbolo,hepinf:v.hepinf});
   const bolsa=cit?(k>5.5?"dializante SIN calcio con K 2; K 4 al llegar a 4–4.5":"dializante y reposición SIN calcio, K 4"):
    k>6.5?"K 0 solo unas horas, luego K 2":k>5.5?"K 2 y cambia a K 4 al llegar a 4–4.5":"K 4 con calcio, o con fósforo";
   const marcas=cit?"PBP: Prismocitrate 18/0 (o Regiocit). "+(k>5.5?"Dializante: Ci-Ca K2 o Prism0cal unas horas; luego Prismocal B22.":"Dializante y POST: Prismocal B22 (K4, Ca 0) o Biphozyl (con fosfato).")
@@ -755,8 +830,19 @@ const TRRC_PRESC={id:"trrc_presc",titulo:"Prescripción inicial paso a paso",
   {lab:"7 · Fracción de filtración",val:R.ff,u:"%",d:1,nivel:trrcNivFF(R.ff),nota:R.ff>25?"Alta: sube el Qb, pasa POST a Qd o baja la UF.":"Meta ≤ 20–25 %."},
   {lab:"7 · Dosis corregida por predilución",val:R.dosisFD,u:"mL/kg/h",d:1,nivel:R.dosisFD<20?"warn":"ok",nota:"Factor de dilución "+tN(R.fd*100,0)+" %."},
   {lab:"Bolsas",val:bolsa,nivel:cit&&/con calcio/.test(bolsa)?"bad":"ok",nota:"Por nombre: "+marcas+" Con fosfato si la hay: previene la hipofosfatemia. Bolsa con calcio nunca con citrato."},
-  {lab:"Primeros controles",val:cit?"iCa postfiltro y del paciente a 1 h y 4 h":"TTPa y plaquetas cada 6 h",nivel:"ok",
+  {lab:"Primeros controles",val:cit?"iCa postfiltro y del paciente a 1 h y 4 h":anti==="heparina"?"TTPa y plaquetas cada 6 h":"presiones y aspecto del filtro cada hora",nivel:"ok",
    nota:"Después: iCa cada 6–8 h, Ca total cada 24 h (relación total/iónico), electrolitos, P y Mg cada 12 h, gasometría cada 6–8 h. Anota presiones basales."}];
+  if(cit){const B=trrcCaBal(Object.assign({},v,{ucat:"mg",uicas:"mmol"}),R);
+   out.push({lab:"Citrato: "+tN(citd,2)+" mmol/L de sangre",val:tN(qpbp,0)+" mL/h de solución de "+tN(citc,0)+" mmol/L",nivel:citd<2.5||citd>4.5?"warn":"ok",
+    nota:"= "+tN(R.citinf,1)+" mmol/h. PREbomba, nunca después del filtro."});
+   out.push({lab:"Ca iónico POSTfiltro esperado (estimado)",val:R.icap,u:"mmol/L",d:2,nivel:R.icap>.4?"warn":"ok",nota:"Con "+tN(citd,2)+" mmol/L de sangre. Meta 0.25–0.35 (tu hoja 0.2–0.4). Gasometría del circuito a la 1.ª hora."});
+   out.push({lab:"Calcio: arranca con",val:tN(B.perd,2)+" mmol/h = "+tN(B.perd/Math.max(1,trrcNum(v.cac,186))*1000,0)+" mL/h de tu mezcla",nivel:"ok",
+    nota:"Repone la pérdida estimada por el efluente ("+tN(B.caEfl,2)+" mmol/L ultrafiltrable × "+tN(R.qe,0)+" mL/h) y luego se ajusta por el iCa del paciente (meta 1.0–1.2; tu hoja 1.1–1.29)."});}
+  else if(anti==="heparina"){const aj=trrcAjusteTTPa(trrcNum(v.ttpa,38),trrcNum(v.hepinf,8)*pd);
+   out.push({lab:"Heparina",val:"bolo "+tN(Math.max(0,trrcNum(v.hepbolo,30))*pd,0)+" UI · "+tN(Math.max(0,trrcNum(v.hepinf,8))*pd,0)+" UI/h",nivel:"ok",
+    nota:"Prefiltro. Tu hoja: bolo 30–70 UI/kg, 5–10 UI/kg/h, TTPa 40–45 s. Primer TTPa a las 6 h ("+aj.t+")."});}
+  else out.push({lab:"Sin anticoagulación",val:"predilución "+tN(pre,0)+" mL/h y FF "+tN(R.ff,1)+" %",nivel:R.ff>20?"warn":"ok",
+   nota:"Toda la convección va PRE y nada POST: con FF ≤ 15–20 % el filtro dura más. Qb alto, lavados con solución salina y cambia el filtro sin esperar a que coagule del todo."});
   return out},
  formula:'<b>Los siete pasos</b> (hoja SOHO 3.0): 1) Qe = dosis × peso. 2) Qb por peso y Qp = Qb × 60 × (1 − Hto). 3) Quf según la fase de líquidos. 4) Anticoagulación. '+
   '5) Modalidad. 6) Flujos: Qr máx = 0.25 × Qp, 80 % PRE y 20 % POST (con citrato, el PRE es el flujo de la bolsa); Qd = Qe − (Quf + PRE + POST). 7) Comprueba FF y factor de dilución.<br>'+
@@ -1294,6 +1380,51 @@ const TRRC_CASOS=[
 trrcOcultaRx(TRRC_CASOS);
 
 /* ---------- registro ---------- */
+/* ---------- 📐 TODAS LAS FÓRMULAS DEL TALLER (ecuación, unidades y ejemplo numérico) ---------- */
+const TRRC_FORM={titulo:"📐 Fórmulas de TRRC",
+ intro:'Todas las ecuaciones que usa este taller, con sus <b>unidades</b> y un <b>ejemplo numérico</b> (paciente de 70 kg, Hto 30 %, Qb 150 mL/min, PBP de citrato 18 mmol/L a 1500 mL/h, Qd 500, POST 100, UF 100 mL/h). Toca una fila para fijarla.',
+ cols:["Qué","Ecuación","Unidades","Ejemplo"],
+ filas:[
+ ["Agua de plasma (Qp)","Qp = Qb × 60 × (1 − Hto)","mL/h; Qb en mL/min; Hto en fracción","150 × 60 × 0.70 = <b>6300 mL/h</b>"],
+ ["Efluente total (Qe)","Qe = Quf + PBP + Qr<sub>pre</sub> + Qr<sub>post</sub> + Qd<br><small>SCUF: solo Quf · CVVHD: Qd + Quf · CVVH: sin Qd</small>","mL/h","100 + 1500 + 0 + 100 + 500 = <b>2200 mL/h</b>"],
+ ["Dosis del efluente","Dosis = Qe / peso","mL/kg/h","2200 / 70 = <b>31.4 mL/kg/h</b> (meta entregada 20–25; prescribe 25–30)"],
+ ["Factor de dilución (FD)","FD = Qp / (Qp + PRE), con PRE = PBP + Qr<sub>pre</sub>","fracción","6300 / (6300 + 1500) = <b>0.81</b>"],
+ ["Dosis corregida por predilución","Dosis<sub>FD</sub> = FD × Qe / peso","mL/kg/h","0.81 × 31.4 = <b>25.4 mL/kg/h</b>"],
+ ["Fracción de filtración, PREdilución","FF = (Quf + PRE + Qr<sub>post</sub>) / (Qp + PRE)","%","(100 + 1500 + 100) / 7800 = <b>21.8 %</b>"],
+ ["Fracción de filtración, POSTdilución","FF = (Quf + Qr<sub>post</sub>) / Qp <small>(sin nada PRE)</small>","%","Si esos 1500 fueran POST: 1700 / 6300 = <b>27 %</b> → hemoconcentra"],
+ ["Qr máximo sugerido","Qr<sub>máx</sub> ≈ 0.25 × Qp","mL/h","0.25 × 6300 = <b>1575 mL/h</b>"],
+ ["UF neta","UF neta = Quf / peso","mL/kg/h","100 / 70 = <b>1.43 mL/kg/h</b> (RENAL: &gt; 1.75 peor desenlace)"],
+ ["Balance horario","Balance = aporte − diuresis − drenajes − insensibles (0.5 mL/kg/h) − Quf","mL/h","120 − 10 − 0 − 35 − 100 = <b>−25 mL/h</b>"],
+ ["FUL/BUN (dosis entregada real)","FUL/BUN = urea del efluente / urea plasmática","fracción (≈ 1 al inicio)","0.95 → la dosis real es el 95 % de la calculada; &lt; 0.8 = filtro agotado"],
+ ["Dosis entregada","Entregada ≈ prescrita × (horas efectivas/24) × FUL/BUN × FD","mL/kg/h","31.4 × (20/24) × 0.95 × 0.81 = <b>20.1 mL/kg/h</b> (meta ≥ 80 % de lo prescrito)"],
+ ["Citrato administrado","Citrato = Q<sub>PBP</sub> × [citrato] / 1000","mmol/h","1500 × 18 / 1000 = <b>27 mmol/h</b>"],
+ ["Dosis de citrato en la sangre","Dosis = mmol/h ÷ (Qb × 60 / 1000) = Q<sub>PBP</sub> × [citrato] / (Qb × 60)","mmol/L de sangre","27 ÷ 9 = <b>3 mmol/L</b> (meta 3–4)"],
+ ["PBP para una dosis meta","Q<sub>PBP</sub> = meta × Qb × 60 / [citrato]","mL/h","3 × 150 × 60 / 18 = <b>1500 mL/h</b>"],
+ ["Ca iónico POSTfiltro (estimado)","Interpolación de la curva dosis-respuesta: 2 → 0.45; 2.5 → 0.36; <b>3 → 0.30</b>; 3.5 → 0.26; 4 → 0.22 mmol/L, escalada por el iCa del paciente / 1.15","mmol/L","3 mmol/L de sangre → <b>≈ 0.30 mmol/L</b> (1.2 mg/dL). ESTIMACIÓN: mide la gasometría del circuito"],
+ ["Ca de tu mezcla","[Ca] = ámpulas × mL × 0.2325 (gluconato 10 %) / volumen final<br><small>cloruro 10 % = 0.68 mmol/mL</small>","mmol/mL","20 × 10 × 0.2325 / 250 = <b>0.186 mmol/mL</b> = 186 mmol/L"],
+ ["Calcio infundido","Ca = velocidad × [Ca de la mezcla] / 1000; × 40.08 = mg/h","mmol/h","15 × 186 / 1000 = <b>2.8 mmol/h</b> (112 mg/h)"],
+ ["Pérdida de calcio por el efluente","Pérdida = Ca total × FD × f<sub>UF</sub> × Qe / 1000<br><small>f<sub>UF</sub> ≈ 0.70 con citrato, 0.55 sin él</small>","mmol/h","2.10 × 0.81 × 0.70 × 2200 / 1000 = <b>2.6 mmol/h</b>"],
+ ["Balance de calcio y tendencia","Neto = infusión + bolsas − pérdida; ΔCa<sub>total</sub> = neto × horas / LEC, con LEC ≈ 0.20 × peso; ΔiCa ≈ 0.5 × ΔCa<sub>total</sub>","mmol/h y mmol/L","(2.8 − 2.6) × 6 / 14 = +0.09 mmol/L de Ca total → <b>iCa ≈ +0.04 en 6 h</b>: se mantiene"],
+ ["Infusión para la meta de iCa","Extra = (meta − iCa) × LEC / 0.5 / horas","mmol/h","(1.10 − 0.95) × 14 / 0.5 / 6 = <b>+0.7 mmol/h</b> (≈ +4 mL/h de la mezcla de 186)"],
+ ["Relación Ca total / iónico","R = Ca total / Ca iónico, ambos en las MISMAS unidades","adimensional","2.10 / 1.05 = 2.0 (normal). <b>≥ 2.5 = acumulación de citrato</b>"],
+ ["Conversiones de calcio","Ca total: mg/dL × 0.2495 = mmol/L · Ca iónico: mmol/L × 4.008 = mg/dL · 1 mmol = 2 mEq","—","8.4 mg/dL = <b>2.10 mmol/L</b>; 1.15 mmol/L = <b>4.6 mg/dL</b>"],
+ ["Heparina","mL/h = tasa (UI/kg/h) × peso / dilución (UI/mL); bolo (UI) = UI/kg × peso","mL/h y UI","8 × 70 / 100 = <b>5.6 mL/h</b>; bolo 30 × 70 = 2100 UI. TTPa 40–45 s: ±100 UI/h"],
+ ["Sodio de una bolsa modificada","[Na] = (Na<sub>base</sub> × V<sub>base</sub> + mmol de NaCl añadido) / volumen final","mmol/L","1 L de glucosada 5 % en 5 L de Na 140 → 140 × 5/6 = <b>117 mmol/L</b>"],
+ ["Sodio del paciente en el tiempo","Na(t) = Na<sub>bolsa</sub> + (Na<sub>0</sub> − Na<sub>bolsa</sub>) × e<sup>−K·t/ACT</sup>, K = Qe (L/h), ACT = peso × 0.6/0.5","mmol/L","Na 112, bolsa 117, Qe 2 L/h, ACT 42 L: en 24 h <b>≈ 114.8</b> (+2.8)"],
+ ["Potasio y fósforo","Pérdida neta ≈ Qe (L/h) × ([plasma] − [bolsa]) − aporte<br><small>fósforo: mg/dL ÷ 3.1 = mmol/L</small>","mmol/h","K: 2 × (5.8 − 2) = <b>7.6 mmol/h</b>; P: 2 × (1.45 − 0) = 2.9 mmol/h"],
+ ["Presiones del circuito","TMP = (P<sub>pre</sub> + P<sub>retorno</sub>)/2 − P<sub>efluente</sub> · Caída del filtro = P<sub>pre</sub> − P<sub>retorno</sub>","mmHg","Vale más la subida sobre el basal (&gt; 100 mmHg) que el valor aislado"],
+ ["Peso para la dosis","Ideal (Devine) = 50 (h) o 45.5 (m) + 0.91 × (talla − 152.4) · Ajustado = ideal + 0.4 × (actual − ideal)","kg","Hombre de 165 cm: ideal 61.5 kg; con 90 kg reales, ajustado <b>73 kg</b>"]],
+ nota:'<b>Lo que es estimación, no medición:</b> el Ca iónico postfiltro y el sistémico, la relación Ca total/iónico, la vida del filtro y las presiones son <b>modelos didácticos</b> para ver tendencias. Las decisiones se toman con la gasometría del circuito y del paciente.',
+ dib:(x,f,sel)=>{pFondo(x,"pizarra");pTit(x,"FÓRMULAS · TRRC");
+  const eq=[["Qe = Quf+PBP+Qr+Qd","2200 mL/h"],["Dosis = Qe / peso","31.4 mL/kg/h"],["FF = (Quf+PRE+POST)/(Qp+PRE)","21.8 %"],
+   ["Citrato = PBP x [cit] / 1000","27 mmol/h"],["Dosis cit = mmol/h / (Qb x 0.06)","3 mmol/L"],["iCa post (3 mmol/L)","~0.30 mmol/L"],
+   ["Ca = mL/h x [Ca] / 1000","2.8 mmol/h"],["LEC = 0.2 x peso","14 L"]];
+  const i=Math.floor(f/22)%eq.length;
+  for(let k=0;k<3;k++){const j=(i+k)%eq.length,Y=20+k*22,on=k===0;
+   pB(x,8,Y,144,18,on?"#17283a":"#0e1c2c",on?"#4fd18b":"#2b4a6b");
+   tTxt(x,eq[j][0],12,Y+3,on?"#d8f3ff":"#6f8aa3",7);tTxt(x,eq[j][1],12,Y+10,on?"#4fd18b":"#45607a",7)}}, 
+ ref:"SOHO 3.0 (2019) · Neyra & Tolwani, Semin Dial 2021;34:432 · KDIGO LRA 2012 §5.3 y §5.8.4 · Delphi de complicaciones del citrato, Crit Care 2026;30:358 · RENAL/Murugan, JAMA Netw Open 2019 · Ficha técnica del gluconato de calcio 10 %"};
+
 taller({id:"trrc",icon:"🩸",titulo:"Terapias continuas (TRRC/CRRT)",
  desc:"Simulador de máquina, calculadoras de guardia, casos y láminas.",grupo:"2 · Terapias extracorpóreas",orden:30,
  abrir:back=>tMenu("🩸 TRRC / CRRT",
@@ -1317,6 +1448,7 @@ taller({id:"trrc",icon:"🩸",titulo:"Terapias continuas (TRRC/CRRT)",
      {icon:"✅",t:"Inicio, purgado y vigilancia",fn:c=>tLamina("Inicio, purgado y vigilancia",TRRC_L6,c)},
      {icon:"🚪",t:"Destete y paso a HD intermitente",fn:c=>trrcAbre(TRRC_DEST,c)},
      {icon:"💊",t:"Fármacos en TRRC",fn:c=>trrcAbre(TRRC_FARM,c)}],b)},
+   {icon:"📐",t:"Fórmulas",d:"Todas las ecuaciones del taller con unidades y ejemplo numérico.",fn:b=>tTabla(TRRC_FORM,b)},
    {icon:"🩺",t:"Casos",d:"14 casos donde tus decisiones cambian la máquina y al paciente.",fn:b=>tCasos("Casos de TRRC",TRRC_CASOS,b)},
    {icon:"📖",t:"Láminas",d:"Difusión, dilución, fracción de filtración, citrato y presiones.",fn:b=>tMenu("📖 Láminas de TRRC","",
     [{icon:"🔀",t:"Difusión, convección y adsorción",fn:c=>tLamina("Difusión, convección y adsorción",TRRC_L1,c)},

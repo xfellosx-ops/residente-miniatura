@@ -8,7 +8,9 @@ taller({id:"acidobase", icon:"⚗️", titulo:"Ácido-base", desc:"…", grupo:"
   abrir:back=>tMenu("⚗️ ÁCIDO-BASE","intro",[{icon:"🧮",t:"Calculadora",d:"…",fn:b=>tCalc({...},b)},
    {icon:"🩺",t:"Casos",fn:b=>tCasos("…",[caso1,caso2],b)},{icon:"📖",t:"Aprende",fn:b=>tLamina("…",pasos,b)}],back)});
 ```
-Piezas: `tCalc` (calculadora con campos, resultados con semáforo, fórmulas y pantalla canvas opcional `pantalla(ctx,v,res)` 320×192 o `anima`),
+Piezas: `tCalc` (calculadora con campos, resultados con semáforo, fórmulas y pantalla canvas opcional `pantalla(ctx,v,res)` 320×192 o `anima`;
+cada campo acepta `ver:(v)=>bool` para mostrarse solo en ciertos modos —p. ej. los campos de citrato solo con anticoagulación con citrato— y el def acepta
+`botones:[{t,fn(v,back)}]` para saltar a otra herramienta con los datos ya puestos),
 `tCaso` (caso con estado; cada opción muta el estado y muestra su consecuencia; `pts` 0–2; no siempre hay una sola correcta),
 `tCasos`, `tLamina` (pasos animados 160×96 escalados ×2), `tTabla` (tabla comparativa con filas que se resaltan y lámina opcional; ponle `dib` para que la prueba la reconozca), `tMenu`, `TPAL` (paleta), `tN` (número es-MX), `tTxt`, `tBox`.
 Reglas: español de México; explicación visible ≤40 palabras; referencias vigentes (KDIGO/ISPD/XTRIP/ASFA…); nada de nombres de pacientes reales;

@@ -25,24 +25,29 @@ function tMenu(tit,intro,secs,back){held=null;MODE="dialog";clearAll();tallSet("
  pn.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{clearAll();secs[+b.dataset.s].fn(me)});$("#tmb").onclick=back;KEYA=back}
 
 /* Calculadora genérica.
-   def={titulo, intro, campos:[{k,lab,u,v,step,min,max,opts:[[valor,texto]]}], calc(v)->[{lab,val,u,d,nivel:"ok"|"warn"|"bad",nota}],
-        formula:"texto", ref:"texto", pantalla:(cv,v,res)=>dibujo opcional (canvas 160×96 escalado)} */
+   def={titulo, intro, campos:[{k,lab,u,v,step,min,max,opts:[[valor,texto]], ver:(v)=>bool, nota:"ayuda"}], calc(v)->[{lab,val,u,d,nivel:"ok"|"warn"|"bad",nota}],
+        formula:"texto", ref:"texto", pantalla:(cv,v,res)=>dibujo opcional (canvas 160×96 escalado),
+        botones:[{t:"texto",fn:(v,back)=>{}}] (van arriba de ATRÁS)}
+   Un campo con ver:(v)=>bool solo se muestra cuando su función es verdadera (p. ej. los campos de citrato
+   solo con anticoagulación con citrato); su valor se sigue leyendo, así que los cálculos no cambian al ocultarlo. */
 function tCalc(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNAV=null;$("#ttl").textContent=def.titulo;OVER=drawVacio;
  const V={};def.campos.forEach(c=>V[c.k]=c.v);const S=tS();const mem=(S.calc||{})[def.id||def.titulo];if(mem)Object.assign(V,mem);
  pn.innerHTML='<div class="who" data-mj>🧮 '+esc(def.titulo)+'</div>'+(def.intro?'<div class="box small">'+def.intro+'</div>':'')+
   tFix(!!def.pantalla,true)+
-  '<div class="tgrid">'+def.campos.map(c=>'<label class="tlab">'+esc(c.lab)+(c.u?' <span class="small">('+esc(c.u)+')</span>':'')+
+  '<div class="tgrid">'+def.campos.map(c=>'<label class="tlab" data-f="'+c.k+'">'+esc(c.lab)+(c.u?' <span class="small">('+esc(c.u)+')</span>':'')+
    (c.opts?'<select class="tin" data-k="'+c.k+'">'+c.opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(V[c.k])?' selected':'')+'>'+esc(o[1])+'</option>').join("")+'</select>'
    :'<input class="tin" type="number" inputmode="decimal" data-k="'+c.k+'" value="'+esc(V[c.k])+'"'+(c.step!=null?' step="'+c.step+'"':' step="any"')+'>')+'</label>').join("")+'</div>'+
   '<div id="tres"></div>'+(def.formula?'<details class="box small"><summary>📐 <b>Fórmulas</b> (toca)</summary>'+def.formula+'</details>':'')+(def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+
-  '<div class="row"><button class="btn alt" id="tcb">ATRÁS</button></div>';
+  '<div class="row">'+(def.botones||[]).map((b,i)=>'<button class="btn" data-b="'+i+'">'+esc(b.t)+'</button>').join("")+'<button class="btn alt" id="tcb">ATRÁS</button></div>';
  const cv=pn.querySelector(".tscr");
  const upd=()=>{pn.querySelectorAll("[data-k]").forEach(e=>{const c=def.campos.find(x=>x.k===e.dataset.k);V[e.dataset.k]=c.opts?(isNaN(+e.value)?e.value:+e.value):(e.value===""?null:+e.value)});
+  def.campos.forEach(c=>{if(!c.ver)return;const el=pn.querySelector('[data-f="'+c.k+'"]');if(!el)return;let on=true;try{on=!!c.ver(Object.assign({},V))}catch(e){}el.style.display=on?"":"none"});
   let R=[];try{R=def.calc(Object.assign({},V))||[]}catch(e){R=[{lab:"Revisa los datos",val:"",nivel:"warn"}]}
   tSum(R,def.resumen);$("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
   if(cv&&def.pantalla){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{def.pantalla(x,Object.assign({},V),R)}catch(e){}}
   S.calc=S.calc||{};S.calc[def.id||def.titulo]=Object.assign({},V)};
  pn.querySelectorAll("[data-k]").forEach(e=>{e.oninput=upd;e.onchange=()=>{upd();save()}});upd();
+ pn.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{unlockAudio();save();try{def.botones[+b.dataset.b].fn(Object.assign({},V),back)}catch(e){}});
  if(cv&&def.anima){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{def.anima(x,Object.assign({},V),Date.now())}catch(e){}},120);T.iv.add(iv)}
  $("#tcb").onclick=()=>{save();back()};KEYA=()=>{save();back()}}
 
