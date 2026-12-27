@@ -95,7 +95,7 @@ function hdMaq(x,v,t,oculta){
  hdPx(x,0,0,160,10,"#0b2338");hdTx(x,(R.hdf?"HDF POST":"HD")+" · "+tN(R.tmin,0)+" min",3,1.5,"#9fe8ff",9);
  const parp=R.al.length&&Math.floor(t/420)%2===0;
  if(R.al.length){hdPx(x,70,0,90,10,parp?"#7a1420":"#3a1018");pTxt(x,"⚠ "+R.al[0],230,3,parp?"#ffd2d2":"#ff8d8d",9,{al:"c",max:176})}
- else hdTx(x,"EN TRATAMIENTO",106,1.5,P.ok,9);
+ else hdTx(x,oculta?"EN ESPERA":"EN TRATAMIENTO",oculta?116:106,1.5,oculta?"#9fe8ff":P.ok,9);
  // brazo / catéter
  hdPx(x,2,70,30,17,"#1d3550");hdPx(x,4,72,26,13,"#2b4a6b");
  if(R.cvc){hdPx(x,14,64,4,8,"#d8d8d8");hdTx(x,"CVC",8,78,"#bcd8f0",8)}else{x.strokeStyle="#8a3a5a";x.lineWidth=3;x.beginPath();x.moveTo(8,160);x.quadraticCurveTo(30,146,58,158);x.stroke();hdTx(x,"FAV",8,80,"#bcd8f0",8)}

@@ -415,7 +415,7 @@ const TRRC_SIM={id:"trrc_sim",titulo:"Simulador de TRRC",resumen:["Dosis corregi
    const B=trrcCaBal(v,R);
    out.push({lab:"Ca iónico POSTFILTRO (estimado)",val:R.icap,u:"mmol/L",d:2,nivel:R.icap>.5?"bad":R.icap>.4?"warn":R.icap<.2?"warn":"ok",
     nota:"ESTIMACIÓN por interpolación de la curva dosis-respuesta: "+tN(R.citd,2)+" mmol/L de sangre → "+tN(R.icap,2)+" mmol/L ("+tN(R.icap*4.008,2)+" mg/dL). Meta 0.25–0.35 (tu hoja 0.2–0.4). Mídelo en la gasometría del circuito."});
-   out.push({lab:"Ca iónico SISTÉMICO (tendencia)",val:B.tend+" ≈ "+(B.dIon6>0?"+":"")+tN(B.dIon6,2)+" mmol/L en 6 h",nivel:Math.abs(B.dIon6)>.15?"warn":"ok",
+   out.push({lab:"Ca iónico SISTÉMICO (tendencia)",val:B.tend+" ≈ "+(B.dIon6>0?"+":"")+tN(B.dIon6,2)+" mmol/L en 6 h",nivel:B.icaSis<.9&&B.dIon6<.08?"bad":Math.abs(B.dIon6)>.15||(B.icaSis<TRRC_CA_META[0]&&B.dIon6<.08)?"warn":"ok",
     nota:"ESTIMACIÓN por balance: entra "+tN(B.infu+B.aporteB,2)+" − sale "+tN(B.perd,2)+" = "+(B.neto>0?"+":"")+tN(B.neto,2)+" mmol/h, repartido en "+tN(B.vec,1)+" L de LEC (20 % del peso). De "+tN(B.icaSis,2)+" pasaría a ≈ "+tN(B.ica6,2)+" mmol/L."});
    out.push({lab:"Infusión de calcio para la meta 1.0–1.2",val:tN(B.objetivo,2)+" mmol/h = "+tN(B.mlObjetivo,0)+" mL/h",nivel:Math.abs(B.extra)>.5?"warn":"ok",
     nota:(Math.abs(B.extra)<.05?"Sigue igual: ":(B.extra>0?"Sube ":"Baja ")+tN(Math.abs(B.extra),2)+" mmol/h ("+tN(Math.abs(B.extra)/Math.max(1,R.cac)*1000,0)+" mL/h): ")+"ahora pasas "+tN(R.camm,2)+" mmol/h a "+tN(R.caml,0)+" mL/h. Tu hoja pide 1.1–1.29 mmol/L."});
@@ -505,7 +505,8 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   const ajCit=pf>.5?"↑ dosis de citrato 0.5 mmol/L":pf<.25?"↓ dosis de citrato 0.5 mmol/L":pf>.4?"sin cambio (SOHO); si coagula, ↑ 0.25–0.5":"sin cambio";
   const paso=d=>tN(d,1)+" mmol/h = "+(cac>0?tN(d/cac*1000,0)+" mL/h de tu mezcla":"—");
   const BAL=trrcCaBal(v,R),haciaMeta=" (balance: ~"+tN(BAL.mlObjetivo,0)+" mL/h para llegar a "+tN(BAL.meta,2)+" en 6 h)";
-  const ajCa=sis<.8?"AVISA, suspende citrato 30 min y ↑ "+paso(.8):sis<.9?"↑ "+paso(.4)+haciaMeta:sis<TRRC_CA_META[0]?"↑ "+paso(.2)+haciaMeta:sis>1.3?"↓ "+paso(.4):sis>TRRC_CA_META[1]?"↓ "+paso(.2):"sin cambio";
+  const mlAct=cac>0?BAL.infu/cac*1000:0,mlObj=Math.round(BAL.mlObjetivo),sube=d=>"↑ a ~"+mlObj+" mL/h (+"+tN(Math.max(0,mlObj-mlAct),0)+")"+d;
+  const ajCa=sis<.8?"AVISA, suspende citrato 30 min; rescate y "+sube(""):sis<TRRC_CA_META[0]?sube(" para llegar a "+tN(BAL.meta,2)+" en 6 h"):sis>1.3?"↓ "+paso(.4):sis>TRRC_CA_META[1]?"↓ "+paso(.2):"sin cambio";
   const acum=rz>=2.5||(sis<.9&&rz>2.3);
   return [
   {lab:"Citrato que administras",val:R.citinf,u:"mmol/h",d:1,nivel:"ok",nota:tN(R.qpbp,0)+" mL/h × "+tN(R.citc,1)+" mmol/L ÷ 1000. Cuenta como convección PRE filtro: suma a la dosis del efluente."},
@@ -518,12 +519,12 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   {lab:"Ajuste por Ca iónico POSTfiltro",val:ajCit,nivel:pf>.5||pf<.25?"warn":"ok",nota:"Tu hoja: 0.2–0.4 mmol/L (0.8–1.6 mg/dL). Delphi 2026: 0.25–0.35, hasta 0.40 si hay riesgo de acumulación."},
   {lab:"Ca del paciente en mmol/L",val:"total "+tN(tot,2)+" · iónico "+tN(sis,2),nivel:sis<.9||sis>1.3?"warn":"ok",nota:"Total: mg/dL × 0.2495 ("+tN(tot/.2495,1)+" mg/dL). Iónico: mmol/L × 4.008 = "+tN(sis*4.008,2)+" mg/dL. Meta de tu hoja: 1.1–1.29 mmol/L (4.41–5.17 mg/dL)."},
   {lab:"Relación Ca total / iónico",val:rz,d:2,nivel:rz>=2.5?"bad":rz>2.3?"warn":"ok",nota:"Ambos en mmol/L (o ambos en mg/dL): ≥ 2.5 = acumulación (Delphi 2026)."+(mezclado?" ⚠ Si divides "+tN(totIn,1)+" mg/dL entre "+tN(sis,2)+" mmol/L sale "+tN(mezclado,1)+": error de unidades.":"")},
-  {lab:"Ajuste de la infusión de calcio",val:ajCa,nivel:sis<TRRC_CA_META[0]||sis>1.3?"warn":"ok",nota:"Nomograma SOHO pasado a mmol/h (±10 mL/h de su mezcla = 0.4 mmol/h); entre 0.9 y 1.0 se sube medio paso para llegar a la meta 1.0–1.2, igual que el simulador. Tu hoja: iCa < 1.12 → 1 g de gluconato (2.3 mmol) en 50 mL en 1 h."},
+  {lab:"Ajuste de la infusión de calcio",val:ajCa,nivel:sis<.9?"bad":sis<TRRC_CA_META[0]||sis>1.3?"warn":"ok",nota:"Nomograma SOHO pasado a mmol/h (±10 mL/h de su mezcla = 0.4 mmol/h); entre 0.9 y 1.0 se sube medio paso para llegar a la meta 1.0–1.2, igual que el simulador. Tu hoja: iCa < 1.12 → 1 g de gluconato (2.3 mmol) en 50 mL en 1 h."},
   {lab:"Calcio que repones",val:tN(R.camm,2)+" mmol/h = "+tN(R.camm*40.08,0)+" mg/h",nivel:R.camm<R.caperd*.6?"warn":"ok",nota:"A "+tN(R.caml,0)+" mL/h. Pérdida estimada en el efluente ≈ "+tN(R.caperd,1)+" mmol/h → "+(cac>0?tN(R.caperd/cac*1000,0)+" mL/h":"—")+" de tu mezcla para empatarla."}]
   .concat(trrcResMez(M)).concat([
   {lab:acum?"Sospecha de ACUMULACIÓN":"Sin datos de acumulación",val:acum?"baja Qb y/o sube el efluente":"vigilancia habitual",nivel:acum?"bad":"ok",
    nota:acum?"Si no mejora: suspende el citrato y cambia de estrategia. La modalidad difusiva depura más citrato.":"Tu hoja: gasometría del paciente y del circuito a las 2 h y luego cada 6 h."},
-  {lab:"Balance de calcio del paciente (estimado)",val:(BAL.neto>0?"+":"")+tN(BAL.neto,2)+" mmol/h → iCa "+BAL.tend,nivel:Math.abs(BAL.dIon6)>.15?"warn":"ok",
+  {lab:"Balance de calcio del paciente (estimado)",val:(BAL.neto>0?"+":"")+tN(BAL.neto,2)+" mmol/h → iCa "+BAL.tend+(BAL.icaSis<TRRC_CA_META[0]&&BAL.dIon6<.08?" (bajo la meta: sube la infusión)":""),nivel:BAL.icaSis<.9&&BAL.dIon6<.08?"bad":Math.abs(BAL.dIon6)>.15||(BAL.icaSis<TRRC_CA_META[0]&&BAL.dIon6<.08)?"warn":"ok",
    nota:"Entra "+tN(BAL.infu+BAL.aporteB,2)+" (infusión "+tN(BAL.infu,2)+" + bolsas "+tN(BAL.aporteB,2)+") − sale "+tN(BAL.perd,2)+" mmol/h. En 6 h: "+(BAL.dIon6>0?"+":"")+tN(BAL.dIon6,2)+" mmol/L de Ca iónico en "+tN(BAL.vec,1)+" L de LEC (20 % del peso); de "+tN(BAL.icaSis,2)+" a ≈ "+tN(BAL.ica6,2)+"."},
   {lab:"Infusión para la meta de 1.0–1.2 mmol/L",val:tN(BAL.objetivo,2)+" mmol/h = "+tN(BAL.mlObjetivo,0)+" mL/h",nivel:Math.abs(BAL.extra)>.5?"warn":"ok",
    nota:(Math.abs(BAL.extra)<.05?"Sin cambio.":(BAL.extra>0?"Sube ":"Baja ")+tN(Math.abs(BAL.extra),2)+" mmol/h ("+(cac>0?tN(Math.abs(BAL.extra)/cac*1000,0)+" mL/h":"—")+").")+" Supone que la mitad del calcio que entra aparece como iónico; revalora con la siguiente gasometría."},
