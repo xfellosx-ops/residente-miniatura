@@ -155,7 +155,138 @@
     "#102820"
    ],
    "tiles": "hospital",
-   "vignette": "nefrona",
+   "vignette": {
+    "bg": "#18202c",
+    "layers": [
+     {
+      "k": "rect",
+      "x": 0,
+      "y": 66,
+      "w": 160,
+      "h": 30,
+      "c": "#283240"
+     },
+     {
+      "k": "rect",
+      "x": 0,
+      "y": 64,
+      "w": 160,
+      "h": 2,
+      "c": "#3a4658"
+     },
+     {
+      "k": "rect",
+      "x": 60,
+      "y": 0,
+      "w": 2,
+      "h": 12,
+      "c": "#4a5260"
+     },
+     {
+      "k": "ring",
+      "x": 61,
+      "y": 16,
+      "r": 11,
+      "t": 1,
+      "c": "#5a4c24"
+     },
+     {
+      "k": "circ",
+      "x": 61,
+      "y": 16,
+      "r": 4,
+      "c": "#f2c531"
+     },
+     {
+      "k": "rect",
+      "x": 28,
+      "y": 50,
+      "w": 72,
+      "h": 10,
+      "c": "#dfe6ee"
+     },
+     {
+      "k": "rect",
+      "x": 28,
+      "y": 60,
+      "w": 72,
+      "h": 3,
+      "c": "#7a8898"
+     },
+     {
+      "k": "rect",
+      "x": 30,
+      "y": 63,
+      "w": 3,
+      "h": 10,
+      "c": "#7a8898"
+     },
+     {
+      "k": "rect",
+      "x": 95,
+      "y": 63,
+      "w": 3,
+      "h": 10,
+      "c": "#7a8898"
+     },
+     {
+      "k": "rect",
+      "x": 30,
+      "y": 45,
+      "w": 16,
+      "h": 6,
+      "c": "#f4f7fa"
+     },
+     {
+      "k": "circ",
+      "x": 38,
+      "y": 45,
+      "r": 4,
+      "c": "#d8a880"
+     },
+     {
+      "k": "rect",
+      "x": 34,
+      "y": 41,
+      "w": 8,
+      "h": 3,
+      "c": "#3a2418"
+     },
+     {
+      "k": "rect",
+      "x": 110,
+      "y": 22,
+      "w": 36,
+      "h": 24,
+      "c": "#4a5260"
+     },
+     {
+      "k": "rect",
+      "x": 112,
+      "y": 24,
+      "w": 32,
+      "h": 20,
+      "c": "#0b1a12"
+     },
+     {
+      "k": "rect",
+      "x": 127,
+      "y": 46,
+      "w": 2,
+      "h": 20,
+      "c": "#4a5260"
+     },
+     {
+      "k": "grow",
+      "x": 114,
+      "y": 34,
+      "w": 28,
+      "h": 1,
+      "c": "#5cff8a",
+      "period": 150
+     }
+    ]
+   },
    "join": [
     "sonda"
    ],
@@ -167,11 +298,11 @@
     ],
     [
      "Narrador",
-     "El monitor dibuja una línea plana. Ya nadie corre."
+     "El monitor dibuja una línea plana. Una mano escribe una hoja. La letra no se lee."
     ],
     [
-     "Narrador",
-     "Una mano escribe una hoja de indicaciones. La letra no se alcanza a leer."
+     "Marisol",
+     "¿Doctor? Ya firmé. Le doy un riñón a mi hermana Ana. …¿Se siente bien?"
     ]
    ],
    "npcs": [
@@ -371,15 +502,15 @@
      "lines": [
       [
        "Marisol",
-       "Firmé. Le doy un riñón a mi hermana Ana. Si el mío no sirve, ella no tiene otro."
+       "Si el mío no sirve, Ana no tiene otro. Dos años de diálisis, tres veces por semana."
       ],
       [
        "Dr. J.",
-       "No la voy a operar a ciegas. El simulador copió su riñón. Tú entras en la copia."
+       "No la voy a operar a ciegas. Antes de su riñón, el tuyo: entras en la copia."
       ],
       [
        "Sabio Brenn",
-       "Soy Brenn. Vivo aquí dentro. Lo sano primero: el riñón se construye tres veces."
+       "Soy Brenn. Vivo aquí dentro. Antes de buscar lo roto, mira cómo se construye lo sano."
       ]
      ]
     },
@@ -388,7 +519,7 @@
      "lines": [
       [
        "Sabio Brenn",
-       "Ahora sigue la sangre. El 20 % del gasto cardiaco pasa por aquí."
+       "De cada cinco litros que bombea el corazón de Marisol, uno pasa por aquí. Síguelo."
       ]
      ]
     }
@@ -400,7 +531,7 @@
     "prompt": [
      [
       "Dr. J.",
-      "…¿Residente? Hoy. Cámara de Miniaturización. Hoy entras tú."
+      "Sí. Residente: el simulador copió el riñón de Marisol y entras tú. ¿Cómo lo vas a leer?"
      ]
     ],
     "options": [
@@ -409,12 +540,12 @@
       "lines": [
        [
         "Dr. J.",
-        "Rápido. Así leía yo. Primero, un simulador."
+        "Rápido. Así leía yo. Primero, la copia."
        ]
       ]
      },
      {
-      "label": "¿Doctor? ¿Qué cama era esa?",
+      "label": "¿Doctor? Se quedó en otra parte. ¿Qué cama era?",
       "lines": [
        [
         "Dr. J.",
@@ -440,12 +571,20 @@
    "nurse": false,
    "intro": [
     [
-     "Sabio Brenn",
-     "Aferente entra, eferente sale. Entre las dos se decide la presión de filtración."
+     "Marisol",
+     "Anoche tomé ibuprofeno por un cólico. No le dije a nadie. ¿Le hace algo al riñón?"
     ],
     [
      "Sabio Brenn",
-     "La barrera tiene tres capas: endotelio fenestrado, membrana basal y podocitos."
+     "Mira la aferente de su copia: se angosta. Sin prostaglandinas, entra menos sangre."
+    ],
+    [
+     "Tú",
+     "¿Y la eferente? Si las dos se aprietan, ¿quién decide cuánto filtra?"
+    ],
+    [
+     "Sabio Brenn",
+     "Las dos juntas: entre ellas está la presión del filtro. Sana, Marisol lo compensa."
     ]
    ],
    "npcs": [
@@ -644,12 +783,16 @@
    "nurse": true,
    "intro": [
     [
-     "Sabio Brenn",
-     "Cada segmento tiene su puerta: NHE3, NKCC2, NCC y ENaC."
+     "Tú",
+     "Brenn, la furosemida actúa en el colector, ¿no? Lo leí anoche, rápido."
     ],
     [
      "Sabio Brenn",
-     "Aprende la puerta y sabrás qué diurético la cierra."
+     "Rápido y al revés. Mira esa puerta triple del asa: NKCC2. Ahí entra la furosemida."
+    ],
+    [
+     "Tú",
+     "Entonces NHE3, NKCC2, NCC, ENaC… cada segmento tiene su puerta. Y su cerrajero."
     ]
    ],
    "npcs": [
@@ -859,15 +1002,15 @@
   "outro": [
    [
     "El Arquitecto",
-    "Calibración completa. Su estructura es sana. Y tú ya sabes cómo se ve lo sano."
-   ],
-   [
-    "Sabio Brenn",
-    "Recuérdalo: cada nefrona que se pierde sobrecarga a las que quedan."
+    "Calibración completa. Estructura sana. Ya sabes cómo se ve lo sano."
    ],
    [
     "Marisol",
-    "Ana lleva dos años en diálisis. Dígame que falta poco, doctor."
+    "Si le doy uno, ¿el otro aguanta solo? Dígame que falta poco, doctor."
+   ],
+   [
+    "Sabio Brenn",
+    "Aguanta trabajando de más. Por eso cada nefrona que se pierde pesa en las que quedan."
    ],
    [
     "Dr. J.",
