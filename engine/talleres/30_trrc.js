@@ -506,7 +506,7 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   const paso=d=>tN(d,1)+" mmol/h = "+(cac>0?tN(d/cac*1000,0)+" mL/h de tu mezcla":"—");
   const BAL=trrcCaBal(v,R),haciaMeta=" (balance: ~"+tN(BAL.mlObjetivo,0)+" mL/h para llegar a "+tN(BAL.meta,2)+" en 6 h)";
   const mlAct=cac>0?BAL.infu/cac*1000:0,mlObj=Math.round(BAL.mlObjetivo),sube=d=>"↑ a ~"+mlObj+" mL/h (+"+tN(Math.max(0,mlObj-mlAct),0)+")"+d;
-  const ajCa=sis<.8?"AVISA, suspende citrato 30 min; rescate y "+sube(""):sis<TRRC_CA_META[0]?sube(" para llegar a "+tN(BAL.meta,2)+" en 6 h"):sis>1.3?"↓ "+paso(.4):sis>TRRC_CA_META[1]?"↓ "+paso(.2):"sin cambio";
+  const ajCa=sis<.8?"AVISA, suspende citrato 30 min; rescate y "+sube(""):sis<TRRC_CA_META[0]?sube(" para llegar a "+tN(BAL.meta,2)+" en 6 h"):sis>TRRC_CA_META[1]?"↓ a ~"+Math.max(0,mlObj)+" mL/h (−"+tN(Math.max(0,mlAct-mlObj),0)+") para volver a "+tN(BAL.meta,2)+" en 6 h":"sin cambio";
   const acum=rz>=2.5||(sis<.9&&rz>2.3);
   return [
   {lab:"Citrato que administras",val:R.citinf,u:"mmol/h",d:1,nivel:"ok",nota:tN(R.qpbp,0)+" mL/h × "+tN(R.citc,1)+" mmol/L ÷ 1000. Cuenta como convección PRE filtro: suma a la dosis del efluente."},
@@ -519,7 +519,7 @@ const TRRC_CIT={id:"trrc_cit",titulo:"Anticoagulación con citrato",
   {lab:"Ajuste por Ca iónico POSTfiltro",val:ajCit,nivel:pf>.5||pf<.25?"warn":"ok",nota:"Tu hoja: 0.2–0.4 mmol/L (0.8–1.6 mg/dL). Delphi 2026: 0.25–0.35, hasta 0.40 si hay riesgo de acumulación."},
   {lab:"Ca del paciente en mmol/L",val:"total "+tN(tot,2)+" · iónico "+tN(sis,2),nivel:sis<.9||sis>1.3?"warn":"ok",nota:"Total: mg/dL × 0.2495 ("+tN(tot/.2495,1)+" mg/dL). Iónico: mmol/L × 4.008 = "+tN(sis*4.008,2)+" mg/dL. Meta de tu hoja: 1.1–1.29 mmol/L (4.41–5.17 mg/dL)."},
   {lab:"Relación Ca total / iónico",val:rz,d:2,nivel:rz>=2.5?"bad":rz>2.3?"warn":"ok",nota:"Ambos en mmol/L (o ambos en mg/dL): ≥ 2.5 = acumulación (Delphi 2026)."+(mezclado?" ⚠ Si divides "+tN(totIn,1)+" mg/dL entre "+tN(sis,2)+" mmol/L sale "+tN(mezclado,1)+": error de unidades.":"")},
-  {lab:"Ajuste de la infusión de calcio",val:ajCa,nivel:sis<.9?"bad":sis<TRRC_CA_META[0]||sis>1.3?"warn":"ok",nota:"Nomograma SOHO pasado a mmol/h (±10 mL/h de su mezcla = 0.4 mmol/h); entre 0.9 y 1.0 se sube medio paso para llegar a la meta 1.0–1.2, igual que el simulador. Tu hoja: iCa < 1.12 → 1 g de gluconato (2.3 mmol) en 50 mL en 1 h."},
+  {lab:"Ajuste de la infusión de calcio",val:ajCa,nivel:sis<.9?"bad":sis<TRRC_CA_META[0]||sis>TRRC_CA_META[1]?"warn":"ok",nota:"Nomograma SOHO pasado a mmol/h (±10 mL/h de su mezcla = 0.4 mmol/h); entre 0.9 y 1.0 se sube medio paso para llegar a la meta 1.0–1.2, igual que el simulador. Tu hoja: iCa < 1.12 → 1 g de gluconato (2.3 mmol) en 50 mL en 1 h."},
   {lab:"Calcio que repones",val:tN(R.camm,2)+" mmol/h = "+tN(R.camm*40.08,0)+" mg/h",nivel:R.camm<R.caperd*.6?"warn":"ok",nota:"A "+tN(R.caml,0)+" mL/h. Pérdida estimada en el efluente ≈ "+tN(R.caperd,1)+" mmol/h → "+(cac>0?tN(R.caperd/cac*1000,0)+" mL/h":"—")+" de tu mezcla para empatarla."}]
   .concat(trrcResMez(M)).concat([
   {lab:acum?"Sospecha de ACUMULACIÓN":"Sin datos de acumulación",val:acum?"baja Qb y/o sube el efluente":"vigilancia habitual",nivel:acum?"bad":"ok",
