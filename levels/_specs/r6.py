@@ -192,7 +192,7 @@ LEVELS = [
    "exit": (J, "La TC de la cama 6 trae gas dentro del riñón. Ve con ella."),
    "card": "Sin mejoría en 72 h: TC. Enfisematosa (diabetes): drenaje. Xantogranulomatosa: coraliforme + riñón excluido. TB: piuria estéril."},
   {"name": "Riñón con Gas", "tiles": "pantano", "vignette": "pielonefritis",
-   "intro": [("Enfermera Lupita", "Cama 6: glucosa de 480, plaquetas de 90 mil. Gas en el riñón, sin pasar la fascia."), (J, "Doña Toña, 62. Pielonefritis enfisematosa. Con volumen, la presión ya respondió."), ("Dr. Rocco Filo", "Quirófano listo. Ese riñón se saca hoy.")],
+   "intro": [("Enfermera Lupita", "Cama 6: glucosa 480, plaquetas 90 mil. Gas renal Huang-Tseng clase 2, sin cruzar fascia."), (J, "Doña Toña, 62. Pielonefritis enfisematosa. Con volumen, la presión ya respondió."), ("Dr. Rocco Filo", "Quirófano listo. Ese riñón se saca hoy.")],
    "npcs": [("Clasificación de Huang", ["1: gas en el sistema colector. 2: gas en el parénquima.", "3: pasa a perirrenal o pararrenal. 4: bilateral o en riñón único."], "xp", "enfisematosa"),
             ("Klebsiella", ["Con E. coli, fermento la glucosa y hago gas en el tejido.", "Controla la glucosa o seguiré inflando."], "pocion", "diabéticos")],
    "signs": [("Letrero · Mal pronóstico", "Trombocitopenia, LRA, alteración del estado de alerta y choque."), ("Letrero · Imagen", "TC: estudio de elección. El ultrasonido puede subestimar el gas.")],
