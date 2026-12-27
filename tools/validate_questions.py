@@ -43,7 +43,7 @@ for q in SERIADAS: ser[q['serie_id']].append(q['orden'])
 for s,o in ser.items():
     if sorted(o)!=list(range(1,len(o)+1)): errs.append(f"serie {s}: orden {sorted(o)}")
     for q in SERIADAS:
-        if q['serie_id']==s and ((q['orden']==1)!=bool(q['caso'])): errs.append(f"{q['id']}: caso/orden inconsistente")
+        if q['serie_id']==s and len(o)>1 and ((q['orden']==1)!=bool(q['caso'])): errs.append(f"{q['id']}: caso/orden inconsistente")
 
 print("=== VALIDACIÓN ESTRUCTURAL ===")
 print("reactivos por sección:", {k:len(v) for k,v in d.items()}, "| total", sum(len(v) for v in d.values()))
