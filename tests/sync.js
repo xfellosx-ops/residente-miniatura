@@ -29,6 +29,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));let bad=0;const fail=m=>{console
  online=false;c.__G.S.potions=3;c.eval('save()');await c.__G.syncPush();if(JSON.parse(cloud['rm_v3_1'].v).potions!==9)fail('subió sin conexión');
  if(c.__G.SYNC.state!=='off')fail('estado sin conexión: '+c.__G.SYNC.state);
  online=true;await c.__G.syncPush();if(JSON.parse(cloud['rm_v3_1'].v).potions!==3)fail('no subió al reconectar');
+ // caso del usuario: la tablet tiene una copia con MENOS avance pero más reciente; debe bajar el avance y no pisar la nube
+ cloud['rm_v3_1']={v:JSON.stringify(Object.assign(JSON.parse(cloud['rm_v3_1'].v),{zone:3,stats:{n:80,ok:60}})),t:Date.now()-3600e3};
+ let t=open({},false);t.document.querySelector('#t1').click();await wait(50);t.eval('save()');const tt=JSON.parse(t.localStorage.getItem('rm_ts'));for(const k in tt)tt[k]=Date.now()+60000;t.localStorage.setItem('rm_ts',JSON.stringify(tt));
+ t=open(dump(t),true);await wait(400);t=open(dump(t),true);await wait(200);if((t.__G.S.zone||0)!==3)fail('la tablet no bajó el avance mayor de la nube: zona '+t.__G.S.zone);
+ if(JSON.parse(cloud['rm_v3_1'].v).zone!==3)fail('la copia con menos avance pisó la nube');
  // archivo sin conexión: es HTML completo y arranca solo
  const f=c.__G.gameFile();if(!/^<!DOCTYPE html>/.test(f)||!/id="eng"/.test(f))fail('archivo de juego');
  const off=new JSDOM(f,{url:'https://y.test/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:()=>()=>{},set:()=>true});w.speechSynthesis={cancel(){},speak(){}};w.requestAnimationFrame=()=>0}}).window;
