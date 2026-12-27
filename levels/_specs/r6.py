@@ -2,7 +2,7 @@ J, B = "Dr. J.", "Sabio Brenn"
 LEVELS = [
 {"id": "16", "dir": "16-hereditarias", "title": "Enfermedades hereditarias", "temas": [16], "boss_n": 8,
  "zones": [
-  {"name": "Núcleo del Colágeno", "tiles": "acantilado", "vignette": "alport",
+  {"name": "Núcleo del Colágeno", "escena": "alport", "tiles": "acantilado", "vignette": "alport",
    "intro": [("Toño", "Ya casi no oigo el bajo en mi banda. Y mi orina siempre ha sido rosita."), (J, "Toño, 19: hematuria desde niño, ahora proteinuria y sordera."), (J, "Un tío materno está en diálisis. Su madre «solo tiene sangre en la orina»."), (B, "Baja al núcleo. COL4A5 está en el cromosoma X.")],
    "npcs": [("Trímero α3α4α5", ["Sin α5 no me ensamblo. La membrana basal se queda con la red fetal α1α1α2.", "Por eso se adelgaza, se lamina y se rompe: «tejido de canasta»."], "pocion", "Alport"),
             ("Madre Heterocigota", ["No soy solo portadora. Puedo tener proteinuria y llegar a ERC.", "Y no debo donar un riñón a mi hijo sin una valoración muy cuidadosa."], "xp", "portadoras")],
@@ -14,7 +14,7 @@ LEVELS = [
    "exit": (B, "Hay más ramas en este árbol. Unas están en el túbulo."),
    "card": "Alport: COL4A3/4/5; MBG laminada; sordera y lenticono. iSRAA temprano retrasa la falla renal. Tras trasplante: anti-MBG de novo (raro)."},
   {"name": "Túbulos Heredados", "escena": "amilorida", "tiles": "henle", "vignette": "tubulopatias", "nurse": True,
-   "intro": [("Tú", "Potasio bajo y alcalosis en un muchacho. Seguro esconde diuréticos."), (B, "O los trae de nacimiento. Bartter es furosemida genética; Gitelman, tiazida genética."), (B, "Y Liddle es un ENaC que no se apaga: hipertensión con renina y aldosterona bajas.")],
+   "intro": [("Tú", "Potasio bajo y alcalosis en un muchacho. Seguro esconde diuréticos."), (B, "O los trae de nacimiento. Bartter es furosemida genética; Gitelman, tiazida genética."), ("Tú", "Y si fuera hipertenso con renina y aldosterona bajas: Liddle, un ENaC que no se apaga.")],
    "npcs": [("Gitelman", ["NCC apagado: potasio bajo, magnesio bajo, calcio urinario bajo.", "Adolescente o adulto con calambres y presión normal."], "pocion", "Gitelman"),
             ("Bartter", ["NKCC2, ROMK o ClC-Kb fuera de servicio. Calcio urinario alto.", "Empiezo antes: polihidramnios, retraso del crecimiento, nefrocalcinosis."], "xp", "Bartter"),
             ("Cistina", ["Soy un cristal hexagonal. Fallan rBAT o b0,+AT y no me reabsorben.", "Agua, álcali y, si hace falta, tiopronina."], None, "cistinuria")],
@@ -59,7 +59,7 @@ LEVELS = [
 
 {"id": "14", "dir": "14-quisticas", "title": "Enfermedades quísticas", "temas": [14], "boss_n": 8,
  "zones": [
-  {"name": "Cilio Primario", "tiles": "tubulo", "vignette": "erpad_cilio", "join": ["glifo"],
+  {"name": "Cilio Primario", "escena": "adpkd", "tiles": "tubulo", "vignette": "erpad_cilio", "join": ["glifo"],
    "intro": [("Saúl", "Mi papá murió de un aneurisma a los 50. Yo tengo 35 y sus mismos riñones."), (J, "Saúl, hipertenso, con dolor lumbar. Ultrasonido: riñones enormes llenos de quistes."), (B, "Baja al cilio. Las policistinas son su antena de calcio.")],
    "npcs": [("Policistina 1", ["PKD1: 78 % de los casos, falla renal más temprana.", "PKD2 es más benigna. Las variantes truncantes de PKD1 son las peores."], "pocion", "PKD1"),
             ("AMPc", ["Con poco calcio en la célula, yo subo. Y hago proliferar y secretar líquido.", "La vasopresina me alimenta por el receptor V2."], "xp", "vasopresina")],
@@ -72,7 +72,7 @@ LEVELS = [
    "exit": (B, "Ya sabes qué lo alimenta. Ahora, cómo frenarlo."),
    "card": "ERPAD: PKD1 (más grave) y PKD2. Cilio → ↓Ca → ↑AMPc → quiste. Diagnóstico por imagen según edad. Aneurismas: tamizar si hay antecedente familiar."},
   {"name": "Valle de Mayo", "tiles": "valle", "look": "tub:quiste", "vignette": "erpad_rinon", "nurse": True,
-   "intro": [("Saúl", "Mi papá tenía estos riñones. ¿Cómo sé si los míos van igual de rápido?"), (B, "Midiéndolos. El volumen renal total ajustado a talla y edad predice la caída de la TFG."), (B, "Clases de Mayo 1C, 1D y 1E: progresión rápida. Ellos son candidatos a tolvaptán.")],
+   "intro": [("Saúl", "Mi papá tenía estos riñones. ¿Cómo sé si los míos van igual de rápido?"), (B, "Midiéndolos. El volumen renal total ajustado a talla y edad predice la caída de la TFG."), ("Saúl", "Me salió clase 1D, progresión rápida. ¿Eso es lo del tolvaptán, la pastilla de la sed?")],
    "npcs": [("Tolvaptán", ["Bloqueo el receptor V2. Menos AMPc, quistes más lentos.", "Doy mucha sed y poliuria. Vigila el hígado cada mes al inicio."], "pocion", "tolvaptán"),
             ("Quiste Infectado", ["Fiebre y dolor con urocultivo negativo. Necesito antibiótico lipofílico.", "Quinolona o trimetoprim-sulfametoxazol: penetran mi pared."], "xp", "infección de quiste")],
    "signs": [("Letrero · Medidas generales", "Presión ≤110/75 en jóvenes con TFG conservada (HALT-PKD), agua abundante, poca sal."), ("Letrero · Otros quistes", "Simples: Bosniak I–II no se siguen. Adquiridos en diálisis: riesgo de cáncer.")],
@@ -115,7 +115,7 @@ LEVELS = [
    "exit": (B, "No todos los litos son de calcio. Sigue la corriente."),
    "card": "Oxalato de calcio: agua, poca sal y proteína, calcio normal. Tiazida (hipercalciuria), citrato de potasio (hipocitraturia), alopurinol (hiperuricosuria)."},
   {"name": "Corriente de Cristales", "tiles": "tubulo", "vignette": "cristales", "nurse": True,
-   "intro": [("Don Ramiro", "A mi compadre le disolvieron sus piedras con bicarbonato. ¿A mí por qué no?"), (B, "Las de él eran de ácido úrico: orina ácida, radiolúcidas. Se disuelven alcalinizando."), (B, "Las suyas son de oxalato. Y la estruvita es otra: ureasa, orina alcalina, coraliforme.")],
+   "intro": [("Don Ramiro", "A mi compadre le disolvieron sus piedras con bicarbonato. ¿A mí por qué no?"), (B, "Las de él eran de ácido úrico: orina ácida, radiolúcidas. Se disuelven alcalinizando."), ("Tú", "Las suyas son de oxalato. La estruvita es otra: ureasa, orina alcalina, coraliforme.")],
    "npcs": [("Proteus", ["Mi ureasa parte la urea en amonio. El pH sube y precipita la estruvita.", "Mientras quede lito, me quedo yo. Hay que retirarlo completo."], "xp", "estruvita"),
             ("Ácido Úrico", ["Con pH <5.5 no me disuelvo. Síndrome metabólico, gota, diarrea crónica.", "Citrato de potasio hasta pH 6.5: me deshago."], "pocion", "ácido úrico")],
    "signs": [("Letrero · Imagen", "TC sin contraste: estándar. El ácido úrico no se ve en radiografía simple."), ("Letrero · Expulsión", "Litos ≤5 mm suelen salir solos; tamsulosina ayuda en ureterales distales de 5–10 mm.")],
@@ -143,7 +143,7 @@ LEVELS = [
 {"id": "13", "dir": "13-itu", "title": "Infección urinaria y pielonefritis", "temas": [13], "boss_n": 5,
  "zones": [
   {"name": "Urotelio Sitiado", "tiles": "tubulo", "vignette": "itu",
-   "intro": [("Paola", "Cuarta cistitis del año. Las tres anteriores me receté sola. Hoy tiemblo de fiebre."), (J, "Paola, 29. Fiebre y dolor en el flanco: la bacteria subió. Síguela."), (B, "E. coli uropatógena: fimbrias tipo 1 para la vejiga, fimbrias P para el riñón.")],
+   "intro": [("Paola", "Cuarta cistitis del año. Las tres anteriores me receté sola. Hoy tiemblo de fiebre."), (J, "Paola, 29. Fiebre y dolor en el flanco: la bacteria subió. Síguela."), ("Tú", "E. coli otra vez: fimbrias tipo 1 para la vejiga y fimbrias P para subir al riñón.")],
    "npcs": [("Comunidad Intracelular", ["Nos escondemos dentro de las células del urotelio.", "El antibiótico pasa y nosotras seguimos aquí. Por eso recurre."], "pocion", "recurrencia"),
             ("Fimbria P", ["Me pego al antígeno P del urotelio alto. Soy la llave de la pielonefritis."], "xp", "fimbrias")],
    "signs": [("Letrero · Bacteriuria asintomática", "Tratar solo en embarazo y antes de cirugía urológica con sangrado de mucosa."), ("Letrero · Cistitis no complicada", "Nitrofurantoína 5 días o fosfomicina dosis única.")],
@@ -154,7 +154,7 @@ LEVELS = [
    "exit": (B, "Sube al parénquima. Ahí hay formas que matan."),
    "card": "ITU: cistitis (nitrofurantoína/fosfomicina), pielonefritis (7 días si responde). Bacteriuria asintomática: tratar en embarazo y cirugía urológica."},
   {"name": "Parénquima en Llamas", "tiles": "intersticio", "vignette": "pielonefritis", "nurse": True,
-   "intro": [("Enfermera Lupita", "La diabética de la cama 6 lleva tres días de antibiótico y sigue con 39."), (B, "Fiebre que no cede en 72 horas: busca gas o absceso con tomografía."), (B, "Si hay gas en el parénquima, es enfisematosa: drenaje percutáneo antes que nefrectomía.")],
+   "intro": [("Enfermera Lupita", "La diabética de la cama 6 lleva tres días de antibiótico y sigue con 39."), (B, "Fiebre que no cede en 72 horas: busca gas o absceso con tomografía."), ("Enfermera Lupita", "La TC trae gas en el riñón. Radiología ofrece drenaje percutáneo antes que nefrectomía.")],
    "npcs": [("Xantogranulomatosa", ["Riñón grande que no funciona, lito coraliforme, macrófagos espumosos.", "Parezco un tumor. Me tratan con nefrectomía."], "xp", "xantogranulomatosa"),
             ("Bacilo de Koch", ["Piuria estéril con orina ácida. Calcificaciones y estenosis ureterales.", "Búscame con tres orinas matutinas: cultivo y PCR."], "pocion", "tuberculosis renal")],
    "signs": [("Letrero · BLEE", "Factores: antibiótico u hospital recientes. Carbapenémico si hay sepsis."), ("Letrero · Absceso", "<3 cm: antibiótico. >5 cm: drenaje.")],

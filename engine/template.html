@@ -96,7 +96,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  .dpad{grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px 36px}.ab button{width:46px;height:46px;font-size:19px}.ab button:nth-child(1){margin-top:14px}#cvw{padding:3px 0 4px}}
 .hoytop{display:flex;justify-content:space-between;gap:6px;font-size:15px;padding:2px 4px 3px}.bar.thin{height:5px;margin:0 0 8px}.trio .btn{flex:1 1 0;white-space:nowrap;font-size:15px;padding-left:4px;padding-right:4px}.trio #t1{flex:2 1 0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.tiles .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:8px 2px;font-size:14px;line-height:1.05;white-space:normal;min-height:58px}.tiles .btn .e{font-size:22px;line-height:1}details.plan{margin-top:8px}.vfoot{text-align:center;opacity:.5;margin:8px 0 2px}.icos{flex-wrap:nowrap}.icos .btn{flex:1 1 0;min-width:0;font-size:15px;line-height:1;padding:5px 3px;white-space:normal;letter-spacing:0}
 details.mas{margin:6px 0}details.mas>summary.btn{display:block;width:100%;text-align:center;margin:0}details.mas[open]>summary.btn{background:#ffe9a0}details.mas .row{margin-top:4px}
-.hud span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#h1{flex:1 1 auto;min-width:0}#h2,#h3{flex:none}.hud.off{display:none}
+.wpan{margin-top:8px}.wtm{display:flex;align-items:center;gap:8px;margin-top:6px}.wsp{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}.wsp img{max-width:40px;max-height:40px;image-rendering:pixelated}.wbar{display:inline-block;width:110px;height:7px;background:#3d3b52;vertical-align:middle}.wbar i{display:block;height:100%}.hud span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#h1{flex:1 1 auto;min-width:0}#h2,#h3{flex:none}.hud.off{display:none}
 body.sinnarco #bSue,body.sinnarco #tz,body.sinnarco #zz,body.sinnarco #wk,body.sinnarco #sue,body.sinnarco #ba2,body.sinnarco #m5,body.sinnarco #m8,body.sinnarco #m12,body.sinnarco #pz,body.sinnarco #pw,body.sinnarco #t7,body.sinnarco #t2{display:none!important}
 
 /* LENGUAJE PIXEL: marcos de 2 px con esquinas en escalón (sombras desplazadas, sin border-radius); la sombra de abajo da el relieve.
@@ -266,6 +266,14 @@ const fraseS=(s,n)=>{s=String(s||"");if(words(s).length<=n)return s;let out="";f
 const clipS=(s,n)=>{s=String(s||"");const a=fraseS(s,n);if(a)return a;const fr=s.split(FR_RE),c=fr.find(f=>words(f).length<=n);if(c)return c;
  const w=words(fr[0]).slice(0,n).join(" "),k=Math.max(w.lastIndexOf("; "),w.lastIndexOf(": "));if(k>w.length*.4)return w.slice(0,k)+".";
  const k2=Math.max(w.lastIndexOf(", "),w.lastIndexOf(" —"));return (k2>w.length*.45?w.slice(0,k2):w)+"…"};
+/* nucleoS (sin tesis): la frase que justifica la clave. Si las frases iniciales que caben no nombran nada de la opción correcta
+   que no estuviera ya en el caso (p. ej. «El protocolo VEXUS exige VCI >2 cm…»), se muestra la frase de la explicación que más
+   conceptos nuevos de la opción correcta contiene (o que dice la conducta: «se indica», «por lo que»…), de hasta 26 palabras. */
+const NUC_KEY=/(se indica|indicad|la conducta|el tratamiento|tratar|por lo que|por eso|por ello|corresponde|diagn[oó]stico|se debe|debe |es la causa|explica|confirma|sugiere|indica )/i;
+const nucleoS=(main,q,n)=>{main=String(main||"");const base=fraseS(main,n)||clipS(main,40);if(base===main||!q||!q.opciones||!q.opciones[q.clave])return base;
+ const st=s=>new Set([...toks(s)].map(w=>w.slice(0,5))),ctx=st([q.enunciado,q.caso,q.continuacion].join(" ")),D=[...st(q.opciones[q.clave])].filter(w=>!ctx.has(w));
+ const sc=f=>{const S=st(f);return D.filter(w=>S.has(w)).length*2+(NUC_KEY.test(f)?1:0)},m=Math.max(n,26);let best=null,bs=-1;
+ main.split(FR_RE).forEach(f=>{if(words(f).length<=m){const v=sc(f);if(v>bs){bs=v;best=f}}});return best&&sc(base)<bs?best:base};
 /* timers registrados (se limpian al cambiar de pantalla) */
 const T={iv:new Set(),to:new Set()};
 function every(fn,ms){const id=setInterval(fn,ms);T.iv.add(id);return id}
@@ -895,7 +903,7 @@ function need(l){return Math.round(20*Math.pow(l,1.5))}
 /* HUD: zona y avance de la zona (franja verde que se llena), criatura activa y aciertos */
 function hud(){const a=active(),zs=STORY.zones||[],zi=Math.min(S.zone||0,Math.max(0,zs.length-1)),z=zs[zi];let pr=0;
  if(z){const tot=(z.trainers||[]).length+(z.gates||[]).length+(z.minigames||[]).length;let ok=0;(z.trainers||[]).forEach(t=>{if(S.flags[t.id])ok++});(z.gates||[]).forEach((g,i)=>{if(S.flags["g_"+zi+"_"+i])ok++});(z.minigames||[]).forEach((m,i)=>{if(S.flags["m_"+zi+"_"+i])ok++});pr=tot?ok/tot:0}
- $("#h1").textContent=z?("Z"+(zi+1)+"/"+zs.length+" · "+String(z.name||"")):"—";$("#h2").textContent=a?(cName(a).slice(0,10)+" Nv"+a.lvl+" · PS "+a.hp+"/"+a.max):"";const d=dueCount();$("#h3").textContent=(d?"REP "+d+" · ":"")+"✓"+S.stats.ok+"/"+S.stats.n;
+ $("#h1").textContent=z?("Z"+(zi+1)+"/"+zs.length+" · "+String(z.name||"")):"—";$("#h2").textContent=a?((WIDE()?cName(a):cName(a).slice(0,10))+" Nv"+a.lvl+" · PS "+a.hp+"/"+a.max):"";const d=dueCount();$("#h3").textContent=(d?"REP "+d+" · ":"")+"✓"+S.stats.ok+"/"+S.stats.n;
  const hd=document.querySelector(".hud");if(hd)hd.style.background="linear-gradient(90deg,#3f8f4c "+Math.round(pr*100)+"%,var(--m) "+Math.round(pr*100)+"%)"}
 const MQ=[];function modal(html,cb,btn="OK"){if(document.querySelector(".modal.mq")){MQ.push([html,cb,btn]);return}const d=document.createElement("div");d.classList.add("mq");d.className="modal";d.innerHTML='<div class="box">'+html+'<div class="row"><button class="btn">'+btn+'</button></div></div>';document.body.appendChild(d);const b=d.querySelector("button");KEYA=()=>b.click();b.onclick=()=>{d.remove();KEYA=null;cb&&cb();if(MQ.length&&!document.querySelector(".modal.mq"))modal(...MQ.shift())}}
 let KEYA=null;
@@ -1671,9 +1679,14 @@ function regionGrade(g,W,H,kind){const rid=+regionOf(META.id).id,R=REGPAL[rid];i
  const E=REGEMB[rid];if(!E)return;const old=cx;cx=g;try{for(let y=1;y<MAP.H-1;y++)for(let x=1;x<MAP.W-1;x++){if(kind[y][x]!==0||hsh(x*3,y*7)%4)continue;let all=true;for(let j=-1;j<=1&&all;j++)for(let i=-1;i<=1;i++)if(kind[y+j][x+i]!==0){all=false;break}if(!all)continue;
   const c=d.slice(((y*16+8)*W+x*16+8)*4,((y*16+8)*W+x*16+8)*4+3),L=.3*c[0]+.59*c[1]+.11*c[2];/* emblema en relieve (brillo abajo a la derecha, sombra encima): se lee sin ser objeto */E(x*16+4,y*16+4,L>110?"rgba(255,255,255,.3)":"rgba(0,0,0,.3)");E(x*16+3,y*16+3,L>110?"rgba(20,16,30,.45)":"rgba(255,255,255,.42)")}}finally{cx=old}}
 const GPAT={tubulo:"vell",proximal:"vell",injerto:"vell",peritoneo:"vell",capsula:"vell",acantilado:"vell",rio:"fibrina",dializador:"fibrina",delta:"fibrina",colector:"mucosa",henle:"mucosa",intersticio:"mucosa",valle:"mucosa",pantano:"mucosa"};
-function grassSpr(tl,th,k,top,v){const gp=tl==="hospital"?"moq":GPAT[tl]||"pasto",g=th.g;return sprite("g|"+tl+"|"+g+"|"+th.f+"|"+k+"|"+top+"|"+v,16,16,()=>{const dk=tint(g,-.3),dd=tint(g,-.45),lt=tint(g,.3),hi=tint(g,.55),B=(x,y)=>BAY[(x&3)+((y&3)<<2)];
+function grassSpr(tl,th,k,top,v){const gp=tl==="hospital"?"jardin":GPAT[tl]||"pasto",g=th.g;return sprite("g|"+tl+"|"+g+"|"+th.f+"|"+k+"|"+top+"|"+v,16,16,()=>{const dk=tint(g,-.3),dd=tint(g,-.45),lt=tint(g,.3),hi=tint(g,.55),B=(x,y)=>BAY[(x&3)+((y&3)<<2)];
  px(0,0,16,16,g);for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(B(x,y)<(y>10?6:2))px(x,y,1,1,dk);
  switch(gp){
+  /* jardinera del hospital: tierra con borde de loseta, matas de pasto y alguna flor (antes era una moqueta verde azulada que se leía como agua) */
+  case"jardin":{const tie="#7a5a3a";px(0,0,16,16,tint(g,-.12));for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(B(x,y)<3)px(x,y,1,1,dk);
+   for(let i=0;i<4;i++){const bx=1+i*4,by=3+((i+v)%2)*6,sw=(i+k)%2;px(bx,by+5,3,1,tie);px(bx+1,by+1,1,4,dd);px(bx+sw,by,1,3,dk);px(bx+2-sw,by+1,1,3,dk);px(bx+1,by,1,2,lt);px(bx+1,by,1,1,hi)}
+   if(v%2===0){const fx=3+(v*5)%10,fy=4+(v*3)%8;px(fx,fy,2,2,v%4?"#f2c531":"#e86a8a");px(fx,fy+2,1,2,dd)}
+   px(0,15,16,1,"#b8c2cc");break}
   case"moq":{const c2=tint(g,-.08);px(0,0,8,8,c2);px(8,8,8,8,c2);for(let i=0;i<6;i++){const h=hsh(v*7+i,i);px(h%15,(h>>>5)%15,1,1,i%2?lt:dk)}px(0,15,16,1,tint(g,-.18));break}
   /* vellosidades: dedos de mucosa con eje capilar y brillo */
   case"vell":for(let i=0;i<4;i++){const bx=i*4+((v+i)%2),h=9+((v*3+i*5)%4)-(k&&i%2?1:0),t=16-h;px(bx,t+1,3,h,dk);px(bx+1,t,1,1,dk);px(bx,t+1,1,h-2,lt);px(bx+1,t+2,1,h-4,mix(g,"#d84a40",.35));px(bx,t+1,1,1,hi)}break;
@@ -2377,7 +2390,7 @@ function drawMapa(){const t=frame;px(0,0,160,96,"#f0e2c8");for(let i=0;i<10;i++)
  px(0,86,160,10,"#3a2a1a");const R=REGIONS.find(r=>+r.id===cur);ftxt(fclip(R?"Región "+R.id+" · "+R.name+" · "+META.id:"",156),80,87,"#f0e2c8",{al:"c"})}
 /* ================= mapas ================= */
 const TILE=16;let MAP=null;
-const THEME={hospital:{f:"#e4ebf2",w:"#6a7890",g:"#4f9a94"},playa:{f:"#f5deb0",w:"#a0603a",g:"#d89a5a"},pantano:{f:"#b0bca0",w:"#3f4a35",g:"#6f8a4f"},bosque:{f:"#c8e8b8",w:"#2f6b3a",g:"#5fae4f"},rio:{f:"#f4c4c0",w:"#7a1010",g:"#c84a4a"},delta:{f:"#ffe4ee",w:"#8a2a4a",g:"#e07098"},acantilado:{f:"#ece6ff",w:"#5a4a8a",g:"#9a86e8"},ruinas:{f:"#ece6e2",w:"#5f4b45",g:"#a8968e"},capsula:{f:"#f2eaff",w:"#4a2a8a",g:"#a888e8"},valle:{f:"#f8ecd0",w:"#7a5a2a",g:"#c89a4a"},arena:{f:"#3a1a3e",w:"#1a0a1e",g:"#6a1f5e"},
+const THEME={hospital:{f:"#e4ebf2",w:"#6a7890",g:"#5f9448"},playa:{f:"#f5deb0",w:"#a0603a",g:"#d89a5a"},pantano:{f:"#b0bca0",w:"#3f4a35",g:"#6f8a4f"},bosque:{f:"#c8e8b8",w:"#2f6b3a",g:"#5fae4f"},rio:{f:"#f4c4c0",w:"#7a1010",g:"#c84a4a"},delta:{f:"#ffe4ee",w:"#8a2a4a",g:"#e07098"},acantilado:{f:"#ece6ff",w:"#5a4a8a",g:"#9a86e8"},ruinas:{f:"#ece6e2",w:"#5f4b45",g:"#a8968e"},capsula:{f:"#f2eaff",w:"#4a2a8a",g:"#a888e8"},valle:{f:"#f8ecd0",w:"#7a5a2a",g:"#c89a4a"},arena:{f:"#3a1a3e",w:"#1a0a1e",g:"#6a1f5e"},
  tubulo:{f:"#fff4c0",w:"#9a4a62",g:"#e0b83a"},proximal:{f:"#fff0c0",w:"#a8436a",g:"#e48aa8"},henle:{f:"#e8f6ff",w:"#2a5a8a",g:"#8ab8e0"},colector:{f:"#d8f2ff",w:"#1f6aa8",g:"#4aa0d8"},intersticio:{f:"#f0e2c8",w:"#8a6a4a",g:"#b8925a"},
  peritoneo:{f:"#fde2d4",w:"#a0503a",g:"#e07a5a"},dializador:{f:"#f0fcff",w:"#2a8a9a",g:"#5ac0d0"},injerto:{f:"#e8f8f0",w:"#1f6b4a",g:"#e07a90"}};
 /* paleta maestra por región (oscuro, medio, claro, muy claro, acento) */
@@ -3384,7 +3397,18 @@ function interact(){const [dx,dy]=DIRS[S.dir];const x=S.x+dx,y=S.y+dy;
  if(o.k==="sign"){MODE="dialog";return dialog([SIGNS[MAP.zi][o.i]],toWorld)}if(o.k==="npc")return talkNPC(o);if(o.k==="nurse")return nurse();if(o.k==="trainer")return S.flags[o.id]?dialog(STORY.zones[MAP.zi].trainers[o.ti].defeat,toWorld):startTrainer(o);
  if(o.k==="gate")return gate(o);if(o.k==="mini")return startMini(o);if(o.k==="obj")return studyObj(o)}
 function toWorld(){clearAll();MODE="world";MJV=null;if(WFADE<0)WFADE=frame;duck(0);walkMusic();const z=STORY.zones[MAP.zi];/* la ayuda de controles solo las 2 primeras veces; luego, la zona y su propósito */
- G.tut=(G.tut||0)+1;if(G.tut<=3)gsave();pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small">'+(G.tut<=2?'Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.':'Zona '+(MAP.zi+1)+'/'+STORY.zones.length+' · A = hablar')+'</div>';KEYA=interact;hud()}
+ G.tut=(G.tut||0)+1;if(G.tut<=3)gsave();pn.innerHTML='<div class="who">'+esc(z.name.toUpperCase())+'</div><div class="small">'+(G.tut<=2?'Muévete con las flechas. <b>A</b> = hablar/interactuar. La hierba esconde enemigos. Lo que bloquea el camino (puerta, entrenador, cristal) se resuelve con <b>A</b>.':'Zona '+(MAP.zi+1)+'/'+STORY.zones.length+' · A = hablar')+'</div>'+wPanel(z);KEYA=interact;hud()}
+/* panel ancho (≥1000 px) fuera de combate: objetivo de la zona, equipo con sprites y progreso del día, para no dejar el panel vacío */
+function wPanel(z){if(!WIDE()||!z)return"";const zi=MAP.zi,P=[];
+ (z.trainers||[]).forEach(t=>{if(!S.flags[t.id]){const w=((t.intro||[])[0]||(t.defeat||[])[0]||[])[0];P.push("⚔ "+(w||t.specialty||"Entrenador")+(t.specialty&&w?" · "+t.specialty:""))}});
+ (z.gates||[]).forEach((g,i)=>{if(!S.flags["g_"+zi+"_"+i])P.push("🚪 Puerta: "+(g.topic||"pregunta"))});
+ (z.minigames||[]).forEach((m,i)=>{if(!S.flags["m_"+zi+"_"+i])P.push("🧩 "+(m.title||"Reto"))});
+ const last=zi>=STORY.zones.length-1,obj=P.length?esc(P[0])+(P.length>1?' <span class="small">(+'+(P.length-1)+' más en la zona)</span>':''):(last?"Zona despejada: ve con el jefe. "+esc(META.arena||""):"Zona despejada: busca la salida a la zona "+(zi+2)+".");
+ const tm=S.team.map(c=>{const cr=CREA[c.id];if(!cr)return"";const u=sprURL("a:"+c.id+(c.evo?"|e":""),()=>allySpr(c.id,cr,!!c.evo,0)),pc=Math.max(0,Math.round(100*c.hp/Math.max(1,c.max)));
+  return'<div class="wtm"><span class="wsp">'+(u?'<img alt="" src="'+u+'">':'')+'</span><span><b>'+esc(cName(c))+'</b> Nv'+c.lvl+'<br><i class="wbar"><i style="width:'+pc+'%;background:'+(pc>50?"#3f8f4c":pc>20?"#d8a52a":"#c0392b")+'"></i></i> <span class="small">PS '+c.hp+'/'+c.max+'</span></span></div>'}).join("");
+ let D={n:0,ok:0,meta:30};try{D=G.dia&&G.dia.f===hoyF()?G.dia:{n:0,ok:0,meta:metaDia()}}catch(e){}const due=dueCount(),pd=Math.min(100,Math.round(100*D.n/Math.max(1,D.meta)));
+ return'<div class="box small wpan"><b>🎯 OBJETIVO</b><br>'+obj+'</div><div class="box small wpan"><b>🐾 EQUIPO</b>'+(tm||'<br>Aún sin aliados.')+'</div>'+
+  '<div class="box small wpan"><b>📅 HOY</b> · '+D.n+'/'+D.meta+' preguntas · ✓'+D.ok+'<br><i class="wbar"><i style="width:'+pd+'%;background:#3f8f4c"></i></i><br>Repaso pendiente: '+due+' · Faltan '+daysLeft()+' días al examen</div>'}
 /* ================= diálogo ================= */
 /* líneas condicionales: [quién, texto, "id=n"] solo se muestran si en G.dec el jugador eligió la opción n de la decisión id */
 /* "@a>b" / "@a<=b": compara cuántas decisiones del jugador llevan la etiqueta a contra la b (G.decT: tag de cada opción elegida) */
@@ -3450,7 +3474,7 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   /* regla 4: lo visible ≤40 palabras. Acierto: explicación 18 + perla 22 (o 40 sin perla). Error: lo correcto 22 + por qué su opción no 15; la perla pasa a "Ver más" (Butler 2013).
      Si la perla repite la explicación, no se muestra. */
   const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";
-  const mine=!ok&&l&&ex[l];const nMain=mine?22:(perla?18:40);const useT=!!(q.tesis&&!vf&&fraseS(main,nMain)!==main),vis=useT?q.tesis:(fraseS(main,nMain)||clipS(main,40)),rest=40-words(vis).length,nMine=Math.min(15,rest),nPer=Math.min(22,rest);
+  const mine=!ok&&l&&ex[l];const nMain=mine?22:(perla?18:40);const useT=!!(q.tesis&&!vf&&fraseS(main,nMain)!==main),vis=useT?q.tesis:(vf?(fraseS(main,nMain)||clipS(main,40)):nucleoS(main,q,nMain)),rest=40-words(vis).length,nMine=Math.min(15,rest),nPer=Math.min(22,rest);
   /* lo secundario (tu opción, perla) solo se ve si cabe en frases completas dentro de las 40 palabras; si no, queda en "Ver más" */
   const mineT=mine&&nMine>=5?fraseS(ex[l],nMine):"",perT=perla&&nPer>=8?fraseS(perla,nPer):"",showP=!!perT;
   let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(vis)+'</div>'+(imgDe(q)?'<div id="qimg"></div>':'')+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mineT?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(mineT)+'</div>':!mine&&showP?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(perT)+'</div>':'');
@@ -4312,7 +4336,7 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
    '<div class="row">'+weak.slice(0,3).map(([k,v])=>'<button class="btn alt" data-tt="'+esc(k)+'">🎯 '+esc(shortT(v[2]))+'</button>').join("")+'</div>'+
    '<details class="box small"'+(R.kind==="exam"?' open':'')+'><summary>▸ Por tema, del más débil al más fuerte</summary>'+rows+'</details>'+(comp?'<details class="box small"><summary>▸ Por competencia del Consejo (las más débiles)</summary>'+comp+'</details>':'')+'<div class="row"><button class="btn" id="tb">VOLVER A LA TORRE</button></div>';
   $("#tb").onclick=()=>torre(back);KEYA=()=>$("#tb").click();
-  if($("#tep"))$("#tep").onclick=()=>{OVER=drawTorre;const C=(FINAL.cierre||[]).slice(0,3),epi=()=>dialog(EPILOGO,()=>torre(back));dialog(C,()=>C.length?modal("La Torre queda en silencio.",epi,"▶ EPÍLOGO"):epi())};
+  if($("#tep"))$("#tep").onclick=()=>{OVER=drawTorre;const C=(FINAL.cierre||[]).slice(0,4),epi=()=>dialog(EPILOGO,()=>torre(back));dialog(C,()=>C.length?modal("La Torre queda en silencio.",epi,"▶ EPÍLOGO"):epi())};
   if($("#trf"))$("#trf").onclick=()=>{MODE="dialog";runList(wrong.map(id=>TB[id]),(q,k,l,again)=>"🔁 FALLADAS "+(again?"otra vez":(k+1)+"/"+wrong.length),Rr=>modal("Revisaste "+Rr.n+" falladas: "+Rr.ok+" bien al segundo intento. Vuelven en tu repaso.",()=>torre(back)))};
   pn.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>guardia(()=>torre(back),[isNaN(+b.dataset.tt)?b.dataset.tt:+b.dataset.tt],"🎯 "+shortT(by[b.dataset.tt][2])))};
  const show=()=>{if(R.i>=R.ids.length)return fin();const q=TB[R.ids[R.i]];duck(1);document.body.classList.add("nocv");const ctx=tSeries(q.serie_id).filter(x=>x.orden<=q.orden).flatMap(x=>[x.caso,x.continuacion]).filter(Boolean);const L=Object.keys(q.opciones);
@@ -4322,7 +4346,7 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
   pn.innerHTML=h;pn.scrollTop=0;const btns=[...pn.querySelectorAll(".opt")];let sel=-1;KEYA=()=>{if(sel>=0)btns[sel].click()};KEYNAV=d=>{sel=(sel+(d==="down"||d==="right"?1:-1)+btns.length)%btns.length;btns.forEach((b,i)=>b.classList.toggle("sel",i===sel))};
   $("#tq").onclick=()=>{KEYNAV=null;sv();clearAll();duck(0);torre(back)};
   let tpre=-1,ttm=0;const tans=(b,cf)=>{const dz=$("#tdz");dz&&dz.remove();const l=b.dataset.l;R.ans[q.id]=l;R.i++;KEYNAV=null;sv();const ok=l===q.clave;if(!R.fb){grade(q,ok,{glob:1});return show()}ok?sfx.ok():sfx.bad();$("#tq").remove();
-   btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";const tvis=q.tesis&&fraseS(main,ok?40:22)!==main?q.tesis:(fraseS(main,ok?40:22)||clipS(main,40)),tmine=!ok&&ex[l]?fraseS(ex[l],Math.min(15,40-words(tvis).length)):"";
+   btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";const tvis=q.tesis&&fraseS(main,ok?40:22)!==main?q.tesis:nucleoS(main,q,ok?40:22),tmine=!ok&&ex[l]?fraseS(ex[l],Math.min(15,40-words(tvis).length)):"";
    sayFb(ok?"Correcto.":"Incorrecta. La correcta es "+q.clave+".",tvis+(tmine?" Tu opción: "+tmine:""));
    pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(tvis)+'</div>'+(tmine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(tmine)+'</div>':'')+(perla||tvis!==main||(ex[l]&&tmine!==ex[l]&&!ok)?'<details class="box small"><summary>▸ Ver más</summary>'+(tvis!==main?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
    const f=c=>{grade(q,ok,{glob:1,conf:c});if(!ok&&c===1)toast("⚠ ERROR CONFIADO: vuelve mañana");show()};const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>f(cf);$("#sue").onclick=()=>{sueno();f(2)};c.scrollIntoView&&c.scrollIntoView({block:"nearest"})};

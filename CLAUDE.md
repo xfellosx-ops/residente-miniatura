@@ -7,6 +7,7 @@ Videojuego educativo estilo Pokémon Gen III (HTML/JS, canvas 160×96) para que 
 - `python3 build.py --pwa` → `docs/` (app instalable que GitHub Pages sirve desde la rama, carpeta `/docs`: `index.html`, `sw.js`, `manifest.webmanifest`, iconos). **Vuelve a correrlo y haz commit de `docs/` cada vez que cambie el juego**, o los dispositivos no reciben la versión nueva.
 - `python3 tools/nivel.py [id…]` → regenera los niveles compactos desde `levels/_specs/*.py` (no edites a mano su `story.json`, `q_extra.json` ni `q_banco.json`)
 - `npm test` → construye y juega **todos** los niveles con un autómata (modo correcto y con 35 % de errores), y prueba el mapa y la Torre; `npm test -- levels/<nivel>` juega solo uno. Todo debe decir `PASA`.
+- `npm test -- --parte k/n` (p. ej. `--parte 1/3`, `2/3`, `3/3`) corre solo una parte de la suite (niveles y pruebas repartidos en turno rotativo), para que cada tanda dure menos de 30 min; las n partes juntas equivalen a `npm test`. Con niveles explícitos (`npm test -- levels/<nivel> --parte 1/2`) reparte solo las pruebas extra.
 - `python3 tools/validate_story.py levels/<nivel>/story.json`
 - `python3 tools/validate_questions.py levels/<nivel>/q_extra.json` (sesgo de longitud ≤25 %, letras balanceadas)
 
