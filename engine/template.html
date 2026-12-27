@@ -257,10 +257,15 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const cleanEx=t=>String(t||"").replace(/^\s*(Correct[oa]|Incorrect[oa]|Falso|Verdadero)\s*[.:,;—-]\s*/i,"");
 const words=s=>String(s||"").split(/\s+/).filter(Boolean);
 const clip=(s,n)=>{const w=words(s);return w.length<=n?s:w.slice(0,n).join(" ")+"…"};
-/* recorte por ideas completas: frases enteras mientras quepan; si la primera no cabe, se corta en la última coma o punto y coma dentro del límite */
-const clipS=(s,n)=>{s=String(s||"");if(words(s).length<=n)return s;/* frases: corta solo en . ! ? seguidos de espacio y mayúscula (no en decimales, ni en ; o :) */
- const fr=s.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);let out="";for(const f of fr){const t=out?out+" "+f:f;if(words(t).length>n)break;out=t}if(out)return out;
- const w=words(s).slice(0,n).join(" "),k=Math.max(w.lastIndexOf(", "),w.lastIndexOf("; "),w.lastIndexOf(" —"));return (k>w.length*.45?w.slice(0,k):w)+"…"};
+/* recorte por ideas completas (regla 4: ≤40 palabras visibles; el resto va a "Ver más"). Nunca a media frase:
+   fraseS → las frases iniciales enteras que quepan en n palabras, o "" si ni la primera cabe.
+   clipS → fraseS; si no, la primera frase completa más corta que quepa; si toda frase pasa de n, la frase hasta su último «;» o «:» dentro
+   del límite (cláusula completa); solo como último recurso (frase única sin cláusulas), hasta la última coma con «…». */
+const FR_RE=/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/;
+const fraseS=(s,n)=>{s=String(s||"");if(words(s).length<=n)return s;let out="";for(const f of s.split(FR_RE)){const t=out?out+" "+f:f;if(words(t).length>n)break;out=t}return out};
+const clipS=(s,n)=>{s=String(s||"");const a=fraseS(s,n);if(a)return a;const fr=s.split(FR_RE),c=fr.find(f=>words(f).length<=n);if(c)return c;
+ const w=words(fr[0]).slice(0,n).join(" "),k=Math.max(w.lastIndexOf("; "),w.lastIndexOf(": "));if(k>w.length*.4)return w.slice(0,k)+".";
+ const k2=Math.max(w.lastIndexOf(", "),w.lastIndexOf(" —"));return (k2>w.length*.45?w.slice(0,k2):w)+"…"};
 /* timers registrados (se limpian al cambiar de pantalla) */
 const T={iv:new Set(),to:new Set()};
 function every(fn,ms){const id=setInterval(fn,ms);T.iv.add(id);return id}
@@ -2314,6 +2319,21 @@ function kidneySpr(){return sprite("kidney",48,66,()=>{const X=22,Y=30,HX=X+9,HY
   for(let y=HY+5;y<64;y++){const x=X+14+Math.sin((y-Y)/9)*3;px(x-1,y,4,1,"#fbe4dc");px(x,y,2,1,"#e8c84a")}})}
 /* FONDO NEUTRO para las pantallas que no usan el lienzo (talleres, minijuegos, Nefrodex, Memoria, resultados): rejilla de baldosas de la consola
    que se desliza despacio, sin restos de la pantalla anterior (portada o Torre) */
+/* ☠️ Examen Mortal bloqueado: la puerta de la cripta con cadenas y candado, calavera y velas (antes el lienzo quedaba en el fondo vacío).
+   El arco de progreso sobre la puerta se llena con el % del banco visto. */
+let _MPC={t:-999,p:0};
+function drawMortal(){const t=frame;if(t-_MPC.t>90){let p=0;try{p=mortalProg().pct||0}catch(e){}_MPC={t,p}}
+ px(0,0,160,96,"#120a10");for(let y=0;y<96;y+=8){const o=(y>>3)%2*8;for(let x=-o;x<160;x+=16){px(x,y,15,7,"#1c1118");px(x,y,15,1,"#24161f")}}
+ /* suelo */px(0,82,160,14,"#1a0f14");for(let x=0;x<160;x+=12)px(x,82,1,14,"#120a10");px(0,82,160,1,"#3a2430");
+ /* puerta en arco */const X=56,Y=24,W=48,H=58;oval(X+W/2,Y+12,W/2+4,16,"#2e1c26");px(X-4,Y+12,W+8,H-12,"#2e1c26");oval(X+W/2,Y+12,W/2,13,"#4a2a1e");px(X,Y+12,W,H-12,"#4a2a1e");
+ for(let k=1;k<4;k++)px(X+k*12,Y+2,1,H-2,"#3a2016");for(let y=Y+20;y<Y+H;y+=14)px(X,y,W,2,"#5a3a26");
+ /* cadenas en X y candado */for(let i=0;i<14;i++){const u=i/13;px(X+2+u*(W-6),Y+16+u*(H-22),3,2,i%2?"#8a8a96":"#b8b8c4");px(X+W-5-u*(W-6),Y+16+u*(H-22),3,2,i%2?"#8a8a96":"#b8b8c4")}
+ const cxp=X+W/2,cyp=Y+38;px(cxp-4,cyp-9,8,2,"#c8a040");px(cxp-5,cyp-7,2,5,"#c8a040");px(cxp+3,cyp-7,2,5,"#c8a040");px(cxp-7,cyp-3,14,11,"#e2b84a");px(cxp-7,cyp-3,14,1,"#f6d878");px(cxp-1,cyp,2,4,"#5a3a0a");
+ /* calavera sobre la puerta */const sx=cxp,sy=17+Math.round(Math.sin(t*.05));circ(sx,sy,6,"#e8e0d0");px(sx-4,sy+4,8,4,"#e8e0d0");px(sx-4,sy-1,3,3,"#2a1018");px(sx+1,sy-1,3,3,"#2a1018");px(sx-1,sy+3,2,2,"#2a1018");for(let k=-3;k<=2;k+=2)px(sx+k,sy+7,1,2,"#2a1018");
+ const ojo=(t>>4)%8<6?"#d84a40":"#7a1a20";px(sx-3,sy,1,1,ojo);px(sx+2,sy,1,1,ojo);
+ /* arco de progreso: el banco visto hacia el 60 % que abre la puerta */const pr=Math.min(1,_MPC.p/.6);for(let i=0;i<=40;i++){const a=Math.PI+Math.PI*i/40,on=i/40<=pr;px(cxp+Math.cos(a)*30,Y+14+Math.sin(a)*18,2,2,on?"#f2c531":"#3a2430")}
+ /* velas con llama */for(const vx of [24,136]){px(vx-2,64,5,18,"#e8dcc0");px(vx-2,64,1,18,"#fff6e0");const f=(t>>2)%3;oval(vx,60-f%2,2,4,"#f29a2a");oval(vx,61,1,2,"#fff0a0");cx.globalAlpha=.08+.03*f;circ(vx,60,16,"#f2b040");cx.globalAlpha=1}
+ ftxt("EXAMEN MORTAL",80,2,"#e8d0d8",{al:"c",sh:"#5a1a2a"});{const L="BANCO VISTO "+Math.round(_MPC.p*100)+"% / 60%";lbl(L,Math.round(cxp-(w3(L)+2)/2),87,"#f2c531","none")}}
 function drawVacio(){const t=frame,o=(t>>3)%16;stamp(sprite("vacio",176,112,()=>{px(0,0,176,112,"#24222e");for(let y=0;y<112;y+=16)for(let x=0;x<176;x+=16){const a=((x+y)>>4)%2;px(x,y,16,16,a?"#282633":"#24222e");px(x+7,y+7,2,2,a?"#34313f":"#2e2c39")}},true),-o,-o);
  px(0,0,160,1,"#3d3a4c");px(0,95,160,1,"#18171f")}
 function drawTitle(){if(MODE!=="title")return drawVacio();const t=frame;px(0,0,160,96,"#2b1420");circ(30,40,34,"#36192a");circ(30,40,24,"#3e1d30");
@@ -3148,18 +3168,25 @@ function wake(after){if(MODE==="battle"||MODE==="river")return modal("Termina el
   const q=items[i];const sw=Math.random()<.5;let left=6;
   const draw=()=>{const pos=()=>Math.floor(Math.random()*3);pn.innerHTML='<div class="who">😴 DESPERTADOR · '+(i+1)+'/'+items.length+' · racha '+streak+'</div><div class="bar"><i id="wt" style="width:'+(100*left/6)+'%"></i></div><div class="q">'+esc(q.enunciado)+'</div><div class="row" style="justify-content:'+["flex-start","center","flex-end"][pos()]+'"><button class="btn" data-l="'+(sw?"F":"V")+'">'+(sw?"FALSO":"VERDADERO")+'</button><button class="btn red" data-l="'+(sw?"V":"F")+'">'+(sw?"VERDADERO":"FALSO")+'</button></div>';
    pn.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>fin(b.dataset.l===q.clave))};
-  const fin=r=>{clearAll();grade(q,r,{soft:1});if(r){ok++;streak++;sfx.ok();vib(30)}else{streak=0;sfx.bad();vib([120,60,120])}i++;pn.insertAdjacentHTML("beforeend",'<div class="box small"><b>'+(r?"¡Bien!":"No.")+'</b> '+esc(clip(q.exp,25))+'</div>');later(step,r?900:1800)};
+  const fin=r=>{clearAll();grade(q,r,{soft:1});if(r){ok++;streak++;sfx.ok();vib(30)}else{streak=0;sfx.bad();vib([120,60,120])}i++;pn.insertAdjacentHTML("beforeend",'<div class="box small"><b>'+(r?"¡Bien!":"No.")+'</b> '+esc(clipS(q.exp,25))+'</div>');later(step,r?900:1800)};
   draw();every(()=>{left--;const b=$("#wt");if(b)b.style.width=(100*left/6)+"%";if(left%2===0&&left>0)draw();sfx.count(left);if(left<=0)fin(false)},1000)};
  drawWake();step()}
 
 let MODE="title",mv={on:false,fx:0,fy:0,t:0},held=null,stepsGrass=0,since=0,frame=0;
 
 const FLOWT={tubulo:["#e0b83a",.35],proximal:["#e0a820",.3],henle:["#7aa8d8",.3],colector:["#5ab4e8",.35],rio:["#f0a08c",.5,1],peritoneo:["#e8957a",.2],dializador:["#e86a6a",.4],injerto:["#6ac0a0",.25]};
+/* eje de cámara: posición deseada p, largo del mapa L y de la vista V (px) → límite a [0, L−V]; mapa más chico que la vista → centrado */
+function camAx(p,L,V){return L<=V?(L-V)/2:Math.max(0,Math.min(L-V,p))}
+/* muro de la región fuera del mapa (solo cuando el mapa es más chico que la vista): sillares con junta, fijos al mundo */
+function muroFuera(th,cX,cY){const b=tint(th.w,-.18),j=tint(th.w,-.42),l=tint(th.w,-.05);cx.fillStyle=b;cx.fillRect(0,0,160,96);
+ for(let y=-((cY%8)+8)%8;y<96;y+=8){const fila=Math.floor((y+cY)/8),off=(fila&1)*8;px(0,y+7,160,1,j);for(let x=-(((cX+off)%16)+16)%16;x<160;x+=16){px(x,y,1,7,j);px(x+1,y,14,1,l)}}}
 function drawWorld(){const th=MAP.theme,z=STORY.zones[MAP.zi],tl=MAP.tiles;let rx=S.x,ry=S.y;if(mv.on){const k=mv.t/8;rx=mv.fx+(S.x-mv.fx)*k;ry=mv.fy+(S.y-mv.fy)*k}
- /* cámara centrada en el jugador también junto a la entrada y la salida: puede asomarse 40 px fuera del mapa (muro de la región) */const camX=Math.max(-40,Math.min(MAP.W*TILE-120,rx*TILE-72)),camY=Math.max(0,Math.min(MAP.H*TILE-96,ry*TILE-40));
+ /* cámara: sigue al jugador pero se detiene en los bordes del mapa (antes se asomaba 40 px y dejaba un cuarto de la vista vacío).
+    Si el mapa es más chico que la vista en un eje, queda centrado y lo que sobra se rellena con muro de la región. */
+ const camX=camAx(rx*TILE-72,MAP.W*TILE,160),camY=camAx(ry*TILE-40,MAP.H*TILE,96);
  cx.fillStyle=tint(th.w,-.25);cx.fillRect(0,0,160,96);const x0=Math.max(0,Math.floor(camX/TILE)),y0=Math.max(0,Math.floor(camY/TILE)),cX=Math.round(camX),cY=Math.round(camY);
  /* fondo estático en caché (textura, autotile, sombras, objetos y piezas grandes); encima solo lo animado */
- {const bg=worldBG(),sx=Math.max(0,cX),ex=Math.min(bg.width,cX+160);if(cX<0||cX+160>bg.width){for(let y=0;y<96;y+=4)for(let x=(y>>2)%2*4;x<160;x+=8)px(x,y,4,1,tint(th.w,-.35))}if(ex>sx)cx.drawImage(bg,sx,cY,ex-sx,96,sx-cX,0,ex-sx,96)}
+ {const bg=worldBG(),sx=Math.max(0,cX),ex=Math.min(bg.width,cX+160),sy=Math.max(0,cY),ey=Math.min(bg.height,cY+96);if(cX<0||cY<0||cX+160>bg.width||cY+96>bg.height)muroFuera(th,cX,cY);if(ex>sx&&ey>sy)cx.drawImage(bg,sx,sy,ex-sx,ey-sy,sx-cX,sy-cY,ex-sx,ey-sy)}
  for(let y=y0;y<=y0+7&&y<MAP.H;y++)for(let x=x0;x<=x0+10&&x<MAP.W;x++)if(MAP.g[y][x]===",")grassTile(tl,x*TILE-cX,y*TILE-cY,x,y,th);
  /* la hierba se agita al pisarla */
  if(MAP.g[S.y]&&MAP.g[S.y][S.x]===","&&mv.on){const sx=S.x*TILE-cX,sy=S.y*TILE-cY,k=mv.t;for(let i=0;i<7;i++){const a=i*.9+.3,d=3+k*1.3;px(sx+8+Math.cos(a)*d,sy+11-k*1.1-(i%3)*2+Math.sin(a)*2,2,2,i%2?tint(th.g,.4):tint(th.g,-.25))}px(sx+2,sy+13,12,1,tint(th.g,-.3))}
@@ -3423,26 +3450,35 @@ function renderQ(q,label,timer,onDone,o2={}){duck(1);pn.classList.remove("f16");
   /* regla 4: lo visible ≤40 palabras. Acierto: explicación 18 + perla 22 (o 40 sin perla). Error: lo correcto 22 + por qué su opción no 15; la perla pasa a "Ver más" (Butler 2013).
      Si la perla repite la explicación, no se muestra. */
   const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";
-  const mine=!ok&&l&&ex[l];const nMain=mine?22:(perla?18:40);const useT=!!(q.tesis&&!vf&&clipS(main,nMain)!==main),vis=useT?q.tesis:clipS(main,nMain),rest=40-words(vis).length,nMine=Math.max(8,Math.min(15,rest)),nPer=Math.min(22,rest),showP=perla&&nPer>=8;
-  let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(vis)+'</div>'+(imgDe(q)?'<div id="qimg"></div>':'')+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],nMine))+'</div>':showP?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(clipS(perla,nPer))+'</div>':'');
-  const more=[];if(vis!==main)more.push(esc(main));if(mine&&clipS(ex[l],nMine)!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||clipS(perla,nPer)!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
+  const mine=!ok&&l&&ex[l];const nMain=mine?22:(perla?18:40);const useT=!!(q.tesis&&!vf&&fraseS(main,nMain)!==main),vis=useT?q.tesis:(fraseS(main,nMain)||clipS(main,40)),rest=40-words(vis).length,nMine=Math.min(15,rest),nPer=Math.min(22,rest);
+  /* lo secundario (tu opción, perla) solo se ve si cabe en frases completas dentro de las 40 palabras; si no, queda en "Ver más" */
+  const mineT=mine&&nMine>=5?fraseS(ex[l],nMine):"",perT=perla&&nPer>=8?fraseS(perla,nPer):"",showP=!!perT;
+  let e='<div class="box" id="fb"><b>'+(l===null?"⏱ Se acabó el tiempo y no elegiste opción. Te muestro la correcta (en tu repaso no cuenta como error).":ok?"¡Correcto!":"Incorrecto. La correcta es "+(vf?opts[q.clave]:q.clave)+".")+'</b> '+esc(vis)+'</div>'+(imgDe(q)?'<div id="qimg"></div>':'')+(slow?'<div class="box small bad2">⏱ Tardaste mucho (¿microsueño?): esta no cuenta. Si pasa otra vez, DESPERTADOR.</div>':'')+(mineT?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(mineT)+'</div>':!mine&&showP?'<div class="box pearl small">💎 <b>Perla:</b> '+esc(perT)+'</div>':'');
+  const more=[];if(vis!==main)more.push(esc(main));if(mine&&mineT!==ex[l])more.push('<b>Tu opción ('+l+'):</b> '+esc(ex[l]));if(perla&&(mine||!showP||perT!==perla))more.push('<b>Perla'+(mine?'':' completa')+':</b> '+esc(perla));if(!vf)L.filter(k=>k!==q.clave&&k!==l&&ex[k]).forEach(k=>more.push(k+') '+esc(ex[k])));if(q.referencias)more.push('<span class="small">Ref.: '+esc(q.referencias.join(" · "))+'</span>');
   if(more.length)e+='<details class="box small"><summary>▸ Ver más ('+(perla?"perla y ":"")+'explicación completa)</summary>'+more.join("<br>")+'</details>';
   const escQ=!ok?escDe(q):null;if(escQ)e+='<div class="row"><button class="btn alt" id="escv">🎬 Ver cómo pasa</button><span class="small">'+esc(escQ.titulo)+'</span></div>';
   /* 🔬 prueba diagnóstica de la pregunta (acierte o no): un toque abre la tarjeta; no añade texto visible a la retroalimentación */
   const prQ=prbDe(q);if(prQ)e+='<div class="row"><button class="btn alt" id="prbv">🔬 Prueba diagnóstica</button><span class="small">'+esc(prQ.nombre)+'</span></div>';
   e+='<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button>'+(plain?'':'<button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':cf===0?'? dijiste ADIVINO':'sin marcar')+'</span>')+'</div>';
   if(ok&&cf===0&&!plain)e='<div class="row" id="why"><button class="btn big alt" id="whyb">🧠 Adivinaste bien. ¿POR QUÉ es la correcta? Piénsalo y toca</button></div><div id="whyx" hidden>'+e.replace('<div class="row"><button class="btn" id="cont">','</div><div class="row"><button class="btn" id="cont">');
-  const fbH=l===null?"Se acabó el tiempo. La correcta es "+(vf?opts[q.clave]:q.clave)+".":ok?"Correcto.":"Incorrecta. La correcta es "+(vf?opts[q.clave]:q.clave)+".",fbV=vis+(mine?" Tu opción: "+clipS(ex[l],nMine):showP?" Perla: "+clipS(perla,nPer):"");
-  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#prbv"))$("#prbv").onclick=()=>prueba(prQ.id);if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV)};if(!$("#whyb"))sayFb(fbH,fbV);
+  const fbH=l===null?"Se acabó el tiempo. La correcta es "+(vf?opts[q.clave]:q.clave)+".":ok?"Correcto.":"Incorrecta. La correcta es "+(vf?opts[q.clave]:q.clave)+".",fbV=vis+(mineT?" Tu opción: "+mineT:!mine&&showP?" Perla: "+perT:"");
+  pn.insertAdjacentHTML("beforeend",e);if($("#escv"))$("#escv").onclick=()=>escena(escQ.id,()=>{});if($("#prbv"))$("#prbv").onclick=()=>prueba(prQ.id);if($("#whyb"))$("#whyb").onclick=()=>{$("#why").remove();$("#whyx").hidden=false;sayFb(fbH,fbV);fbScroll()};if(!$("#whyb"))sayFb(fbH,fbV);
   const fin=c=>{KEYA=null;duck(0);if(!plain&&!o2.soft)cfWatch(c,ok);if(!q.reto)grade(q,ok,{soft:plain||!!o2.soft,glob:!!o2.glob,conf:c});if(!ok&&c===1&&!plain&&!o2.soft)toast("⚠ ERROR CONFIADO: vuelve en unos minutos y mañana");onDone(ok,c)};
   const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>fin(plain?undefined:cf);if($("#sue"))$("#sue").onclick=()=>{sueno();fin(2)};
-  pintaImg(q,$("#qimg"));const fb=$("#fb");fb&&fb.scrollIntoView&&fb.scrollIntoView({block:"start"})};
+  pintaImg(q,$("#qimg"));fbScroll()};
  /* confianza ANTES de ver la respuesta: «✔ LO SÉ» o «? ADIVINO» (opcionales) antes de tocar la opción */
  /* tres estados: sin marcar (no cuenta para calibración ni como error confiado), LO SÉ (1) o ADIVINO (0) */
  let guess=false,sure=false;const dch=$("#dudo"),sch=$("#sabe");const paint=()=>{if(dch){dch.classList.toggle("on",guess);dch.textContent=guess?"? ADIVINO ✓":"? ADIVINO"}if(sch)sch.classList.toggle("on",sure)};
  if(dch)dch.onclick=()=>{guess=!guess;if(guess)sure=false;paint()};if(sch)sch.onclick=()=>{sure=!sure;if(sure)guess=false;paint()};
  const tShow=performance.now();pn.dataset.ts=String(Date.now());btns.forEach(b=>b.onclick=()=>{if(performance.now()-tShow<450)return;answer(b.dataset.l,o2.noconf?undefined:(guess?0:sure?1:undefined))})}
 let KEYNAV=null;
+/* tras responder, la corrección y el botón CONTINUAR quedan a la vista (360×640: estaban bajo el pliegue). Desliza el panel con suavidad:
+   el final de CONTINUAR al borde inferior, sin que el inicio de la corrección se salga por arriba. Va en rAF porque el observador del panel
+   regresa scrollTop a 0 al cambiar sus hijos. */
+function fbScroll(){const go=()=>{const f=$("#fb")||$("#why"),c=$("#cont")||$("#whyb");if(!f||!pn.contains(f))return;const r=pn.getBoundingClientRect(),y=e=>e.getBoundingClientRect(),st=pn.scrollTop;
+  const fTop=y(f).top-r.top+st,cBot=(c?y(c).bottom:y(f).bottom)-r.top+st;let top=Math.max(0,cBot-pn.clientHeight+8);top=Math.min(top,Math.max(0,fTop-6));
+  if(Math.abs(top-st)<2)return;const lento=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);try{pn.scrollTo({top,behavior:lento?"smooth":"auto"})}catch(e){pn.scrollTop=top}};
+ (window.requestAnimationFrame||setTimeout)(()=>requestAnimationFrame?requestAnimationFrame(go):go())}
 function quick(q,label,cb){MODE=MODE==="world"?"dialog":MODE;renderQ(q,label,0,cb)}
 /* ================= XP ================= */
 function addXP(c,n){if(!c)return;c.xp+=n;while(c.xp>=need(c.lvl)){c.xp-=need(c.lvl);c.lvl++;c.max+=4;c.hp=Math.min(c.max,c.hp+Math.round(c.max*.25));sfx.lvlup();if(BAT&&c===active())BAT.lvup=frame;
@@ -3500,7 +3536,7 @@ function lose(){const lb=BAT;if(lb&&lb.onLose)return lb.onLose();
  BAT=null;clearAll();MODE="dialog";sfx.faint();music("lose");const fails=Object.entries(S.srs).filter(([id,r])=>r.last===0&&ALL[id]).slice(-3).map(([id])=>ALL[id]);
  const kq=LASTFAIL&&QG(LASTFAIL);if(kq){S.flags.revq=kq.id;save()}
  dialog([["Ganglio linfático","Tu equipo se debilitó. Despiertas en el ganglio más cercano."],["Sabio Brenn",kq?"La que te tumbó vuelve primero. Que esta vez sea tuya.":"Antes de volver, repasa lo que fallaste."]],()=>{
-  pn.innerHTML='<div class="who">REPASO DE RECUPERACIÓN</div>'+fails.map(q=>'<div class="box small"><b>'+esc(clip(q.enunciado,25))+'</b><br>'+esc(clip(q.vf?(q.clave==="V"?"Verdadero. ":"Falso. ")+q.exp:((q.opciones||{})[q.clave]+". "+(q.perla||"")),40))+'</div>').join("")+'<div class="row"><button class="btn" id="rb">A · CURARSE Y VOLVER ▶</button></div>';
+  pn.innerHTML='<div class="who">REPASO DE RECUPERACIÓN</div>'+fails.map(q=>'<div class="box small"><b>'+esc(clip(q.enunciado,25))+'</b><br>'+esc(clipS(q.vf?(q.clave==="V"?"Verdadero. ":"Falso. ")+q.exp:((q.opciones||{})[q.clave]+". "+(q.perla||"")),40))+'</div>').join("")+'<div class="row"><button class="btn" id="rb">A · CURARSE Y VOLVER ▶</button></div>';
   const b=$("#rb");KEYA=()=>b.click();b.onclick=()=>{S.team.forEach(c=>c.hp=c.max);S.x=MAP?MAP.start[0]:2;S.y=MAP?MAP.start[1]:5;save();if(S.boss){S.boss.hp=Math.min(100,S.boss.hp+15);save();return bossArena()}enterZone(S.zone,false)}})}
 /* ================= puertas ================= */
 function gate(o){const z=STORY.zones[MAP.zi],g=z.gates[o.gi];const ids=PLAN["g_"+MAP.zi+"_"+o.gi]||[];let k=0;MODE="dialog";
@@ -3838,11 +3874,14 @@ function drawGuardia(){if(!GF)return drawVacio();const t=frame,E=GF.ev,et=E?++E.
  if(E&&E.ko&&et>42&&f.hp<=0){GF.foe=gfFoe(f.k+1,0);E.ko=0}
  if(vis&&fade>0){const c=drawCreature(0,0,sh,t,Object.assign({tcol:typeColor(f.type),ret:1},lk)),bob=Math.round(Math.sin(t/12));fitSprA(c,null,122+fx,oy+15+bob+Math.round((1-fade)*16),36,Math.max(3,31*fade),[0,0,1,1])}
  /* nombre ARRIBA de su sprite, medido con el ancho real de la F4 (≤38 px): ya no se encima con el del aliado ni con el monitor */
- ftxt(fclip(f.name,46),137,oy+1,f.jefe?"#ffe27a":"#e8ecf2",{al:"c",ol:1});hpbar2(122,oy+11,36,f.hp/100);
+ /* nombres con todo el ancho libre: en el teléfono, cada uno su mitad (hasta el monitor) alineado al borde; en pantalla grande, en la franja
+    libre de arriba (76 px por lado). Antes se cortaban a 46 px («Sonda…») aunque sobraba espacio. */
+ const nmY=st?oy+1:oy-11,nmW=st?59:76;
+ ftxt(fclip(f.name,nmW),158,nmY,f.jefe?"#ffe27a":"#e8ecf2",{al:"r",ol:1});hpbar2(122,oy+11,36,f.hp/100);
  /* tu criatura a la izquierda */
  const a=GF.ally;let ax=0,av=true;if(E&&E.k==="atk"&&et<14)ax=Math.round(Math.sin(et/14*Math.PI)*20);if(E&&E.k==="hit"&&et>8&&et<24)av=(et>>1)%2===0;
  if(a&&CREA[a.id]){if(av){const br=[0,1,1,0][(t>>4)&3];fitSprA(allySpr(a.id,CREA[a.id],a.evo,(t>>4)&1),null,2+ax,oy+15-br,36,31,[0,0,1,1])}
-  ftxt(fclip(cName(a.c),46),23,oy+1,"#e8ecf2",{al:"c",ol:1});hpbar2(2,oy+11,36,GF.ahp)}
+  ftxt(fclip(cName(a.c),nmW),2,nmY,"#e8ecf2",{ol:1});hpbar2(2,oy+11,36,GF.ahp)}
  /* ataque: proyectil del color del tipo de tu criatura */
  if(E&&E.k==="atk"&&et>4&&et<14){const k=(et-4)/10,x=36+k*90,y=oy+24-k*4,c=a&&CREA[a.id]?typeColor(CREA[a.id].type):"#fff";circ(x,y,3,c);circ(x,y,1,"#ffffff");px(x-8,y,6,1,c)}
  if(E&&E.k==="atk"&&et>=14&&et<20)for(let r=0;r<6;r++){const g=r*1.05+et/3;px(140+Math.cos(g)*(et-12)*1.5,oy+22+Math.sin(g)*(et-12)*1.5,2,2,"#fff2a0")}
@@ -3882,7 +3921,7 @@ function mortalBloque(n,nivel){const pool=RETO.filter(q=>!nivel||q.dificultad===
 function mortal(back){held=null;MODE="dialog";clearAll();music("torre");$("#ttl").textContent="☠️ EXAMEN MORTAL";OVER=drawTitle;
  const P=mortalProg(),M=G.mort||(G.mort={vis:{},hist:[]}),N=RETO.length;
  if(!N)return modal("El Examen Mortal todavía se está escribiendo. Vuelve pronto.",back);
- if(!P.lib){pn.innerHTML='<div class="who">☠️ EXAMEN MORTAL · BLOQUEADO</div><div class="box">'+N+' preguntas nuevas, que no están en el banco, de nivel difícil a «mortal».<br>Se abre al terminar el juego, al ver el 60 % del banco o el 5 de enero.<br><b>Llevas '+Math.round(P.pct*100)+' % del banco.</b></div><div class="row"><button class="btn alt" id="mo9">ATRÁS</button><button class="btn alt chip" id="mo8">ABRIR YA</button></div>';$("#mo9").onclick=back;KEYA=back;$("#mo8").onclick=()=>{G.mortalLib=1;gsave();mortal(back)};return}
+ if(!P.lib){OVER=drawMortal;pn.innerHTML='<div class="who">☠️ EXAMEN MORTAL · BLOQUEADO</div><div class="box">'+N+' preguntas nuevas, que no están en el banco, de nivel difícil a «mortal».<br>Se abre al terminar el juego, al ver el 60 % del banco o el 5 de enero.<br><b>Llevas '+Math.round(P.pct*100)+' % del banco.</b></div><div class="row"><button class="btn alt" id="mo9">ATRÁS</button><button class="btn alt chip" id="mo8">ABRIR YA</button></div>';$("#mo9").onclick=back;KEYA=back;$("#mo8").onclick=()=>{G.mortalLib=1;gsave();mortal(back)};return}
  const vistos=Object.keys(M.vis).length,ult=(M.hist||[]).slice(-3).map(h=>h.ok+"/"+h.n+(h.t?" ("+fmtS(h.t)+")":"")).join(" · ");
  pn.innerHTML='<div class="who">☠️ EXAMEN MORTAL</div><div class="box small">'+N+' preguntas nuevas tipo Consejo y board internacional. Llevas '+vistos+' vistas.'+(ult?'<br>Últimos: '+ult:'')+'<br>Reloj del bloque: 90 s por caso largo y 60 s por pregunta de seguimiento, como en los boards. No entran a tu repaso: es solo reto.</div>'+
   '<div class="row"><button class="btn" data-mn="25">25 PREGUNTAS</button><button class="btn" data-mn="50">50</button><button class="btn" data-mn="100">100</button></div>'+
@@ -4283,9 +4322,9 @@ function torreRun(back){const T0=tLoad(),R=T0.run;if(!R)return torre(back);MODE=
   pn.innerHTML=h;pn.scrollTop=0;const btns=[...pn.querySelectorAll(".opt")];let sel=-1;KEYA=()=>{if(sel>=0)btns[sel].click()};KEYNAV=d=>{sel=(sel+(d==="down"||d==="right"?1:-1)+btns.length)%btns.length;btns.forEach((b,i)=>b.classList.toggle("sel",i===sel))};
   $("#tq").onclick=()=>{KEYNAV=null;sv();clearAll();duck(0);torre(back)};
   let tpre=-1,ttm=0;const tans=(b,cf)=>{const dz=$("#tdz");dz&&dz.remove();const l=b.dataset.l;R.ans[q.id]=l;R.i++;KEYNAV=null;sv();const ok=l===q.clave;if(!R.fb){grade(q,ok,{glob:1});return show()}ok?sfx.ok():sfx.bad();$("#tq").remove();
-   btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";const tvis=q.tesis&&clipS(main,ok?40:22)!==main?q.tesis:clipS(main,ok?40:22);
-   sayFb(ok?"Correcto.":"Incorrecta. La correcta es "+q.clave+".",tvis+(!ok&&ex[l]?" Tu opción: "+clipS(ex[l],15):""));
-   pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(tvis)+'</div>'+(!ok&&ex[l]?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(clipS(ex[l],15))+'</div>':'')+(perla||words(main).length>(ok?40:22)?'<details class="box small"><summary>▸ Ver más</summary>'+(words(main).length>(ok?40:22)?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
+   btns.forEach(x=>{x.disabled=true;if(x.dataset.l===q.clave)x.classList.add("ok");else if(x.dataset.l===l)x.classList.add("bad")});const ex=Object.fromEntries(Object.entries(q.explicaciones||{}).map(([k,v])=>[k,cleanEx(v)]));const main=ex[q.clave]||"";const perla=q.perla&&!dupOf(q.perla,main)?q.perla:"";const tvis=q.tesis&&fraseS(main,ok?40:22)!==main?q.tesis:(fraseS(main,ok?40:22)||clipS(main,40)),tmine=!ok&&ex[l]?fraseS(ex[l],Math.min(15,40-words(tvis).length)):"";
+   sayFb(ok?"Correcto.":"Incorrecta. La correcta es "+q.clave+".",tvis+(tmine?" Tu opción: "+tmine:""));
+   pn.insertAdjacentHTML("beforeend",'<div class="box"><b>'+(ok?"¡Correcto!":"Incorrecto. Es la "+q.clave+".")+'</b> '+esc(tvis)+'</div>'+(tmine?'<div class="box small bad2"><b>Tu opción ('+l+'):</b> '+esc(tmine)+'</div>':'')+(perla||tvis!==main||(ex[l]&&tmine!==ex[l]&&!ok)?'<details class="box small"><summary>▸ Ver más</summary>'+(tvis!==main?esc(main)+'<br>':'')+(perla?'<b>Perla:</b> '+esc(perla):'')+(ok||!ex[l]?'':'<br><b>Tu opción:</b> '+esc(ex[l]))+'</details>':'')+'<div class="row"><button class="btn" id="cont">A · CONTINUAR ▶</button><button class="btn alt" id="sue">😴 TENÍA SUEÑO</button><span class="small">'+(cf===1?'✔ dijiste LO SÉ':'? dijiste ADIVINO')+'</span></div>');
    const f=c=>{grade(q,ok,{glob:1,conf:c});if(!ok&&c===1)toast("⚠ ERROR CONFIADO: vuelve mañana");show()};const c=$("#cont");KEYA=()=>c.click();c.onclick=()=>f(cf);$("#sue").onclick=()=>{sueno();f(2)};c.scrollIntoView&&c.scrollIntoView({block:"nearest"})};
   /* examen: un toque (sin retroalimentación). Con retroalimentación: «✔ LO SÉ» o «? ADIVINO» se marcan ANTES de tocar la opción; sin marcar no cuenta para la calibración. Se reinicia en cada pregunta. */
   let tg=false,ts=false;if(R.fb&&btns[0]){btns[0].insertAdjacentHTML("beforebegin",'<div class="row" id="tdz"><button class="btn alt chip" id="tsabe">✔ LO SÉ</button><button class="btn alt chip" id="tdudo">? ADIVINO</button><span class="small">opcional, ANTES de responder</span></div>');const ch=$("#tdudo"),cs=$("#tsabe");const pt=()=>{ch.classList.toggle("on",tg);ch.textContent=tg?"? ADIVINO ✓":"? ADIVINO";cs.classList.toggle("on",ts)};ch.onclick=()=>{tg=!tg;if(tg)ts=false;pt()};cs.onclick=()=>{ts=!ts;if(ts)tg=false;pt()}}
@@ -4964,7 +5003,9 @@ function drawHla(){const t=frame;px(0,0,160,96,"#1e2a3a");for(let y=0;y<96;y+=12
  /* tubos de prueba cruzada */for(let i=0;i<3;i++){const x=64+i*12;px(x,74,6,14,"#22202c");px(x+1,74,4,13,"#e8f4f8");px(x+1,82,4,5,i===((t>>6)%3)?"#e0504a":"#f2a0a0")}}
 function drawForm(){const t=frame;px(0,0,160,96,"#5a3e2a");px(4,4,152,82,"#22202c");px(6,6,148,78,"#2f4a3a");for(let i=0;i<30;i++){const h=hsh(i,9);px(7+(h%146),7+((h>>>8)%76),1,1,"#3a5a48")}
  const F=["BA = Na - (Cl + HCO₃)","pCO₂ = 1.5×HCO₃ + 8","ΔNa = (513 - Na)/(ACT+1)","FENa = UNa×PCr/PNa×UCr","Ca + 0.8×(4 - alb)","ACT × (Na/140 - 1)"];
- for(let i=0;i<F.length;i++){const y=((i*16-t*.15)%96+96)%96-8;if(y>8&&y<78)ftxt(F[i],14+(i%2)*8,y,i%3?"#e8f0e0":"#f2e6a0")}
+ /* solo renglones enteros: en el teléfono el lienzo se ve como franja de las filas 28–68 y la línea de arriba salía cortada a la mitad */
+ const fr=window.matchMedia&&matchMedia("(max-width:999px)").matches&&document.body.classList.contains("mjsc")&&document.body.classList.contains("res"),lo=fr?29:8,hi=fr?67:83;
+ for(let i=0;i<F.length;i++){const y=((i*16-t*.15)%96+96)%96-8;if(y>=lo&&y+8<=hi)ftxt(F[i],14+(i%2)*8,y,i%3?"#e8f0e0":"#f2e6a0")}
  px(6,84,148,4,"#8a5a32");px(120,82,14,3,"#f4f0e6");px(40,82,8,3,"#f2c531");const dx=(t*.6)%150;px(6+dx,30+Math.round(Math.sin(t/9)*20),1,1,"#ffffff")}
 /* lienzo de la Nefrodex: la criatura elegida (o la última vista) sobre su plataforma, con su ficha a la derecha */
 let DEXSEL=null;
@@ -4975,7 +5016,9 @@ function drawDex(){const t=frame;let c=DEXSEL;const L=dexLista();if(!c){const v=
  oval(49,80,30,6,"#9aa888");oval(49,79,28,5,"#b8c8a0");if(sp){const bob=on?Math.round(Math.sin(t/12)):0;fitSpr(sp,14,16+bob,70,62)}
  const x=98;fwrap(on?c.name:"???",56,2).forEach((l,i)=>ftxt(l,x,8+i*9,"#f3ead2"));
  if(on){const ty=c.jefe?"Jefe":c.type||"";if(!c.jefe)typePlate(ty,x,28,56);else{px(x,28,30,10,"#8e2b55");ftxt("JEFE",x+3,29,"#fff")}
-  const info=c.aliado?["ALIADO"].concat((c.moves||[]).slice(0,3).map(m=>m.name)):c.jefe?[META.arena||""]:["VIVE EN:"].concat(fwrap(c.zona||"",56,3));info.forEach((l,i)=>ftxt(fclip(l,56),x,42+i*9,i===0?"#f2c531":"#c8ccd8"))}
+  /* ficha a renglones completos (antes «ARENA…» quedaba recortado a 56 px): encabezado + hasta 3 renglones envueltos por palabra */
+  const cuerpo=c.aliado?(c.moves||[]).slice(0,3).flatMap(m=>fwrap(m.name,56,2)):fwrap(c.jefe?(META.arena||""):(c.zona||""),56,3);
+  const info=[c.aliado?"ALIADO":"VIVE EN:"].concat(cuerpo).slice(0,4);info.forEach((l,i)=>ftxt(fclip(l,56),x,42+i*9,i===0?"#f2c531":"#c8ccd8"))}
  else ftxt("Sin descubrir",x,30,"#8a8fa0");
  const n=L.filter(z=>z.on).length;ftxt(n+"/"+L.length,152,84,"#8a8fa0",{al:"r"})}
 /* MEMORIA: miniatura de cada escena vista (cuadro del segundo paso), candado para las que faltan; se dibujan de a una para no trabar */

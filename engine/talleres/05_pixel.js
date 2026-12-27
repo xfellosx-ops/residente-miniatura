@@ -13,10 +13,13 @@ const PX4={"✓":"5012ic000","✔":"5012ic000","✗":"50ha4ah00","✘":"50ha4ah0
 function pLum(c){c=String(c||"");if(c[0]!=="#")return .8;if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];const n=parseInt(c.slice(1,7),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255}
 /* celdas encendidas de un texto: F4 (8 filas, acentos arriba) o F3 (7 filas: 2 de acento + 5) */
 const PXG={};
+/* F3 de talleres: la O de 3 px era idéntica al 0 («HCO3» se leía «HC03»); aquí va redonda y de 4 px. Ancho y filas (bits, el mayor a la izquierda). */
+const PX3W={O:[4,[6,9,9,9,6]],Ó:[4,[6,9,9,9,6]]};
 function pGlif(s,chico){const key=(chico?"3|":"4|")+s;let g=PXG[key];if(g)return g;const C=[];let X=0;
  if(!chico){for(const ch of s){let q=PX4[ch]||f4g(ch);if(q==="0"||!q)continue;const w=+q[0];for(let r=0;r<8;r++){const v=parseInt(q[r+1]||"0",32);if(!v)continue;for(let b=0;b<w;b++)if(v&(1<<(w-1-b)))C.push([X+b,r])}X+=w+1}
   g={w:Math.max(0,X-1),h:8,c:C}}
  else{const chs=[...s],gl=glyphs(s);chs.forEach((ch,i)=>{if(PX4[ch]&&!F3[ch]&&!F3W[ch]){const q=PX4[ch],w=+q[0];for(let r=1;r<8;r++){const v=parseInt(q[r+1]||"0",32);if(!v)continue;for(let b=0;b<w;b++)if(v&(1<<(w-1-b)))C.push([X+b,r])}X+=w+1;return}
+   const V=PX3W[ch];if(V){const [w,R]=V;R.forEach((v,r)=>{for(let b=0;b<w;b++)if(v&(1<<(w-1-b)))C.push([X+b,2+r])});if(ch==="Ó")C.push([X+1,0],[X+2,0]);X+=w+1;return}
    const W=F3W[ch];if(W){W.forEach((v,r)=>{for(let b=0;b<5;b++)if(v&(16>>b))C.push([X+b,2+r])});X+=6;return}
    const k=gl[i],ac=accOf(ch),low=ch!==ch.toUpperCase();for(let r=0;r<k.length;r++){const v=+k[r];if(ac&&r===0&&low)continue;for(let b=0;b<3;b++)if(v&(4>>b))C.push([X+b,2+r])}
    if(ac){const yy=2-(low?1:2);if(ac==="a")C.push([X+1,yy],[X+2,yy]);else if(ac==="t")C.push([X,yy],[X+1,yy],[X+2,yy]);else C.push([X,yy],[X+2,yy])}X+=4});

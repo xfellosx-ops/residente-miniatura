@@ -43,6 +43,10 @@ def nf(lines):
             k, v = ("@" + "|".join(sorted([m.group(1), m.group(3)])), m.group(2)) if m else l[2].split("=")
             by.setdefault(k, {}).setdefault(v, 0); by[k][v] += 1
     return base + sum(max(x.values()) for x in by.values())
+def run(where, *parts):
+    """Regla 4: una secuencia de cuadros que el motor muestra seguidos, sin pregunta ni decisión en medio, no pasa de 4."""
+    n = sum(nf(p or []) for p in parts)
+    if n > 4: warn.append((where, "%d cuadros seguidos sin interacción (máx. 4)" % n))
 nz = nt = nn = nw = nm = 0
 for z in d["zones"]:
     nz += 1
@@ -79,18 +83,21 @@ for z in d["zones"]:
             if nf(z["intro"]) + ne > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
             if nf(D.get("prompt", [])) > 4: warn.append((z["id"], "pregunta de la decisión > 4 cuadros"))
             if mo + nx > 4: warn.append((z["id"], "consecuencia + salida > 4 cuadros"))
+        for i, o in enumerate(D.get("options", [])): run("%s.decision[%d]" % (z["id"], i), o.get("lines", []))
     elif nf(z["intro"]) + ne > 4: warn.append((z["id"], "más de 4 cuadros seguidos al entrar"))
     if not D and nx > 4: warn.append((z["id"], "más de 4 cuadros seguidos al salir"))
     for n in z["npcs"]:
-        nn += 1; chk(n["lines"], z["id"] + "." + n["id"])
+        nn += 1; chk(n["lines"], z["id"] + "." + n["id"]); run(z["id"] + "." + n["id"], n["lines"])
         if n["gift"] not in ("pocion", "xp", None): err.append((n["id"], "gift"))
     for t in z["trainers"]:
-        nt += 1; chk(t["intro"], t["id"]); chk(t["defeat"], t["id"])
+        nt += 1; chk(t["intro"], t["id"]); chk(t["defeat"], t["id"]); run(t["id"] + ".intro", t["intro"])
+        aft = next((c for c in z["cutscenes"] if c["trigger"] == "after_trainer:" + t["id"]), None)
+        run(t["id"] + ".defeat + escena posterior", t["defeat"], aft["lines"] if aft else [])
         if t["cast"] not in d["cast"]: err.append((t["id"], "cast"))
     for w in z["wild"]:
         nw += 1
         if w["type"] not in WT: err.append((w["name"], "type"))
-    for g in z["gates"]: chk(g["text"], z["id"] + ".gate")
+    for g in z["gates"]: chk(g["text"], z["id"] + ".gate"); run(z["id"] + ".gate", g["text"])
     for m in z["minigames"]:
         nm += 1
         if m["type"] not in MG: err.append((m["title"], "mgtype"))
@@ -114,7 +121,10 @@ if nf(d["boss"]["intro"]) + min(4, len(d["boss"]["phases"][0]["lines"])) > 4: wa
 if nf(d["boss"]["outro"]) > 4: warn.append(("boss", "outro > 4 cuadros"))
 for p in d["boss"]["phases"]:
     if not (p.get("questions") or p.get("series") or p.get("pick") or p.get("topics")): err.append(("boss." + p["name"], "sin preguntas"))
-for p in d["boss"]["phases"]: chk(p["lines"], "boss." + p["name"])
+for p in d["boss"]["phases"]:
+    chk(p["lines"], "boss." + p["name"])
+    # el motor muestra la línea 1 con el nombre de la fase y, la primera vez, hasta 3 más: una 5.ª nunca se ve
+    run("boss." + p["name"], p["lines"])
 for p in d["boss"]["phases"]:
     if p.get("escena") and p["escena"] not in ESC: err.append(("boss." + p["name"], "escena desconocida", p["escena"]))
 for e in d["nefrodex"]:
@@ -135,3 +145,4 @@ print("jefe fases", len(d["boss"]["phases"]), "| criaturas", len(d["creatures"])
 print("max len", max(len(l[1]) for z in d["zones"] for n in z["npcs"] for l in n["lines"]))
 print("AVISOS (regla 4):", warn if warn else "ninguno")
 print("ERRORES:", err if err else "ninguno")
+sys.exit(1 if err or warn else 0)

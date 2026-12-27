@@ -127,7 +127,8 @@ function mapa(x,P,t){
 const nivPH=ph=>!N(ph)?"":ph<7.2||ph>7.55?TPAL.bad:ph<7.35||ph>7.45?TPAL.warn:TPAL.ok;
 function gasometro(x,P,t){x.save();x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;
  pB(x,0,0,160,96,"#39404f");pB(x,1,1,158,94,"#2a3142");pB(x,3,3,52,90,TPAL.scr,"#23405c");
- const fila=(lab,val,c,y)=>{pTxt(x,lab,6,y,TPAL.dim,5);pTxt(x,val,6,y+5,c,9)};
+ /* rótulo F3 (filas y+1…y+6) y valor F4 debajo, sin que el contorno del valor tape la base del rótulo («pCO₂» se leía «prO2») */
+ const fila=(lab,val,c,y)=>{pTxt(x,lab,6,y,TPAL.dim,5);pTxt(x,val,6,y+7,c,9)};
  fila("pH",N(P.ph)?(+P.ph).toFixed(2):"—",nivPH(P.ph)||TPAL.txt,5);
  fila("pCO₂",N(P.pc)?String(Math.round(P.pc)):"—",!N(P.pc)?TPAL.txt:P.pc<35||P.pc>45?TPAL.warn:TPAL.ok,24);
  fila("HCO₃",N(P.h)?String(Math.round(P.h)):"—",!N(P.h)?TPAL.txt:P.h<22||P.h>26?TPAL.warn:TPAL.ok,43);

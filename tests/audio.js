@@ -143,8 +143,14 @@ const path=require('path');const {chromium}=require('playwright');
   {const t=TR.walk,pd=t.ch.find(c=>c.pad),son=[0,1,2,3].map(pv=>Object.keys(pd.p.at).some(k=>musEv(t,pd,pv*t.len+ +k,false)));const w1=walkVar('walk',{redoble:'tresillo'}),w2=walkVar('walk',{redoble:'platillo'}),b=v=>JSON.stringify([184,185,186,187,188,189,190,191].map(s=>v.ch.find(c=>c.d).p.at[s]||0));
    out.pad={son,redobles:b(w1)!==b(w2)&&b(w1)!==b(t),largo:w1.ch.find(c=>c.d).p.len}}
   out.racha=[0,1,2,3,4].map(i=>Math.min(7,2*i));
-  /* alarma 0–20 s con su programador real */
-  {const d=await rend(40,()=>{let t=.02;while(t<39.6)t+=alarmEv(.3+t,t,AG)});const f=s=>Math.floor(s*SR);
+  /* alarma en un OfflineAudioContext AISLADO: el grafo se arma y todos los eventos se programan de forma síncrona con un azar con semilla,
+     y las variables globales del audio vuelven a su lugar ANTES de renderizar. Así ningún temporizador del juego (música, alarma real, inactividad)
+     puede tocar este grafo mientras se renderiza, y el resultado no depende del tiempo real ni de la carga de la máquina. */
+  async function almIso(SRx,sec,sched){const sv={AC,MG,FG,AG,NZ,g:MUS.g},rnd=Math.random;let sd=12345;Math.random=()=>(sd=(sd*16807)%2147483647)/2147483647;const k0=alarmEv.k;alarmEv.k=0;
+   const off=new OfflineAudioContext(1,Math.ceil(sec*SRx),SRx);try{audioGraph(off);sched(off,AG)}finally{Math.random=rnd;alarmEv.k=k0;AC=sv.AC;MG=sv.MG;FG=sv.FG;AG=sv.AG;NZ=sv.NZ;MUS.g=sv.g}
+   return (await off.startRendering()).getChannelData(0)}
+  /* alarma 0–40 s con su programador real (aislada y determinista) */
+  {const d=await almIso(SR,40,(o,g)=>{let t=.02;while(t<39.6)t+=alarmEv(t,t,g)});const f=s=>Math.floor(s*SR);
    out.alarma={pico:+db(peak(d)).toFixed(1),f1:+db(rms(d,f(0),f(5))).toFixed(1),f2:+db(rms(d,f(5),f(15))).toFixed(1),f3:+db(rms(d,f(15),f(30))).toFixed(1),f4:+db(rms(d,f(30),f(39.5))).toFixed(1),hi:+hi(d).toFixed(2),clics:clicks(d).n}}
   /* la alarma manda: mezcla caminata (sin apagar) + alarma; pico total y ventaja de la alarma por fase */
   {const playTr=(name,R)=>{const tr=TR[name],sp=60/tr.bpm/4;MUS.tp=0;for(let st=0;st*sp<R;st++)tr.ch.forEach(c=>{const e=c.p.at[st%c.p.len];if(e)e.forEach(([n,du])=>playN(c,n,du*sp,.3+st*sp+.01,MG))})};
@@ -253,7 +259,13 @@ const path=require('path');const {chromium}=require('playwright');
    AUD.ahead=keep.ah;MUS.tr=null;MUS.key='';
    for(const k of ['tick','ok','bad','small','lvlup','gAtk','gGolpe'])o.fx[k]=await meas(2,()=>sfx[k]());
    o.fx.okVoz=await meas(2,()=>{SAYING=1;FG.gain.value=fxLevel();sfx.ok()});SAYING=0;
-   for(const [e0,n] of [[0,'f1'],[5,'f2'],[15,'f3'],[30,'f4']])o.al[n]=await meas(4,x=>{const g=x.createGain();g.connect(AG);let e=e0;while(e<e0+3.9)e+=alarmEv(.02+(e-e0),e,g)});
+   /* alarma en un OfflineAudioContext AISLADO: el grafo se arma y todos los eventos se programan de forma síncrona con un azar con semilla,
+     y las variables globales del audio vuelven a su lugar ANTES de renderizar. Así ningún temporizador del juego (música, alarma real, inactividad)
+     puede tocar este grafo mientras se renderiza, y el resultado no depende del tiempo real ni de la carga de la máquina. */
+  async function almIso(SRx,sec,sched){const sv={AC,MG,FG,AG,NZ,g:MUS.g},rnd=Math.random;let sd=12345;Math.random=()=>(sd=(sd*16807)%2147483647)/2147483647;const k0=alarmEv.k;alarmEv.k=0;
+   const off=new OfflineAudioContext(1,Math.ceil(sec*SRx),SRx);try{audioGraph(off);sched(off,AG)}finally{Math.random=rnd;alarmEv.k=k0;AC=sv.AC;MG=sv.MG;FG=sv.FG;AG=sv.AG;NZ=sv.NZ;MUS.g=sv.g}
+   return (await off.startRendering()).getChannelData(0)}
+   for(const [e0,n] of [[0,'f1'],[5,'f2'],[15,'f3'],[30,'f4']]){const d=await almIso(SR,4,(x,ag)=>{const g=x.createGain();g.connect(ag);let e=e0;while(e<e0+3.9)e+=alarmEv(.02+(e-e0),e,g)});o.al[n]={st:st(d),hp:st(await hp(d))}}
    if(typeof maqEv==='function')for(const pr of ['alta','media'])o.maq[pr]=await meas(pr==='alta'?4:2,x=>{const g=x.createGain();g.connect(FG);maqEv(.02,pr,g)});
    AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tr=keep.tr;MUS.key=keep.key;if(keep.mq)MAQ.g=keep.mq;TALL=t0;return o});
   const m=L.mus,f=L.fx,a=L.al;
