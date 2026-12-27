@@ -61,7 +61,7 @@ const path=require('path');const {chromium}=require('playwright');
   const r=await p.evaluate(R=>R.map(([a,e])=>[a,vozNorm(a),e]),REF);for(const [a,o,e] of r)if(o!==e)fail('vozNorm «'+a+'» → «'+o+'» (esperado «'+e+'»)')}
  /* r8: PARTIDA dice qué voz quedó elegida y avisa del volumen en Android */
  {const tx=await p.evaluate(()=>{partida(title);const t=(document.querySelector('#pvinfo')||{}).innerText||'';title();return t});if(!/Voz elegida|Sin voz elegida/.test(tx)||!/Android/.test(tx))fail('PARTIDA no muestra la voz elegida: '+tx)}
- /* r8: alarma de máquina: tonos de 500–1000 Hz, pico ≤ −20 dBFS, prioridad alta (10 pulsos) y media (3); muda con la alarma de inactividad, con 🔕 y con 🔇 */
+ /* r8/r9: alarma de máquina: tonos de 500–1000 Hz (niveles en la prueba de niveles r9), prioridad alta (10 pulsos) y media (3); muda con la alarma de inactividad, con 🔕 y con 🔇 */
  {const r=await p.evaluate(async()=>{try{await AC.resume()}catch(e){}const SR=44100,db=x=>20*Math.log10(Math.max(x,1e-9)),keep={AC,MG,FG,AG,NZ,tr:MUS.tr,g:MUS.g,mg:MAQ.g};MUS.tr=null;SND=2;
    async function rend(sec,fn){const off=new OfflineAudioContext(1,Math.ceil((sec+.3)*SR),SR);audioGraph(off);off.suspend(.3).then(()=>{fn(off);off.resume()});return (await off.startRendering()).getChannelData(0).subarray(Math.floor(.3*SR))}
    const o={};for(const pr of ['alta','media']){const d=await rend(4,()=>maqEv(.31,pr,FG));let m=0,z=0,on=0,n=0;for(let i=1;i<d.length;i++){m=Math.max(m,Math.abs(d[i]));if((d[i-1]<0)!==(d[i]<0))z++;const a=Math.abs(d[i])>.003;if(a&&!on){n++;on=1;i+=400}else if(!a){let q=1;for(let k=i;k<Math.min(d.length,i+300);k++)if(Math.abs(d[k])>.003){q=0;break}if(q)on=0}}
@@ -73,7 +73,7 @@ const path=require('path');const {chromium}=require('playwright');
    document.querySelector('#tmq').click();await new Promise(r=>setTimeout(r,250));o.mute=+MAQ.g.gain.value.toFixed(2);o.btnTx=document.querySelector('#tmq').textContent;MAQ.mute=0;
    await new Promise(r=>setTimeout(r,250));o.g2=+MAQ.g.gain.value.toFixed(2);ALM.on=1;await new Promise(r=>setTimeout(r,250));o.inact=+MAQ.g.gain.value.toFixed(2);ALM.on=0;
    SND=0;await new Promise(r=>setTimeout(r,250));o.snd0=+MAQ.g.gain.value.toFixed(2)+fxLevel();SND=2;sndApply();tMaqAl(cv,[]);o.sinAl=!document.querySelector('#tmq');title();await new Promise(r=>setTimeout(r,250));o.fin=MAQ.iv===0;return o});
-  if(!(r.alta.pico<=-20&&r.media.pico<=-20&&r.alta.pico>=-26&&r.alta.pulsos===10&&r.media.pulsos===3))fail('alarma de máquina (nivel/patrón): '+JSON.stringify(r));
+  if(!(r.alta.pico<=-6&&r.media.pico<=-6&&r.alta.pulsos===10&&r.media.pulsos===3))fail('alarma de máquina (nivel/patrón): '+JSON.stringify(r));
   if(!(r.pr==='alta'&&r.btn&&r.g1>.9&&r.mute<.05&&/1:5\d|2:00/.test(r.btnTx)&&r.g2>.9&&r.inact<.05&&r.snd0<.05&&r.sinAl&&r.fin))fail('alarma de máquina (🔕, inactividad, 🔇): '+JSON.stringify(r))}
  /* r8: los simuladores de TRRC, HD y ECMO llaman al sonido de máquina; el caso de LVAD lo hace sonar */
  {const fs=require('fs'),T=f=>fs.readFileSync(path.join(__dirname,'..','engine','talleres',f),'utf8');if(!/tMaqAl\(/.test(T('30_trrc.js'))||!/tMaqAl\(/.test(T('40_hd.js'))||!/tMaqAl\(/.test(T('80_otras.js'))||!/tMaqSuena\(/.test(T('80_otras.js')))fail('falta el sonido de máquina en TRRC, HD, ECMO o LVAD')}
@@ -241,4 +241,30 @@ const path=require('path');const {chromium}=require('playwright');
   await q.click('#bSnd');const s1=await q.textContent('#bSnd'),k=await q.evaluate(()=>[localStorage.getItem('rm_snd_t'),localStorage.getItem('rm_snd')]);
   await q.reload();await q.waitForTimeout(300);const s2=await q.textContent('#bSnd');
   if(s0!=='🔉'||ml!==0||s1!=='🔇'||k[0]!=='0'||k[1]!=='2'||s2!=='🔇')fail('sonido de la app de talleres: '+JSON.stringify({s0,ml,s1,k,s2}));await q.close()}
+ /* r9: niveles con OfflineAudioContext y el grafo real (RMS máximo en 400 ms; bocina = pasaaltos de 350 Hz):
+    rangos de las pistas, escala de efectos (los golpes de la guardia no quedan tapados), escalada de la alarma, máquina ALTA/MEDIA, voz y efectos */
+ {const L=await p.evaluate(async()=>{const SR=48000,keep={AC,MG,FG,AG,NZ,g:MUS.g,tr:MUS.tr,key:MUS.key,ah:AUD.ahead,mq:typeof MAQ!=='undefined'?MAQ.g:null};const db=x=>20*Math.log10(Math.max(x,1e-9));
+   SND=2;DUCK=0;SAYING=0;RESP=0;HIDE=0;const t0=TALL;TALL=0;
+   async function hp(d){const o=new OfflineAudioContext(1,d.length,SR),b=o.createBuffer(1,d.length,SR);b.copyToChannel(d,0);const s=o.createBufferSource();s.buffer=b;let n=s;for(const q of [.541,1.307]){const f=o.createBiquadFilter();f.type='highpass';f.frequency.value=350;f.Q.value=q;n.connect(f);n=f}n.connect(o.destination);s.start();return (await o.startRendering()).getChannelData(0)}
+   const st=d=>{const W=SR*.4|0;let ws=0,mx=0;for(let i=0;i<d.length;i++){ws+=d[i]*d[i];if(i>=W)ws-=d[i-W]*d[i-W];if(i>=W-1)mx=Math.max(mx,Math.sqrt(Math.max(0,ws)/W))}return +db(mx).toFixed(1)};
+   async function meas(T,fn){const o=new OfflineAudioContext(1,SR*T|0,SR);Object.defineProperty(o,'state',{get:()=>'running',configurable:true});audioGraph(o);fn(o);const d=(await o.startRendering()).getChannelData(0);return{st:st(d),hp:st(await hp(d))}}
+   const o={mus:{},fx:{},al:{},maq:{}};
+   for(const k of ['walk','walk5','map','torre','lab','puzzle','wild','boss','lose','victory']){MUS.key='';MUS.g=null;AUD.ahead=12;o.mus[k]=await meas(12,()=>{MG.gain.value=musLevel();music(k,{ns:1});MUS.tot=0;MUS.play=0;musTick()})}
+   AUD.ahead=keep.ah;MUS.tr=null;MUS.key='';
+   for(const k of ['tick','ok','bad','small','lvlup','gAtk','gGolpe'])o.fx[k]=await meas(2,()=>sfx[k]());
+   o.fx.okVoz=await meas(2,()=>{SAYING=1;FG.gain.value=fxLevel();sfx.ok()});SAYING=0;
+   for(const [e0,n] of [[0,'f1'],[5,'f2'],[15,'f3'],[30,'f4']])o.al[n]=await meas(4,x=>{const g=x.createGain();g.connect(AG);let e=e0;while(e<e0+3.9)e+=alarmEv(.02+(e-e0),e,g)});
+   if(typeof maqEv==='function')for(const pr of ['alta','media'])o.maq[pr]=await meas(pr==='alta'?4:2,x=>{const g=x.createGain();g.connect(FG);maqEv(.02,pr,g)});
+   AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.g=keep.g;MUS.tr=keep.tr;MUS.key=keep.key;if(keep.mq)MAQ.g=keep.mq;TALL=t0;return o});
+  const m=L.mus,f=L.fx,a=L.al;
+  for(const k of ['walk','walk5','map','torre','lab','puzzle'])T(m[k].st>=-22&&m[k].st<=-15,'pista fuera de −22…−15 dB (RMS 400 ms): '+k+' '+m[k].st);
+  for(const k of ['wild','boss'])T(m[k].st>=-22&&m[k].st<=-14,'combate fuera de −22…−14 dB: '+k+' '+m[k].st);
+  T(m.lose.st<=-16&&m.victory.st<=-14,'fanfarrias de victoria/derrota demasiado fuertes: '+m.lose.st+' / '+m.victory.st);
+  T(f.ok.st>=-25&&f.ok.st<=-19&&f.bad.st>=-23&&f.bad.st<=-16,'ok/bad fuera de rango: '+f.ok.st+' / '+f.bad.st);
+  T(f.tick.st<f.ok.st-15,'tick no queda muy por debajo de ok: '+f.tick.st);T(f.small.st>f.ok.st&&f.lvlup.st>f.small.st,'escala de efectos ok < small < lvlup: '+[f.ok.st,f.small.st,f.lvlup.st]);
+  for(const k of ['gAtk','gGolpe'])T(f[k].st>=-23&&f[k].st<=-17&&f[k].st>=f.ok.st-2,'golpe de la guardia tapado (≈ −20 dB, no por debajo de ok −2): '+k+' '+f[k].st+' ok '+f.ok.st);
+  T(f.okVoz.st<=f.ok.st-4,'los efectos no bajan con la voz: '+f.okVoz.st+' vs '+f.ok.st);
+  T(a.f2.st-a.f1.st>=3&&a.f3.st>a.f2.st&&a.f4.st>a.f3.st,'escalada de la alarma (f2 ≥ f1 + 3 dB, f2 < f3 < f4): '+JSON.stringify(a));
+  if(L.maq.alta)T(L.maq.alta.st-L.maq.media.st>=2.5&&L.maq.alta.st-L.maq.media.st<=4.5&&L.maq.alta.st>f.ok.st,'máquina ALTA ≈ +3 dB sobre MEDIA y sobre ok: '+JSON.stringify(L.maq)+' ok '+f.ok.st);
+  if(process.env.AUDIO_MEDIR)console.log(JSON.stringify(L))}
  console.log(bad?'AUDIO FALLA':'AUDIO PASA');await b.close();process.exit(bad?1:0)})();

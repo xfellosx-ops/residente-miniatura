@@ -30,13 +30,14 @@ function tLeer(R,sel){const L=Array.isArray(sel)?sel.map(i=>{if(typeof i!=="stri
 
 /* ===== alarmas de máquina (simuladores de TRRC, HD y ECMO; caso de LVAD) =====
    Sonido propio, distinto de la alarma de inactividad, al estilo IEC 60601-1-8: prioridad ALTA = 10 pulsos (3+2, 3+2) cada 4 s;
-   MEDIA = 3 pulsos cada 8 s. Tonos de 523–880 Hz en pulso 25 % (con armónicos), subida de 20 ms, pico ≤ −20 dBFS.
+   MEDIA = 3 pulsos cada 8 s. Tonos de 523–880 Hz en pulso 25 % (con armónicos), subida de 20 ms; ALTA ≈ −20 dB y MEDIA ≈ −23 dB (RMS máx. en 400 ms), sobre el efecto de acierto.
    Van por el bus de efectos (🔉 suenan, 🔇 no), se callan mientras suena la alarma de inactividad y se silencian 2 min con 🔕. */
-const MAQ={k:"",pr:"media",next:0,mute:0,iv:0,cv:null,g:null,v:.027,ult:0};
+/* r9: ALTA ≈ 3 dB sobre MEDIA y por encima del efecto de acierto (ok ≈ −22 dB, RMS máx. en 400 ms) */
+const MAQ={k:"",pr:"media",next:0,mute:0,iv:0,cv:null,g:null,v:{alta:.07,media:.045},ult:0};
 const MAQ_ALTA=/AIRE|COAGUL|RETORNO|VENOSA|ARTERIAL|ACCESO|CHATTERING|SIN CONTROL|DESCONEX|FLUJO|SUCCI/;
 const maqPr=al=>al.some(a=>MAQ_ALTA.test(a))?"alta":"media";
-function maqEv(w,pr,out){const P=pr==="alta"?[[0,523],[.2,659],[.4,784],[.85,659],[1.05,784],[1.8,523],[2,659],[2.2,784],[2.65,659],[2.85,784]]:[[0,659],[.3,587],[.6,523]],d=pr==="alta"?.15:.2;
- P.forEach(([dt,f])=>{try{const o=osc("p25"),a=AC.createGain(),t=w+dt;o.frequency.setValueAtTime(f,t);a.gain.value=0;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(MAQ.v,t+.02);a.gain.setValueAtTime(MAQ.v,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(out);o.start(t);o.stop(t+d+.02)}catch(e){}});
+function maqEv(w,pr,out){const P=pr==="alta"?[[0,523],[.2,659],[.4,784],[.85,659],[1.05,784],[1.8,523],[2,659],[2.2,784],[2.65,659],[2.85,784]]:[[0,659],[.3,587],[.6,523]],d=pr==="alta"?.15:.2,V=MAQ.v[pr==="alta"?"alta":"media"];
+ P.forEach(([dt,f])=>{try{const o=osc("p25"),a=AC.createGain(),t=w+dt;o.frequency.setValueAtTime(f,t);a.gain.value=0;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(V,t+.02);a.gain.setValueAtTime(V,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(out);o.start(t);o.stop(t+d+.02)}catch(e){}});
  return P[P.length-1][0]+d}
 function maqBus(){if(!AC||!FG)return null;if(!MAQ.g||MAQ.g.context!==AC){MAQ.g=AC.createGain();MAQ.g.connect(FG)}return MAQ.g}
 const maqCalla=()=>almOn()||Date.now()<MAQ.mute||SND<1;
