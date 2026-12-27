@@ -65,7 +65,7 @@ function otrEcmo(v){
 function otrVivo(x,v,dib){const cv=x.canvas;cv.__v=v;cv.__dib=dib;if(cv.__loop)return;cv.__loop=1;let ult=0;
  const go=()=>{if(!cv.isConnected){cv.__loop=0;return}const now=Date.now();
   if(now-ult>=33){ult=now;const c=cv.getContext("2d");c.imageSmoothingEnabled=false;let R=null;try{R=cv.__dib(c,cv.__v,now)}catch(e){}
-   const k=R&&R.al&&R.al.length?R.al.join("|"):"";if(k&&k!==cv.__alk&&now-(cv.__snd||0)>3000){cv.__snd=now;try{sfx.tick()}catch(e){}}cv.__alk=k}
+   const k=R&&R.al&&R.al.length?R.al.join("|"):"";cv.__alk=k;/* alarma de máquina con sonido propio (núcleo: tMaqAl) */try{tMaqAl(cv,R&&R.al)}catch(e){}}
   (window.requestAnimationFrame||(f=>setTimeout(f,33)))(go)};go()}
 // dentro de una lámina (contexto ya escalado ×2) dibuja con coordenadas de pantalla completa
 function otrEnLamina(x,fn){x.save();x.setTransform(1,0,0,1,0,0);try{fn(x,Date.now())}catch(e){}x.restore()}
@@ -504,7 +504,7 @@ const OTR_CASOS=[
     fb:"Sin pulso, la PAM se mide con Doppler o línea arterial (meta habitual 70–80, evita > 90). La TRRC evita la hipovolemia brusca que provoca succión."},
    {t:"Diálisis peritoneal aguda para no puncionar con el INR alto",pts:1,sig:"n2",ef:st=>{st.k=5.8;st.uf=60},
     fb:"La DP se ha usado con LVAD y evita accesos, pero con K 6.4 y +6 kg necesitas un control rápido y predecible."}]},
-  n2:{t:"Suena la alarma del LVAD: flujo 3.1 L/min, pulsatilidad baja y extrasístoles ventriculares.",pre:st=>{st.flujo=3.1;st.pi=1.8;st.suc=1},
+  n2:{t:"Suena la alarma del LVAD: flujo 3.1 L/min, pulsatilidad baja y extrasístoles ventriculares.",pre:st=>{st.flujo=3.1;st.pi=1.8;st.suc=1;try{tMaqSuena("alta")}catch(e){}},
   op:[{t:"Subo las rpm del LVAD para recuperar el flujo",pts:0,sig:"n3",ef:st=>{st.flujo=2.9;st.pi=1.4},
     fb:"Con el VI vacío, más rpm empeora la succión. Primero precarga; cualquier cambio de rpm lo decide el equipo de falla cardiaca."},
    {t:"Detengo la UF, doy un bolo pequeño y pido eco del VD",pts:2,sig:"n3",ef:st=>{st.flujo=4.4;st.pi=3.6;st.suc=0;st.uf=50},

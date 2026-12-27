@@ -152,7 +152,7 @@ const HD_SIM={id:"hd_sim",titulo:"Simulador de máquina de HD",
   {k:"recirc",lab:"Recirculación",u:"%",v:0,step:5},{k:"esten",lab:"Estenosis del retorno",u:"%",v:0,step:10},
   {k:"coag",lab:"Coagulación del circuito",u:"%",v:0,step:10},{k:"ses",lab:"Sesiones por semana",v:3,step:1},
   {k:"kru",lab:"Kru residual (urea)",u:"mL/min",v:0,step:.5}].concat(HD_CAMPOS_PX),
- pantalla:(x,v)=>hdMaq(x,v,Date.now()),anima:(x,v,t)=>hdMaq(x,v,t),
+ pantalla:(x,v)=>{hdMaq(x,v,Date.now());try{tMaqAl(x.canvas,hdCalc(v).al)}catch(e){}},anima:(x,v,t)=>{hdMaq(x,v,t);try{tMaqAl(x.canvas,hdCalc(v).al)}catch(e){}},
  calc:v=>{const R=hdCalc(v),o=[];
   o.push({lab:"Depuración del dializador (Michaels)",val:R.kd,u:"mL/min",d:0,nivel:"ok",nota:"Con convección y recirculación: K efectiva "+tN(R.keff,0)+" mL/min. KoA in vivo ≈ "+tN(R.koaIv,0)+"."});
   o.push({lab:"spKt/V previsto",val:R.kv,d:2,nivel:hdNivKtv(R.kv),nota:"V de Watson "+tN(R.V,1)+" L. Meta 1.4; mínimo 1.2 (3×/sem)."});

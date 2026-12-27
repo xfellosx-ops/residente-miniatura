@@ -34,7 +34,61 @@ const path=require('path');const {chromium}=require('playwright');
  const dk=await p.evaluate(()=>{SND=2;duck(1);sndApply();const a=musLevel();duck(0);return [a,musLevel()]});if(!(dk[0]<dk[1]*.5))fail('sndApply ignora el duck '+dk);
  /* r7: dentro de cualquier taller la música queda a 0.3 (sin sumarse con el duck de pregunta) y vuelve a su nivel al salir */
  {const r=await p.evaluate(()=>{SND=2;duck(0);title();const n0=musLevel();talleres(title);const hub=musLevel(),mn=MUS.name;tCalc({titulo:'P',campos:[{k:'a',lab:'a',v:1}],calc:v=>[]},title);const calc=musLevel();duck(1);const dq=musLevel();duck(0);title();return{n0,hub,mn,calc,dq,fuera:musLevel()}});
-  const k=r.n0*AUD_TALL;if(!(Math.abs(r.hub-k)<1e-6&&Math.abs(r.calc-k)<1e-6&&Math.abs(r.dq-k)<1e-6&&r.fuera===r.n0&&r.n0>0))fail('música en talleres no queda en 0.3 o no vuelve: '+JSON.stringify(r))}
+  /* r8: en las herramientas (calculadora, simulador…) la música queda en 0 como en la app aparte; en el menú y los casos, a 0.3; las pistas del taller rotan */
+  const k=r.n0*AUD_TALL;if(!(Math.abs(r.hub-k)<1e-6&&r.calc===0&&r.dq===0&&r.fuera===r.n0&&r.n0>0&&['lab','torre','puzzle'].includes(r.mn)))fail('música en talleres (menú 0.3, herramientas 0) o no vuelve: '+JSON.stringify(r))}
+ /* r8: rotación de pistas: talleres lab → torre → puzzle cada 2 vueltas; región: pista A y B alternan cada 2 vueltas */
+ {const r=await p.evaluate(()=>{const seq=[];talleres(title);seq.push(MUS.name);for(let i=0;i<3;i++){MUS.step=AUD.rotN*MUS.tr.len;const ac=AC.state;musRot(MUS.rot,MUS.ri+1);seq.push(MUS.name)}title();
+   const ro=regionOf;regionOf=()=>({id:3,musica:{pista:'walk2',tp:0,bpm:120}});walkMusic();const a=MUS.name,la=MUS.tr.ch[0].w;musRot(MUS.rot,MUS.ri+1);const bb=MUS.name,lb=MUS.tr.ch[0].w;walkMusic();const sigue=MUS.name;regionOf=ro;title();return{seq,a,bb,la,lb,sigue,rotN:AUD.rotN}});
+  if(r.seq.join()!=='lab,torre,puzzle,lab'&&new Set(r.seq.slice(0,3)).size!==3)fail('las pistas del taller no rotan: '+JSON.stringify(r));if(r.a!=='walk2'||r.bb===r.a||!/^walk/.test(r.bb)||!['flauta','campana'].includes(r.lb)||r.sigue!==r.bb||r.rotN!==2)fail('pista B de región: '+JSON.stringify(r))}
+ /* r8: respiro creciente: tras la primera hora, silencios de 60–90 s cada 6–8 min */
+ {const r=await p.evaluate(()=>{SND=2;HIDE=0;DUCK=0;music('walk');const o=[];for(const tot of [3700,7300]){MUS.tot=tot;MUS.rj=1;MUS.play=7*60;RESP=0;musTick();o.push({seg:MUS.respSeg,resp:RESP>0});RESP=0;sndApply()}MUS.tot=3700;MUS.rj=1;MUS.play=5*60;RESP=0;musTick();o.push({antes:RESP>0});MUS.tot=0;RESP=0;sndApply();return o});
+  if(!(r[0].resp&&r[0].seg>=60&&r[0].seg<=62&&r[1].resp&&r[1].seg>=88&&r[1].seg<=90&&!r[2].antes))fail('respiro creciente: '+JSON.stringify(r))}
+ /* r8: dos timbres de melodía nuevos (flauta, campana) disponibles para las regiones */
+ {const r=await p.evaluate(()=>{const v=walkVar('walk',{lead:'flauta'}),w=walkVar('walk',{lead:'campana'});return[v.ch[0].w,w.ch[0].w,!!LEADS.flauta&&!!LEADS.campana]});if(r[0]!=='flauta'||r[1]!=='campana'||!r[2])fail('timbres nuevos: '+r)}
+ /* r8: vozNorm: siglas, unidades, símbolos, rangos, iones y decimales como se dicen en México (frases de referencia) */
+ {const REF=[['TFGe 25 mL/min/1.73 m²','te efe ge estimada 25 mililitros por minuto por 1 punto 73 metros cuadrados'],
+   ['K⁺ 6.5 mmol/L y HCO₃⁻ 14 mEq/L','potasio 6 punto 5 milimoles por litro y bicarbonato 14 miliequivalentes por litro'],
+   ['IECA/ARA II si ERC G3a–G5','iéca o ara dos si e erre ce G3a a G5'],
+   ['PTH ≥ 300 pg/mL; FGF23 alto','pe te hache mayor o igual a 300 picogramos por mililitro; efe ge efe veintitrés alto'],
+   ['Na⁺ 120 → 128 en 24 h, máximo 8 mEq/L/d','sodio 120 a 128 en 24 horas, máximo 8 miliequivalentes por litro al día'],
+   ['ADAMTS13 < 10 % en MAT; SHU','adamts trece menor de 10 % en mat; ese hache u'],
+   ['PLA2R positivo, ANCA negativo, KDIGO 2024','pe ele a dos erre positivo, anca negativo, keidígo 2024'],
+   ['HD o DP; TRRC 25 mL/kg/h; LRA','hache de o de pe; te erre erre ce 25 mililitros por kilo por hora; ele erre a'],
+   ['Dosis 1 g/d; albúmina 3.5 g/dL','Dosis 1 gramo al día; albúmina 3 punto 5 gramos por decilitro'],
+   ['SRAA → K⁺ ↑; pCO₂ 30 mmHg','ese erre a a lleva a potasio sube; pe ce o dos 30 milímetros de mercurio'],
+   ['1,500 mL; Kt/V ≥ 1.2; 2 × 3; 5 ± 1; 140 µg','1500 mililitros; ka te sobre ve mayor o igual a 1 punto 2; 2 por 3; 5 más menos 1; 140 microgramos'],
+   ['IgA 3-5 g/L y Ca²⁺ 1.1','i ge a 3 a 5 gramos por litro y calcio 1 punto 1']];
+  const r=await p.evaluate(R=>R.map(([a,e])=>[a,vozNorm(a),e]),REF);for(const [a,o,e] of r)if(o!==e)fail('vozNorm «'+a+'» → «'+o+'» (esperado «'+e+'»)')}
+ /* r8: PARTIDA dice qué voz quedó elegida y avisa del volumen en Android */
+ {const tx=await p.evaluate(()=>{partida(title);const t=(document.querySelector('#pvinfo')||{}).innerText||'';title();return t});if(!/Voz elegida|Sin voz elegida/.test(tx)||!/Android/.test(tx))fail('PARTIDA no muestra la voz elegida: '+tx)}
+ /* r8: alarma de máquina: tonos de 500–1000 Hz, pico ≤ −20 dBFS, prioridad alta (10 pulsos) y media (3); muda con la alarma de inactividad, con 🔕 y con 🔇 */
+ {const r=await p.evaluate(async()=>{try{await AC.resume()}catch(e){}const SR=44100,db=x=>20*Math.log10(Math.max(x,1e-9)),keep={AC,MG,FG,AG,NZ,tr:MUS.tr,g:MUS.g,mg:MAQ.g};MUS.tr=null;SND=2;
+   async function rend(sec,fn){const off=new OfflineAudioContext(1,Math.ceil((sec+.3)*SR),SR);audioGraph(off);off.suspend(.3).then(()=>{fn(off);off.resume()});return (await off.startRendering()).getChannelData(0).subarray(Math.floor(.3*SR))}
+   const o={};for(const pr of ['alta','media']){const d=await rend(4,()=>maqEv(.31,pr,FG));let m=0,z=0,on=0,n=0;for(let i=1;i<d.length;i++){m=Math.max(m,Math.abs(d[i]));if((d[i-1]<0)!==(d[i]<0))z++;const a=Math.abs(d[i])>.003;if(a&&!on){n++;on=1;i+=400}else if(!a){let q=1;for(let k=i;k<Math.min(d.length,i+300);k++)if(Math.abs(d[k])>.003){q=0;break}if(q)on=0}}
+    const [a,b]=(()=>{let a=0,b=d.length;while(a<b&&Math.abs(d[a])<1e-3)a++;while(b>a&&Math.abs(d[b-1])<1e-3)b--;return[a,b]})();o[pr]={pico:+db(m).toFixed(1),pulsos:n}}
+   AC=keep.AC;MG=keep.MG;FG=keep.FG;AG=keep.AG;NZ=keep.NZ;MUS.tr=keep.tr;MUS.g=keep.g;MAQ.g=keep.mg;
+   /* en el simulador real: la alarma de la máquina arranca, 🔕 la calla 2 min, la de inactividad y 🔇 la callan */
+   tCalc({titulo:'Sim',campos:[{k:'a',lab:'a',v:1}],calc:v=>[],pantalla:x=>{}},title);const cv=pn.querySelector('.tscr')||document.createElement('canvas');if(!cv.isConnected)pn.appendChild(cv);
+   tMaqAl(cv,['PRESIÓN VENOSA']);o.pr=MAQ.pr;o.btn=!!document.querySelector('#tmq');await new Promise(r=>setTimeout(r,200));o.g1=+MAQ.g.gain.value.toFixed(2);
+   document.querySelector('#tmq').click();await new Promise(r=>setTimeout(r,250));o.mute=+MAQ.g.gain.value.toFixed(2);o.btnTx=document.querySelector('#tmq').textContent;MAQ.mute=0;
+   await new Promise(r=>setTimeout(r,250));o.g2=+MAQ.g.gain.value.toFixed(2);ALM.on=1;await new Promise(r=>setTimeout(r,250));o.inact=+MAQ.g.gain.value.toFixed(2);ALM.on=0;
+   SND=0;await new Promise(r=>setTimeout(r,250));o.snd0=+MAQ.g.gain.value.toFixed(2)+fxLevel();SND=2;sndApply();tMaqAl(cv,[]);o.sinAl=!document.querySelector('#tmq');title();await new Promise(r=>setTimeout(r,250));o.fin=MAQ.iv===0;return o});
+  if(!(r.alta.pico<=-20&&r.media.pico<=-20&&r.alta.pico>=-26&&r.alta.pulsos===10&&r.media.pulsos===3))fail('alarma de máquina (nivel/patrón): '+JSON.stringify(r));
+  if(!(r.pr==='alta'&&r.btn&&r.g1>.9&&r.mute<.05&&/1:5\d|2:00/.test(r.btnTx)&&r.g2>.9&&r.inact<.05&&r.snd0<.05&&r.sinAl&&r.fin))fail('alarma de máquina (🔕, inactividad, 🔇): '+JSON.stringify(r))}
+ /* r8: los simuladores de TRRC, HD y ECMO llaman al sonido de máquina; el caso de LVAD lo hace sonar */
+ {const fs=require('fs'),T=f=>fs.readFileSync(path.join(__dirname,'..','engine','talleres',f),'utf8');if(!/tMaqAl\(/.test(T('30_trrc.js'))||!/tMaqAl\(/.test(T('40_hd.js'))||!/tMaqAl\(/.test(T('80_otras.js'))||!/tMaqSuena\(/.test(T('80_otras.js')))fail('falta el sonido de máquina en TRRC, HD, ECMO o LVAD')}
+ /* r8: 🔈 LEER en calculadora y simulador: resultados principales con unidad y nivel (aunque VOZ esté apagada) */
+ {const r=await p.evaluate(()=>{const s0=say,o=[];say=(t,w,f)=>o.push([t,!!f]);tCalc({titulo:'P',campos:[{k:'a',lab:'a',v:1}],calc:v=>[{lab:'TFGe',val:25,u:'mL/min/1.73 m²',nivel:'bad'},{lab:'K',val:4.2,u:'mmol/L',nivel:'ok'}]},title);const b1=document.querySelector('#tlee');b1&&b1.click();
+   tSim({id:'pr',titulo:'Sim',grupos:[{t:'g',campos:[{k:'a',lab:'a',v:1}]}],acciones:[{t:'▶',fn:()=>{}}],init:()=>({}),res:()=>[{lab:'Kt/V',val:1.1,nivel:'warn'}],pantalla:()=>{}},title);const b2=document.querySelector('#tlee');b2&&b2.click();say=s0;title();return o});
+  if(!(r.length===2&&/TFGe: 25 mL\/min\/1.73 m², alerta alta\. K: 4\.2 mmol\/L, normal/.test(r[0][0])&&r[0][1]&&/Kt\/V: 1\.1, alerta/.test(r[1][0])))fail('🔈 LEER: '+JSON.stringify(r))}
+ /* r8: tCaso lee la pregunta del paso con VOZ activa */
+ {const r=await p.evaluate(()=>{const s0=say,v0=S.voice,o=[];say=t=>o.push(t);S.voice=true;tCaso({id:'pr',titulo:'C',nodos:{a:{t:'¿Qué haces con el potasio?',op:[{t:'sí',pts:1,fb:'bien'}]}}},title);S.voice=false;tCaso({id:'pr',titulo:'C',nodos:{a:{t:'No se lee',op:[{t:'sí',pts:1,fb:'bien'}]}}},title);say=s0;S.voice=v0;title();return o});
+  if(r.length!==1||!/^¿Qué haces con el potasio\?/.test(r[0]))fail('tCaso no lee la pregunta: '+JSON.stringify(r))}
+ /* r8: SEGUNDO PLANO: señal a −60 dBFS + mediaSession; notificación persistente si la alarma suena con la página oculta */
+ {const r=await p.evaluate(()=>{localStorage.setItem('rm_narco','1');localStorage.setItem('rm_almodo','fondo');fondoKeep();const o={on:!!SPLANO.o,db:SPLANO.g&&+(20*Math.log10(SPLANO.g.gain.value)).toFixed(1),ms:navigator.mediaSession?navigator.mediaSession.playbackState:'-'};
+   localStorage.setItem('rm_almodo','normal');fondoKeep();o.off=!SPLANO.o;const N=window.Notification,got=[];window.Notification=function(t,op){got.push([t,op]);this.close=()=>{}};window.Notification.permission='granted';o.notif=almNotif();o.req=got[0]&&got[0][1].requireInteraction&&got[0][1].vibrate.length>0;window.Notification=N;localStorage.removeItem('rm_narco');return o});
+  if(!(r.on&&r.db<=-59&&r.db>=-61&&r.off&&(r.ms==='playing'||r.ms==='-')&&r.notif===1&&r.req))fail('segundo plano: '+JSON.stringify(r))}
+ {const sw=require('fs').readFileSync(path.join(__dirname,'..','engine','sw.js'),'utf8');if(!/notificationclick/.test(sw))fail('el service worker no atiende el toque de la notificación')}
  /* r7: silencio en un toque: mantener 🔊 ≥500 ms lleva a 🔇; el toque corto sigue rotando */
  {await p.evaluate(()=>{SND=2;sndApply()});const bx=await p.$eval('#bSnd',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});
   await p.mouse.move(bx.x,bx.y);await p.mouse.down();await p.waitForTimeout(650);await p.mouse.up();await p.waitForTimeout(50);const largo=await p.textContent('#bSnd'),gl=await p.evaluate(()=>localStorage.getItem('rm_snd'));

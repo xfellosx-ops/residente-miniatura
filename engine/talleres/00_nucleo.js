@@ -12,12 +12,48 @@ const tCl=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* Hub. Dentro de cualquier taller la música queda baja (tallSet) y vuelve a su nivel al salir;
    en calculadoras, simuladores, tablas y láminas ("herr") la alarma empieza DISCRETA y escala tarde (2 min: vibración doble
    y destello; 3.5 min: fase 2); en los casos, normal. */
-function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;music("puzzle",{bpm:100});$("#ttl").textContent="🧪 TALLERES";OVER=drawVacio;
+function talleres(back){back=back||title;held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;tallMusica();$("#ttl").textContent="🧪 TALLERES";OVER=drawVacio;
  const me=()=>talleres(back),S=tS(),grupos=[];TALLERES.forEach(t=>{const g=t.grupo||"Otros";if(!grupos.includes(g))grupos.push(g)});
  pn.innerHTML='<div class="who" data-mj>🧪 TALLERES CLÍNICOS</div><div class="box small">Calculadoras para la guardia, casos donde tus decisiones cambian al paciente y explicaciones visuales. Para estudiar el Consejo, empieza por ácido-base y agua/sodio.</div>'+
   (TALLERES.length?grupos.map(g=>'<div class="small" style="margin:8px 0 2px"><b>'+esc(g)+'</b></div>'+TALLERES.filter(t=>(t.grupo||"Otros")===g).map(t=>'<button class="opt" data-t="'+t.id+'"><b>'+t.icon+' '+esc(t.titulo)+'</b> '+esc(t.desc||"")+(S.uso[t.id]?'<span class="small"> · abierto '+S.uso[t.id]+'×</span>':'')+'</button>').join("")).join(""):'<div class="box small">En preparación.</div>')+
   '<div class="row"><button class="btn alt" id="tlb">ATRÁS</button></div>';
  pn.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{unlockAudio();const t=TALLERES.find(x=>x.id===b.dataset.t);S.uso[t.id]=(S.uso[t.id]||0)+1;save();t.abrir(me)});$("#tlb").onclick=back;KEYA=back}
+
+/* música de talleres: rotan lab, torre y puzzle cada 2 vueltas (en herramientas queda en 0: AUD.tallHerr) */
+const TMUS=[["lab",{}],["torre",{bpm:104}],["puzzle",{bpm:100}]];
+function tallMusica(){musRot(TMUS)}
+
+/* 🔈 LEER: resultados principales con su unidad y su nivel (normal o alerta), como el resumen fijo */
+function tLeer(R,sel){const L=Array.isArray(sel)?sel.map(i=>R[i]).filter(Boolean):(R||[]).filter(r=>r&&r.val!==""&&r.val!=null).slice(0,typeof sel==="number"&&sel>0?sel:3);
+ const niv={ok:"normal",warn:"alerta",bad:"alerta alta"};
+ return L.length?L.map(r=>r.lab+": "+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):String(r.val))+(r.u?" "+r.u:"")+(niv[r.nivel]?", "+niv[r.nivel]:"")).join(". ")+".":"Sin resultados todavía."}
+
+/* ===== alarmas de máquina (simuladores de TRRC, HD y ECMO; caso de LVAD) =====
+   Sonido propio, distinto de la alarma de inactividad, al estilo IEC 60601-1-8: prioridad ALTA = 10 pulsos (3+2, 3+2) cada 4 s;
+   MEDIA = 3 pulsos cada 8 s. Tonos de 523–880 Hz en pulso 25 % (con armónicos), subida de 20 ms, pico ≤ −20 dBFS.
+   Van por el bus de efectos (🔉 suenan, 🔇 no), se callan mientras suena la alarma de inactividad y se silencian 2 min con 🔕. */
+const MAQ={k:"",pr:"media",next:0,mute:0,iv:0,cv:null,g:null,v:.027,ult:0};
+const MAQ_ALTA=/AIRE|COAGUL|RETORNO|VENOSA|ARTERIAL|ACCESO|CHATTERING|SIN CONTROL|DESCONEX|FLUJO|SUCCI/;
+const maqPr=al=>al.some(a=>MAQ_ALTA.test(a))?"alta":"media";
+function maqEv(w,pr,out){const P=pr==="alta"?[[0,523],[.2,659],[.4,784],[.85,659],[1.05,784],[1.8,523],[2,659],[2.2,784],[2.65,659],[2.85,784]]:[[0,659],[.3,587],[.6,523]],d=pr==="alta"?.15:.2;
+ P.forEach(([dt,f])=>{try{const o=osc("p25"),a=AC.createGain(),t=w+dt;o.frequency.setValueAtTime(f,t);a.gain.value=0;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(MAQ.v,t+.02);a.gain.setValueAtTime(MAQ.v,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(out);o.start(t);o.stop(t+d+.02)}catch(e){}});
+ return P[P.length-1][0]+d}
+function maqBus(){if(!AC||!FG)return null;if(!MAQ.g||MAQ.g.context!==AC){MAQ.g=AC.createGain();MAQ.g.connect(FG)}return MAQ.g}
+const maqCalla=()=>almOn()||Date.now()<MAQ.mute||SND<1;
+function maqBtn(){const b=document.getElementById("tmq");if(!MAQ.k||!MAQ.cv||!MAQ.cv.isConnected){if(b)b.remove();return}
+ let x=b;if(!x){const row=[...pn.querySelectorAll(".row")].pop();if(!row)return;x=document.createElement("button");x.id="tmq";x.className="btn alt";x.title="Silencia las alarmas de la máquina 2 minutos";
+  x.onclick=()=>{unlockAudio();MAQ.mute=Date.now()<MAQ.mute?0:Date.now()+120000;if(MAQ.mute)maqGain(0);else MAQ.next=0;maqBtn()};row.insertBefore(x,row.firstChild)}
+ const r=Math.ceil((MAQ.mute-Date.now())/1000),t=r>0?"🔕 "+Math.floor(r/60)+":"+String(r%60).padStart(2,"0"):"🔕 2 min";if(x.textContent!==t)x.textContent=t}
+function maqGain(v){const g=maqBus();if(!g)return;try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(v,AC.currentTime,.01)}catch(e){}}
+function maqStop(){clearInterval(MAQ.iv);MAQ.iv=0;MAQ.k="";MAQ.cv=null;maqGain(0);maqBtn()}
+function maqPump(){if(!MAQ.cv||!MAQ.cv.isConnected||!MAQ.k)return maqStop();maqBtn();const g=maqBus();if(!g)return;const now=AC.currentTime;
+ if(maqCalla()){maqGain(0);return}maqGain(1);if(MAQ.next<now+.1){const w=Math.max(now+.03,MAQ.next);maqEv(w,MAQ.pr,g);MAQ.ult=Date.now();MAQ.next=w+(MAQ.pr==="alta"?4:8)}}
+/* lo llaman los dibujos en vivo con la lista de alarmas que marcan (cv = su lienzo); lista vacía = máquina sin alarmas */
+function tMaqAl(cv,al){const k=al&&al.length?al.join("|"):"";if(!k){if(MAQ.cv===cv&&MAQ.k){MAQ.k="";maqGain(0);maqBtn()}return}
+ if(MAQ.cv!==cv||MAQ.k!==k){const pr=maqPr(al),nueva=MAQ.cv!==cv||!MAQ.k||(pr==="alta"&&MAQ.pr!=="alta");MAQ.cv=cv;MAQ.k=k;MAQ.pr=pr;if(nueva&&Date.now()-MAQ.ult>3000)MAQ.next=0}
+ if(!MAQ.iv)MAQ.iv=setInterval(maqPump,150);maqPump()}
+/* una sola ráfaga (casos: «suena la alarma del LVAD») */
+function tMaqSuena(pr){const g=maqBus();if(!g||maqCalla())return 0;maqGain(1);maqEv(AC.currentTime+.05,pr||"alta",g);return 1}
 
 /* Menú de un taller: secciones [{icon,t,d,fn(back)}] */
 function tMenu(tit,intro,secs,back){held=null;MODE="dialog";clearAll();tallSet("menu");KEYNAV=null;$("#ttl").textContent=tit;OVER=drawVacio;const me=()=>tMenu(tit,intro,secs,back);
@@ -38,17 +74,18 @@ function tCalc(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYN
    (c.opts?'<select class="tin" data-k="'+c.k+'">'+c.opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(V[c.k])?' selected':'')+'>'+esc(o[1])+'</option>').join("")+'</select>'
    :'<input class="tin" type="number" inputmode="decimal" data-k="'+c.k+'" value="'+esc(V[c.k])+'"'+(c.step!=null?' step="'+c.step+'"':' step="any"')+'>')+'</label>').join("")+'</div>'+
   '<div id="tres"></div>'+(def.formula?'<details class="box small"><summary>📐 <b>Fórmulas</b> (toca)</summary>'+def.formula+'</details>':'')+(def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+
-  '<div class="row">'+(def.botones||[]).map((b,i)=>'<button class="btn" data-b="'+i+'">'+esc(b.t)+'</button>').join("")+'<button class="btn alt" id="tcb">ATRÁS</button></div>';
- const cv=pn.querySelector(".tscr");
+  '<div class="row">'+(def.botones||[]).map((b,i)=>'<button class="btn" data-b="'+i+'">'+esc(b.t)+'</button>').join("")+'<button class="btn alt" id="tlee" title="Lee en voz alta los resultados principales">🔈 LEER</button><button class="btn alt" id="tcb">ATRÁS</button></div>';
+ const cv=pn.querySelector(".tscr");let RL=[];
  const upd=()=>{pn.querySelectorAll("[data-k]").forEach(e=>{const c=def.campos.find(x=>x.k===e.dataset.k);V[e.dataset.k]=c.opts?(isNaN(+e.value)?e.value:+e.value):(e.value===""?null:+e.value)});
   def.campos.forEach(c=>{if(!c.ver)return;const el=pn.querySelector('[data-f="'+c.k+'"]');if(!el)return;let on=true;try{on=!!c.ver(Object.assign({},V))}catch(e){}el.style.display=on?"":"none"});
   let R=[];try{R=def.calc(Object.assign({},V))||[]}catch(e){R=[{lab:"Revisa los datos",val:"",nivel:"warn"}]}
-  tSum(R,def.resumen);$("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
+  RL=R;tSum(R,def.resumen);$("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
   if(cv&&def.pantalla){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{def.pantalla(x,Object.assign({},V),R)}catch(e){}}
   S.calc=S.calc||{};S.calc[def.id||def.titulo]=Object.assign({},V)};
  pn.querySelectorAll("[data-k]").forEach(e=>{e.oninput=upd;e.onchange=()=>{upd();save()}});upd();
  pn.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{unlockAudio();save();try{def.botones[+b.dataset.b].fn(Object.assign({},V),back)}catch(e){}});
  if(cv&&def.anima){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{def.anima(x,Object.assign({},V),Date.now())}catch(e){}},120);T.iv.add(iv)}
+ $("#tlee").onclick=()=>{unlockAudio();say(tLeer(RL,def.resumen),null,1)};
  $("#tcb").onclick=()=>{save();back()};KEYA=()=>{save();back()}}
 
 /* Caso clínico interactivo con estado: las decisiones cambian al paciente (no siempre hay una sola correcta).
@@ -74,6 +111,8 @@ function tCaso(caso,back){held=null;MODE="dialog";clearAll();tallSet("caso");KEY
   const cv=pn.querySelector(".tscr");const dc=()=>{if(cv){const x=cv.getContext("2d");x.imageSmoothingEnabled=false;try{cd(x,st,Date.now())}catch(e){}}};dc();
   if(cv&&(n.anima||caso.anima)){const iv=setInterval(()=>{if(!cv.isConnected)return clearInterval(iv);dc()},120);T.iv.add(iv)}
   $("#tcb").onclick=back;KEYA=back;
+  /* con VOZ activa se lee la pregunta del paso (y las opciones si PARTIDA lo pide) */
+  if(S.voice){const qe=pn.querySelector(".q");if(qe)say(qe.innerText+(vozCfg().o?". "+ord.map((i,k)=>"Opción "+"ABCDEF"[k]+": "+ops[i].t).join(". "):""))}
   pn.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.o];const mp=Math.max(...ops.map(P)),op=P(o),sg0=o.sig!==undefined?o.sig:n.sig,sg=typeof sg0==="function"?sg0(st):sg0;max+=mp;pts+=op;if(o.ef)o.ef(st);dc();
    const fb=typeof o.fb==="function"?o.fb(st):(o.fb||"");log.push(o.t+(op<mp?' → '+(fb.split(". ")[0]||""):''));op>=mp?sfx.ok():sfx.bad();
    pn.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===+b.dataset.o)x.classList.add(op>=mp?"ok":"bad")});
@@ -141,10 +180,10 @@ function tSim(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNA
   '<div class="row">'+def.acciones.map((a,i)=>'<button class="btn'+(a.alt?' alt':'')+'" data-a="'+i+'">'+esc(a.t)+'</button>').join("")+'</div>'+
   def.grupos.map((g,i)=>'<details'+(g.cerrado?'':' open')+'><summary><b>'+esc(g.t)+'</b></summary><div class="tgrid">'+g.campos.map(campo).join("")+'</div></details>').join("")+
   (def.formula?'<details class="box small"><summary>📐 <b>Cómo se mueve el modelo</b> (toca)</summary>'+def.formula+'</details>':'')+
-  (def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+'<div class="row"><button class="btn alt" id="tcb">ATRÁS</button></div>';
+  (def.ref?'<div class="small">📖 '+esc(def.ref)+'</div>':'')+'<div class="row"><button class="btn alt" id="tlee" title="Lee en voz alta los resultados principales">🔈 LEER</button><button class="btn alt" id="tcb">ATRÁS</button></div>';
  const cv=pn.querySelector(".tscr"),ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
  const pinta=()=>{let R=[];try{R=def.res(V,E)||[]}catch(e){R=[{lab:"Revisa los datos",val:"",nivel:"warn"}]}
-  tSum(R,0);$("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
+  RL=R;tSum(R,0);$("#tres").innerHTML=R.map(r=>'<div class="tres '+(r.nivel||"")+'"><span>'+esc(r.lab)+'</span><b>'+(typeof r.val==="number"?tN(r.val,r.d==null?1:r.d):esc(r.val))+(r.u?' <span class="small">'+esc(r.u)+'</span>':'')+'</b>'+(r.nota?'<div class="small">'+esc(r.nota)+'</div>':'')+'</div>').join("");
   let C=[];try{C=def.consejos?def.consejos(V,E)||[]:[]}catch(e){C=[]}
   $("#tcon").innerHTML=C.length?C.map(c=>'<div class="tres '+(c[0]||"")+'"><div>'+c[1]+'</div></div>').join(""):"";
   try{def.pantalla(ctx,V,E)}catch(e){}
@@ -154,4 +193,4 @@ function tSim(def,back){held=null;MODE="dialog";clearAll();tallSet("herr");KEYNA
  pn.querySelectorAll("[data-k]").forEach(e=>{const g=def.grupos.find(g=>g.campos.some(c=>c.k===e.dataset.k));
   const h=()=>{lee();if(!g||!g.vivo)E=def.init(V);pinta()};e.oninput=h;e.onchange=()=>{h();save()}});
  pn.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{unlockAudio();const a=def.acciones[+b.dataset.a];lee();try{const r=a.fn(V,E);if(r)E=r}catch(e){}pinta();save();sfx.small()});
- pinta();$("#tcb").onclick=()=>{save();back()};KEYA=()=>{save();back()}}
+ let RL=[];pinta();$("#tlee").onclick=()=>{unlockAudio();say(tLeer(RL,3),null,1)};$("#tcb").onclick=()=>{save();back()};KEYA=()=>{save();back()}}

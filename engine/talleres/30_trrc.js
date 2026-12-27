@@ -355,7 +355,7 @@ function trrcMaq(x,v,t){
 function trrcVivo(x,v){const cv=x.canvas;cv.__v=v;if(cv.__loop)return;cv.__loop=1;let ult=0;
  const go=()=>{if(!cv.isConnected){cv.__loop=0;return}const now=Date.now();
   if(now-ult>=30){ult=now;const c=cv.getContext("2d");c.imageSmoothingEnabled=false;let R=null;try{R=trrcMaq(c,cv.__v,now)}catch(e){}
-   const k=R&&R.al.length?R.al.join("|"):"";if(k&&k!==cv.__alk&&now-(cv.__snd||0)>3000){cv.__snd=now;try{sfx.tick()}catch(e){}}cv.__alk=k}
+   const k=R&&R.al.length?R.al.join("|"):"";cv.__alk=k;/* alarma de máquina con sonido propio (núcleo: tMaqAl) */try{tMaqAl(cv,R&&R.al)}catch(e){}}
   (window.requestAnimationFrame||(f=>setTimeout(f,33)))(go)};go()}
 
 /* ---------- 1. SIMULADOR ---------- */
