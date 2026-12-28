@@ -1,0 +1,1031 @@
+{
+ "meta": {
+  "id": "17",
+  "title": "Enfermedades tóxicas del riñón",
+  "key": "rm_v3_17",
+  "arena": "ARENA DEL JEFE",
+  "bossShort": "Capo",
+  "bossChange": "cambia de forma"
+ },
+ "cast": {
+  "player": {
+   "name": "Residente",
+   "role": "Protagonista miniaturizado",
+   "color": "#F8F8F8"
+  },
+  "dr_j": {
+   "name": "Dr. J.",
+   "role": "Mentor clínico por radio",
+   "color": "#3B6FB6"
+  },
+  "brenn": {
+   "name": "Sabio Brenn",
+   "role": "Mentor de fisiología profunda",
+   "color": "#7FB8E0"
+  },
+  "valeria": {
+   "name": "Dra. Valeria Montes 'Flashcard'",
+   "role": "Rival",
+   "color": "#E05A8A"
+  },
+  "urg": {
+   "name": "Dra. Carmen Triaje",
+   "role": "Residente de Urgencias",
+   "color": "#D9534F"
+  },
+  "pato": {
+   "name": "Dra. Iris Hematoxilina",
+   "role": "Residente de Patología",
+   "color": "#2B2B3A"
+  },
+  "neumo": {
+   "name": "Dr. Gonzalo Espiro",
+   "role": "Residente de Neumología",
+   "color": "#5BA4CF"
+  },
+  "mi": {
+   "name": "Dr. Ernesto Holístico",
+   "role": "Residente de Medicina Interna",
+   "color": "#E8E8E8"
+  },
+  "uti": {
+   "name": "Dr. Max Presor",
+   "role": "Residente de Terapia Intensiva",
+   "color": "#2A9D8F"
+  },
+  "gine": {
+   "name": "Dra. Lucía Bravo",
+   "role": "Residente de Ginecología",
+   "color": "#7B4FA0"
+  },
+  "cx": {
+   "name": "Dr. Rocco Filo",
+   "role": "Residente de Cirugía",
+   "color": "#4A7C59"
+  },
+  "uro": {
+   "name": "Dr. Bruno Salas",
+   "role": "Residente de Urología",
+   "color": "#2E8B57"
+  },
+  "cardio": {
+   "name": "Dra. Sístole Ruiz",
+   "role": "Residente de Cardiología",
+   "color": "#C0392B"
+  },
+  "endo": {
+   "name": "Dr. Tiro Glándula",
+   "role": "Residente de Endocrinología",
+   "color": "#D4A017"
+  },
+  "hema": {
+   "name": "Dra. Sara Esquistocito",
+   "role": "Residente de Hematología",
+   "color": "#8E2B55"
+  },
+  "infecto": {
+   "name": "Dr. Félix Cultivo",
+   "role": "Residente de Infectología",
+   "color": "#6B8E23"
+  },
+  "onco": {
+   "name": "Dra. Mitosis Lara",
+   "role": "Residente de Oncología",
+   "color": "#B565A7"
+  },
+  "radio": {
+   "name": "Dr. Hugo Contraste",
+   "role": "Residente de Radiología",
+   "color": "#607D8B"
+  },
+  "pedia": {
+   "name": "Dra. Pilar Percentil",
+   "role": "Residente de Pediatría",
+   "color": "#F39C12"
+  },
+  "geria": {
+   "name": "Dr. Anselmo Frágil",
+   "role": "Residente de Geriatría",
+   "color": "#95A5A6"
+  },
+  "nutri": {
+   "name": "Lic. Maíz Balance",
+   "role": "Nutrióloga renal",
+   "color": "#27AE60"
+  },
+  "gen": {
+   "name": "Dra. Alelo Vargas",
+   "role": "Residente de Genética",
+   "color": "#16A085"
+  },
+  "aine": {
+   "name": "AINE",
+   "role": "Nefrotóxico",
+   "color": "#E67E22"
+  },
+  "contraste": {
+   "name": "Contraste",
+   "role": "Nefrotóxico",
+   "color": "#34495E"
+  },
+  "genta": {
+   "name": "Aminoglucósido",
+   "role": "Nefrotóxico",
+   "color": "#9B59B6"
+  },
+  "tacro": {
+   "name": "Calcineurínico",
+   "role": "Nefrotóxico",
+   "color": "#8D6E63"
+  },
+  "hemo": {
+   "name": "Director Ceniza",
+   "role": "Director de Hemo-Eterna",
+   "color": "#1A1A2E"
+  }
+ },
+ "zones": [
+  {
+   "id": "z1",
+   "name": "Guarida de Los Nefrotóxicos",
+   "palette": [
+    "#FBD8E2",
+    "#E48AA8",
+    "#A8436A",
+    "#4A1A2A"
+   ],
+   "tiles": "proximal",
+   "vignette": "proximal_toxico",
+   "join": [
+    "sonda"
+   ],
+   "nurse": false,
+   "intro": [
+    [
+     "Doña Irma",
+     "La inmunoterapia le está ganando a mi melanoma. ¿Y ahora me falla el riñón?"
+    ],
+    [
+     "Dr. J.",
+     "Inmunoterapia, contraste y gentamicina. Creatinina de 0.8 a 2.6. Cuatro sospechosos."
+    ],
+    [
+     "AINE",
+     "¡Prepárense para los problemas! ¡Y más vale que hidraten!"
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Megalina",
+     "lines": [
+      [
+       "Megalina",
+       "Soy la puerta por donde el aminoglucósido entra al túbulo proximal."
+      ],
+      [
+       "Megalina",
+       "Me saturo. Por eso una dosis diaria daña menos que tres."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "megalina"
+    },
+    {
+     "id": "npc2",
+     "name": "Prostaglandina E2",
+     "lines": [
+      [
+       "Prostaglandina E2",
+       "Mantengo abierta la aferente cuando falta volumen. El AINE me apaga."
+      ]
+     ],
+     "gift": "xp",
+     "recall": null
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · Mecanismos",
+     "Hemodinámico · tubular directo · intersticial · cristales · glomerular."
+    ],
+    [
+     "Letrero · Triple golpe",
+     "AINE + IECA/ARA + diurético: LRA hemodinámica."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t0_0",
+     "cast": "genta",
+     "specialty": "Nefrotóxico",
+     "serie": "NTJ-1",
+     "intro": [
+      [
+       "Aminoglucósido",
+       "Me acumulo en el lisosoma proximal. ¡Nadie me ve hasta el día 7!"
+      ]
+     ],
+     "defeat": [
+      [
+       "Aminoglucósido",
+       "Dosis única diaria y niveles valle… me arruinaste el plan."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t0_1",
+     "cast": "contraste",
+     "specialty": "Nefrotóxico",
+     "serie": "NTJ-4",
+     "intro": [
+      [
+       "Contraste",
+       "¡Toda creatinina que sube tras una TAC es mía!"
+      ]
+     ],
+     "defeat": [
+      [
+       "Contraste",
+       "¿Que mi riesgo se sobreestimó? …Eso dolió."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t0_2",
+     "cast": "hema",
+     "specialty": "Hematología",
+     "serie": "NTJ-2",
+     "intro": [
+      [
+       "Dra. Sara Esquistocito",
+       "Esquistocitos: ya sé, pura coagulopatía."
+      ],
+      [
+       "Dra. Sara Esquistocito",
+       "Mi caso: Anfotericina B"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Sara Esquistocito",
+       "MAT: el riñón sí importa. Pasa."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    }
+   ],
+   "wild": [
+    {
+     "name": "Ibuprofeno Suelto",
+     "type": "Molecular",
+     "topic": "Ibuprofeno Suelto"
+    },
+    {
+     "name": "Gentamicina Acumulada",
+     "type": "Molecular",
+     "topic": "Gentamicina Acumulada"
+    },
+    {
+     "name": "Medio de Contraste",
+     "type": "Molecular",
+     "topic": "Medio de Contraste"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t0_1",
+     "topic": "Aminoglucósidos: captación proximal saturable",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Su puerta al lisosoma se satura: una dosis diaria grande entra menos que tres chicas."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "memorama",
+     "title": "Fármaco y mecanismo",
+     "items": [],
+     "pairs": [
+      [
+       "AINE",
+       "Vasoconstricción aferente"
+      ],
+      [
+       "Aminoglucósido",
+       "Necrosis tubular proximal"
+      ],
+      [
+       "Tenofovir (TDF)",
+       "Fanconi proximal"
+      ],
+      [
+       "Aciclovir IV",
+       "Cristales intratubulares"
+      ],
+      [
+       "Anfotericina B",
+       "Poros en la membrana; ATR distal"
+      ],
+      [
+       "Vancomicina",
+       "NTA y cilindros"
+      ]
+     ]
+    },
+    {
+     "type": "memorama",
+     "title": "Memorama del tema",
+     "items": [],
+     "pairs": [
+      [
+       "Cisplatino",
+       "Hipomagnesemia, NTA"
+      ],
+      [
+       "Aminoglucósido",
+       "NTA no oligúrica tardía"
+      ],
+      [
+       "Vancomicina + piperacilina",
+       "Mayor riesgo de LRA"
+      ],
+      [
+       "Anfotericina B",
+       "ATR distal, hipoK"
+      ],
+      [
+       "Tenofovir (TDF)",
+       "Síndrome de Fanconi"
+      ],
+      [
+       "Contraste yodado",
+       "Hidratación isotónica"
+      ],
+      [
+       "Etilenglicol",
+       "Fomepizol; oxalato"
+      ],
+      [
+       "Metanol",
+       "Fomepizol; ceguera"
+      ],
+      [
+       "Litio grave",
+       "Hemodiálisis"
+      ],
+      [
+       "Inhibidor de checkpoint",
+       "NTI → esteroide"
+      ]
+     ]
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Sabio Brenn",
+       "Dos mecanismos vistos. Faltan el intersticio y los cristales."
+      ]
+     ]
+    }
+   ],
+   "card": "AINE: aferente. Aminoglucósido: megalina, proximal, no oligúrica, día 5–7, pierde K y Mg. Dosis única diaria reduce toxicidad."
+  },
+  {
+   "id": "z2",
+   "name": "Intersticio Infiltrado",
+   "palette": [
+    "#F0E2C8",
+    "#C8A87A",
+    "#8A6A4A",
+    "#3A2A1A"
+   ],
+   "tiles": "intersticio",
+   "vignette": "nti",
+   "join": [],
+   "nurse": true,
+   "intro": [
+    [
+     "Doña Irma",
+     "Si es la inmunoterapia, ¿me la quitan? Es lo único que le gana al melanoma."
+    ],
+    [
+     "Doña Irma",
+     "Dicen que la inmunoterapia suelta mis linfocitos T. ¿Y algunos se fueron contra el riñón?"
+    ],
+    [
+     "Sabio Brenn",
+     "Nefritis intersticial aguda, semanas o meses después de iniciar. Justo su calendario."
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Linfocito T Liberado",
+     "lines": [
+      [
+       "Linfocito T Liberado",
+       "Sin PD-1 que me frene, ataco al tumor y al intersticio."
+      ],
+      [
+       "Linfocito T Liberado",
+       "Los IBP y los AINE aumentan el riesgo de que me pase."
+      ]
+     ],
+     "gift": "xp",
+     "recall": "inhibidores de puntos de control"
+    },
+    {
+     "id": "npc2",
+     "name": "Calcineurínico",
+     "lines": [
+      [
+       "Calcineurínico",
+       "Agudo: cierro la aferente, reversible. Crónico: fibrosis en bandas e hialinosis."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "tacrolimus"
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · ICI",
+     "Grado ≥2: suspender y dar glucocorticoide; reintroducir se puede valorar tras recuperar."
+    ],
+    [
+     "Letrero · Metales",
+     "Plomo: nefritis crónica y gota saturnina. Cadmio: Fanconi. Litio: DI nefrogénica."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t1_0",
+     "cast": "onco",
+     "specialty": "Oncología",
+     "serie": "NTJ-5",
+     "intro": [
+      [
+       "Dra. Mitosis Lara",
+       "Si sube la creatinina, es el cisplatino. Siempre."
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Mitosis Lara",
+       "¿La inmunoterapia da nefritis intersticial? La biopsio."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t1_1",
+     "cast": "pato",
+     "specialty": "Patología",
+     "serie": "NTJ-3",
+     "intro": [
+      [
+       "Dra. Iris Hematoxilina",
+       "Sin biopsia no hablo. Y casi nunca hablo."
+      ],
+      [
+       "Dra. Iris Hematoxilina",
+       "Mi caso: Aciclovir intravenoso"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Iris Hematoxilina",
+       "La clínica también diagnostica. Sigue."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t1_2",
+     "cast": "onco",
+     "specialty": "Oncología",
+     "serie": "NTJ-7",
+     "intro": [
+      [
+       "Dra. Mitosis Lara",
+       "Quimio primero; el riñón se acomoda."
+      ],
+      [
+       "Dra. Mitosis Lara",
+       "Mi caso: Metotrexato a dosis altas"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Mitosis Lara",
+       "Ajustar dosis salva al paciente. Pasa."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    }
+   ],
+   "wild": [
+    {
+     "name": "Eosinófilo Intersticial",
+     "type": "Innato",
+     "topic": "Eosinófilo Intersticial"
+    },
+    {
+     "name": "Plomo Antiguo",
+     "type": "Molecular",
+     "topic": "Plomo Antiguo"
+    },
+    {
+     "name": "Cisplatino",
+     "type": "Molecular",
+     "topic": "Cisplatino"
+    },
+    {
+     "name": "IBP Silencioso",
+     "type": "Molecular",
+     "topic": "IBP Silencioso"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t1_0",
+     "topic": "Nefritis intersticial por inhibidores de puntos de control",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Latencia de semanas a meses, piuria estéril, y casi siempre otro fármaco cómplice."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "stones",
+     "title": "LRA con inmunoterapia",
+     "items": [
+      "Descartar prerrenal, obstrucción y otros fármacos",
+      "Suspender IBP y AINE",
+      "Sedimento y proteinuria",
+      "Biopsia si es posible o si no mejora",
+      "Suspender ICI y dar prednisona si grado ≥2",
+      "Valorar reintroducción tras la recuperación"
+     ],
+     "pairs": []
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Sabio Brenn",
+       "Falta el más temido. Y el más sobreestimado: el contraste."
+      ]
+     ]
+    }
+   ],
+   "card": "ICI → NTI (semanas–meses); IBP y AINE como cofactores; esteroides. Calcineurínicos: vasoconstricción aguda y fibrosis crónica. Cisplatino: pierde magnesio."
+  },
+  {
+   "id": "z3",
+   "name": "Sala de Tomografía",
+   "palette": [
+    "#E0F8F0",
+    "#88C8B0",
+    "#3A7868",
+    "#102820"
+   ],
+   "tiles": "hospital",
+   "vignette": "proximal_farmaco",
+   "join": [],
+   "nurse": false,
+   "intro": [
+    [
+     "Doña Irma",
+     "Con la prednisona bajé a 1.6. Oncología quiere TC con contraste del melanoma."
+    ],
+    [
+     "Dr. J.",
+     "TFGe de 32 y una LRA que apenas se recupera. El Contraste te espera en la puerta."
+    ],
+    [
+     "Contraste",
+     "¡Creatinina de 1.6! Para mí eso es una invitación."
+    ]
+   ],
+   "npcs": [
+    {
+     "id": "npc1",
+     "name": "Salina Isotónica",
+     "lines": [
+      [
+       "Salina Isotónica",
+       "Antes y después del contraste si la TFGe es <30 o hay LRA."
+      ],
+      [
+       "Salina Isotónica",
+       "El bicarbonato no me gana y la N-acetilcisteína no sirve: PRESERVE."
+      ]
+     ],
+     "gift": "pocion",
+     "recall": "N-acetilcisteína"
+    },
+    {
+     "id": "npc2",
+     "name": "Contraste Isoosmolar",
+     "lines": [
+      [
+       "Contraste Isoosmolar",
+       "Con TFGe ≥45, mi riesgo es casi nulo. Entre 30 y 44, se individualiza."
+      ],
+      [
+       "Contraste Isoosmolar",
+       "Usa la menor dosis útil y no repitas estudios en 48–72 horas."
+      ]
+     ],
+     "gift": "xp",
+     "recall": "contraste"
+    }
+   ],
+   "signs": [
+    [
+     "Letrero · Riesgo real",
+     "TFGe <30 o LRA: salina IV antes y después. No negar un estudio necesario."
+    ],
+    [
+     "Letrero · Metformina",
+     "Se suspende si la TFGe es <30 o hay LRA; con TFGe ≥30 puede seguir."
+    ]
+   ],
+   "trainers": [
+    {
+     "id": "t2_0",
+     "cast": "radio",
+     "specialty": "Radiología",
+     "serie": "CNT",
+     "intro": [
+      [
+       "Dr. Hugo Contraste",
+       "Creatinina de 1.6: yo no inyecto. Que se espere el melanoma."
+      ]
+     ],
+     "defeat": [
+      [
+       "Dr. Hugo Contraste",
+       "Profilaxis y dosis mínima: el estudio se hace. Lo programo."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    },
+    {
+     "id": "t2_1",
+     "cast": "radio",
+     "specialty": "Radiología",
+     "serie": "NTJ-6",
+     "intro": [
+      [
+       "Dr. Hugo Contraste",
+       "Hugo Contraste. No, no soy pariente del villano."
+      ],
+      [
+       "Dr. Hugo Contraste",
+       "Mi caso: Fisiopatología de la nefropatía por contraste"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dr. Hugo Contraste",
+       "Bueno, primos lejanos. Sigue."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 1
+    },
+    {
+     "id": "t2_2",
+     "cast": "gine",
+     "specialty": "Ginecología",
+     "serie": "ICN",
+     "intro": [
+      [
+       "Dra. Lucía Bravo",
+       "En el embarazo todo es normal."
+      ],
+      [
+       "Dra. Lucía Bravo",
+       "Mi caso: Ciclosporina: nefrotoxicidad aguda hemodinámica"
+      ]
+     ],
+     "defeat": [
+      [
+       "Dra. Lucía Bravo",
+       "La TFG sube; creatinina de 1 ya es alta."
+      ]
+     ],
+     "questionTopics": [],
+     "n": 4
+    }
+   ],
+   "wild": [
+    {
+     "name": "Yodo Hiperosmolar",
+     "type": "Molecular",
+     "topic": "Yodo Hiperosmolar"
+    },
+    {
+     "name": "Miedo al Contraste",
+     "type": "Molecular",
+     "topic": "Miedo al Contraste"
+    },
+    {
+     "name": "Metástasis Oculta",
+     "type": "Celular",
+     "topic": "Metástasis Oculta"
+    }
+   ],
+   "gates": [
+    {
+     "after": "t2_0",
+     "topic": "LRA asociada a contraste: riesgo real y profilaxis",
+     "text": [
+      [
+       "Sabio Brenn",
+       "Riesgo alto: TFGe <30 o LRA. Ahí, salina isotónica. Y el estudio se hace."
+      ]
+     ]
+    }
+   ],
+   "minigames": [
+    {
+     "type": "clasif",
+     "title": "Nefrotóxico: mecanismo principal",
+     "bins": [
+      "Tubular directo",
+      "Cristales intratubulares"
+     ],
+     "items": [
+      [
+       "Aminoglucósidos",
+       "Tubular directo"
+      ],
+      [
+       "Tenofovir disoproxil",
+       "Tubular directo"
+      ],
+      [
+       "Anfotericina B",
+       "Tubular directo"
+      ],
+      [
+       "Aciclovir IV",
+       "Cristales intratubulares"
+      ],
+      [
+       "Metotrexato",
+       "Cristales intratubulares"
+      ],
+      [
+       "Indinavir",
+       "Cristales intratubulares"
+      ],
+      [
+       "Sulfadiazina",
+       "Cristales intratubulares"
+      ]
+     ],
+     "pairs": []
+    }
+   ],
+   "cutscenes": [
+    {
+     "trigger": "exit",
+     "lines": [
+      [
+       "Dr. J.",
+       "Ya los tienes a los cuatro. Falta su jefe."
+      ]
+     ]
+    }
+   ],
+   "card": "Contraste IV: riesgo real con TFGe <30 o LRA → salina isotónica y dosis mínima. NAC sin beneficio (PRESERVE). No negar un estudio indicado.",
+   "decision": {
+    "id": "17-contraste",
+    "when": "exit",
+    "prompt": [
+     [
+      "Dr. J.",
+      "Sin la TC, Oncología no sabe si reanudar la inmunoterapia. ¿Qué haces?"
+     ]
+    ],
+    "options": [
+     {
+      "label": "TC con contraste, salina isotónica y dosis mínima.",
+      "lines": [
+       [
+        "Narrador",
+        "La TC sale a tiempo: el melanoma se encoge. Creatinina de 1.5 a las 72 horas."
+       ],
+       [
+        "Sabio Brenn",
+        "Con LRA, salina isotónica. Pero un estudio necesario no se niega."
+       ]
+      ],
+      "tag": "bien"
+     },
+     {
+      "label": "Cancelarla hasta que la creatinina se normalice.",
+      "lines": [
+       [
+        "Narrador",
+        "Dos meses sin TC ni inmunoterapia. Aparece una metástasis en el hígado."
+       ],
+       [
+        "Sabio Brenn",
+        "El miedo al contraste también daña. Hidratar y hacer el estudio."
+       ]
+      ],
+      "tag": "mal"
+     }
+    ]
+   }
+  }
+ ],
+ "boss": {
+  "name": "El Capo de Los Nefrotóxicos",
+  "color": "#E67E22",
+  "dark": "#6e3200",
+  "heads": 1,
+  "form": "frasco",
+  "crescent": false,
+  "arena": {
+   "fondo": "tub",
+   "primer": "epitelio"
+  },
+  "accesorio": "sombrero",
+  "intro": [
+   [
+    "El Capo",
+    "Cuatro mecanismos, cuatro formas. Y un patrocinador que no conoces."
+   ],
+   [
+    "Dr. J.",
+    "El melanoma iba perdiendo. No le voy a dar el gusto al riñón."
+   ]
+  ],
+  "outro": [
+   [
+    "El Capo",
+    "¡Hemo-Eterna paga bien! …Ups. Eso no lo dije."
+   ],
+   [
+    "Dr. J.",
+    "Hemo-Eterna. Diez años detrás de ellos. …Termina con Doña Irma, residente."
+   ],
+   [
+    "Doña Irma",
+    "El melanoma se encoge y mi riñón aguantó la tomografía. Gracias.",
+    "17-contraste=0"
+   ],
+   [
+    "Doña Irma",
+    "Me encontraron otra mancha en el hígado. Por esperar, ¿verdad?",
+    "17-contraste=1"
+   ]
+  ],
+  "phases": [
+   {
+    "name": "Hemodinámico",
+    "type": "Molecular",
+    "lines": [
+     [
+      "El Capo",
+      "Cierro la aferente."
+     ]
+    ],
+    "topics": [
+     "Hemodinámico"
+    ],
+    "questions": [
+     "VAN-1",
+     "VAN-2"
+    ]
+   },
+   {
+    "name": "Tubular directo",
+    "type": "Celular",
+    "lines": [
+     [
+      "El Capo",
+      "Entro a la célula."
+     ]
+    ],
+    "topics": [
+     "Tubular directo"
+    ],
+    "questions": [
+     "VAN-3",
+     "VAN-4"
+    ]
+   },
+   {
+    "name": "Intersticial",
+    "type": "Humoral",
+    "lines": [
+     [
+      "El Capo",
+      "Llamo a los linfocitos."
+     ]
+    ],
+    "topics": [
+     "Intersticial"
+    ],
+    "questions": [
+     "NSA-1",
+     "NSA-2"
+    ]
+   },
+   {
+    "name": "Cristales y metales",
+    "type": "Complemento",
+    "lines": [
+     [
+      "El Capo",
+      "Me precipito."
+     ]
+    ],
+    "topics": [
+     "Cristales y metales"
+    ],
+    "questions": [
+     "NSA-3",
+     "NSA-4"
+    ]
+   }
+  ]
+ },
+ "creatures": [],
+ "typeChart": {},
+ "shields": [],
+ "nefrodex": [
+  {
+   "title": "Guarida de Los Nefrotóxicos",
+   "text": "AINE: aferente. Aminoglucósido: megalina, proximal, no oligúrica, día 5–7, pierde K y Mg. Dosis única diaria reduce toxicidad."
+  },
+  {
+   "title": "Intersticio Infiltrado",
+   "text": "ICI → NTI (semanas–meses); IBP y AINE como cofactores; esteroides. Calcineurínicos: vasoconstricción aguda y fibrosis crónica. Cisplatino: pierde magnesio."
+  },
+  {
+   "title": "Sala de Tomografía",
+   "text": "Contraste IV: riesgo real con TFGe <30 o LRA → salina isotónica y dosis mínima. NAC sin beneficio (PRESERVE). No negar un estudio indicado."
+  },
+  {
+   "title": "💎 Vancomicina en hemodiálisis: dosis y niv",
+   "text": "Vancomicina en HD: carga 20–25 mg/kg, mantenimiento 500 mg–1 g post-HD, valle prediálisis 15–20 mg/L."
+  },
+  {
+   "title": "💎 Necrosis papilar por AINE",
+   "text": "Necrosis papilar: diabetes, drepanocitosis, analgésicos/AINE, obstrucción. TC: papilas irregulares; urografía: 'sombra anular'."
+  },
+  {
+   "title": "💎 Prevención de la nefrotoxicidad antibiót",
+   "text": "NTA por aminoglucósidos: cambiar a alternativa no nefrotóxica sensible; evitar sumar nefrotóxicos (vancomicina, asa, contraste)."
+  },
+  {
+   "title": "💎 Nefrotoxicidad por aminoglucósidos",
+   "text": "Aminoglucósidos: megalina-cubilina → lisosoma/mitocondria; NTA no oligúrica a los 5–7 días con hipoMg e hipoK. Dosis única diaria."
+  },
+  {
+   "title": "💎 Vancomicina: vigilancia y riesgo",
+   "text": "Fuente más nueva: consenso 2020; Johnson aún describe la meta de valle. Lesión: NTA, a veces NTI o DRESS. HD de alto flujo si los niveles son muy altos."
+  },
+  {
+   "title": "💎 Tenofovir",
+   "text": "TDF entra al túbulo proximal por OAT y daña el ADN mitocondrial: mitocondrias dismórficas. Riesgo: ERC previa, edad, CD4 bajos, dosis y duración. Biopsia si no mejora."
+  },
+  {
+   "title": "💎 Contraste intravenoso y TFG",
+   "text": "Johnson coincide: estudios pareados recientes muestran riesgo similar con TC sin contraste. El contraste intraarterial conlleva más riesgo."
+  },
+  {
+   "title": "💎 Vancomicina fuera de diálisis: AUC y nef",
+   "text": "Vancomicina SARM grave: guiar por AUC/CIM 400–600 (bayesiano) en vez de valle 15–20. En HD se usa el valle prediálisis."
+  }
+ ]
+}

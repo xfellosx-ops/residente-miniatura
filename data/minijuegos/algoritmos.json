@@ -1,0 +1,10211 @@
+[
+ {
+  "id": "ALG-acidosis-met",
+  "titulo": "Acidosis metabólica: abordaje",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "192",
+  "ref": "Basado en Pocket Nephrology (2019), Electrolitos y ácido-base, «Approach to metabolic acidosis»; actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "corte de Δ/Δ en 1–2 (el libro usa 1.6); con cetonas, tolueno o D-lactato la brecha osmolar urinaria estima mejor el NH₄⁺.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "pH bajo y HCO₃ bajo: acidosis metabólica",
+    "tipo": "inicio",
+    "x": 3.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "pCO₂ esperada (Winter): 1.5 × HCO₃ + 8 ± 2",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "pCO₂ mayor: acidosis respiratoria agregada",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Brecha aniónica corregida por albúmina",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "pCO₂ menor: alcalosis respiratoria agregada",
+    "tipo": "resultado",
+    "x": 6.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "BA normal: ¿excreta NH₄⁺? (BA u osm urinaria)",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "NH₄⁺ alto (BAU negativa): diarrea, ATR proximal",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "NH₄⁺ bajo (BAU positiva): ATR distal o tipo 4",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "BA alta: calcula Δ/Δ = (BA − 12)/(24 − HCO₃)",
+    "tipo": "pregunta",
+    "x": 4.0,
+    "y": 3
+   },
+   {
+    "id": "j",
+    "texto": "Δ/Δ <1: además acidosis sin brecha",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "k",
+    "texto": "Δ/Δ 1–2: acidosis con brecha pura",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 4
+   },
+   {
+    "id": "l",
+    "texto": "Δ/Δ >2: además alcalosis metabólica",
+    "tipo": "resultado",
+    "x": 5.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Mayor"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "Esperada"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Menor"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Normal"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Alto"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": "<1"
+   },
+   {
+    "de": "i",
+    "a": "k",
+    "etiqueta": "1–2"
+   },
+   {
+    "de": "i",
+    "a": "l",
+    "etiqueta": ">2"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hiponatremia-dx",
+  "titulo": "Hiponatremia: abordaje diagnóstico",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "219",
+  "ref": "Basado en Pocket Nephrology (2019), Sodio y agua, «Workup of hyponatremia»; actualizado con la guía europea de hiponatremia 2014 y CCN 7.ª ed.",
+  "nota_actualizacion": "el Na urinario (corte 30 mmol/L) se valora antes que el volumen clínico, que es poco fiable (guía europea 2014).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Na <135 mmol/L",
+    "tipo": "inicio",
+    "x": 1.625,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Osmolalidad plasmática medida?",
+    "tipo": "pregunta",
+    "x": 1.625,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Normal: seudohiponatremia o absorción de glicina",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Alta: hiperglucemia, manitol",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Hipotónica: ¿osmolalidad urinaria?",
+    "tipo": "pregunta",
+    "x": 3.25,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Polidipsia primaria o poca ingesta de solutos",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "¿Na urinario? (con diurético, interpretar con cautela)",
+    "tipo": "pregunta",
+    "x": 4.5,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Na urinario bajo: ¿volumen extracelular?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Bajo: pérdidas digestivas o a tercer espacio",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Alto: insuficiencia cardiaca, cirrosis, nefrótico",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   },
+   {
+    "id": "k",
+    "texto": "Na urinario alto: ¿volumen extracelular?",
+    "tipo": "pregunta",
+    "x": 5.5,
+    "y": 4
+   },
+   {
+    "id": "l",
+    "texto": "Bajo: diurético, pérdida renal de sal, Addison",
+    "tipo": "resultado",
+    "x": 5.0,
+    "y": 5
+   },
+   {
+    "id": "m",
+    "texto": "Normal: SIADH, hipotiroidismo, déficit de cortisol",
+    "tipo": "resultado",
+    "x": 6.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "275–295"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": ">295"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "<275"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "≤100"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": ">100"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "≤30"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "Alto"
+   },
+   {
+    "de": "g",
+    "a": "k",
+    "etiqueta": ">30"
+   },
+   {
+    "de": "k",
+    "a": "l",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "k",
+    "a": "m",
+    "etiqueta": "Normal"
+   }
+  ]
+ },
+ {
+  "id": "ALG-acidobase-1",
+  "titulo": "Ácido-base, pasos 1 y 2: trastorno primario",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "187",
+  "ref": "Basado en Pocket Nephrology (2019), Evaluación del equilibrio ácido-base (pasos 1–2); actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Gasometría (arterial o venosa) + electrolitos",
+    "tipo": "inicio",
+    "x": 2.25,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Paso 1: ¿el pH está bajo o alto?",
+    "tipo": "pregunta",
+    "x": 2.25,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Acidemia: ¿lo explica el HCO₃ o la pCO₂?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Alcalemia: ¿lo explica el HCO₃ o la pCO₂?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "HCO₃ bajo: acidosis metabólica",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "pCO₂ alta: acidosis respiratoria",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "HCO₃ alto: alcalosis metabólica",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "pCO₂ baja: alcalosis respiratoria",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "pH normal con HCO₃ y pCO₂ anormales: mixto",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "<7.36"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": ">7.44"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "HCO₃↓"
+   },
+   {
+    "de": "c",
+    "a": "f",
+    "etiqueta": "pCO₂↑"
+   },
+   {
+    "de": "d",
+    "a": "g",
+    "etiqueta": "HCO₃↑"
+   },
+   {
+    "de": "d",
+    "a": "h",
+    "etiqueta": "pCO₂↓"
+   },
+   {
+    "de": "b",
+    "a": "i",
+    "etiqueta": "Normal"
+   }
+  ]
+ },
+ {
+  "id": "ALG-acidobase-2",
+  "titulo": "Ácido-base, pasos 3 y 4: ¿trastorno mixto?",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "187",
+  "ref": "Basado en Pocket Nephrology (2019), Evaluación del equilibrio ácido-base (pasos 3–4: compensación y mixtos); actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "la compensación respiratoria tarda 12–24 h; la renal, 3–5 días (aguda ≠ crónica).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Trastorno primario ya identificado",
+    "tipo": "inicio",
+    "x": 3.375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Paso 3: ¿compensación dentro de lo esperado?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 1
+   },
+   {
+    "id": "k",
+    "texto": "pCO₂ y HCO₃ en sentido opuesto: siempre mixto",
+    "tipo": "resultado",
+    "x": 5.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Sí: trastorno simple",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "j",
+    "texto": "Paso 4: calcula la brecha aniónica siempre",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "l",
+    "texto": "BA alta en cualquier trastorno: acidosis con brecha",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "d",
+    "texto": "Primario metabólico: ¿pCO₂ fuera de lo esperado?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "pCO₂ mayor: acidosis respiratoria agregada",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "pCO₂ menor: alcalosis respiratoria agregada",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Primario respiratorio: ¿HCO₃ fuera de lo esperado?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 2
+   },
+   {
+    "id": "h",
+    "texto": "HCO₃ mayor: alcalosis metabólica agregada",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "HCO₃ menor: acidosis metabólica agregada",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "k",
+    "etiqueta": "Ojo"
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "j",
+    "etiqueta": ""
+   },
+   {
+    "de": "j",
+    "a": "l",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Mayor"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Menor"
+   },
+   {
+    "de": "b",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Mayor"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "Menor"
+   }
+  ]
+ },
+ {
+  "id": "ALG-alcalosis-met",
+  "titulo": "Alcalosis metabólica: abordaje",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "206",
+  "ref": "Basado en Pocket Nephrology (2019), Alcalosis metabólica, «Diagnostic approach for met alkalosis»; actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "el hiperaldosteronismo remediable con glucocorticoides es el familiar tipo 1; corte de Cl urinario 20–25 mmol/L.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Alcalosis metabólica: revisa álcali, vómito, diurético",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Cloro urinario?",
+    "tipo": "pregunta",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Vómito, sonda gástrica, diurético previo",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Cl urinario alto: ¿hipertensión?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Diurético actual, Bartter, Gitelman, Mg bajo",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Con HTA: ¿renina?",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Estenosis renal, tumor de renina, HTA maligna",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Renina baja: ¿aldosterona?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Aldosteronismo primario o familiar",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Cushing, Liddle, regaliz, esteroide exógeno",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "<20"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": ">20"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Baja"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "Baja"
+   }
+  ]
+ },
+ {
+  "id": "ALG-alcalosis-mant",
+  "titulo": "Alcalosis metabólica: por qué se mantiene con hipovolemia",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "204",
+  "ref": "Basado en Pocket Nephrology (2019), Alcalosis metabólica, mecanismo de mantenimiento por hipovolemia; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Depleción de volumen (o IC, cirrosis)",
+    "tipo": "inicio",
+    "x": 1.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "↑ Actividad simpática",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "↑ Angiotensina II",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "d",
+    "texto": "↓ Filtración glomerular",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 1
+   },
+   {
+    "id": "e",
+    "texto": "Proximal: ↑ reabsorción de HCO₃ (NHE3)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "↑ Aldosterona",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Intercalada tipo A: ↑ secreción de H⁺",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Principal: ↑ Na reabsorbido, luz más negativa",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "↓ HCO₃ filtrado: no se elimina el exceso",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-atr",
+  "titulo": "Acidosis tubular renal: ¿qué tipo?",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "200",
+  "ref": "Basado en Pocket Nephrology (2019), Acidosis tubular renal; actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Acidosis sin brecha de origen renal",
+    "tipo": "inicio",
+    "x": 2.375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Potasio sérico?",
+    "tipo": "pregunta",
+    "x": 2.375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "K bajo o normal: ¿pH urinario en acidemia?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "ATR distal (tipo 1): litiasis, nefrocalcinosis",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿FE de HCO₃ >15 % al dar álcali?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "ATR proximal (tipo 2): busca Fanconi",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Revisa pérdidas digestivas de HCO₃",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "K alto: ¿renina y aldosterona?",
+    "tipo": "pregunta",
+    "x": 4.0,
+    "y": 2
+   },
+   {
+    "id": "i",
+    "texto": "Ambas bajas: hipoaldosteronismo hiporreninémico",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "j",
+    "texto": "Renina alta: Addison, IECA/ARA, heparina",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 3
+   },
+   {
+    "id": "k",
+    "texto": "Aldo alta: resistencia (espironolactona, TMP)",
+    "tipo": "resultado",
+    "x": 5.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ">5.5"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "<5.5"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "h",
+    "etiqueta": "Alto"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Bajas"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "Aldo baja"
+   },
+   {
+    "de": "h",
+    "a": "k",
+    "etiqueta": "Aldo alta"
+   }
+  ]
+ },
+ {
+  "id": "ALG-alcoholes-metab",
+  "titulo": "Metanol y etilenglicol: metabolismo y antídotos",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "197",
+  "ref": "Basado en Pocket Nephrology (2019), Metanol y etilenglicol, «Metabolism of methanol and ethylene glycol»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "r",
+    "texto": "Ingesta de alcohol tóxico",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "m",
+    "texto": "Metanol",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "f",
+    "texto": "Fomepizol bloquea la alcohol deshidrogenasa",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "e",
+    "texto": "Etilenglicol",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "m1",
+    "texto": "Alcohol DH → formaldehído",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "m2",
+    "texto": "→ ácido fórmico: ceguera, daño de ganglios basales",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "m3",
+    "texto": "Folato o leucovorina aceleran la degradación del fórmico",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "e1",
+    "texto": "Alcohol DH → glicolaldehído",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "e2",
+    "texto": "→ ácido glicólico: acidosis con brecha alta",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "e3",
+    "texto": "→ oxalato: cristales de oxalato de Ca, LRA",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "e4",
+    "texto": "Tiamina y piridoxina desvían a vías no tóxicas",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "r",
+    "a": "m",
+    "etiqueta": ""
+   },
+   {
+    "de": "r",
+    "a": "f",
+    "etiqueta": "Antídoto"
+   },
+   {
+    "de": "r",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "m",
+    "a": "m1",
+    "etiqueta": ""
+   },
+   {
+    "de": "m1",
+    "a": "m2",
+    "etiqueta": ""
+   },
+   {
+    "de": "m2",
+    "a": "m3",
+    "etiqueta": "Además"
+   },
+   {
+    "de": "e",
+    "a": "e1",
+    "etiqueta": ""
+   },
+   {
+    "de": "e1",
+    "a": "e2",
+    "etiqueta": ""
+   },
+   {
+    "de": "e2",
+    "a": "e3",
+    "etiqueta": ""
+   },
+   {
+    "de": "e3",
+    "a": "e4",
+    "etiqueta": "Además"
+   }
+  ]
+ },
+ {
+  "id": "ALG-alcoholes-tx",
+  "titulo": "Alcoholes tóxicos: abordaje y tratamiento",
+  "tema": 25,
+  "tema_nombre": "Alteraciones del equilibrio ácido-base",
+  "pag": "183",
+  "ref": "Basado en Pocket Nephrology (2019), Alcoholes tóxicos e intoxicaciones (manejo general); actualizado con EXTRIP (metanol 2015).",
+  "nota_actualizacion": "criterios EXTRIP para metanol: pH ≤7.15, alteración visual o coma; el nivel de corte depende de si se usa antídoto.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Acidosis con brecha alta sin causa clara",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Mide brecha osmolar y nivel de alcoholes",
+    "tipo": "accion",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "i",
+    "texto": "Isopropanol: cetosis sin acidosis; sin fomepizol",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "c",
+    "texto": "¿Brecha osmolar alta o nivel >20 mg/dL?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Tardío: brecha osmolar normal no lo descarta",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Fomepizol IV; bicarbonato si pH <7.3",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Acidosis grave, daño visual, coma o LRA?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Hemodiálisis (y redosificar fomepizol)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Fomepizol hasta nivel <20 mg/dL",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "i",
+    "etiqueta": "Isopropanol"
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-intox-tre",
+  "titulo": "Intoxicación: ¿cuándo dializar?",
+  "tema": 17,
+  "tema_nombre": "Enfermedades tóxicas del riñón",
+  "pag": "178–181",
+  "ref": "Basado en Pocket Nephrology (2019), Intoxicación y terapia extracorpórea; actualizado con recomendaciones EXTRIP.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Intoxicación grave",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "ABC, volumen, glucosa; carbón activado si aplica",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "h",
+    "texto": "Ácido débil (salicilato): orina alcalina pH ≥7.5",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "c",
+    "texto": "¿Dializable? (PM bajo, Vd pequeño, poca unión)",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "No: soporte y antídoto; la HD no ayuda",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Sí: ¿toxicidad grave o nivel muy alto?",
+    "tipo": "pregunta",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Hemodiálisis intermitente de alto flujo",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Inestable o Vd grande: TRRC y vigilar rebote",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Vigila niveles y clínica",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "h",
+    "etiqueta": "Además"
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "Inestable"
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipopotasemia",
+  "titulo": "Hipopotasemia: abordaje",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "214–215",
+  "ref": "Basado en Pocket Nephrology (2019), Potasio, «Hypokalemia: workup»; actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "se usa K/Cr urinario; el gradiente transtubular de K (GTTK) ya no se recomienda (Kamel 2011).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "K <3.5 mEq/L",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Redistribución? (insulina, β₂, alcalosis)",
+    "tipo": "pregunta",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Tratar la causa; ojo con rebote al reponer",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿K/Cr urinario?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Pérdida extrarrenal o poca ingesta",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Pérdida renal: ¿estado ácido-base?",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "ATR 1 o 2, cetoacidosis, anfotericina",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Alcalosis: ¿presión arterial?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Diurético, vómito, Bartter, Gitelman",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Mide renina y aldosterona",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "<13 mEq/g"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": ">13 mEq/g"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Acidosis"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Alcalosis"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Normal"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "Alta"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hta-hipok",
+  "titulo": "HTA con hipopotasemia: renina y aldosterona",
+  "tema": 23,
+  "tema_nombre": "Hipertensión arterial",
+  "pag": "206, 215",
+  "ref": "Basado en Pocket Nephrology (2019), Alcalosis metabólica y potasio (rama hipertensiva); actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "HTA + hipopotasemia + alcalosis",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Actividad de renina?",
+    "tipo": "pregunta",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Renovascular, tumor de renina, HTA maligna",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Renina baja: ¿aldosterona?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Aldosteronismo primario o familiar",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Aldosterona baja: ¿cortisol en exceso?",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Cushing o exceso de DOC (17α-hidroxilasa)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "No: ¿responde a amilorida?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Sí: Liddle (ENaC activado)",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Regaliz o EAM: responde a espironolactona",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Baja"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Baja"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-ame",
+  "titulo": "Regaliz y exceso aparente de mineralocorticoides",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "215",
+  "ref": "Basado en Pocket Nephrology (2019), Potasio, «Mechanism of AME and chronic licorice ingestion»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "El cortisol llega a la célula principal",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿11β-HSD2 funciona?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Cortisol → cortisona: sin efecto mineralocorticoide",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Regaliz o EAM congénito: cortisol activa el RM",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "↑ ENaC y ROMK: retiene Na, secreta K",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "HTA, K bajo, alcalosis; renina y aldosterona bajas",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-k-carga",
+  "titulo": "Respuesta a una carga de potasio",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "210",
+  "ref": "Basado en Pocket Nephrology (2019), Potasio, «Renal response to K load»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Carga de potasio",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Entrada celular (insulina, β₂, Na-K-ATPasa)",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "↑ Aldosterona",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "d",
+    "texto": "↑ Secreción colónica de K",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "e",
+    "texto": "↑ Na-K-ATPasa y ENaC en célula principal",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "↑ Secreción renal de K (ROMK, BK)",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Potasio sérico normal de nuevo",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-nefropatia-hipok",
+  "titulo": "Nefropatía hipokalémica: mecanismo",
+  "tema": 10,
+  "tema_nombre": "Enfermedades túbulo-intersticiales",
+  "pag": "215",
+  "ref": "Basado en Pocket Nephrology (2019), Potasio, «Mechanism of hypokalemic nephropathy»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hipopotasemia prolongada",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "k",
+    "texto": "Resistencia a ADH: poliuria (↓ acuaporina 2)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "b",
+    "texto": "Sale K y entra H⁺ a la célula tubular",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Acidosis intracelular",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "↑ Crecimiento celular",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Quistes renales",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "d",
+    "texto": "↑ Producción de amonio",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Activación del complemento",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Daño tubular",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "↑ TGF-β y mediadores fibrogénicos",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "Fibrosis intersticial",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "k",
+    "etiqueta": "Además"
+   },
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-hiperpotasemia",
+  "titulo": "Hiperpotasemia: tratamiento",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "211–213",
+  "ref": "Basado en Pocket Nephrology (2019), Potasio, «Hyperkalemia: treatment»; actualizado con KDIGO ERC 2024.",
+  "nota_actualizacion": "patiromer y ciclosilicato de sodio y zirconio permiten mantener los iSRAA (KDIGO 2024); el poliestireno puede causar necrosis intestinal.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "K alto: descarta seudohiperpotasemia",
+    "tipo": "inicio",
+    "x": 1.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Urgencia? ECG, debilidad, K >6.5, lisis",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Calcio IV: estabiliza la membrana",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Insulina + glucosa; salbutamol nebulizado",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 3
+   },
+   {
+    "id": "k",
+    "texto": "Bicarbonato solo si hay acidosis metabólica",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "e",
+    "texto": "Elimina K: diurético, quelante o diálisis",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "¿Responde y la causa se corrige?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "No o anuria: hemodiálisis",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 6
+   },
+   {
+    "id": "h",
+    "texto": "Sí: K cada 1–2 h; vigila rebote",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "No urgente: revisa fármacos y dieta",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "j",
+    "texto": "Crónica: patiromer o ciclosilicato; sigue iSRAA",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "k",
+    "etiqueta": "Acidosis"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "i",
+    "etiqueta": "No"
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-hiponatremia-tx",
+  "titulo": "Hiponatremia: tratamiento y límites",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "219–222",
+  "ref": "Basado en Pocket Nephrology (2019), Sodio y agua, hiponatremia y síndrome de desmielinización osmótica; actualizado con guía europea 2014 y ensayo SALSA 2021.",
+  "nota_actualizacion": "bolos de NaCl 3 % en vez de infusión continua (SALSA 2021); alto riesgo de SDO: Na ≤105, alcoholismo, desnutrición, hipopotasemia, hepatopatía.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hiponatremia hipotónica",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Síntomas graves? (convulsión, coma, vómito)",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "NaCl 3 % 150 mL en 20 min; repetir 2–3 veces",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Meta: +5 mmol/L la 1.ª hora; luego la causa",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Leves o ausentes: ¿aguda (<48 h)?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Aguda: bolo de NaCl 3 % si sigue bajando",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Crónica: causa; restricción hídrica si SIADH",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Límite: ≤10 mmol/L en 24 h (≤8 si alto riesgo)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Sobrecorrección: agua libre ± desmopresina",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-cerebro-hipona",
+  "titulo": "Adaptación cerebral a la hiponatremia y SDO",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "222",
+  "ref": "Basado en Pocket Nephrology (2019), Sodio y agua, «Brain adaptation to hyponatremia» y SDO; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hiponatremia: baja la osmolalidad plasmática",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Entra agua al cerebro: edema, ↑ presión intracraneal",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Minutos-horas: sale Na y agua al LCR",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Primeras horas: sale K intracelular",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "24–72 h: salen osmolitos orgánicos",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Volumen cerebral normal: hiponatremia crónica",
+    "tipo": "resultado",
+    "x": 0.5,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "¿Corrección rápida del Na?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 6
+   },
+   {
+    "id": "h",
+    "texto": "Células sin osmolitos se encogen: SDO",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 7
+   },
+   {
+    "id": "i",
+    "texto": "Los osmolitos se recuperan poco a poco",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 7
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-cerebro-hiperna",
+  "titulo": "Adaptación cerebral a la hipernatremia",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "227",
+  "ref": "Basado en Pocket Nephrology (2019), Sodio y agua, «Brain adaptation to hypernatremia»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hipernatremia: sube la osmolalidad plasmática",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Sale agua del cerebro: ↓ volumen cerebral",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Pasa agua del LCR al intersticio",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Entran Na y K a las células",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Se acumulan osmolitos orgánicos",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "El volumen cerebral se restablece",
+    "tipo": "resultado",
+    "x": 0.5,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "¿Corrección rápida con agua?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 6
+   },
+   {
+    "id": "h",
+    "texto": "Edema cerebral y convulsiones",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 7
+   },
+   {
+    "id": "i",
+    "texto": "Crónica: bajar ≤10–12 mmol/L por día",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 7
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-osm-regulacion",
+  "titulo": "Regulación de la osmolalidad: ADH y sed",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "217",
+  "ref": "Basado en Pocket Nephrology (2019), Sodio y agua, «Feedback mechanism to maintain Posm and [Na]»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Cambio en el balance de agua",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Ingesta de agua: ↓ osmolalidad plasmática",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Pérdida de agua: ↑ osmolalidad plasmática",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "d",
+    "texto": "Osmorreceptores hipotalámicos se inhiben",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Osmorreceptores hipotalámicos se activan",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "↓ ADH y ↓ sed",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "↑ ADH y ↑ sed",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Orina diluida (Uosm baja)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Orina concentrada (Uosm alta)",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "Se corrigen la osmolalidad y el Na",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "j",
+    "etiqueta": ""
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-poliuria",
+  "titulo": "Poliuria: diuresis acuosa vs osmótica",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "26",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Polyuria»; actualizado con Fenske, NEJM 2018 (copeptina estimulada) y nomenclatura 2022.",
+  "nota_actualizacion": "la copeptina estimulada (exactitud 97 %) supera a la restricción hídrica (Fenske, NEJM 2018); la DI se renombró deficiencia/resistencia de AVP (2022).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Poliuria >3 L/día",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Osmolalidad urinaria?",
+    "tipo": "pregunta",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Diuresis osmótica (glucosa, urea, manitol)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Diuresis acuosa: ¿Na sérico?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Polidipsia primaria probable",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Copeptina tras salina hipertónica",
+    "tipo": "accion",
+    "x": 2.75,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Polidipsia primaria",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Diabetes insípida: ¿copeptina basal?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Resistencia a AVP (DI nefrogénica)",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Deficiencia de AVP (DI central)",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ">300"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "<250"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "<137"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Normal-alto"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ">4.9 pmol/L"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "≤4.9"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": ">21.4"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "Baja"
+   }
+  ]
+ },
+ {
+  "id": "ALG-restriccion-hidrica",
+  "titulo": "Prueba de restricción de agua y desmopresina",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "26",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Polyuria» (pasos de la prueba); actualizado con Fenske, NEJM 2018.",
+  "nota_actualizacion": "hoy se prefiere la copeptina estimulada; la polidipsia primaria crónica puede simular DI nefrogénica parcial.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Restricción de agua vigilada",
+    "tipo": "inicio",
+    "x": 1.25,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Uosm y diuresis cada hora; Na y Posm cada 2 h",
+    "tipo": "accion",
+    "x": 1.25,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Uosm >600 o estable 3 h?",
+    "tipo": "pregunta",
+    "x": 1.25,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Concentra: no hay DI completa",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Na >145 o Posm >300: desmopresina",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "DI central completa",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "DI central parcial",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "DI nefrogénica parcial",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "DI nefrogénica completa",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Uosm ↑>100 %"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "↑15–50 %, >300"
+   },
+   {
+    "de": "e",
+    "a": "h",
+    "etiqueta": "↑<45 %, <300"
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": "Sin cambio"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipernatremia",
+  "titulo": "Hipernatremia: causa y corrección",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "226–228",
+  "ref": "Basado en Pocket Nephrology (2019), Sodio y agua, «Hypernatremia: general approach»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Na >145 mmol/L",
+    "tipo": "inicio",
+    "x": 2.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Osmolalidad urinaria?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Pérdida extrarrenal de agua o poca ingesta",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Diuresis osmótica o DI parcial",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Diabetes insípida (central o nefrogénica)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "i",
+    "texto": "Central: desmopresina",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Déficit de agua = ACT × (Na/140 − 1)",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 1
+   },
+   {
+    "id": "g",
+    "texto": "Suma las pérdidas en curso",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "h",
+    "texto": "Crónica: bajar ≤10–12 mmol/L en 24 h",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ">600"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "300–600"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "<300"
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "f",
+    "etiqueta": "Tratar"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-lra",
+  "titulo": "Lesión renal aguda: abordaje",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "60",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Acute kidney injury»; definición y estadios KDIGO 2012.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "↑ Cr ≥0.3 en 48 h, ≥1.5× en 7 días u oliguria",
+    "tipo": "inicio",
+    "x": 1.625,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Estadifica (KDIGO 1–3); suspende nefrotóxicos",
+    "tipo": "accion",
+    "x": 1.625,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Ecografía: ¿hidronefrosis?",
+    "tipo": "pregunta",
+    "x": 1.625,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Posrenal: desobstruir",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Sedimento urinario?",
+    "tipo": "pregunta",
+    "x": 3.25,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Sedimento blando: ¿FENa? (FEUrea con diurético)",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Prerrenal: corregir volumen o perfusión",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "NTA probable",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "NTA: cilindros granulosos pardos",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "Glomerulonefritis: urgente serología y biopsia",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 4
+   },
+   {
+    "id": "k",
+    "texto": "Nefritis intersticial",
+    "tipo": "resultado",
+    "x": 5.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Blando"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "<1 % (<35 %)"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": ">2 %"
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": "Granulosos"
+   },
+   {
+    "de": "e",
+    "a": "j",
+    "etiqueta": "Hemáticos"
+   },
+   {
+    "de": "e",
+    "a": "k",
+    "etiqueta": "Leucocitos"
+   }
+  ]
+ },
+ {
+  "id": "ALG-lra-trr",
+  "titulo": "LRA: ¿cuándo iniciar terapia de reemplazo?",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "60, 524",
+  "ref": "Basado en Pocket Nephrology (2019), LRA y terapia de reemplazo renal; actualizado con STARRT-AKI 2020 y AKIKI-2 2021.",
+  "nota_actualizacion": "el inicio acelerado no reduce mortalidad (STARRT-AKI 2020) y diferir más allá de criterios estrictos daña (AKIKI-2 2021).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "LRA grave (KDIGO 3)",
+    "tipo": "inicio",
+    "x": 1.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿K, acidosis, sobrecarga o uremia refractarios?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Iniciar TRR urgente",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Inestable hemodinámicamente?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "TRRC o diálisis prolongada",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Hemodiálisis intermitente",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Esperar vigilando (estrategia expectante)",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 2
+   },
+   {
+    "id": "h",
+    "texto": "¿Oliguria >72 h o urea muy alta?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "Considera iniciar; diferir más daña",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "Muchos recuperan sin diálisis",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-fases-liquidos",
+  "titulo": "Choque: las cuatro fases de la reanimación",
+  "tema": 3,
+  "tema_nombre": "Control del volumen y la composición de los líquidos corporales",
+  "pag": "118",
+  "ref": "Basado en Pocket Nephrology (2019), Terapia de líquidos, «Four phases of resuscitation»; actualizado con Surviving Sepsis 2021.",
+  "nota_actualizacion": "cristaloide balanceado preferido sobre salina 0.9 % (SMART 2018, Surviving Sepsis 2021).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Choque: hipoperfusión tisular",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Rescate: bolo rápido; PAM 60–65",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Optimización: retos de 100–200 mL",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "¿Responde a volumen? (elevación pasiva de piernas)",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Vasopresor (norepinefrina); no más líquido",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "d",
+    "texto": "Estabilización: solo reponer pérdidas",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "e",
+    "texto": "Desescalada: balance negativo",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-shr",
+  "titulo": "LRA en cirrosis: síndrome hepatorrenal",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "384",
+  "ref": "Basado en Pocket Nephrology (2019), Hepatología, «Hepatorenal syndrome»; actualizado con ICA-ADQI 2024 y CONFIRM 2021.",
+  "nota_actualizacion": "SHR-LRA ya no exige Cr >2.5 mg/dL (ICA 2015, ICA-ADQI 2024); terlipresina eficaz (CONFIRM, NEJM 2021).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Cirrosis con ascitis y LRA (criterio KDIGO)",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Suspende diuréticos, AINE y nefrotóxicos",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Albúmina IV 1 g/kg/día por 2 días",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Mejora la creatinina?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "LRA prerrenal",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "¿Choque, nefrotóxico o daño estructural?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Otra causa (NTA, glomerulopatía)",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "SHR-LRA: terlipresina + albúmina",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "Sin respuesta: TRR como puente a trasplante",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-cardiorrenal",
+  "titulo": "Síndrome cardiorrenal: descongestión",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "356",
+  "ref": "Basado en Pocket Nephrology (2019), Cardiología, «Cardiorenal syndrome»; actualizado con ESC IC 2021/2023 y ADVOR 2022.",
+  "nota_actualizacion": "descongestión guiada por natriuresis (ESC 2021/2023); acetazolamida (ADVOR 2022) o tiazida (CLOROTIC 2023).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "IC descompensada con Cr en ascenso",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Congestión persistente?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "g",
+    "texto": "Busca hipoperfusión o hipovolemia",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "c",
+    "texto": "Asa IV a dosis alta (2× la dosis oral)",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Na urinario <50–70 mmol/L a las 2 h?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Duplica asa; añade tiazida o acetazolamida",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Sigue: la Cr puede subir sin daño real",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-contraste",
+  "titulo": "Contraste yodado: prevención de LRA",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "500",
+  "ref": "Basado en Pocket Nephrology (2019), Nefropatía por contraste; actualizado con consenso ACR-NKF 2020 y PRESERVE 2018.",
+  "nota_actualizacion": "el riesgo real se concentra en TFGe <30 (ACR-NKF 2020); NAC y bicarbonato sin beneficio (PRESERVE 2018).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Recibirá contraste yodado intravenoso",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿TFGe <30 o LRA en curso?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Sin medidas especiales",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿El estudio es indispensable?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Busca alternativa sin contraste",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Solución salina IV; dosis mínima de contraste",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Ni N-acetilcisteína ni bicarbonato",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-poscateterismo",
+  "titulo": "LRA tras cateterismo: contraste vs ateroembolia",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "361",
+  "ref": "Basado en Pocket Nephrology (2019), Cardiología, «AKI after cardiac catheterization»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "LRA tras cateterismo arterial",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Cuándo empezó?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Contraste o hipoperfusión",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Livedo, eosinofilia, C3 bajo, dedos azules?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Ateroembolia: estatina y soporte",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Busca sangrado o hipovolemia",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "24–72 h"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "1–2 sem"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-nti",
+  "titulo": "Nefritis intersticial aguda",
+  "tema": 10,
+  "tema_nombre": "Enfermedades túbulo-intersticiales",
+  "pag": "258",
+  "ref": "Basado en Pocket Nephrology (2019), Nefritis intersticial aguda; actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "LRA con sospecha de nefritis intersticial",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Suspende el fármaco sospechoso",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Mejora en 3–5 días?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Vigilar la recuperación",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Biopsia renal",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "NTI por fármaco: prednisona temprana",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "IgG4 o sarcoidosis: esteroide y estudio",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-rabdo",
+  "titulo": "Rabdomiólisis",
+  "tema": 6,
+  "tema_nombre": "Daño renal agudo",
+  "pag": "246",
+  "ref": "Basado en Pocket Nephrology (2019), Nefropatía por pigmentos; actualizado con CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "CK >5× normal y orina oscura",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Cristaloide IV temprano; diuresis ~200–300 mL/h",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿K, acidosis o anuria refractarios?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Hemodiálisis",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Sigue líquidos; vigila K, Ca y fosfato",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "No dar calcio salvo hiperpotasemia o tetania",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-erc",
+  "titulo": "ERC: clasificación y tratamiento base",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "69",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Chronic kidney disease»; actualizado con KDIGO ERC 2024.",
+  "nota_actualizacion": "KDIGO 2024 añade iSGLT2 (DAPA-CKD, EMPA-KIDNEY) y finerenona (FIDELIO/FIGARO); el libro solo tenía IECA/ARA-II.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "TFGe <60 o daño renal por >3 meses",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Clasifica: causa, G (TFG) y A (albuminuria)",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Albuminuria ≥30 mg/g (A2–A3)?",
+    "tipo": "pregunta",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "IECA o ARA-II a dosis máxima tolerada",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "iSGLT2 si TFGe ≥20",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "¿Diabetes tipo 2 con albuminuria persistente?",
+    "tipo": "pregunta",
+    "x": 0.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "Añade finerenona",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 6
+   },
+   {
+    "id": "h",
+    "texto": "Todos: PAS <120, estatina, sin AINE",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "i",
+    "texto": "TFGe <30 o caída rápida: nefrología y plan de TRR",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-dm-biopsia",
+  "titulo": "Diabetes y riñón: ¿biopsiar?",
+  "tema": 8,
+  "tema_nombre": "Nefropatía diabética",
+  "pag": "439",
+  "ref": "Basado en Pocket Nephrology (2019), Enfermedad renal diabética, «Kidney biopsy decision in patients with DM»; KDIGO Diabetes y ERC 2022.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Diabetes con albuminuria o TFG baja",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Inicio rápido, sedimento activo o nefrosis súbita?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Biopsia renal",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Retinopatía y evolución lenta y larga?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Enfermedad renal diabética típica",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Gammapatía, C3/C4 bajos o vasculitis?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Biopsia: otra nefropatía probable",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Trata como ERD y vigila",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-dm-tx",
+  "titulo": "Diabetes tipo 2 + ERC: tratamiento por capas",
+  "tema": 8,
+  "tema_nombre": "Nefropatía diabética",
+  "pag": "439",
+  "ref": "Basado en Pocket Nephrology (2019), Enfermedad renal diabética, tratamiento; actualizado con KDIGO Diabetes y ERC 2022 y FLOW 2024.",
+  "nota_actualizacion": "KDIGO 2022 (borrador 2026 en revisión); semaglutida también redujo eventos renales (FLOW, NEJM 2024).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Diabetes tipo 2 con ERC",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Estilo de vida, PA, estatina, sin tabaco",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Metformina si TFGe ≥30",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "iSGLT2 si TFGe ≥20",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "Falta control glucémico: agonista de GLP-1",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "e",
+    "texto": "¿Albuminuria ≥30 mg/g?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "IECA o ARA-II a dosis máxima",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "¿Persiste albuminuria con K normal?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 6
+   },
+   {
+    "id": "h",
+    "texto": "Finerenona",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 7
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   }
+  ]
+ },
+ {
+  "id": "ALG-erc-mayor",
+  "titulo": "ERC avanzada en el adulto mayor",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "516",
+  "ref": "Basado en Pocket Nephrology (2019), Geriatría, «Flow sheet for managing elderly patients with advanced CKD»; actualizado con KDIGO ERC 2024.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "ERC avanzada en adulto mayor",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Metas, pronóstico y decisión compartida",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Pronóstico aceptable y desea diálisis?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Manejo renal conservador integral",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Plan de TRR: ¿candidato a trasplante?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Referir a trasplante",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Plan de diálisis: DP o HD; acceso según pronóstico",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sin donador"
+   }
+  ]
+ },
+ {
+  "id": "ALG-inicio-dialisis",
+  "titulo": "ERC: ¿cuándo iniciar diálisis?",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "524",
+  "ref": "Basado en Pocket Nephrology (2019), Terapia de reemplazo renal, «RRT initiation in CKD»; actualizado con KDIGO ERC 2024.",
+  "nota_actualizacion": "iniciar solo por TFGe más alta no mejora la sobrevida (IDEAL 2010).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "ERC G5 o TFGe en descenso",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Uremia, sobrecarga, K o acidosis refractarios?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Iniciar diálisis",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿TFGe muy baja (≈5–7)?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Iniciar aunque no haya síntomas",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Vigila; prepara acceso y trasplante anticipado",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-dosis",
+  "titulo": "Dosificación de fármacos en ERC (6 pasos)",
+  "tema": 4,
+  "tema_nombre": "Farmacología y riñón",
+  "pag": "129",
+  "ref": "Basado en Pocket Nephrology (2019), Farmacología, «Stepwise approach to dosimetry in renal insufficiency»; actualizado con KDIGO ERC 2024.",
+  "nota_actualizacion": "TFGe con CKD-EPI 2021 sin raza (KDIGO 2024); con peso extremo o cistatina C, desindexar.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Paciente con función renal reducida",
+    "tipo": "inicio",
+    "x": 0.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "1. Historia, datos demográficos y clínicos",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "2. Estima función renal (CKD-EPI o Cockcroft-Gault)",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "3. Identifica fármacos que requieren ajuste",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "4. Carga igual; ajusta dosis o intervalo",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "5. Mide respuesta y niveles (pico, valle)",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "6. Reajusta según la evolución",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-dolor",
+  "titulo": "Dolor crónico en ERC: escalera analgésica",
+  "tema": 4,
+  "tema_nombre": "Farmacología y riñón",
+  "pag": "472",
+  "ref": "Basado en Pocket Nephrology (2019), Medicina del dolor, «General approach to chronic pain»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Dolor crónico en ERC",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Escalón 1: paracetamol; evitar AINE",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Control insuficiente?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "h",
+    "texto": "Mantén el escalón y reevalúa",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "d",
+    "texto": "Escalón 2: tramadol u oxicodona a dosis baja",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Sigue sin control?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Escalón 3: hidromorfona, fentanilo o metadona",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "Evita morfina, codeína y meperidina",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "h",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-biopsia-sangrado",
+  "titulo": "Sangrado tras biopsia renal",
+  "tema": 5,
+  "tema_nombre": "Estudios diagnósticos de enfermedad renal",
+  "pag": "100",
+  "ref": "Basado en Pocket Nephrology (2019), Biopsia renal, «Management of bleeding complications»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Sangrado tras biopsia renal",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Reposo; transfundir si hace falta",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Hematuria macroscópica con coágulos?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Sonda de 3 vías e irrigación vesical",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Inestable, transfusiones o hematuria >72 h?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Angio-TC y embolización selectiva",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "Casi siempre se resuelve sola",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-hiperuricemia",
+  "titulo": "Hiperuricemia: ¿a quién tratar?",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "462",
+  "ref": "Basado en Pocket Nephrology (2019), Ácido úrico, «Clinical manifestations and management of hyperuricemia»; actualizado con CKD-FIX y PERL 2020.",
+  "nota_actualizacion": "bajar el urato no frenó la ERC (CKD-FIX y PERL, NEJM 2020).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Ácido úrico alto",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Gota, litiasis úrica o lisis tumoral?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Asintomática: no tratar para frenar la ERC",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Cuál?",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Gota recurrente: alopurinol, urato <6 mg/dL",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Litiasis úrica: alcaliniza con citrato",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Lisis tumoral: hidrata; rasburicasa si alto riesgo",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Gota"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Litiasis"
+   },
+   {
+    "de": "d",
+    "a": "g",
+    "etiqueta": "Lisis"
+   }
+  ]
+ },
+ {
+  "id": "ALG-litiasis",
+  "titulo": "Litiasis renal: estudio metabólico",
+  "tema": 12,
+  "tema_nombre": "Litiasis renal",
+  "pag": "255",
+  "ref": "Basado en Pocket Nephrology (2019), Litiasis urinaria; actualizado con AUA 2019 y CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Litiasis renal",
+    "tipo": "inicio",
+    "x": 1.25,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "TC sin contraste a dosis baja; analiza el cálculo",
+    "tipo": "accion",
+    "x": 1.25,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Recurrente o alto riesgo?",
+    "tipo": "pregunta",
+    "x": 1.25,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Líquidos >2.5 L/día y dieta",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Orina de 24 h ×2 y química sérica",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Tiazida, menos sal y proteína animal",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Citrato de potasio",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Calcio dietario normal, poco oxalato",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Alcalinizar la orina",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Hipercalciuria"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "Hipocitraturia"
+   },
+   {
+    "de": "e",
+    "a": "h",
+    "etiqueta": "Hiperoxaluria"
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": "pH <5.5"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipercalcemia",
+  "titulo": "Hipercalcemia: abordaje",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "231",
+  "ref": "Basado en Pocket Nephrology (2019), Calcio, «Hypercalcemia» y «PTH and PO4 changes»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Ca corregido alto (confirma Ca iónico)",
+    "tipo": "inicio",
+    "x": 1.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿PTH?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Alta o normal inapropiada: ¿FECa?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Hiperparatiroidismo primario",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Hipercalcemia hipocalciúrica familiar",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Suprimida: PTHrP, vitamina D, electroforesis",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Humoral maligna",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Granulomas o linfoma",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "Mieloma, metástasis, tiazida, leche-álcali",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ">0.02"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "<0.01"
+   },
+   {
+    "de": "b",
+    "a": "f",
+    "etiqueta": "Baja"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "PTHrP alta"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "1,25-D alta"
+   },
+   {
+    "de": "f",
+    "a": "i",
+    "etiqueta": "Otras"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipercalcemia-tx",
+  "titulo": "Hipercalcemia: tratamiento",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "231",
+  "ref": "Basado en Pocket Nephrology (2019), Calcio, «Hypercalcemia: treatment»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hipercalcemia sintomática o Ca >14",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Solución salina IV abundante",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "e",
+    "texto": "Diurético de asa solo si hay sobrecarga",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "c",
+    "texto": "Calcitonina (actúa en horas)",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Bifosfonato IV (o denosumab si TFG baja)",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Glucocorticoide si 1,25-D alta",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Hemodiálisis si es grave con falla renal",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "Ojo"
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipocalcemia",
+  "titulo": "Hipocalcemia: abordaje",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "233",
+  "ref": "Basado en Pocket Nephrology (2019), Calcio, «Hypocalcemia» y «PTH and PO4 changes»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Ca iónico bajo",
+    "tipo": "inicio",
+    "x": 1.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Mide Mg, fosfato, PTH, 25-OH-D y creatinina",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿PTH?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Baja o normal: ¿Mg?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Corrige el magnesio",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Hipoparatiroidismo (cirugía, autoinmune)",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Alta: ¿fosfato?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "ERC, rabdomiólisis, lisis tumoral",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Déficit de vitamina D",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Baja"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Normal"
+   },
+   {
+    "de": "c",
+    "a": "g",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Alto"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "Bajo"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipomagnesemia",
+  "titulo": "Hipomagnesemia: ¿renal o digestiva?",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "242",
+  "ref": "Basado en Pocket Nephrology (2019), Magnesio, «Hypomagnesemia»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Mg sérico bajo",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "f",
+    "texto": "Grave o sintomática: MgSO₄ IV",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "g",
+    "texto": "Corrige Mg antes de K y Ca",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "b",
+    "texto": "FE de Mg (Mg sérico × 0.7)",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿FEMg?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Digestiva (diarrea, IBP) o poca ingesta",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Renal: diurético, alcohol, cisplatino, Gitelman",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "f",
+    "etiqueta": "Urgente"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "<2 %"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ">2 %"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hipofosfatemia",
+  "titulo": "Hipofosfatemia: abordaje",
+  "tema": 24,
+  "tema_nombre": "Alteraciones del equilibrio hidroelectrolítico",
+  "pag": "239",
+  "ref": "Basado en Pocket Nephrology (2019), Fosfato, «Hypophosphatemia»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Fosfato sérico bajo",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Fracción excretada de fosfato?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Redistribución (realimentación) o pérdida digestiva",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Pérdida renal: ¿PTH?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Hiperparatiroidismo",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "FGF23 (hierro IV), Fanconi, tenofovir",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "<5 %"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": ">5 %"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Alta"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Normal"
+   }
+  ]
+ },
+ {
+  "id": "ALG-proteinuria",
+  "titulo": "Proteinuria: abordaje",
+  "tema": 5,
+  "tema_nombre": "Estudios diagnósticos de enfermedad renal",
+  "pag": "12–15",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Proteinuria»; actualizado con KDIGO ERC 2024 y GN 2021.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Proteinuria en tira reactiva",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Cuantifica: cociente albúmina y proteína/Cr",
+    "tipo": "accion",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Persiste al repetir?",
+    "tipo": "pregunta",
+    "x": 0.9375,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Transitoria (fiebre, ejercicio)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Desaparece en la muestra matutina?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Ortostática: benigna en jóvenes",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "¿Albúmina/proteína urinaria <0.4?",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Tubular o de cadenas ligeras",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "Glomerular: ¿>3.5 g/día?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Nefrótica: serología y biopsia",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 6
+   },
+   {
+    "id": "k",
+    "texto": "Subnefrótica: causa, IECA/ARA, ¿biopsia?",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "i",
+    "a": "k",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hematuria",
+  "titulo": "Hematuria: abordaje",
+  "tema": 5,
+  "tema_nombre": "Estudios diagnósticos de enfermedad renal",
+  "pag": "18–19",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Hematuria»; actualizado con AUA/SUFU microhematuria 2020 (enmienda 2025).",
+  "nota_actualizacion": "estratificación de riesgo (edad, tabaco, eritrocitos/campo) de AUA/SUFU 2020.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Tira reactiva positiva para sangre",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿≥3 eritrocitos/campo en el sedimento?",
+    "tipo": "pregunta",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Mioglobina o hemoglobina",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Dismórficos, cilindros hemáticos o proteinuria?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Glomerular: estudio nefrológico",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Causa benigna? (infección, menstruación)",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Trata y repite en 6 semanas",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "¿Riesgo de cáncer urotelial?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "Urotomografía + cistoscopia",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "j",
+    "texto": "Repetir EGO o cistoscopia compartida",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Alto"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "Bajo"
+   }
+  ]
+ },
+ {
+  "id": "ALG-nefrotico",
+  "titulo": "Síndrome nefrótico del adulto: abordaje",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "53",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Nephrotic syndrome»; actualizado con KDIGO GN 2021.",
+  "nota_actualizacion": "KDIGO 2021 permite diagnosticar MN por anti-PLA2R positivo sin biopsia si la TFG es normal.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Síndrome nefrótico del adulto",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "i",
+    "texto": "Siempre: diurético, IECA/ARA, estatina",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "b",
+    "texto": "Anti-PLA2R, ANA, C3/C4, VHB, VHC, VIH, EPS",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Anti-PLA2R positivo y TFG normal?",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Nefropatía membranosa sin biopsia",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Biopsia renal",
+    "tipo": "accion",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Cambios mínimos o GEFS",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Membranosa: busca causa secundaria",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Amiloidosis, ERD u otras",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "i",
+    "etiqueta": "Soporte"
+   },
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Podocito"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "MN"
+   },
+   {
+    "de": "e",
+    "a": "h",
+    "etiqueta": "Otras"
+   }
+  ]
+ },
+ {
+  "id": "ALG-nefrotico-comp",
+  "titulo": "Síndrome nefrótico: complicaciones",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "54",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Nephrotic syndrome: management of complications»; actualizado con KDIGO GN 2021.",
+  "nota_actualizacion": "KDIGO 2021: PAS <120 y umbral de albúmina con herramienta de riesgo (el libro usaba PA <130/80 y albúmina <2.8).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Complicaciones del síndrome nefrótico",
+    "tipo": "inicio",
+    "x": 2.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Edema: asa; añade tiazida si resiste",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "PA sistólica <120 con IECA o ARA-II",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "d",
+    "texto": "¿MN con albúmina <2.5 y bajo riesgo de sangrado?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 1
+   },
+   {
+    "id": "e",
+    "texto": "Anticoagulación profiláctica",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Individualizar (albúmina <2.0 en otras)",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Dislipidemia persistente: estatina",
+    "tipo": "accion",
+    "x": 4.0,
+    "y": 1
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "a",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-mn",
+  "titulo": "Nefropatía membranosa: tratamiento por riesgo",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "286",
+  "ref": "Basado en Pocket Nephrology (2019), Nefropatía membranosa; actualizado con KDIGO GN 2021 (MENTOR 2019, STARMEN 2020).",
+  "nota_actualizacion": "KDIGO 2021 trata según riesgo con rituximab como opción de primera línea (MENTOR 2019); ya no se esperan 6 meses en todos.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Nefropatía membranosa",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Descarta secundaria; mide anti-PLA2R",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Soporte: IECA/ARA, diurético, estatina",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Riesgo de progresión?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Solo soporte y vigilar",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Rituximab (o ICN, o ciclofosfamida)",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Vigila anti-PLA2R: si persiste, cambia",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "Ciclofosfamida + glucocorticoide",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Mod./alto"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "g",
+    "etiqueta": "Muy alto"
+   }
+  ]
+ },
+ {
+  "id": "ALG-gn",
+  "titulo": "Glomerulonefritis / GNRP: abordaje serológico",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "55",
+  "ref": "Basado en Pocket Nephrology (2019), Abordaje del paciente, «Glomerulonephritis»; actualizado con KDIGO GN 2021 y ANCA 2024.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Glomerulonefritis o GN rápidamente progresiva",
+    "tipo": "inicio",
+    "x": 0.9375,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Urgente: ANCA, anti-MBG, C3/C4, ANA, crioglob.",
+    "tipo": "accion",
+    "x": 0.9375,
+    "y": 1
+   },
+   {
+    "id": "j",
+    "texto": "Biopsia renal en cuanto se pueda",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "c",
+    "texto": "¿Anti-MBG positivo?",
+    "tipo": "pregunta",
+    "x": 1.875,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Anti-MBG: recambio plasmático urgente",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿ANCA positivo?",
+    "tipo": "pregunta",
+    "x": 2.75,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Vasculitis ANCA (pauciinmune)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "¿Complemento bajo?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Lupus, posinfecciosa, crioglobulinemia, C3G",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "Nefropatía IgA u otra",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "j",
+    "etiqueta": "Y"
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-anca",
+  "titulo": "Vasculitis ANCA: inducción y mantenimiento",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "290",
+  "ref": "Basado en Pocket Nephrology (2019), Glomerulonefritis pauciinmune; actualizado con KDIGO ANCA 2024 (PEXIVAS 2020, ADVOCATE 2021).",
+  "nota_actualizacion": "esteroide reducido (PEXIVAS), recambio solo en casos selectos y avacopan (ADVOCATE) según KDIGO 2024.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Vasculitis ANCA con afección renal",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Glucocorticoide en dosis reducida",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Rituximab o ciclofosfamida (Cr >4: ambos)",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Avacopan para ahorrar esteroide (opción)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Cr >3.4, diálisis o hemorragia con hipoxemia?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Considera recambio plasmático",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Remisión: mantenimiento con rituximab",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Mantener 18 meses a 4 años según riesgo",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-antimbg",
+  "titulo": "Enfermedad anti-MBG",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "293",
+  "ref": "Basado en Pocket Nephrology (2019), Enfermedad anti-MBG; actualizado con KDIGO GN 2021/ANCA 2024.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Anti-MBG positivo (± ANCA)",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Diálisis, 100 % semilunas y sin hemorragia?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Valora no inmunosuprimir",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Recambio plasmático diario + esteroide",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Ciclofosfamida (o rituximab)",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿También ANCA positivo?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Mantenimiento como vasculitis ANCA",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Sin mantenimiento; la recaída es rara",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-iga",
+  "titulo": "Nefropatía IgA: tratamiento",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "295",
+  "ref": "Basado en Pocket Nephrology (2019), Nefropatía IgA; actualizado con KDIGO IgAN/IgAV 2025 (NefIgArd, PROTECT).",
+  "nota_actualizacion": "KDIGO 2025: meta <0.5 g/d (ideal <0.3), budesonida dirigida y sparsentan (en lugar del IECA/ARA, no junto).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Nefropatía IgA por biopsia",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "j",
+    "texto": "GNRP por IgA: tratar como vasculitis ANCA",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "b",
+    "texto": "Descarta secundaria; MEST-C y riesgo",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "IECA/ARA máximo (o sparsentan) + iSGLT2",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Proteinuria ≥0.5 g/día?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Sigue soporte; meta <0.3 g/día",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Budesonida de liberación entérica 9 meses",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "¿Persiste proteinuria o cae la TFG?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Esteroide sistémico en casos selectos",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "Vigila cada 3–6 meses",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "j",
+    "etiqueta": "Semilunas"
+   },
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-nl",
+  "titulo": "Nefritis lúpica: tratamiento por clase",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "299",
+  "ref": "Basado en Pocket Nephrology (2019), Nefritis lúpica; actualizado con KDIGO NL 2024 (BLISS-LN, AURORA).",
+  "nota_actualizacion": "KDIGO 2024 añade terapia triple con belimumab (BLISS-LN) o voclosporina (AURORA).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Lupus con proteinuria ≥0.5 g/d o sedimento",
+    "tipo": "inicio",
+    "x": 2.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Biopsia renal: clase ISN/RPS",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Clase?",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Trata el lupus; IECA si hay proteinuria",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Esteroide + MMF o ciclofosfamida a dosis baja",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Considera añadir belimumab o ICN",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Mantenimiento ≥3 años; hidroxicloroquina",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "V pura: ¿proteinuria nefrótica?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "Esteroide + MMF, ICN o rituximab",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "IECA/ARA-II e hidroxicloroquina",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "k",
+    "texto": "Prepara TRR",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "I–II"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "III–IV"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "h",
+    "etiqueta": "V"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "k",
+    "etiqueta": "VI"
+   }
+  ]
+ },
+ {
+  "id": "ALG-c3g",
+  "titulo": "GN con C3 dominante: C3G y posinfecciosa",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "308",
+  "ref": "Basado en Pocket Nephrology (2019), Glomerulopatía C3, «Categorization of GN with dominant C3»; actualizado con APPEAR-C3G y VALIANT (2025).",
+  "nota_actualizacion": "iptacopan (APPEAR-C3G) y pegcetacoplan (VALIANT) aprobados para C3G en 2025; >50 años: buscar gammapatía.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "GN con C3 dominante en IF (≥2 grados sobre Ig)",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Infección reciente y se resuelve?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "GN posinfecciosa: vigilar que resuelva",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Glomerulopatía C3: ¿microscopia electrónica?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Enfermedad de depósitos densos",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Glomerulonefritis C3",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Factores nefríticos, genética, gammapatía",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "MMF + esteroide; iptacopan o pegcetacoplan",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Intramembranosos"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Otros"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-complemento",
+  "titulo": "Cascada del complemento y dónde actúan los fármacos",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "309",
+  "ref": "Basado en Pocket Nephrology (2019), Glomerulopatía C3, «Complement cascade schematic»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Activación del complemento",
+    "tipo": "inicio",
+    "x": 2.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Vía clásica: C1q (inmunocomplejos)",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Vía de la lectina: MBL",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "d",
+    "texto": "Vía alterna: hidrólisis espontánea de C3",
+    "tipo": "accion",
+    "x": 3.5,
+    "y": 1
+   },
+   {
+    "id": "e",
+    "texto": "C3 convertasa clásica: C4b2a",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "C3 convertasa alterna: C3bBb",
+    "tipo": "accion",
+    "x": 3.5,
+    "y": 2
+   },
+   {
+    "id": "j",
+    "texto": "Factores H, I y MCP la frenan",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "k",
+    "texto": "Factor nefrítico C3 la estabiliza (C3G)",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "C3 → C3a + C3b",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "C5 convertasa",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "C5b-9: complejo de ataque a membrana",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 5
+   },
+   {
+    "id": "l",
+    "texto": "Eculizumab y ravulizumab bloquean C5",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "j",
+    "etiqueta": "Freno"
+   },
+   {
+    "de": "f",
+    "a": "k",
+    "etiqueta": "C3G"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "h",
+    "a": "l",
+    "etiqueta": "Fármaco"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-mat",
+  "titulo": "Microangiopatía trombótica: PTT, SHU-STEC o SHUa",
+  "tema": 15,
+  "tema_nombre": "Enfermedades vasculares del riñón",
+  "pag": "328",
+  "ref": "Basado en Pocket Nephrology (2019), HUS y TTP; actualizado con HERCULES 2019 y KDIGO controversias SHUa/C3G 2017.",
+  "nota_actualizacion": "caplacizumab en PTT (HERCULES 2019); ravulizumab como alternativa a eculizumab en SHUa.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hemólisis + plaquetas bajas + esquistocitos",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "LDH alta, haptoglobina baja, Coombs negativo",
+    "tipo": "accion",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Mide ADAMTS13 (sin retrasar el recambio)",
+    "tipo": "accion",
+    "x": 0.875,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿ADAMTS13 <10 %?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "PTT: recambio, esteroide, caplacizumab",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "¿Diarrea por E. coli productora de Shiga?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "SHU-STEC: soporte",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "¿Causa secundaria? (fármaco, HTA maligna)",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "Trata la causa",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   },
+   {
+    "id": "j",
+    "texto": "SHU atípico: anti-C5",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-vhc",
+  "titulo": "Hepatitis C y enfermedad renal",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "396",
+  "ref": "Basado en Pocket Nephrology (2019), Hepatitis C, «Management of patients with HCV and kidney disease»; actualizado con KDIGO Hepatitis C 2022.",
+  "nota_actualizacion": "KDIGO 2022: sofosbuvir y la mayoría de los AAD sin ajuste aun con TFG <30.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "VHC con afección renal",
+    "tipo": "inicio",
+    "x": 1.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Presentación?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Antivirales directos (AAD)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "AAD a cualquier TFG",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Biopsia; AAD ± rituximab",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Recambio + rituximab + AAD",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Leve"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "GN estable"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "Nefrótico"
+   },
+   {
+    "de": "b",
+    "a": "f",
+    "etiqueta": "GNRP"
+   }
+  ]
+ },
+ {
+  "id": "ALG-vih",
+  "titulo": "VIH y riñón",
+  "tema": 9,
+  "tema_nombre": "Enfermedades glomerulares",
+  "pag": "435",
+  "ref": "Basado en Pocket Nephrology (2019), VIH, «Workup and evaluation»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "VIH con enfermedad renal",
+    "tipo": "inicio",
+    "x": 1.125,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "CD4, carga viral, EGO y proteinuria",
+    "tipo": "accion",
+    "x": 1.125,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Fanconi? (glucosuria normoglucémica)",
+    "tipo": "pregunta",
+    "x": 1.125,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Toxicidad por tenofovir (TDF): cambiar",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Nefrótico, caída rápida o atípico?",
+    "tipo": "pregunta",
+    "x": 2.25,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Biopsia renal",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "VIHAN (colapsante, APOL1): TAR + IECA",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "GN por inmunocomplejos o MAT",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "TAR, IECA/ARA y vigilar",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hta-resistente",
+  "titulo": "Hipertensión resistente",
+  "tema": 23,
+  "tema_nombre": "Hipertensión arterial",
+  "pag": "339",
+  "ref": "Basado en Pocket Nephrology (2019), Hipertensión resistente; actualizado con PATHWAY-2 2015 y CLICK 2021.",
+  "nota_actualizacion": "clortalidona eficaz aun en ERC 4 (CLICK 2021); espironolactona es el 4.º fármaco (PATHWAY-2).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "PA no controlada con 3 fármacos (1 diurético)",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Técnica correcta; confirma con MAPA o en casa",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Seudorresistencia? (apego, bata blanca)",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Corrige apego o técnica",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Quita AINE y estimulantes; baja la sal",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Busca secundaria: aldosterona, apnea, estenosis",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Cambia a clortalidona (asa si TFG baja)",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Añade espironolactona",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "h",
+    "etiqueta": "Siempre"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-aldosteronismo",
+  "titulo": "Aldosteronismo primario",
+  "tema": 23,
+  "tema_nombre": "Hipertensión arterial",
+  "pag": "351",
+  "ref": "Basado en Pocket Nephrology (2019), Hiperaldosteronismo; actualizado con guía Endocrine Society 2025.",
+  "nota_actualizacion": "la guía Endocrine Society 2025 sugiere tamizar a todo hipertenso, no solo a los de alto riesgo.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hipertensión (ideal: tamizar a todos)",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Cociente aldosterona/renina matutino",
+    "tipo": "accion",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Cociente alto con aldosterona elevada?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Poco probable",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Prueba confirmatoria (salina o captopril)",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "TC de suprarrenales",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "¿Desea y puede operarse?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Espironolactona o eplerenona",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "Cateterismo de venas suprarrenales",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 6
+   },
+   {
+    "id": "j",
+    "texto": "Suprarrenalectomía laparoscópica",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 7
+   },
+   {
+    "id": "k",
+    "texto": "Antagonista mineralocorticoide",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 7
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "No"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": "Unilateral"
+   },
+   {
+    "de": "i",
+    "a": "k",
+    "etiqueta": "Bilateral"
+   }
+  ]
+ },
+ {
+  "id": "ALG-feo",
+  "titulo": "Feocromocitoma: diagnóstico y preparación",
+  "tema": 23,
+  "tema_nombre": "Hipertensión arterial",
+  "pag": "354",
+  "ref": "Basado en Pocket Nephrology (2019), Feocromocitoma, evaluación y manejo perioperatorio; actualizado con Endocrine Society.",
+  "nota_actualizacion": "la PET (68Ga-DOTATATE o FDG) supera a la MIBG para localizar y buscar metástasis.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Crisis, HTA joven o resistente, incidentaloma",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Metanefrinas libres en plasma",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Elevadas?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Descartado",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Confirma y localiza con TC o RM",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Se localiza?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "PET funcional o gammagrafía MIBG",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Bloqueo α 10–14 días antes de operar",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "β-bloqueo solo después del α",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 7
+   },
+   {
+    "id": "j",
+    "texto": "Suprarrenalectomía; nunca biopsiar; genética",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 8
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-emergencia-hta",
+  "titulo": "Emergencia hipertensiva por escenario",
+  "tema": 23,
+  "tema_nombre": "Hipertensión arterial",
+  "pag": "341",
+  "ref": "Basado en Pocket Nephrology (2019), Emergencias hipertensivas, «Treatment approach for clinical scenarios»; actualizado con AHA 2017.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "PA ≥180/120 con daño agudo a órgano",
+    "tipo": "inicio",
+    "x": 2.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Escenario clínico?",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "β-bloqueo IV; PAS 100–120 en 20 min",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Tratar si ≥220/120 (≥185/110 si trombólisis)",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Nitroglicerina o nitroprusiato + asa",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Labetalol, hidralazina o nifedipino + Mg",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Bajar ≤25 % la 1.ª hora (nicardipino)",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Disección"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "EVC"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "Edema pulmonar"
+   },
+   {
+    "de": "b",
+    "a": "f",
+    "etiqueta": "Preeclampsia"
+   },
+   {
+    "de": "b",
+    "a": "g",
+    "etiqueta": "Otras"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hta-hd",
+  "titulo": "HTA en hemodiálisis",
+  "tema": 19,
+  "tema_nombre": "Hemodiálisis",
+  "pag": "555",
+  "ref": "Basado en Pocket Nephrology (2019), Hipertensión en ERC terminal, «Management of interdialytic hypertension»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "HTA interdialítica en hemodiálisis",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Mide en casa o MAPA de 44 h",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Ajusta el peso seco poco a poco",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Menos sal; Na del dializado no mayor al sérico",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Sigue alta?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "β-bloqueador, IECA/ARA o calcioantagonista",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Sesiones más largas o frecuentes",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 6
+   },
+   {
+    "id": "g",
+    "texto": "Mantén y vigila",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-injerto",
+  "titulo": "Disfunción del injerto renal",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "600",
+  "ref": "Basado en Pocket Nephrology (2019), Trasplante, «Allograft dysfunction»; actualizado con Banff 2022.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Trasplante: Cr ↑ >25 % o proteinuria nueva",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Descarta hipovolemia; niveles de ICN",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Ecografía Doppler del injerto",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Obstrucción, colección o problema vascular?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Urología o intervención vascular",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "BK en plasma, DSA, EGO y proteinuria",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "¿Causa clara? (ICN alto, infección)",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Corrige y reevalúa",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "Biopsia del injerto (Banff)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-dgf",
+  "titulo": "Función retardada del injerto",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "601",
+  "ref": "Basado en Pocket Nephrology (2019), Trasplante, «Delayed graft function»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Diálisis en la 1.ª semana postrasplante",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Labs diarios, niveles de IS, ecografía c/3–4 d",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Obstrucción o problema vascular?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Corrige (sonda, stent, cirugía)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿DSA o sin mejoría a los 7–10 días?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Biopsia: rechazo, MAT, GEFS recurrente",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "NTA probable: esperar recuperación",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-rechazo",
+  "titulo": "Biopsia del injerto: ¿qué rechazo es?",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "608–610",
+  "ref": "Basado en Pocket Nephrology (2019), Rechazo celular y mediado por anticuerpos; actualizado con Banff 2022 (Naesens, AJT 2024).",
+  "nota_actualizacion": "Banff 2022 crea «MVI sin DSA ni C4d» y «RMA probable»; el libro usa Banff 2017.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Biopsia del injerto",
+    "tipo": "inicio",
+    "x": 1.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Inflamación microvascular (g + ptc)?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿DSA o C4d?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Rechazo mediado por anticuerpos",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "Recambio, IGIV, esteroide; optimiza IS",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "e",
+    "texto": "MVI sin DSA ni C4d (Banff 2022)",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Tubulitis e infiltrado intersticial?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Rechazo celular T: bolos de esteroide ± ATG",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Otra causa: BK, ICN, NTA",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-bk",
+  "titulo": "Poliomavirus BK: tamizaje y manejo",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "617",
+  "ref": "Basado en Pocket Nephrology (2019), Infección tras trasplante, «BK polyomavirus»; actualizado con 2.º consenso internacional BK (Transplantation 2024).",
+  "nota_actualizacion": "tamizaje hasta 2 años y reducción escalonada de IS (consenso internacional 2024).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Trasplante renal: tamizaje de BK",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "PCR en plasma: mensual a 9 meses, luego c/3 m",
+    "tipo": "accion",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Viremia?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Sigue el calendario",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Repite en 2–3 semanas",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Persistente o >10 000 copias/mL?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 4
+   },
+   {
+    "id": "k",
+    "texto": "Baja y transitoria: repetir PCR",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "Reduce IS: primero el antimetabolito",
+    "tipo": "accion",
+    "x": 2.5,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "¿Sube la creatinina?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "Biopsia: nefropatía BK vs rechazo",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 7
+   },
+   {
+    "id": "j",
+    "texto": "Carga viral cada 2–4 semanas",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 7
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "k",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": ""
+   },
+   {
+    "de": "h",
+    "a": "i",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-vhc-tx",
+  "titulo": "Candidato a trasplante con hepatitis C",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "618",
+  "ref": "Basado en Pocket Nephrology (2019), Infección tras trasplante, «Management of HCV(+) KTR»; actualizado con KDIGO Hepatitis C 2022.",
+  "nota_actualizacion": "KDIGO 2022: aceptar donadores VHC+ con AAD postrasplante acorta la espera.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Candidato a trasplante renal con VHC",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Evalúa fibrosis (elastografía o biopsia)",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Cirrosis con hipertensión portal?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Trasplante combinado hígado-riñón",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Donador VHC positivo disponible?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Trasplanta y trata con AAD después",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "AAD antes o después según la espera",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-ebv",
+  "titulo": "EBV y enfermedad linfoproliferativa postrasplante",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "631",
+  "ref": "Basado en Pocket Nephrology (2019), Neoplasia tras trasplante, «Workup and management of EBV reactivation»; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Receptor EBV negativo con donador positivo",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "PCR de EBV en sangre periódica el 1.er año",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Carga viral en ascenso?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Sigue vigilando",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Reduce la inmunosupresión",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Síntomas, adenopatías o masa?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "PET-TC y biopsia",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "PTLD CD20+: menos IS + rituximab",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 6
+   },
+   {
+    "id": "h",
+    "texto": "Vigila la carga viral",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-donador",
+  "titulo": "Donador vivo: función renal y albuminuria",
+  "tema": 21,
+  "tema_nombre": "Trasplante renal",
+  "pag": "591",
+  "ref": "Basado en Pocket Nephrology (2019), Evaluación del donador vivo; actualizado con KDIGO donador vivo 2017.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Posible donador vivo",
+    "tipo": "inicio",
+    "x": 2.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿TFG medida o estimada?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Aceptable para donar",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Decisión individual según riesgo",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "No donar",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "¿Albuminuria (mg/g)?",
+    "tipo": "pregunta",
+    "x": 4.0,
+    "y": 1
+   },
+   {
+    "id": "g",
+    "texto": "Aceptable",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "h",
+    "texto": "Individualizar",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 2
+   },
+   {
+    "id": "i",
+    "texto": "No debe donar",
+    "tipo": "resultado",
+    "x": 5.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "≥90"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "60–89"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "<60"
+   },
+   {
+    "de": "a",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "<30"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "30–100"
+   },
+   {
+    "de": "f",
+    "a": "i",
+    "etiqueta": ">100"
+   }
+  ]
+ },
+ {
+  "id": "ALG-peritonitis",
+  "titulo": "Peritonitis en diálisis peritoneal",
+  "tema": 20,
+  "tema_nombre": "Diálisis peritoneal",
+  "pag": "582",
+  "ref": "Basado en Pocket Nephrology (2019), Complicaciones de DP, «Stepwise treatments of bacterial peritonitis»; actualizado con ISPD 2022.",
+  "nota_actualizacion": "ISPD 2022: más allá del día 5 se puede observar si la cuenta celular va bajando.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "DP: efluente turbio o dolor abdominal",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Cuenta celular, Gram y cultivo del efluente",
+    "tipo": "accion",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Leucocitos >100/µL con >50 % PMN?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Otra causa; repite tras 2 h de permanencia",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Antibiótico IP: cubre Gram+ y Gram−",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Ajusta al cultivo; cuenta celular diaria",
+    "tipo": "accion",
+    "x": 1.75,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "Hongos: retira el catéter de inmediato",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "g",
+    "texto": "¿Efluente claro al 5.º día?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Completa 2–3 semanas según germen",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 6
+   },
+   {
+    "id": "i",
+    "texto": "Refractaria: retira el catéter",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 6
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "j",
+    "etiqueta": "Hongos"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-orificio",
+  "titulo": "Infección del orificio de salida y túnel (DP)",
+  "tema": 20,
+  "tema_nombre": "Diálisis peritoneal",
+  "pag": "583",
+  "ref": "Basado en Pocket Nephrology (2019), Complicaciones de DP, «Exit-site and tunnel infection»; actualizado con ISPD 2023.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Secreción purulenta en el orificio de salida",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Gram y cultivo de la secreción",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Antibiótico oral contra S. aureus",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Pseudomonas o MRSA?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Cobertura específica según cultivo",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "¿Mejora en 2–3 semanas?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Completa 2 semanas",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Cambia el catéter (o si hay peritonitis)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-falla-uf",
+  "titulo": "DP: falla de ultrafiltración",
+  "tema": 20,
+  "tema_nombre": "Diálisis peritoneal",
+  "pag": "579",
+  "ref": "Basado en Pocket Nephrology (2019), Transporte peritoneal y PET; actualizado con ISPD 2021 (función de membrana).",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "DP con sobrecarga de volumen",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Descarta fuga, mal apego o catéter disfuncional",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "PET con glucosa 4.25 % (4 h)",
+    "tipo": "accion",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿UF <400 mL a las 4 h?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Revisa sal, agua y función residual",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Falla de UF: ¿transporte (D/P Cr)?",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Recambios cortos (DPA) e icodextrina",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Acuaporinas o linfáticos: icodextrina",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   },
+   {
+    "id": "i",
+    "texto": "Daño de membrana: valora hemodiálisis",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Alto"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Normal"
+   },
+   {
+    "de": "f",
+    "a": "i",
+    "etiqueta": "Bajo"
+   }
+  ]
+ },
+ {
+  "id": "ALG-modalidades-dp",
+  "titulo": "Modalidades de diálisis peritoneal",
+  "tema": 20,
+  "tema_nombre": "Diálisis peritoneal",
+  "pag": "577",
+  "ref": "Basado en Pocket Nephrology (2019), Prescripción de DP, «PD modalities»; ISPD 2020.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Diálisis peritoneal",
+    "tipo": "inicio",
+    "x": 1.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Manual: DP continua ambulatoria (DPCA)",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Automatizada con cicladora nocturna (DPA)",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "d",
+    "texto": "Recambios de día + permanencia nocturna",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Permanencia diurna larga: DPCC",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Día seco: DP intermitente nocturna (DPIN)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Recambio diurno extra si falta depuración",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "a",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-cateter-hd",
+  "titulo": "Bacteriemia por catéter de hemodiálisis",
+  "tema": 19,
+  "tema_nombre": "Hemodiálisis",
+  "pag": "569–571",
+  "ref": "Basado en Pocket Nephrology (2019), Complicaciones de HD y acceso vascular; actualizado con KDOQI acceso vascular 2019.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Fiebre o escalofrío en HD con catéter",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Hemocultivos y antibiótico empírico",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Sepsis grave, túnel, S. aureus u hongos?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Retira el catéter",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Mejora en 48–72 h?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Recambio por guía + candado; 3 semanas",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Retira; 6 semanas si endocarditis u osteomielitis",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-fav-maduracion",
+  "titulo": "FAV: ¿ya maduró?",
+  "tema": 19,
+  "tema_nombre": "Hemodiálisis",
+  "pag": "564",
+  "ref": "Basado en Pocket Nephrology (2019), Acceso vascular, «Evaluation of AVF maturation»; actualizado con KDOQI 2019.",
+  "nota_actualizacion": "KDOQI 2019 usa la regla de los 6 como orientación y pide un plan de vida de acceso individual.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "FAV nueva",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Explora a las 4–6 semanas",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Regla de los 6? (≥6 mm, ≥600 mL/min, ≤6 mm)",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Madura: empieza la canulación",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Doppler o fistulografía",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Lesión tratable? (estenosis, colaterales)",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Angioplastia o ligadura de colaterales",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   },
+   {
+    "id": "h",
+    "texto": "Nuevo acceso",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-fav-exploracion",
+  "titulo": "Exploración física del acceso vascular",
+  "tema": 19,
+  "tema_nombre": "Hemodiálisis",
+  "pag": "566",
+  "ref": "Basado en Pocket Nephrology (2019), Acceso vascular, «Physical exam of HD vascular access»; KDOQI 2019.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Explora el acceso vascular",
+    "tipo": "inicio",
+    "x": 2.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Qué encuentras?",
+    "tipo": "pregunta",
+    "x": 2.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Estenosis venosa central",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Estenosis de salida",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Estenosis de entrada",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Síndrome de robo",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 2
+   },
+   {
+    "id": "g",
+    "texto": "Riesgo de ruptura: cirugía",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 2
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Edema de brazo"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Hiperpulsátil"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "Pulso débil"
+   },
+   {
+    "de": "b",
+    "a": "f",
+    "etiqueta": "Mano fría"
+   },
+   {
+    "de": "b",
+    "a": "g",
+    "etiqueta": "Aneurisma"
+   }
+  ]
+ },
+ {
+  "id": "ALG-modalidad",
+  "titulo": "ERC terminal: elegir modalidad de TRR",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "526",
+  "ref": "Basado en Pocket Nephrology (2019), Terapia de reemplazo renal, «RRT modality decision»; actualizado con KDIGO ERC 2024 y KDOQI acceso 2019.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "ERC G5: decidir la modalidad",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Trasplante factible (donador vivo)?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Trasplante anticipado: la mejor opción",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Quiere y puede dializarse en casa?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "DP o HD en casa (autonomía, función residual)",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "HD en unidad (encamado, muchas comorbilidades)",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Acceso: FAV 2–3 meses antes; catéter DP 2–4 sem",
+    "tipo": "accion",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No o espera"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-estatinas-erc",
+  "titulo": "ERC: ¿quién recibe estatina?",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "448",
+  "ref": "Basado en Pocket Nephrology (2019), Hiperlipidemia, «Pharmacologic treatment of CKD» (KDIGO Lípidos 2013, vigente).",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Adulto con ERC",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿En diálisis?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "No iniciar; si ya la tomaba, continuar",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Edad?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Estatina o estatina + ezetimiba",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "18–49: ¿DM, cardiopatía, EVC o riesgo >10 %?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Estatina",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Sin estatina por ahora",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "≥50"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "18–49"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-hpt-primario",
+  "titulo": "Hiperparatiroidismo primario asintomático: ¿cirugía?",
+  "tema": 2,
+  "tema_nombre": "Hormonas y riñón",
+  "pag": "459",
+  "ref": "Basado en Pocket Nephrology (2019), Hiperparatiroidismo primario, «Indications for parathyroidectomy»; actualizado con 5.º taller internacional 2022.",
+  "nota_actualizacion": "taller internacional 2022: calciuria >250 (mujer) o >300 mg/d (hombre) con riesgo de litiasis (el libro: >400).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Hiperparatiroidismo primario asintomático",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Ca >1 mg/dL sobre el límite normal?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Paratiroidectomía",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 5
+   },
+   {
+    "id": "d",
+    "texto": "¿Osteoporosis o fractura vertebral?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "¿TFG <60, litiasis o calciuria >250–400?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "¿Edad <50 años?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Vigilancia anual",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "c",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "f",
+    "a": "c",
+    "etiqueta": "Sí"
+   }
+  ]
+ },
+ {
+  "id": "ALG-ivu",
+  "titulo": "Infección urinaria: ¿qué tratar y cómo?",
+  "tema": 13,
+  "tema_nombre": "Infección de vías urinarias y pielonefritis",
+  "pag": "278",
+  "ref": "Basado en Pocket Nephrology (2019), Infección de vías urinarias; actualizado con IDSA bacteriuria asintomática 2019.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Urocultivo positivo o síntomas urinarios",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "¿Hay síntomas?",
+    "tipo": "pregunta",
+    "x": 0.875,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "No tratar salvo embarazo o cirugía urológica",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Cistitis no complicada?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Nitrofurantoína 5 d, TMP-SMX 3 d o fosfomicina",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Pielonefritis: ¿grave u obstrucción?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "g",
+    "texto": "Ambulatoria: quinolona o ceftriaxona inicial",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "h",
+    "texto": "Hospitaliza, antibiótico IV e imagen",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": "No"
+   },
+   {
+    "de": "f",
+    "a": "h",
+    "etiqueta": "Sí"
+   }
+  ]
+ },
+ {
+  "id": "ALG-obstruccion",
+  "titulo": "Uropatía obstructiva",
+  "tema": 11,
+  "tema_nombre": "Enfermedad renal obstructiva",
+  "pag": "274",
+  "ref": "Basado en Pocket Nephrology (2019), Obstrucción del tracto urinario; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Sospecha de obstrucción urinaria",
+    "tipo": "inicio",
+    "x": 1.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Ecografía renal y vesical",
+    "tipo": "accion",
+    "x": 1.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Hidronefrosis?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "¿Alta sospecha clínica?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "TC: puede faltar dilatación al inicio",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Busca otra causa",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "¿Vejiga distendida o residuo alto?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 3
+   },
+   {
+    "id": "h",
+    "texto": "Sonda vesical",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   },
+   {
+    "id": "i",
+    "texto": "TC; nefrostomía o catéter JJ",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 4
+   },
+   {
+    "id": "j",
+    "texto": "Después: vigila poliuria y electrolitos",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "No"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   },
+   {
+    "de": "c",
+    "a": "g",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   },
+   {
+    "de": "h",
+    "a": "j",
+    "etiqueta": ""
+   },
+   {
+    "de": "i",
+    "a": "j",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-pqrad",
+  "titulo": "Poliquistosis autosómica dominante: diagnóstico y tolvaptán",
+  "tema": 14,
+  "tema_nombre": "Enfermedades quísticas del riñón",
+  "pag": "266",
+  "ref": "Basado en Pocket Nephrology (2019), PQRAD, «Diagnostic criteria of ADPKD»; actualizado con KDIGO PQRAD 2025.",
+  "nota_actualizacion": "KDIGO PQRAD 2025: indicación de tolvaptán por riesgo de progresión (Mayo 1C–1E).",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Antecedente familiar de PQRAD",
+    "tipo": "inicio",
+    "x": 2.25,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Ecografía: ¿edad?",
+    "tipo": "pregunta",
+    "x": 1.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "≥3 quistes en total",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "≥2 quistes en cada riñón",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "≥4 quistes en cada riñón",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 2
+   },
+   {
+    "id": "f",
+    "texto": "Clase de Mayo por volumen renal (RM o TC)",
+    "tipo": "accion",
+    "x": 3.5,
+    "y": 1
+   },
+   {
+    "id": "g",
+    "texto": "¿Clase 1C–1E o caída rápida de TFG?",
+    "tipo": "pregunta",
+    "x": 3.5,
+    "y": 2
+   },
+   {
+    "id": "h",
+    "texto": "Tolvaptán (TFGe ≥25)",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   },
+   {
+    "id": "i",
+    "texto": "PA estricta, agua y menos sal",
+    "tipo": "resultado",
+    "x": 4.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "15–39"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "40–59"
+   },
+   {
+    "de": "b",
+    "a": "e",
+    "etiqueta": "≥60"
+   },
+   {
+    "de": "a",
+    "a": "f",
+    "etiqueta": "Pronóstico"
+   },
+   {
+    "de": "f",
+    "a": "g",
+    "etiqueta": ""
+   },
+   {
+    "de": "g",
+    "a": "h",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "g",
+    "a": "i",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-preeclampsia",
+  "titulo": "Hipertensión en el embarazo y preeclampsia",
+  "tema": 18,
+  "tema_nombre": "Riñón y embarazo",
+  "pag": "491",
+  "ref": "Basado en Pocket Nephrology (2019), Obstetricia, «Preeclampsia»; actualizado con ACOG 2020.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Embarazo ≥20 sem con PA ≥140/90",
+    "tipo": "inicio",
+    "x": 0.875,
+    "y": 0
+   },
+   {
+    "id": "h",
+    "texto": "Alto riesgo: aspirina desde la semana 12–16",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "b",
+    "texto": "¿Proteinuria o daño a órgano?",
+    "tipo": "pregunta",
+    "x": 1.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Hipertensión gestacional: vigilar",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Preeclampsia: ¿datos de severidad?",
+    "tipo": "pregunta",
+    "x": 2.5,
+    "y": 2
+   },
+   {
+    "id": "e",
+    "texto": "Mg, antihipertensivo; interrumpir según edad",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Vigilancia; parto a las 37 semanas",
+    "tipo": "resultado",
+    "x": 3.0,
+    "y": 3
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "h",
+    "etiqueta": "Prevenir"
+   },
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": "No"
+   },
+   {
+    "de": "b",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-litio",
+  "titulo": "Intoxicación por litio: ¿hemodiálisis?",
+  "tema": 17,
+  "tema_nombre": "Enfermedades tóxicas del riñón",
+  "pag": "181, 474",
+  "ref": "Basado en Pocket Nephrology (2019), Intoxicación (tabla de terapia extracorpórea) y toxicidad crónica por litio; actualizado con EXTRIP litio 2015.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Intoxicación por litio",
+    "tipo": "inicio",
+    "x": 0.75,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Suspende litio; solución salina; sin carbón",
+    "tipo": "accion",
+    "x": 0.75,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Li >4.0 con TFG baja, o coma, convulsión?",
+    "tipo": "pregunta",
+    "x": 0.75,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Hemodiálisis (vigila rebote)",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "¿Li >5.0, confusión o lenta eliminación?",
+    "tipo": "pregunta",
+    "x": 1.5,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Considera hemodiálisis",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 4
+   },
+   {
+    "id": "g",
+    "texto": "Líquidos y niveles seriados",
+    "tipo": "resultado",
+    "x": 2.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "No"
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": "Sí"
+   },
+   {
+    "de": "e",
+    "a": "g",
+    "etiqueta": "No"
+   }
+  ]
+ },
+ {
+  "id": "ALG-calcifilaxis",
+  "titulo": "Calcifilaxis: manejo",
+  "tema": 7,
+  "tema_nombre": "Enfermedad renal crónica y síndrome urémico",
+  "pag": "504",
+  "ref": "Basado en Pocket Nephrology (2019), Arteriolopatía urémica calcificante; CCN 7.ª ed.",
+  "nota_actualizacion": "",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Úlceras dolorosas con livedo en diálisis",
+    "tipo": "inicio",
+    "x": 0.0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Diagnóstico clínico; biopsia con cautela",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "Suspende warfarina, calcio y vitamina D",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Controla fósforo y PTH (cinacalcet)",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Tiosulfato de sodio IV y cuidado de heridas",
+    "tipo": "accion",
+    "x": 0.0,
+    "y": 4
+   },
+   {
+    "id": "f",
+    "texto": "Dolor, infección, nutrición: equipo integral",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 5
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": ""
+   },
+   {
+    "de": "d",
+    "a": "e",
+    "etiqueta": ""
+   },
+   {
+    "de": "e",
+    "a": "f",
+    "etiqueta": ""
+   }
+  ]
+ },
+ {
+  "id": "ALG-corticoides-hueso",
+  "titulo": "Glucocorticoides y riesgo de fractura",
+  "tema": 4,
+  "tema_nombre": "Farmacología y riñón",
+  "pag": "147",
+  "ref": "Basado en Pocket Nephrology (2019), Inmunosupresión, «Glucocorticoid-induced fracture risks»; ACR 2022.",
+  "nota_actualizacion": "guía ACR 2022 sobre osteoporosis por glucocorticoides.",
+  "nodos": [
+   {
+    "id": "a",
+    "texto": "Prednisona ≥2.5 mg/d por ≥3 meses",
+    "tipo": "inicio",
+    "x": 0.5,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "texto": "Calcio, vitamina D y estilo de vida (todos)",
+    "tipo": "accion",
+    "x": 0.5,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "texto": "¿Riesgo de fractura (FRAX, fractura previa)?",
+    "tipo": "pregunta",
+    "x": 0.5,
+    "y": 2
+   },
+   {
+    "id": "d",
+    "texto": "Bajo: solo medidas generales",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 3
+   },
+   {
+    "id": "e",
+    "texto": "Moderado o alto: bifosfonato oral",
+    "tipo": "resultado",
+    "x": 1.0,
+    "y": 3
+   },
+   {
+    "id": "f",
+    "texto": "Reevalúa densitometría cada 1–3 años",
+    "tipo": "resultado",
+    "x": 0.0,
+    "y": 4
+   }
+  ],
+  "aristas": [
+   {
+    "de": "a",
+    "a": "b",
+    "etiqueta": ""
+   },
+   {
+    "de": "b",
+    "a": "c",
+    "etiqueta": ""
+   },
+   {
+    "de": "c",
+    "a": "d",
+    "etiqueta": "Bajo"
+   },
+   {
+    "de": "c",
+    "a": "e",
+    "etiqueta": "Mod./alto"
+   },
+   {
+    "de": "d",
+    "a": "f",
+    "etiqueta": ""
+   }
+  ]
+ }
+]
