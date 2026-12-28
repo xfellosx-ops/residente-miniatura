@@ -127,7 +127,7 @@ L("ALG-alcoholes-metab", "Metanol y etilenglicol: metabolismo y antídotos", 25,
    ("e", "A", "Etilenglicol", "r"),
    ("m1", "A", "Alcohol DH → formaldehído", "m"),
    ("m2", "R", "→ ácido fórmico: ceguera, daño de ganglios basales", "m1"),
-   ("m3", "R", "Folato o leucovorina aceleran degradar el fórmico", "m2", "Además"),
+   ("m3", "R", "Folato o leucovorina aceleran la degradación del fórmico", "m2", "Además"),
    ("e1", "A", "Alcohol DH → glicolaldehído", "e"),
    ("e2", "A", "→ ácido glicólico: acidosis con brecha alta", "e1"),
    ("e3", "R", "→ oxalato: cristales de oxalato de Ca, LRA", "e2"),
@@ -159,7 +159,7 @@ L("ALG-intox-tre", "Intoxicación: ¿cuándo dializar?", 17, "178–181",
    ("i", "R", "Vigila niveles y clínica", "e", "No")])
 
 # ============ POTASIO (tema 24) ============
-L("ALG-hipokalemia", "Hipokalemia: abordaje", 24, "214–215",
+L("ALG-hipopotasemia", "Hipopotasemia: abordaje", 24, "214–215",
   "Potasio, «Hypokalemia: workup»; actualizado con CCN 7.ª ed.",
   [("a", "I", "K <3.5 mEq/L", None),
    ("b", "P", "¿Redistribución? (insulina, β₂, alcalosis)", "a"),
@@ -173,9 +173,9 @@ L("ALG-hipokalemia", "Hipokalemia: abordaje", 24, "214–215",
    ("j", "R", "Mide renina y aldosterona", "h", "Alta")],
   nota="se usa K/Cr urinario; el gradiente transtubular de K (GTTK) ya no se recomienda (Kamel 2011).")
 
-L("ALG-hta-hipok", "HTA con hipokalemia: renina y aldosterona", 23, "206, 215",
+L("ALG-hta-hipok", "HTA con hipopotasemia: renina y aldosterona", 23, "206, 215",
   "Alcalosis metabólica y potasio (rama hipertensiva); actualizado con CCN 7.ª ed.",
-  [("a", "I", "HTA + hipokalemia + alcalosis", None),
+  [("a", "I", "HTA + hipopotasemia + alcalosis", None),
    ("b", "P", "¿Actividad de renina?", "a"),
    ("c", "R", "Renovascular, tumor de renina, HTA maligna", "b", "Alta"),
    ("d", "P", "Renina baja: ¿aldosterona?", "b", "Baja"),
@@ -208,7 +208,7 @@ L("ALG-k-carga", "Respuesta a una carga de potasio", 24, "210",
 
 L("ALG-nefropatia-hipok", "Nefropatía hipokalémica: mecanismo", 10, "215",
   "Potasio, «Mechanism of hypokalemic nephropathy»; CCN 7.ª ed.",
-  [("a", "I", "Hipokalemia prolongada", None),
+  [("a", "I", "Hipopotasemia prolongada", None),
    ("k", "R", "Resistencia a ADH: poliuria (↓ acuaporina 2)", "a", "Además"),
    ("b", "A", "Sale K y entra H⁺ a la célula tubular", "a"),
    ("c", "A", "Acidosis intracelular", "b"),
@@ -220,9 +220,9 @@ L("ALG-nefropatia-hipok", "Nefropatía hipokalémica: mecanismo", 10, "215",
    ("i", "A", "↑ TGF-β y mediadores fibrogénicos", "d"),
    ("j", "R", "Fibrosis intersticial", "i")])
 
-L("ALG-hiperkalemia", "Hiperkalemia: tratamiento", 24, "211–213",
+L("ALG-hiperpotasemia", "Hiperpotasemia: tratamiento", 24, "211–213",
   "Potasio, «Hyperkalemia: treatment»; actualizado con KDIGO ERC 2024.",
-  [("a", "I", "K alto: descarta seudohiperkalemia", None),
+  [("a", "I", "K alto: descarta seudohiperpotasemia", None),
    ("b", "P", "¿Urgencia? ECG, debilidad, K >6.5, lisis", "a"),
    ("c", "A", "Calcio IV: estabiliza la membrana", "b", "Sí"),
    ("d", "A", "Insulina + glucosa; salbutamol nebulizado", "c"),
@@ -247,7 +247,7 @@ L("ALG-hiponatremia-tx", "Hiponatremia: tratamiento y límites", 24, "219–222"
    ("g", "A", "Crónica: causa; restricción hídrica si SIADH", "e", "No"),
    ("h", "R", "Límite: ≤10 mmol/L en 24 h (≤8 si alto riesgo)", "g"),
    ("i", "A", "Sobrecorrección: agua libre ± desmopresina", "h")],
-  nota="bolos de NaCl 3 % en vez de infusión continua (SALSA 2021); alto riesgo de SDO: Na ≤105, alcoholismo, desnutrición, hipokalemia, hepatopatía.")
+  nota="bolos de NaCl 3 % en vez de infusión continua (SALSA 2021); alto riesgo de SDO: Na ≤105, alcoholismo, desnutrición, hipopotasemia, hepatopatía.")
 
 L("ALG-cerebro-hipona", "Adaptación cerebral a la hiponatremia y SDO", 24, "222",
   "Sodio y agua, «Brain adaptation to hyponatremia» y SDO; CCN 7.ª ed.",
@@ -427,7 +427,7 @@ L("ALG-rabdo", "Rabdomiólisis", 6, "246",
    ("c", "P", "¿K, acidosis o anuria refractarios?", "b"),
    ("d", "R", "Hemodiálisis", "c", "Sí"),
    ("e", "A", "Sigue líquidos; vigila K, Ca y fosfato", "c", "No"),
-   ("f", "R", "No dar calcio salvo hiperkalemia o tetania", "e")])
+   ("f", "R", "No dar calcio salvo hiperpotasemia o tetania", "e")])
 
 # ============ ERC (tema 7) y diabetes (tema 8) ============
 L("ALG-erc", "ERC: clasificación y tratamiento base", 7, "69",
