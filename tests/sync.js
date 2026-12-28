@@ -34,6 +34,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));let bad=0;const fail=m=>{console
  let t=open({},false);t.document.querySelector('#t1').click();await wait(50);t.eval('save()');const tt=JSON.parse(t.localStorage.getItem('rm_ts'));for(const k in tt)tt[k]=Date.now()+60000;t.localStorage.setItem('rm_ts',JSON.stringify(tt));
  t=open(dump(t),true);await wait(400);t=open(dump(t),true);await wait(200);if((t.__G.S.zone||0)!==3)fail('la tablet no bajó el avance mayor de la nube: zona '+t.__G.S.zone);
  if(JSON.parse(cloud['rm_v3_1'].v).zone!==3)fail('la copia con menos avance pisó la nube');
+ // reparación: la nube quedó pisada con un global vacío; el dispositivo con avance la repara
+ cloud['rm_global']={v:JSON.stringify({done:{},team:[]}),t:Date.now()+9e5};
+ let rp=open({rm_global:JSON.stringify({done:{'1':1,'2':1,'3':1},team:[{id:'sonda',lvl:20}]})},true);await wait(400);
+ if(Object.keys(JSON.parse(cloud['rm_global'].v).done||{}).length!==3)fail('no reparó la nube pisada: '+cloud['rm_global'].v.slice(0,80));
  // archivo sin conexión: es HTML completo y arranca solo
  const f=c.__G.gameFile();if(!/^<!DOCTYPE html>/.test(f)||!/id="eng"/.test(f))fail('archivo de juego');
  const off=new JSDOM(f,{url:'https://y.test/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:()=>()=>{},set:()=>true});w.speechSynthesis={cancel(){},speak(){}};w.requestAnimationFrame=()=>0}}).window;

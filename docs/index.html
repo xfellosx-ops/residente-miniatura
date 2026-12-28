@@ -3810,7 +3810,7 @@ function title(){narcoCss();avisoPend();MODE="title";clearAll();duck(0);music("t
   '<details class="box small plan"><summary>▸ Mi plan, ritmo y logros · 🏅 '+got.length+'/'+LG.length+'</summary>'+hoyBox()+
   '<div class="small" title="'+esc(LG.map(x=>(x[2]?"✓ ":"· ")+x[1]).join("\n"))+'">🏅 Logros '+got.length+'/'+LG.length+': '+LG.filter(x=>x[0]!=="📗").map(x=>x[2]?x[0]:'<span style="opacity:.3">'+x[0]+'</span>').join(" ")+' · 📗 temas '+LG.filter(x=>x[0]==="📗"&&x[2]).length+'/'+LG.filter(x=>x[0]==="📗").length+(got.length?' <span class="small">('+esc(got.slice(-4).map(x=>x[1]).join(" · "))+')</span>':'')+'</div>'+
   '<div class="small" style="margin-top:6px"><b>'+esc(META.id+" · "+META.title)+'</b> · '+STORY.zones.length+' zonas, '+STORY.zones.reduce((a,z)=>a+z.trainers.length,0)+' entrenadores, '+STORY.zones.reduce((a,z)=>a+z.minigames.length,0)+' minijuegos y el jefe '+esc(META.bossShort)+' en '+STORY.boss.phases.length+' fases. 😴 = despertador. Flechas o WASD para moverte; <b>A</b>/Z = acción, <b>B</b>/X = menú. Tras cada respuesta: <b>✔ SEGURO</b> o <b>? DUDÉ</b>. Tu avance se guarda en este navegador.</div></details>'+
-  '<div class="small vfoot">versión 580 · 27/12</div>';
+  '<div class="small vfoot">versión 581 · 28/12</div>';
  const go=()=>{unlockAudio();if(!S.flags.in_0){MODE="dialog";return enterZone(0)}if(S.boss&&!S.done)return bossArena();enterZone(S.zone,true)};$("#t1").onclick=go;KEYA=go;
  if($("#tplan"))$("#tplan").onclick=()=>{unlockAudio();guardia(title,planTemas(),"🎯 PLAN 70 %")};if($("#tsim"))$("#tsim").onclick=()=>torre(title);
  const dj=diarioList();if(dj.length){$("#t5").insertAdjacentHTML("afterend",'<button class="btn alt" id="t10">📓 DIARIO DE J. ('+dj.length+')</button>');$("#t10").onclick=()=>modal('<div class="who">📓 DIARIO DEL DR. J.</div>'+dj.map(f=>'<div class="box small"><b>Racha '+f.r+':</b> '+f.lines.map(l=>(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])).join("<br>")+'</div>').join(""))}
@@ -14703,8 +14703,11 @@ function mejorRemoto(k,rv,rt,loc,lt){if(loc==null)return rv;if(rv===loc)return n
 /* sube lo que cambió, pero nunca una copia con MENOS avance que la de la nube */
 async function syncPush(){if(!SYNC.col||SYNC.busy)return;SYNC.busy=true;try{const ts=tsGet(),up=tsGet("rm_pushed"),R=SYNC.remote||{};
   const pend=SKEYS.filter(k=>{const v=localStorage.getItem(k);if(v==null)return false;const r=R[k];if(r&&r.v===v)return false;
-   if(r&&k!=="rm_global"&&k!=="rm_srs"&&k!=="rm_cur"&&avance(k,r.v)>avance(k,v))return false;
-   return !r||(ts[k]||1)>(up[k]||0)});
+   if(!r)return true;
+   if(k==="rm_global")return avance(k,v)>=avance(k,r.v);   /* lo local ya contiene a la nube: súbelo (repara una nube pisada) */
+   if(k==="rm_srs")return avance(k,v)>=avance(k,r.v);
+   if(k==="rm_cur")return (ts[k]||1)>(up[k]||0);
+   const a=avance(k,v),b=avance(k,r.v);return a>b||(a===b&&(ts[k]||1)>(up[k]||0))});
   if(pend.length){cloud("up","Subiendo "+pend.length+"…");for(const k of pend){const v=localStorage.getItem(k),t=ts[k]||Date.now();await withT(SYNC.col.doc(k).set({v,t}),10000);up[k]=t;R[k]={v,t};localStorage.setItem("rm_pushed",JSON.stringify(up))}SYNC.remote=R;SYNC.lastUp=Date.now()}
   cloud("ok","Sincronizado "+new Date().toLocaleTimeString().slice(0,5))}catch(e){cloud("off","Sin conexión: se guarda aquí y se sube al reconectar")}SYNC.busy=false}
 /* baja la nube; en la pantalla de inicio aplica solo, a media partida pregunta (una vez por cambio) */
