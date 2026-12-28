@@ -217,6 +217,21 @@ body.solo .ctrl{display:none!important}
 @media (max-width:999px){body.res.mjsc #cvw{display:flex!important}body.res.mjsc #cv{display:block!important;height:auto!important;aspect-ratio:160/40!important;object-fit:cover;object-position:50% 50%}}
 /* ESCENAS DE MECANISMO en escritorio: pantalla completa sobre fondo opaco, lienzo a escala entera grande */
 @media (min-width:1000px){.modal.esc{background:#1c1b24}.modal.esc .box{max-width:none;width:auto;max-height:98vh;font-size:20px;padding:8px 12px}.modal.esc .esct{font-size:21px}.modal.esc .btn{font-size:20px}.modal.esc .escref{font-size:15px}}
+/* 🧩 ALGORITMOS: tablero con zoom y desplazamiento, huecos punteados, bandeja de bloques */
+.alv{overflow:auto;max-height:46vh;max-height:46dvh;background:#eef2ea;border:3px solid #3d3b52;margin:4px 0;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}.alv.big{max-height:calc(100dvh - 210px);max-height:calc(100vh - 210px)}
+.alw{position:relative}.alin{position:absolute;left:0;top:0;transform-origin:0 0}.alin svg{position:absolute;left:0;top:0}
+.aln{position:absolute;width:114px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11.5px/1.12 var(--ft);color:var(--ink);padding:2px 4px;box-sizing:border-box;overflow:hidden;
+ background:#fbfaf2;box-shadow:0 -2px 0 0 #3d3b52,0 2px 0 0 #3d3b52,-2px 0 0 0 #3d3b52,2px 0 0 0 #3d3b52,0 4px 0 0 rgba(0,0,0,.25)}
+.aln.t-inicio{background:#3b4a8a;color:#fff}.aln.t-pregunta{background:#fff1b8}.aln.t-accion{background:#d6ecfa}.aln.t-resultado{background:#d4f2c8}
+.aln.hole{background:repeating-linear-gradient(45deg,#f6f3e6 0 6px,#e8e3d0 6px 12px);box-shadow:none;outline:2px dashed #7a7f90;cursor:pointer;font-size:22px;color:#7a7f90;flex-direction:column}.aln.hole i{font:10px var(--ft);font-style:normal}
+.aln.flash{animation:alfl .8s}@keyframes alfl{0%{filter:brightness(2.2);transform:scale(1.12)}100%{filter:none;transform:none}}
+.bump{animation:albu .45s}@keyframes albu{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.alq{position:absolute;transform:translate(-50%,-50%);font:700 10px/1 var(--ft);background:#22202c;color:#ffea33;padding:2px 4px;white-space:nowrap;z-index:2}
+.altray{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:4px -4px 0;padding:6px 6px 10px;position:sticky;bottom:-10px;z-index:3;background:#3d3b52;box-shadow:0 -3px 0 #22202c}.alb{flex:0 0 150px;min-height:58px;font:600 13px/1.15 var(--ft);color:var(--ink);text-align:left;padding:6px 8px;border:0;border-left:8px solid #9aa3ad;background:#fbfaf2;box-shadow:0 0 0 2px #3d3b52,0 3px 0 2px #3d3b52;cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.alb.t-pregunta{border-left-color:#f2c531}.alb.t-accion{border-left-color:#5ab4e8}.alb.t-resultado{border-left-color:#3cbf5a}.alb.sel{background:#fff1b8;box-shadow:0 0 0 3px #e0393e,0 3px 0 3px #e0393e}
+.alb.algh{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-120%);max-width:220px;opacity:.92}
+.alzb{display:inline-flex;gap:2px}.alzb .btn{padding:6px 9px;margin:2px}.alctl{align-items:center;flex-wrap:wrap}.alref{margin:4px 0}.alrow{display:flex;gap:4px;align-items:stretch}.alrow .opt{flex:1}.alrow .btn{margin:0}
+.modal.alvm .box{max-width:1100px;width:98%;max-height:98vh;max-height:98dvh;font-size:16px;padding:6px}
 </style>
 </head>
 <body>
@@ -4015,11 +4030,87 @@ function mjFin(k,titulo,R,back,again,extra){const {nuevo,B}=mjBest(k,R.pts,extra
  $("#mj1").onclick=again;$("#mj2").onclick=back;KEYA=again}
 function arcade(back){back=back||title;held=null;MODE="dialog";clearAll();KEYNAV=null;music("puzzle",{bpm:110});$("#ttl").textContent="🎮 MINIJUEGOS";OVER=drawTitle;
  const M=mjS(),B=M.best,n=k=>(MJ[k]||[]).length,me=()=>arcade(back);
- const J=[["fx","🚲 FIXIE","Preguntas relámpago a contratiempo de los 26 temas",n("rapidas"),fixie],["pa","🔬 PATOLOGÍA","Imagen ↔ hallazgo: histología, sedimento, imagen y clínica",n("patologia"),patologia],["fo","🧮 FÓRMULAS","Ácido-base, sodio, función renal y diálisis, con pistas",Object.keys(CALC).length,formulas],["hl","🧬 HISTOCOMPATIBILIDAD","Incompatibilidades, DSA, pruebas cruzadas, Banff, KDPI",n("hla")+1,hlaLab],["fa","💊 FARMACIA","Mecanismos, blancos, dosis y efectos adversos",n("farmacos"),b=>mazo("fa",b)],["es","📚 CLUB DE REVISTAS","Ensayos clave: población, resultado y qué cambiaron",n("estudios"),b=>mazo("es",b)]];
+ const J=[["fx","🚲 FIXIE","Preguntas relámpago a contratiempo de los 26 temas",n("rapidas"),fixie],["pa","🔬 PATOLOGÍA","Imagen ↔ hallazgo: histología, sedimento, imagen y clínica",n("patologia"),patologia],["fo","🧮 FÓRMULAS","Ácido-base, sodio, función renal y diálisis, con pistas",Object.keys(CALC).length,formulas],["hl","🧬 HISTOCOMPATIBILIDAD","Incompatibilidades, DSA, pruebas cruzadas, Banff, KDPI",n("hla")+1,hlaLab],["fa","💊 FARMACIA","Mecanismos, blancos, dosis y efectos adversos",n("farmacos"),b=>mazo("fa",b)],["es","📚 CLUB DE REVISTAS","Ensayos clave: población, resultado y qué cambiaron",n("estudios"),b=>mazo("es",b)],["al","🧩 ALGORITMOS","Arma las láminas de abordaje bloque por bloque, o míralas completas",n("algoritmos"),algoritmos]];
  pn.innerHTML='<div class="who" data-mj>🎮 MINIJUEGOS DE APOYO</div><div class="box small">Ráfagas de 2–5 minutos para memorizar y pensar rápido. Lo que fallas vuelve pronto. Son apoyo: la guardia diaria sigue primero.</div>'+
-  J.map(g=>'<button class="opt" data-g="'+g[0]+'"'+(g[3]?'':' disabled')+'><b>'+g[1]+'</b> '+esc(g[2])+'<span class="small"> · '+(g[3]?(g[0]==="hl"?'ejercicios generados + '+(g[3]-1)+' casos':g[3]+' ítems'):'en preparación')+(B[g[0]]?' · récord '+B[g[0]].pts.toLocaleString("es-MX"):'')+'</span></button>').join("")+
+  J.map(g=>'<button class="opt" data-g="'+g[0]+'"'+(g[3]?'':' disabled')+'><b>'+g[1]+'</b> '+esc(g[2])+'<span class="small"> · '+(g[3]?(g[0]==="hl"?'ejercicios generados + '+(g[3]-1)+' casos':g[0]==="al"?g[3]+' láminas':g[3]+' ítems'):'en preparación')+(B[g[0]]?' · récord '+B[g[0]].pts.toLocaleString("es-MX"):'')+'</span></button>').join("")+
   '<div class="row"><button class="btn alt" id="mjb">ATRÁS</button></div>';
  pn.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{unlockAudio();J.find(g=>g[0]===b.dataset.g)[4](me)});$("#mjb").onclick=back;KEYA=back}
+
+/* ---------- 🧩 ALGORITMOS: láminas de abordaje (data/minijuegos/algoritmos.json) que se arman bloque por bloque.
+   El residente carga un bloque (toca o arrastra) y lo pone en su hueco; bien puesto queda fijo con destello, mal puesto rebota y cuesta 5 s.
+   Pistas: más nodos ya puestos cuantos más errores acumula esa lámina. 📖 VER LÁMINA COMPLETA siempre a la mano (pausa el reloj, sin récord). ---------- */
+let ALG=null;const ALCW=124,ALRH=86,ALNW=114,ALNH=62,ALTIPO=0;
+function algS(){const M=mjS();M.alg=M.alg||{};return M.alg}
+function algTema(id){const a=(MJ.algoritmos||[]).find(x=>x.tema===id);return a&&a.tema_nombre||"Tema "+id}
+/* tablero: nodos absolutos sobre una rejilla y flechas en SVG; huecos = nodos ocultos (op.hid) */
+function algBoard(A,op){op=op||{};const hid=op.hid||new Set(),by={};A.nodos.forEach(n=>by[n.id]=n);
+ const xs=A.nodos.map(n=>n.x),ys=A.nodos.map(n=>n.y),x0=Math.min(...xs),y0=Math.min(...ys),W=Math.round((Math.max(...xs)-x0+1)*ALCW),H=Math.round((Math.max(...ys)-y0+1)*ALRH);
+ const P=n=>({l:Math.round((n.x-x0)*ALCW+(ALCW-ALNW)/2),t:Math.round((n.y-y0)*ALRH+10)});let sv='',lb='';
+ for(const e of A.aristas){const a=by[e.de],b=by[e.a];if(!a||!b)continue;const pa=P(a),pb=P(b),x1=pa.l+ALNW/2,x2=pb.l+ALNW/2;let d,lx,ly;
+  if(pb.t>pa.t+ALRH*1.5){/* salta renglones: sale por el costado y baja por el pasillo entre columnas para no cruzar recuadros */const gx=x2<x1||(x2===x1)?pa.l-5:pa.l+ALNW+5,y1=pa.t+ALNH/2,y2=pb.t,ym=y2-13;d='M'+(gx<x1?pa.l:pa.l+ALNW)+' '+y1+'H'+gx+'V'+ym+'H'+x2+'V'+(y2-3);lx=gx;ly=y1+12}
+  else if(pb.t>pa.t){const y1=pa.t+ALNH,y2=pb.t,ym=y2-13;d='M'+x1+' '+y1+'V'+ym+'H'+x2+'V'+(y2-3);lx=x2;ly=ym}
+  else{const y1=pa.t+ALNH/2,y2=pb.t+ALNH/2,s=x2>x1?1:-1;d='M'+(x1+s*ALNW/2)+' '+y1+'H'+((x1+x2)/2)+'V'+y2+'H'+(x2-s*(ALNW/2+3));lx=(x1+x2)/2;ly=(y1+y2)/2}
+  sv+='<path d="'+d+'" fill="none" stroke="#3d3b52" stroke-width="2" marker-end="url(#alar)"/>';if(e.etiqueta)lb+='<span class="alq" style="left:'+lx+'px;top:'+ly+'px">'+esc(e.etiqueta)+'</span>'}
+ const nd=A.nodos.map(n=>{const p=P(n),h=hid.has(n.id);return'<div class="aln t-'+n.tipo+(h?' hole':'')+'" data-n="'+esc(n.id)+'" style="left:'+p.l+'px;top:'+p.t+'px">'+(h?'<b>?</b><i>'+n.tipo+'</i>':'<span>'+esc(n.texto)+'</span>')+'</div>'}).join("");
+ return'<div class="alv'+(op.cls?' '+op.cls:'')+'"><div class="alw" style="width:'+W+'px;height:'+H+'px"><div class="alin" data-w="'+W+'" data-h="'+H+'" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><marker id="alar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3d3b52"/></marker></defs>'+sv+'</svg>'+lb+nd+'</div></div></div>'}
+/* zoom: ajusta al ancho (mínimo 0.55 para que se lea; si no cabe, se desplaza) y botones − / + */
+function algZoom(root,z){const v=root.querySelector(".alv"),w=root.querySelector(".alw"),i=root.querySelector(".alin");if(!v||!i)return 1;const W=+i.dataset.w,H=+i.dataset.h;
+ const fit=z==null;if(fit)z=Math.max(root.dataset.z?.4:.8,Math.min(1.15,(v.clientWidth-6)/W));z=Math.max(.4,Math.min(2,z));i.style.transform="scale("+z+")";w.style.width=Math.round(W*z)+"px";w.style.height=Math.round(H*z)+"px";root.dataset.z=z;if(fit){const r=i.querySelector(".aln.t-inicio")||i.querySelector(".aln");if(r)v.scrollLeft=Math.max(0,(r.offsetLeft+ALNW/2)*z-v.clientWidth/2)}return z}
+function algZoomUI(root){const zb=root.querySelectorAll("[data-z]");zb.forEach(b=>b.onclick=()=>{const z=+(root.dataset.z||1),k=b.dataset.z;algZoom(root,k==="fit"?null:z*(k==="+"?1.25:.8))})}
+const algRef=A=>'<div class="small alref">📖 '+esc(A.ref)+(A.nota_actualizacion?'<br><b>Actualizado:</b> '+esc(A.nota_actualizacion):'')+'</div>';
+const algZbtn='<span class="alzb"><button class="btn alt" data-z="-">−</button><button class="btn alt" data-z="fit">⤢</button><button class="btn alt" data-z="+">+</button></span>';
+/* 📖 VER LÁMINA COMPLETA: ventana encima (pausa el reloj del juego); con lista, ◀ ▶ para el repaso rápido en secuencia */
+function algVer(list,i,onClose){document.querySelectorAll(".modal.alvm").forEach(m=>m.remove());const A=list[i];if(!A)return onClose&&onClose();const d=document.createElement("div");d.className="modal alvm";
+ d.innerHTML='<div class="box"><div class="who">📖 '+esc(A.titulo)+(list.length>1?' · '+(i+1)+'/'+list.length:'')+'</div><div class="small">'+esc(algTema(A.tema))+'</div>'+algZbtn+algBoard(A,{cls:"big"})+algRef(A)+
+  '<div class="row">'+(list.length>1?'<button class="btn alt" id="alp"'+(i?'':' disabled')+'>◀</button><button class="btn" id="aln"'+(i<list.length-1?'':' disabled')+'>▶</button>':'')+'<button class="btn alt" id="alx">CERRAR</button></div></div>';
+ document.body.appendChild(d);algZoom(d);algZoomUI(d);const prevA=KEYA,prevN=KEYNAV,cerrar=()=>{d.remove();KEYA=prevA;KEYNAV=prevN;onClose&&onClose()};
+ d.querySelector("#alx").onclick=cerrar;KEYA=cerrar;if(list.length>1){d.querySelector("#alp").onclick=()=>{d.remove();KEYA=prevA;KEYNAV=prevN;algVer(list,i-1,onClose)};d.querySelector("#aln").onclick=()=>{d.remove();KEYA=prevA;KEYNAV=prevN;algVer(list,i+1,onClose)};
+  KEYNAV=k=>{if(k==="left"&&i>0)d.querySelector("#alp").click();if(k==="right"&&i<list.length-1)d.querySelector("#aln").click()}}}
+/* selector: la que toca (repaso espaciado), las de más errores, repaso rápido y lista por tema */
+function algoritmos(back){back=back||(()=>arcade());held=null;MODE="dialog";clearAll();KEYNAV=null;music("puzzle",{bpm:96,tp:-1});$("#ttl").textContent="🧩 ALGORITMOS";OVER=drawAlgo;ALG=null;
+ const L=MJ.algoritmos||[],st=algS(),me=()=>algoritmos(back);if(!L.length)return modal("Este mazo aún está en preparación.",back);
+ const temas=[...new Set(L.map(a=>a.tema))].sort((a,b)=>a-b),flojas=L.filter(a=>st[a.id]&&st[a.id].e>0).sort((a,b)=>st[b.id].e-st[a.id].e).slice(0,3);
+ const fila=a=>{const s=st[a.id];return'<div class="alrow"><button class="opt" data-al="'+esc(a.id)+'"><b>🧩</b>'+esc(a.titulo)+'<span class="small">'+(s&&s.b?' · récord '+fmtS(s.b.s*1000)+', '+s.b.err+' err.':s&&s.n?' · jugada '+s.n+'×':' · nueva')+'</span></button><button class="btn alt" data-av="'+esc(a.id)+'" title="Ver lámina">📖</button></div>'};
+ pn.innerHTML='<div class="who" data-mj>🧩 ALGORITMOS · '+L.length+' LÁMINAS</div><div class="box small">Arma cada lámina de abordaje: toca un bloque y luego su hueco (o arrástralo). Las láminas con más errores vuelven primero. ¿Sin tiempo? 📖 abre la lámina completa.</div>'+
+  '<div class="row"><button class="btn big" id="alt">▶ LA QUE TOCA HOY</button><button class="btn big alt" id="alr">📖 REPASO RÁPIDO: VER TODAS LAS LÁMINAS EN SECUENCIA</button></div>'+
+  (flojas.length?'<div class="small"><b>Para repasar (más errores):</b></div>'+flojas.map(fila).join(""):'')+
+  temas.map(t=>'<details class="box small altema"'+(temas.length<4?' open':'')+'><summary><b>'+esc(algTema(t))+'</b> · '+L.filter(a=>a.tema===t).length+'</summary>'+L.filter(a=>a.tema===t).map(fila).join("")+'</details>').join("")+
+  '<div class="row"><button class="btn alt" id="alb">ATRÁS</button></div>';
+ const byId=id=>L.find(a=>a.id===id);pn.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>algJugar(byId(b.dataset.al),me));pn.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>algVer([byId(b.dataset.av)],0,me));
+ $("#alt").onclick=()=>algJugar(mjPick(L,1)[0]||L[0],me);$("#alr").onclick=()=>{const seq=temas.flatMap(t=>L.filter(a=>a.tema===t));algVer(seq,0,me)};$("#alb").onclick=back;KEYA=()=>$("#alt").click()}
+function algJugar(A,back){held=null;MODE="dialog";clearAll();KEYNAV=null;music("puzzle",{bpm:104});$("#ttl").textContent="🧩 ALGORITMOS";OVER=drawAlgo;
+ const st=algS(),s=st[A.id]||{},N=A.nodos.length,cand=shuf(A.nodos.filter(n=>n.tipo!=="inicio"));
+ /* pistas: 20 % de la lámina, más una por cada 2 errores acumulados (hasta 45 %); siempre quedan ≥3 huecos */
+ const npis=Math.min(cand.length-Math.min(3,cand.length),Math.ceil(N*.2)+Math.min(Math.floor(N*.45),Math.floor((s.e||0)/2)));const hid=new Set(cand.slice(npis).map(n=>n.id));
+ const blocks=shuf(A.nodos.filter(n=>hid.has(n.id)).map(n=>({t:n.texto,tipo:n.tipo})));const TT=(25+9*hid.size)*1000;
+ ALG={A,hid,left:hid.size,err:0,mal:{},held:-1,t0:Date.now(),tp:Date.now(),T:TT,vio:0,fx:-99,bx:-99,fin:false,pis:N-hid.size};
+ pn.innerHTML='<div class="who" data-mj>🧩 '+esc(A.titulo)+'</div><div class="mjbar"><i id="mjbi"></i></div><div class="small" id="alst"></div>'+
+  '<div class="row alctl"><button class="btn" id="alver">📖 VER LÁMINA COMPLETA</button>'+algZbtn+'</div>'+algBoard(A,{hid})+'<div class="small">Toca un bloque y luego su hueco ('+N+' recuadros, '+ALG.pis+' ya puestos como pista).</div><div class="altray">'+
+  blocks.map((b,i)=>'<button class="alb t-'+b.tipo+'" data-b="'+i+'">'+esc(b.t)+'</button>').join("")+'</div>';
+ algZoom(pn);algZoomUI(pn);const by={};A.nodos.forEach(n=>by[n.id]=n);
+ const stat=()=>{const e=$("#alst");if(!e||!ALG)return;const r=Math.max(0,ALG.T-(Date.now()-ALG.t0));e.textContent='Huecos '+(hid.size-ALG.left)+'/'+hid.size+' · errores '+ALG.err+' · ⏱ '+fmtS(r)};
+ const sel=i=>{ALG.held=i;pn.querySelectorAll(".alb").forEach(b=>b.classList.toggle("sel",+b.dataset.b===i));if(i>=0){ALG.bx=frame;sfx.tick&&sfx.tick()}};
+ const poner=(i,id)=>{if(!ALG||ALG.fin||i<0)return;const n=by[id],el=pn.querySelector('.aln.hole[data-n="'+CSS.escape(id)+'"]'),bt=pn.querySelector('.alb[data-b="'+i+'"]');if(!n||!el||!bt)return;
+  if(blocks[i].t===n.texto){el.classList.remove("hole");el.classList.add("ok","flash");el.innerHTML='<span>'+esc(n.texto)+'</span>';bt.remove();ALG.left--;ALG.fx=frame;sfx.ok();sel(-1);stat();if(!ALG.left)algFin(true,back)}
+  else{ALG.err++;ALG.mal[n.id]=(ALG.mal[n.id]||0)+1;ALG.t0-=5000;ALG.bx=-99;ALG.ex=frame;el.classList.add("bump");bt.classList.add("bump");setTimeout(()=>{el.classList.remove("bump");bt.classList.remove("bump")},450);sfx.bad();vib(60);toast("Rebota · −5 s");sel(-1);stat()}};
+ pn.querySelectorAll(".aln.hole").forEach(h=>h.onclick=()=>{if(ALG.held<0)return toast("Primero toca un bloque de abajo");poner(ALG.held,h.dataset.n)});
+ /* arrastrar con el dedo o el ratón: el bloque sigue al dedo y se suelta sobre el hueco */
+ pn.querySelectorAll(".alb").forEach(b=>{b.onpointerdown=ev=>{const i=+b.dataset.b,x0=ev.clientX,y0=ev.clientY;let g=null;sel(i);
+  const mv=e=>{if(!g&&Math.hypot(e.clientX-x0,e.clientY-y0)>10){g=b.cloneNode(true);g.className="alb algh t-"+blocks[i].tipo;document.body.appendChild(g)}if(g){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"}};
+  const up=e=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(!g)return;g.remove();const t=document.elementFromPoint(e.clientX,e.clientY),h=t&&t.closest&&t.closest(".aln.hole");if(h)poner(i,h.dataset.n)};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)}});
+ $("#alver").onclick=()=>{ALG.vio=1;algVer([A],0,null)};
+ const tm=setInterval(()=>{if(!ALG||ALG.fin)return clearInterval(tm);const nw=Date.now();if(mjPausa()){ALG.t0+=nw-ALG.tp;ALG.tp=nw;return}ALG.tp=nw;const f=(nw-ALG.t0)/ALG.T,e=$("#mjbi");if(e)e.style.width=Math.max(0,100-100*f)+"%";stat();if(f>=1)algFin(false,back)},200);T.iv.add(tm);stat()}
+function algFin(ok,back){const R=ALG;if(!R||R.fin)return;R.fin=true;const A=R.A,st=algS(),s=st[A.id]=st[A.id]||{n:0,e:0},seg=Math.round(Math.min(R.T,Date.now()-R.t0)/1000),pend=R.left;
+ s.n++;s.e=Math.floor((s.e||0)/2)+R.err+(ok?0:pend);let nuevo=false;if(ok&&!R.vio&&(!s.b||R.err<s.b.err||(R.err===s.b.err&&seg<s.b.s))){nuevo=true;s.b={s:seg,err:R.err,f:hoyF()}}
+ mjGrade(A.id,ok&&R.err<=1);const pts=ok?Math.max(50,1000-120*R.err+Math.round((R.T/1000-seg)*5))*(R.vio?.5:1)|0:0;const rb=mjBest("al",pts);G.nef=(G.nef||0)+(ok?20:5);gsave();(ok?(rb.nuevo&&pts?sfx.master:sfx.win):sfx.small)();
+ const malos=Object.keys(R.mal).map(id=>A.nodos.find(n=>n.id===id)).filter(Boolean);
+ pn.innerHTML='<div class="who" data-res>🧩 '+esc(A.titulo)+' · TERMINADO</div><div class="box">'+(ok?'<b>✔ Lámina completa</b> en '+fmtS(seg*1000):'<b>⏰ Se acabó el tiempo</b> · faltaron '+pend+' bloques')+' · <b>'+R.err+'</b> errores · '+R.pis+' pistas'+
+  (R.vio?'<br><span class="small">Viste la lámina completa: cuenta para tu repaso, no para récord.</span>':nuevo&&ok?'<br>⭐ <b>¡Récord de esta lámina!</b>':s.b?'<br>Récord: '+fmtS(s.b.s*1000)+' con '+s.b.err+' errores':'')+
+  '<br><span class="small">'+(ok&&R.err<=1?'Vuelve en unos días para fijarla.':'Vuelve pronto: tendrás más pistas.')+' Puntos '+pts.toLocaleString("es-MX")+(rb.nuevo&&pts?' · ⭐ récord general':'')+'</span></div>'+
+  (malos.length?'<div class="box small"><b>Bloques que rebotaron:</b><br>'+malos.map(n=>'• '+esc(n.texto)).join("<br>")+'</div>':'')+
+  '<div class="row"><button class="btn" id="mj1">↻ OTRA VEZ</button><button class="btn alt" id="alv2">📖 VER LÁMINA</button><button class="btn alt" id="mj2">ALGORITMOS</button></div>';
+ const again=()=>algJugar(A,back);$("#mj1").onclick=again;$("#alv2").onclick=()=>algVer([A],0,null);$("#mj2").onclick=back;KEYA=again}
 
 /* ---------- tarjeta genérica: pregunta corta, 2–4 opciones (texto o imagen), reloj opcional ---------- */
 function mjCard(o){/* o: {who, it:{q,datos,opts,a,x,ref,img}, imgs (urls por opción), seg, onDone(ok,ms)} */
@@ -5081,6 +5172,17 @@ function drawForm(){const t=frame;px(0,0,160,96,"#5a3e2a");px(4,4,152,82,"#22202
  const fr=window.matchMedia&&matchMedia("(max-width:999px)").matches&&document.body.classList.contains("mjsc")&&document.body.classList.contains("res"),lo=fr?29:8,hi=fr?67:83;
  for(let i=0;i<F.length;i++){const y=((i*16-t*.15)%96+96)%96-8;if(y>=lo&&y+8<=hi)ftxt(F[i],14+(i%2)*8,y,i%3?"#e8f0e0":"#f2e6a0")}
  px(6,84,148,4,"#8a5a32");px(120,82,14,3,"#f4f0e6");px(40,82,8,3,"#f2c531");const dx=(t*.6)%150;px(6+dx,30+Math.round(Math.sin(t/9)*20),1,1,"#ffffff")}
+/* lienzo de 🧩 ALGORITMOS: pizarrón de la sala con su diagrama; el residente carga el bloque elegido sobre la cabeza, destello al acertar, ✖ al rebotar.
+   Todo entre las filas 28 y 68 para que se vea entero en la franja del teléfono */
+function drawAlgo(){const t=frame,R=ALG;px(0,0,160,96,"#2a2f3e");for(let x=0;x<160;x+=16)px(x,0,1,96,"#313749");px(0,70,160,26,"#5a4632");px(0,70,160,2,"#7a5e40");
+ px(58,24,98,44,"#22202c");px(60,26,94,40,"#eef2ea");px(60,64,94,2,"#c8ccd0");const bx=[[70,30],[96,30],[122,30],[83,46],[109,46],[135,46]];
+ bx.forEach(([x,y],i)=>{const on=!R||i<Math.round(6*(1-(R.left||0)/Math.max(1,R.hid.size)));px(x,y,18,9,"#22202c");px(x+1,y+1,16,7,on?["#5ab4e8","#f2c531","#7fd35f"][i%3]:"#eef2ea");if(!on)for(let k=0;k<16;k+=3)px(x+1+k,y+1,1,1,"#9aa3ad")});
+ px(79,39,1,7,"#3d3b52");px(105,39,1,7,"#3d3b52");px(131,39,1,7,"#3d3b52");
+ const carga=R&&R.held>=0,wx=carga?36+Math.round(Math.sin(t/14)*6):30;person(wx,46,"#ffffff",carga?"right":"down",carga?t>>3:0,null,"player");
+ if(carga){const y=36+((t>>3)%2);px(wx-2,y,20,9,"#22202c");px(wx-1,y+1,18,7,"#f2c531");px(wx+1,y+3,14,1,"#8a6a10");px(wx+1,y+5,10,1,"#8a6a10")}
+ if(R&&t-R.fx<24){const k=t-R.fx;for(let i=0;i<8;i++){const a=i*Math.PI/4,r=4+k*.7;px(107+Math.cos(a)*r*2,45+Math.sin(a)*r,2,2,i%2?"#ffea33":"#ffffff")}}
+ if(R&&t-(R.ex||-99)<20){const sh=(t%4<2)?1:-1;ftxt("✖",44+sh,30,"#e0393e",{al:"c"})}
+ if(R&&R.hid){const p=Math.round(100*(R.hid.size-R.left)/Math.max(1,R.hid.size));ftxt(p+" %",107,57,"#22202c",{al:"c"})}}
 /* lienzo de la Nefrodex: la criatura elegida (o la última vista) sobre su plataforma, con su ficha a la derecha */
 let DEXSEL=null;
 function drawDex(){const t=frame;let c=DEXSEL;const L=dexLista();if(!c){const v=S.vistos||[];for(let i=v.length-1;i>=0&&!c;i--)c=L.find(x=>x.on&&(x.name===v[i]||(v[i]==="__jefe"&&x.jefe)));c=c||L.find(x=>x.on)||L[0];DEXSEL=c}
@@ -5122,14 +5224,14 @@ const PXRE=/(📚|🎬|🔬|💎|📷|🎮|🧪|🔁|📅|📆|☠|⚔|🏛|🗺
 function pxIcos(root){try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>PXRE.test(n.nodeValue)&&n.parentElement&&!n.parentElement.closest("script,style,title,option,textarea,canvas,.imgest,#imgfull,.pxi")?1:3}),L=[];while(w.nextNode())L.push(w.currentNode);
  for(const n of L){/* el emoji se queda como texto (invisible) dentro del icono: textContent y la lectura en voz no cambian */const parts=n.nodeValue.split(/((?:📚|🎬|🔬|💎|📷|🎮|🧪|🔁|📅|📆|☠|⚔|🏛|🗺|🔥)\ufe0f?)/),f=document.createDocumentFragment();parts.forEach((t,i)=>{if(i%2){const im=document.createElement("span");im.className="pxi";im.setAttribute("role","img");im.setAttribute("aria-label",t);im.textContent=t;const u=pxIcoURL(t.replace(/\ufe0f/,""));if(u)im.style.backgroundImage="url("+u+")";else im.classList.add("raw");f.appendChild(im)}else if(t)f.appendChild(document.createTextNode(t))});n.replaceWith(f)}}catch(e){}}
 try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===3){if(PXRE.test(n.nodeValue)&&n.parentNode)pxIcos(n.parentNode)}else if(n.nodeType===1)pxIcos(n)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
-window.__G={GFX,decide,MJ,RETO,mortal,porTema,get GF(){return GF},CALC,arcade,TALLERES,talleres,get FXG(){return FXG},torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
+window.__G={algoritmos,algVer,get ALG(){return ALG},GFX,decide,MJ,RETO,mortal,porTema,get GF(){return GF},CALC,arcade,TALLERES,talleres,get FXG(){return FXG},torreVoz,exportar,importar,gameFile,SYNC,syncPush,TB,torreBuild,LEVELS,get S(){return S},get MODE(){return MODE},get MAP(){return MAP},get BAT(){return BAT},get RIV(){return RIV},ALL,STORY,PLAN,KEY,ACT,FONDO,F3,F3W,MECAN,escCat,escSim,escena,escDe,memoria,prbCat,prbDe,prueba,pruebasLista,renderQ,nefrodex,get G(){return G},get ESC(){return ESC}};
 /* ESCALA ENTERA del lienzo: 160×k px (k = piso del ancho disponible / 160), centrado y con bandas oscuras; nunca 2.3× borroso.
    Con la pregunta abierta: franja de 32 filas a la misma escala entera, o el lienzo a 1× (k mínimo) cuando va pequeño */
 /* ESTADO DE LA INTERFAZ (clases del body): .ctl solo en el mundo, sus diálogos y el combate (fuera de ahí la cruceta estorba), .bat en combate,
    .fx con la Fixie en curso (su lienzo nunca se oculta), .tall con un taller abierto (en escritorio, diseño de dos columnas sin el lienzo del juego) */
 function uiState(){try{const B=document.body.classList,set=(c,v)=>{if(B.contains(c)!==!!v)B.toggle(c,!!v)};
  const bat=MODE==="battle"&&!!(BAT||LASTBAT),juego=!window.__SOLO&&!B.contains("nocv")&&(bat||MODE==="wake"||MODE==="scene"||(!!MAP&&!OVER&&!MJV&&(MODE==="world"||MODE==="dialog")));
- set("ctl",juego);set("mjsc",OVER===drawPato||OVER===drawHla||OVER===drawForm);set("bat",bat);set("fx",!!FXG);set("tall",!!TALL)}catch(e){}}
+ set("ctl",juego);set("mjsc",OVER===drawPato||OVER===drawHla||OVER===drawForm||OVER===drawAlgo);set("bat",bat);set("fx",!!FXG);set("tall",!!TALL)}catch(e){}}
 function fitCv(){try{const B=document.body.classList,R=document.documentElement.style;
  /* taller en escritorio: el lienzo del taller (320 de ancho) a ×1, ×2… según el ancho que deja la columna de campos (≥380 px) y el alto */
  if(B.contains("tall")&&innerWidth>=900){const av=Math.min(innerWidth,1280)-36-8-32,k=Math.max(1,Math.min(Math.floor((av-380)/320),Math.floor((innerHeight-150)/192)));R.setProperty("--tsw",320*k+"px")}

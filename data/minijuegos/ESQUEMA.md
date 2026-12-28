@@ -15,3 +15,19 @@ Cada archivo es una lista de objetos:
 - `cat`: blanco | interaccion | ajuste | banff | donante | concepto | definicion | criterio | histo | clinica | clasif | dx | corte | respuesta | tx | dosis | mecanismo | adverso | ensayo | interpretacion | riesgo | induccion
 - `tema_id`: 1–26 según `data/temario.json`.
 - Español de México. Nada de datos de pacientes reales.
+
+## `algoritmos.json` (🧩 ALGORITMOS) — esquema propio
+
+No se edita a mano: se genera con `python3 tools/algoritmos.py` desde `tools/algoritmos_src.py` (que calcula la rejilla y valida). Lista de láminas:
+
+```json
+{"id":"ALG-hiponatremia-dx","titulo":"Hiponatremia: abordaje diagnóstico","tema":24,"tema_nombre":"…","pag":"219",
+ "ref":"Basado en Pocket Nephrology (2019), …; actualizado con …","nota_actualizacion":"qué cambió respecto al libro (o vacío)",
+ "nodos":[{"id":"a","texto":"Na <135 mmol/L","tipo":"inicio","x":2.5,"y":0}],
+ "aristas":[{"de":"a","a":"b","etiqueta":"Sí"}]}
+```
+
+- `tipo`: inicio | pregunta | accion | resultado. `texto` ≤60 caracteres y sin repetirse dentro de la lámina (cada uno es un bloque del juego).
+- `x`, `y`: columna y renglón de la rejilla (x puede ser fraccionario). Cada arista apunta a nodos existentes; todo nodo que no es inicio recibe una flecha.
+- Derechos: cada lámina REINTERPRETA un algoritmo o abordaje de Pocket Nephrology (traducido, con otras palabras, simplificado o reorganizado) y lo actualiza a la guía vigente (`nota_actualizacion`). No se copian figuras ni texto del libro; el PDF nunca entra al repositorio.
+- Prueba: `node tests/algoritmos.js`.

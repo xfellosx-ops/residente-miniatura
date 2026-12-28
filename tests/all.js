@@ -10,7 +10,7 @@ for(let i=0;i<argv.length;i++){const m=argv[i].match(/^--parte(?:=(.*))?$/);if(!
 const mine=(a)=>parte?a.filter((_,i)=>i%parte[1]===parte[0]-1):a;
 const all=pick.length?pick:fs.readdirSync(path.join(root,'levels')).filter(d=>fs.existsSync(path.join(root,'levels',d,'story.json'))).sort((a,b)=>a.localeCompare(b,'es',{numeric:true})).map(d=>'levels/'+d);
 const levels=pick.length?all:mine(all);
-const EXTRAS=["map.js","torre.js","sync.js","pwa.js","audio.js","estudio.js","alarma.js","partida.js","escenas.js","pruebas.js","equipo.js","imagenes.js","decision.js","narco.js","contrarreloj.js","mortal.js","portema.js","guardiafx.js","minijuegos.js","talleres.js","rotulos.js"];
+const EXTRAS=["map.js","torre.js","sync.js","pwa.js","audio.js","estudio.js","alarma.js","partida.js","escenas.js","pruebas.js","equipo.js","imagenes.js","decision.js","narco.js","contrarreloj.js","mortal.js","portema.js","guardiafx.js","minijuegos.js","algoritmos.js","talleres.js","rotulos.js"];
 const extras=mine(EXTRAS);
 if(parte)console.log('Parte '+parte[0]+'/'+parte[1]+': '+levels.length+' nivel(es) y '+extras.length+' prueba(s): '+extras.join(', '));
 const run=(file,mode)=>new Promise(res=>{const p=spawn('node',[path.join(__dirname,'play.js'),mode,file],{cwd:root});let out='';p.stdout.on('data',d=>{out+=d});p.stderr.on('data',d=>process.stderr.write(d));p.on('close',code=>res({code,out}))});
