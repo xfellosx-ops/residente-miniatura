@@ -251,7 +251,7 @@ body.solo .ctrl{display:none!important}
 <script id="eng">
 "use strict";
 const SRC_HTML="<!DOCTYPE html>"+document.documentElement.outerHTML;
-const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__,MJ=__MJ__, RETO=(__RETO__).map(q=>(q.reto=1,q.origen=["Examen Mortal"],q)), FINAL=__FINAL__, IMGMAP=__IMGMAP__;
+const LEVELS=__LEVELS__, REGIONS=__REGIONS__, TEMARIO=__TEMARIO__, TEMAN=__TEMAN__, COMPET=__COMPET__, DIARIO_J=__DIARIO_J__, MECAN=__MECAN__, ESCENAS=__ESCENAS__, PRUEBAS=__PRUEBAS__,MJ=__MJ__, RETO=(__RETO__).map(q=>(q.reto=1,q.origen=["Examen Mortal"],q)), FINAL=__FINAL__, IMGMAP=__IMGMAP__;
 /* nivel en curso: el que eligió el mapa (rm_cur) o el primero del archivo */
 const CUR=(()=>{try{return localStorage.getItem("rm_cur")}catch(e){return null}})();
 const LV=LEVELS.find(l=>l.story.meta.id===CUR)||LEVELS[0];
@@ -312,7 +312,7 @@ let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.team)retur
 /* el equipo es uno solo para todo el juego (la partida de cada nivel guarda solo su avance) */
 if(G.team&&G.team.length){S.team=G.team;S.box=G.box||[]}else if(S.team.length){G.team=S.team;G.box=S.box;gsave()}
 /* una vez: las criaturas que quedaron en reserva en nivel 3 suben al promedio del equipo (antes no había forma de usarlas) */
-if(!G.boxFix&&S.box&&S.box.length&&S.team.length){const av=Math.round(S.team.reduce((x,y)=>x+y.lvl,0)/S.team.length);S.box.forEach(c=>{if(c.lvl<av){c.lvl=av;c.max=30+4*(c.lvl-3);c.hp=c.max}});G.boxFix=1;G.box=S.box;gsave()}
+try{if(calNorm())gsave()}catch(e){}if(!G.boxFix&&S.box&&S.box.length&&S.team.length){const av=Math.round(S.team.reduce((x,y)=>x+y.lvl,0)/S.team.length);S.box.forEach(c=>{if(c.lvl<av){c.lvl=av;c.max=30+4*(c.lvl-3);c.hp=c.max}});G.boxFix=1;G.box=S.box;gsave()}
 S.team.forEach(c=>{if(c.hp<1)c.hp=1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));touch(KEY)}catch(e){}if(S.team.length){G.team=S.team;G.box=S.box;gsave()}}
 function mkCrea(id){const c=CREA[id];return{id,lvl:3,xp:0,max:30,hp:30,evo:false}}
@@ -382,8 +382,14 @@ let CFS={n:0,s:0,ok:0,warned:false};
 function cfWatch(c,ok){if(c!==0&&c!==1)return;if(lowA()||Date.now()-lastAlert<60000)return;/* con somnolencia no se mide la calibración */CFS.n++;if(c===1){CFS.s++;if(ok)CFS.ok++}if(!CFS.warned&&CFS.n>=20&&CFS.s/CFS.n>.95&&CFS.ok/CFS.s<.8){CFS.warned=true;modal('<div class="who">🤔 ¿DE VERDAD LO SABÍAS?</div>Marcaste LO SÉ en casi todas, pero aciertas '+Math.round(100*CFS.ok/CFS.s)+' %. Usa «? ADIVINO» cuando no estés seguro: así el repaso te las trae antes.')}}
 function sueno(){const h=hoyF();G.alh=(G.alh||[]).concat(Date.now()).slice(-60);if(!G.sue||G.sue.f!==h)G.sue={f:h,n:0};G.sue.n++;gsave();if(sleepy())setLow(20,"marcaste sueño");const D=diaHoy();if(D.n>=10&&G.sue.n/D.n>.15)toast("😴 Más del 15 % con sueño hoy: esto no es estudio, toma una siesta")}
 function setLow(min,why){if(!NARCO())return;const u=Date.now()+min*6e4;if(!G.lowUntil||G.lowUntil<u){G.lowUntil=u;gsave();toast("🟠 Alerta baja "+min+" min: "+why);if(typeof hud==="function")hud()}}
+/* tema canónico: las preguntas de los niveles largos traen subtemas propios («Complemento», «NET»); se cuentan en su tema del temario */
+const nrmT=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const TEMAX=(()=>{const m={infeccionurinariaypielonefritis:"13",lesionrenalaguda:"6",equilibrioacidobase:"25",equilibriohidroelectrolitico:"24",canceryrinon:"26",enfermedadesvascularesymat:"15",paraproteinasyvih:"9",mecanismossindromesybiopsia:"9",farmacos:"4",antimbg:"9"};Object.entries(TEMAN).forEach(([id,n])=>m[nrmT(n)]=id);return m})();
+function temaKey(q,lvl){if(q&&q.tema_id&&TEMARIO[q.tema_id])return String(q.tema_id);const n=nrmT(q&&q.tema);if(n){if(TEMAX[n])return TEMAX[n];if(n.length>=8)for(const k in TEMAX)if(k.startsWith(n)||n.startsWith(k))return TEMAX[k]}
+ const L=lvl||(typeof story!=="undefined"&&story&&story.meta&&story.meta.id);if(L){const t=String(L).split("-")[0];if(TEMARIO[t])return t}return n?"9":"?"}
+function calNorm(){const C=G.cal;if(!C)return;let ch=0;Object.keys(C).forEach(k=>{if(TEMARIO[k]||k==="?")return;const id=temaKey({tema:k},"9"),a=C[k],t=C[id]=C[id]||{s:[0,0],d:[0,0],b:[0,0]};["s","d","b"].forEach(x=>{t[x][0]=+((t[x][0]||0)+((a[x]||[0,0])[0]||0)).toFixed(3);t[x][1]+=(a[x]||[0,0])[1]||0});delete C[k];ch=1});return ch}
 /* calibración por tema: % de acierto cuando dijo SEGURO (s) o DUDÉ (d); Brier con p = .9 (seguro) y .5 (dudé) */
-function calib(q,ok,c){{const w=Math.floor((Date.now()-new Date(2026,10,23).getTime())/(7*DAY)),W=G.calw=G.calw||{},x=W[w]=W[w]||{n:0,b:0};x.n++;x.b=+(x.b+((c?.9:.5)-(ok?1:0))**2).toFixed(3)}const C=G.cal=G.cal||{},k=q.tema_id||q.tema||"?",t=C[k]=C[k]||{s:[0,0],d:[0,0],b:[0,0]};const a=c?t.s:t.d;a[1]++;if(ok)a[0]++;t.b[0]=+(t.b[0]+((c?.9:.5)-(ok?1:0))**2).toFixed(3);t.b[1]++}
+function calib(q,ok,c){{const w=Math.floor((Date.now()-new Date(2026,10,23).getTime())/(7*DAY)),W=G.calw=G.calw||{},x=W[w]=W[w]||{n:0,b:0};x.n++;x.b=+(x.b+((c?.9:.5)-(ok?1:0))**2).toFixed(3)}calNorm();const C=G.cal=G.cal||{},k=temaKey(q),t=C[k]=C[k]||{s:[0,0],d:[0,0],b:[0,0]};const a=c?t.s:t.d;a[1]++;if(ok)a[0]++;t.b[0]=+(t.b[0]+((c?.9:.5)-(ok?1:0))**2).toFixed(3);t.b[1]++}
 /* o.conf: 1 = SEGURO, 0 = DUDÉ, 2 = SUEÑO (no califica). Acierto con duda no sube de caja; error con SEGURO = error confiado (vuelve en la sesión y mañana) */
 function grade(q,ok,o={}){const now=Date.now(),c=o.conf;const again=()=>{if(!ok)sessQ.push({id:q.id,at:sessN+3+(Math.random()*3|0)})};
  if(o.soft||c===2||now-lastAlert<60000||lowA()){again();sessN++;if(lowA()&&!o.soft&&c!==2){const D=diaHoy();D.n++;if(ok)D.ok++;gsave();hud()}return}
@@ -4247,18 +4253,32 @@ function drawFixie(){const F=FXG;if(!F){drawTitle();return}const n=(F.m&&F.m.opt
  circ(sh[0]+3,sh[1]-4,4,"#22202c");circ(sh[0]+3,sh[1]-4,3,"#f2c79b");px(sh[0],sh[1]-9,7,3,"#4a2a1a");px(sh[0]-1,sh[1]-7,3,4,"#4a2a1a");px(sh[0]+5,sh[1]-5,1,1,"#22202c");/* cabeza con pelo */
  if(F.state==="hit"&&F.lane!==F.m.a)ftxt(F.tarde?"¡TARDE!":"¡CHOQUE!",x0+18,y0-12,"#ff6b6b",{ol:true});else if(F.pass&&now-F.pass<450)ftxt("¡ESQUIVA!",x0+18,y0-12,"#7fd35f",{ol:true})}
 /*__TALLERES__*/
+/* ================= HOJA DEL ÚLTIMO DÍA: tus fallas, temas flojos, fórmulas y láminas, para leer sin jugar ================= */
+function hojaFinal(back){duck(0);held=null;MODE="dialog";clearAll();$("#ttl").textContent="📄 HOJA FINAL";OVER=drawTitle;
+ const opt=q=>{const o=q.opciones||{};return o[q.clave]||""},now=Date.now();
+ const F=Object.entries(GS).filter(([id,r])=>id!=="_m"&&r&&r.last===0&&TB[id]).sort((a,b)=>((b[1].ec?1:0)-(a[1].ec?1:0))||((b[1].t||0)-(a[1].t||0))).slice(0,40);
+ const T=Object.values(temaStats()).filter(t=>t.seen>=5).sort((a,b)=>a.acc-b.acc).slice(0,5);
+ const M=mjS(),FX=Object.entries(M.fx||{}).filter(([k,s])=>FXN[k]&&s.n>s.ok).sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)).slice(0,8);
+ const AS=algS(),AL=((MJ.algoritmos&&(MJ.algoritmos.algoritmos||MJ.algoritmos))||[]).filter(a=>AS[a.id]&&AS[a.id].e>0).sort((a,b)=>AS[b.id].e-AS[a.id].e).slice(0,8);
+ pn.innerHTML='<div class="who" data-res>📄 HOJA DEL ÚLTIMO DÍA · faltan '+daysLeft()+' días</div><div class="small">Para el 14–15 de enero: léela en 20 min, sin jugar. Sale de lo que fallaste aquí. ⚠ = fallaste estando SEGURO.</div>'+
+  '<div class="box small"><b>🎯 Tus temas más flojos</b><br>'+(T.length?T.map(t=>esc(t.name)+' — '+PCT(t.acc)+' % ('+t.seen+'/'+t.tot+')').join('<br>'):'Aún sin datos suficientes.')+'</div>'+
+  '<div class="box small"><b>❌ Tus fallas más recientes ('+F.length+')</b>'+(F.length?F.map(([id,r])=>{const q=TB[id];return'<div style="margin-top:6px">'+(r.ec?'⚠ ':'')+'<b>'+esc(q.subtema||q.tema||id)+'</b><br>✔ '+esc(opt(q))+(q.tesis?'<br><i>'+esc(q.tesis)+'</i>':'')+'</div>'}).join(''):'<br>Sin fallas pendientes. 🎉')+'</div>'+
+  (FX.length?'<div class="box small"><b>🧮 Fórmulas que más fallas</b>'+FX.map(([k,s])=>'<div style="margin-top:4px"><b>'+esc(FXN[k][0])+'</b> ('+(s.n-s.ok)+' err.)<br>'+esc(FXN[k][1])+'</div>').join('')+'</div>':'')+
+  (AL.length?'<div class="box small"><b>🧩 Láminas con más errores</b><br>'+AL.map(a=>esc(a.titulo)+' ('+AS[a.id].e+')').join('<br>')+'<br>Ábrelas en 🎮 MINIJUEGOS → 🧩 ALGORITMOS → 📖.</div>':'')+
+  '<div class="row"><button class="btn" id="hfx">⬅ VOLVER</button></div>';
+ $("#hfx").onclick=()=>back();KEYA=back}
 /* ================= DOMINIO: qué temas sé, qué tan calibrado estoy y cuáles pesan más ================= */
 const shortT=n=>n.replace(/^(Enfermedad(es)?|Alteraciones del?|Bases) /,"").replace(/^(equilibrio|riñón|renal) /,"").split(" ").slice(0,3).join(" ");
 function dominio(back,all){duck(0);held=null;MODE="dialog";clearAll();$("#ttl").textContent="📊 DOMINIO";OVER=drawTitle;const T=Object.values(temaStats()).sort((a,b)=>b.pri-a.pri);
  const al=(G.alh||[]).filter(t=>Date.now()-t<7*DAY);const hrs=Array(24).fill(0);al.forEach(t=>hrs[new Date(t).getHours()]++);const top=hrs.map((n,h)=>[n,h]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3);
  const pv=(G.pvt||[]).slice(-5);const cal=Object.values(G.cal||{});const agg=k=>cal.reduce((a,c)=>[a[0]+((c[k]||[0,0])[0]),a[1]+((c[k]||[0,0])[1])],[0,0]);const s=agg("s"),dd=agg("d"),br=agg("b");const pc=a=>Math.round(100*a[0]/Math.max(1,a[1]));
- pn.innerHTML='<div class="who" data-res>📊 DOMINIO · faltan '+daysLeft()+' días</div><div class="row"><button class="btn big" id="d1">🎯 ESTUDIAR LO MÁS DÉBIL ('+esc(T.slice(0,3).map(t=>shortT(t.name)).join(", "))+')</button></div>'+
+ pn.innerHTML='<div class="who" data-res>📊 DOMINIO · faltan '+daysLeft()+' días</div><div class="row"><button class="btn big" id="d1">🎯 ESTUDIAR LO MÁS DÉBIL ('+esc(T.slice(0,3).map(t=>shortT(t.name)).join(", "))+')</button></div>'+'<div class="row"><button class="btn" id="d9">📄 HOJA DEL ÚLTIMO DÍA</button></div>'+
   '<div class="box small">'+fcastTxt()+((G.sue&&G.sue.f===hoyF()&&diaHoy().n)?'<br>😴 Hoy marcaste sueño en '+Math.round(100*G.sue.n/diaHoy().n)+' %'+(G.sue.n/diaHoy().n>.15?' — <b>más del 15 %: haz siesta</b>':''):'')+'<br><b>Calibración:</b> '+(s[1]?'con ✔ SEGURO aciertas '+pc(s)+' %':'aún sin datos')+(dd[1]?' · con ? DUDÉ '+pc(dd)+' %':'')+(br[1]?' · Brier '+(br[0]/br[1]).toFixed(2)+' (0 = perfecto)':'')+(()=>{const W=G.calw||{},ks=Object.keys(W).map(Number).sort((a,b)=>a-b).slice(-4).filter(k=>W[k].n>=10);return ks.length>=2?'<br>📈 Brier por semana: '+ks.map(k=>(W[k].b/W[k].n).toFixed(2)).join(' → ')+((W[ks[ks.length-1]].b/W[ks[ks.length-1]].n)<(W[ks[0]].b/W[ks[0]].n)?' (tu juicio mejora)':' (aún no mejora: usa más «? ADIVINO» cuando dudes)'):''})()+(s[1]>=10&&pc(s)<80?'<br><b>Te confías de más:</b> lo que juras saber falla. Ve los ⚠.':'')+'</div>'+
   '<details class="small"><summary>▸ Cómo leer la tabla</summary>Arriba = más peso × lo que falta. Color = aciertos (⚪ menos de 5); barra = cuánto del tema has visto. Meta: 🟢 ≥70 %. ⚠ = con SEGURO aciertas &lt;80 %.</details><table class="dom">'+
   (all?T:T.slice(0,8)).map(t=>{const cs=t.cs[1]>=5?t.cs[0]/t.cs[1]:null;return'<tr><td>'+t.col+'</td><td>'+esc(t.name.length>44?t.name.slice(0,42)+"…":t.name)+'<div class="bar" style="height:5px;margin-top:2px"><i style="width:'+PCT(t.cov)+'%"></i></div></td><td>'+t.seen+'/'+t.tot+'</td><td>'+(t.seen>=5?PCT(t.acc)+'%':'—')+'</td><td>'+(cs===null?'':cs<.8?'⚠'+PCT(cs):'✔'+PCT(cs))+'</td></tr>'}).join("")+'</table>'+
   (all?'':'<div class="row"><button class="btn alt" id="dall">VER LOS '+T.length+' TEMAS</button></div>')+
   '<div class="box small"><b>Somnolencia (7 días):</b> '+al.length+' alertas'+(top.length?' · más a las '+top.map(x=>x[1]+' h').join(", "):'')+(pv.length?'<br><b>Chequeos de alerta:</b> '+pv.map(p=>p.m+' ms/'+p.lp+' lapsos').join(" · "):'')+'<br><span class="small">Muéstraselo a tu médico del sueño para ajustar siestas y horarios.</span></div><div class="row"><button class="btn alt" id="bk">ATRÁS</button></div>';
- pn.classList.add("f16");$("#d1").onclick=()=>guardia(()=>dominio(back),T.slice(0,3).map(t=>t.id),"🎯 LO MÁS DÉBIL");if($("#dall"))$("#dall").onclick=()=>dominio(back,1);$("#bk").onclick=back;KEYA=back}
+ pn.classList.add("f16");$("#d1").onclick=()=>guardia(()=>dominio(back),T.slice(0,3).map(t=>t.id),"🎯 LO MÁS DÉBIL");$("#d9").onclick=()=>hojaFinal(()=>dominio(back,all));if($("#dall"))$("#dall").onclick=()=>dominio(back,1);$("#bk").onclick=back;KEYA=back}
 /* ================= SIESTA: repaso antes, pausa de alarma, recuperación al despertar ================= */
 function sleepy(){const a=(G.alh||[]).filter(t=>Date.now()-t<10*6e4);return a.length>=2}
 function siesta(back){back=back||title;held=null;MODE="dialog";clearAll();music(null);$("#ttl").textContent="💤 SIESTA";OVER=drawTitle;const h0=new Date();h0.setHours(0,0,0,0);

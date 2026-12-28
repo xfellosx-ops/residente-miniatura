@@ -9,6 +9,7 @@ t = (root / "engine/template.html").read_text(encoding="utf-8")
 regions = json.loads((root / "data/regiones.json").read_text(encoding="utf-8"))
 order = [lv[0] for r in regions for lv in r["levels"]]
 TEMARIO = {str(x["id"]): x.get("meta", 10) for x in json.loads((root / "data/temario.json").read_text(encoding="utf-8"))}
+TEMAN = {str(x["id"]): x["nombre"] for x in json.loads((root / "data/temario.json").read_text(encoding="utf-8"))}
 # competencias oficiales (obj -> texto) para el desglose del examen de la Torre
 COMPET = {o["id"]: o["texto"] for t in json.loads((root / "data/competencias.json").read_text(encoding="utf-8")) for o in t.get("objetivos", [])}
 # fragmentos del diario del Dr. J. que se desbloquean por racha (opcional: si falta el archivo, queda vacío)
@@ -133,7 +134,7 @@ def write(levels, title, names, pwa=False):
                 if it["c"] in LIBRES and k in LIBRES[it["c"]]: it[k] = LIBRES[it["c"]][k]
     MJ["atlas"] = {c: [{"f": x["f"], "m": x.get("m", "")} for x in (g if isinstance(g, list) else [g])] for c, g in ELEG.items() if c in MJ.get("atlas_dx", {})}
     tt = t.replace("/*__TALLERES__*/", "\n".join(f.read_text(encoding="utf-8") for f in sorted((root / "engine/talleres").glob("*.js"))))
-    out = tt.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__PRUEBAS__", dump(PRUEBAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP)).replace("__MJ__", dump(MJ)).replace("__RETO__", dump(RETO))
+    out = tt.replace("<!--PWA-->", PWA_HEAD if pwa else "").replace("__TITLE__", html.escape(title)).replace("__BUILD__", BUILD).replace("__LEVELS__", dump(levels)).replace("__REGIONS__", dump(regions)).replace("__TEMARIO__", dump(TEMARIO)).replace("__TEMAN__", dump(TEMAN)).replace("__COMPET__", dump(COMPET)).replace("__DIARIO_J__", dump(DIARIO_J)).replace("__MECAN__", dump(MECAN)).replace("__ESCENAS__", dump(ESCENAS)).replace("__PRUEBAS__", dump(PRUEBAS)).replace("__FINAL__", dump(FINAL)).replace("__IMGMAP__", dump(IMGMAP)).replace("__MJ__", dump(MJ)).replace("__RETO__", dump(RETO))
     out = KAL(out)  # hipopotasemia/hiperpotasemia en todo el contenido
     (root / "dist").mkdir(exist_ok=True)
     if pwa: return pwa_site(out)
